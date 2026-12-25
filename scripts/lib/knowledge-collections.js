@@ -7,7 +7,7 @@
  * 同一前綴出現在兩個檔(pattern.* 在 pattern_library 與 pattern_registry)時,
  * 預設落在 primary 那個;要寫另一個,item 要明寫 collection。
  *
- * 新領域(理學檢查、影像、衛教…)沒有正式檔之前**不登記**:引擎會擋下
+ * 新領域(影像…)沒有正式檔之前**不登記**:引擎會擋下
  * 「collection 不存在」,而不是替它開一個新檔。開新檔是架構決定(Claude + Ting)。
  */
 
@@ -30,6 +30,8 @@ const COLLECTIONS = {
   comparisons:      { file: "data/knowledge/comparisons.json",              key: "records", prefixes: ["cmp."] },
   // 補充劑(D17 骨架層)2026-12-23 登記:BIO Appendix C 缺卡由 package20 補,不再另寫 importer
   supplements:      { file: "data/supplements/supplements.json",            key: "records", prefixes: ["supp."] },
+  // 病人衛教(D41)2026-12-24 登記:第一批三個主題由 Ting 直接核准。契約 docs/PATIENT_EDUCATION_CONTRACT.md
+  patient_education:{ file: "data/patient_education/modules.json",          key: "records", prefixes: ["edu."] },
   extra_points:     { file: "data/acupoints/extra_points.json",             key: null,      prefixes: ["ex."] },
   acupoints:        { file: "data/acupoints/361.json",                      key: null,      pattern: /^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|SJ|GB|LR|LV|GV|DU|CV|REN)\d+$/ },
 };
@@ -42,7 +44,8 @@ const SAFETY_FIELD_RE = /(dose|dosage|dosing|toxic|contraindicat|caution|warning
 
 /** 這些集合整筆都視為安全層(每一欄都高風險)。 */
 // supplements:卡的內容幾乎全是劑量、交互作用、安全提醒,而且會印進病例用藥的安全提醒(app.js supplementSafetyNotes)
-const SAFETY_COLLECTIONS = new Set(["red_flags", "supplements"]);
+// patient_education:整筆印給病人看;欄名抓不到 stop_conditions、actions、requires、translations
+const SAFETY_COLLECTIONS = new Set(["red_flags", "supplements", "patient_education"]);
 
 /** 安全欄位的來源必須是具名、可查的類型(憲法紅線 4)。 */
 const NAMED_SOURCE_TYPES = new Set([

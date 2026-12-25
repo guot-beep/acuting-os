@@ -460,10 +460,22 @@
       const declared = (t.patterns || []).length + (t.conditions || []).length + (t.modalities || []).length
         + (t.safety || []).length + (t.safetyFlags || []).length + (t.any_herbs ? 1 : 0);
       const matches = (list) => mode === "ALL" ? (declared > 0 && new Set(list).size >= declared) : list.length > 0;
-      if (matches(hits)) out.push({ rule, matchedTriggers: [...new Set(hits)] });
+      // 只有西藥:中藥注意事項照樣列給醫師看,但預設不勾
+      const westernOnly = ctx.onlyWesternDrugs === true && hits.length > 0 && hits.every((h) => h === "any_herbs");
+      if (matches(hits)) out.push({ rule, matchedTriggers: westernOnly ? ["any_herbs(只有西藥)"] : [...new Set(hits)], ...(westernOnly ? { westernOnly } : {}) });
       else if (pending.length && matches([...hits, ...pending])) out.push({ rule, matchedTriggers: [...new Set([...hits, ...pending.map((t) => `${t}(待確認)`)])], unconfirmedOnly: true });
     }
     return out;
+  }
+
+  /* 這一筆「確定是西藥」嗎?只用來決定中藥注意事項要不要預設勾選(Ting 2026-12-25:
+   * 只有西藥的病人預設不勾)。看不懂的一律回 false —— 寧可多勾一句讓醫師取消。
+   * 用藥帳的類型只有「藥／補」兩種,中藥也可能被記成「藥」,所以只有文字的要再看名稱。 */
+  const HERBAL_NAME = /中藥|中药|科中|草藥|草药|[湯汤散丸丹飲饮]|\bherb|\b(?:tang|san|wan|yin)\b/i;
+  function isWesternDrugOnly(e) {
+    const id = String(e.agentId || "").trim();
+    if (id) return /^(?:drug|med)\./.test(id);
+    return e.agentType === "drug" && !HERBAL_NAME.test(String(e.nameText || ""));
   }
 
   /* 從 Visit + Case 結構化資料收集媒合上下文。絕不解析 SOAP 自由文字來
@@ -502,6 +514,7 @@
       safety: assessment.offer,
       safetyToConfirm: assessment.toConfirm,
       hasActiveHerbs: activeMeds.length > 0,
+      onlyWesternDrugs: activeMeds.length > 0 && activeMeds.every(isWesternDrugOnly) && !resolved.modalityIds.has("modality.herbal_medicine"),
       activeMeds
     };
   }
@@ -551,7 +564,7 @@
         ruleId: c.rule.id,
         category: c.rule.category || "lifestyle",
         text_zh: c.rule.advice_zh || "",
-        selected: c.rule.preselect === false || c.unconfirmedOnly ? false : true,   // 只有「待確認」依據的,醫師勾了才印
+        selected: c.rule.preselect === false || c.unconfirmedOnly || c.westernOnly ? false : true,   // 只有「待確認」依據、或只有西藥時的中藥注意事項,醫師勾了才印
         matchedTriggers: c.matchedTriggers,
         // evidenceType/sourceRefs 是醫師端判斷輔助(這條建議的證據等級與
         // 具名來源),跟 matchedTriggers 同一個命運:draft 階段帶著,

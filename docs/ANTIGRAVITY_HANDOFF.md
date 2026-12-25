@@ -50,7 +50,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `00acc1cc` | **35 張都要改**:SOL 分兩批裁完(修正 29 · 退件 6 · 核准 0) | not_ready(見下方「Package 20 SOL 裁定」) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張 SOL 複審仍要改;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `67ce6eb3` | 待核准 156(Ting 148 · SOL/安全 156) · **退件 44** · 修正稿見第十、十二輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
@@ -198,7 +198,15 @@
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 裁定(2026-12-24)— 35 張 0 張核准,**Antigravity 可以開始改**
+### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張還要改,**先等逐張改法登記**
+
+複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。
+- **已入庫,不要再動**:`supp.potassium`、`supp.l_glutamine`、`supp.l_lysine`。
+- **第一批 20 張**:0 張雙項核准,20 張都要改。**第二批其餘 11 張**要改;其中 vitamin_c、choline、same、five_htp 臨床安全已核准,只剩內容。
+- **逐張改法還沒登記在這裡**(SOL 的回答 Claude 還沒讀完)。登記之前不要開工。
+- 下一輪**從 `4e20c086` 接著改**,不要從 `b719c5b3`,不然 Claude 補修的地方會不見。
+
+### Package 20 SOL 第一輪裁定(2026-12-24)— 歷史,已改完一輪
 
 SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。C9 退的 14 張重交後(`00acc1cc`)也裁完了,見本節最後「第二批」。**Production Authorization = NOT_GRANTED**。
 

@@ -2,11 +2,12 @@
 /**
  * patient-education-contract.js — 病人衛教(P08 / R4)介面契約的可執行版。說明:docs/PATIENT_EDUCATION_CONTRACT.md
  *
- * REVIEW_ONLY:沒有任何畫面或正式流程載入這支。Antigravity 交件前用 CLI 自檢;
+ * 沒有任何畫面載入這支。knowledge-ingest 對 edu.* 會呼叫 checkModule();Antigravity 交件前用 CLI 自檢;
  * Codex 之後接畫面時照抄這裡的判定,不另寫一套。純函式,不讀寫病例。
  *
  *   node scripts/patient-education-contract.js check <modules.json>
  *   (接受 { modules: [...] }、[...] 或 knowledge-patch 信封 { items: [{ record }] })
+ *   node scripts/patient-education-contract.js landed      正式集合:每一筆 approved 都要有對得上內容的核准紀錄
  */
 
 const CONTRACT = "acuting-patient-education-v1";
@@ -198,10 +199,16 @@ function checkPair(errs, at, en, zh) {
   for (const s of [en, zh]) if (INTERNAL_ID.test(s)) errs.push(`${at}: 病人看得到的文字有內部代碼`);
 }
 
+/** 契約 §2 的欄位表。illustration_scene_en、food_objects_en 給 §6 的插圖用。入庫時多一個都不行;交件自檢只提醒。 */
+const FIELDS = new Set(["id", "title_en", "title_zh", "review_status", "review_due_at", "auto_selectable", "external_image", "mode_b_enabled", "illustration_scene_en", "food_objects_en",
+  "trigger_refs", "actions", "defined_red_flags", "contraindications", "stop_conditions", "teach_back_en", "teach_back_zh", "sources", "translations"]);
+const unknownFields = (m) => Object.keys(m).filter((k) => !FIELDS.has(k)).map((k) => `不認得的欄位 ${k}`);
+
 /** known = 正典 id 的 Set;不給就不驗存在。 */
 function checkModule(m, { known } = {}) {
   const errs = [];
   if (!isObj(m)) return ["模組不是物件"];
+  if (m.mode_b_enabled !== undefined && m.mode_b_enabled !== false) errs.push("mode_b_enabled 只能是 false:Mode B 的開關由 Ting 打開,不寫在模組裡");
   if (!/^edu\.[a-z0-9_]+$/.test(text(m.id))) errs.push("id 要是 edu.<topic>");
   checkPair(errs, "title", m.title_en, m.title_zh);
   if (m.review_status !== "draft") errs.push('review_status 交件時只能是 "draft"');
@@ -272,6 +279,32 @@ function checkModule(m, { known } = {}) {
   return errs;
 }
 
+/** 核准綁的是內容:除了審核狀態與翻譯,改一個字就要重新核准。欄位順序不算。 */
+function contentHash(m) {
+  const { review_status, review_due_at, translations, ...content } = m;
+  const stable = (x) => (Array.isArray(x) ? x.map(stable) : isObj(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, stable(x[k])])) : x);
+  return require("crypto").createHash("sha256").update(JSON.stringify(stable(content))).digest("hex");
+}
+/**
+ * 正式集合裡的一筆。approvals = data/ingest/approvals/*.json 的內容(陣列)。
+ * 一般要 SOL 與臨床安全都核准;Ting 決定不送審的,核准紀錄要在 owner_waived_review 逐筆點名。兩種都要 Ting 核准,而且內容指紋對得上。
+ */
+function checkLanded(m, { known, approvals = [] } = {}) {
+  if (!isObj(m)) return checkModule(m);
+  const errs = [...unknownFields(m), ...checkModule({ ...m, review_status: "draft", translations: undefined }, { known })];
+  if (m.review_status === "draft") return errs;
+  if (m.review_status !== "approved") return [...errs, "review_status 只能是 draft 或 approved"];
+  if (!isDate(m.review_due_at)) errs.push("核准過的要有 review_due_at");
+  const mine = approvals.filter((a) => isObj(a) && isObj(a.content_sha256) && a.content_sha256[m.id]);
+  const hit = mine.find((a) => a.content_sha256[m.id] === contentHash(m));
+  if (!hit) return [...errs, mine.length ? "核准之後內容改過,要重新核准" : "沒有核准紀錄"];
+  const g = (hit.approvals || {})[m.id] || {};
+  const waived = Array.isArray(hit.owner_waived_review) && hit.owner_waived_review.includes(m.id);
+  if (g.ting !== "approved") errs.push("核准紀錄沒有 Ting 的核准");
+  if (!waived && (g.sol !== "approved" || g.clinical_safety !== "approved")) errs.push("SOL 或臨床安全沒有核准,紀錄也沒寫 Ting 決定不送審");
+  return errs;
+}
+
 // ---------------------------------------------------------------------------
 // 外部 AI 插圖(契約 §6)
 const PROMPT_INPUT_KEYS = ["module", "preset", "foodObjects", "evaluationDate", "redFlags"];
@@ -336,32 +369,40 @@ function buildPosterDraftPrompt(input) {
 
 module.exports = { CONTRACT, DOMAINS, EVIDENCE_LAYERS, TIERS, REGISTRY_TIER, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS,
   FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, resolveRequirement, collectTriggers, assessRedFlags,
-  BASE_LOCALES, EXTRA_LOCALES, sourceHash, localeDeliverable, checkModule, buildIllustrationPrompt, buildPosterDraftPrompt };
+  BASE_LOCALES, EXTRA_LOCALES, sourceHash, contentHash, localeDeliverable, unknownFields, checkModule, checkLanded, readLanded, buildIllustrationPrompt, buildPosterDraftPrompt };
 
 // ---------------------------------------------------------------------------
-if (require.main === module) {
+/** 讀正式庫:現行的觸發 id、正式集合的模組、核准紀錄。只在 Node 用。 */
+function readLanded(root = require("path").join(__dirname, "..")) {
   const fs = require("fs");
   const path = require("path");
-  const [cmd, file] = process.argv.slice(2);
-  if (cmd !== "check" || !file) { console.error("用法: node scripts/patient-education-contract.js check <modules.json>"); process.exit(2); }
   const { COLLECTIONS } = require("./lib/knowledge-collections.js");
+  const read = (rel) => JSON.parse(fs.readFileSync(path.join(root, rel), "utf8"));
   const known = new Set();
-  for (const c of ["conditions", "symptoms", "patterns", "tcm_diseases"]) {
-    const j = JSON.parse(fs.readFileSync(path.join(__dirname, "..", COLLECTIONS[c].file), "utf8"));
-    for (const r of j[COLLECTIONS[c].key]) if (r.review_status !== "deprecated") known.add(r.id);
-  }
-  const j = JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const c of ["conditions", "symptoms", "patterns", "tcm_diseases"]) for (const r of read(COLLECTIONS[c].file)[COLLECTIONS[c].key]) if (r.review_status !== "deprecated") known.add(r.id);
+  const dir = "data/ingest/approvals";
+  return { known, modules: read(COLLECTIONS.patient_education.file).records, approvals: fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".json")).map((f) => read(`${dir}/${f}`)) };
+}
+
+if (require.main === module) {
+  const fs = require("fs");
+  const [cmd, file] = process.argv.slice(2);
+  if (cmd !== "landed" && (cmd !== "check" || !file)) { console.error("用法: node scripts/patient-education-contract.js check <modules.json> | landed"); process.exit(2); }
+  const { known, modules, approvals } = readLanded();
+  const j = cmd === "landed" ? modules : JSON.parse(fs.readFileSync(file, "utf8"));
   const mods = Array.isArray(j) ? j : j.modules || (j.items || []).map((i) => i.record);
   if (!mods.length) { console.error("FAIL — 讀到 0 個模組"); process.exit(1); }
   const ids = new Set();
   let bad = 0;
   for (const m of mods) {
-    const errs = checkModule(m, { known });
+    const errs = cmd === "landed" ? checkLanded(m, { known, approvals }) : checkModule(m, { known });
     const id = (m && (m.id || m.record_id)) || "(沒有 id)";
     if (ids.has(id)) errs.push("id 重複");
     ids.add(id);
     if (errs.length) { bad++; console.log(`FAIL ${id}\n  - ${errs.join("\n  - ")}`); }
+    if (cmd === "check" && isObj(m) && unknownFields(m).length) console.log(`注意 ${id}:入庫前要先裁定 — ${unknownFields(m).join("、")}`);
   }
-  console.log(`${bad ? "FAIL" : "PASS"} — ${mods.length - bad}/${mods.length} 個模組符合 ${CONTRACT}(格式符合不等於醫學內容核准)`);
+  if (cmd === "landed") console.log(`${bad ? "FAIL" : "PASS"} — 正式集合 ${mods.length - bad}/${mods.length} 個,已核准 ${mods.filter((m) => m.review_status === "approved").length}`);
+  else console.log(`${bad ? "FAIL" : "PASS"} — ${mods.length - bad}/${mods.length} 個模組符合 ${CONTRACT}(格式符合不等於醫學內容核准)`);
   process.exit(bad ? 1 : 0);
 }
