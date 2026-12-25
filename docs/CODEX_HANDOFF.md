@@ -1,3 +1,9 @@
+## 2026-12-24 — Daily inventory
+
+```json
+{"branch":"codex/inventory-daily-flow","main_base":"8f0e41d6","handoff":"docs/AI_TEAM_HANDOFF.md#藥櫃日常操作codex","inventory_tests":189,"storage_guards":12,"production_data_writes":0}
+```
+
 ## 2026-12-23 — Inventory usage and alerts
 
 ```json

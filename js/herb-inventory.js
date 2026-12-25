@@ -534,10 +534,10 @@
     return [...agg.values()].map((a) => Object.assign(a, { avgGpd: a.gpdSum / a.times })).sort((a, b) => b.times - a.times || b.totalG - a.totalG);
   }
   // 效期提醒與補貨分開。缺少用量依據時只列缺口，不指定採購包數。
-  function shoppingList(data, today) {
+  function shoppingList(data, today, inventoryRows) {
     const t = today || isoOf(new Date());
-    return data.products.filter(p => !p.archived).map(p => ({ p, s: stats(data, p, t) }))
-      .filter(({ s }) => s.low)
+    const rows = inventoryRows || data.products.map(p => ({ p, s: stats(data, p, t) }));
+    return rows.filter(({ p, s }) => !p.archived && s.low)
       .map(({ p, s }) => {
         const threshold = Math.max(s.reorder, s.frequentLow ? num(data.settings.frequentMinG) : 0);
         const gap = Math.max(0, round2(threshold - s.usable));
@@ -547,7 +547,7 @@
         const reason = s.frequentLow ? "常用藥" : s.manual ? "手動補貨點" : "補貨提醒";
         const why = `${reason} · 可用 ${s.usable} g` + (gap ? ` · 距門檻差 ${gap} g` : "") +
           (!packs ? (s.adu ? " · 已達目標天數" : " · 用量不足以估算包數") : "");
-        return { p, s, packs, gap, estUSD: packs && lastLot ? costPerGram(lastLot) * packs * p.packageG : null, why, lastPlace: lastLot ? lastLot.place : "" };
+        return { p, s, packs, gap, estUSD: packs && lastLot ? costPerGram(lastLot) * packs * p.packageG : null, why, lastPlace: lastLot ? lastLot.place : "", lastPrice: lastLot?.price, lastGrams: lastLot?.gramsInit };
       });
   }
   // Email 提醒內容:★ 常用而且低於門檻的。沒有就回 null(不寄)。

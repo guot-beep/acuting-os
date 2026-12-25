@@ -10,8 +10,9 @@
   const H = window.AcuTingHerbInventory;
   const root = () => document.getElementById("herbInvApp");
   if (!H) return;
-  const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) : String(v ?? ""));
-  const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : String(v ?? ""));
+  const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) :
+    String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;"));
+  const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : esc(v).replaceAll('"', "&quot;"));
   // 今年的日期省略年份,去年的印完整日期(過了元旦「12-29」看不出是哪一年)
   const shortDay = (iso) => (iso.slice(0, 4) === today().slice(0, 4) ? iso.slice(5) : iso);
   const today = () => (typeof localDateISO === "function" ? localDateISO() : H.isoOf(new Date()));
@@ -107,10 +108,7 @@
     return `<div class="hi-toolbar"><b>${alertRules[activeAlert].label} · ${count} 項</b>
       <button type="button" id="hiAlertClear">清除篩選</button><button type="button" id="hiAlertBack">返回原清單</button></div>`;
   }
-  function alertsHtml() {
-    const t = today(), all = inv.products.filter((p) => !p.archived).map((p) => ({ p, s: H.stats(inv, p, t) }));
-    const value = all.reduce((sum, x) => sum + x.s.value, 0);
-    const month = inv.products.reduce((sum, p) => sum + H.usageG(inv, p.id, 30, t), 0);
+  function alertsHtml(all) {
     const descriptions = {
       frequent: ["warn", `低於 ${inv.settings.frequentMinG} g`], low: ["warn", "依可用量"],
       expiring: ["amber", `${inv.settings.expiryWarnDays} 天內`], expired: ["warn", "不扣用"],
@@ -120,19 +118,29 @@
       const [cls, sub] = descriptions[key];
       return [cls, all.filter(x => rule.match(x.s)).length, rule.label, sub, rule.tab, key];
     });
-    // 半年回顧到期(D37):只在到期時多一格,沒到期不佔位
-    const rem = RXP() ? RXP().reminderState(inv.settings.rxReview, t) : null;
-    if (rem && rem.due) items.push(["warn", "🗓", "半年開藥回顧", rem.firstTime ? "還沒做過" : "到期了", "review"]);
-    return `<div class="hi-alerts">${items.map(([cls, c, label, sub, go, key]) =>
-      `<button type="button" class="hi-alert ${c ? cls : ""}" data-hi-go="${go}" ${key ? `data-hi-alert="${key}" aria-pressed="${activeAlert === key}"` : ""}><b>${c}</b><span>${label} · ${sub}</span></button>`).join("")}
-      <button type="button" class="hi-alert hi-calm" data-hi-go="data"><b>US$ ${value.toFixed(0)}</b><span>庫存價值 · 近 30 天用 ${fmtG(month)}</span></button></div>`;
+    return `<section class="hi-today" aria-label="今日待處理"><h3>今日待處理</h3>
+      <div class="hi-alerts">${items.map(([cls, c, label, sub, go, key]) =>
+        `<button type="button" class="hi-alert ${c ? cls : ""}" data-hi-go="${go}" data-hi-alert="${key}" title="${attr(sub)}" aria-pressed="${activeAlert === key}"><span>${label}</span><b>${c}</b></button>`).join("")}</div></section>`;
+  }
+
+  // 盤點沿用既有批次調整表單，只有「記盤點」能寫入。
+  function countHtml(all) {
+    const rows = all.flatMap(({p, s}) => s.live.map(l => ({p, l})))
+      .sort((a,b) => a.p.nameZh.localeCompare(b.p.nameZh) || a.l.expiry.localeCompare(b.l.expiry));
+    return `<section class="hi-panel"><div class="hi-toolbar"><h3>盤點</h3>
+      <input type="search" aria-label="搜尋盤點批次" placeholder="搜尋品名、品牌、編號或批號" id="hiCountSearch"></div>
+      <div class="hi-lots">${rows.map(({p,l}) => `<div class="hi-lot" data-hi-count="${attr([p.nameZh,p.nameEn,p.brand,p.code,l.lotNo].join(" ").toLowerCase())}">
+        <span><b>${productOption(p)}</b></span><strong>帳面 ${l.remaining} g</strong>
+        <span class="hi-meta">批號 ${esc(l.lotNo || "—")} · 效期 ${esc(l.expiry || "—")} · 購買日 ${esc(l.purchaseDate || "—")} ${H.isExpired(l,today()) ? " · 已過期" : ""}</span>
+        <button type="button" data-hi-adjust="${attr(l.id)}">盤點調整</button></div>`).join("")}</div>
+      <p id="hiCountEmpty" class="hi-hint" ${rows.length ? "hidden" : ""}>沒有符合的在庫批次。</p></section>`;
   }
 
   // ── 庫存 ──
   const stockFilter = { q: "", kind: "all", source: "all", alerts: false, archived: false };
-  function stockHtml() {
+  function stockHtml(inventoryRows) {
     const t = today();
-    const rows = inv.products.map((p) => ({ p, s: H.stats(inv, p, t) })).filter(({ p, s }) => {
+    const rows = inventoryRows.filter(({ p, s }) => {
       if (!!p.archived !== stockFilter.archived) return false;
       const q = stockFilter.q.trim().toLowerCase();
       if (q && ![p.nameZh, p.nameEn, p.brand, p.code, p.origin].join(" ").toLowerCase().includes(q)) return false;
@@ -149,8 +157,9 @@
       selected = "";
       editingProduct = "";
     }
-    return `<div class="hi-two">
-      <section class="hi-panel">
+    return `<div class="hi-two hi-daily">
+      <section class="hi-panel hi-stock">
+        <div class="hi-toolbar"><h3 class="hi-grow">藥品清單</h3><span class="hi-hint">${rows.length} 項</span></div>
         ${alertBar(rows.length)}
         <div class="hi-toolbar">
           <input type="search" id="hiQ" placeholder="搜尋藥名、品牌、編號、產地…" value="${attr(stockFilter.q)}" aria-label="搜尋藥櫃">
@@ -160,21 +169,24 @@
           <label class="hi-hint"><input type="checkbox" id="hiArchived" ${stockFilter.archived ? "checked" : ""}> 看封存的</label>
         </div>
         ${inv.products.length ? `<div class="hi-table-wrap"><table class="hi-table">
-          <thead><tr><th>藥品</th><th class="num">庫存</th><th class="num hi-hide-sm">日均</th><th class="num">可用天數</th><th>狀態</th></tr></thead>
+          <thead><tr><th>品名與品牌</th><th class="num">可用量</th><th class="num">可用天數</th><th>最近效期</th><th>狀態</th></tr></thead>
           <tbody>${rows.map(({ p, s }) => {
             const pct = s.reorder > 0 ? Math.min(100, (s.usable / (s.reorder * 2)) * 100) : 100;
             const excluded = s.expiredG + s.heldG;
+            // 已開封批優先扣用，但最近效期仍按日期排序。
+            const expiry = H.fefo(s.live,t).map(l => l.expiry).sort()[0];
             const batches = activeAlert && Array.isArray(s[activeAlert]) ? s[activeAlert] : [];
             return `<tr class="hi-row ${p.id === selected ? "is-sel" : ""}" data-hi-pid="${attr(p.id)}" tabindex="0">
               <td><span class="hi-kind">${H.KINDS[p.kind]} · ${H.FORMS[p.form]}</span><div class="hi-name">${productName(p)}</div>${batches.length ? `<small class="hi-hint">批號 ${batches.map(l => esc(l.lotNo || "—")).join("、")}</small>` : ""}</td>
-              <td class="num">${fmtG(s.stock)}${excluded > 0 ? `<div class="hi-hint">可用 ${fmtG(s.usable)}</div>` : ""}<div class="hi-gauge"><i class="${s.low ? "low" : ""}" style="width:${pct}%"></i></div></td>
-              <td class="num hi-hide-sm">${s.adu ? s.adu.toFixed(1) + " g" : "—"}</td>
+              <td class="num"><strong>${s.usable} g</strong>${excluded > 0 ? `<div class="hi-hint">帳面 ${fmtG(s.stock)}</div>` : ""}<div class="hi-gauge"><i class="${s.low ? "low" : ""}" style="width:${pct}%"></i></div></td>
               <td class="num">${Number.isFinite(s.dos) ? Math.floor(s.dos) + " 天" : "—"}</td>
+              <td><span class="hi-mobile-label">效期 </span>${esc(expiry || "—")}</td>
               <td>${statusPills(s)}</td></tr>`; }).join("") || `<tr><td colspan="5" class="hi-hint">沒有符合的藥品。</td></tr>`}</tbody></table></div>`
           : `<div class="hi-empty"><b>藥櫃還是空的</b><p>先到「入庫」建立第一個品項並入一批;之後用量、開方、補貨提醒都會從這裡算。</p><button type="button" class="hi-primary" data-hi-go="receive">去入庫</button></div>`}
-        <p class="hi-hint">手動補貨點優先。自動門檻依日均用量與備貨天數計算。</p>
       </section>
-      <aside class="hi-panel">${sel ? detailHtml(sel) : `<h3>藥品細節</h3><p class="hi-hint">選擇清單中的藥品，查看批次或記用量。</p>`}</aside>
+      <aside class="hi-panel hi-side" id="hiSide" tabindex="-1">${sel ?
+        `<div><button type="button" id="hiCloseDetail">← 返回清單</button></div>${detailHtml(sel)}` :
+        activeAlert ? `<h3>批次明細</h3><span class="hi-hint">選擇品項查看批次。</span>` : shopPreview(inventoryRows)}</aside>
     </div>`;
   }
   function detailHtml(p) {
@@ -426,31 +438,60 @@
 
   // ── 採購清單 + email 預覽 ──
   let shopWhere = "all";
-  function shopHtml() {
-    const list = H.shoppingList(inv, today()).filter(x => !activeAlert || alertRules[activeAlert].match(x.s));
+  const usd = n => `US$ ${n.toFixed(2)}`;
+  function budget(items) {
+    if (!items.length) return "";
+    const priced = items.filter(x => x.estUSD > 0);
+    const missing = items.length - priced.length;
+    const sum = priced.reduce((a,x) => a + x.estUSD, 0);
+    return priced.length ? `${missing ? "已估" : "預算"} ${usd(sum)}${missing ? ` · ${missing} 項待確認` : ""}` : `${missing} 項待確認`;
+  }
+  function lastPaid(x) {
+    return x.lastPrice > 0 && x.lastGrams > 0 ? `上次 ${usd(x.lastPrice)} / ${x.lastGrams} g` : "上次價格待核對";
+  }
+  function shopLine(x, preview) {
+    return `<div class="hi-buy">
+      <div><b>${esc(x.p.nameZh)}</b> <span class="hi-hint">${[x.p.brand,x.p.code,H.FORMS[x.p.form]].filter(Boolean).map(esc).join(" · ")}</span></div>
+      <strong>${x.packs ? `${x.packs} 包 × ${x.p.packageG} g` : "包數待確認"}</strong>
+      <div class="hi-hint">${preview ? H.SOURCES[x.p.source] + " · " : ""}${x.lastPlace ? esc(x.lastPlace) + " · " : ""}${lastPaid(x)}</div>
+      <span>${x.estUSD > 0 ? "≈ " + usd(x.estUSD) : "—"}</span>
+      ${preview ? "" : `<div class="hi-hint">${esc(x.why)}</div>`}</div>`;
+  }
+  function shopPreview(rows) {
+    const list = H.shoppingList(inv, today(), rows).sort((a,b) => a.s.usable - b.s.usable);
+    return `<div class="hi-toolbar"><h3 class="hi-grow">採購清單</h3><span class="hi-hint">${list.length} 項</span></div>
+      ${list.length ? `<b class="hi-budget">${budget(list)}</b>${list.slice(0,4).map(x => shopLine(x,true)).join("")}` :
+      '<p class="hi-hint">目前沒有補貨提醒。</p>'}
+      <button type="button" id="hiAllShop">查看全部採購${list.length ? `（${list.length}）` : ""} →</button>`;
+  }
+  function shopHtml(rows) {
+    const list = H.shoppingList(inv, today(), rows).filter(x => !activeAlert || alertRules[activeAlert].match(x.s));
     const groups = Object.keys(H.SOURCES).map((k) => ({ k, items: list.filter((x) => x.p.source === k) })).filter((g) => g.items.length && (shopWhere === "all" || g.k === shopWhere));
-    const text = groups.map((g) => `【${H.SOURCES[g.k]}】\n` + g.items.map((x) => `□ ${x.p.nameZh}(${x.p.brand} ${x.p.code} · ${H.FORMS[x.p.form]})${x.packs ? `× ${x.packs} 包 ${x.p.packageG}g` : ` · 數量待確認 · ${x.why}`}`).join("\n")).join("\n\n");
+    const visible = groups.flatMap(g => g.items);
+    const text = groups.map((g) => `【${H.SOURCES[g.k]}】\n` + g.items.map((x) => `□ ${x.p.nameZh}(${x.p.brand} ${x.p.code} · ${H.FORMS[x.p.form]})${x.packs ? `× ${x.packs} 包 ${x.p.packageG}g` : ` · 數量待確認 · ${x.why}`} · ${x.lastPlace ? x.lastPlace + " · " : ""}${lastPaid(x)}${x.estUSD > 0 ? " · ≈ " + usd(x.estUSD) : ""}`).join("\n")).join("\n\n");
     const email = H.frequentLowEmail(inv, today());
     return `<section class="hi-panel">
       ${alertBar(groups.reduce((n, g) => n + g.items.length, 0))}
       <div class="hi-toolbar"><h3 class="hi-grow">採購清單</h3>
         <div class="hi-chips" role="group" aria-label="我現在在哪">${[["all", "全部"], ["taiwan", "我在台灣"], ["canada", "我在加拿大"], ["baijia", "我在百家"], ["us_online", "要網購的"], ["other", "其他"]].map(([k, v]) => `<button type="button" data-hi-where="${k}" aria-pressed="${shopWhere === k}">${v}</button>`).join("")}</div>
         <button type="button" id="hiCopyShop">複製清單</button></div>
-      <p class="hi-hint">按可扣量補到 ${inv.settings.targetDays} 天。用量不足以估算時，請自行確認包數。效期另列提醒。</p>
-      ${groups.map((g) => `<div class="hi-shop"><h4><span>${H.SOURCES[g.k]}</span><span class="num hi-hint">${g.items.some(x => x.estUSD != null) ? `已估 US$ ${g.items.reduce((a, x) => a + (x.estUSD || 0), 0).toFixed(0)}` : ""}</span></h4>
-        ${g.items.map((x) => `<div class="hi-line"><span class="hi-mono">${x.packs ? `× ${x.packs}` : "待確認"}</span><span><b>${esc(x.p.nameZh)}</b> <small class="hi-hint">${esc(x.p.brand)} ${esc(x.p.code)} · ${H.FORMS[x.p.form]} · ${x.p.packageG} g/包裝 · ${esc(x.why)}${x.lastPlace ? ` · 上次在 ${esc(x.lastPlace)}` : ""}</small></span><span class="num hi-hint">${x.estUSD ? "≈ US$ " + x.estUSD.toFixed(0) : ""}</span></div>`).join("")}</div>`).join("") || `<p class="hi-hint">目前不用補貨。</p>`}
+      ${visible.length ? `<div class="hi-toolbar"><b class="hi-budget">${budget(visible)}</b><span class="hi-hint">${visible.length} 項 · 目標 ${inv.settings.targetDays} 天</span></div>` : ""}
+      ${groups.map(g => `<div class="hi-shop"><h4 class="hi-toolbar"><span class="hi-grow">${H.SOURCES[g.k]}</span>${groups.length > 1 ? `<span class="hi-hint">${budget(g.items)}</span>` : ""}</h4>
+        ${g.items.map(x => shopLine(x,false)).join("")}</div>`).join("") || `<p class="hi-hint">${shopWhere === "all" ? "目前不用補貨。" : "此購買地沒有符合的品項。"}</p>`}
       <textarea id="hiShopText" rows="6" readonly hidden>${esc(text)}</textarea>
     </section>
-    ${activeAlert ? "" : `<section class="hi-panel"><h3>Email 提醒(★ 常用低於 ${inv.settings.frequentMinG} g)</h3>
+    ${activeAlert ? "" : `<details class="hi-panel"><summary>Email 提醒預覽</summary>
       <p class="hi-hint">${inv.settings.emailTo ? `收件人:${esc(inv.settings.emailTo)}。` : "收件人還沒設定(設定頁)。"}每天自動寄信的功能是下一步(要在 Cloudflare 開寄信);現在這裡先列出那封信會寫什麼。</p>
       <div class="hi-lot"><span><b>主旨</b> ${esc(email ? email.subject : "(沒有常用藥低於門檻,今天不會寄)")}</span><span></span>
         <span class="hi-meta" style="white-space:pre-line">${esc(email ? email.lines.map((x) => "• " + x).join("\n") : "")}</span></div>
-    </section>`}`;
+    </details>`}`;
   }
 
   // ── 數據 ──
-  function dataHtml() {
+  function dataHtml(all) {
     const t = today();
+    const value = all.reduce((sum,x) => sum + x.s.value, 0);
+    const month = inv.products.reduce((sum,p) => sum + H.usageG(inv,p.id,30,t), 0);
     const months = Array.from({ length: 6 }, (_, i) => { const d = new Date(t + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() - (5 - i)); return d.toISOString().slice(0, 7); });
     const used = H.usageTxns(inv);   // 撤銷的方不算用量(跟日均用量同一把尺)
     const byMonth = months.map((m) => -used.filter((x) => x.date.startsWith(m)).reduce((s, x) => s + x.grams, 0));
@@ -463,7 +504,7 @@
     used.filter((x) => x.date > H.addDays(t, -90)).forEach((x) => { purposes[x.purpose || "未填"] = (purposes[x.purpose || "未填"] || 0) - x.grams; });
     const pMax = Math.max(1, ...Object.values(purposes));
     const costs = inv.products.map((p) => { const l = H.lotsOf(inv, p.id).sort((a, b) => String(b.purchaseDate).localeCompare(String(a.purchaseDate)))[0]; return { p, c: l ? H.costPerGram(l) : null }; }).filter((x) => x.c !== null).sort((a, b) => b.c - a.c);
-    return `<div class="hi-two">
+    return `<div class="hi-toolbar"><b>庫存價值 US$ ${value.toFixed(2)}</b><span>近 30 天用量 ${fmtG(month)}</span></div><div class="hi-two">
       <section class="hi-panel"><h3>每月用量(g)</h3>
         <figure class="hi-chart"><svg viewBox="0 0 ${W} ${HH}" role="img" aria-label="近 6 個月每月用量">${bars}</svg></figure>
         <h3>近 90 天用最多</h3>
@@ -671,7 +712,17 @@
   }
 
   // ── 主畫面 ──
-  const TABS = [["stock", "庫存"], ["rx", "開藥紀錄"], ["use", "記用量"], ["receive", "入庫"], ["shop", "採購清單"], ["data", "數據"], ["review", "半年回顧"], ["settings", "設定"]];
+  function navigation() {
+    const rem = RXP()?.reminderState(inv.settings.rxReview, today());
+    const btn = ([k,v]) => `<button type="button" data-hi-tab="${k}" aria-pressed="${tab === k}">${v}</button>`;
+    const more = [["data","數據"],["review","半年回顧"],["settings","設定"]];
+    return `<nav class="hi-actions" aria-label="快速操作">
+      <div class="hi-switch">${[["stock","藥櫃"],["shop","採購"]].map(btn).join("")}</div>
+      <div class="hi-quick">${[["receive","入庫"],["use","記用量"],["rx","開方紀錄"],["count","盤點"]].map(btn).join("")}</div>
+      <details class="hi-more" ${more.some(([k]) => k === tab) ? "open" : ""}>
+        <summary>更多${rem?.due ? " · 回顧到期" : ""}</summary><div>${more.map(btn).join("")}</div>
+      </details></nav>`;
+  }
   function render() {
     const el = root();
     if (!el) return;
@@ -682,9 +733,12 @@
       el.innerHTML = `<div class="hi-panel hi-error" role="alert"><b data-mode-text data-bilingual="藥櫃讀不到 · Inventory unavailable" data-english="Inventory unavailable">${en?"Inventory unavailable":"藥櫃讀不到 · Inventory unavailable"}</b><p>${esc(loadError)}</p><p class="hi-hint" data-mode-text data-bilingual="${zhHint}" data-english="${enHint}">${en?enHint:zhHint}</p></div>`;
       return;
     }
-    const body = { stock: stockHtml, rx: rxHtml, use: useHtml, receive: receiveHtml, shop: shopHtml, data: dataHtml, review: reviewHtml, settings: settingsHtml }[tab]();
-    el.innerHTML = `${alertsHtml()}
-      <nav class="hi-tabs" role="tablist" aria-label="藥櫃功能">${TABS.map(([k, v]) => `<button type="button" role="tab" data-hi-tab="${k}" aria-selected="${tab === k}">${v}</button>`).join("")}</nav>
+    const t = today();
+    const rows = inv.products.map(p => ({p, s: H.stats(inv,p,t)}));
+    const active = rows.filter(x => !x.p.archived);
+    const body = { stock: stockHtml, rx: rxHtml, use: useHtml, receive: receiveHtml, shop: shopHtml, data: dataHtml, review: reviewHtml, settings: settingsHtml, count: countHtml }[tab](tab === "stock" ? rows : active);
+    el.innerHTML = `${navigation()}
+      ${tab === "stock" || tab === "shop" ? alertsHtml(active) : ""}
       ${msg.text ? `<div class="hi-msg ${msg.ok ? "is-ok" : "is-err"}" role="status">${esc(msg.text)}</div>` : ""}
       ${body}`;
     msg = { text: "", ok: true };
@@ -693,7 +747,10 @@
   const val = (el, id) => { const x = el.querySelector("#" + id); return x ? x.value : ""; };
   function wire(el) {
     el.querySelectorAll("[data-hi-tab]").forEach(b => b.addEventListener("click", () => {
-      leaveAlert(); tab = b.dataset.hiTab; render();
+      leaveAlert(); tab = b.dataset.hiTab;
+      if (tab === "stock") selected = editingProduct = "";
+      render();
+      if (tab === "count") el.querySelector("#hiCountSearch")?.focus();
     }));
     el.querySelectorAll("[data-hi-go]").forEach(b => b.addEventListener("click", () => {
       const key = b.dataset.hiAlert;
@@ -723,15 +780,37 @@
       if (typeof selectedCaseId !== "undefined") selectedCaseId = b.dataset.hiOpenCase;   // eslint-disable-line no-global-assign
       window.location.hash = "#ws/cases";
     }));
+    el.querySelector("#hiAllShop")?.addEventListener("click", () => {
+      shopWhere = "all"; tab = "shop"; render();
+      el.querySelector("#hiCopyShop")?.focus();
+    });
+    el.querySelector("#hiCloseDetail")?.addEventListener("click", () => {
+      const previous = selected;
+      selected = editingProduct = ""; render();
+      Array.from(el.querySelectorAll("[data-hi-pid]")).find(b => b.dataset.hiPid === previous)?.focus();
+    });
+    el.querySelector("#hiCountSearch")?.addEventListener("input", e => {
+      const query = e.target.value.trim().toLowerCase();
+      let visible = 0;
+      el.querySelectorAll("[data-hi-count]").forEach(row => {
+        row.hidden = !row.dataset.hiCount.includes(query);
+        if (!row.hidden) visible++;
+      });
+      el.querySelector("#hiCountEmpty").hidden = !!visible;
+    });
     // 庫存
     const q = el.querySelector("#hiQ");
     if (q) q.addEventListener("input", (e) => { stockFilter.q = e.target.value; const pos = e.target.selectionStart; render(); const n = root().querySelector("#hiQ"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } });
     [["hiKind", "kind"], ["hiSource", "source"]].forEach(([id, k]) => el.querySelector("#" + id)?.addEventListener("change", (e) => { stockFilter[k] = e.target.value; render(); }));
     [["hiAlerts", "alerts"], ["hiArchived", "archived"]].forEach(([id, k]) => el.querySelector("#" + id)?.addEventListener("change", (e) => { stockFilter[k] = e.target.checked; render(); }));
     el.querySelectorAll("[data-hi-pid]").forEach((r) => {
-      const pick = () => { selected = r.dataset.hiPid; render(); };
+      const pick = () => {
+        selected = r.dataset.hiPid;
+        render();
+        el.querySelector("#hiSide")?.focus();
+      };
       r.addEventListener("click", pick);
-      r.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); });
+      r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
     });
     el.querySelectorAll("[data-hi-quick-use]").forEach((b) => b.addEventListener("click", () => { leaveAlert(); selectUseProduct(b.dataset.hiQuickUse); tab = "use"; render(); }));
     el.querySelectorAll("[data-hi-quick-recv]").forEach((b) => b.addEventListener("click", () => { leaveAlert(); recvDraft.pid = b.dataset.hiQuickRecv; tab = "receive"; render(); }));

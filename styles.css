@@ -8789,7 +8789,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 
 /* ── 藥櫃(D36,2026-11-03)── 類別一律 hi- 前綴,不跟病例頁共用的 .panel/.lot 之類撞名 */
 .herbinv-section { background: var(--panel); border: 1px solid rgba(122, 139, 137, 0.22); border-radius: 8px; box-shadow: var(--shadow-soft); margin-bottom: 1rem; padding: 1rem; }
-.herbinv-app { display: grid; gap: 0.9rem; }
+.herbinv-app { display: grid; gap: 0.9rem; min-width: 0; container-type: inline-size; }
 .herbinv-app h3 { font-family: var(--serif); font-size: 1.05rem; margin: 0; }
 .herbinv-app h4 { font-family: var(--serif); font-size: 0.98rem; margin: 0; display: flex; justify-content: space-between; gap: 0.5rem; }
 .herbinv-app .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
@@ -8805,9 +8805,64 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 .hi-alert.amber { border-color: var(--gold); background: var(--tier-focus-soft, #f6ecd2); }
 .hi-alert.amber b { color: #8a6630; }
 .hi-alert.hi-calm b { color: var(--accent-dark); }
-.hi-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--line); }
-.hi-tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; box-shadow: none; padding: 0.45rem 0.75rem; color: var(--muted); font-weight: 500; }
-.hi-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+/* Daily inventory controls and purchase summary */
+.hi-actions, .hi-switch, .hi-quick, .hi-more[open] > div { display: flex; gap: .35rem; align-items: center; flex-wrap: wrap; }
+.hi-actions { justify-content: space-between; gap: .65rem; border-bottom: 1px solid var(--line); padding-bottom: .7rem; }
+.hi-actions button, .hi-actions summary { font-size: .91rem; font-weight: 600; color: var(--accent-dark); background: transparent; padding: .45rem .85rem; min-height: 40px; border-radius: 10px; box-shadow: none; cursor: pointer; }
+.hi-switch { background: var(--paper); padding: 3px; border-radius: 12px; }
+.hi-switch button { border: 0; }
+.hi-quick button { border: 1px solid var(--line); }
+.hi-actions button:hover { background: var(--green-soft); }
+.hi-actions button[aria-pressed="true"] { color: white; background: var(--accent-dark); }
+.hi-more[open] { display: flex; align-items: center; flex-wrap: wrap; }
+.hi-more summary { line-height: 1.65; }
+.hi-today { display: grid; gap: .45rem; }
+.hi-today .hi-alerts { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .45rem; }
+.hi-today .hi-alert { display: flex; justify-content: space-between; align-items: center; padding: .5rem .7rem; min-height: 46px; gap: .35rem; }
+.hi-today .hi-alert span { font-size: .84rem; color: var(--ink); font-weight: 550; }
+.hi-today .hi-alert b { font-size: 1.15rem; }
+.hi-today .hi-alert[aria-pressed=true] { outline: 2px solid var(--accent-dark); outline-offset: 1px; }
+.herbinv-app .hi-daily { grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); align-items: start; }
+.hi-daily .hi-panel { overflow-wrap: anywhere; }
+.hi-daily .hi-table th { white-space: nowrap; letter-spacing: 0; }
+.hi-daily .hi-table td { vertical-align: middle; }
+.hi-daily .hi-table td:first-child { min-width: 7rem; }
+.hi-daily .hi-table td:nth-child(4) { white-space: nowrap; font-size: .82rem; }
+.hi-daily .hi-table .hi-name small { font-size: .8rem; }
+.hi-mobile-label, .herbinv-app [hidden] { display: none; }
+.hi-buy { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .65rem; font-size: .9rem; padding: .55rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hi-buy > :nth-child(even) { text-align: right; }
+.hi-buy > :nth-child(5) { grid-column: 1 / -1; }
+.hi-budget { color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.hi-side:has(#hiCloseDetail) { grid-row: 1; grid-column: 2; scroll-margin-top: 6rem; }
+.hi-stock .hi-row { scroll-margin-top: 6rem; }
+.hi-stock .hi-toolbar :is(select,input) { min-width: 0; max-width: 100%; }
+@container (max-width: 1080px) {
+  .hi-today .hi-alerts { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .herbinv-app .hi-daily { grid-template-columns: minmax(0,1fr); }
+  .hi-side:has(#hiCloseDetail) { grid-column: 1; }
+  .hi-side:has(#hiAllShop) { grid-row: 1; }
+  .hi-daily .hi-side:has(#hiAllShop) .hi-buy { display: none; }
+}
+@container (max-width: 680px) {
+  .hi-actions .hi-quick { width: 100%; order: 3; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .hi-actions button, .hi-actions summary { padding: .35rem .4rem; font-size: .86rem; min-height: 42px; }
+  .hi-today .hi-alerts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hi-today .hi-alert { padding: .4rem .5rem; }
+  .hi-today .hi-alert span { font-size: .8rem; }
+  .hi-stock .hi-toolbar input[type=search] { flex-basis: 100%; }
+  .hi-stock .hi-toolbar select { flex: 1 1 42%; }
+  .hi-daily .hi-table, .hi-daily .hi-table tbody { display: block; }
+  .hi-daily .hi-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hi-daily .hi-row { display: grid; grid-template-columns: minmax(0,1fr) auto; padding: .6rem 0; border-top: 1px solid var(--line); }
+  .hi-daily .hi-row td { padding: .15rem; border: none; }
+  .hi-daily .hi-row td:first-child { grid-row: span 2; min-width: 0; }
+  .hi-daily .hi-row td:nth-child(3) { grid-column: 2; }
+  .hi-mobile-label { display: inline; }
+  .hi-daily .hi-row td:nth-child(5) { grid-column: 1 / -1; }
+  .hi-daily .hi-side:has(#hiAllShop) { gap: .35rem; padding: .65rem .8rem; }
+  .hi-stock .hi-row:focus-visible { outline-offset: -2px; }
+}
 .hi-msg { border-radius: 8px; padding: 0.45rem 0.75rem; font-size: 0.88rem; }
 .hi-msg.is-ok { background: var(--green-soft); color: var(--accent-dark); }
 .hi-msg.is-err { background: #f6e3da; color: var(--warn); font-weight: 600; }

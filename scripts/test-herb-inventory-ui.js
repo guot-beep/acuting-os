@@ -23,7 +23,7 @@ function run(read, check) {
     set innerHTML(html) {
       this.html = html;
       this.fields = [];
-      for (const [tag] of html.matchAll(/<(?:input|button|select|div|tr|small)\b[^>]*>/g)) {
+      for (const [tag] of html.matchAll(/<(?:input|button|select|div|tr|small|p|aside)\b[^>]*>/g)) {
         const at = Object.fromEntries(Array.from(tag.matchAll(/([\w-]+)="([^"]*)"/g), m => [m[1], m[2]]));
         const e = element(at.value || "");
         e.attrs = at;
@@ -225,6 +225,61 @@ function run(read, check) {
   check("單筆入庫擋下未來購買日，已填內容保留", () => writes === count && /晚於今天/.test(get("hiRecvDate").error) && get("hiRecvPrice").value === "10");
   get("hiRecvDate").value = today; get("hiRecvSave").click();
   check("改回今天可正常入庫", () => writes === count + 1 && JSON.parse(raw).lots.length === d.lots.length + 1);
+
+  // All four daily areas read the same synthetic ledger. Previewing or searching must never commit.
+  let daily = H.normalize({products:[
+    {id:"a",nameZh:"示範甲",brand:"DEMO",source:"taiwan",packageG:100,reorderG:50},
+    {id:"b",nameZh:"示範乙",source:"canada",reorderG:80},
+    {id:"c",nameZh:"示範丙",source:"canada",archived:true,frequent:true}
+  ]});
+  const lot = (productId, lotNo, gramsInit, price, expiry, purchaseDate, place) => {
+    daily = H.receiveLot(daily,{productId,lotNo,gramsInit,price,expiry,purchaseDate,place},id).data;
+  };
+  lot("a","L-0",90,18,"2026-12-01","2026-01-01","early");
+  lot("a","L-1",100,40,"2028-11-30","2026-10-01","old");
+  daily = H.use(daily,"a",90,"2026-12-05","","",id);
+  lot("a","L-2",20,10,"2027-09-01","2026-12-10","Shop <West>");
+  lot("b","L-3",30,0,"2028-01-01","2026-12-10","");
+  lot("c","L-4",50,20,"2028-11-01","2026-12-10","");
+  const dailyRaw = JSON.stringify(daily), previousWrites = writes;
+  raw = dailyRaw; tab("stock"); input("hiQ","");
+  check("首頁顯示待處理、四個快速操作、清單與採購，次要功能收合", () =>
+    ["今日待處理","快速操作","藥品清單","採購清單","入庫","開方","記用量","盤點","半年回顧"].every(k => root.html.includes(k)) &&
+    root.html.includes('<details class="hi-more" >') && !root.html.includes("示範丙"));
+  check("清單區分帳面與可用量，最近效期不受已開封順序影響", () =>
+    root.html.includes("帳面 120 g") && root.html.includes("<strong>30 g</strong>") &&
+    root.html.includes("10 天") && root.html.includes("2027-09-01") && !root.html.includes("2028-11-30"));
+  const offer = H.shoppingList(daily,today).find(x => x.p.id === "a");
+  check("採購由最新一批的實付與克數估算，無歷史用量不估包數", () =>
+    offer.lastPrice === 10 && offer.lastGrams === 20 && offer.estUSD === offer.packs * 50 &&
+    root.html.includes("上次 US$ 10.00 / 20 g") && root.html.includes("Shop &lt;West&gt;") &&
+    root.html.includes("上次價格待核對") && root.html.includes("1 項待確認"));
+  choose("pid","a"); get("hiCloseDetail").click();
+  check("關閉明細回到採購摘要", () => !!get("hiAllShop") && !get("hiCloseDetail"));
+  get("hiAllShop").click(); choose("where","taiwan");
+  check("從摘要展開採購，預算與複製清單一起依地點篩選", () =>
+    root.html.includes("預算 US$ " + offer.estUSD.toFixed(2)) && !root.html.includes("示範乙") &&
+    root.html.includes("Shop &lt;West&gt; · 上次 US$ 10.00 / 20 g"));
+  choose("where","canada");
+  check("無可估價項目不報零元預算", () => root.html.includes("1 項待確認") && !root.html.includes("US$ 0.00") && !root.html.includes("示範甲"));
+  tab("count");
+  const counted = () => root.querySelectorAll("[data-hi-count]").filter(r => !r.hidden);
+  check("盤點列出未封存的實存批次，過期批仍可盤點", () => counted().length === 4 && root.html.includes("已過期") && !root.html.includes("L-4"));
+  input("hiCountSearch","l-2");
+  check("盤點依批號搜尋，開啟沿用原有調整表單", () => {
+    if (counted().length !== 1 || !counted()[0].dataset.hiCount.includes("l-2")) return false;
+    const oldForm = adjustment;
+    choose("adjust",daily.lots[2].id);
+    return oldForm !== adjustment && !!adjustment[2].click;
+  });
+  input("hiCountSearch","missing");
+  check("查無批次可回復，盤點與採購瀏覽零寫入", () => {
+    if (counted().length || get("hiCountEmpty").hidden) return false;
+    input("hiCountSearch","");
+    return counted().length === 4 && get("hiCountEmpty").hidden && raw === dailyRaw && writes === previousWrites;
+  });
+  tab("data");
+  check("進階數據保留庫存價值與近期用量", () => root.html.includes("庫存價值") && root.html.includes("近 30 天用量"));
 }
 module.exports = run;
 if (require.main === module) run(name => fs.readFileSync(path.join(__dirname, "../js", name), "utf8"), (name, test) => { assert.ok(test(), name); console.log("PASS", name); });
