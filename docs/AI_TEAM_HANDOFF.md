@@ -61,7 +61,7 @@
 
 - 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型與存檔層(`claude/c11-r4-prototype-20261224`)已於同日併入 main;index.html 沒有載入衛教畫面,也沒有畫面會寫那四欄。
 - 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。頁面就是正式的 `index.html`。
-- 等 C8 落地才做:結帳視窗英文化(C8 正在改 `app.js` 同一段)。
+- C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
 ## 2026-12-24 Codex｜P11 入診考學習預覽

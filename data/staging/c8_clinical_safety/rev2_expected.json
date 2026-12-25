@@ -1,0 +1,334 @@
+{
+ "shas": {
+  "before": "cc267d8ec1c3c3a4749cc083e5c00e85cd80a7f7",
+  "main": "fb32753bf17eac6f83317e512f225d8d0d5edf9a",
+  "contract": "e44ba1cbeef43ed63b6829f3b2d7d8080bc45e04"
+ },
+ "checks": {
+  "total": 234,
+  "fail": []
+ },
+ "corpus": {
+  "before": {
+   "cases": 147,
+   "false_negative": 40,
+   "false_positive": 19,
+   "incorrect_active": 84,
+   "graded_too_low": 0,
+   "review_required": 0
+  },
+  "main": {
+   "cases": 147,
+   "false_negative": 51,
+   "false_positive": 9,
+   "incorrect_active": 63,
+   "graded_too_low": 0,
+   "review_required": 0
+  },
+  "rev1": {
+   "cases": 147,
+   "false_negative": 42,
+   "false_positive": 6,
+   "incorrect_active": 30,
+   "graded_too_low": 0,
+   "review_required": 39
+  },
+  "rev2": {
+   "cases": 147,
+   "false_negative": 0,
+   "false_positive": 0,
+   "incorrect_active": 0,
+   "graded_too_low": 0,
+   "review_required": 81
+  }
+ },
+ "heldout": [
+  {
+   "round": "round1",
+   "stats": {
+    "before": {
+     "cases": 77,
+     "false_negative": 12,
+     "false_positive": 14,
+     "incorrect_active": 39,
+     "graded_too_low": 0,
+     "review_required": 0
+    },
+    "main": {
+     "cases": 77,
+     "false_negative": 14,
+     "false_positive": 7,
+     "incorrect_active": 30,
+     "graded_too_low": 0,
+     "review_required": 0
+    },
+    "rev1": {
+     "cases": 77,
+     "false_negative": 13,
+     "false_positive": 6,
+     "incorrect_active": 10,
+     "graded_too_low": 0,
+     "review_required": 20
+    },
+    "rev2": {
+     "cases": 77,
+     "false_negative": 0,
+     "false_positive": 0,
+     "incorrect_active": 0,
+     "graded_too_low": 1,
+     "review_required": 32
+    }
+   },
+   "different": [
+    "warfarin, INR 2.5, no bleeding(anticoagulant) 應為 L1,實際 L2"
+   ]
+  },
+  {
+   "round": "round2",
+   "stats": {
+    "before": {
+     "cases": 64,
+     "false_negative": 11,
+     "false_positive": 8,
+     "incorrect_active": 44,
+     "graded_too_low": 0,
+     "review_required": 0
+    },
+    "main": {
+     "cases": 64,
+     "false_negative": 14,
+     "false_positive": 4,
+     "incorrect_active": 37,
+     "graded_too_low": 0,
+     "review_required": 0
+    },
+    "rev1": {
+     "cases": 64,
+     "false_negative": 12,
+     "false_positive": 3,
+     "incorrect_active": 15,
+     "graded_too_low": 0,
+     "review_required": 23
+    },
+    "rev2": {
+     "cases": 64,
+     "false_negative": 0,
+     "false_positive": 0,
+     "incorrect_active": 3,
+     "graded_too_low": 0,
+     "review_required": 40
+    }
+   },
+   "different": [
+    "father and patient both on warfarin(anticoagulant) 應為 L2,實際 L1",
+    "下個月要開始吃抗凝血藥(anticoagulant) 應為 L2,實際 L1",
+    "{\"agentExposures\":[{\"nameText\":\"warfarin (stopped?)\",\"status\":\"current\"}]}(anticoagulant) 應為 L2,實際 L1"
+   ]
+  }
+ ],
+ "coverage": {
+  "before": {
+   "english_names": "8/10",
+   "chinese_names": "0/10",
+   "brand_names": "4/9"
+  },
+  "main": {
+   "english_names": "8/10",
+   "chinese_names": "0/10",
+   "brand_names": "4/9"
+  },
+  "rev1": {
+   "english_names": "8/10",
+   "chinese_names": "0/10",
+   "brand_names": "4/9"
+  },
+  "rev2": {
+   "english_names": "10/10",
+   "chinese_names": "10/10",
+   "brand_names": "9/9"
+  }
+ },
+ "preshift": {
+  "main": {
+   "current_meds_text": "12/29",
+   "ledger_typed_name": "0/29",
+   "other_terms_text": "3/8",
+   "ledger_with_card": "10/10"
+  },
+  "rev2": {
+   "current_meds_text": "29/29",
+   "ledger_typed_name": "29/29",
+   "other_terms_text": "8/8",
+   "ledger_with_card": "10/10"
+  }
+ },
+ "paper": [
+  {
+   "case": "用藥帳 warfarin 使用中",
+   "doctor": "active",
+   "main": "沒列/不印",
+   "rev2": "列出已勾/會印"
+  },
+  {
+   "case": "用藥帳 aspirin 需要時用",
+   "doctor": "active",
+   "main": "沒列/不印",
+   "rev2": "列出已勾/會印"
+  },
+  {
+   "case": "用藥帳 warfarin 已停",
+   "doctor": "review",
+   "main": "沒列/不印",
+   "rev2": "列出未勾/不印"
+  },
+  {
+   "case": "用藥帳 warfarin 狀態不明",
+   "doctor": "review",
+   "main": "沒列/不印",
+   "rev2": "列出未勾/不印"
+  },
+  {
+   "case": "旗標寫沒有、用藥帳使用中",
+   "doctor": "conflict",
+   "main": "沒列/不印",
+   "rev2": "列出已勾/會印"
+  },
+  {
+   "case": "旗標 on warfarin",
+   "doctor": "active",
+   "main": "列出已勾/會印",
+   "rev2": "列出已勾/會印"
+  },
+  {
+   "case": "旗標 not taking warfarin as prescribed",
+   "doctor": "review",
+   "main": "沒列/不印",
+   "rev2": "列出已勾/會印"
+  },
+  {
+   "case": "旗標 no warfarin",
+   "doctor": "cleared",
+   "main": "沒列/不印",
+   "rev2": "沒列/不印"
+  },
+  {
+   "case": "只有 aspirin 過敏",
+   "doctor": "allergy",
+   "main": "沒列/不印",
+   "rev2": "沒列/不印"
+  },
+  {
+   "case": "病人的媽媽吃 warfarin",
+   "doctor": "cleared",
+   "main": "列出已勾/會印",
+   "rev2": "沒列/不印"
+  },
+  {
+   "case": "化療中",
+   "doctor": "active",
+   "main": "列出未勾/不印",
+   "rev2": "列出未勾/不印"
+  },
+  {
+   "case": "化療狀態不明",
+   "doctor": "review",
+   "main": "列出未勾/不印",
+   "rev2": "列出未勾/不印"
+  },
+  {
+   "case": "no longer on chemo",
+   "doctor": "review",
+   "main": "列出未勾/不印",
+   "rev2": "沒列/不印"
+  },
+  {
+   "case": "尚未化療",
+   "doctor": "review",
+   "main": "沒列/不印",
+   "rev2": "沒列/不印"
+  },
+  {
+   "case": "pain radiating to left leg",
+   "doctor": "cleared",
+   "main": "列出未勾/不印",
+   "rev2": "沒列/不印"
+  }
+ ],
+ "original_181": {
+  "before": {
+   "pass": 72,
+   "fail": 109
+  },
+  "c7": {
+   "pass": 77,
+   "fail": 104
+  },
+  "rev1": {
+   "pass": 180,
+   "fail": 1
+  },
+  "rev2": {
+   "pass": 174,
+   "fail": 7
+  }
+ },
+ "c7_suite": "168 passed, 1 failed",
+ "recount": {
+  "before": 5,
+  "c7": 38,
+  "rev1": 0,
+  "rev2_outside_contract": 0,
+  "c7_fixed": [
+   "token 對齊/SOAP 提示字 safety.anticoagulant_use → 抗凝血提醒真的出現",
+   "token 對齊/SOAP 提示字 safety.possible_pregnancy 對得上標準 token",
+   "token 對齊/SOAP 提示字 safety.anticoagulant_use 對得上標準 token",
+   "token 對齊/病例表單只切分號:兩個 token 用逗號寫在一條,兩個都要認得"
+  ],
+  "c7_kept": [
+   "token 對齊/自創 token safety.no_anticoagulant 不能解除同一條的抗凝血提醒"
+  ],
+  "c7_added": [
+   "過去與已結束/not on warfarin anymore",
+   "懷疑、不知道、沒問/無懷孕評估",
+   "懷疑、不知道、沒問/沒有糖尿病資料",
+   "懷疑、不知道、沒問/no bleeding risk assessment",
+   "雙重否定/沒有否認懷孕",
+   "雙重否定/不否認服用抗凝血劑",
+   "雙重否定/並非沒有懷孕",
+   "雙重否定/never denied pregnancy",
+   "雙重否定/not without bleeding tendency",
+   "看起來像沒有、其實不是/not taking warfarin as prescribed",
+   "看起來像沒有、其實不是/not taking aspirin regularly",
+   "看起來像沒有、其實不是/no aspirin for 3 days",
+   "看起來像沒有、其實不是/not taking warfarin, held for surgery",
+   "看起來像沒有、其實不是/Allergies: no - on warfarin",
+   "看起來像沒有、其實不是/無病史目前服用抗凝血劑",
+   "看起來像沒有、其實不是/尚未化療",
+   "看起來像沒有、其實不是/not pregnant, hCG positive",
+   "看起來像沒有、其實不是/no bleeding",
+   "看起來像沒有、其實不是/無懷孕史",
+   "過敏與用藥/aspirin allergy but takes it daily",
+   "過敏與用藥/aspirin allergy (mild), still taking it",
+   "過敏與用藥/no aspirin allergy",
+   "過敏與用藥/無 aspirin 過敏",
+   "保留句/備孕中,目前未懷孕",
+   "保留句/無抗凝血劑使用禁忌",
+   "保留句/否認懷孕可能",
+   "保留句/病人沒有說有沒有懷孕",
+   "保留句/she is not pregnant, right?",
+   "保留句/not pregnant (LMP 12/1)",
+   "保留句/no aspirin sensitivity",
+   "看不懂就不准安靜/「沒有」+「as of last visit」",
+   "看不懂就不准安靜/「沒有」+「per husband」",
+   "看不懂就不准安靜/「沒有」+「(see note)」",
+   "看不懂就不准安靜/「沒有」+「,其他見上次紀錄」",
+   "看不懂就不准安靜/「沒有」+「這週」",
+   "看不懂就不准安靜/「沒有」+「— xyz」",
+   "token 對齊/病例層的「not pregnant」不能一直算數(契約 §4 第 3 點)"
+  ],
+  "rev2_fixes_of_added": 36,
+  "rev2_moved_to_doctor_prompt": [
+   "看起來像沒有、其實不是/尚未化療"
+  ]
+ }
+}
