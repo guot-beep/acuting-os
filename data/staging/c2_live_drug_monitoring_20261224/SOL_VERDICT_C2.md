@@ -429,3 +429,37 @@ P0:NO：1
 特別要求： H16 新發現的黑框警語分類及阿斯匹靈併用限制問題，亦應同步檢查該卡其他欄位。
 
 Production Authorization = NOT_GRANTED
+
+## 補問三（J1–J14、K1、K2，同一對話，2026-12-25）
+
+J1｜APPROVE｜英文忠實對應中文，INR 監測頻率、交互作用及出血監測方向正確。
+
+J2｜APPROVE｜正確區分抗血小板治療與 INR 監測，且未將術前停藥寫成一律執行的指示。
+
+J3｜APPROVE｜英文完整對應血紅素監測、末次服藥時間及非瓣膜性心房顫動減量條件，無醫學錯誤。
+
+J4｜APPROVE｜膠囊應完整吞服及定期評估腎功能的描述正確。
+
+J5｜APPROVE｜正確說明 INR 不適用於常規抗血小板療效監測，術前停藥交由醫療團隊決定。
+
+J6｜APPROVE｜血小板計數監測及選擇性 anti-Xa 檢測的描述正確，未將 anti-Xa 列為常規必驗項目。
+
+J7｜APPROVE｜阿斯匹靈交互作用、避免自行停藥及長期安全監測均正確。
+
+J8｜APPROVE｜長期血液及肝功能監測採條件式表述，血壓監測時機亦正確。
+
+J9｜APPROVE｜心血管黑框警語、磺胺類過敏禁忌及 CYP2C9 低代謝者的用藥注意事項符合美國仿單。
+
+J10｜APPROVE｜呼吸抑制監測涵蓋整個療程，並正確強調起始與增量後的風險。
+
+J11｜APPROVE｜正確區分所有患者的自殺風險監測與特定年齡族群的黑框警語，低血鈉風險描述亦正確。
+
+J12｜REVISE｜仿單所述與其他 NSAIDs 比較的結果來自一項開放標籤對照研究，不宜將英文寫成複數研究。 ｜EN: In an open-label controlled study, liver transaminase elevations were observed more frequently with diclofenac than with other NSAIDs. Monitor blood pressure at initiation and throughout treatment, and assess renal function according to individual risk and clinical need, especially in patients with renal impairment, heart failure, dehydration, or hypovolemia. For when to check liver transaminases, see Monitoring requirements.
+
+J13｜APPROVE｜24 小時總劑量、複方藥物重複成分及疑似過量即使無症狀也須立即就醫的描述正確。
+
+J14｜APPROVE｜不明原因肌肉症狀的立即回報及 CK 評估符合肌病與橫紋肌溶解症的安全監測方向。
+
+K1｜REVISE｜同意移除黑框警語標記，但現行仿單亦支持將療效下降改為可能性表述，並明列建議維持劑量。 ｜ZH: 與阿斯匹靈併用時，建議阿斯匹靈每日維持劑量為 75–100 mg；超過 100 mg/day 可能降低 ticagrelor 的臨床療效，應避免使用。｜EN: When coadministered with aspirin, the recommended aspirin maintenance dose is 75–100 mg daily. Maintenance doses above 100 mg/day may reduce the clinical effectiveness of ticagrelor and should be avoided.
+
+K2｜REVISE｜刪除以極端體重本身作為 anti-Xa 檢測適應條件的舊句，不排除其他臨床適應情況，並依仿單 §8.9 補充肥胖患者警語。 ｜ZH: 肥胖患者的血栓栓塞風險較高；對於 BMI 超過 30 kg/m² 的患者，enoxaparin 預防性劑量的安全性與有效性尚未充分確立，且劑量調整尚無共識，應密切觀察血栓栓塞的徵象與症狀。｜EN: Patients with obesity are at increased risk of thromboembolism. In patients with a BMI above 30 kg/m², the safety and efficacy of prophylactic enoxaparin doses remain incompletely established, and there is no consensus on dose adjustment. Monitor closely for signs and symptoms of thromboembolism.
