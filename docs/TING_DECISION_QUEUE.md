@@ -6,7 +6,6 @@
 
 | # | 問題 | 影響 | 建議 | 替代 | 臨床安全 | 擋住什麼 |
 |---|---|---|---|---|---|---|
-| T9 | **apixaban、rivaroxaban 兩張藥卡拿掉逆轉劑 andexanet alfa 的建議?**(分支 `claude/andexanet-withdrawn-20261224`) | 線上兩張卡現在寫危及生命的出血「可考慮 andexanet alfa」。[FDA 2025-12-18](https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/update-safety-andexxa) 認為風險大於效益,2025-12-22 後不在美國販售;現行 rivaroxaban 標籤寫「沒有專用逆轉劑可用」 | 核准:改成現行標籤與 FDA 通告的說法(中英各一句,改 4 句) | 先送 SOL | **是** | 這兩份標籤留在重查佇列 |
 | T10 | carbamazepine 藥卡補固定型藥疹(FDE)與全身大皰型(GBFDE)? | 2026-11-23 的新標籤在警告與不良反應新增;卡上還沒有 | 送 SOL 定寫法 | — | **是** | 這份標籤留在重查佇列 |
 | T3 | 給我學校 Clinic Entry Exam 的官方範圍檔 | 現在 17 類是依課件整理,沒有配分 | 有檔就放進 `curriculum/` | 沒有就照課件分類用,畫面標明非官方 | 否 | 不擋 Codex 開工 |
 | T4 | 考綱對照 300 列(`data/exams/board_topic_map.json`)要不要顯示? | 核准才會出現在讀書頁 | 顯示,並標「AI 主題對照,非考綱點名」 | 抽 30 列看過再決定 | 否 | 讀書頁的主題篩選 |
