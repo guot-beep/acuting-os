@@ -83,5 +83,289 @@
     "Step 3 (SOL + Clinical Safety): Perform medical content review of the 15 EN+zh-Hant edu.* modules (51a96b57) and P23 Mode A PHI-free illustration prompts.",
     "Step 4 (Claude): Upon first approved content batch, register patient_education in SAFETY_COLLECTIONS and land approved modules with review_status=\"approved\" and review_due_at.",
     "Step 5 (Ting): Separate release gate for Production Authorization (patient-facing rollout) and Mode B toggle."
-  ]
+  ],
+  "dispatch13_clinical_quality_audit_20261224": {
+    "d41_architecture_note": "D41 architecture already approved by Ting (85b2e338); no re-submission of D41 architecture requested.",
+    "c9_ownership_respected": "sym.myalgia and cond.rhabdomyolysis remain exclusively owned by Claude C9; not rebuilt here.",
+    "all_21_r4_pmids_verified_live_epmc": true,
+    "all_3_p23_post_acupuncture_pmids_verified_live_epmc": true,
+    "r4_modules_15_clinical_fixes_count": 16,
+    "r4_modules_15_clinical_fixes": [
+      {
+        "module_id": "edu.dysmenorrhea",
+        "field": "actions[lower_abdomen_heat].requires",
+        "change": "Added safety.pregnancy gate so lower-abdomen heat is blocked when pregnancy is present or unknown (ectopic/obstetric safety)."
+      },
+      {
+        "module_id": "edu.heavy_menstrual_bleeding",
+        "field": "actions[edu.heavy_menstrual_bleeding.bleeding_log].requires",
+        "change": "Added safety.pregnancy gate so routine HMB self-care is blocked when pregnancy is present or unknown."
+      },
+      {
+        "module_id": "edu.heavy_menstrual_bleeding",
+        "field": "actions[edu.heavy_menstrual_bleeding.hydration_rest].requires",
+        "change": "Added safety.pregnancy gate so routine HMB self-care is blocked when pregnancy is present or unknown."
+      },
+      {
+        "module_id": "edu.heavy_menstrual_bleeding",
+        "field": "actions[hydration_rest].instruction",
+        "change": "Added bilateral fluid-restriction safety caveat."
+      },
+      {
+        "module_id": "edu.heavy_menstrual_bleeding",
+        "field": "contraindications[0]",
+        "change": "Standardized Taiwan Traditional Chinese (阿斯匹靈) and added explicit prescribed anticoagulant/antiplatelet non-discontinuation & urgent-contact warning in EN+ZH."
+      },
+      {
+        "module_id": "edu.stress_anxiety",
+        "field": "actions[aerobic_walk].requires",
+        "change": "Added functional.fallRisk gate consistent with low_back_pain and sciatica walking actions."
+      },
+      {
+        "module_id": "edu.post_exercise_soreness",
+        "field": "actions[hydration].instruction",
+        "change": "Added bilateral fluid-restriction caveat for HF/CKD safety."
+      },
+      {
+        "module_id": "edu.post_exercise_soreness",
+        "field": "defined_red_flags[0].text_en",
+        "change": "Aligned EN main clause with ZH (\"to rule out rhabdomyolysis\")."
+      },
+      {
+        "module_id": "edu.fatigue",
+        "field": "actions[sleep_hydration].instruction",
+        "change": "Added bilateral fluid-restriction caveat."
+      },
+      {
+        "module_id": "edu.fatigue",
+        "field": "stop_conditions[0].text_en",
+        "change": "Aligned EN with ZH (\"and notify your clinician\")."
+      },
+      {
+        "module_id": "edu.low_back_pain",
+        "field": "actions[stay_active_walk].instruction_en",
+        "change": "Aligned EN with ZH frequency (\"several short 10-minute flat walks daily\")."
+      },
+      {
+        "module_id": "edu.stress_anxiety",
+        "field": "defined_red_flags[0].text_zh",
+        "change": "Rendered 911 and 988 in digits for immediate crisis readability matching EN."
+      },
+      {
+        "module_id": "edu.insomnia",
+        "field": "defined_red_flags[0]",
+        "change": "Aligned EN+ZH emergency & 988 crisis hotline parity."
+      },
+      {
+        "module_id": "edu.constipation",
+        "field": "defined_red_flags[1].text_zh",
+        "change": "Removed unstated \"大量\" modifier to match EN (\"bright red rectal bleeding with dizziness\")."
+      },
+      {
+        "module_id": "edu.neck_shoulder_pain",
+        "field": "stop_conditions[0].text_en",
+        "change": "Aligned EN with ZH (\"and contact your clinic\")."
+      },
+      {
+        "module_id": "edu.headache_migraine",
+        "field": "stop_conditions[0].text_en",
+        "change": "Aligned EN with ZH (\"and seek medical care\")."
+      }
+    ],
+    "fictional_patient_stress_tests_passed": "8/8",
+    "fictional_patient_stress_tests": [
+      {
+        "case_id": "F1_anticoagulant_post_acupuncture",
+        "fictional_profile": "Fictional adult on warfarin (safety.anticoagulant=known_present) receiving post-acupuncture education",
+        "expected": "site_hygiene_rest gated/blocked until clinician confirms bleeding precaution; Mode A prompt contains 0 PHI",
+        "result": {
+          "action_id": "edu.post_acupuncture_home_care.site_hygiene_rest",
+          "requires": [
+            "safety.anticoagulant",
+            "safety.antiplatelet",
+            "safety.bleeding_tendency",
+            "safety.immunosuppressed"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "safety.anticoagulant:known_present(latest_recorded)"
+          ]
+        },
+        "phi_injection_test": {
+          "ok": false,
+          "reasons": [
+            "UNEXPECTED_INPUT:patientName"
+          ]
+        }
+      },
+      {
+        "case_id": "F2_pregnancy_unknown_dysmenorrhea_and_hmb",
+        "fictional_profile": "Fictional reproductive-age patient with pelvic cramping & heavy bleeding; pregnancy NOT recorded (unknown)",
+        "expected": "Both edu.dysmenorrhea.lower_abdomen_heat and edu.heavy_menstrual_bleeding.bleeding_log MUST block on unknown safety.pregnancy (D41 Rule 3)",
+        "result_dysmenorrhea": {
+          "action_id": "edu.dysmenorrhea.lower_abdomen_heat",
+          "requires": [
+            "functional.thermalSensation",
+            "safety.pregnancy"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "safety.pregnancy:unknown(never_recorded)"
+          ]
+        },
+        "result_hmb": {
+          "action_id": "edu.heavy_menstrual_bleeding.bleeding_log",
+          "requires": [
+            "safety.active_heavy_bleeding",
+            "safety.pregnancy"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "safety.pregnancy:unknown(never_recorded)"
+          ]
+        }
+      },
+      {
+        "case_id": "F3_pregnancy_present_unconfirmed_release_headache",
+        "fictional_profile": "Fictional pregnant patient (safety.pregnancy=known_present on 2026-12-01) with attempted unconfirmed release on 2026-12-24",
+        "expected": "edu.headache_migraine.gentle_acupressure remains BLOCKED because releasing known_present without confirmedBy+reason is rejected",
+        "result": {
+          "action_id": "edu.headache_migraine.gentle_acupressure",
+          "requires": [
+            "safety.pregnancy"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "safety.pregnancy:known_present(release_without_confirmation)"
+          ]
+        }
+      },
+      {
+        "case_id": "F4_diabetic_impaired_thermal_sensation_lbp_post_acu",
+        "fictional_profile": "Fictional diabetic patient with impaired thermal sensation (functional.thermalSensation=known_present, safety.diabetes=known_present)",
+        "expected": "Both edu.low_back_pain.superficial_heat and edu.post_acupuncture_home_care.thermal_site_check MUST block",
+        "result_lbp": {
+          "action_id": "edu.low_back_pain.superficial_heat",
+          "requires": [
+            "functional.thermalSensation"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "functional.thermalSensation:known_present(latest_recorded)"
+          ]
+        },
+        "result_post_acu": {
+          "action_id": "edu.post_acupuncture_home_care.thermal_site_check",
+          "requires": [
+            "functional.thermalSensation",
+            "safety.diabetes"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "functional.thermalSensation:known_present(latest_recorded)",
+            "safety.diabetes:known_present(latest_recorded)"
+          ]
+        }
+      },
+      {
+        "case_id": "F5_hormone_sensitive_cancer_history_menopause",
+        "fictional_profile": "Fictional patient with history of ER+ breast cancer (safety.hormone_sensitive_malignancy=history)",
+        "expected": "edu.menopause.trigger_awareness MUST block for oncology/botanical review",
+        "result": {
+          "action_id": "edu.menopause.trigger_awareness",
+          "requires": [
+            "safety.hormone_sensitive_malignancy"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "safety.hormone_sensitive_malignancy:history(latest_recorded)"
+          ]
+        }
+      },
+      {
+        "case_id": "F6_fall_risk_sciatica_and_anxiety_walking",
+        "fictional_profile": "Fictional older adult with documented fall risk (functional.fallRisk=known_present)",
+        "expected": "Both edu.sciatica.paced_walking and edu.stress_anxiety.aerobic_walk MUST block",
+        "result_sciatica": {
+          "action_id": "edu.sciatica.paced_walking",
+          "requires": [
+            "functional.fallRisk"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "functional.fallRisk:known_present(latest_recorded)"
+          ]
+        },
+        "result_anxiety": {
+          "action_id": "edu.stress_anxiety.aerobic_walk",
+          "requires": [
+            "functional.fallRisk"
+          ],
+          "blocked": true,
+          "blocking_reasons": [
+            "functional.fallRisk:known_present(latest_recorded)"
+          ]
+        }
+      },
+      {
+        "case_id": "F7_emergency_red_flag_and_external_image_never",
+        "fictional_profile": "Fictional crisis/HMB visit with active emergency red flag and unscreened red-flag check",
+        "expected": "Emergency & unscreened red flags close lifestyleAllowed; stress_anxiety & heavy_menstrual_bleeding reject external images (MODULE_EXTERNAL_IMAGE_NOT_ALLOWED); draft module rejected (MODULE_NOT_APPROVED)",
+        "emergency_gate": {
+          "tier": "emergency",
+          "lifestyleAllowed": false,
+          "manualConfirmationRequired": false,
+          "faults": []
+        },
+        "unscreened_gate": {
+          "tier": "none",
+          "lifestyleAllowed": false,
+          "manualConfirmationRequired": true,
+          "faults": [
+            "RED_FLAG_SCREEN_NOT_DONE"
+          ]
+        },
+        "stress_img_block": {
+          "ok": false,
+          "reasons": [
+            "MODULE_EXTERNAL_IMAGE_NOT_ALLOWED",
+            "SCENE_MISSING_OR_TOO_LONG"
+          ]
+        },
+        "hmb_img_block": {
+          "ok": false,
+          "reasons": [
+            "MODULE_EXTERNAL_IMAGE_NOT_ALLOWED",
+            "SCENE_MISSING_OR_TOO_LONG"
+          ]
+        },
+        "draft_img_block": {
+          "ok": false,
+          "reasons": [
+            "MODULE_NOT_APPROVED",
+            "MODULE_REVIEW_EXPIRED_OR_UNDATED"
+          ]
+        },
+        "valid_mode_a_preview": {
+          "ok": true,
+          "prompt": "Flat health-education illustration, 9:16, plain off-white background. Person sitting upright at a desk with neutral neck alignment and relaxed shoulders No text, letters, numbers, logos, needles or medicine containers."
+        }
+      },
+      {
+        "case_id": "F8_unreviewed_extended_locales_no_english_fallback",
+        "fictional_profile": "Fictional patient requesting ko / ja / ru / zh-Hans / es / vi handouts before clinical translation review",
+        "expected": "All 6 extended locales MUST fail with TRANSLATION_MISSING; en and zh-Hant succeed only when approved",
+        "results": {
+          "en": "OK",
+          "zh-Hant": "OK",
+          "zh-Hans": "TRANSLATION_MISSING",
+          "ko": "TRANSLATION_MISSING",
+          "ru": "TRANSLATION_MISSING",
+          "ja": "TRANSLATION_MISSING",
+          "es": "TRANSLATION_MISSING",
+          "vi": "TRANSLATION_MISSING"
+        }
+      }
+    ]
+  }
 }

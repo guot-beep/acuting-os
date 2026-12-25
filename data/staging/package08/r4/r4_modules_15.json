@@ -95,7 +95,7 @@
       ],
       "stop_conditions": [
         {
-          "text_en": "Stop immediately if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness.",
+          "text_en": "Stop immediately and contact your clinic if movement causes sharp radiating pain, dizziness, visual changes, or arm numbness.",
           "text_zh": "若活動時出現銳痛放射、頭暈、視力改變或手臂麻木，請立即停止並聯繫診所。"
         }
       ],
@@ -312,7 +312,7 @@
           "requires": [
             "functional.fallRisk"
           ],
-          "instruction_en": "Stay gently active with short 10-minute flat walks as tolerated rather than prolonged bed rest.",
+          "instruction_en": "Stay gently active with several short 10-minute flat walks daily as tolerated rather than prolonged bed rest.",
           "instruction_zh": "在可耐受範圍內保持溫和活動，每天進行數次十分鐘平地散步，避免長時間臥床。"
         },
         {
@@ -539,7 +539,7 @@
       ],
       "stop_conditions": [
         {
-          "text_en": "Stop self-care immediately if headache worsens rapidly or any neurological or visual symptom appears.",
+          "text_en": "Stop self-care immediately and seek medical care if headache worsens rapidly or any neurological or visual symptom appears.",
           "text_zh": "若頭痛迅速加劇或出現任何神經或視力異常症狀，請立即停止居家處置並就醫。"
         }
       ],
@@ -602,8 +602,8 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
-          "text_zh": "若出現自傷或自殺念頭、嚴重意識混亂，或服用處方安眠藥後發生危險夢遊行為，請立即求助急診或危機專線。"
+          "text_en": "Seek emergency care immediately or contact a crisis hotline (call or text 988 in the US) for thoughts of self-harm or suicide, severe confusion, or dangerous sleepwalking episodes with prescription sleep medicines.",
+          "text_zh": "若出現自傷或自殺念頭、嚴重意識混亂，或服用處方安眠藥後發生危險夢遊行為，請立即求助急診或危機專線（美國可撥打或傳訊 988）。"
         },
         {
           "tier": "same_day",
@@ -678,7 +678,9 @@
           "source_ids": [
             "pmid_37338866"
           ],
-          "requires": [],
+          "requires": [
+            "functional.fallRisk"
+          ],
           "instruction_en": "Schedule a 20-minute moderate outdoor walk most days of the week to support mood and autonomic balance.",
           "instruction_zh": "每週多數日子安排二十分鐘中等強度戶外散步，幫助穩定情緒與自律神經。"
         }
@@ -687,7 +689,7 @@
         {
           "tier": "emergency",
           "text_en": "Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-          "text_zh": "若處於立即人身危險、自傷或伴隨胸痛呼吸困難，請立刻撥打急救電話或前往急診；心理危機支援請聯繫當地心理危機專線（美國可撥打或傳訊九八八）。"
+          "text_zh": "若處於立即人身危險、自傷或伴隨胸痛與呼吸困難，請立刻撥打 911 急救電話或前往急診；心理危機支援請聯繫當地心理危機專線（美國可撥打或傳訊 988）。"
         },
         {
           "tier": "same_day",
@@ -868,7 +870,7 @@
         {
           "tier": "same_day",
           "text_en": "Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-          "text_zh": "若出現大量鮮血便伴隨頭暈，或突發完全無法排便合併明顯腹脹，請於當日就醫評估。"
+          "text_zh": "若出現鮮血便伴隨頭暈，或突發完全無法排便合併明顯腹脹，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -928,7 +930,8 @@
             "pmid_30654775"
           ],
           "requires": [
-            "functional.thermalSensation"
+            "functional.thermalSensation",
+            "safety.pregnancy"
           ],
           "target_site": "lower_abdomen",
           "instruction_en": "Apply a cloth-wrapped warm heating pad to the lower abdomen for 15 to 20 minutes to ease menstrual cramping if skin sensation is intact.",
@@ -1021,7 +1024,8 @@
             "medlineplus_vb"
           ],
           "requires": [
-            "safety.active_heavy_bleeding"
+            "safety.active_heavy_bleeding",
+            "safety.pregnancy"
           ],
           "instruction_en": "Track pad or tampon saturation frequency, clot size, and total bleeding days to share with your gynecologist or primary clinician.",
           "instruction_zh": "記錄衛生棉或棉條更換頻率、血塊大小與出血總天數，回診時提供婦科或主治醫師評估。"
@@ -1035,10 +1039,11 @@
             "medlineplus_vb"
           ],
           "requires": [
-            "safety.active_heavy_bleeding"
+            "safety.active_heavy_bleeding",
+            "safety.pregnancy"
           ],
-          "instruction_en": "Prioritize gentle rest and steady oral hydration during heavy flow days while awaiting medical evaluation.",
-          "instruction_zh": "在等待醫療評估期間，於經量較多日適度休息並穩定補充水分。"
+          "instruction_en": "Prioritize gentle rest and steady oral hydration (unless fluid-restricted by your clinician) during heavy flow days while awaiting medical evaluation.",
+          "instruction_zh": "在等待醫療評估期間，於經量較多日適度休息並穩定補充水分（若無醫囑限水）。"
         }
       ],
       "defined_red_flags": [
@@ -1060,8 +1065,8 @@
       ],
       "contraindications": [
         {
-          "text_en": "Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review.",
-          "text_zh": "月經大量出血期間，未經醫師評估切勿自行服用阿司匹林、抗凝血保健品或未經核對之中藥。"
+          "text_en": "Do not take aspirin, blood-thinning supplements, or unapproved herbal formulas during active heavy bleeding without clinician review; if taking prescribed anticoagulants or antiplatelets, do not stop them on your own—contact your prescribing clinician or seek urgent medical care immediately.",
+          "text_zh": "月經大量出血期間，未經醫師評估切勿自行服用阿斯匹靈、抗凝血保健品或未經核對之中藥；若正在服用處方抗凝血劑或抗血小板藥物，切勿自行停藥，請立即聯繫開藥醫師或盡速就醫。"
         }
       ],
       "stop_conditions": [
@@ -1204,8 +1209,8 @@
             "medlineplus_cfs"
           ],
           "requires": [],
-          "instruction_en": "Maintain consistent sleep and meal schedules and drink water steadily through the day.",
-          "instruction_zh": "維持規律的睡眠與進餐時間，並於日間穩定補充水分。"
+          "instruction_en": "Maintain consistent sleep and meal schedules and drink water steadily through the day unless fluid-restricted by your clinician.",
+          "instruction_zh": "維持規律的睡眠與進餐時間，若無醫囑限水，請於日間穩定補充水分。"
         }
       ],
       "defined_red_flags": [
@@ -1233,7 +1238,7 @@
       ],
       "stop_conditions": [
         {
-          "text_en": "Scale back activity immediately if symptoms worsen 24 to 48 hours after exertion.",
+          "text_en": "Scale back activity immediately and notify your clinician if symptoms worsen 24 to 48 hours after exertion.",
           "text_zh": "若活動後二十四至四十八小時內症狀明顯惡化，請立即下調活動量並告知醫師。"
         }
       ],
@@ -1284,14 +1289,14 @@
             "medlineplus_myalgia"
           ],
           "requires": [],
-          "instruction_en": "Rehydrate steadily after exercise and monitor symptoms; typical delayed-onset muscle soreness peaks at 48 to 72 hours and gradually improves. Note that normal urine color does not rule out rhabdomyolysis.",
-          "instruction_zh": "運動後穩定補充水分並留意身體症狀；一般延遲性肌肉痠痛通常於四十八至七十二小時達高峰後逐步緩解。請注意：尿液顏色正常並不能排除橫紋肌溶解症。"
+          "instruction_en": "Rehydrate steadily after exercise (unless fluid-restricted by your clinician) and monitor symptoms; typical delayed-onset muscle soreness peaks at 48 to 72 hours and gradually improves. Note that normal urine color does not rule out rhabdomyolysis.",
+          "instruction_zh": "運動後穩定補充水分（若無醫囑限水）並留意身體症狀；一般延遲性肌肉痠痛通常於四十八至七十二小時達高峰後逐步緩解。請注意：尿液顏色正常並不能排除橫紋肌溶解症。"
         }
       ],
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Call 911 or seek emergency care immediately for dark tea-colored or cola-colored urine, rapidly worsening muscle weakness, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise (note: normal urine color does not rule out rhabdomyolysis).",
+          "text_en": "Call 911 or seek emergency care immediately for dark tea-colored or cola-colored urine, rapidly worsening muscle weakness, severe worsening muscle swelling or hardness, inability to move a limb, or minimal urination after intense exercise to rule out rhabdomyolysis (note: normal urine color does not rule out rhabdomyolysis).",
           "text_zh": "若劇烈運動後出現深茶色或可樂色尿液、快速加重的肌肉無力、肌肉嚴重腫脹發硬、肢體無法活動或尿量銳減，請立即撥打 911 或前往急診排除橫紋肌溶解症（請注意：尿液顏色正常並不能排除橫紋肌溶解症）。"
         },
         {
