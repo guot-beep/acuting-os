@@ -1,0 +1,130 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21_batch2",
+  "batch": "r12_returned_recovery",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "a29837b0",
+  "scope": "Round 12 P21 recovery: repairs the 3 still-returned items (cond.genitourinary_syndrome_menopause EN/ZH with corrected RBGO journal name + scoped vaginal-estrogen PMB & endometrial PMB source; rf.uterine_fibroids.legacy03 with postmenopausal sarcoma suspicion + rapid-growth 2.6% non-equivalence caveat in non_whitelist_evidence) plus cond.gestational_diabetes EN/ZH (RF1/RF2 nausea/vomiting/polyuria preceding DKA in pregnancy; RF3/RF4 kept unverified). Zero resubmission of the 12 items already adopted in queue_lift_20261223/p21_returned_recovery.patch.json; 0 urgency downgrades; 0 provenance_status mutations.",
+  "items": [
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (standard exclusion of malignancy for postmenopausal bleeding/non-healing vulvar lesions)"
+      ],
+      "value": [
+        "Rev Bras Ginecol Obstet (RBGO Gynecology & Obstetrics, 2022, PMC9948134, PMID 35576939): Genitourinary Syndrome of Menopause — supports evaluating postmenopausal bleeding occurring during vaginal estrogen therapy (does not address unexplained discharge or cervical pathology)",
+        "J Midlife Health (2026, PMC13781181, PMID 43054967): Role of Transvaginal Ultrasound and Hysteroscopy in Postmenopausal Bleeding — supports RF1 endometrial malignancy risk in postmenopausal bleeding (10%-15% association)",
+        "established biomedical knowledge (RF1 unexplained discharge & cervical pathology exclusion, RF2 pyelonephritis, and RF3 vulvar ulcer biopsy not verified in the sources above) — flag for Ting to source-check"
+      ],
+      "reason": "Round 12 repair: corrected PMID 35576939 journal name to Rev Bras Ginecol Obstet (RBGO) and limited its scope strictly to postmenopausal bleeding during vaginal estrogen therapy; added PMC13781181 (PMID 43054967) specifically for endometrial malignancy evaluation in PMB; retained explicit unverified markers for unexplained discharge, cervical pathology, RF2, and RF3. Red-flag text and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35576939",
+          "locator": "PMC9948134 — Rev Bras Ginecol Obstet (2022), PMB during vaginal estrogen therapy"
+        },
+        {
+          "type": "pubmed",
+          "id": "43054967",
+          "locator": "PMC13781181 — J Midlife Health (2026), PMB warning symptom associated with endometrial malignancy in 10%-15%"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (standard exclusion of malignancy for postmenopausal bleeding/non-healing vulvar lesions)"
+      ],
+      "value": [
+        "Rev Bras Ginecol Obstet（RBGO 婦產科期刊，2022，PMC9948134，PMID 35576939）：更年期泌尿生殖症候群 — 僅支持使用陰道雌激素期間出現停經後出血須適當評估（未涵蓋不明原因分泌物或子宮頸病變）",
+        "J Midlife Health（2026，PMC13781181，PMID 43054967）：停經後出血之超音波與子宮鏡評估 — 支持第 1 條停經後出血為警訊且與子宮內膜惡性腫瘤相關（約 10%–15%）",
+        "established biomedical knowledge（第 1 條不明原因分泌物與子宮頸病變排除、第 2 條腎盂腎炎及第 3 條外陰潰瘍切片於上述來源未找到對應句）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：更正 PMID 35576939 期刊名為 RBGO（Rev Bras Ginecol Obstet）並嚴格限縮於原文所述之陰道雌激素期間停經後出血情境；另補 PMC13781181（PMID 43054967）支持停經後出血評估子宮內膜惡性病變；其餘未涵蓋項目保留未查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35576939",
+          "locator": "PMC9948134 — Rev Bras Ginecol Obstet (2022), PMB during vaginal estrogen therapy"
+        },
+        {
+          "type": "pubmed",
+          "id": "43054967",
+          "locator": "PMC13781181 — J Midlife Health (2026), PMB warning symptom associated with endometrial malignancy in 10%-15%"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.gestational_diabetes.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (DKA in pregnancy, coexisting preeclampsia symptoms, decreased fetal movement as standard obstetric red flags)"
+      ],
+      "value": [
+        "Clin Med Insights Endocrinol Diabetes (2025, PMC11733887, PMID 39822589): Diabetic Ketoacidosis in Pregnancy: A Systematic Review of the Reported Cases — supports RF1/RF2 nausea, vomiting, and osmotic symptoms (polyuria, polydipsia) preceding DKA in pregnancy",
+        "established biomedical knowledge (RF1 abdominal pain & altered mental status, RF2 severe dehydration triage, RF3 coexisting preeclampsia symptoms, and RF4 markedly decreased fetal movement not verified in full text of the source above) — flag for Ting to source-check"
+      ],
+      "reason": "Full-text JATS XML check (NCBI PMC11733887 / PMID 39822589, 2026-12-24): supports nausea, vomiting, and osmotic polyuria/polydipsia preceding DKA in pregnancy; all remaining clauses (abdominal pain, altered mental status, RF3 preeclampsia, RF4 decreased fetal movement) explicitly retained with unverified marker. Red-flag text and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39822589",
+          "locator": "PMC11733887 — Clin Med Insights Endocrinol Diabetes (2025), DKA in Pregnancy Systematic Review"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.gestational_diabetes.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (DKA in pregnancy, coexisting preeclampsia symptoms, decreased fetal movement as standard obstetric red flags)"
+      ],
+      "value": [
+        "Clin Med Insights Endocrinol Diabetes（2025，PMC11733887，PMID 39822589）：妊娠期糖尿病酮酸中毒個案系統性回顧 — 支持第 1、2 條噁心、嘔吐及多尿／口渴等滲透性症狀為妊娠期酮酸中毒前驅表現",
+        "established biomedical knowledge（第 1 條腹痛與意識改變、第 2 條嚴重脫水、第 3 條子癇前症警訊及第 4 條胎動減少於上述文獻全文未找到對應句）— 請 Ting 覆核來源"
+      ],
+      "reason": "全文 JATS XML 核對（PMC11733887 / PMID 39822589）：支持噁心、嘔吐與多尿前驅症狀；未涵蓋子句及第 3、4 條保留未查證標記，不降級急迫性。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39822589",
+          "locator": "PMC11733887 — Clin Med Insights Endocrinol Diabetes (2025), DKA in Pregnancy Systematic Review"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.rf.uterine_fibroids.legacy03.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.uterine_fibroids.legacy03",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41694185/",
+          "source_org": "PubMed / PMC (Non-Whitelist Clinical Review)",
+          "page_title": "Preoperative differential diagnosis – uterine sarcoma or myoma? (Prz Menopauzalny, PMC12895550)",
+          "section": "Clinical Evaluation & Differential Diagnosis",
+          "quote_en": "Therefore, uterine enlargement in postmenopausal women should raise suspicion for uterine sarcoma. Moreover, the fast-growing uterus is not commonly observed in leiomyosarcoma; only 15 (2.6%) of 580 women with sarcoma presented rapid growth of the uterus.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Round 12 repair (PMC12895550 / PMID 41694185 full-text JATS XML): directly supports postmenopausal uterine enlargement raising suspicion for uterine sarcoma while explicitly preserving the evidence limitation that rapid growth does NOT equate to sarcoma (only 2.6% of 580 sarcoma cases presented with rapid uterine growth; inconsistent literature across premenopausal rapid growth). Staged strictly in non_whitelist_evidence per RF5; provenance_status unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41694185",
+          "locator": "PMC12895550 — Prz Menopauzalny (2025/2026), postmenopausal uterine enlargement & 2.6% rapid growth caveat"
+        }
+      ]
+    }
+  ]
+}

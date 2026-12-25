@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-  "base_main_sha": "8da872e0",
+  "base_main_sha": "a29837b0",
   "created_at": "2026-12-23",
   "cumulative_p21a_progress": {
     "initial_flagged_unverified_conditions": 111,
@@ -474,6 +474,29 @@
       "urgency_downgrades": 0,
       "unverified_markers_improperly_deleted": 0,
       "whitelist_evidence_field_touches": 0
+    }
+  },
+  "round12_recovery_20261224": {
+    "adopted_in_round12_not_resubmitted": "12 items (5 condition cards / 10 items + 2 rf.* items) adopted by Claude into data/staging/queue_lift_20261223/p21_returned_recovery.patch.json; superseded prior recovery files removed to prevent duplicate submission.",
+    "repaired_in_p21_r12_recovery_patch": {
+      "patch_file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+      "items": 5,
+      "details": [
+        "cond.genitourinary_syndrome_menopause (EN+ZH): fixed PMID 35576939 journal to Rev Bras Ginecol Obstet (RBGO), restricted scope strictly to PMB during vaginal estrogen therapy, added PMC13781181 (PMID 43054967) for endometrial malignancy PMB warning, kept discharge/cervical/RF2/RF3 unverified",
+        "rf.uterine_fibroids.legacy03 (non_whitelist_evidence): replaced with PMC12895550 (PMID 41694185) supporting postmenopausal enlargement raising sarcoma suspicion while explicitly noting rapid growth is NOT equivalent to sarcoma (2.6% of 580 sarcomas)",
+        "cond.gestational_diabetes (EN+ZH): added PMC11733887 (PMID 39822589) supporting nausea/vomiting/polyuria preceding DKA in pregnancy; kept altered mental status, RF3 preeclampsia, and RF4 decreased fetal movement unverified"
+      ]
+    },
+    "remaining_gaps": {
+      "conditions_6_still_pending_society_cpg_fulltext": [
+        "cond.atrial_flutter",
+        "cond.anal_fistula",
+        "cond.vocal_cord_dysfunction",
+        "cond.melasma",
+        "cond.dyshidrotic_eczema",
+        "cond.excoriation_disorder"
+      ],
+      "rf_registry_28_honestly_held": "28 remaining non-superseded rf.* items (plus 3 already-sourced on main excluded) remain un-filled in non_whitelist_evidence to preserve unverified markers until full-claim society/gov CPGs are retrieved."
     }
   }
 }
