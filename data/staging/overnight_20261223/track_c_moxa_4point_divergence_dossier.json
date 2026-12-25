@@ -1,0 +1,218 @@
+{
+  "dossier_id": "track_c_moxibustion_4point_divergence_dossier",
+  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 4",
+  "mode": "REVIEW_ONLY / STAGING",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/overnight-consolidation-20261223",
+  "source_commit_base": "8a4a0146",
+  "generated_at": "2026-12-24",
+  "governance_rules": {
+    "preserve_sources_disagree": true,
+    "do_not_harmonize_into_single_conclusion": true,
+    "do_not_overwrite_canonical_online_03e1d73b": true,
+    "no_fabricated_textbook_pages": true,
+    "distinguish_primary_vs_secondary_relay": true
+  },
+  "points": [
+    {
+      "point_id": "SP1",
+      "name_zh": "隱白",
+      "name_en": "Yinbai (Hidden White)",
+      "canonical_online_status": "Sources disagree (online since 03e1d73b; do NOT overwrite)",
+      "layers": {
+        "1_bastyr_exam_standard": {
+          "ap_point_book": {
+            "source_type": "primary_local_curriculum",
+            "file": "curriculum/acupoints/AP Point Book (1).md (PDF p.95)",
+            "edition": "Bastyr University AP Point Book (local course edition)",
+            "page": "p.95",
+            "verbatim_quote": "classically not recommended to moxa (?!)"
+          },
+          "channel_handout": {
+            "source_type": "primary_local_curriculum",
+            "file": "4 SPLEEN CHANNEL OF FOOT TAI YIN.pdf",
+            "edition": "Bastyr University Channel Handout",
+            "page": "p.1",
+            "verbatim_quote": "SP-1* Yin Bai 隱白 Hidden White Association/Precautions Jing Well Point Wood Point Ghost Point Moxibustion Applicable"
+          },
+          "exam_note": "Internal Bastyr divergence: AP Point Book flags classical restriction (with authorial \"(?!)\"), while Channel Handout explicitly lists \"Moxibustion Applicable\". Neither specifies direct vs indirect moxa."
+        },
+        "2_cam_reference": {
+          "source_type": "unavailable",
+          "edition": "unavailable locally",
+          "page": "unavailable",
+          "verbatim_quote": null,
+          "note": "Primary print text of Chinese Acupuncture and Moxibustion (CAM) is not locally available; not relayed on Bastyr AP Point Book p.95. Do NOT infer or fabricate CAM wording."
+        },
+        "3_maciocia_reference": {
+          "source_type": "unavailable",
+          "edition": "unavailable locally",
+          "page": "unavailable",
+          "verbatim_quote": null,
+          "note": "Primary print text of Maciocia Foundations/Practice is not locally available; not relayed on Bastyr AP Point Book p.95. Do NOT infer or fabricate Maciocia wording."
+        },
+        "4_clinical_safety_considerations": {
+          "anatomical_context": "Medial corner of great toe nail, 0.1 cun posterior to nail corner; very thin subcutaneous tissue and distal acral circulation.",
+          "moxa_method_distinction": "method_unspecified_in_source (local Bastyr sources do not distinguish direct scarring vs indirect warming moxa; do NOT assume classical restriction applies only to direct moxa).",
+          "practical_precautions": [
+            "High local burn/blister risk at distal toe tip if direct or excessive heat is applied.",
+            "Heightened thermal injury risk in patients with diabetic peripheral neuropathy, peripheral arterial disease, Raynaud phenomenon, or impaired distal sensation.",
+            "Keep canonical online \"Sources disagree\" tag intact pending SOL primary-textbook adjudication."
+          ]
+        }
+      },
+      "divergence_status": "Sources disagree — unresolved; awaiting SOL adjudication"
+    },
+    {
+      "point_id": "BL36",
+      "name_zh": "承扶",
+      "name_en": "Chengfu (Receive Support)",
+      "canonical_online_status": "Sources disagree (online since 03e1d73b; do NOT overwrite)",
+      "layers": {
+        "1_bastyr_exam_standard": {
+          "ap_point_book": {
+            "source_type": "primary_local_curriculum",
+            "file": "curriculum/acupoints/AP Point Book (1).md (PDF p.176)",
+            "edition": "Bastyr University AP Point Book (local course edition)",
+            "page": "p.176",
+            "verbatim_quote": "OTHER: influences the prostate and uterus / traditionally not recommended to moxa. CAM text says OK."
+          },
+          "channel_handout": {
+            "source_type": "primary_local_curriculum",
+            "file": "7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+            "edition": "Bastyr University Channel Handout",
+            "page": "p.6",
+            "verbatim_quote": "UB-36* Local Point Cheng2 Fu2 承扶 Moxibustion Applicable Support"
+          },
+          "exam_note": "AP Point Book explicitly records the source split (\"traditionally not recommended to moxa. CAM text says OK.\") while Channel Handout lists \"Moxibustion Applicable\"."
+        },
+        "2_cam_reference": {
+          "source_type": "secondary_relay_only",
+          "edition": "Primary CAM print edition unavailable locally; relayed via Bastyr AP Point Book p.176",
+          "page": "primary CAM page unavailable (relayed at AP Point Book p.176)",
+          "verbatim_quote": "CAM text says OK. [secondary relay in Bastyr AP Point Book p.176]",
+          "note": "Requires direct verification against primary CAM textbook page before treating as primary-verified."
+        },
+        "3_maciocia_reference": {
+          "source_type": "unavailable",
+          "edition": "unavailable locally",
+          "page": "unavailable",
+          "verbatim_quote": null,
+          "note": "Primary print text of Maciocia is not locally available and not cited on AP Point Book p.176."
+        },
+        "4_clinical_safety_considerations": {
+          "anatomical_context": "Middle of transverse gluteal fold overlying thick gluteal/hamstring musculature and the sciatic nerve trunk.",
+          "moxa_method_distinction": "method_unspecified_in_source (sources do not differentiate direct vs indirect moxibustion).",
+          "practical_precautions": [
+            "Skin-fold moisture/draping and sciatic-distribution sensory deficits can mask overheating during indirect moxibustion.",
+            "Direct/scarring moxa in a weight-bearing/sitting crease carries friction and secondary infection risk.",
+            "Preserve \"Sources disagree\" tag; do NOT harmonize into unrestricted \"applicable\" or absolute \"contraindicated\"."
+          ]
+        }
+      },
+      "divergence_status": "Sources disagree — unresolved; awaiting SOL adjudication"
+    },
+    {
+      "point_id": "BL37",
+      "name_zh": "殷門",
+      "name_en": "Yinmen (Door of Abundance)",
+      "canonical_online_status": "Sources disagree (online since 03e1d73b; do NOT overwrite)",
+      "layers": {
+        "1_bastyr_exam_standard": {
+          "ap_point_book": {
+            "source_type": "primary_local_curriculum",
+            "file": "curriculum/acupoints/AP Point Book (1).md (PDF p.178)",
+            "edition": "Bastyr University AP Point Book (local course edition)",
+            "page": "p.178",
+            "verbatim_quote": "OTHER: Important sciatica point / Traditionally not recommended to moxa. CAM text says OK. / Maciocia: moxa for sciatica"
+          },
+          "channel_handout": {
+            "source_type": "primary_local_curriculum",
+            "file": "7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+            "edition": "Bastyr University Channel Handout",
+            "page": "p.6",
+            "verbatim_quote": "UB-37 Local Point Yin1 Men2 殷门 Moxibustion Applicable Gate of Abundance"
+          },
+          "exam_note": "Three-way explicit note on AP Point Book p.178: traditional non-recommendation vs CAM (\"says OK\") vs Maciocia (\"moxa for sciatica\"), while Channel Handout marks \"Moxibustion Applicable\"."
+        },
+        "2_cam_reference": {
+          "source_type": "secondary_relay_only",
+          "edition": "Primary CAM print edition unavailable locally; relayed via Bastyr AP Point Book p.178",
+          "page": "primary CAM page unavailable (relayed at AP Point Book p.178)",
+          "verbatim_quote": "CAM text says OK. [secondary relay in Bastyr AP Point Book p.178]",
+          "note": "Requires direct verification against primary CAM print page."
+        },
+        "3_maciocia_reference": {
+          "source_type": "secondary_relay_only",
+          "edition": "Primary Maciocia print edition unavailable locally; relayed via Bastyr AP Point Book p.178",
+          "page": "primary Maciocia page unavailable (relayed at AP Point Book p.178)",
+          "verbatim_quote": "Maciocia: moxa for sciatica [secondary relay in Bastyr AP Point Book p.178]",
+          "note": "Relays indication-specific clinical use (sciatica) rather than universal moxibustion endorsement; primary Maciocia edition/page unverified locally."
+        },
+        "4_clinical_safety_considerations": {
+          "anatomical_context": "Posterior midline of thigh, 6 cun below BL36, over thick hamstring muscles along sciatic nerve pathway.",
+          "moxa_method_distinction": "method_unspecified_in_source (neither direct nor indirect moxa is explicitly specified in the Bastyr p.178 note).",
+          "practical_precautions": [
+            "Crucial clinical paradox for sciatica patients: lumbosacral radiculopathy / sciatic neuropathy may impair posterior-thigh thermal sensation (S1/S2 dermatomes), raising burn risk if practitioner relies solely on patient heat reporting.",
+            "Preserve \"Sources disagree\" tag; do NOT collapse into unified \"safe\" or \"contraindicated\"."
+          ]
+        }
+      },
+      "divergence_status": "Sources disagree — unresolved; awaiting SOL adjudication"
+    },
+    {
+      "point_id": "BL43",
+      "name_zh": "膏肓",
+      "name_en": "Gaohuangshu (Vital's Hollow)",
+      "canonical_online_status": "Sources disagree (online since 03e1d73b; do NOT overwrite)",
+      "layers": {
+        "1_bastyr_exam_standard": {
+          "ap_point_book": {
+            "source_type": "primary_local_curriculum",
+            "file": "curriculum/acupoints/AP Point Book (1).md (PDF p.183)",
+            "edition": "Bastyr University AP Point Book (local course edition)",
+            "page": "p.183",
+            "verbatim_quote": "IMAGE: \"This point was said to treat diseases at this very deep level, especially when moxa'd.\" | OTHER: \"Traditionally not recommended to moxa. CAM text says OK.\""
+          },
+          "channel_handout": {
+            "source_type": "primary_local_curriculum",
+            "file": "7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+            "edition": "Bastyr University Channel Handout",
+            "page": "p.7",
+            "verbatim_quote": "UB-43* Gao Huang Shu 膏肓俞 Gao Huang Shu Association/Precautions Local Point Moxibustion Applicable"
+          },
+          "exam_note": "Notable intra-page tension on AP Point Book p.183: IMAGE praises deep-level disease treatment \"especially when moxa'd\", while OTHER simultaneously prints \"Traditionally not recommended to moxa. CAM text says OK.\" Channel Handout marks \"Moxibustion Applicable\"."
+        },
+        "2_cam_reference": {
+          "source_type": "secondary_relay_only",
+          "edition": "Primary CAM print edition unavailable locally; relayed via Bastyr AP Point Book p.183",
+          "page": "primary CAM page unavailable (relayed at AP Point Book p.183)",
+          "verbatim_quote": "CAM text says OK. [secondary relay in Bastyr AP Point Book p.183]",
+          "note": "Requires direct verification against primary CAM print page."
+        },
+        "3_maciocia_reference": {
+          "source_type": "unavailable",
+          "edition": "unavailable locally",
+          "page": "unavailable",
+          "verbatim_quote": null,
+          "note": "Primary print text of Maciocia is not locally available and not cited on AP Point Book p.183."
+        },
+        "4_clinical_safety_considerations": {
+          "anatomical_context": "Upper thoracic back, 3 cun lateral to lower border of T4 spinous process on medial scapular border, overlying thoracic cage/lung field.",
+          "moxa_method_distinction": "method_unspecified_in_source (local Bastyr text does not specify direct vs indirect moxa; note if warm-needle moxibustion is ever considered, needle angle/depth remains strictly governed by thoracic pneumothorax risk).",
+          "practical_precautions": [
+            "Standalone indirect moxa avoids needle pneumothorax risk, whereas warm-needle moxibustion carries BOTH upper-thoracic pneumothorax risk and falling-ash burn risk.",
+            "Direct/scarring moxa over upper thoracic back requires strict informed consent and wound hygiene.",
+            "Preserve \"Sources disagree\" tag; SOL to adjudicate how Bastyr exam note vs classical Gaohuangshu moxa tradition vs CAM should display in UI."
+          ]
+        }
+      },
+      "divergence_status": "Sources disagree — unresolved; awaiting SOL adjudication"
+    }
+  ],
+  "sol_questions_to_rule": [
+    "Confirm retaining online \"Sources disagree\" status on SP1, BL36, BL37, and BL43 rather than collapsing into a single permitted/prohibited label.",
+    "Confirm whether primary CAM and Maciocia print edition pages will be supplied by SOL/Ting or left marked secondary-relay / unavailable.",
+    "Decide UI display rule for dual exam-vs-clinical context (e.g., Bastyr exam flag vs CAM/Maciocia clinical note + burn/neuropathy/warm-needle precautions)."
+  ]
+}
