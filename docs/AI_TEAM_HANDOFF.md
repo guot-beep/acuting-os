@@ -178,6 +178,13 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 
 **同一輪另外核對了 Antigravity 夜間整理與 P22 重交稿**,結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十一輪」。**SOL／Ting 注意**:夜間整理的穴位矩陣把別穴的針法接到期門等穴上(寫成直刺,講義是斜刺),灸法矩陣漏掉 17 穴「不建議灸」的原文;兩份都不要拿來裁定。線上的卡沒有受影響。
 
+## 2026-12-24 Claude:審核佇列第十三輪與 SOL 直接送審
+
+- Ting 12/24 授權 Claude 直接把 C1–C5 交給 ChatGPT SOL,不再人工轉貼。送審包與裁定原文都放 `docs/research_packs/sol_batches_20261224/`。C4、C5 就是 SOL 已裁過的 P20 第一批 21 張,不重問,由 P20 複審涵蓋。
+- 佇列 44 包,待核准 3,843 → 3,864、退件 101 → 80。正式醫學資料 0 筆變動,網站不變。
+- **線上 65 張西藥的禁忌欄全部對過標籤禁忌節**:6 張少列標籤明列的禁忌(heparin 缺 HIT 病史、carvedilol 缺嚴重肝功能不全與過敏史、phenytoin 缺肝毒性病史與 delavirdine、carbamazepine 缺 nefazodone、propranolol 與 diltiazem 缺過敏),已補進 C3(Q7)送審。黑框沒有整個主題缺漏。
+- Antigravity 重交結果見 `docs/ANTIGRAVITY_HANDOFF.md`「第十三輪」。
+
 ## 2026-12-24 Claude:審核佇列第十二輪(P12 西藥、P21 與 R4 重交)
 
 - 佇列 44 包,待核准 3,831 → 3,843、退件 113 → 101。正式醫學資料 0 筆變動,網站不變。

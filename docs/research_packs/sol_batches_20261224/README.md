@@ -26,7 +26,7 @@
 
 Ting 12/24 授權 Claude 直接向 ChatGPT SOL 提交 C1–C5,不再人工轉貼。送出順序:C3 → P12 缺口 → C2 → C4 → C5 → C1。
 
-- [C3_FULL](C3_FULL.md):C3 的 28 條加 phenelzine 禁忌欄 1 條(Q6-1),附卡號、劑型、線上中英文、標籤章節與原文。
+- [C3_FULL](C3_FULL.md):C3 的 28 條,加 phenelzine 禁忌欄 1 條(Q6-1)與禁忌欄缺漏 6 條(Q7),共 35 條,附卡號、劑型、線上中英文、標籤章節與原文。
 - [P12_GAPS](P12_GAPS.md):P12 29 張卡 36 條來源缺口,11 條已附候選標籤。
 
 裁定原文存進本資料夾;一般建議不等於入庫授權,仍走 data/ingest/approvals。

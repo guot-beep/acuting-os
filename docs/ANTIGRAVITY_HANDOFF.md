@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十二輪,對照 main `e2380fce`,44 包,**退件 101 條**,待核准 3,843 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十三輪,對照 main `7d80efb3`,44 包,**退件 80 條**,待核准 3,864 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `867dca86`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `51a96b57`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -51,8 +51,8 @@
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
 | `package20` | `antigravity/p20-board-gap-cards-20261223` @ `00acc1cc` | **35 張都要改**:SOL 分兩批裁完(修正 29 · 退件 6 · 核准 0) | not_ready(見下方「Package 20 SOL 裁定」) |
-| `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 14** · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
-| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `67ce6eb3` | 待核准 156(Ting 148 · SOL/安全 156) · **退件 44** · 修正稿見第十、十二輪 | not_ready |
+| `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 10**(穴位 ST26–ST29、CV14、GV1) · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
+| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `e3b403dc` | 待核准 177(Ting 164 · SOL/安全 177) · **退件 27**(都是登記檔 `rf.*`) · 修正稿見第十、十二、十三輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
 
 ### 📋 P21、P22、P23、夜間整理 Track A–F — 補登派工(2026-12-23,**只限研究與 staging**)
@@ -71,6 +71,16 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十三輪:P21、灸法、P08 R4、西藥 28 條重交(2026-12-24 傍晚,Claude)
+
+| 稿 | 結果 |
+|---|---|
+| P21 退件重交 21 條(`e3b403dc`) | **全收**。8 張病症卡 16 條、登記檔 `rf.*` 5 條,併進 `data/staging/queue_lift_20261223/p21_returned_recovery.patch.json`。病症紅旗來源的退件清完;登記檔還退 27 條,另有穴位 10 條(ST26–ST29 孕期禁忌沒有頁碼,CV14、GV1 刺向矛盾) |
+| 夜間 Track C 灸法 10 穴(`8a4a0146`) | **收**。引文與頁碼對過 AP Point Book,10/10 都對 |
+| P08 R4 兩處用字(`51a96b57`) | **收** |
+| 西藥安全欄 28 條(`facb34ab`) | 已當 B 案跟 C3 一起送 SOL,**不要再重交**,等裁定。寫法提醒:卡片是給臨床讀者看的,不要寫「原卡誤引」「標籤未載明」這類內部說明 |
+| P20 35 張(`6c5ec154`) | 已收到,由原本的 P20 視窗核對後送 SOL 複審 |
 
 ### 🔁 第十二輪:P21、P08 R4、夜間整理重交,P12 黑框與禁忌(2026-12-24,Claude;逐條對過全文與標籤)
 
