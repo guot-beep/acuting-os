@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十四輪,對照 main `0e707697`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-25 第十五輪,對照 main `0674374a`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `51a96b57`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張已入庫(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `1cf9e82f`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `aa7a6105` | 研究文件;新卡 2 張已入庫(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -52,9 +52,9 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `00acc1cc` | **35 張都要改**:SOL 分兩批裁完(修正 29 · 退件 6 · 核准 0) | not_ready(見下方「Package 20 SOL 裁定」) |
+| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張 SOL 複審仍要改;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 10**(穴位 ST26–ST29、CV14、GV1) · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
-| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `e3b403dc` | 待核准 177(Ting 164 · SOL/安全 177) · **退件 27**(都是登記檔 `rf.*`) · 修正稿見第十、十二、十三輪 | not_ready |
+| `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `9f206897` | 待核准 177(Ting 164 · SOL/安全 177) · **退件 27**(都是登記檔 `rf.*`) · 修正稿見第十、十二、十三輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `8a6dead5` | 待核准 27(只差架構) · **退件 11** · 修正稿見第十輪 | not_ready |
 
 ### 📋 P21、P22、P23、夜間整理 Track A–F — 補登派工(2026-12-23,**只限研究與 staging**)
@@ -73,6 +73,29 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十五輪:P08 R4、P23、P21 登記檔(2026-12-25 凌晨,Claude)
+
+| 交件 | 結果 |
+|---|---|
+| P08 R4 `1cf9e82f` | 16 處修正逐條看過,都對。仍等 SOL;下面 5 題一起送 |
+| P23 `aa7a6105` | **退兩處,小修**(見下) |
+| P21 登記檔 `9f206897` | 收,當研究紀錄。13 篇文獻的 PMID 與 PMC 編號都對得上,9 段逐字引文在全文都找得到。沒有可入庫的條目;24 條紅旗的「查無官方出處」照留,17 條有部分依據、7 條沒有 |
+
+**P23 要改的兩處**
+1. 8 個圖卡範本的 `contract_dry_run_status` 從「需要 SOL+Ting 核准」改成「需要 SOL+Clinical Safety 核准」,把 Ting 拿掉了。衛教模組上線要 Ting 核准,請改回「SOL + 臨床安全 + Ting」。
+2. 五十肩說明中文「慢行過程」是錯字,改「慢性過程」。
+
+另外,失眠那張圖用「含鉀高」換掉香蕉,但經痛那張還有菠菜與扁豆湯。要嘛同一個標準套到 8 張,要嘛寫明圖上食物只是插圖、不是飲食建議;擇一。
+
+**R4 要問 SOL 的 5 題(紅旗急迫程度,不要自己改)**
+| 主題 | 現在寫「當日就醫」的 | 要問 |
+|---|---|---|
+| 便秘 | 鮮血便合併頭暈;突然完全無法排便合併明顯腹脹 | 是否改急診?同一張的急診欄已有「無法排氣」 |
+| 坐骨神經痛 | 腿無力快速加重;劇痛合併發燒 | 是否改急診?下背痛那張把雙腿逐漸無力放急診 |
+| 壓力焦慮 | 調藥後躁動合併發燒與震顫 | 可能是血清素症候群,是否改急診? |
+| 經血過多 | 大血塊合併蒼白或心跳快 | 是否改急診? |
+| 更年期 | 突發嚴重情緒危機 | 是否補 911/988?失眠與焦慮兩張都有 |
 
 ### 🔁 第十四輪:SOL 裁定 C2、C3 與 P12 來源缺口(2026-12-24 晚上,Claude)
 
@@ -226,7 +249,15 @@
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 裁定(2026-12-24)— 35 張 0 張核准,**Antigravity 可以開始改**
+### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張還要改,**先等逐張改法登記**
+
+複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。
+- **已入庫,不要再動**:`supp.potassium`、`supp.l_glutamine`、`supp.l_lysine`。
+- **第一批 20 張**:0 張雙項核准,20 張都要改。**第二批其餘 11 張**要改;其中 vitamin_c、choline、same、five_htp 臨床安全已核准,只剩內容。
+- **逐張改法還沒登記在這裡**(SOL 的回答 Claude 還沒讀完)。登記之前不要開工。
+- 下一輪**從 `4e20c086` 接著改**,不要從 `b719c5b3`,不然 Claude 補修的地方會不見。
+
+### Package 20 SOL 第一輪裁定(2026-12-24)— 歷史,已改完一輪
 
 SOL 逐張裁定原文:[`data/staging/package20/sol_verdict_20261224.md`](../data/staging/package20/sol_verdict_20261224.md)(每張附原句、中英改法)。C9 退的 14 張重交後(`00acc1cc`)也裁完了,見本節最後「第二批」。**Production Authorization = NOT_GRANTED**。
 

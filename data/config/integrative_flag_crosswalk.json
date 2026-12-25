@@ -24,6 +24,29 @@
     "infection_risk": { "name_zh": "感染風險", "name_en": "Infection risk" },
     "bone_health": { "name_zh": "骨骼健康", "name_en": "Bone health" }
   },
+  "supplement_flag_labels": {
+    "anticoagulant": { "name_zh": "抗凝相關", "name_en": "Anticoagulant-related" },
+    "thyroid": { "name_zh": "甲狀腺相關", "name_en": "Thyroid-related" },
+    "immunosuppressant": { "name_zh": "免疫抑制劑相關", "name_en": "Immunosuppressant-related" },
+    "ace_inhibitors": { "name_zh": "ACE 抑制劑", "name_en": "ACE inhibitors" },
+    "arbs": { "name_zh": "ARB 類降壓藥", "name_en": "ARBs" },
+    "potassium_sparing_diuretics": { "name_zh": "保鉀利尿劑", "name_en": "Potassium-sparing diuretics" },
+    "nsaids": { "name_zh": "非類固醇消炎藥", "name_en": "NSAIDs" },
+    "calcineurin_inhibitors": { "name_zh": "鈣調磷酸酶抑制劑", "name_en": "Calcineurin inhibitors" },
+    "ckd_hyperkalemia": { "name_zh": "腎功能不全 / 高血鉀", "name_en": "Renal impairment / hyperkalemia" },
+    "potassium_salt_substitutes": { "name_zh": "含鉀代鹽", "name_en": "Potassium salt substitutes" },
+    "gi_ulceration": { "name_zh": "胃腸潰瘍", "name_en": "GI ulceration" },
+    "prescription_monitoring": { "name_zh": "須醫師處方與監測", "name_en": "Prescriber monitoring" },
+    "critical_illness_multi_organ_failure": { "name_zh": "重症多重器官衰竭", "name_en": "Critical illness with multiorgan failure" },
+    "chest_pain_emergency_warning": { "name_zh": "胸痛警訊", "name_en": "Chest pain warning" },
+    "oncology_review": { "name_zh": "癌症:須評估", "name_en": "Cancer: review needed" },
+    "limited_otc_safety_data": { "name_zh": "非處方品安全資料有限", "name_en": "Limited OTC safety data" },
+    "gallbladder_disease": { "name_zh": "膽囊疾病", "name_en": "Gallbladder disease" },
+    "cardiovascular_disease_caution": { "name_zh": "心血管疾病:要注意", "name_en": "Cardiovascular disease: caution" },
+    "renal_impairment": { "name_zh": "腎功能不全", "name_en": "Renal impairment" },
+    "antiviral_non_substitution": { "name_zh": "不可取代抗病毒藥", "name_en": "Does not replace antivirals" },
+    "ocular_herpes_urgent_referral": { "name_zh": "疑似眼部皰疹:當日轉眼科", "name_en": "Suspected ocular herpes: same-day eye care" }
+  },
   "risk_classes": [
     {
       "id": "bleeding",
@@ -72,6 +95,14 @@
       "drug_flags": ["electrolyte_hypokalemia"],
       "herb_flags": ["pseudoaldosteronism_long_term", "dehydration_electrolyte_review"],
       "supplement_flags": []
+    },
+    {
+      "id": "high_potassium",
+      "name_zh": "高血鉀類",
+      "name_en": "High potassium",
+      "drug_flags": ["electrolyte_hyperkalemia"],
+      "herb_flags": [],
+      "supplement_flags": ["ckd_hyperkalemia"]
     },
     {
       "id": "immune",

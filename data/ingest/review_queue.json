@@ -144,7 +144,7 @@
     {
       "package_id": "package08",
       "branch": "antigravity/p08-patient-education-research-20261216",
-      "head_sha": "51a96b57",
+      "head_sha": "1cf9e82f",
       "base_main_sha": "cc267d8e",
       "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev8);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
@@ -158,7 +158,8 @@
         "R4 十五模組只有中英文:日、韓、西、俄、越與 zh-Hans 的假譯文已清空(867dca86),還沒有真正的翻譯",
         "第 15 題 edu.post_exercise_soreness 用字已全部改對(51a96b57)",
         "SOL 未驗收;驗收前不開放選取",
-        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
+        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層",
+        "第十五輪(2026-12-25):R4 1cf9e82f 的 16 處修正都對;5 題紅旗急迫程度等 SOL;P23 aa7a6105 退兩處小修(核准人漏掉 Ting、「慢行」錯字)"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -1454,20 +1455,20 @@
     {
       "package_id": "package20",
       "branch": "antigravity/p20-board-gap-cards-20261223",
-      "head_sha": "00acc1cc",
+      "head_sha": "b719c5b3",
       "base_main_sha": "290f89e5",
       "scope": "考綱缺卡:病症 17、補充劑 17、經外奇穴 1",
       "record_count": "35 新卡",
       "source_verification": "partial",
       "sol_review": "partial",
       "clinical_safety": "partial",
-      "integration_readiness": "not_ready",
+      "integration_readiness": "partial",
       "integration_commits": [],
       "declared_status": "REVIEW_ONLY",
       "touches_outside_staging": false,
       "architecture_review": "partial",
       "blockers": [
-        "SOL 2026-12-24:35 張 0 張雙項核准,29 張照裁定改完複審、6 張退件重寫,逐張見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 裁定」",
+        "SOL 2026-12-24 複審(claude/p20-r3-fixes-20261224 @ 4e20c086):3 張雙項核准已入庫(supp.potassium、supp.l_glutamine、supp.l_lysine),31 張仍要改,見 docs/ANTIGRAVITY_HANDOFF.md「Package 20 SOL 複審」",
         "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審",
         "ex.ue18:針刺方向與深度沒有合格來源,SOL 不准上操作數字"
       ],
@@ -1544,7 +1545,7 @@
     {
       "package_id": "package21_batch2",
       "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-      "head_sha": "e3b403dc",
+      "head_sha": "9f206897",
       "base_main_sha": "3c58a110",
       "scope": "臨床安全證據續:其餘病症紅旗來源、登記檔 40 條 rf.* 引文",
       "record_count": "200",
@@ -1561,7 +1562,8 @@
         "病症紅旗來源跟 package21 併在同一份 claude_lift",
         "provenance_status 不改",
         "SOL + 臨床安全未核准",
-        "第十二輪重交 21 條全收:PMID、PMC 編號與引句對過;文獻沒寫到的部分已標「established biomedical knowledge」。病症紅旗來源的退件清完"
+        "第十二輪重交 21 條全收:PMID、PMC 編號與引句對過;文獻沒寫到的部分已標「established biomedical knowledge」。病症紅旗來源的退件清完",
+        "第十五輪(2026-12-25):24 條登記檔紅旗的依據表已核對,引文都在全文裡;沒有整句有依據的,「查無官方出處」照留"
       ],
       "staging_dir": "data/staging/package21_batch2",
       "merges_clean_with_main": true,
