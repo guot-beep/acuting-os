@@ -1,0 +1,87 @@
+{
+  "precheck_id": "r4_patient_education_integration_precheck",
+  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 6",
+  "mode": "REVIEW_ONLY / STAGING — NON-BYPASS INTEGRATION PLAN",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p08-patient-education-research-20261216",
+  "r4_modules_commit_sha": "51a96b57",
+  "r4_modules_file": "data/staging/package08/r4/r4_modules_15.json",
+  "generated_at": "2026-12-24",
+  "contract_validation_snapshot": {
+    "command": "node scripts/patient-education-contract.js check data/staging/package08/r4/r4_modules_15.json",
+    "result": "14/15 PASS — 1 FAIL",
+    "sole_failing_module": "edu.post_exercise_soreness",
+    "verbatim_error": "FAIL edu.post_exercise_soreness — trigger_refs: 正典查無 sym.myalgia",
+    "round12_wording_fixes_applied_in_51a96b57": [
+      "tick bite: 蟲咬 -> 蜱蟲叮咬 (1 occurrence)",
+      "typo: 症兆 -> 徵兆 (1 occurrence)",
+      "unreviewed extended locales retained empty (translations: {}); 0 fake translations regenerated"
+    ]
+  },
+  "sym_myalgia_dependency_trace": {
+    "why_edu_post_exercise_soreness_references_sym_myalgia": "Per DECISIONS.md D41 Rule 4: DOMS is not a disease (do NOT create cond.doms); only cond.rhabdomyolysis and sym.myalgia are proposed as new canonical cards via standard add_record review.",
+    "failing_module_trigger_refs": [
+      "sym.myalgia"
+    ],
+    "upstream_c9_owner": "Claude (C9)",
+    "upstream_c9_branch": "origin/claude/c9-r4-cards-landing-20261223",
+    "upstream_c9_head_sha": "960a9aaf",
+    "upstream_c9_patch_file": "data/staging/package08/r4_cards/p08_r4_cards.patch.json",
+    "upstream_c9_items": [
+      {
+        "item_id": "package08.r4_cards.sym.myalgia",
+        "record_id": "sym.myalgia",
+        "op": "add_record",
+        "status": "staged_revision_2_awaiting_approval_not_landed_in_main"
+      },
+      {
+        "item_id": "package08.r4_cards.cond.rhabdomyolysis",
+        "record_id": "cond.rhabdomyolysis",
+        "op": "add_record",
+        "status": "staged_revision_2_awaiting_approval_not_landed_in_main"
+      }
+    ],
+    "prohibited_workarounds": [
+      "Do NOT duplicate sym.myalgia in Antigravity branches (owned by Claude C9).",
+      "Do NOT remove sym.myalgia from edu.post_exercise_soreness.trigger_refs just to fabricate a 15/15 PASS.",
+      "Do NOT modify scripts/patient-education-contract.js to weaken canonical reference validation."
+    ]
+  },
+  "d41_governance_status": {
+    "d41_architecture_status": "ACCEPTED by Ting on 2026-12-24 (7 architectural rules in DECISIONS.md & docs/PATIENT_EDUCATION_CONTRACT.md)",
+    "d41_explicitly_excluded_remaining_blockers": [
+      {
+        "blocker_id": "D41-GATE-1",
+        "owner": "SOL + Clinical Safety",
+        "description": "Medical content double approval for all 15 draft edu.* modules (currently 0/15 approved; format PASS !== medical approval)."
+      },
+      {
+        "blocker_id": "D41-GATE-2",
+        "owner": "SOL + Architecture + Ting",
+        "description": "Approval & canonical landing of C9 p08_r4_cards.patch.json (sym.myalgia + cond.rhabdomyolysis) so edu.post_exercise_soreness resolves cleanly to 15/15 PASS."
+      },
+      {
+        "blocker_id": "D41-GATE-3",
+        "owner": "Claude (Engineering)",
+        "description": "Register patient_education (edu.*) in SAFETY_COLLECTIONS in the same commit as the first approved content landing so stop_conditions/actions/requires/translations cannot bypass SOL + Clinical Safety approval."
+      },
+      {
+        "blocker_id": "D41-GATE-4",
+        "owner": "Qualified Clinical Translators + SOL",
+        "description": "6 extended locales beyond en/zh-Hant remain empty/unavailable; must NOT be delivered to patients or silently fall back to English."
+      },
+      {
+        "blocker_id": "D41-GATE-5",
+        "owner": "Ting",
+        "description": "Explicit Production Authorization for patient-facing release (currently NOT_GRANTED) and separate governance decision for Mode B AI poster switch (remains OFF by default; Mode A text-free illustrations allow-listed PHI-free)."
+      }
+    ]
+  },
+  "ordered_non_bypass_integration_sequence": [
+    "Step 1 (SOL + Architecture): Review and approve C9 p08_r4_cards.patch.json (sym.myalgia + cond.rhabdomyolysis) on claude/c9-r4-cards-landing-20261223 @ 960a9aaf.",
+    "Step 2 (Claude): Land sym.myalgia & cond.rhabdomyolysis into canonical data + rebuild generated data; re-run patient-education-contract.js check on r4_modules_15.json -> expected 15/15 PASS with zero edits to r4_modules_15.json.",
+    "Step 3 (SOL + Clinical Safety): Perform medical content review of the 15 EN+zh-Hant edu.* modules (51a96b57) and P23 Mode A PHI-free illustration prompts.",
+    "Step 4 (Claude): Upon first approved content batch, register patient_education in SAFETY_COLLECTIONS and land approved modules with review_status=\"approved\" and review_due_at.",
+    "Step 5 (Ting): Separate release gate for Production Authorization (patient-facing rollout) and Mode B toggle."
+  ]
+}
