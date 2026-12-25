@@ -1,0 +1,575 @@
+{
+  "matrix_id": "p21_remaining_24_rf_evidence_governance_matrix",
+  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 2",
+  "mode": "REVIEW_ONLY / STAGING",
+  "production_authorization": "NOT_GRANTED",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "related_recovery_patch": "data/staging/package21_batch2/p21_r12_recovery.patch.json (21 items: 8/8 returned conditions EN+ZH + 5 full-text verified rf.* in non_whitelist_evidence)",
+  "generated_at": "2026-12-24",
+  "governance_rules": {
+    "partial_evidence_cannot_approve_whole_claim": true,
+    "provenance_status_modified": false,
+    "safety_warnings_removed": false,
+    "red_flags_deleted": false
+  },
+  "accounting": {
+    "original_registry_returned_in_r12_file": 32,
+    "repaired_in_p21_r12_recovery_non_whitelist": 5,
+    "superseded_20261223_not_resubmitted": 3,
+    "remaining_governed_here": 24,
+    "classification_counts": {
+      "Verified": 0,
+      "Partially supported": 9,
+      "Sources disagree": 0,
+      "Unverified": 15
+    }
+  },
+  "entries": [
+    {
+      "record_id": "rf.female_infertility.legacy03",
+      "entity_id": "cond.female_infertility",
+      "trigger_en": "Known tubal disease, severe endometriosis, or azoospermia needs specialist care",
+      "trigger_zh": "已知輸卵管病變、重度內膜異位或無精症需專科處理",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Known tubal disease, severe endometriosis, or azoospermia needs specialist care",
+          "clause_zh": "已知輸卵管病變、重度內膜異位或無精症需專科處理",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.breech_presentation.legacy04",
+      "entity_id": "cond.breech_presentation",
+      "trigger_en": "Any external cephalic version must be performed by an obstetrician under monitoring",
+      "trigger_zh": "任何外轉術均應由產科醫師於監測下執行",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "External cephalic version (ECV) is an obstetric procedure manually turning a breech fetus",
+          "clause_zh": "外轉術為產科醫師執行之產科操作",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC13663295 / PMID 42477611 (BMC Pregnancy Childbirth 2026) verbatim: \"External cephalic version (ECV) is an obstetric procedure that involves manually turning the fetus...\""
+        },
+        {
+          "clause_en": "Must be performed by an obstetrician under fetal monitoring (and emergency cesarean readiness)",
+          "clause_zh": "須由產科醫師於胎心監測下執行",
+          "status": "unverified_gap",
+          "evidence": "ACOG Practice Bulletin No. 221 (PMID 32332415) & RCOG Green-top Guideline No. 20a address ECV monitoring/facility requirements, but full text is paywalled/not locally open-access verified."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Confirm whether SOL/Ting can verify ACOG Practice Bulletin No. 221 (PMID 32332415) or RCOG No. 20a full text directly to lift this item?"
+    },
+    {
+      "record_id": "rf.lateral_epicondylitis.legacy03",
+      "entity_id": "cond.lateral_epicondylitis",
+      "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Severe pain after trauma → rule out avulsion fracture",
+          "clause_zh": "外傷後劇痛 → 排除撕脫性骨折",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.trigger_finger.legacy02",
+      "entity_id": "cond.trigger_finger",
+      "trigger_en": "Locking after trauma → rule out tendon rupture or foreign body",
+      "trigger_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Locking after trauma → rule out tendon rupture or foreign body",
+          "clause_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.piriformis_syndrome.legacy03",
+      "entity_id": "cond.piriformis_syndrome",
+      "trigger_en": "Night pain, weight loss → rule out pelvic tumour",
+      "trigger_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Night pain, weight loss → rule out pelvic tumour",
+          "clause_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.fibromyalgia.legacy03",
+      "entity_id": "cond.fibromyalgia",
+      "trigger_en": "Fixed focal pain rather than widespread → reconsider a structural cause",
+      "trigger_zh": "局部固定痛而非廣泛痛 → 重新考慮結構性病因",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Fixed focal pain rather than widespread → reconsider a structural cause",
+          "clause_zh": "局部固定痛而非廣泛痛 → 重新考慮結構性病因",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.myofascial_pain.legacy02",
+      "entity_id": "cond.myofascial_pain",
+      "trigger_en": "Fever, weight loss → rule out infection or tumour",
+      "trigger_zh": "發燒、體重減輕 → 排除感染或腫瘤",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Fever, weight loss → rule out infection or tumour",
+          "clause_zh": "發燒、體重減輕 → 排除感染或腫瘤",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.myofascial_pain.legacy03",
+      "entity_id": "cond.myofascial_pain",
+      "trigger_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
+      "trigger_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
+          "clause_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.migraine.legacy04",
+      "entity_id": "cond.migraine",
+      "trigger_en": "Aura lasting over an hour or always the same side → needs further assessment",
+      "trigger_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Aura lasting over an hour or always the same side → needs further assessment",
+          "clause_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.diminished_ovarian_reserve.legacy02",
+      "entity_id": "cond.diminished_ovarian_reserve",
+      "trigger_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
+      "trigger_zh": "計畫生育者宜及早轉介生殖專科討論時效性",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
+          "clause_zh": "計畫生育者宜及早轉介生殖專科討論時效性",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.diminished_ovarian_reserve.legacy03",
+      "entity_id": "cond.diminished_ovarian_reserve",
+      "trigger_en": "Menopausal symptoms affecting quality of life",
+      "trigger_zh": "合併停經症狀影響生活品質",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Menopausal symptoms affecting quality of life",
+          "clause_zh": "合併停經症狀影響生活品質",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.thin_endometrium.legacy02",
+      "entity_id": "cond.thin_endometrium",
+      "trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
+      "trigger_zh": "反覆著床失敗需生殖專科評估",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Recurrent implantation failure — refer to reproductive medicine",
+          "clause_zh": "反覆著床失敗需生殖專科評估",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.whiplash.legacy02",
+      "entity_id": "cond.whiplash",
+      "trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
+      "trigger_zh": "進行性神經症狀 → 神經外科評估",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Progressive neurological symptoms → neurosurgical assessment",
+          "clause_zh": "進行性神經症狀 → 神經外科評估",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.whiplash.legacy03",
+      "entity_id": "cond.whiplash",
+      "trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
+      "trigger_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Severe headache or swallowing/voice change → rule out vascular injury",
+          "clause_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.hip_osteoarthritis.legacy01",
+      "entity_id": "cond.hip_osteoarthritis",
+      "trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
+      "trigger_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Rest or night pain with weight loss → rule out tumour or infection",
+          "clause_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.tmd.legacy03",
+      "entity_id": "cond.tmd",
+      "trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
+      "trigger_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
+      "current_provenance_status": "not_found",
+      "classification": "Unverified",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+      "sub_clauses": [
+        {
+          "clause_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
+          "clause_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
+          "status": "unverified_gap",
+          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+    },
+    {
+      "record_id": "rf.frozen_shoulder.legacy02",
+      "entity_id": "cond.frozen_shoulder",
+      "trigger_en": "Night pain with weight loss or fever → rule out infection or tumour",
+      "trigger_zh": "夜間痛合併體重減輕或發燒 → 排除感染或腫瘤",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只講到腫瘤,發燒與感染沒有)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Weight loss -> rule out primary or metastatic bone tumour",
+          "clause_zh": "體重減輕 → 排除原發或轉移性骨腫瘤",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC9730981 / PMID 36505665 (J Family Med Prim Care 2022) verbatim: \"If the patient has lost significant weight and looks like he is suffering, we must exclude the possibility of a primary or a metastatic bone tumor.\""
+        },
+        {
+          "clause_en": "Fever (with local inflammatory signs) -> rule out infection",
+          "clause_zh": "發燒（合併局部紅腫熱痛）→ 排除感染",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC9730981 / PMID 36505665 verbatim: \"Pain and loss of range of movement that is accompanied by local signs of infection such as redness, heat, and swelling together with fever may indicate the presence of an infection.\""
+        },
+        {
+          "clause_en": "Night pain combined with weight loss or fever specifically tied to tumour/infection",
+          "clause_zh": "夜間痛合併體重減輕或發燒專指感染或腫瘤",
+          "status": "unverified_gap",
+          "evidence": "PMC9730981 associates acute night pain with calcifying tendinitis rather than linking night pain directly to tumour/infection; requires dedicated shoulder red-flag guideline."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Keep provenance_status=\"not_found\" until a single guideline explicitly ties night pain + weight loss/fever to infection/tumour, or authorize splitting into separate atomic red-flag clauses?"
+    },
+    {
+      "record_id": "rf.de_quervain.legacy03",
+      "entity_id": "cond.de_quervain",
+      "trigger_en": "Severe pain after trauma → rule out radial styloid fracture",
+      "trigger_zh": "外傷後劇痛 → 排除橈骨莖突骨折",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只列為鑑別,沒寫外傷後劇痛)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Radial styloid fracture is a key differential diagnosis of radial-sided wrist pain",
+          "clause_zh": "橈骨莖突骨折為橈側腕痛之重要鑑別診斷",
+          "status": "supported_by_prior_differential",
+          "evidence": "Prior returned source listed radial styloid fracture as a differential diagnosis of de Quervain tenosynovitis."
+        },
+        {
+          "clause_en": "Severe pain specifically after acute trauma triggering fracture exclusion",
+          "clause_zh": "外傷後劇痛觸發排除橈骨莖突骨折",
+          "status": "unverified_gap",
+          "evidence": "Prior source did not specify severe post-traumatic pain as the trigger; requires acute wrist trauma / ACR appropriateness or orthopedic guideline."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Retain unverified warning until an acute wrist-trauma guideline directly links post-traumatic severe radial wrist pain to radial styloid fracture?"
+    },
+    {
+      "record_id": "rf.plantar_fasciitis.legacy01",
+      "entity_id": "cond.plantar_fasciitis",
+      "trigger_en": "Night or rest pain, or inability to bear weight after trauma → rule out calcaneal stress fracture",
+      "trigger_zh": "夜間痛或休息痛、外傷後無法負重 → 排除跟骨應力性骨折",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(沒寫夜間痛、休息痛)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Calcaneal stress fracture mimics plantar fasciitis / heel pain and can be missed on initial radiograph",
+          "clause_zh": "跟骨應力性骨折可模擬足底筋膜炎並延誤診斷",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12121967 / PMID 40443585 (Cureus 2025) notes calcaneal stress fractures elude initial diagnosis in patients presenting with heel pain."
+        },
+        {
+          "clause_en": "Night or rest pain as specific trigger for calcaneal stress fracture",
+          "clause_zh": "夜間痛或休息痛作為跟骨應力性骨折觸發條件",
+          "status": "unverified_gap",
+          "evidence": "Prior returned source omitted night/rest pain."
+        },
+        {
+          "clause_en": "Inability to bear weight after trauma -> rule out calcaneal stress fracture",
+          "clause_zh": "外傷後無法負重 → 排除跟骨應力性骨折",
+          "status": "unverified_gap",
+          "evidence": "Note clinical nuance: inability to bear weight after acute trauma typically screens for acute calcaneal fracture (Ottawa ankle/foot rules) rather than overuse stress fracture; needs SOL clinical wording check."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Should SOL review whether \"inability to bear weight after trauma\" should distinguish acute calcaneal fracture vs overuse stress fracture while sourcing night/rest pain?"
+    },
+    {
+      "record_id": "rf.acute_lumbar_sprain.legacy03",
+      "entity_id": "cond.acute_lumbar_sprain",
+      "trigger_en": "Severe pain unable to bear weight after trauma → rule out fracture",
+      "trigger_zh": "外傷後劇痛無法負重 → 排除骨折",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(沒寫不能負重)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Significant trauma in low back pain -> rule out vertebral fracture",
+          "clause_zh": "外傷後下背痛 → 排除脊椎骨折",
+          "status": "supported_by_prior_review",
+          "evidence": "Prior returned source linked trauma to fracture exclusion."
+        },
+        {
+          "clause_en": "Severe pain with inability to bear weight after trauma",
+          "clause_zh": "外傷後劇痛且無法負重",
+          "status": "unverified_gap",
+          "evidence": "Prior returned source omitted \"unable to bear weight\" criterion; requires ACP/NICE/ACR acute low-back-pain guideline citation."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Retain unverified warning until an official LBP guideline (NICE/ACP/ACR) is checked verbatim for trauma + inability to bear weight?"
+    },
+    {
+      "record_id": "rf.pms.legacy03",
+      "entity_id": "cond.pms",
+      "trigger_en": "Rapid worsening affecting safety or function",
+      "trigger_zh": "症狀急遽惡化影響安全或工作能力",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只講到自殺風險)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Safety risk (suicidality / self-harm risk in severe premenstrual mood symptoms)",
+          "clause_zh": "影響安全（自殺／自傷風險）",
+          "status": "supported_by_prior_review",
+          "evidence": "Prior returned source addressed suicide risk."
+        },
+        {
+          "clause_en": "Rapid worsening specifically affecting occupational/functional capacity",
+          "clause_zh": "症狀急遽惡化影響工作能力或日常功能",
+          "status": "unverified_gap",
+          "evidence": "Prior returned source did not verify rapid worsening affecting work/function as a distinct red-flag escalation threshold; requires ACOG/RCOG PMS guideline full text."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Keep unverified warning pending ACOG/RCOG PMS guideline full-text verification of rapid functional worsening?"
+    },
+    {
+      "record_id": "rf.pmdd.legacy03",
+      "entity_id": "cond.pmdd",
+      "trigger_en": "Rapid worsening affecting safety",
+      "trigger_zh": "症狀急遽惡化影響安全",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只講到自殺風險)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Suicidal ideation / self-harm safety risk in PMDD",
+          "clause_zh": "經前不悅症之安全／自殺風險",
+          "status": "supported_by_prior_review",
+          "evidence": "Prior returned source addressed suicide risk."
+        },
+        {
+          "clause_en": "Rapid symptom worsening specifically triggering emergency/urgent escalation",
+          "clause_zh": "症狀急遽惡化之緊急評估門檻",
+          "status": "unverified_gap",
+          "evidence": "Requires ACOG/APA PMDD guideline full text confirming rapid-worsening safety escalation criteria."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Keep unverified warning pending ACOG/APA PMDD guideline full-text verification?"
+    },
+    {
+      "record_id": "rf.medial_epicondylitis.legacy03",
+      "entity_id": "cond.medial_epicondylitis",
+      "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只列為鑑別,沒寫外傷後劇痛)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Medial epicondyle avulsion fracture is a differential diagnosis of medial elbow pain",
+          "clause_zh": "內上髁撕脫性骨折為內側肘痛之鑑別診斷",
+          "status": "supported_by_prior_differential",
+          "evidence": "Prior returned source listed avulsion fracture in the differential."
+        },
+        {
+          "clause_en": "Severe pain immediately after trauma triggering fracture exclusion",
+          "clause_zh": "外傷後劇痛觸發排除撕脫性骨折",
+          "status": "unverified_gap",
+          "evidence": "Prior source did not verify acute post-traumatic severe pain as the specific trigger (note medial epicondyle avulsion occurs predominantly in skeletally immature adolescents/throwing athletes)."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Retain unverified warning and check whether pediatric/adolescent age scope should be clarified by SOL?"
+    },
+    {
+      "record_id": "rf.de_quervain.legacy02",
+      "entity_id": "cond.de_quervain",
+      "trigger_en": "With numbness → rule out superficial radial nerve irritation",
+      "trigger_zh": "合併麻木 → 排除橈神經淺支刺激",
+      "current_provenance_status": "not_found",
+      "classification": "Partially supported",
+      "whole_claim_approval_allowed": false,
+      "prior_return_reason_zh": "只找到一部分依據(只列為鑑別,沒寫麻木)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+      "sub_clauses": [
+        {
+          "clause_en": "Superficial radial nerve irritation (Wartenberg syndrome) is a differential diagnosis for radial wrist pain",
+          "clause_zh": "橈神經淺支刺激（Wartenberg 症候群）為鑑別診斷",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC13511665 / PMID 42647349 (2026) notes dorsal wrist Tinel sign over superficial radial nerve elicits paresthesia over dorsal thumb; prior review listed superficial radial nerve irritation as differential."
+        },
+        {
+          "clause_en": "Numbness specifically during suspected de Quervain presentation as formal red-flag trigger",
+          "clause_zh": "疑似狄奎凡氏症合併麻木作為正式紅旗觸發條件",
+          "status": "unverified_gap",
+          "evidence": "Full-text clinical guideline linking numbness in de Quervain directly to superficial radial nerve workup not yet verified."
+        }
+      ],
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
+      "sol_question_to_rule": "Retain unverified warning until a hand-surgery guideline directly pairs numbness in de Quervain with superficial radial nerve exclusion?"
+    }
+  ]
+}
