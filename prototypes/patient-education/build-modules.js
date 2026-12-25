@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 /**
- * 從研究分支抽出 R4 模組給原型用。內容一字不改,仍是 draft;五語譯文只留審核狀態,不留字串
- * (C9 退件:700/700 條是英文原文)。另加一個「排版測試」模組:沒有醫學內容,只用來看多語排版。
+ * 給原型用的模組:已核准的取自正式集合 data/patient_education/modules.json,其餘從研究分支抽出,仍是 draft。
+ * 內容都一字不改;研究分支的五語譯文只留審核狀態,不留字串(C9 退件:700/700 條是英文原文)。另加一個「排版測試」模組:沒有醫學內容,只用來看多語排版。
  *   node prototypes/patient-education/build-modules.js
  */
 const { execFileSync } = require("child_process");
@@ -14,10 +14,13 @@ const SOURCES = [
   ["origin/antigravity/p23-personalized-patient-education-20261223", "data/staging/package08/r4/p23_post_acupuncture_module.json"]
 ];
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 << 20 });
-const from = [], modules = [];
+const LANDED = "data/patient_education/modules.json";
+const landed = JSON.parse(fs.readFileSync(path.join(__dirname, "../..", LANDED), "utf8")).records.filter((m) => m.review_status === "approved");
+const from = [{ file: LANDED, ids: landed.map((m) => m.id) }], modules = [...landed];
 for (const [ref, file] of SOURCES) {
   from.push({ ref, sha: git("rev-parse", ref).trim(), file });
   for (const m of JSON.parse(git("show", `${ref}:${file}`)).modules) {
+    if (landed.some((x) => x.id === m.id)) continue;
     const translations = Object.fromEntries(Object.entries(m.translations || {}).map(([l, t]) => [l, { status: t.status, source_hash: t.source_hash, strings: {} }]));
     modules.push({ ...m, translations });
   }
@@ -39,5 +42,5 @@ const T = {
 const keys = ["title", "teach_back", ...layout.actions.map((a) => "action:" + a.action_id), "defined_red_flags:0", "contraindications:0", "stop_conditions:0"];
 layout.translations = Object.fromEntries(Object.entries(T).map(([l, v]) => [l, { status: "clinically_reviewed", reviewed_by: "layout test only", reviewed_at: "2026-12-24", source_hash: C.sourceHash(layout), strings: Object.fromEntries(keys.map((k, i) => [k, v[i]])) }]));
 modules.push(layout);
-fs.writeFileSync(path.join(__dirname, "modules.json"), JSON.stringify({ note: "原型專用。內容是研究分支的草稿,未核准,不可交給病人。由 build-modules.js 產生。", from, modules }, null, 1) + "\n");
+fs.writeFileSync(path.join(__dirname, "modules.json"), JSON.stringify({ note: "原型專用,不可交給病人。review_status 是 draft 的都還沒核准。由 build-modules.js 產生。", from, modules }, null, 1) + "\n");
 console.log(`modules.json: ${modules.length} 個模組`);
