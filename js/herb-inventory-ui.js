@@ -12,6 +12,8 @@
   if (!H) return;
   const esc = (v) => (typeof escapeHtml === "function" ? escapeHtml(v) : String(v ?? ""));
   const attr = (v) => (typeof escapeAttribute === "function" ? escapeAttribute(v) : String(v ?? ""));
+  // 今年的日期省略年份,去年的印完整日期(過了元旦「12-29」看不出是哪一年)
+  const shortDay = (iso) => (iso.slice(0, 4) === today().slice(0, 4) ? iso.slice(5) : iso);
   const today = () => (typeof localDateISO === "function" ? localDateISO() : H.isoOf(new Date()));
   const fmtG = (g) => (Math.abs(g) >= 100 ? Math.round(g) : Math.round(g * 10) / 10).toLocaleString() + " g";
   const newId = (p) => `${p}.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
@@ -281,7 +283,7 @@
         <p class="hi-hint">給自家病人的藥請用「開藥紀錄」開方 —— 會記下病人、病症、每天幾克 × 幾天,之後可以複習。Bastyr 與外部診所的病人走他們的藥房,不從這裡扣。</p>
       </section>
       <aside class="hi-panel"><h3>最近記的</h3>
-        ${recent.map((x) => { const pp = product(x.productId), cancelled = x.rxId && voided.has(x.rxId); return `<div class="hi-line"><span class="hi-mono">${esc(x.date.slice(5))}</span><span>${esc(pp ? pp.nameZh : "?")} <small class="hi-hint">${esc(x.purpose)}${x.note ? " · " + esc(x.note) : ""}</small></span><span class="num">${cancelled ? `<s>${fmtG(-x.grams)}</s> · 已撤銷 · 淨用量 0 g` : fmtG(-x.grams)}</span></div>`; }).join("") || `<p class="hi-hint">還沒有用量紀錄。</p>`}
+        ${recent.map((x) => { const pp = product(x.productId), cancelled = x.rxId && voided.has(x.rxId); return `<div class="hi-line"><span class="hi-mono">${esc(shortDay(x.date))}</span><span>${esc(pp ? pp.nameZh : "?")} <small class="hi-hint">${esc(x.purpose)}${x.note ? " · " + esc(x.note) : ""}</small></span><span class="num">${cancelled ? `<s>${fmtG(-x.grams)}</s> · 已撤銷 · 淨用量 0 g` : fmtG(-x.grams)}</span></div>`; }).join("") || `<p class="hi-hint">還沒有用量紀錄。</p>`}
       </aside></div>`;
   }
 
@@ -379,7 +381,7 @@
       const label = rxLens === "patient"
         ? `<b class="hi-mono">${esc(k)}</b> <span class="hi-hint">${esc(rs[0].sexAge)}</span><small>${[...new Set(rs.map((r) => r.condition))].map(esc).join("、")}</small>`
         : `${esc(catLabel(rs[0].category))} <b>${esc(rs[0].condition)}</b><small>${new Set(rs.map((r) => r.patientCode)).size} 位病人</small>`;
-      return `<button type="button" class="hi-pick" data-hi-rx-pick="${attr(k)}" aria-pressed="${k === rxPick}"><span class="hi-name">${label}</span><span class="num hi-hint">${rs.length} 次 · 最近 ${esc(rs[0].date.slice(5))}</span></button>`;
+      return `<button type="button" class="hi-pick" data-hi-rx-pick="${attr(k)}" aria-pressed="${k === rxPick}"><span class="hi-name">${label}</span><span class="num hi-hint">${rs.length} 次 · 最近 ${esc(shortDay(rs[0].date))}</span></button>`;
     }).join("");
     let summary = "";
     if (picked.length && rxLens === "condition") {
@@ -674,7 +676,10 @@
     const el = root();
     if (!el) return;
     if (!ensure()) {
-      el.innerHTML = `<div class="hi-panel hi-error"><b>藥櫃讀不到</b><p>${esc(loadError)}</p><p class="hi-hint">病例服務沒連上或通行碼過期時會這樣;重新整理頁面。這時不會寫入任何東西。</p></div>`;
+      const en=document.body.dataset.contentMode==="english";
+      const zhHint="病例服務沒連上或通行碼過期時會這樣，請重新整理。這時不會寫入任何東西。";
+      const enHint="The clinical service may be unavailable or the passcode may have expired. Refresh the page. Nothing will be written.";
+      el.innerHTML = `<div class="hi-panel hi-error" role="alert"><b data-mode-text data-bilingual="藥櫃讀不到 · Inventory unavailable" data-english="Inventory unavailable">${en?"Inventory unavailable":"藥櫃讀不到 · Inventory unavailable"}</b><p>${esc(loadError)}</p><p class="hi-hint" data-mode-text data-bilingual="${zhHint}" data-english="${enHint}">${en?enHint:zhHint}</p></div>`;
       return;
     }
     const body = { stock: stockHtml, rx: rxHtml, use: useHtml, receive: receiveHtml, shop: shopHtml, data: dataHtml, review: reviewHtml, settings: settingsHtml }[tab]();
