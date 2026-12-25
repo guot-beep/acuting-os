@@ -449,5 +449,87 @@ t("補充劑集合(2026-12-23 登記):supp.* 找得到集合,整張卡都算高�
   assert.ok(bad.reasons.some((x) => /^bilingual_pair_missing/.test(x)), JSON.stringify(bad.reasons));
 });
 
+t("2026-12-23 重交稿的四種新錯:中英結構不同、樣板句、壞句、查證過程印上卡", () => {
+  const K = require("./lib/knowledge-collections.js");
+  // 中英結構:方向、可否介入、連到哪張證型卡,兩側必須一樣
+  const rf = (modifiable, direction) => [{ factor: "x", direction, modifiable, source: "PMID 1" }];
+  const run = (zh, en) => {
+    const res = KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("risk_factors", zh, en)), { byItem: ARCH });
+    return ["zh", "en"].map((id) => statusOf(res, id).reasons.filter((x) => /^bilingual_structure_mismatch/.test(x)).length);
+  };
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(false, "increases")), [1, 1]);
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(true, "decreases")), [1, 1]);
+  assert.deepStrictEqual(run(rf(true, "increases"), rf(true, "increases")), [0, 0]);
+  // 樣板句:同一句貼在五張以上的卡才算;四張不算
+  const tpl = (n) => {
+    const items = Array.from({ length: n }, (_, i) => ({ item_id: "t" + i, op: "deepen", record_id: "cond.t" + i, field: "acupuncture_scope_zh",
+      value: { can_treat: "這張卡自己的內容第" + i + "句,各不相同。", precautions: "施針前詳細評估,並遵守無菌操作原則。", co_management: "共照", evidence: "unknown", source: "PMID 1" }, sources: SRC }));
+    return KI.evaluate(new KI.Store(shapeRoot()), patch(items), { byItem: ARCH }).results.filter((r) => r.reasons.some((x) => /^template_sentence: acupuncture_scope_zh\.precautions/.test(x))).length;
+  };
+  assert.strictEqual(tpl(5), 5);
+  assert.strictEqual(tpl(4), 0);
+  // 壞句與沒填到的值
+  for (const bad of ["PMID:undefined (PMID:37252462)", "神闕（，隔鹽灸）", "加重。。", "Middle Qi .", "BL13 and , BL23"]) assert.ok(K.BROKEN_TEXT_RE.test(bad), bad);
+  for (const ok of ["疼痛（夜間加重）。", "Fever; and chills.", "Use BL13, BL23 and KI3.", "HT7 + KI3 (Yuan-Source pairing)", "undefinedness"]) assert.ok(!K.BROKEN_TEXT_RE.test(ok), ok);
+  // 只叫人照規範、看中文卡的替代句:擋;真的寫出內容的安全句:不擋
+  const line = (en) => statusOf(KI.evaluate(new KI.Store(shapeRoot()), patch(pairItems("red_flags", ["胸痛時立即就醫。"], [en])), { byItem: ARCH }), "en").reasons.some((x) => /^placeholder_line/.test(x));
+  for (const bad of ["Clinical anatomical safety caution (aligned to cautions_zh[1] for BL15): follow CNT.", "Follow individualized Clean Needle Technique (CNT) depth and anatomical precautions.", "Clinical safety alignment (2): Maintain individualized CNT depth.", "Follow precautions listed on the canonical Chinese card."]) assert.ok(line(bad), bad);
+  for (const ok of ["Chest pain needs immediate medical care.", "Avoid deep needling; follow Clean Needle Technique depth limits of 0.3-0.5 cun."]) assert.ok(!line(ok), ok);
+  for (const bad of ["遵循正典英文卡片所載之解剖定位與安全進針注意事項。", "既有定位與基礎操作提示（詳見英文條目並配合個別體型調整）。"]) assert.ok(K.PLACEHOLDER_LINE_RE.test(bad), bad);
+  // 進針寸數:禁止句、定位句不算;有刺法動詞的才算
+  assert.deepStrictEqual(K.needleDepths("耳上髮際處，沿皮下平刺 0.5–0.8 寸。"), [0.8]);
+  assert.deepStrictEqual(K.needleDepths("Hairline above ear; subcutaneous 0.5-0.8 cun."), [0.8]);
+  for (const none of ["外踝上約 4–5 寸處穿出深筋膜。", "嚴禁直刺超過 1–2 寸。", "Never insert 1.0-2.0 cun.", "旁開 1.5 寸。"]) assert.deepStrictEqual(K.needleDepths(none), [], none);
+  // 查證過程與研究包自評不印上卡
+  for (const bad of ["verified via NCBI efetch XML", "P18 Batch 3 稿", "Research pack rating: moderate", "研究包標示:中等", "待 SOL 裁定", "（穴下緊鄰腎臟；已修正原「直刺 0.3～0.5 寸」）。"]) assert.ok(K.INTERNAL_NOTE_RE.test(bad), bad);
+});
+
+t("正式卡原有的英文引句一字不改就不重判;新寫的、改過的英文句照擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/pharmacology/drugs.json");
+  const quote = "課本寫傳統上不宜灸，原文「Traditionally not recommended to moxa」。";
+  const j = JSON.parse(fs.readFileSync(f, "utf8")); j.records[0].drug_interactions_zh.push(quote); j.records[0].drug_interactions_en.push("Course text: moxa not recommended.");
+  fs.writeFileSync(f, JSON.stringify(j, null, 2) + "\n");
+  const old = j.records[0].drug_interactions_zh;
+  const flagged = (value) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "k", op: "deepen", record_id: "drug.digoxin", field: "drug_interactions_zh", value, reason: "測試", sources: SRC }]), { byItem: ARCH }), "k")
+    .reasons.some((x) => x.startsWith("zh_has_english_sentence"));
+  assert.strictEqual(flagged([...old, "併用利尿劑時監測血鉀。"]), false);
+  assert.strictEqual(flagged([...old, "Monitor serum potassium with diuretics."]), true);
+  assert.strictEqual(flagged([old[0], quote, quote.replace("moxa", "use moxa here")]), true);
+});
+
+const KC = require("./lib/knowledge-collections.js");
+t("警告新寫的寸數比卡上針法深就擋;原句照舊、只在後面接新句的不擋", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ki-depth-")); fs.cpSync(fixtureRoot(), root, { recursive: true });
+  const f = path.join(root, KC.COLLECTIONS.acupoints.file); fs.mkdirSync(path.dirname(f), { recursive: true });
+  const live = "Temporal hairline; subcutaneous 0.5-0.8 cun.";
+  const rec = { id: "GB4", code: "GB4", needling: "平刺0.3～0.5寸", cautions_zh: ["避開顳淺動脈。"], cautions_en: [live] };
+  fs.writeFileSync(f, JSON.stringify([rec]));
+  const deep = (field, value) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "k", op: "correct", record_id: "GB4", field, value, expect: rec[field], reason: "測試", sources: SRC }]), { byItem: ARCH }), "k")
+    .reasons.some((x) => x.startsWith("depth_deeper_than_card"));
+  assert.strictEqual(deep("cautions_zh", ["避開顳淺動脈。", "沿皮下平刺 0.5–0.8 寸。"]), true);
+  assert.strictEqual(deep("cautions_zh", ["避開顳淺動脈。", "沿皮下平刺 0.3–0.5 寸。"]), false);
+  assert.strictEqual(deep("cautions_en", [live + " Avoid the superficial temporal artery."]), false);
+  assert.strictEqual(deep("cautions_en", [live + " Insert 1.0-1.5 cun."]), true);
+});
+
+t("新增經外奇穴:中文側沒有 _zh 後綴也認得配對;真的缺一側、長度不同、英文欄混中文照擋", () => {
+  const root = fixtureRoot(); const f = path.join(root, "data/acupoints/extra_points.json");
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, "[]\n");
+  const full = { id: "ex.t1", code: "EX-T1", nameZh: "試穴", nameEn: "Test point", review_status: "draft",
+    location: "肩前部。", locationEn: "Anterior shoulder.", needling: "直刺。", needlingEn: "Perpendicular.",
+    cautions: ["勿向內側深刺。"], cautionsEn: ["Avoid deep medial insertion."],
+    exam_importance: "考綱列名。", exam_importance_en: "Listed in the outline.", exam_pearl: "定位在前。", exam_pearl_en: "Located anteriorly." };
+  const run = (over) => statusOf(KI.evaluate(new KI.Store(root), patch([{ item_id: "x", op: "add_record", record_id: "ex.t1", record: { ...full, ...over }, sources: SRC }]), { byItem: ARCH }), "x");
+  assert.strictEqual(run({}).collection, "extra_points");
+  assert.strictEqual(run({}).status, "needs_approval", JSON.stringify(run({}).reasons));
+  for (const [en, zh] of [["locationEn", "location"], ["needlingEn", "needling"], ["cautionsEn", "cautions"], ["exam_importance_en", "exam_importance"], ["exam_pearl_en", "exam_pearl"]]) {
+    for (const gone of [undefined, "", []]) assert.deepStrictEqual(run({ [zh]: gone }).reasons.filter((x) => /^bilingual_pair_missing/.test(x)), [`bilingual_pair_missing: ${en} 有值,對側沒有`], zh);
+    assert.ok(run({ [en]: Array.isArray(full[en]) ? ["深刺 deep"] : "深刺 deep" }).reasons.some((x) => x === `en_has_cjk: ${en}`), en);
+  }
+  assert.ok(run({ cautionsEn: ["One.", "Two."] }).reasons.some((x) => /^bilingual_length_mismatch/.test(x)));
+  // 有 _zh 欄的記錄照舊看 _zh,不會因為另有不帶後綴的欄位就放行
+  assert.ok(run({ contraindications: "孕婦禁針。", contraindications_zh: "", contraindications_en: "No needling in pregnancy." }).reasons.some((x) => /^bilingual_pair_missing: contraindications_en/.test(x)));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -136,6 +136,14 @@ const unit = [
 ];
 for (const [label, got, want] of unit) if (got !== want) { bad++; rows.push({ q: `[unit] ${label}`, got: String(got), totals: {}, problems: [`應為 ${want}`] }); }
 
+/* 病症的內文只比對卡上印得出來的字(2026-12-24):以前比對匯入的通用分型,搜「勃起」跳出原發性痛經、五十肩 */
+const symName = new Map(K.symptoms.records.map((r) => [r.id, `${r.name_zh || ""} ${r.name_en || ""}`]));
+for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
+  const hits = ctx.unifiedSearch(q).conditions;
+  const blind = hits.items.filter((c) => ![c.name_zh, c.name_en, c.id, ctx.txt(c.aliases_zh), ctx.txt(c.aliases_en), c.category, c.summary_zh, ...(c.sign_symptom_ids || []).map((id) => symName.get(id))].join(" ").toLowerCase().includes(q));
+  if (!hits.total || hits.total > 20 || blind.length) { bad++; rows.push({ q: `[看得到的字] ${q}`, got: `${hits.total} 張`, totals: {}, problems: [blind.length ? `命中但卡上沒這個字:${blind.map((c) => c.id).join("、")}` : "張數不合理(0 張或超過 20 張)"] }); }
+}
+
 /* 替身分母:少於 900 表示某個穴位來源沒載到 */
 if (ctx.points.length < 900) { bad++; rows.push({ q: "[fixture] points", got: String(ctx.points.length), totals: {}, problems: ["穴位替身少於 900 筆(361 + 董氏 + 耳穴/頭皮/奇穴),契約不算數"] }); }
 

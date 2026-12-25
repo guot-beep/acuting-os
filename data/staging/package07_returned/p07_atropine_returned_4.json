@@ -1,0 +1,35 @@
+{
+  "status": "REVIEW_ONLY",
+  "checked_at": "2026-12-24",
+  "note_zh": "方向對(現行卡片確實引用眼藥水標籤),選錯標籤。",
+  "items": [
+    {
+      "item_id": "package07.pharm_split.drug.atropine.dailymed_setid",
+      "record_id": "drug.atropine",
+      "field": "dailymed_setid",
+      "reason_zh": "4a4fa6e8 是肌肉注射的自動注射器,標籤只談有機磷中毒;卡片的適應症還有心跳過緩、術前減少分泌,它撐不起來。改用靜脈注射那份 fbfdf718-befe-ad22-e053-6294a90a3715(Medefil),而且 field_sources、標籤名稱、黑框查證註記要一起換,只換 setid 會讓 11 個欄位繼續指著眼藥水。",
+      "source_checked": "DailyMed 標籤 XML:4a4fa6e8、fbfdf718、a116af5c"
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.dailymed_url",
+      "record_id": "drug.atropine",
+      "field": "dailymed_url",
+      "reason_zh": "同 dailymed_setid。",
+      "source_checked": "DailyMed 標籤 XML:4a4fa6e8、fbfdf718、a116af5c"
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.drug_interactions_en",
+      "record_id": "drug.atropine",
+      "field": "drug_interactions_en",
+      "reason_zh": "引用的標籤沒有交互作用章節,也沒提到 mexiletine。mexiletine 那句在 fbfdf718 的 §7.1;「其他抗膽鹼藥相加」「胃排空」兩句兩份標籤都沒有,要另找出處或拿掉。",
+      "source_checked": "DailyMed 標籤 XML:4a4fa6e8、fbfdf718、a116af5c"
+    },
+    {
+      "item_id": "package07.pharm_split.drug.atropine.drug_interactions_zh",
+      "record_id": "drug.atropine",
+      "field": "drug_interactions_zh",
+      "reason_zh": "同英文;「生體可用率」請寫「生物可用率」。",
+      "source_checked": "DailyMed 標籤 XML:4a4fa6e8、fbfdf718、a116af5c"
+    }
+  ]
+}
