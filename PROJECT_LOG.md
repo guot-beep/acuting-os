@@ -1,3 +1,11 @@
+# 2026-12-24 — 重查 52 份 DailyMed 標籤:49 份結案,3 份留下;發現兩張抗凝血藥卡的逆轉劑建議已過時
+
+- 新工具 `scripts/check-dailymed-label-versions.js`(唯讀、要連網、不在 CI;`--self-test` 6 組):比官方版本歷史與上次查證日。結果 58 份:沒改版 39、有新版 16、同一天 3、查不到 0。
+- 有新版與同一天的 19 份,下載新舊兩版比安全章節與全文:16 份安全章節一字未改(改的是包裝、成分表、NDC 等);carbidopa/levodopa 只修錯字;**apixaban 刪掉 andexanet alfa 逆轉劑、carbamazepine 新增固定型藥疹**。
+- **rivaroxaban 標籤沒變,但卡片跟標籤相反**:標籤寫沒有專用逆轉劑,卡片寫 andexanet alfa 可用。兩張卡的修正已備在 `claude/andexanet-withdrawn-20261224`,等 Ting(決策佇列 T9)。
+- 清單的 `label_published_date` 原本 39 筆有 32 筆不在官方歷史裡(19 筆是 2023-01-01);重查的 49 份改成官方發布日並加 `spl_version`。
+- 重查佇列 52 → 3,棘輪 `source_freshness_overdue` 52 → 3。**這只代表標籤有沒有換版,不代表卡片內容已跟標籤核對過。** 卡片文字、病例、庫存 0 筆變動。
+
 # 2026-12-24 — 6 支瀏覽器檢查以前直接跑會空轉;補執行器,並重驗今天上線的版本
 
 - **問題**:`validate-{condition-preview,language-render,preshift-return-ui,reader-resilience,study-preview,workspace-display}.js` 的內容只是一個函式,`node` 直接跑會 exit 0 但什麼都沒測,也不在 CI。
