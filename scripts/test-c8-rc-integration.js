@@ -120,6 +120,16 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   for (const [n, x, want] of [["用藥帳只打藥名", { agentExposures: [{ id: "e1", nameText: "可邁丁 5 mg", status: "current" }] }, /^Medicine with bleeding risk/], ["可能是過敏", { pastHistory: "對阿斯匹靈過敏" }, /may be an allergy, not current use/]])
     check(`診前單英文/${n}`, () => { const a = cues(x); if (!a.length) return "沒有警示"; const got = a.map((c) => [en(c.label), en(c.source)]); return got.every(([l, src]) => want.test(l) && src && !/[\u4e00-\u9fff]/.test(l + src)) || JSON.stringify([a.map((c) => [c.label, c.source]), got]); });
 
+  // 縮寫(Ting 2026-12-25):ASA、DOAC、NOAC、LMWH 三個入口都要認得;5-ASA、麻醉分級、ASAP 不能當成阿斯匹靈
+  const A = NEW.box.AcuTingDrugAlias, hit = (t) => A.findDrugMentions(t).map((h) => h.term).join(), flags = (t) => NEW.AVS.explainSafetyFlags([t]).map((r) => `${r.token}/${r.state}`).join();
+  const typed = (t) => cues({ agentExposures: [row({ nameText: t })] }).filter((c) => /用藥有出血風險/.test(c.label)).length, inText = (t) => cues({ pastHistory: t }).filter((c) => c.code === "anticoagulant").length;
+  const offered = (x) => NEW.box.buildAvsDraftFor(x, noteOf(x)).renderedAdvice.some((a) => a.selected && /抗凝血|抗血小板/.test(a.text_zh));
+  for (const [t, term, cls] of [["ASA 81 mg", "ASA", "antiplatelet"], ["asa daily", "ASA", "antiplatelet"], ["baby ASA", "ASA", "antiplatelet"], ["服用ASA", "ASA", "antiplatelet"], ["ASA/Plavix", "ASA,Plavix", "antiplatelet"], ["DOACs", "DOAC", "anticoagulant"], ["NOAC", "NOAC", "anticoagulant"], ["LMWH", "LMWH", "anticoagulant"]])
+    check(`縮寫/${t}`, () => (hit(t) === term && A.findDrugMentions(t)[0].classes.join() === cls && typed(t) === 1 && inText(t) >= 1 && offered(mk({ agentExposures: [row({ nameText: t })] }))) || JSON.stringify([hit(t), typed(t), inText(t)]));
+  for (const t of ["5-ASA", "5‑ASA 800 mg", "5ASA", "5 - ASA", "ASA II", "ASA III", "ASA class 2", "ASA PS 3", "ASA physical status II", "ASA 分級 2", "call ASAP", "NSAIDs", "Asana", "mesalamine (5-ASA)"])
+    check(`縮寫/${t} 不是阿斯匹靈`, () => (hit(t) === "" && typed(t) === 0 && inText(t) === 0) || hit(t));
+  for (const [t, want] of [["on ASA", "safety.antiplatelet/present"], ["no DOAC", "safety.anticoagulant/absent"], ["ASA allergy", "safety.antiplatelet/allergy"], ["on 5-ASA and ASA", "safety.antiplatelet/present"]])
+    check(`縮寫/旗標 ${t}`, () => flags(t) === want || flags(t));
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));

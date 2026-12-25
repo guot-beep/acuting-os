@@ -1,3 +1,9 @@
+## 2026-12-25 — 認得 ASA、DOAC、NOAC、LMWH 縮寫(Claude;Ting「補上 ASA、DOAC 縮寫辨識」,修 bug)
+
+- 共用藥名對照(`js/avs.js`)加四個縮寫,診前單、結帳、命令列同時生效。ASA 對到 aspirin;其他三個只提醒「抗凝血」類別,不猜是哪個藥。
+- 5-ASA(mesalamine)與寫明的 ASA 麻醉分級(II、III、class、PS、分級)不提醒;單寫 ASA 一律提醒。
+- 藥卡、病例、舊定稿沒動。重現:`node scripts/test-c8-rc-integration.js`。
+
 ## 2026-12-25 — Package 20:SOL 複審的 31 張改法登記完,派回 Antigravity(Claude;Ting「繼續 P20」)
 
 - SOL 兩份回答逐字存進 `data/staging/package20/sol_verdict_r2_batch1_20261224.md`(20 張 56 處)與 `sol_verdict_r2_batch2_20261224.md`(11 張 24 處),合計 80 處。
