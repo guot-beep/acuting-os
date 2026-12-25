@@ -1,7 +1,7 @@
 # 病人衛教介面契約(P08 / R4)— Antigravity 與 Codex 共用
 
 > **狀態:架構裁定(Claude,2026-12-22,SOL-ANTI-20261221-R4 與 Rev 2 的 C-R4-01~05)。REVIEW_ONLY,Production Authorization = NOT_GRANTED。**
-> 醫學內容由 SOL 與 Ting 核准;架構通過不等於內容核准。DECISIONS D41 待 Ting 核准。
+> 醫學內容由 SOL 與 Ting 核准;架構通過不等於內容核准。DECISIONS D41 已由 Ting 核准(2026-12-24,只含架構)。
 > 可執行版:`scripts/patient-education-contract.js`(純函式,沒有接到任何畫面);測試 `scripts/test-patient-education-contract.js`。
 > 不另建病例系統:病人資料只掛在現有病例 / SOAP / AVS v3 上。
 
@@ -157,4 +157,4 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 | Codex | §7 的原型(虛構資料、自己的分支) | 不併 main;不寫第二套規則 |
 | Claude | 病例欄位的資料層、集合登記、落庫 | 不核准醫學內容 |
 | SOL | P0 七條安全內容、每個模組的醫學審核 | — |
-| Ting | D41、正式開放、Mode B 開關 | — |
+| Ting | 正式開放、Mode B 開關(D41 架構已於 2026-12-24 核准) | — |
