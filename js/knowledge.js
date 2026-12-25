@@ -3995,10 +3995,11 @@
        * 我自己差點重蹈覆轍:把 Cochrane 的引用與「HG 專屬證據不足」寫進 note,
        * 寫完才發現畫面不讀這個欄位,等於寫進一個看不見的抽屜。 */
       const note = usableText(s.note);
+      /* 沒有來源也要說出來(2026-12-24 Ting 核准):以前空著就整行不印,讀的人分不出「沒查過」和「漏印」。 */
       return `<div class="k-condition-scope"><strong>${esc(modeText("針灸範圍 Scope", "Acupuncture scope"))}</strong>
         ${body}
         ${note ? `<p class="k-scope-note">${esc(note)}</p>` : ""}
-        ${usableText(s.source) ? `<small>${esc(modeText("來源:", "Source: "))}${esc(readerSource(usableText(s.source)))}</small>` : ""}</div>`;
+        <small class="k-scope-source">${esc(modeText("來源:", "Source: "))}${esc(usableText(s.source) ? readerSource(usableText(s.source)) : modeText("未載明", "not recorded"))}</small></div>`;
     };
 
     const riskBlock = (c) => {
