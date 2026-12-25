@@ -3970,6 +3970,17 @@
      * precautions 用警示樣式且排在 can_treat 前面:讀的人要先知道什麼不能碰。
      * 長段落(西醫病理/脈絡)收在 <details> 裡,免得把卡片撐爆 —— 但預設收合的是
      * 敘述性內容,安全相關的一律攤開。 */
+    /* 標題的第二道判斷(2026-12-25 修 bug,Ting 核准):句子先講限制,標題就是限制。
+     * canIsExclusion 只認得十幾個固定說法,「針灸無法治療或縮小動脈瘤」「不可用於急性產後出血」
+     * 「疑似GCA屬於轉診」都漏掉,照樣印在「針灸可作為」底下(中文 108 張、英文 131 張)。
+     * 比的是先後,不是有沒有否定字:「可作為輔助照護,不可取代藥物」先講用途,標題不變;
+     * 「無進行性缺損者,可作為…」的「無」是條件,所以不認單獨的「無、非、未」。 */
+    const SCOPE_LIMIT = /不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
+    const SCOPE_ROLE = /(?:^|[^不])可(?!能傷及|逆|疑)|輔助|支持|偶用於|改善眼位|\badjunct|\bsupport|\b(?:may|can|could) (?!not\b|injure|puncture)|\bhelp(?:s|ing)?\b|\b(?:commonly|occasionally|often) used\b|\breport some\b/i;
+    const opensWithLimit = (t) => {
+      const limit = t.search(SCOPE_LIMIT), role = t.search(SCOPE_ROLE);
+      return limit >= 0 && (role < 0 || limit < role);
+    };
     const scopeBlock = (c) => {
       const s = (contentMode === "english" ? c.acupuncture_scope_en : c.acupuncture_scope_zh)
         || c.acupuncture_scope_zh || c.acupuncture_scope_en;
@@ -3983,11 +3994,14 @@
        * 而打架的方向剛好是危險的那一邊。標題跟著內容走,不要假設欄位語氣。 */
       const canText = usableText(s.can_treat);
       const canIsExclusion = /不適用|不屬|不得|絕不應|不應以|須立即|not applicable|outside (routine|the scope)|should never|is an emergency|requires emergency/i.test(canText);
+      const canIsLimit = canIsExclusion || opensWithLimit(canText);
+      // 這類句子後半常接「至多可輔助…」,英文印 Out of scope 會變成另一種相反,所以分開。
+      const limitEn = canIsExclusion ? "⚠️ Out of scope" : "⚠️ Acupuncture scope limits";
       const body = [
         row(modeText("⚠️ 不可單獨處理 / 注意", "⚠️ Precautions"), s.precautions, "k-scope-precaution"),
-        row(canIsExclusion ? modeText("⚠️ 針灸範圍限制", "⚠️ Out of scope")
-                           : modeText("針灸可作為", "Acupuncture may serve as"),
-            s.can_treat, canIsExclusion ? "k-scope-precaution" : "k-scope-can"),
+        row(canIsLimit ? modeText("⚠️ 針灸範圍限制", limitEn)
+                       : modeText("針灸可作為", "Acupuncture may serve as"),
+            s.can_treat, canIsLimit ? "k-scope-precaution" : "k-scope-can"),
         row(modeText("共同照護", "Co-management"), s.co_management, "k-scope-co"),
       ].join("");
       if (!body) return "";
