@@ -110662,6 +110662,294 @@
           "StatPearls PMID 29262171 (2026)"
         ]
       }
+    },
+    {
+      "id": "cond.rhabdomyolysis",
+      "entity_type": "biomedical_condition",
+      "name_zh": "橫紋肌溶解症",
+      "name_en": "Rhabdomyolysis",
+      "category": "pain_msk",
+      "icd_hint": "M62.82",
+      "aliases_zh": [
+        "橫紋肌溶解"
+      ],
+      "aliases_en": [
+        "Rhabdo"
+      ],
+      "review_status": "draft",
+      "authored_by": "model_draft",
+      "summary_zh": "橫紋肌溶解症是骨骼肌受損分解,肌紅蛋白、肌酸激酶與電解質等細胞內容物進入血液的臨床症候群,可造成急性腎損傷、電解質異常與心律不整。常見表現是肌肉痛、無力與深色尿,但只憑症狀無法確定,需要抽血驗肌酸激酶。",
+      "summary_en": "Rhabdomyolysis is a clinical syndrome in which skeletal muscle breaks down and releases intracellular contents such as myoglobin, creatine kinase and electrolytes into the blood. It can cause acute kidney injury, electrolyte disturbance and arrhythmia. Muscle pain, weakness and dark urine are common, but symptoms alone cannot confirm it; blood testing for creatine kinase is needed.",
+      "western_context_zh": "橫紋肌溶解症的診斷須結合臨床表現、病史及血清肌酸激酶（CK）檢驗；目前沒有適用於所有情況的單一診斷門檻，常用的共識參考值為CK超過正常值上限5倍或超過1,000 IU/L。早期CK可能尚未升高，單次正常結果不能排除本病，須由醫師安排必要的重複檢驗並追蹤趨勢。CK數值不能單獨判定疾病嚴重程度或腎損傷風險，亦須評估腎功能、電解質及必要的心電圖。尿液試紙陰性或尿色正常不能排除本病。熱傷害、脫水與橫紋肌溶解症可能有相似表現，亦可能同時存在，須由醫療人員評估。醫療處置包括及早評估補液需求、必要時靜脈輸液、監測並處理電解質異常及腎損傷；部分病人需透析。本段僅供臨床知識與文件對照，不作為自行治療指示。",
+      "western_context_en": "Diagnosis of rhabdomyolysis requires correlation of clinical findings and history with serum creatine kinase (CK) testing. No single diagnostic threshold applies to every situation; commonly used consensus reference criteria include CK above five times the upper limit of normal or above 1,000 IU/L. CK may not yet be elevated early in the course, and one normal result does not exclude rhabdomyolysis. Clinicians should arrange repeat testing and trend monitoring when indicated. CK alone cannot establish disease severity or kidney injury risk; renal function, electrolytes, and an ECG when indicated must also be assessed. A negative urine dipstick or normal urine color does not exclude rhabdomyolysis. Heat-related illness, dehydration, and rhabdomyolysis may present similarly and may coexist, requiring medical evaluation. Medical management includes early assessment of fluid requirements, intravenous fluids when indicated, and monitoring and management of electrolyte disturbances and kidney injury. Some patients require dialysis. This section provides clinical knowledge and documentation context only, not self-treatment instructions.",
+      "western_pathology_zh": "骨骼肌損傷後，肌紅蛋白及其他細胞內容物進入血液；肌紅蛋白相關的腎毒性及其他病理機轉可造成急性腎損傷。肌肉細胞釋出的鉀等電解質亦可能導致危險的心律不整。病因包括創傷或擠壓傷、長時間不動或肌肉受壓、過度體力活動、感染、代謝性肌病、藥物或其他物質、癲癇發作及遺傳性肌肉疾病。",
+      "western_pathology_en": "Following skeletal muscle injury, myoglobin and other cellular contents enter the bloodstream. Myoglobin-related nephrotoxicity and other pathological mechanisms may cause acute kidney injury. Electrolytes released from injured muscle cells, including potassium, may cause dangerous cardiac arrhythmias. Causes include trauma or crush injuries, prolonged immobilization or muscle compression, excessive physical exertion, infections, metabolic myopathies, medications or other substances, seizures, and inherited muscle disorders.",
+      "red_flags_zh": [
+        "無論是否有運動或勞動史，出現肌肉疼痛明顯超過預期、茶色或可樂色尿、異常疲倦而無法完成平常做得到的活動，任何一項均應立即停止活動並前往急診，評估是否為橫紋肌溶解症及進行CK檢驗。不得將症狀直接視為一般運動後痠痛。若出現肌肉無力、肢體無法活動或其他須呼叫急救的警訊，立即撥打911或當地急救電話。",
+        "尿液顏色正常或試紙陰性不能排除本病。症狀可能在肌肉受傷後數小時到數天才出現,跟一般延遲性痠痛的時間重疊,不能只憑時間判斷",
+        "尿量比平常減少：可能已有急性腎損傷或其他嚴重併發症，立即撥打911或當地急救電話。",
+        "疑似橫紋肌溶解症時，若出現新發心悸、昏厥、抽搐、嘔吐、胸痛或呼吸困難，可能代表電解質異常、心律不整或其他嚴重併發症，立即撥打911或當地急救電話。",
+        "患肢出現明顯超過傷勢預期的疼痛、持續加重的劇痛或肌肉被牽拉時疼痛顯著加劇，尤其伴隨局部腫脹、緊繃或刺麻感時，須警覺急性腔室症候群並立即前往急診。麻木、肌力下降或癱瘓可能代表嚴重或較晚期的神經肌肉損傷，不得等待這些症狀出現才就醫。若出現肌肉無力、肢體無法活動或無法安全前往急診，立即撥打911或當地急救電話。"
+      ],
+      "red_flags_en": [
+        "Regardless of whether exercise or physical work preceded the symptoms, muscle pain substantially greater than expected, tea- or cola-colored urine, or unusual fatigue preventing completion of normal activities warrants immediately stopping activity and going to an emergency department for evaluation of possible rhabdomyolysis and CK testing. Do not assume that these symptoms are ordinary post-exercise soreness. If muscle weakness, inability to move a body part, or other emergency-service warning signs are present, call 911 or the local emergency number immediately.",
+        "Normal urine color or a negative dipstick does not exclude it. Symptoms may begin hours to days after the muscle injury, overlapping with ordinary delayed soreness, so timing alone cannot tell them apart",
+        "Urine output below the person's usual level may indicate acute kidney injury or another serious complication. Call 911 or the local emergency number immediately.",
+        "In suspected rhabdomyolysis, new palpitations, fainting, seizures, vomiting, chest pain, or difficulty breathing may indicate electrolyte disturbances, cardiac arrhythmias, or other serious complications. Call 911 or the local emergency number immediately.",
+        "Limb pain substantially greater than expected for the injury, progressively worsening severe pain, or markedly increased pain when the affected muscles are stretched, particularly with swelling, tightness, or tingling, raises concern for acute compartment syndrome and requires immediate emergency department evaluation. Numbness, loss of muscle strength, or paralysis may indicate severe or advanced neuromuscular injury. Do not wait for these symptoms to develop before seeking care. If muscle weakness, inability to move the limb, or inability to travel safely to the emergency department is present, call 911 or the local emergency number immediately."
+      ],
+      "risk_factors_zh": [
+        {
+          "factor": "創傷或擠壓傷（暴露風險部分可預防）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        },
+        {
+          "factor": "長時間不動、肌肉受壓或長時間手術",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "劇烈或過度體力活動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "高溫暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)"
+        },
+        {
+          "factor": "statin及其他相關藥物或藥物交互作用。服用statin期間出現疑與藥物相關的新發、不明原因肌肉症狀，應暫停statin並當日聯絡開藥醫師；疑似急症時立即就醫，不得等待。未經醫師評估，不自行恢復statin",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24);DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+        },
+        {
+          "factor": "古柯鹼、安非他命、海洛因、PCP等物質",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "過量飲酒",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "癲癇發作",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "某些感染",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "低血磷與低血鉀（可由醫療人員評估及矯正）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "嚴重脫水（可能加重病情與腎損傷風險）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "遺傳性肌肉疾病",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Trauma or crush injuries (exposure risk is partially preventable)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        },
+        {
+          "factor": "Prolonged immobilization, muscle compression, or lengthy surgery",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "Intense or excessive physical exertion",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Heat exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)"
+        },
+        {
+          "factor": "Statins and other implicated medications or drug interactions. If new, unexplained muscle symptoms potentially related to statin use develop, temporarily stop the statin and contact the prescriber that day. Seek immediate care if an emergency is suspected. Do not restart the statin without medical evaluation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24);DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+        },
+        {
+          "factor": "Substances such as cocaine, amphetamines, heroin, and PCP",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Excessive alcohol use",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "Seizures",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Certain infections",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Low phosphate and potassium levels (potentially correctable; require medical evaluation)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Severe dehydration (may worsen the condition and increase kidney injury risk)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Inherited muscle diseases",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "疑似或急性橫紋肌溶解症不適用於針灸、推拿或按摩處置。本限制屬於臨床安全與轉診政策，並非對針灸療效的研究結論；目前本卡尚未完成相關針灸證據評估",
+        "precautions": "應立即停止活動並轉送急診評估；符合急救警訊者，立即撥打911或當地急救電話。不得以任何輔助療法延誤緊急醫療",
+        "co_management": "恢復期是否適合重新運動或接受輔助療法，須由主治醫師依病情及恢復狀況評估",
+        "evidence": "unknown",
+        "source": null
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Acupuncture, manual therapy, and massage are not appropriate interventions for suspected or acute rhabdomyolysis. This restriction represents a clinical safety and referral policy, not a conclusion from acupuncture efficacy research; acupuncture evidence has not been evaluated for this card",
+        "precautions": "Stop activity immediately and arrange emergency department evaluation. Call 911 or the local emergency number if emergency-service warning signs are present. Complementary therapies must not delay emergency medical care",
+        "co_management": "Resumption of exercise or consideration of complementary therapies during recovery requires assessment by the treating physician",
+        "evidence": "unknown",
+        "source": null
+      },
+      "field_sources": {
+        "summary_zh": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        ],
+        "summary_en": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        ],
+        "western_context_zh": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "western_context_en": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "western_pathology_zh": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)"
+        ],
+        "western_pathology_en": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)"
+        ],
+        "red_flags_zh": [
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "AHA: Symptoms, Diagnosis and Monitoring of Arrhythmia — https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia (read 2026-12-24)",
+          "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/ (read 2026-12-24)",
+          "分級與用語依 SOL C1 裁定(2026-12-24):docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md"
+        ],
+        "red_flags_en": [
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "AHA: Symptoms, Diagnosis and Monitoring of Arrhythmia — https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia (read 2026-12-24)",
+          "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/ (read 2026-12-24)",
+          "分級與用語依 SOL C1 裁定(2026-12-24):docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
+          "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+          "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+          "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
+          "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+          "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+          "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        ],
+        "acupuncture_scope_zh": [
+          "clinical safety and referral policy (SOL C1 ruling 2026-12-24); acupuncture evidence not assessed",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "clinical safety and referral policy (SOL C1 ruling 2026-12-24); acupuncture evidence not assessed",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ]
+      }
     }
   ]
 }
