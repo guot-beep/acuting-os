@@ -13,29 +13,29 @@
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
   "updated_at": "2026-12-24",
-  "main_sha": "e2380fce",
+  "main_sha": "0e707697",
   "totals": {
-    "packages": 44,
-    "with_contract_patch": 26,
+    "packages": 46,
+    "with_contract_patch": 28,
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3841,
+    "needs_approval": 4023,
     "blocked": 0,
     "awaiting": {
-      "ting": 1281,
-      "sol": 1792,
-      "clinical_safety": 1792
+      "ting": 1405,
+      "sol": 1972,
+      "clinical_safety": 1972
     },
-    "no_sol_or_ting_gate": 1593,
-    "superseded_items": 60,
-    "returned_by_review": 101,
+    "no_sol_or_ting_gate": 1595,
+    "superseded_items": 127,
+    "returned_by_review": 55,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 101,
-      "C_clinical_safety": 1792,
-      "D_ting": 2049,
-      "E_superseded": 60
+      "B_shape_or_evidence_returned": 55,
+      "C_clinical_safety": 1972,
+      "D_ting": 2051,
+      "E_superseded": 127
     }
   },
   "packages": [
@@ -144,7 +144,7 @@
     {
       "package_id": "package08",
       "branch": "antigravity/p08-patient-education-research-20261216",
-      "head_sha": "867dca86",
+      "head_sha": "1cf9e82f",
       "base_main_sha": "cc267d8e",
       "scope": "病人衛教:EducationModule / PatientEducationSelectionRecord / PatientEducationFollowUpRecord 契約候選、15 個臨床主題、安全治理與升級(Rev8);R4 子包:個人化衛教 15 模組、8 語言、插圖規格(SOL-ANTI-20261221-R4)",
       "record_count": "15 主題",
@@ -156,9 +156,10 @@
       "blockers": [
         "正式上線繼續暫停(Production Authorization = NOT_GRANTED);Ting 2026-12-22 只解除研究與 staging",
         "R4 十五模組只有中英文:日、韓、西、俄、越與 zh-Hans 的假譯文已清空(867dca86),還沒有真正的翻譯",
-        "第 15 題 edu.post_exercise_soreness 五處已改(867dca86),剩兩處用字:tick bite 要譯「蜱蟲叮咬」、「症兆」改「徵兆」",
+        "第 15 題 edu.post_exercise_soreness 用字已全部改對(51a96b57)",
         "SOL 未驗收;驗收前不開放選取",
-        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層"
+        "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層",
+        "第十五輪(2026-12-25):R4 1cf9e82f 的 16 處修正都對;5 題紅旗急迫程度等 SOL;P23 aa7a6105 退兩處小修(核准人漏掉 Ting、「慢行」錯字)"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -1050,31 +1051,30 @@
     {
       "package_id": "package12_atomic",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
         "分類記錄 146 筆名稱與舊 id 對照讀過:要跟藥卡一起上,先上會是空分類;G-CSF 受體位置的重複字已改",
         "SOL + 臨床安全未核准(153 張全部含安全欄)",
-        "退件 8 張仍未過:Antigravity 12/23 晚上重交 7 張(35b3e82a),逐張對標籤後都還有錯;理由在 master_manifest.json return_to_antigravity.redelivery_2026_12_24",
         "111 張的 325 個 safety flag 不在 16 字詞彙表",
         "SOL 要判的題:標的 7 題在 data/ingest/drugtarget_atomization.json sol_questions,另加 ketorolac 哺乳 1 題在 master_manifest.json sol_questions",
-        "4 張非處方標籤的卡內容超出標籤(levonorgestrel、famotidine、polyethylene glycol、bisacodyl),要補出處",
-        "29 張 36 條禁忌、警語或嚴重反應在引用的標籤找不到:逐條在 master_manifest.json 三個 label_*_check_2026_12_24(text、scope、adverse)的 needs_source_zh,要補出處或由 SOL 裁定刪除",
-        "mycophenolate 四欄仍寫 REMS,標籤沒有這一段,列入 SOL 題"
+        "mycophenolate 四欄仍寫 REMS,標籤沒有這一段,列入 SOL 題",
+        "退件 9 張:原 8 張加上 levonorgestrel(SOL 裁定要照產品拆成 3 張);理由在 master_manifest.json",
+        "上線前要補兩份登記:152 張都還沒登記在 data/pharmacology/dailymed_api_responses.json 與 medlineplus_verified_links.json,驗證器會擋"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_atomic",
       "branch": "claude/p12-atomic-staging-20261221",
       "scope": "P12 六批 161 味藥 + 分類法合併成一份,標的全部原子化(Ting 2026-12-21 核准甲方案)",
-      "record_count": "藥 161(可審 153、退件 8)、分類記錄 146(類別 81、標的 62、系統 3)",
+      "record_count": "藥 161(可審 152、退件 9)、分類記錄 146(類別 81、標的 62、系統 3)",
       "depends_on_order": [
         "p12_atomic_taxonomy",
         "p12_atomic_drugs"
       ],
       "architecture_review_note": "標的拆解、舊 id 對照、欄位契約已核准;不等於醫學內容核准。 2026-12-24:56 張的 112 條英文說明逐條對過後補回;22 張寫錯標籤章節號的懷孕哺乳等欄已照標籤改正,其中 15 張整欄重寫。 第十二輪:153 張的黑框與禁忌逐張對過各自引用的標籤全文,改 67 張;再查自稱黑框的句子與交互作用欄的「禁用」,改 15 張;再拿標籤的交互作用節對,30 張補上漏掉的併用警告;再拿標籤第 5 節與不良反應對,30 張補上漏掉的警告、9 張加註來源待補;合計 97 張。49 張補回標籤有、卡上漏掉的內容,29 張 36 條在引用的標籤找不到。剩下的次要小標列在 manifest,不補。",
-      "head_sha": "c06c1c59",
+      "head_sha": "133e2db7",
       "base_main_sha": "f975ea6a",
       "merges_clean_with_main": true,
       "touches_outside_staging": false,
@@ -1094,24 +1094,24 @@
           "clinical_safety": 162
         },
         "no_sol_or_ting_gate": 145
-      }
+      },
+      "sol_review_note": "2026-12-24:29 張 36 條來源缺口 SOL 已逐條裁定並套進稿件(原文 docs/research_packs/sol_batches_20261224/SOL_VERDICT_P12.md)。只裁這 36 條,不等於核准 152 張。"
     },
     {
       "package_id": "package12_main_safety_zh",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "67 條中文對讀過;SOL 題組 C2,SOL + 臨床安全未核准",
-        "28 條退件:現行英文跟標籤對不上、沒出處或來源劑型不對,要先改英文(SOL 題組 C3)。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json"
+        "剩 atropine 3 條暫不處理:SOL 要求先把針劑與眼藥水分開(Q4-1 到 Q4-3)"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_main_safety_zh",
       "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
       "scope": "main 既有 65 張西藥的安全欄中文(監測、過量、腎、肝等)",
-      "record_count": "95(修正稿 67 + 退件 28)",
+      "record_count": "95(67 條改由 c2_live_drug_monitoring_20261224 接手、25 條由 c3_live_drug_safety_20261224 接手、atropine 3 條暫停)",
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "head_sha": "c5619cae",
       "base_main_sha": "f975ea6a",
@@ -1122,24 +1122,93 @@
           "p12_main_safety_zh_67.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 67,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 67,
+          "architecture": 0,
           "ting": 0,
-          "sol": 67,
-          "clinical_safety": 67
+          "sol": 0,
+          "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 28,
-        "note": "數字以 claude_lift 那份為準"
+        "returned_by_review": 3,
+        "note": "SOL 裁定後 67 條英文也要一起改,舊稿不要再用",
+        "superseded": 67
       },
       "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_67.patch.json",
       "superseded_patches": [
         "p12_main65_safety_zh_immediate_7.patch.json",
         "p12_main65_field_extension_88.patch.json",
         "p12_main65_safety_zh_field_extension_candidates_88.json"
-      ]
+      ],
+      "superseded_by": "c2_live_drug_monitoring_20261224、c3_live_drug_safety_20261224"
+    },
+    {
+      "package_id": "c3_live_drug_safety_20261224",
+      "branch": "claude/c3-live-drug-safety-20261224",
+      "scope": "已上線西藥的安全說明修正(SOL C3 與補問)",
+      "record_count": "85 條、23 張藥卡",
+      "source_verification": "approved",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "Ting 同意寫核准檔並上線"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/c3_live_drug_safety_20261224",
+      "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C3.md。跟 C2 一起模擬寫入:檢查全過、缺陷數沒有變多。",
+      "head_sha": "2f740a77",
+      "gate": {
+        "patch_files": [
+          "c3_live_drug_safety.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 85,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 85,
+          "ting": 47,
+          "sol": 83,
+          "clinical_safety": 83
+        },
+        "no_sol_or_ting_gate": 2
+      }
+    },
+    {
+      "package_id": "c2_live_drug_monitoring_20261224",
+      "branch": "claude/c3-live-drug-safety-20261224",
+      "scope": "已上線西藥的監測、過量與監測補充(SOL C2、G1–G8、H1–H16)",
+      "record_count": "143 條、42 張藥卡",
+      "source_verification": "approved",
+      "sol_review": "partial",
+      "clinical_safety": "partial",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "14 條監測補充的英文與 ticagrelor 一處黑框誤標(K1)還沒給 SOL 看過:ChatGPT 分頁當晚沒有回應",
+        "Ting 同意寫核准檔並上線"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/c2_live_drug_monitoring_20261224",
+      "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C2.md。監測補充 14 條的英文是 Claude 照核准中文譯的。",
+      "head_sha": "2f740a77",
+      "gate": {
+        "patch_files": [
+          "c2_live_drug_monitoring_20261224.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 143,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 143,
+          "ting": 61,
+          "sol": 143,
+          "clinical_safety": 143
+        },
+        "no_sol_or_ting_gate": 0
+      }
     },
     {
       "package_id": "package17_batch5",
@@ -1464,7 +1533,7 @@
           "clinical_safety": 73
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 14,
+        "returned_by_review": 10,
         "superseded": 54,
         "note": "數字以 claude_lift 為準"
       },
@@ -1476,7 +1545,7 @@
     {
       "package_id": "package21_batch2",
       "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-      "head_sha": "67ce6eb3",
+      "head_sha": "9f206897",
       "base_main_sha": "3c58a110",
       "scope": "臨床安全證據續:其餘病症紅旗來源、登記檔 40 條 rf.* 引文",
       "record_count": "200",
@@ -1489,11 +1558,12 @@
       "touches_outside_staging": false,
       "architecture_review": "pending",
       "blockers": [
-        "登記檔 40 條:8 條有整條依據、放 non_whitelist_evidence;32 條退件",
+        "登記檔 40 條:第十二輪再收 5 條,還退 27 條",
         "病症紅旗來源跟 package21 併在同一份 claude_lift",
         "provenance_status 不改",
         "SOL + 臨床安全未核准",
-        "第十輪退件重交 15 條:收 12(5 張病症卡 10 條、登記檔 2 條,說過頭的已改),更年期泌尿生殖症候群 2 條與子宮肌瘤 1 條仍退"
+        "第十二輪重交 21 條全收:PMID、PMC 編號與引句對過;文獻沒寫到的部分已標「established biomedical knowledge」。病症紅旗來源的退件清完",
+        "第十五輪(2026-12-25):24 條登記檔紅旗的依據表已核對,引文都在全文裡;沒有整句有依據的,「查無官方出處」照留"
       ],
       "staging_dir": "data/staging/package21_batch2",
       "merges_clean_with_main": true,
@@ -1506,19 +1576,20 @@
           "batch8_red_flags_final12_conditions.patch.json",
           "batch9_registry_final12_red_flags.patch.json",
           "p21_returned_conditions_recovery.patch.json",
-          "p21_returned_rf_recovery.patch.json"
+          "p21_returned_rf_recovery.patch.json",
+          "p21_r12_recovery.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 156,
+        "needs_approval": 177,
         "blocked": 0,
         "awaiting": {
-          "architecture": 156,
-          "ting": 148,
-          "sol": 156,
-          "clinical_safety": 156
+          "architecture": 177,
+          "ting": 164,
+          "sol": 177,
+          "clinical_safety": 177
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 44,
+        "returned_by_review": 27,
         "superseded": 0,
         "note": "數字以 claude_lift 為準"
       },
