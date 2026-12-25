@@ -20,12 +20,12 @@
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3843,
+    "needs_approval": 3841,
     "blocked": 0,
     "awaiting": {
       "ting": 1281,
-      "sol": 1794,
-      "clinical_safety": 1794
+      "sol": 1792,
+      "clinical_safety": 1792
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 60,
@@ -33,7 +33,7 @@
     "by_class": {
       "A_architecture_only": 0,
       "B_shape_or_evidence_returned": 101,
-      "C_clinical_safety": 1794,
+      "C_clinical_safety": 1792,
       "D_ting": 2049,
       "E_superseded": 60
     }
@@ -176,35 +176,37 @@
     },
     {
       "package_id": "package08_r4_cards",
-      "branch": "claude/c9-r4-cards-landing-20261223",
+      "branch": "claude/sol-c1-verdict-20261224",
       "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
       "record_count": "2 新卡",
-      "source_verification": "in_review",
-      "sol_review": "pending",
-      "clinical_safety": "pending",
+      "source_verification": "approved",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
       "architecture_review": "approved",
-      "integration_readiness": "not_ready",
-      "blockers": [
-        "SOL 與臨床安全核准(核准後照 docs/ANTIGRAVITY_HANDOFF.md Package 08 的指令落庫)"
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "89b4416a"
       ],
-      "integration_commits": [],
       "staging_dir": "data/staging/package08/r4_cards",
-      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。",
+      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。 2026-12-24 revision 3:SOL 定稿逐字帶入;模擬入庫 30 支驗證器全過。",
       "gate": {
         "patch_files": [
           "p08_r4_cards.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 2,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 2,
+          "architecture": 0,
           "ting": 0,
-          "sol": 2,
-          "clinical_safety": 2
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 0
-      }
+        "no_sol_or_ting_gate": 0,
+        "applied": 2
+      },
+      "sol_review_note": "不要重送。SOL 2026-12-24 覆審 revision 3:16 條臨床安全全過、內容 15 過;最後 1 條(創傷改「可介入」)已照定稿改成 revision 4,SOL 說不必重送。原文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md、sol_verdict_c1_rev3_20261224.md。"
     },
     {
       "package_id": "package09",
