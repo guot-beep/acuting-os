@@ -120,11 +120,11 @@
     return `<section class="mj-block">
       <div class="mj-head"><h4>我寫的 <small>${entry && entry.updatedAt ? "最後修改 " + esc(localDate(entry.updatedAt)) : "還沒寫"}</small></h4>
         <button type="button" data-mj-edit>${J.hasWriting(entry) ? "編輯" : "開始寫這個月"}</button></div>
-      ${J.FIELDS.map((f) => `<div class="mj-field"><h5>${esc(f.zh)} <small>${esc(f.en)}</small></h5>${pre(e[f.key])}</div>`).join("")}
-      <div class="mj-field"><h5>印象深的病例 <small>Memorable cases</small></h5>
+      ${J.FIELDS.map((f) => `<div class="mj-field"><h5><span class="i18n-zh">${esc(f.zh)} </span><small>${esc(f.en)}</small></h5>${pre(e[f.key])}</div>`).join("")}
+      <div class="mj-field"><h5><span class="i18n-zh">印象深的病例 </span><small>Memorable cases</small></h5>
         ${e.highlights.length ? `<ul class="mj-plain">${e.highlights.map((h) => { const cs = seen.get(h.caseId) || { caseId: h.caseId, caseTitle: (cases().find((x) => x.id === h.caseId) || {}).caseTitle || "(病例已不在)" };
           return `<li><button type="button" class="ghost" data-mj-open="${attr(h.caseId)}">${esc(caseName(cs))} ↗</button>${h.note ? `<div class="mj-pre">${esc(h.note)}</div>` : ""}</li>`; }).join("")}</ul>` : `<div class="mj-empty">未選</div>`}</div>
-      <div class="mj-field"><h5>下個月提醒 <small>Reminders for next month — 下個月打開時會排在最上面讓你勾</small></h5>
+      <div class="mj-field"><h5><span class="i18n-zh">下個月提醒 </span><small>Reminders for next month — 下個月打開時會排在最上面讓你勾</small></h5>
         ${e.reminders.length ? `<ul class="mj-plain">${e.reminders.map((r) => `<li>${esc(r.text)}${r.carriedFrom ? ` <small>(從 ${esc(r.carriedFrom)} 帶過來)</small>` : ""}${r.status ? ` <small>${esc((J.REMINDER_STATUS.find((s) => s.key === r.status) || {}).zh || "")}</small>` : ""}</li>`).join("")}</ul>` : `<div class="mj-empty">未填</div>`}</div>
     </section>`;
   }
@@ -140,7 +140,7 @@
     return `<form class="mj-block mj-form" id="mjForm">
       <h4>${esc(monthLabel(selected))} · 我寫的</h4>
       <p class="note">用你自己的話;沒有就留空。上面的數字只是參考,不會自動寫進來。</p>
-      ${J.FIELDS.map((f) => `<label>${esc(f.zh)} <small>${esc(f.en)}</small><textarea name="${f.key}" rows="${f.key === "notes" ? 2 : 4}" placeholder="${attr(f.hint)}">${esc(e[f.key])}</textarea></label>`).join("")}
+      ${J.FIELDS.map((f) => `<label><span class="i18n-zh">${esc(f.zh)} </span><small>${esc(f.en)}</small><textarea name="${f.key}" rows="${f.key === "notes" ? 2 : 4}" placeholder="${attr(f.hint)}">${esc(e[f.key])}</textarea></label>`).join("")}
       <fieldset class="mj-pick"><legend>印象深的病例 <small>勾選,可以加一句為什麼</small></legend>
         ${pick.length ? pick.map((c) => `<div class="mj-pick-row"><label><input type="checkbox" name="hl" value="${attr(c.caseId)}" ${hl.has(c.caseId) ? "checked" : ""} /> ${esc(caseName(c))}${c.visits ? ` <small>${c.visits} 診${c.isNew ? " · 新" : ""}</small>` : ""}</label>
           <input name="hlnote:${attr(c.caseId)}" value="${attr(hl.get(c.caseId) || "")}" placeholder="為什麼印象深(選填)" /></div>`).join("") : `<div class="mj-empty">這個月沒有有日期的就診可選。</div>`}
@@ -153,7 +153,7 @@
   function searchHtml(data) {
     const hits = query ? J.searchEntries(data, query) : [];
     return `<details class="mj-search" ${query ? "open" : ""}><summary>搜尋所有月份 Search my journal</summary>
-      <input id="mjQuery" type="search" value="${attr(query)}" placeholder="例:手法、溝通、IT band" />
+      <input id="mjQuery" type="search" aria-label="搜尋月誌 Search journal" value="${attr(query)}" placeholder="例:手法、溝通、IT band" />
       ${query ? (hits.length ? `<ul class="mj-plain">${hits.map((h) => `<li><button type="button" class="ghost" data-mj-select="${attr(h.month)}">${esc(monthLabel(h.month))}</button> <small>${esc(h.label)}</small><div class="mj-pre mj-snip">${esc(h.text.slice(0, 160))}${h.text.length > 160 ? "…" : ""}</div></li>`).join("")}</ul>` : `<div class="mj-empty">沒有找到</div>`) : ""}
     </details>`;
   }
@@ -175,7 +175,7 @@
     const el = root();
     if (!el) return;
     const data = session.ensure();
-    if (!data) { el.innerHTML = `<p class="mj-warn">讀不到月誌:${esc(session.error())}</p>`; return; }
+    if (!data) { el.innerHTML = `<p class="mj-warn" role="alert"><strong data-mode-text data-bilingual="讀不到月誌 · Journal unavailable" data-english="Journal unavailable">${document.body.dataset.contentMode==="english"?"Journal unavailable":"讀不到月誌 · Journal unavailable"}</strong><br>${esc(session.error())}</p>`; return; }
     const today = new Date();
     const months = J.monthList(cases(), data, today);
     const pending = J.pendingMonth(cases(), data, today);

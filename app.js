@@ -1314,6 +1314,10 @@ function txt(v) {
 function modeText(bilingual, english) {
   return contentMode === "english" ? english : bilingual;
 }
+// 切換語言時不用重畫整頁的版本(setContentMode 會更新 data-mode-text)。
+function modeSpan(bilingual, english) {
+  return `<span data-mode-text data-bilingual="${escapeAttribute(bilingual)}" data-english="${escapeAttribute(english)}">${escapeHtml(modeText(bilingual, english))}</span>`;
+}
 
 function scoreMatch(q, ...fields) {
   const hay = fields.filter(Boolean).map((v) => String(v).toLowerCase());
@@ -2028,12 +2032,37 @@ if (document.readyState === "complete") setTimeout(settleAcuCardsGate, 0);
 else document.addEventListener("DOMContentLoaded", settleAcuCardsGate);
 window.addEventListener("load", settleAcuCardsGate);
 
+/* 切換語言會整頁重畫,中英文長短不同,原本在看的那張卡會漂走(量到最多約 400px,手機半個畫面)。
+ * 切換前記住畫面中間那一塊,重畫後放回同一個高度。有記錄 id 的用 id 找,沒有的用它在這一頁的位置找。 */
+function readingAnchor() {
+  const page = [...document.querySelectorAll("section[data-workspace]")].find((el) => el.dataset.workspace === document.body.dataset.activeWs && el.offsetHeight);
+  if (!page || window.scrollY < 40) return () => {};
+  let el = null;
+  for (const y of [0.45, 0.35, 0.55, 0.65]) for (const x of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+    el = el || document.elementFromPoint(innerWidth * x, innerHeight * y)?.closest("[data-record-id],[data-code],article,li,tr,details,h3,h4,p");
+    if (el && !page.contains(el)) el = null;
+  }
+  if (!el) return () => {};
+  const top = el.getBoundingClientRect().top;
+  const attr = ["data-record-id", "data-code"].find((name) => el.hasAttribute(name));
+  const same = attr ? `${el.tagName}[${attr}="${CSS.escape(el.getAttribute(attr))}"]` : "";
+  const path = [];
+  for (let node = el; node !== page; node = node.parentElement) path.unshift([...node.parentElement.children].indexOf(node));
+  return () => {
+    const now = (same && [...page.querySelectorAll(same)].find((node) => node.offsetHeight)) || path.reduce((node, i) => node && node.children[i], page);
+    if (now && now.tagName === el.tagName && now.offsetHeight) window.scrollBy({ top: now.getBoundingClientRect().top - top, behavior: "instant" });
+  };
+}
+
 function setContentMode(mode) {
+  const restoreReading = readingAnchor();
   contentMode = mode;
   localStorage.setItem(CONTENT_MODE_KEY, contentMode);
   updateContentModeUI();
   document.dispatchEvent(new CustomEvent("acuting:content-mode", { detail: { mode: contentMode } }));
   render();
+  restoreReading();
+  setTimeout(restoreReading, 0); // 導覽與標題在 microtask 才換字(js/router.js),高度會再變一次
 }
 
 function updateContentModeUI() {
@@ -9075,7 +9104,7 @@ function renderPatientCaseContext(item) {
         ${stage ? "" : `<span class="case-tag-empty">未確認 —— 不顯示月亮</span>`}
       </div>
       <div class="case-tag-line"><span class="case-tag-key">❤️ 類別</span>${hearts || `<span class="case-tag-empty">未分類</span>`}
-        ${suggestion ? `<span class="case-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${escapeHtml(S.CASE_CATEGORIES[suggestion.code].zh)}<small>(主訴有「${escapeHtml(suggestion.hits.slice(0, 3).join("」「"))}」)</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
+        ${suggestion ? `<span class="case-suggest">${modeSpan(`建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].zh}`, `Suggested ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].en}`)}<small>${modeSpan(`(主訴有「${suggestion.hits.slice(0, 3).join("」「")}」)`, `(chief complaint has "${suggestion.hits.slice(0, 3).join('", "')}")`)}</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
         <span class="case-tag-key case-tag-key-inline">情境</span>${chips(item.careContexts || [], (k) => S.CARE_CONTEXTS[k] ? `<span class="case-context">${escapeHtml(S.CARE_CONTEXTS[k].zh)}</span>` : "", "無")}
         ${S.CLINIC_SITES[item.clinicSite] ? `<span class="case-clinic">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : ""}
         ${window.AcuTingOutreachUI ? AcuTingOutreachUI.caseChipHtml(item) : ""}
@@ -10230,6 +10259,9 @@ function handoffLearningSummary(learning) {
   if (learning.status === "failed") return "學習層未寫入。請重新匯入同一份交接檔補寫。";
   if (learning.status !== "written") return "學習層 · 寫入狀態待確認";
   const { added, same, conflicts, gaps } = learning;
+  if (![added, same, conflicts].every(n => Number.isSafeInteger(n) && n >= 0) || !Array.isArray(gaps)) {
+    return "學習層 · 統計不完整，請核對原回執";
+  }
   return `學習層 · 新增 ${added} 項 · 已有 ${same} 項 · 衝突 ${conflicts} 項${conflicts ? "（保留原內容）" : ""} · 查不到的知識卡 ${gaps.length} 張`;
 }
 
@@ -10281,7 +10313,7 @@ function handoffReceiptHtml(receipt) {
     </div>
     <p class="handoff-receipt-summary">最近一批回執 · ${handoffReceiptSummary(receipt)}</p>
     ${learningSummary ? `<p class="handoff-receipt-summary"${receipt.learning.status === "failed" ? ' role="alert"' : ""}>${escapeHtml(learningSummary)}</p>` : ""}
-    ${receipt.learning?.status === "written" && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
+    ${receipt.learning?.status === "written" && Array.isArray(receipt.learning.gaps) && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
       <summary>查看未找到的知識卡 ID</summary>
       <ul>${receipt.learning.gaps.map(id => `<li><code>${escapeHtml(id)}</code></li>`).join("")}</ul>
     </details>` : ""}
@@ -10887,7 +10919,7 @@ function renderVisitBrief(item, notesDesc) {
     // 「無」等於替她回答了一個沒問過的安全問題。同一份程式碼在
     // computeCareReadiness 早就寫下這條規則(「none recorded is
     // indistinguishable from not-asked → partial, never ok」),這裡沒跟上。
-    ltRows.push(["上次以來的不良事件", aeCount ? `本次記錄 ${aeCount} 筆` : "未記錄(不等於沒有)"]);
+    ltRows.push(["上次以來的不良事件", aeCount ? modeText(`本次記錄 ${aeCount} 筆`, `Recorded this visit: ${aeCount}`) : modeText("未記錄(不等於沒有)", "Not recorded. This does not mean none")]);
     if (L.patientPerspective) ltRows.push(["病人今日優先事項", L.patientPerspective]);
     lastTreatmentHtml = `<div class="brief-last">
       <small class="brief-last-label">上次治療 Last treatment</small>
@@ -11838,8 +11870,10 @@ function linkifyNoteTerms(value, separators, resolveTerm, fallback) {
 function linkifyPointsUsed(value, fallback = "未填") {
   // Point lists split on commas or any whitespace ("LI4 LR3 太陽").
   const index = buildPointTermIndex();
+  // 病歷寫 SJ5 / LV3 / UB40,卡片是 TE5 / LR3 / BL40(對照同 js/auto-link.js)。只影響連結,原文照印。
+  const alias = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
   return linkifyNoteTerms(value, /([,，、;；\/\n\s]+)/, (term) => {
-    const code = index.get(term.toUpperCase()) || index.get(term) || index.get(term.toLowerCase());
+    const code = index.get(term.toUpperCase()) || index.get(term.toUpperCase().replace(/^([A-Z]+)-?(?=\d+$)/, (_, p) => alias[p] || p)) || index.get(term) || index.get(term.toLowerCase());
     return code ? `#point/${encodeURIComponent(code)}` : "";
   }, fallback);
 }
@@ -11920,6 +11954,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
     cell("手法 Modalities", modalText),
+    cell("留針 Retention", has(note.retentionMinutes) ? `${note.retentionMinutes} min` : ""),
+    cell("進針數 Needles", note.needleCount),
     cell("方藥 Formula / Herbs", herbText, linkifyFormulaHerbs(herbText)),
     cell("生命徵象 Vitals", note.vitals),
     cell("療效 Outcomes", note.outcomes),
@@ -11954,6 +11990,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
         ${miniCells}
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
+      ${/* 醫囑與下次追問:原本只有進編輯才看得到(2026-12-24,C11 T5 修正) */""}
+      ${(note.advice || note.followUp) ? `<div class="tcm-dx-row">${cell("醫囑 Advice", note.advice)}${cell("下次追蹤 Follow-up", note.followUp)}</div>` : ""}
       ${renderLifestyleAdverseEventsView(note)}
       ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}
@@ -14817,7 +14855,7 @@ function renderChannelOverviewCard(ch) {
           
           <div style="margin-top: 0.85rem;">
             <div class="channel-point-search-bar" style="margin-bottom: 0.85rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="channelPointSearchInput" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
+              <input type="text" id="channelPointSearchInput" aria-label="${en ? "Search points on this channel" : "搜尋本經穴位 Search points"}" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
               <span id="channelPointSearchCount" style="font-size: 0.82rem; color: #5a7566; font-weight: 700;">${en ? `Showing all ${ch.points_curriculum.length} points` : `顯示全部 ${ch.points_curriculum.length} 穴`}</span>
             </div>
 
