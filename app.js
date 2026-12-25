@@ -8271,13 +8271,17 @@ function supplementSafetyNotes(card) {
   const raw = card && card.key_safety_notes;
   if (!Array.isArray(raw)) return { flagged: [], rest: [] };
   const flagged = [], rest = [];
+  const IC = globalThis.AcuTingInteractionCheck;
   for (const n of raw) {
     if (!n || typeof n !== "object") continue;
-    const text = String(n.note_zh || n.note_en || "").trim();
-    if (!text) continue;
-    const flags = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 只有一種語言時(舊卡只有英文)兩種模式都印那一種,安全備註不因缺翻譯而消失;兩種都沒有才略過。
+    const zh = String(n.note_zh || "").trim(), en = String(n.note_en || "").trim();
+    if (!zh && !en) continue;
+    const codes = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 旗標是代號,印對照表的名稱;查不到名稱的不印,備註本身照樣展開(分組看 codes,不看名稱)。
+    const labels = codes.map((c) => (IC ? IC.suppFlagLabel(globalThis.ACUTING_KNOWLEDGE, c) : null)).filter(Boolean);
     const source = n.source && n.source.name ? String(n.source.name) : "";
-    (flags.length ? flagged : rest).push({ text, flags, source });
+    (codes.length ? flagged : rest).push({ text: zh || en, textEn: en || zh, flags: labels.map((l) => l.zh), flagsEn: labels.map((l) => l.en), source });
   }
   return { flagged, rest };
 }
@@ -8328,6 +8332,9 @@ function renderAgentExposureSafety(exposure) {
   const med = medicationSafetyNotes(found.card);
   // 三種卡片形狀的備註併成同一組(來源不同,可行動性判準相同)
   const notes = { flagged: [...supp.flagged, ...med.flagged], rest: [...supp.rest, ...med.rest] };
+  // 補充劑備註有中英兩份(textEn / flagsEn),跟著語言模式換;西藥備註只有一份,照印。
+  const noteText = (n) => (n.textEn ? modeSpan(n.text, n.textEn) : escapeHtml(n.text));
+  const noteFlags = (n) => (n.flagsEn ? modeSpan(n.flags.join(" · "), n.flagsEn.join(" · ")) : n.flags.map(escapeHtml).join(" · "));
   if (!boxed.length && !contra.length && !notes.flagged.length && !notes.rest.length) return "";
   const parts = [];
   // 黑框警告直接展開:FDA 最高級別的警告不該藏在要點開的地方
@@ -8337,7 +8344,7 @@ function renderAgentExposureSafety(exposure) {
   // 帶交互作用標記的補充劑備註 = 可行動的,跟黑框一樣直接展開
   if (notes.flagged.length) {
     parts.push(`<div class="agent-safety-flagged"><strong>⚠ 交互作用註記 Interaction note</strong>${notes.flagged.map((n) =>
-      `<p>${escapeHtml(n.text)}${n.flags.length ? ` <span class="agent-safety-flag">${n.flags.map(escapeHtml).join(" · ")}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
+      `<p>${noteText(n)}${n.flags.length ? ` <span class="agent-safety-flag">${noteFlags(n)}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
     ).join("")}</div>`);
   }
   if (contra.length) {
@@ -8345,7 +8352,7 @@ function renderAgentExposureSafety(exposure) {
   }
   if (notes.rest.length) {
     parts.push(`<details class="agent-safety-contra"><summary>其他安全備註 Other safety notes（${notes.rest.length}）</summary><ul>${notes.rest.map((n) =>
-      `<li>${escapeHtml(n.text)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
+      `<li>${noteText(n)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
     ).join("")}</ul></details>`);
   }
   return `<div class="agent-safety">${parts.join("")}</div>`;

@@ -69,6 +69,11 @@ for (const rc of cw.risk_classes) {
   check(`對照表 ${rc.id}:有中文名`, !!String(rc.name_zh || "").trim());
 }
 for (const f of drugFlagsInData) check(`藥卡旗標 ${f} 在對照表有中文名(不然畫面會不顯示它)`, !!IC.drugFlagLabel(K, f));
+check("補充劑卡上真的有旗標可以查", suppFlagsInData.size > 0);
+for (const f of suppFlagsInData) {
+  const l = IC.suppFlagLabel(K, f);
+  check(`補充劑旗標 ${f} 在對照表有中英文名(不然病例頁會不顯示它)`, !!(l && l.zh && l.en && !/_/.test(l.zh + l.en)), l);
+}
 
 // ── 引擎 ──
 const FXZ = "formula.xue_fu_zhu_yu_tang";
@@ -96,6 +101,9 @@ check("華法林 × 人參:同一組已有 A,B 不重列", !r2.tierB.some((b) =>
 const r3 = IC.check(K, { exposures: [ex("drug.warfarin"), ex("supp.garlic")] });
 check("華法林 + 大蒜補充劑:A 層命中(標籤列已連到 supp.garlic)", r3.tierA.some((a) => a.otherId === "supp.garlic"), r3.tierA);
 check("華法林 + 大蒜補充劑:B 不重列同一組", !r3.tierB.some((b) => b.otherId === "supp.garlic"));
+// 兩張卡都標了高血鉀,就不准回「沒有命中」(2026-12-24 鉀卡入庫時量到的缺口)
+const r3k = IC.check(K, { exposures: [ex("drug.lisinopril"), ex("supp.potassium")] });
+check("lisinopril + 鉀補充劑:B 層高血鉀類命中,逐字引用鉀卡備註", r3k.tierB.some((b) => b.riskClassId === "high_potassium" && b.otherId === "supp.potassium" && b.otherQuotes.length > 0), r3k.tierB);
 const r3b = IC.check(K, { exposures: [ex("drug.sertraline"), ex("supp.st_johns_wort")] });
 check("sertraline + 聖約翰草補充劑:A 層命中", r3b.tierA.some((a) => a.otherId === "supp.st_johns_wort"), r3b.tierA);
 const r3c = IC.check(K, { exposures: [ex("drug.apixaban"), ex("supp.omega_3")] });

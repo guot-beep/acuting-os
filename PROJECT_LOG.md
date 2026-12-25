@@ -1,3 +1,11 @@
+# 2026-12-24 — Package 20:鉀、左旋麩醯胺酸、左旋離胺酸三張補充劑卡入庫(Claude;Ting「SOL 審完了，把核准的卡整合上線」)
+
+- SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`。第二批 14 張裡 3 張內容與臨床安全雙項 APPROVE,只入這 3 張;第一批 20 張 0 張雙項核准。`cond.labor_preparation` 沒送審,等產科背景的人看。
+- `supplements` 36 → 39 張,舊卡沒動。BIO Appendix C 例子對上 18 → 21/35。
+- 修 bug(病例頁用藥列,app.js):補充劑旗標原本印代號(`ace_inhibitors`),英文模式也印中文備註。改成查 `integrative_flag_crosswalk.json` 的 `supplement_flag_labels`,備註跟著語言模式換;只有一種語言的舊卡照印那一種。
+- 交互檢查:lisinopril 與鉀兩張卡都標了高血鉀,原本回「沒有命中」。對照表加 `high_potassium` 一類,只用卡上已有的旗標。
+- 還有缺口:藥卡只有 lisinopril 一張標了高血鉀。losartan、valsartan、spironolactone 沒有這個旗標,跟鉀一起用時交互檢查仍不會命中(鉀卡自己的警語有點名這幾類藥)。
+- 兩支既有檢查加了斷言:旗標沒登記中英文名就擋下;雙語與英文模式各印對的備註;lisinopril + 鉀必須命中。
 ## 2026-12-24 — C8 Rev 2:診後摘要、結帳畫面與診前單共用一套安全判讀(Claude;Ting「不等SOL擬自行決定」,修 bug)
 
 - **判讀**(`js/avs.js`):分成使用中、要確認、確定沒有、過敏、資料矛盾。用藥帳使用中或需要時用的抗凝血/抗血小板藥,旗標沒填也會提醒;藥物庫 10 種藥的中英文名與商品名都認得。

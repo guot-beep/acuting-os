@@ -1,0 +1,385 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch2",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "a29837b0",
+  "scope": "NCBAHM 2026 BIO Appendix C gap supplements (17 new draft supp.* cards, entire collection high-risk safety tier)",
+  "items": [
+    {
+      "item_id": "package20.batch2.supp.potassium",
+      "op": "add_record",
+      "record_id": "supp.potassium",
+      "record": {
+        "id": "supp.potassium",
+        "name_zh": "鉀",
+        "name_en": "Potassium",
+        "aliases": [
+          "potassium chloride",
+          "potassium citrate",
+          "potassium gluconate"
+        ],
+        "category": "minerals",
+        "maturity": "skeleton",
+        "common_forms_en": [
+          "potassium chloride",
+          "potassium citrate",
+          "potassium gluconate",
+          "potassium bicarbonate"
+        ],
+        "common_forms_zh": [
+          "氯化鉀",
+          "檸檬酸鉀",
+          "葡萄糖酸鉀",
+          "碳酸氫鉀"
+        ],
+        "typical_dose_range_en": "Adult dietary Adequate Intake (AI) from food: 3,400 mg/day (men), 2,600 mg/day (women); dietary AIs do NOT apply to patients with impaired potassium excretion. Many U.S. potassium supplements contain no more than 99 mg elemental potassium per serving due to intestinal injury safety concerns from certain oral potassium drugs; 99 mg is neither a universal legal supplement limit nor a universally safe dose. Higher-potassium products and potassium chloride salt substitutes can also cause hyperkalemia (NIH ODS).",
+        "typical_dose_range_zh": "健康成人飲食足夠攝取量：男性每日 3,400 毫克、女性每日 2,600 毫克；飲食足夠攝取量不適用於排鉀功能受損患者。許多美國鉀補充品每份含元素鉀不超過 99 毫克，源於部分口服鉀鹽藥品的腸道損傷安全疑慮；99 毫克不是所有補充品的法定劑量上限，也不是適用所有患者的安全劑量。較高含量產品及含氯化鉀低鈉代鹽亦可能造成高血鉀（美國國家衛生院膳食補充劑辦公室）。",
+        "dose_source": {
+          "name": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
+        },
+        "key_safety_notes": [
+          {
+            "note_en": "Patients with impaired renal function, known hyperkalemia, adrenal insufficiency, or medications that reduce potassium excretion (ACE inhibitors, ARBs, potassium-sparing diuretics, NSAIDs, and calcineurin inhibitors such as tacrolimus/cyclosporine) should NOT self-supplement without assessment of serum potassium and renal function. Reconcile ALL potassium sources (supplements, prescription potassium salts, potassium-containing salt substitutes, and other potassium products). Hyperkalemia may be completely asymptomatic; marked weakness, palpitations, syncope, or arrhythmia require immediate emergency assessment—symptoms alone cannot establish safety.",
+            "note_zh": "腎功能不全、已知高血鉀、腎上腺功能不全，或使用抑制排鉀藥物（血管張力素轉換酶抑制劑、血管張力素受體阻斷劑、保鉀利尿劑、非類固醇消炎藥及鈣調磷酸酶抑制劑如 tacrolimus／cyclosporine）者，不得在未確認血鉀及腎功能的情況下自行補鉀。用藥核對須涵蓋所有來源之鉀（補充劑、處方鉀鹽、含鉀代鹽及其他含鉀製劑）。高血鉀可能完全無症狀；出現明顯肌無力、心悸、昏厥或心律異常時須立即急診評估，不得依無症狀自行判斷安全。",
+            "interaction_flags": [
+              "ace_inhibitors",
+              "arbs",
+              "potassium_sparing_diuretics",
+              "nsaids",
+              "calcineurin_inhibitors",
+              "ckd_hyperkalemia",
+              "potassium_salt_substitutes"
+            ],
+            "source": {
+              "name": "NIH ODS / MedlinePlus / PubMed",
+              "url": "https://medlineplus.gov/ency/article/001179.htm"
+            }
+          },
+          {
+            "note_en": "Concentrated oral potassium salts can cause gastrointestinal irritation, ulceration, or stricture; prescription potassium replacement requires physician dosing and serum potassium/renal monitoring.",
+            "note_zh": "高濃度口服鉀鹽可引起胃腸刺激、黏膜潰瘍或狹窄；治療低血鉀須由醫師處方並定期監測血鉀與腎功能。",
+            "interaction_flags": [
+              "gi_ulceration",
+              "prescription_monitoring"
+            ],
+            "source": {
+              "name": "NIH ODS",
+              "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
+            }
+          }
+        ],
+        "interaction_focus": {
+          "classes": {
+            "anticoagulant": {
+              "status": "no_specific_flag_in_source",
+              "staged_label": "no_specific_flag_in_primary_source",
+              "note_en": null
+            },
+            "immunosuppressant": {
+              "status": "possible_concern",
+              "staged_label": "calcineurin_inhibitors_hyperkalemia",
+              "note_en": "Calcineurin-inhibitor immunosuppressants (tacrolimus, cyclosporine) can elevate serum potassium (PMID 25047526; PMID 34292479); review serum potassium before any potassium supplementation."
+            },
+            "thyroid": {
+              "status": "no_specific_flag_in_source",
+              "staged_label": "no_specific_flag_in_primary_source",
+              "note_en": null
+            }
+          },
+          "focus_note_en": "Primary safety hazard is life-threatening hyperkalemia (often asymptomatic) in CKD or with ACE inhibitors, ARBs, potassium-sparing diuretics, NSAIDs, and calcineurin inhibitors; reconcile supplements, prescription potassium salts, and potassium chloride salt substitutes together.",
+          "source": {
+            "name": "NIH ODS / PubMed",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25047526/"
+          },
+          "staging_ref": "package20_board_gap_cards/batch2"
+        },
+        "evidence_snapshot_en": "Essential intracellular electrolyte required for nerve conduction, muscle contraction, and vascular tone. Higher dietary potassium intake is associated with lower blood pressure in healthy populations; OTC supplements and potassium chloride salt substitutes must not replace medically supervised potassium therapy and require careful screening for hyperkalemia risk.",
+        "evidence_snapshot_zh": "維持神經傳導、肌肉收縮與血管張力之必需細胞內電解質。健康族群足量飲食鉀攝取與較低血壓相關；非處方補充品與含鉀代鹽不可取代醫師監控之補鉀治療，且須嚴格篩檢高血鉀風險。",
+        "evidence_source": {
+          "name": "NIH ODS",
+          "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
+        },
+        "related_herb_id": null,
+        "related_drugclass_review_flags": [],
+        "sources": [
+          {
+            "name": "NIH ODS — Potassium Health Professional Fact Sheet",
+            "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/"
+          },
+          {
+            "name": "MedlinePlus — Hyperkalemia (High Potassium Level)",
+            "url": "https://medlineplus.gov/ency/article/001179.htm"
+          },
+          {
+            "name": "Rev Endocr Metab Disord (2021) — Mechanisms and Management of Drug-Induced Hyperkalemia in Kidney Transplant Patients",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34292479/"
+          }
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppC",
+          "locator": "BIO Appendix C: Minerals (potassium)"
+        },
+        {
+          "type": "url",
+          "url": "https://ods.od.nih.gov/factsheets/Potassium-HealthProfessional/",
+          "locator": "NIH ODS — Potassium Health Professional Fact Sheet"
+        }
+      ],
+      "revision": 2
+    },
+    {
+      "item_id": "package20.batch2.supp.l_glutamine",
+      "op": "add_record",
+      "record_id": "supp.l_glutamine",
+      "record": {
+        "id": "supp.l_glutamine",
+        "name_zh": "左旋麩醯胺酸",
+        "name_en": "L-Glutamine",
+        "aliases": [
+          "glutamine",
+          "levoglutamide"
+        ],
+        "category": "amino_acids_performance",
+        "maturity": "skeleton",
+        "common_forms_en": [
+          "free-form L-glutamine powder",
+          "L-glutamine capsules",
+          "prescription pharmaceutical-grade L-glutamine oral powder (sickle cell disease)"
+        ],
+        "common_forms_zh": [
+          "游離型左旋麩醯胺酸粉劑",
+          "左旋麩醯胺酸膠囊",
+          "處方級口服左旋麩醯胺酸粉劑（鐮刀型紅血球疾病專用）"
+        ],
+        "typical_dose_range_en": "No established DRI or safe therapeutic OTC dose. Prescription Endari (L-glutamine oral powder) is FDA-approved to reduce acute complications of sickle cell disease in patients aged 5 years and older at weight-based dosing of 5–15 g twice daily (10–30 g/day total; DailyMed SPL); this indication-specific prescription regimen must NOT be extrapolated to routine OTC supplementation.",
+        "typical_dose_range_zh": "非處方補充劑無官方建議或安全治療劑量。美國食品藥物管理局核准處方級 Endari 用於減少五歲以上鐮刀型紅血球疾病患者的急性併發症，處方劑量依體重為每次 5 至 15 克、每日兩次（每日總量 10 至 30 克；DailyMed 藥品仿單）；此為特定疾病的處方藥劑量，不可直接套用為一般非處方營養補充劑量。",
+        "dose_source": {
+          "name": "DailyMed (FDA SPL)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5a783f4-12ef-4326-8faa-40018e45ba3b"
+        },
+        "key_safety_notes": [
+          {
+            "note_en": "The REDOXS randomized trial (PMID 23594003) enrolled 1,223 mechanically ventilated ICU adults with multiorgan failure and administered early intravenous and enteral glutamine, observing increased in-hospital and 6-month mortality. These results argue against routine high-dose supplementation in comparable critically ill patients but cannot be directly extrapolated to healthy adults taking oral OTC supplements.",
+            "note_zh": "REDOXS 隨機試驗（PMID 23594003）納入 1,223 位接受機械通氣且有多重器官衰竭的加護病房成人，採早期靜脈及腸道補充麩醯胺酸，結果顯示住院及六個月死亡率升高。此結果支持避免在相似重症患者常規高劑量補充，但不能直接推定一般健康成人口服補充具有相同死亡風險。",
+            "interaction_flags": [
+              "critical_illness_multi_organ_failure"
+            ],
+            "source": {
+              "name": "NEJM / PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/23594003/"
+            }
+          },
+          {
+            "note_en": "Prescription L-glutamine (Endari FDA label) reports adverse reactions including constipation, nausea, headache, abdominal pain, cough, extremity pain, back pain, and chest pain. New or severe chest pain—particularly with dyspnea, syncope, or diaphoresis—must NEVER be dismissed as a routine supplement adverse effect and requires immediate emergency evaluation (MedlinePlus). OTC safety data in active cancer or severe hepatic/renal disease are limited.",
+            "note_zh": "處方級左旋麩醯胺酸仿單（DailyMed）記載不良反應含便祕、噁心、頭痛、腹痛、咳嗽、肢體痛、背痛與胸痛。新發、嚴重或伴呼吸困難、暈厥、出汗的胸痛絕不可視為正常補充劑副作用，應立即急診評估（美國國家醫學圖書館）。非處方補充劑於癌症或重度肝腎疾病之安全性資料有限。",
+            "interaction_flags": [
+              "chest_pain_emergency_warning",
+              "oncology_review",
+              "limited_otc_safety_data"
+            ],
+            "source": {
+              "name": "DailyMed / MedlinePlus",
+              "url": "https://medlineplus.gov/ency/article/003079.htm"
+            }
+          }
+        ],
+        "interaction_focus": {
+          "classes": {
+            "anticoagulant": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            },
+            "immunosuppressant": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            },
+            "thyroid": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            }
+          },
+          "focus_note_en": "Avoid routine high-dose glutamine in critically ill patients with multiorgan failure (REDOXS NEJM RCT, PMID 23594003); OTC drug-interaction data are limited (consult prescribing clinician for complex regimens).",
+          "source": {
+            "name": "NEJM / PubMed",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23594003/"
+          },
+          "staging_ref": "package20_board_gap_cards/batch2"
+        },
+        "evidence_snapshot_en": "Prescription L-glutamine (Endari) is FDA-approved to reduce acute complications of sickle cell disease (ages >=5 years). Some studies suggest benefit in selected patients with postinfectious diarrhea-predominant IBS and increased intestinal permeability (PMID 30108163), but this does NOT establish efficacy for all IBS, generalized intestinal permeability complaints, or athletic recovery.",
+        "evidence_snapshot_zh": "處方級左旋麩醯胺酸（Endari）獲核准用於減少五歲以上鐮刀型紅血球疾病急性併發症。部分研究顯示具有腸道通透性異常的感染後腹瀉型腸躁症患者可能獲益（PMID 30108163），但不能推廣為所有腸躁症、一般腸漏或運動恢復用途的確立療效。",
+        "evidence_source": {
+          "name": "DailyMed / PubMed (Gut 2019)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30108163/"
+        },
+        "related_herb_id": null,
+        "related_drugclass_review_flags": [],
+        "sources": [
+          {
+            "name": "DailyMed (FDA SPL) — ENDARI (L-glutamine) Oral Powder (2025)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d5a783f4-12ef-4326-8faa-40018e45ba3b"
+          },
+          {
+            "name": "NEJM (2013) — REDOXS Randomized Trial of Glutamine in Critically Ill Patients",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23594003/"
+          },
+          {
+            "name": "Gut (2019) — Randomised Placebo-Controlled Trial of Dietary Glutamine in Postinfectious IBS-D",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30108163/"
+          },
+          {
+            "name": "MedlinePlus — Chest Pain Emergency Evaluation",
+            "url": "https://medlineplus.gov/ency/article/003079.htm"
+          }
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppC",
+          "locator": "BIO Appendix C: Amino acids (L-glutamine)"
+        },
+        {
+          "type": "pubmed",
+          "id": "43090421",
+          "locator": "Metabolites (2026) — Glutamine Supplementation Review"
+        },
+        {
+          "type": "pubmed",
+          "id": "42875940",
+          "locator": "Acute Crit Care (2026) — Glutamine in Critically Ill Patients"
+        }
+      ],
+      "revision": 2
+    },
+    {
+      "item_id": "package20.batch2.supp.l_lysine",
+      "op": "add_record",
+      "record_id": "supp.l_lysine",
+      "record": {
+        "id": "supp.l_lysine",
+        "name_zh": "左旋離胺酸",
+        "name_en": "L-Lysine",
+        "aliases": [
+          "lysine",
+          "L-lysine hydrochloride"
+        ],
+        "category": "amino_acids_performance",
+        "maturity": "skeleton",
+        "common_forms_en": [
+          "L-lysine hydrochloride tablets/capsules",
+          "L-lysine powder",
+          "topical lysine lip balms"
+        ],
+        "common_forms_zh": [
+          "鹽酸左旋離胺酸錠劑／膠囊",
+          "左旋離胺酸粉劑",
+          "外用離胺酸護唇製劑"
+        ],
+        "typical_dose_range_en": "Existing herpes simplex prophylaxis trials are small and inconsistent. One small trial suggests that doses above 3 g/day may reduce recurrence, while doses <1 g/day without low-arginine diets appeared ineffective; a reliably effective or safe long-term supplemental dose has NOT been established (PMID 30881246).",
+        "typical_dose_range_zh": "既有單純皰疹預防研究規模較小且結果不一致。一項小型研究提示每日 3 克以上可能減少復發（低於每日 1 克且無低精胺酸飲食未見效益），尚無足夠證據確立可靠有效劑量或長期高劑量安全性（PMID 30881246）。",
+        "dose_source": {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+        },
+        "key_safety_notes": [
+          {
+            "note_en": "High doses may cause gastrointestinal symptoms. The literature (PMID 30881246 / PMC6419779) identifies theoretical safety concerns in patients with cardiovascular or gallbladder disease; supplement safety data are limited in renal impairment, pregnancy, and lactation. The cited evidence does NOT establish hypercalcemia or a clinical interaction with calcium supplements.",
+            "note_zh": "高劑量可能引起胃腸不適。醫學文獻（PMID 30881246／PMC6419779）指出心血管或膽囊疾病患者存在理論性安全疑慮；腎功能不全、懷孕及哺乳期間缺乏充分補充劑安全資料。現有來源不足以確立高血鈣或鈣補充劑交互作用。",
+            "interaction_flags": [
+              "gallbladder_disease",
+              "cardiovascular_disease_caution",
+              "renal_impairment"
+            ],
+            "source": {
+              "name": "PubMed / PMC",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419779/"
+            }
+          },
+          {
+            "note_en": "Does not replace prescription antiviral therapy (acyclovir, valacyclovir) for severe, immunocompromised, or frequent herpes simplex infections. Suspected ocular herpes—particularly with eye pain, photophobia, or visual changes—requires urgent same-day ophthalmic assessment; lysine must NEVER delay antiviral treatment.",
+            "note_zh": "不可取代處方抗病毒藥物（如 acyclovir、valacyclovir）用於重症、免疫低下或頻繁復發之單純皰疹感染。疑似眼部皰疹，尤其出現眼痛、畏光或視力變化者，需當日緊急眼科評估，不得以離胺酸延誤抗病毒治療。",
+            "interaction_flags": [
+              "antiviral_non_substitution",
+              "ocular_herpes_urgent_referral"
+            ],
+            "source": {
+              "name": "NEI / PubMed",
+              "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/corneal-conditions"
+            }
+          }
+        ],
+        "interaction_focus": {
+          "classes": {
+            "anticoagulant": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            },
+            "immunosuppressant": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            },
+            "thyroid": {
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": null
+            }
+          },
+          "focus_note_en": "Theoretical caution in cardiovascular and gallbladder disease (PMC6419779); cited evidence does not establish calcium-supplement interaction; urgent same-day ophthalmology referral for suspected ocular herpes.",
+          "source": {
+            "name": "PubMed",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+          },
+          "staging_ref": "package20_board_gap_cards/batch2"
+        },
+        "evidence_snapshot_en": "Essential amino acid hypothesized to antagonize L-arginine utilization in herpes simplex virus replication. Existing HSV prophylaxis trials are small and inconsistent; a reliably effective dose has not been established, and efficacy for acute HSV treatment is unproven.",
+        "evidence_snapshot_zh": "人體必需胺基酸，學理上推測可能拮抗單純皰疹病毒複製所需之精胺酸。既有單純皰疹預防研究規模小且結果不一致，尚未確立可靠有效劑量，對急性發作之療效亦未證實。",
+        "evidence_source": {
+          "name": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30881246/"
+        },
+        "related_herb_id": null,
+        "related_drugclass_review_flags": [],
+        "sources": [
+          {
+            "name": "Integr Med (2017) — Lysine for Herpes Simplex Prophylaxis Review (PMC6419779)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6419779/"
+          },
+          {
+            "name": "PubMed (2020) — Amino Acid Supplement Safety Context",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33000161/"
+          },
+          {
+            "name": "NIH National Eye Institute — Corneal Conditions / Ocular Herpes",
+            "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/corneal-conditions"
+          }
+        ],
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppC",
+          "locator": "BIO Appendix C: Amino acids (L-lysine)"
+        },
+        {
+          "type": "pubmed",
+          "id": "30881246",
+          "locator": "Integr Med (2017) — Lysine for Herpes Simplex Prophylaxis"
+        }
+      ],
+      "revision": 2
+    }
+  ]
+}

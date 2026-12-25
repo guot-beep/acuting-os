@@ -100,6 +100,7 @@
     return {
       classes: arr(cw && cw.risk_classes),
       drugLabels: (cw && cw.drug_flag_labels) || {},
+      suppLabels: (cw && cw.supplement_flag_labels) || {},
     };
   }
   // 藥卡旗標的中文名:對照表沒有的旗標不顯示(回 ""),不印生 enum。
@@ -113,7 +114,12 @@
     const f = arr(v && v.flags).find((x) => x && x.id === str(flag));
     return f ? str(f.name_zh || f.name_en) : "";
   }
-  const SUPP_FLAG_LABELS = { anticoagulant: "抗凝相關", thyroid: "甲狀腺相關", immunosuppressant: "免疫抑制劑相關" };
+  // 補充劑卡旗標的名稱 { zh, en }。對照表沒有的旗標回 null:畫面不列那個標籤、不印生 enum,
+  // 備註全文照樣顯示。沒登記的旗標由 validate-interaction-check.js 擋在入庫前。
+  function suppFlagLabel(K, flag) {
+    const l = crosswalkOf(K).suppLabels[str(flag)];
+    return l ? { zh: str(l.name_zh), en: str(l.name_en) } : null;
+  }
 
   const isActive = (e) => e && (e.status === "current" || e.status === "prn");
 
@@ -253,7 +259,7 @@
             drugId: d.agentId, drugName: d.name,
             drugFlags: dHit.map((f) => ({ id: f, label: drugFlagLabel(K, f) })),
             otherId: s.suppId, otherKind: "supp", otherName: s.name, via: "病人在用的補充劑",
-            otherFlags: oHit.map((f) => ({ id: f, label: SUPP_FLAG_LABELS[f] || "" })),
+            otherFlags: oHit.map((f) => ({ id: f, label: (suppFlagLabel(K, f) || { zh: "" }).zh })),
             // 補充劑卡的備註本身就掛著這個旗標 → 逐字引用,不改寫
             otherQuotes: notes.map((n) => str(n.note_zh || n.note_en).trim()).filter(Boolean),
           });
@@ -305,7 +311,7 @@
     return [...groups.values()];
   }
 
-  const api = { TEXT, noHitText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel };
+  const api = { TEXT, noHitText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel, suppFlagLabel };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingInteractionCheck = api;
 })(typeof window !== "undefined" ? window : globalThis);
