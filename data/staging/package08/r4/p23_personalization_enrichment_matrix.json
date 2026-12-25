@@ -4,7 +4,7 @@
   "subpackage": "r4_p23_personalization_matrix",
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
-  "reuses_existing_p08_r4_commit": "5b421d96 (antigravity/p08-patient-education-research-20261216)",
+  "reuses_existing_p08_r4_commit": "antigravity/p08-patient-education-research-20261216 @ 1cf9e82f",
   "no_parallel_schema": true,
   "edu_collection_registered": false,
   "personalization_inputs_contract": {
@@ -30,7 +30,7 @@
       "linked_module_ids": [
         "edu.neck_shoulder_pain"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "多數非特異性頸肩痛與長時間低頭姿勢負荷、肌肉緊繃與關節活動不足相關；溫和活動與姿勢調整通常有助逐步緩解。",
         "1_patient_explanation_en": "Most nonspecific neck and shoulder pain stems from sustained posture strain, muscle tension, and reduced mobility; gentle movement and ergonomic resets typically support gradual recovery.",
@@ -61,7 +61,7 @@
         "edu.frozen_shoulder",
         "edu.rotator_cuff"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "五十肩是肩關節囊發炎增厚與沾黏導致主動與被動活動同步受限的慢行過程，常經歷疼痛僵硬期、沾黏期與逐步解凍期。",
         "1_patient_explanation_en": "Frozen shoulder involves inflammation and thickening of the shoulder joint capsule restricting both active and passive motion across freezing, frozen, and gradual thawing phases.",
@@ -92,7 +92,7 @@
         "edu.low_back_pain",
         "edu.sciatica"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "多數急性下背痛屬良性機械性肌肉韌帶負荷失衡，保持適度日常活動較長期臥床更有利恢復。",
         "1_patient_explanation_en": "Most acute low back pain is benign mechanical strain; staying gently active supports faster recovery than prolonged bed rest.",
@@ -123,7 +123,7 @@
         "edu.insomnia",
         "edu.stress_anxiety"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "慢性失眠常與生理時鐘紊亂、睡前交感神經過度警覺及壓力循環相關，建立固定起床時間與刺激控制為國際一線非藥物基礎。",
         "1_patient_explanation_en": "Chronic insomnia is commonly maintained by circadian drift, pre-sleep hyperarousal, and conditioned wakefulness in bed; fixed wake times and stimulus control are first-line behavioral foundations.",
@@ -154,7 +154,7 @@
         "edu.dyspepsia",
         "edu.constipation"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "功能性消化不良與便秘常與進食節律、纖維水分攝取、腸腦軸壓力反應及腸胃蠕動節奏有關，規律飲食習慣與溫和活動為居家核心。",
         "1_patient_explanation_en": "Functional dyspepsia and constipation frequently reflect meal pacing, fluid/fiber balance, gut-brain stress signaling, and motility rhythms; steady meal routines and gentle movement form the foundation.",
@@ -184,7 +184,7 @@
       "linked_module_ids": [
         "edu.post_exercise_soreness"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json; sym.myalgia card pending)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json; sym.myalgia card pending)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "運動後 24–72 小時出現之對稱性肌肉延遲痠痛（DOMS）多為肌纖維適應新負荷的良性發炎修復過程，通常於 3–5 天內自然消退。",
         "1_patient_explanation_en": "Symmetric muscle aching peaking 24-72 hours after unaccustomed exercise (DOMS) reflects normal muscle adaptation and typically resolves within 3-5 days.",
@@ -216,7 +216,7 @@
         "edu.heavy_menstrual_bleeding",
         "edu.menopause"
       ],
-      "module_location": "p08 branch @ 5b421d96 (r4_modules_15.json)",
+      "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
         "1_patient_explanation_zh": "原發性經痛多與經期子宮前列腺素升高引起平滑肌收縮相關；若經血量過大（浸濕衛生棉頻率高、大血塊）或影響日常生活，須由西醫排查貧血與器質性婦科病因。",
         "1_patient_explanation_en": "Primary dysmenorrhea is driven by prostaglandin-mediated uterine contractions; unusually heavy bleeding, large clots, or disruptive pain warrants medical evaluation for anemia and structural gynecologic causes.",
@@ -273,5 +273,17 @@
         ]
       }
     }
-  ]
+  ],
+  "dispatch13_personalization_safety_verification_20261224": {
+    "d41_architecture_status": "Approved by Ting (85b2e338); no duplicate D41 architecture submission.",
+    "c9_cards_untouched": "sym.myalgia and cond.rhabdomyolysis remain owned by Claude C9.",
+    "hardened_safety_gates_in_r4_1cf9e82f": [
+      "edu.dysmenorrhea.lower_abdomen_heat: added safety.pregnancy gate",
+      "edu.heavy_menstrual_bleeding.bleeding_log & hydration_rest: added safety.pregnancy gate + anticoagulant non-discontinuation & urgent-contact warning",
+      "edu.stress_anxiety.aerobic_walk: added functional.fallRisk gate",
+      "edu.post_exercise_soreness, edu.fatigue, edu.heavy_menstrual_bleeding, edu.post_acupuncture_home_care: added bilateral fluid-restriction safety caveats"
+    ],
+    "fictional_patient_stress_tests": "8/8 PASS via scripts/patient-education-contract.js (see r4_integration_precheck.json on p08 @ 1cf9e82f)",
+    "unreviewed_extended_locales_policy": "All 6 extended locales (zh-Hans, ko, ja, ru, es, vi) remain unavailable (TRANSLATION_MISSING); zero English fallback masquerading as translation."
+  }
 }
