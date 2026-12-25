@@ -1,7 +1,7 @@
 {
   "note": "D12 臨床資料契約凍結基準。additive-only:欄位可加,不准改名/改型別/移除。",
   "frozen_at": "2026-08-27",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-23",
   "rebaseline_history": [],
   "schema": {
     "patients": {
@@ -47,6 +47,12 @@
       "outreach_event_id": "TEXT",
       "outreach_triage": "TEXT",
       "display_code": "TEXT",
+      "mobility_support": "TEXT",
+      "vision_format": "TEXT",
+      "hand_dexterity": "TEXT",
+      "fall_risk": "TEXT",
+      "handout_language": "TEXT",
+      "interpreter_needed": "TEXT",
       "category_primary": "TEXT",
       "case_highlight": "TEXT",
       "treatment_stage": "TEXT"
@@ -463,6 +469,29 @@
       "effective_approx": "TEXT",
       "note": "TEXT",
       "created_at": "TEXT"
+    },
+    "case_clinical_states": {
+      "case_id": "TEXT",
+      "seq": "INTEGER",
+      "state_key": "TEXT",
+      "state": "TEXT",
+      "as_of": "TEXT",
+      "visit_id": "TEXT",
+      "source": "TEXT",
+      "confirmed_by": "TEXT",
+      "reason": "TEXT"
+    },
+    "case_thermal_sensation": {
+      "case_id": "TEXT",
+      "seq": "INTEGER",
+      "site": "TEXT",
+      "state": "TEXT",
+      "as_of": "TEXT"
+    },
+    "case_food_preferences": {
+      "case_id": "TEXT",
+      "kind": "TEXT",
+      "value": "TEXT"
     }
   },
   "export": {
@@ -532,7 +561,11 @@
         "safetyFlags": "array",
         "summary": "string",
         "createdAt": "string",
-        "updatedAt": "string"
+        "updatedAt": "string",
+        "clinicalStates": "array",
+        "functionalStatus": "object",
+        "handoutPreference": "object",
+        "foodPreference": "object"
       },
       "agentExposures": {
         "id": "string",
@@ -616,6 +649,15 @@
         "ifIneffectivePlan": "string",
         "createdAt": "string",
         "updatedAt": "string"
+      },
+      "clinicalStates": {
+        "key": "string",
+        "state": "string",
+        "asOf": "string",
+        "visitId": "string",
+        "source": "string",
+        "confirmedBy": "string",
+        "reason": "string"
       }
     }
   },
@@ -678,6 +720,10 @@
         "tcmPatterns": "array",
         "safetyFlags": "array",
         "agentExposures": "array",
+        "clinicalStates": "array",
+        "functionalStatus": "object",
+        "handoutPreference": "object",
+        "foodPreference": "object",
         "environmentalExposures": "array",
         "summary": "string",
         "reflectionWhatWorked": "string",
@@ -785,6 +831,15 @@
         "note": "string",
         "createdAt": "string"
       },
+      "case.clinicalStates": {
+        "key": "string",
+        "state": "string",
+        "asOf": "string",
+        "visitId": "string",
+        "source": "string",
+        "confirmedBy": "string",
+        "reason": "string"
+      },
       "case.environmentalExposures": {
         "id": "string",
         "exposureId": "string",
@@ -880,6 +935,7 @@
       "case.safetyFlags": "scalar_array",
       "case.agentExposures": "captured",
       "case.agentExposures.events": "captured",
+      "case.clinicalStates": "captured",
       "case.environmentalExposures": "captured",
       "case.environmentalExposures.events": "captured",
       "soap.modalitiesPerformed": "scalar_array",
@@ -908,6 +964,10 @@
     "resolved": [
       "OUTCOME_VERDICTS",
       "createId",
+      "normalizeClinicalStates",
+      "normalizeFoodPreference",
+      "normalizeFunctionalStatus",
+      "normalizeHandoutPreference",
       "normalizePrePostScores",
       "normalizeStringList",
       "splitList",
