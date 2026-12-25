@@ -1225,7 +1225,7 @@
     <!-- AVS v3(Visit Checkout Integration):結帳面板。內容全由 app.js 的
          renderAvsCheckout() 渲染 —— draft 編輯、finalized 檢視、更正版本
          都在同一個 dialog,狀態機在 js/avs.js。 -->
-    <dialog id="avsCheckoutDialog" class="avs-checkout-dialog">
+    <dialog id="avsCheckoutDialog" class="avs-checkout-dialog" aria-labelledby="avsCheckoutTitle">
       <div class="dialog-head">
         <h2 id="avsCheckoutTitle" data-mode-text data-bilingual="結帳 — 診後摘要 AVS" data-english="Checkout — After Visit Summary">結帳 — 診後摘要 AVS</h2>
         <button class="icon-btn" type="button" id="closeAvsCheckout" aria-label="關閉" data-mode-aria-label data-bilingual-aria-label="關閉" data-english-aria-label="Close">×</button>

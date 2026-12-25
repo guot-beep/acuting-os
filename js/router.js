@@ -489,13 +489,13 @@
     return value.replace(key,()=>label);
   }
 
-  function update(node, attr) {
+  function update(node, attr, localize = translate) {
     const value = attr ? node.getAttribute(attr) : node.data;
     if (value == null) return;
     const cache = saved.get(node);
     let next;
     if (english()) {
-      next = translate(value);
+      next = localize(value);
       if (next === value) return;
       const state = cache || new Map();
       state.set(attr, {value,next});
@@ -627,6 +627,95 @@
   function watch(target) {
     if (english()) observer.observe(target,{childList:true,subtree:true});
   }
+  // These fixed strings belong only to the lock UI. Never walk an input value,
+  // clinical record, response payload or patient document to translate it.
+  const lockLabels = {
+    "輸入病例通行碼":"Enter your case passphrase",
+    "這台裝置第一次開病例才要輸入,之後 30 天內免打。":"Enter it once to access cases on this device for 30 days.",
+    "知識庫(穴位、方劑、中藥)不需要通行碼。":"You can browse points, formulas and herbs without a passphrase.",
+    "妳訂的那句話":"Your passphrase",
+    "進入病例":"Open cases",
+    "先看知識庫":"Browse the knowledge base",
+    "設定病例通行碼(只做這一次)":"Set up a case passphrase (once)",
+    "先貼一次設定碼,然後訂一句妳自己記得住的話。之後所有裝置都用那句話進病例,設定碼就作廢了。":"Paste the one-time setup code, then choose a memorable passphrase. Use this passphrase on all devices. The setup code expires after use.",
+    "設定碼":"Setup code",
+    "妳要訂的通行碼":"New passphrase",
+    "例如:白虎湯加石膏四十克":"Choose a memorable phrase",
+    "再打一次確認":"Confirm your passphrase",
+    "中文一個字算 2 分、其他算 1 分,總分至少 16、字數至少 8。不要用生日、電話、診所名字。":"Use at least 8 characters and 16 points. Chinese characters count as 2 points each, others as 1. Avoid birthdays, phone numbers and clinic names.",
+    "設定並進入病例":"Set passphrase and open cases",
+    "還沒貼設定碼。":"Paste your setup code first.",
+    "兩次打的通行碼不一樣。":"The passphrases do not match.",
+    "還沒訂通行碼。":"Choose a passphrase first.",
+    "設定中…":"Setting up…",
+    "設定好了,重新載入…":"Passphrase set. Reloading…",
+    "設定碼不對。整段貼上,連字號也要。":"Invalid setup code. Paste the entire code including hyphens.",
+    "通行碼強度不夠,再想長一點的。":"The passphrase is too weak. Try a longer phrase.",
+    "這個病例庫已經設定過了。用妳訂的通行碼登入,重新整理頁面。":"Setup is already complete. Refresh and sign in with your passphrase.",
+    "還沒輸入。":"Enter your passphrase.",
+    "檢查中…":"Checking…",
+    "通行碼不對。注意大小寫與空白。":"Incorrect passphrase. Check capitalization and spaces.",
+    "好了,重新載入…":"Signed in. Reloading…",
+    "瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。":"The browser blocked session storage. Try again in a regular window.",
+    "試太多次了,等一下再試。":"Too many attempts. Try again later.",
+    "連不上伺服器,檢查網路後再試。":"Server unavailable. Check your connection and try again.",
+    "設定通行碼":"Set passphrase",
+    "輸入通行碼":"Enter passphrase",
+    "🔒 病例鎖著(唯讀) — 設定通行碼":"🔒 Cases locked (read-only) — Set passphrase",
+    "🔒 病例鎖著(唯讀) — 輸入通行碼":"🔒 Cases locked (read-only) — Enter passphrase",
+    "🔒 病例庫還沒設定通行碼。這一頁現在看不到病例資料,也不會存檔。":"🔒 No passphrase set. Cases cannot be viewed or saved on this page.",
+    "🔒 病例鎖著,不是空的。輸入通行碼之前,這一頁看不到資料,也不會存檔。":"🔒 Cases are locked. Enter your passphrase to view or save records. The case count is unknown.",
+    "需要通行碼才能開病例。輸入之後這台裝置 30 天內免再打。":"A passphrase is required to access cases on this device for 30 days.",
+    "這個病例庫還沒設定通行碼。用設定碼完成第一次設定。":"Set a passphrase with the one-time setup code to access cases."
+  };
+  function lockText(value) {
+    if (Object.hasOwn(lockLabels,value)) return lockLabels[value];
+    return value
+      .replace(/^試太多次了,請等 (\d+) 分鐘再試。$/, "Too many attempts. Wait $1 min before trying again.")
+      .replace(/^伺服器回了非預期的結果\(HTTP (\d+)\)。把這個數字告訴 Claude。$/, "Unexpected response (HTTP $1). Report this code to Claude.")
+      .replace(/^通行碼強度不足\(中文一字算 2、其餘算 1,需要 (\d+);目前 (\d+),字數 (\d+)\/(\d+)\)。建議用一句自己記得住的話,例如「白虎湯加石膏四十克」或四五個英文詞加空格。$/,
+        "Passphrase too weak. Score $2 of $1 required. Characters $3 of $4 required. Chinese characters count as 2 points each, others as 1. Try four or five words separated by spaces.");
+  }
+  function refreshLock() {
+    const prompt = document.getElementById("acuting-passphrase-prompt");
+    const bar = document.getElementById("acuting-clinical-lock-bar");
+    const badge = document.getElementById("acuting-sqlite-badge");
+    if (badge?.querySelector("button")) update(badge,"title",lockText);
+    for (const root of [bar,badge,prompt]) {
+      if (!root) continue;
+      for (const el of root.querySelectorAll("h2,p,button,label,span")) {
+        for (const n of el.childNodes) if (n.nodeType===3) update(n,null,lockText);
+      }
+    }
+    if (!prompt) return;
+    const heading = prompt.querySelector("h2");
+    if (heading) {
+      heading.id = "acuting-passphrase-title";
+      prompt.setAttribute("aria-labelledby",heading.id);
+    }
+    prompt.querySelector("[data-err]")?.setAttribute("role","alert");
+    for (const input of prompt.querySelectorAll("input")) {
+      update(input,"placeholder",lockText);
+      const label = input.hasAttribute("data-code") ? "設定碼" : input.hasAttribute("data-p1") ? "妳要訂的通行碼" :
+        input.hasAttribute("data-p2") ? "再打一次確認" : "輸入病例通行碼";
+      input.setAttribute("aria-label",english() ? lockText(label) : label);
+    }
+  }
+  // The prompt is appended again on unlock attempts. Only observe direct body
+  // children for that mount, then the prompt for transient status text.
+  const lockObserver = new MutationObserver(syncLock);
+  function syncLock() {
+    lockObserver.disconnect();
+    refreshLock();
+    const prompt = document.getElementById("acuting-passphrase-prompt");
+    if (prompt) lockObserver.observe(prompt,{childList:true,subtree:true});
+  }
+  const lockMount = new MutationObserver(changes=>{
+    if (changes.some(c=>[...c.addedNodes,...c.removedNodes].some(n=>n.id==="acuting-passphrase-prompt"))) syncLock();
+  });
+  lockMount.observe(document.body,{childList:true});
+  syncLock();
+  document.addEventListener("acuting:content-mode",syncLock);
   // Observe only mounted legacy chrome. Don't re-render a form on language change.
   const observer = new MutationObserver(refresh);
   function refresh() {
