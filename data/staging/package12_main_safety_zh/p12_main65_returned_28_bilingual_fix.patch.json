@@ -1,0 +1,891 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package12_main_safety_zh",
+  "batch": "main65_returned_28_bilingual_fix",
+  "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
+  "base_main_sha": "a29837b0",
+  "scope": "Complete remediation of all 28 returned items in data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json (28 EN correct + 28 ZH fill = 56 atomic items) verified against live DailyMed SPL XML; zero overlap with Claude p12_atomic 97-card updates.",
+  "items": [
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.warfarin.pregnancy_lactation_en",
+      "op": "correct",
+      "record_id": "drug.warfarin",
+      "field": "pregnancy_lactation_en",
+      "expect": "Contraindicated in pregnancy (teratogenic; causes fetal warfarin syndrome, nasal hypoplasia, and CNS anomalies).",
+      "value": "Contraindicated in pregnancy (teratogenic; causes fetal warfarin syndrome, nasal hypoplasia, and CNS anomalies), except in pregnant women with mechanical heart valves who are at high risk of thromboembolism where potential benefits may outweigh risks (§4, §5.7, §8.1).",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 541c9a70-adaf-4ef3-94ba-ad4e70dfa057.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "locator": "FDA DailyMed Warfarin Sodium SPL §4 CONTRAINDICATIONS & §8.1 Pregnancy (mechanical heart valve exception)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=541c9a70-adaf-4ef3-94ba-ad4e70dfa057"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.warfarin.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.warfarin",
+      "field": "pregnancy_lactation_zh",
+      "value": "懷孕期禁用（具致畸性，可致胎兒華法林症候群、鼻骨發育不全與中樞神經系統異常），惟高血栓栓塞風險之機械心臟瓣膜孕婦除外，經評估利大於弊時可依專科指示考量使用（§4、§5.7、§8.1）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "541c9a70-adaf-4ef3-94ba-ad4e70dfa057",
+          "locator": "FDA DailyMed Warfarin Sodium SPL §4 CONTRAINDICATIONS & §8.1 Pregnancy (mechanical heart valve exception)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=541c9a70-adaf-4ef3-94ba-ad4e70dfa057"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.lisinopril.pregnancy_lactation_en",
+      "op": "correct",
+      "record_id": "drug.lisinopril",
+      "field": "pregnancy_lactation_en",
+      "expect": "Boxed warning for fetal toxicity (Category D in 2nd/3rd trimesters). Discontinue immediately if pregnancy detected.",
+      "value": "Boxed warning for fetal toxicity (§8.1 Pregnancy): lisinopril can cause fetal harm; use of drugs acting on the renin-angiotensin system during the second and third trimesters reduces fetal renal function and increases fetal and neonatal morbidity and death. Discontinue lisinopril as soon as pregnancy is detected.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL ab561d21-7466-4d8b-8d06-291c1d4d82ff.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed Lisinopril SPL Boxed Warning & §8.1 Pregnancy (PLLR; no obsolete Category D)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.lisinopril.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "pregnancy_lactation_zh",
+      "value": "胎兒毒性黑框警語（§8.1 懷孕）：賴諾普利可致胎兒傷害；妊娠第二與第三孕期使用作用於腎素—血管張力素系統藥物會降低胎兒腎功能並增加胎兒與新生兒病殘與死亡風險。一旦發現懷孕應立即停藥。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "FDA DailyMed Lisinopril SPL Boxed Warning & §8.1 Pregnancy (PLLR; no obsolete Category D)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.metoprolol.pregnancy_lactation_en",
+      "op": "correct",
+      "record_id": "drug.metoprolol",
+      "field": "pregnancy_lactation_en",
+      "expect": "Pregnancy Category C; may cause fetal bradycardia and hypoglycemia near term.",
+      "value": "Pregnancy (§8.1): published observational studies have not demonstrated a drug-associated risk of major birth defects or miscarriage, though untreated maternal hypertension or heart failure carries maternal-fetal risks. Neonates born to mothers receiving metoprolol at delivery may be at risk for hypotension, hypoglycemia, bradycardia, and respiratory depression and should be monitored accordingly.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 151079c5-6360-45ed-8118-885543d6a4ad.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed Metoprolol SPL §8.1 Pregnancy (PLLR; neonatal monitoring, no obsolete Category C)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.metoprolol.pregnancy_lactation_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "pregnancy_lactation_zh",
+      "value": "懷孕期（§8.1）：已發表觀察性研究未顯示與重大先天缺陷或流產具藥物相關風險，惟未治療之母體高血壓或心衰竭具母胎風險。分娩期母體使用美托洛爾之新生兒出生後可能出現低血壓、低血糖、心搏過緩與呼吸抑制，應密切觀察。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "FDA DailyMed Metoprolol SPL §8.1 Pregnancy (PLLR; neonatal monitoring, no obsolete Category C)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.rivaroxaban.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.rivaroxaban",
+      "field": "renal_considerations_en",
+      "expect": "Renally cleared (~36% unchanged). Nonvalvular AF: reduce to 15 mg daily with evening meal if CrCl <=50 mL/min. VTE treatment/prophylaxis: avoid use if CrCl <30 mL/min (per indication thresholds in label).",
+      "value": "Renally cleared (~36% unchanged). Nonvalvular atrial fibrillation: reduce to 15 mg once daily with the evening meal if CrCl <=50 mL/min. VTE treatment and prophylaxis: avoid use in patients with CrCl <15 mL/min (per current XARELTO label thresholds).",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 10db92f9-2300-4a80-836b-673e1ae91610.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "10db92f9-2300-4a80-836b-673e1ae91610",
+          "locator": "FDA DailyMed XARELTO (Rivaroxaban) SPL (2026-09-10) §2 & §8.6 Renal Impairment (VTE CrCl <15 mL/min)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.rivaroxaban.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.rivaroxaban",
+      "field": "renal_considerations_zh",
+      "value": "約 36% 以原形經腎臟排泄。非瓣膜性心房顫動：肌酸酐清除率小於等於 50 mL/min 時減量為每日一次 15 毫克隨晚餐服用。靜脈血栓栓塞（VTE）治療與預防：肌酸酐清除率低於 15 mL/min 應避免使用（依現行 XARELTO 仿單閾值）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "10db92f9-2300-4a80-836b-673e1ae91610",
+          "locator": "FDA DailyMed XARELTO (Rivaroxaban) SPL (2026-09-10) §2 & §8.6 Renal Impairment (VTE CrCl <15 mL/min)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.aspirin.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.aspirin",
+      "field": "monitoring_requirements_en",
+      "expect": "OTC 81 mg Drug Facts scope only (no routine INR/aPTT monitoring): watch for stomach bleeding warning signs (feeling faint, bloody/black stools, vomiting blood, persistent stomach pain), severe allergic reaction (hives, facial swelling, shock, asthma/wheezing), or ringing in ears/hearing loss — stop use and seek medical evaluation promptly. Professional antiplatelet monitoring and graded drug interactions remain pending designation of a professional Rx monograph.",
+      "value": "OTC 81 mg Drug Facts scope only (no routine INR/aPTT monitoring): watch for stomach bleeding warning signs (feeling faint, bloody or black stools, vomiting blood, persistent stomach pain), severe allergic reaction (hives, facial swelling, shock, asthma/wheezing), or ringing in ears/hearing loss — stop use and seek medical evaluation promptly.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL ac94cce3-9a39-41de-bb8b-10a5e5b8e83b.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+          "locator": "FDA DailyMed OTC Aspirin 81 mg Drug Facts SPL (internal workflow sentence removed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac94cce3-9a39-41de-bb8b-10a5e5b8e83b"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.aspirin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.aspirin",
+      "field": "monitoring_requirements_zh",
+      "value": "僅屬非處方 81 毫克標示範圍（無常規凝血數值監測）：留意胃出血警訊（暈厥感、血便或黑便、吐血、持續胃痛）、嚴重過敏反應（蕁麻疹、臉部腫脹、休克、氣喘或喘鳴），或耳鳴與聽力下降——出現時應立即停用並就醫評估。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "ac94cce3-9a39-41de-bb8b-10a5e5b8e83b",
+          "locator": "FDA DailyMed OTC Aspirin 81 mg Drug Facts SPL (internal workflow sentence removed)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ac94cce3-9a39-41de-bb8b-10a5e5b8e83b"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.oxycodone.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.oxycodone",
+      "field": "hepatic_considerations_en",
+      "expect": "Initiate at lower doses (1/3 to 1/2 of usual starting dose) in hepatic impairment and titrate cautiously while monitoring for respiratory depression.",
+      "value": "Hepatic impairment (§8.6): because oxycodone is extensively metabolized in the liver, its clearance may decrease in patients with hepatic impairment. Initiate therapy with a lower than usual dosage and titrate carefully while regularly evaluating for respiratory depression, sedation, and hypotension.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 5a8157d3-ba20-4abf-b0d4-6ad141b31d63.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "locator": "FDA DailyMed ROXICODONE (Oxycodone) SPL §8.6 Hepatic Impairment",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.oxycodone.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.oxycodone",
+      "field": "hepatic_considerations_zh",
+      "value": "肝功能不全（§8.6）：因羥考酮主要經肝臟廣泛代謝，肝功能不全病人清除率可能下降。應以低於常規劑量起始並謹慎調整劑量，同時定期評估呼吸抑制、鎮靜與低血壓等不良事件。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "5a8157d3-ba20-4abf-b0d4-6ad141b31d63",
+          "locator": "FDA DailyMed ROXICODONE (Oxycodone) SPL §8.6 Hepatic Impairment",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5a8157d3-ba20-4abf-b0d4-6ad141b31d63"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.carbamazepine.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.carbamazepine",
+      "field": "renal_considerations_en",
+      "expect": "Monitor renal function and serum sodium; clearance may be altered.",
+      "value": "Obtain baseline and periodic complete urinalysis and BUN determinations per label precautions; monitor serum sodium for hyponatremia/SIADH.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 52cf3ba9-0a7c-4809-830e-af93d1532726.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed Carbamazepine SPL PRECAUTIONS — Laboratory Tests",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.carbamazepine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbamazepine",
+      "field": "renal_considerations_zh",
+      "value": "依仿單注意事項，應於用藥前及治療期間定期進行完整尿液檢查與血中尿素氮檢測；並監測血鈉以防低血鈉或抗利尿激素分泌不當症候群。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed Carbamazepine SPL PRECAUTIONS — Laboratory Tests",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.carbamazepine.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.carbamazepine",
+      "field": "hepatic_considerations_en",
+      "expect": "Contraindicated in active severe hepatic disease; baseline and periodic LFTs required.",
+      "value": "Obtain baseline and periodic evaluations of liver function, particularly in patients with a history of liver disease; discontinue carbamazepine based on clinical judgment if newly occurring or worsening liver dysfunction or active liver disease develops (hepatic disease is addressed under precautions rather than absolute contraindications).",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 52cf3ba9-0a7c-4809-830e-af93d1532726.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed Carbamazepine SPL PRECAUTIONS — Laboratory Tests (not an absolute contraindication)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.carbamazepine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.carbamazepine",
+      "field": "hepatic_considerations_zh",
+      "value": "應於用藥前及治療期間定期評估肝功能，尤以有肝病史者為甚；若出現新發或惡化之肝功能異常或活動性肝病，應依臨床判斷停藥（仿單將肝病列於注意事項與監測，非絕對禁忌欄）。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "52cf3ba9-0a7c-4809-830e-af93d1532726",
+          "locator": "FDA DailyMed Carbamazepine SPL PRECAUTIONS — Laboratory Tests (not an absolute contraindication)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.disulfiram.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.disulfiram",
+      "field": "hepatic_considerations_en",
+      "expect": "Contraindicated in severe hepatic impairment or baseline active hepatitis. Monitor LFTs.",
+      "value": "Use with extreme caution in patients with hepatic cirrhosis or hepatic insufficiency (listed under precautions rather than absolute contraindications). Perform baseline and periodic liver function tests to monitor for hepatotoxicity.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL d3832a1a-a140-49c1-a7df-134fa81341e3.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "FDA DailyMed Disulfiram SPL PRECAUTIONS (extreme caution in cirrhosis/hepatic insufficiency, not CONTRAINDICATIONS)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.disulfiram.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.disulfiram",
+      "field": "hepatic_considerations_zh",
+      "value": "肝硬化或肝功能不全者須極度小心使用（仿單列於注意事項而非絕對禁忌欄）。應執行基線與定期肝功能檢查以監測肝毒性。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "FDA DailyMed Disulfiram SPL PRECAUTIONS (extreme caution in cirrhosis/hepatic insufficiency, not CONTRAINDICATIONS)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.albuterol.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.albuterol",
+      "field": "renal_considerations_en",
+      "expect": "No dosage adjustment necessary; monitor in severe renal impairment.",
+      "value": "Renal impairment dosing is not stated in the cited DailyMed label; absence of label guidance does not imply no adjustment is needed—consult current clinical prescribing references.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 583c6408-45cc-9121-e063-6294a90afcc4.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "583c6408-45cc-9121-e063-6294a90afcc4",
+          "locator": "FDA DailyMed Albuterol SPL (renal dosing not addressed in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=583c6408-45cc-9121-e063-6294a90afcc4"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.albuterol.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.albuterol",
+      "field": "renal_considerations_zh",
+      "value": "所引 DailyMed 仿單未載明腎功能不全之劑量調整建議；仿單未記載不等於無須調整，應參照現行臨床處方指引評估。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "583c6408-45cc-9121-e063-6294a90afcc4",
+          "locator": "FDA DailyMed Albuterol SPL (renal dosing not addressed in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=583c6408-45cc-9121-e063-6294a90afcc4"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.atropine.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.atropine",
+      "field": "renal_considerations_en",
+      "expect": "Use caution in renal impairment due to reduced clearance.",
+      "value": "Renal impairment dosing is not specifically stated in the cited DailyMed label; absence of label guidance does not establish unchanged clearance—consult current clinical prescribing references.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL fbfdf718-befe-ad22-e053-6294a90a3715.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "FDA DailyMed Atropine Sulfate Injection SPL (Medefil; renal dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.atropine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "renal_considerations_zh",
+      "value": "所引 DailyMed 仿單未具體載明腎功能不全之劑量調整建議；仿單未記載不等於清除率不受影響，應參照現行臨床處方指引評估。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "FDA DailyMed Atropine Sulfate Injection SPL (Medefil; renal dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.prazosin.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.prazosin",
+      "field": "renal_considerations_en",
+      "expect": "Initiate at lowest dose in renal impairment due to increased sensitivity.",
+      "value": "Specific renal impairment dosing recommendations are not stated in the cited DailyMed label; consult current clinical prescribing references when initiating or titrating in renal disease.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 2f86fc8e-71c1-4749-b67e-86d86cf1d984.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed Prazosin SPL (renal dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.prazosin.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.prazosin",
+      "field": "renal_considerations_zh",
+      "value": "所引 DailyMed 仿單未載明腎功能不全之具體劑量調整建議；腎臟疾病病人起始或調整劑量時應參照現行臨床處方指引。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed Prazosin SPL (renal dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.prazosin.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.prazosin",
+      "field": "hepatic_considerations_en",
+      "expect": "Reduce dose in hepatic impairment due to decreased drug clearance.",
+      "value": "Specific hepatic impairment dosing recommendations are not stated in the cited DailyMed label; consult current clinical prescribing references when initiating or titrating in hepatic disease.",
+      "reason": "Repair canonical EN source error flagged in C9 p12_main_safety_zh_returned_13.json against live DailyMed SPL 2f86fc8e-71c1-4749-b67e-86d86cf1d984.",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed Prazosin SPL (hepatic dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984"
+        }
+      ]
+    },
+    {
+      "item_id": "package12_main_safety_zh.c9_ret13.prazosin.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.prazosin",
+      "field": "hepatic_considerations_zh",
+      "value": "所引 DailyMed 仿單未載明肝功能不全之具體劑量調整建議；肝臟疾病病人起始或調整劑量時應參照現行臨床處方指引。",
+      "sources": [
+        {
+          "type": "dailymed",
+          "id": "2f86fc8e-71c1-4749-b67e-86d86cf1d984",
+          "locator": "FDA DailyMed Prazosin SPL (hepatic dosing not stated in cited label)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f86fc8e-71c1-4749-b67e-86d86cf1d984"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.lisinopril.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.lisinopril",
+      "field": "renal_considerations_en",
+      "expect": "Dose reduction required in renal impairment (eGFR < 30 mL/min). Monitor serum creatinine and potassium.",
+      "value": "Dose adjustment based on creatinine clearance (CrCl): for CrCl 10–30 mL/min, halve the usual initial dose; for CrCl <10 mL/min or hemodialysis, initiate at 2.5 mg once daily. Monitor renal function (serum creatinine) and serum potassium.",
+      "reason": "Aligned to DailyMed lisinopril SPL §2.4/§8.6: uses CrCl (not eGFR) with half initial dose for CrCl 10-30 mL/min and 2.5 mg once daily for CrCl <10 mL/min or hemodialysis.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff — §2.4 Renal Impairment & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.lisinopril.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.lisinopril",
+      "field": "renal_considerations_zh",
+      "value": "依肌酐清除率（CrCl）調整劑量：CrCl 10–30 mL/min 起始劑量減半；CrCl <10 mL/min 或血液透析者起始劑量為每日一次 2.5 毫克。治療期間監測腎功能（血清肌酐）與血鉀。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:ab561d21-7466-4d8b-8d06-291c1d4d82ff",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ab561d21-7466-4d8b-8d06-291c1d4d82ff — §2.4 Renal Impairment & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.metoprolol.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.metoprolol",
+      "field": "monitoring_requirements_en",
+      "expect": "Monitor blood pressure, heart rate, and ECG during dosage titration.",
+      "value": "Monitor heart rate and blood pressure during initiation and dose titration, and watch for signs of worsening heart failure or bronchospasm.",
+      "reason": "Aligned to DailyMed metoprolol succinate SPL: monitors heart rate and blood pressure; removed unsupported ECG requirement not present in cited label.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad — §2 Dosage and Administration & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.metoprolol.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "monitoring_requirements_zh",
+      "value": "起始用藥與劑量調整期間監測心率與血壓，並觀察是否有心臟衰竭惡化或支氣管痙攣徵象。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad — §2 Dosage and Administration & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.metoprolol.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.metoprolol",
+      "field": "hepatic_considerations_en",
+      "expect": "Consider lower initial dose in severe hepatic impairment due to decreased CYP2D6 clearance.",
+      "value": "Not formally studied in hepatic impairment; blood levels of metoprolol are likely to increase substantially in patients with hepatic impairment. Initiate at doses lower than those recommended for a given indication and increase gradually.",
+      "reason": "Aligned to DailyMed metoprolol succinate SPL §8.6: states not studied, blood levels likely to increase substantially, initiate at lower doses and titrate gradually; removed unsupported CYP2D6 and severe-only qualifiers.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad — §8.6 Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.metoprolol.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.metoprolol",
+      "field": "hepatic_considerations_zh",
+      "value": "尚未於肝功能不全族群進行正式研究；肝功能受損時美托洛爾血中濃度可能明顯上升，應以低於一般適應症建議之劑量起始並緩慢調升。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:151079c5-6360-45ed-8118-885543d6a4ad",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=151079c5-6360-45ed-8118-885543d6a4ad — §8.6 Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.dabigatran.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.dabigatran",
+      "field": "renal_considerations_en",
+      "expect": "Predominantly renally eliminated (~80%). NVAF: 150 mg BID if CrCl >30 mL/min; 75 mg BID if CrCl 15-30 mL/min; dosing cannot be recommended if CrCl <15 mL/min or on dialysis. VTE indications: avoid if CrCl <=30 mL/min.",
+      "value": "Predominantly renally excreted (~80%). Non-valvular atrial fibrillation: CrCl >30 mL/min, 150 mg twice daily; CrCl 15–30 mL/min, 75 mg twice daily; CrCl <15 mL/min or dialysis, dosing recommendations cannot be provided. DVT/PE treatment and reduction of recurrence: for CrCl <=30 mL/min or dialysis, dosing recommendations cannot be provided.",
+      "reason": "Aligned to DailyMed dabigatran SPL §2.2/§2.3: for VTE with CrCl <=30 mL/min, label states \"dosing recommendations cannot be provided\" rather than \"avoid\".",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a8ec82a-c367-40dc-9302-e1896fcb05ea — §2.2 & §2.3 Dosage Adjustments for Renal Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.dabigatran.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.dabigatran",
+      "field": "renal_considerations_zh",
+      "value": "主要經腎臟排泄（約 80%）。非瓣膜性心房顫動：CrCl >30 mL/min 用 150 毫克每日兩次；CrCl 15–30 mL/min 減為 75 毫克每日兩次；CrCl <15 mL/min 或透析無法提供建議劑量。深層靜脈血栓／肺栓塞（VTE）治療與預防復發：CrCl <=30 mL/min 或透析無法提供建議劑量。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:3a8ec82a-c367-40dc-9302-e1896fcb05ea",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a8ec82a-c367-40dc-9302-e1896fcb05ea — §2.2 & §2.3 Dosage Adjustments for Renal Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.ticagrelor.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.ticagrelor",
+      "field": "hepatic_considerations_en",
+      "expect": "Avoid use in severe hepatic impairment (Child-Pugh C); no dose adjustment for mild impairment.",
+      "value": "Avoid use in severe hepatic impairment (likely increased exposure and bleeding risk; not studied). Experience is limited in moderate hepatic impairment; consider the risks and benefits of treatment, noting that ticagrelor exposure may increase. No dosage adjustment is needed in mild hepatic impairment.",
+      "reason": "Aligned to DailyMed ticagrelor SPL §5.5/§8.7: added moderate hepatic impairment caveat (limited experience, consider risks/benefits, potential increased exposure).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:557351f1-47b7-216d-e063-6394a90afb51",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=557351f1-47b7-216d-e063-6394a90afb51 — §5.5 Severe Hepatic Impairment & §8.7 Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.ticagrelor.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.ticagrelor",
+      "field": "hepatic_considerations_zh",
+      "value": "嚴重肝功能不全應避免使用（暴露量與出血風險可能增加且未經研究）。中度肝功能不全臨床經驗有限，應權衡治療利弊並留意替格瑞洛暴露量可能上升。輕度肝功能不全無須調整劑量。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:557351f1-47b7-216d-e063-6394a90afb51",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=557351f1-47b7-216d-e063-6394a90afb51 — §5.5 Severe Hepatic Impairment & §8.7 Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.acetaminophen.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.acetaminophen",
+      "field": "monitoring_requirements_en",
+      "expect": "Verify total 24-hour acetaminophen intake from ALL single-ingredient and combination OTC/prescription products (do not exceed labeled adult daily maximum—commonly 3,000–4,000 mg/day, lower in hepatic impairment or chronic alcohol use); monitor AST/ALT and bilirubin in patients with liver disease or suspected overdose.",
+      "value": "Reconcile total acetaminophen intake from all single-ingredient and combination OTC/prescription products over 24 hours; FDA Drug Facts labeling warns not to exceed 4,000 mg in 24 hours and warns of severe liver damage with concomitant heavy alcohol use (3 or more alcoholic drinks daily) or liver disease.",
+      "reason": "Aligned to DailyMed acetaminophen SPL Liver Warning: label states 4,000 mg in 24 hours (removed 3,000 mg figure not present in cited label).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4 — Liver Warning / Directions"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.acetaminophen.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.acetaminophen",
+      "field": "monitoring_requirements_zh",
+      "value": "核對過去 24 小時內所有單方與複方非處方／處方藥品之總乙醯胺酚攝取量；藥品標籤警語載明 24 小時內不可超過 4,000 毫克，並警示併用大量飲酒（每日三杯以上酒精飲料）或肝病者具嚴重肝損傷風險。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:58840cf4-aceb-c7cf-e063-6294a90a5ff4",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58840cf4-aceb-c7cf-e063-6294a90a5ff4 — Liver Warning / Directions"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.phenelzine.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.phenelzine",
+      "field": "renal_considerations_en",
+      "expect": "Contraindicated in severe renal disease or renal failure.",
+      "value": "Contraindicated in patients with severe renal impairment or renal disease (FDA label Contraindications).",
+      "reason": "Aligned verbatim to DailyMed phenelzine SPL Contraindications (\"severe renal impairment or renal disease\").",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075 — CONTRAINDICATIONS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.phenelzine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenelzine",
+      "field": "renal_considerations_zh",
+      "value": "嚴重腎功能不全或腎臟疾病患者禁忌使用（藥品標籤禁忌節）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075 — CONTRAINDICATIONS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.phenelzine.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.phenelzine",
+      "field": "hepatic_considerations_en",
+      "expect": "Contraindicated in severe liver disease or abnormal LFTs.",
+      "value": "Contraindicated in patients with a history of liver disease or abnormal liver function tests (not restricted to severe liver disease; FDA label Contraindications).",
+      "reason": "Aligned verbatim to DailyMed phenelzine SPL Contraindications (\"a history of liver disease, or abnormal liver function tests\" — removed \"severe-only\" restriction).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075 — CONTRAINDICATIONS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.phenelzine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.phenelzine",
+      "field": "hepatic_considerations_zh",
+      "value": "有肝病病史或肝功能檢查異常者禁忌使用（不限嚴重肝病；藥品標籤禁忌節）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075 — CONTRAINDICATIONS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.disulfiram.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.disulfiram",
+      "field": "renal_considerations_en",
+      "expect": "Use caution in renal failure; no specific dosage adjustment provided.",
+      "value": "Use with extreme caution in patients with acute or chronic nephritis because of the risk of accidental disulfiram-alcohol reactions; no specific renal dosage adjustment is stated in labeling.",
+      "reason": "Aligned verbatim to DailyMed disulfiram SPL Warnings (\"extreme caution\" in acute and chronic nephritis).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3 — WARNINGS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.disulfiram.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.disulfiram",
+      "field": "renal_considerations_zh",
+      "value": "急性或慢性腎炎患者須極度小心使用（以防意外發生雙硫崙－酒精反應）；藥品標籤未提供特定腎功能劑量調整標準。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d3832a1a-a140-49c1-a7df-134fa81341e3 — WARNINGS"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.atropine.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.atropine",
+      "field": "monitoring_requirements_en",
+      "expect": "Monitor heart rate, blood pressure, pupil size, body temperature, urinary output, and bowel sounds.",
+      "value": "Per systemic IV atropine sulfate labeling (Medefil SPL): titrate based on heart rate, PR interval, blood pressure, and clinical symptoms; monitor for tachycardia, arrhythmias, elevated intraocular pressure/acute glaucoma, urinary retention, and CNS anticholinergic effects (card legacy ophthalmic drops SPL does not apply to systemic monitoring).",
+      "reason": "Aligned to systemic IV atropine sulfate SPL (Medefil fbfdf718-befe-ad22-e053-6294a90a3715, §2.1 \"Titrate based on heart rate, PR interval, blood pressure and symptoms\") instead of ophthalmic drops SPL.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715 — §2.1 Intravenous Administration & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.atropine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "monitoring_requirements_zh",
+      "value": "依全身性靜脈注射阿托品仿單（Medefil SPL）：依心率、PR 間期、血壓與臨床症狀調整劑量，並監測心搏過速、心律不整、眼壓升高／急性青光眼、尿瀦留及中樞抗膽鹼副作用（註：原卡誤引眼藥水仿單，已更正為靜脈注射劑型仿單）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715 — §2.1 Intravenous Administration & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.atropine.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.atropine",
+      "field": "hepatic_considerations_en",
+      "expect": "No specific dosage adjustment guidelines reported.",
+      "value": "No specific hepatic dosage adjustment guidance is stated in the systemic IV atropine sulfate labeling (Medefil SPL; corrected from ophthalmic drops label).",
+      "reason": "Aligned to systemic IV atropine sulfate SPL (Medefil fbfdf718-befe-ad22-e053-6294a90a3715) resolving dosage-form mismatch.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715 — §8 Use in Specific Populations (no specific hepatic guidance stated)"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.atropine.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.atropine",
+      "field": "hepatic_considerations_zh",
+      "value": "全身性靜脈注射阿托品仿單（Medefil SPL）未載明特定肝功能劑量調整指引（已由原誤引之眼藥水仿單更正為靜脈注射劑型仿單）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fbfdf718-befe-ad22-e053-6294a90a3715",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fbfdf718-befe-ad22-e053-6294a90a3715 — §8 Use in Specific Populations (no specific hepatic guidance stated)"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.clonidine.renal_considerations_en",
+      "op": "correct",
+      "record_id": "drug.clonidine",
+      "field": "renal_considerations_en",
+      "expect": "Reduce dose and adjust frequency in renal impairment.",
+      "value": "Patients with renal impairment may benefit from a lower initial dose; monitor blood pressure carefully (label does not specify a fixed dosing-frequency adjustment).",
+      "reason": "Aligned to DailyMed clonidine SPL Dosage in Renal Impairment (\"may benefit from a lower initial dose\"; removed unsupported dosing-frequency adjustment).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8171776a-dd14-4dcc-8860-3c27d8ea9504 — DOSAGE AND ADMINISTRATION — Renal Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.clonidine.renal_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.clonidine",
+      "field": "renal_considerations_zh",
+      "value": "腎功能不全患者可能適合以較低起始劑量開始，並審慎監測血壓（藥品標籤未規定固定調整給藥頻次）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:8171776a-dd14-4dcc-8860-3c27d8ea9504",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8171776a-dd14-4dcc-8860-3c27d8ea9504 — DOSAGE AND ADMINISTRATION — Renal Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.gabapentin.hepatic_considerations_en",
+      "op": "correct",
+      "record_id": "drug.gabapentin",
+      "field": "hepatic_considerations_en",
+      "expect": "No dosage adjustment required (drug is not metabolized by the liver).",
+      "value": "Because gabapentin is not metabolized in the liver, studies in patients with hepatic impairment were not conducted (labeling does not state \"no dose adjustment required\").",
+      "reason": "Aligned verbatim to DailyMed gabapentin SPL §12.3 Pharmacokinetics (not metabolized in liver, studies not conducted; removed unstated \"no dose adjustment required\").",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d — §12.3 Pharmacokinetics — Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.gabapentin.hepatic_considerations_zh",
+      "op": "fill",
+      "record_id": "drug.gabapentin",
+      "field": "hepatic_considerations_zh",
+      "value": "因加巴噴丁不經肝臟代謝，藥品標籤未於肝功能不全患者進行相關研究（標籤未寫「無須調整劑量」）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:507bf6d0-e7a2-413d-9848-cd2445a1411d",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d — §12.3 Pharmacokinetics — Hepatic Impairment"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.cyclobenzaprine.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.cyclobenzaprine",
+      "field": "monitoring_requirements_en",
+      "expect": "Intended for short-term use only (typically 2–3 weeks). Monitor for excessive sedation, anticholinergic effects (urinary retention, blurred vision, dry mouth, confusion—avoid in older adults per Beers criteria), serotonin syndrome with serotonergic agents, and cardiac arrhythmias/conduction abnormalities.",
+      "value": "Intended for short-term use only (typically 2–3 weeks). Monitor for excessive sedation, anticholinergic effects (urinary retention, blurred vision, dry mouth, confusion—elderly patients are at higher risk of CNS and anticholinergic adverse events), serotonin syndrome with serotonergic agents, and cardiac arrhythmias/conduction abnormalities.",
+      "reason": "Aligned to DailyMed cyclobenzaprine SPL: removed Beers criteria citation not present in the drug label while preserving all label-supported monitoring warnings.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b09ca979-ab6b-441b-a66f-41ca32eae6cb — §1 Indications, §5 Warnings & §8.5 Geriatric Use"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.cyclobenzaprine.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.cyclobenzaprine",
+      "field": "monitoring_requirements_zh",
+      "value": "僅限短期使用（通常 2 至 3 週）。監測過度鎮靜、抗膽鹼副作用（尿瀦留、視力模糊、口乾、意識混亂，高齡患者中樞與抗膽鹼不良反應風險較高）、併用促血清素藥物之血清素症候群，以及心律不整與傳導異常。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b09ca979-ab6b-441b-a66f-41ca32eae6cb — §1 Indications, §5 Warnings & §8.5 Geriatric Use"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.simvastatin.monitoring_requirements_en",
+      "op": "correct",
+      "record_id": "drug.simvastatin",
+      "field": "monitoring_requirements_en",
+      "expect": "Assess fasting lipid panel at baseline and 4–12 weeks after initiation/titration, baseline liver enzymes (and as clinically indicated for hepatotoxicity signs), and counsel patients to report unexplained muscle pain, tenderness, or weakness promptly (check CK if myopathy suspected).",
+      "value": "Assess LDL-C as early as 4 weeks after initiation and adjust dosage if necessary; obtain liver enzyme testing before initiating therapy and as clinically indicated thereafter, and counsel patients to report unexplained muscle pain, tenderness, or weakness promptly (evaluate CK if myopathy is suspected).",
+      "reason": "Aligned to DailyMed simvastatin SPL §2.1 & §5: LDL-C assessment \"as early as 4 weeks\" (removed \"4-12 weeks\" and \"fasting\" not stated in cited label).",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9 — §2.1 Recommended Dosage & §5 Warnings"
+        }
+      ]
+    },
+    {
+      "item_id": "package12.main65_returned28.simvastatin.monitoring_requirements_zh",
+      "op": "fill",
+      "record_id": "drug.simvastatin",
+      "field": "monitoring_requirements_zh",
+      "value": "起始治療或調量後最早 4 週評估低密度脂蛋白膽固醇（LDL-C）並視需要調整劑量；治療前檢測肝臟酵素並依臨床指徵追蹤，且衛教病人若出現不明原因肌肉疼痛、壓痛或無力須立即回報（疑肌病變時評估肌酸激酶 CK）。",
+      "reason": "Traditional Chinese translation aligned strictly to the corrected DailyMed-verified English field above.",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:8f55d5de-5a4f-4a39-8c84-c53976dd6af9",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f55d5de-5a4f-4a39-8c84-c53976dd6af9 — §2.1 Recommended Dosage & §5 Warnings"
+        }
+      ]
+    }
+  ]
+}

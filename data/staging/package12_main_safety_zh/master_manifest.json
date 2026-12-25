@@ -2,7 +2,7 @@
   "schema_version": "p12_main65_safety_zh_manifest_v2",
   "package_id": "package12_main_safety_zh",
   "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
-  "base_main_sha": "f975ea6a1ec249a96de7c016aad81a015a9392c9",
+  "base_main_sha": "a29837b0",
   "generated_at": "2026-12-21",
   "review_status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
@@ -63,5 +63,15 @@
       "bytes": 92060,
       "sha256": "1a1c47a4d7870a115d027963297fdc186b3992c555edcaf9abb4a94c9ae8b92b"
     }
-  ]
+  ],
+  "updated_at": "2026-12-24",
+  "round12_returned_28_remediation": {
+    "patch_file": "data/staging/package12_main_safety_zh/p12_main65_returned_28_bilingual_fix.patch.json",
+    "returned_pairs_repaired": 28,
+    "total_atomic_items": 56,
+    "en_correct_items": 28,
+    "zh_fill_items": 28,
+    "claude_p12_atomic_untouched": "Verified claude/p12-atomic-staging-20261221 @ c06c1c59 (97 cards) untouched; this patch strictly covers the 28 main-65 drugs.json returns.",
+    "note": "All 28 pairs verified against live FDA DailyMed SPL XML (including Medefil IV Atropine fbfdf718-befe-ad22-e053-6294a90a3715 and XARELTO 10db92f9-2300-4a80-836b-673e1ae91610)."
+  }
 }
