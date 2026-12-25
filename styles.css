@@ -8450,6 +8450,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 .avs-badge-final { background: rgba(15, 127, 122, .12); color: var(--accent-dark); border: 1px solid rgba(15, 127, 122, .35); }
 
 .avs-checkout-dialog { width: min(720px, 94vw); }
+#avsCheckoutBody [data-ps-finalize-print] { grid-column: 1 / -1; min-height: 46px; }
 #avsCheckoutBody { display: flex; flex-direction: column; gap: 14px; max-height: 72vh; overflow-y: auto; padding: 2px 2px 6px; }
 .avs-co-meta { color: var(--muted); font-size: .85em; }
 .avs-co-section { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); }
@@ -9741,7 +9742,9 @@ body[data-content-mode="english"] .hero-watermark { display: none; }
 .ps-print-date { display: none; }
 .ps-stats { gap: .25rem .65rem; color: var(--muted); }
 .ps-stats b { color: var(--ink); }
-.ps-prep-tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+.ps-prep-tools { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; }
+.ps-prep-tools > button { min-height: 44px; margin: 0; padding: .45rem .55rem; line-height: 1.35; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); }
+@media (max-width: 900px) { .ps-prep-tools { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 .ps-prep-tools > details { min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: .6rem; background: var(--panel); }
 .ps-prep-tools > details[open] { grid-column: 1 / -1; padding: 0 .65rem .6rem; }
 .ps-prep-tools > details > summary { cursor: pointer; align-content: center; padding: .45rem .55rem; line-height: 1.35; }
@@ -10215,3 +10218,14 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 .kv-find { display:grid; gap:.3rem; margin-bottom:.7rem; }
 .kv-find input { min-height:44px; }
 @media (max-width:560px) { .kv-step:not(.kv-text) { grid-template-columns:minmax(0,1fr); } .kv-step .kv-next { justify-self:start; } }
+.lq-audit {
+  background: var(--surface-2);
+  border-inline-start: 3px solid var(--accent);
+  padding: .3rem 1rem;
+  margin-block: .5rem 1rem;
+  overflow-wrap: anywhere;
+}
+.lq-audit summary { cursor:pointer; padding:.65rem 0; min-height:44px; font-weight:650; color:var(--accent-dark); }
+.lq-audit p, .lq-audit ul { color:var(--muted); line-height:1.6; margin:.3rem 0 .8rem; }
+.lq-audit h4 { margin:.65rem 0; font-size:1rem; }
+.lq-audit ul { padding-left:1.25rem; }
