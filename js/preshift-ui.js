@@ -91,7 +91,7 @@
       <summary>${ui("全班安全 · Shift safety","Shift safety")}${flagged ? ` <strong class="ps-stat-warn">${flagged} ${ui("位待核","to review")}</strong>` : ""}</summary>
       ${any ? `<table class="ps-review-table"><tbody>${rows.map(({ e, s }) => `<tr><td class="ps-time">${esc(e.time || "--:--")}</td>
         <th scope="row"><button type="button" class="ghost ps-review-pick" data-ps-select="${attr(e.id)}">${esc(s.displayCode || s.patientId || "—")}</button></th>
-        <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${esc(k)}</span>`).join("") : `<span class="ps-q-none">${ui("沒有記錄的","None recorded")}</span>`}</td></tr>`).join("")}</tbody></table>`
+        <td>${s.quick && s.quick.keywords.length ? s.quick.keywords.map((k) => `<span class="ps-kw">${ui(k, window.AcuTingClinicalBriefUI?.cueEn?.(k) || k)}</span>`).join("") : `<span class="ps-q-none">${ui("沒有記錄的","None recorded")}</span>`}</td></tr>`).join("")}</tbody></table>`
         : `<p class="ps-q-none">${ui("無已記錄旗標 No flags on record","No flags on record")}</p>`}
     </details>`;
   }
@@ -226,7 +226,7 @@
   function pickerHtml() {
     return `<section class="ps-picker ps-noprint" ${uiAttr("aria-label","加入病人","Add patient")}>
       <div class="ps-picker-bar">
-        <input type="search" id="psQ" ${uiAttr("placeholder",`搜尋顯示代號、病人 ID、病名… 加入${date === today() ? "今天" : date}名單`,`Search by code, ID or diagnosis to add to ${date}`)} value="${attr(q)}" autocomplete="off">
+        <input type="search" id="psQ" ${uiAttr("aria-label","搜尋病人加入名單","Search patients to add")} ${uiAttr("placeholder",`搜尋顯示代號、病人 ID、病名… 加入${date === today() ? "今天" : date}名單`,`Search by code, ID or diagnosis to add to ${date}`)} value="${attr(q)}" autocomplete="off">
         <input type="time" id="psAddTime" value="${attr(addTime)}" ${uiAttr("aria-label","預約時間(可留空)","Appointment time (optional)")} ${uiAttr("title","時間(可留空,之後再填)","Optional time. Set it later.")}>
       </div>
       <div id="psHits">${hitsHtml()}</div>
@@ -255,7 +255,7 @@
     }
     return `<details class="ps-import ps-noprint" ${importOpen ? "open" : ""}>
       <summary>${ui("貼上排程(Claude 給的日期 + 時間 + 代號)","Paste schedule (date, time and code from Claude)")}</summary>
-      <textarea id="psImpText" rows="5" ${uiAttr("placeholder","2026-12-01\n09:30 XAA\n14:30 XBB\n(一行一位,時間在前在後都可以;已在名單上的只會更新時間)","2026-12-01\n09:30 XAA\n14:30 XBB\nOne per line. Time can come first or last. Existing entries only update the time.")}>${esc(importText)}</textarea>
+      <textarea id="psImpText" rows="5" ${uiAttr("aria-label","貼上排程","Paste schedule")} ${uiAttr("placeholder","2026-12-01\n09:30 XAA\n14:30 XBB\n(一行一位,時間在前在後都可以;已在名單上的只會更新時間)","2026-12-01\n09:30 XAA\n14:30 XBB\nOne per line. Time can come first or last. Existing entries only update the time.")}>${esc(importText)}</textarea>
       <button type="button" class="ghost" id="psImpPreview">${ui("預覽","Preview")}</button>
       ${body}
     </details>`;
@@ -447,7 +447,7 @@
       <section class="ps-daynote" ${uiAttr("aria-label","當天心得","Shift notes")}>
         <h4>${ui("當天心得 Shift notes","Shift notes")}</h4>
         ${notesListHtml(dayNoteList)}
-        <textarea rows="3" maxlength="${P.MAX_NOTE_CHARS}" id="psDayNote" class="ps-noprint" ${uiAttr("placeholder","有空檔或下班後寫一下今天的整體心得(會加上時間;只加不改)","Add a time-stamped shift note. Saved notes cannot be edited.")}>${esc(drafts["day:" + date] || "")}</textarea>
+        <textarea rows="3" maxlength="${P.MAX_NOTE_CHARS}" id="psDayNote" class="ps-noprint" ${uiAttr("aria-label","今天的整體心得","Shift note")} ${uiAttr("placeholder","有空檔或下班後寫一下今天的整體心得(會加上時間;只加不改)","Add a time-stamped shift note. Saved notes cannot be edited.")}>${esc(drafts["day:" + date] || "")}</textarea>
         <button type="button" id="psSaveDayNote" class="ps-noprint">${ui("存當天心得","Save shift note")}</button>
       </section>`;
     el.querySelectorAll(".ps-card details").forEach((d,i)=>{
@@ -650,7 +650,7 @@
     const data = item ? store.ensure() : null;
     if (!data) return "";
     return P.dayEntries(data, today()).some((e) => e.caseId === item.id)
-      ? `<a class="ghost" href="#ws/preshift">已在今天名單 →</a>`
+      ? `<a class="ghost" href="#ws/preshift">${ui("已在今天名單 →", "On today's list →")}</a>`
       : `<button type="button" class="ghost" data-ps-case-add="${attr(item.id)}">+ 加入今天診前單</button>`;
   }
   function wireCase(container) {

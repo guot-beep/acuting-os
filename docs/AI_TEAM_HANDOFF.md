@@ -55,6 +55,15 @@
 
 共用規則:每條一個分支;commit 寫「修 bug」或「凍結例外」;本機跑 `validate.yml` 同樣的指令;只用虛構病例。
 
+## 2026-12-24 Claude｜C11 工程接管(Ting 核准,T1、T2、T4、T5 已上線)
+
+- main `a29837b0`。沒上線:衛教原型(等 D41)、精簡門診流程(只在練習站,等 Ting)。
+
+- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型 `claude/c11-r4-prototype-20261224` 另一條,D41 核准前不併。
+- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。`?flow=short` 是等 Ting 決定的精簡流程。
+- 等 C8 落地才做:結帳視窗英文化(C8 正在改 `app.js` 同一段)。
+- 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
+
 ## 2026-12-24 Codex｜P11 入診考學習預覽
 
 - `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。
@@ -89,7 +98,7 @@
 | Herb Inventory | PASS | 12/13 | 0 | 12/13 | — | — | 0/0 |
 | Patients | PASS | 10/11 | 0 | 10/11 | — | 僅虛構資料 | 0/0 |
 
-- 復核用 `scripts/validate-language-render.js`（76 格與 33 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
+- 2026-12-24 由 Claude 接手（C11 T1，分支 `claude/c11-p09-language-20261224`）；復核用 `scripts/validate-language-render.js`（76 格與 34 項），`node scripts/report-render-translation-gaps.js --rendered --reasons`（逐 id/欄/語言）。原 main 腳本 608（英 361、中 247），擴欄直接對照 881，按顯示取值含取穴證據 1,023（缺英 226、缺中 178、混寫 240、長度差 379）。三種口徑不相減。症狀樹 154 → 26 → Headache → 證型 → 方劑，兩層返回與診前回程偏移 0 px。另驗臨床服務離線、空清單、虛構病例與展開摘要。實機、真實服務及全庫逐句審譯不在測試內。
 
 ## 2026-12-23 Claude｜C9 治理
 
@@ -168,6 +177,14 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 **給各方**:Codex 重做穴位卡時,關聯病症一律走 `conditionListsPoint()`,不要直接印 `related_conditions`。Antigravity 不必動資料;要讓一條連結重新出現,做法是在病症卡補有來源的穴位。
 
 **同一輪另外核對了 Antigravity 夜間整理與 P22 重交稿**,結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十一輪」。**SOL／Ting 注意**:夜間整理的穴位矩陣把別穴的針法接到期門等穴上(寫成直刺,講義是斜刺),灸法矩陣漏掉 17 穴「不建議灸」的原文;兩份都不要拿來裁定。線上的卡沒有受影響。
+
+## 2026-12-24 Claude:審核佇列第十二輪(P12 西藥、P21 與 R4 重交)
+
+- 佇列 44 包,待核准 3,831 → 3,843、退件 113 → 101。正式醫學資料 0 筆變動,網站不變。
+- **P12 西藥新卡 153 張(還沒上線)**:黑框與禁忌逐張對過各自引用的藥品標籤,連同自稱黑框的句子與「禁用」用語,再加交互作用節,再加第 5 節與不良反應,共改 97 張;49 張補回卡上漏掉的黑框或禁忌,30 張補上漏掉的併用警告,30 張補上漏掉的第 5 節警告。分支 `claude/p12-atomic-staging-20261221` @ `c06c1c59`,逐欄紀錄在該分支 `package12_atomic/master_manifest.json` 的 `label_text_check_2026_12_24`、`label_scope_check_2026_12_24`、`label_interaction_check_2026_12_24`、`label_adverse_check_2026_12_24`。**153 張對標籤這件事到此做完**,剩 SOL 裁定。
+- **等 SOL**:P12 有 29 張 36 條禁忌、警語或嚴重反應在引用的標籤找不到(例如 haloperidol 與路易氏體失智、nifedipine 與心因性休克),要指定出處或刪除;mycophenolate 四欄還寫 REMS,標籤沒有。
+- **P21、R4、夜間整理重交**:結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十二輪」。
+- **P20 不在這一輪**:`00acc1cc` 是 SOL 裁定之前交的 C9 14 張重交稿,還沒有人複審。
 
 ## 2026-12-24 Claude:審核佇列第十輪(P21、P22)
 

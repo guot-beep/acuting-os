@@ -211,12 +211,14 @@
 
   /** 給首頁 / 導覽(Codex)用的數字。 */
   function summary() { try { return L.summary(groups()); } catch (_) { return null; } }
+  /** 給學習中心翻卡用:自己問過、已經有答案的題目。只讀,不帶病例與日期。 */
+  function answered() { try { return groups().filter((g) => g.status === "answered" && g.answer.trim()).map((g) => ({ key: g.key, text: g.text, answer: g.answer })); } catch (_) { return []; } }
 
   const onRoute = () => { if (window.location.hash === "#ws/learn") { msg = { text: "", ok: true }; render(); } };
   window.addEventListener("hashchange", onRoute);
   document.addEventListener("acuting:content-mode",()=>{if(window.location.hash==="#ws/learn") render();});
   if (document.readyState === "complete") onRoute(); else document.addEventListener("DOMContentLoaded", onRoute);
 
-  window.AcuTingLearningQueueUI = { render, cardQaHtml, summary };
+  window.AcuTingLearningQueueUI = { render, cardQaHtml, summary, answered };
   if (typeof renderHomeQuickGrid === "function") renderHomeQuickGrid();
 })();
