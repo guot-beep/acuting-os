@@ -494,5 +494,33 @@
     ],
     "remaining_rf_gaps_count": 24,
     "remaining_rf_gaps_note": "24 rf.* entries remain evidence_incomplete (including partial-support items such as rf.frozen_shoulder.legacy02 where night pain was not directly tied to tumor/infection in PMC9730981). Not submitted to avoid prematurely clearing unverified warnings; provenance_status and urgency untouched."
+  },
+  "dispatch13_24rf_governance_update_20261224": {
+    "matrix_file": "data/staging/package21_batch2/p21_remaining_24_rf_governance_matrix.json",
+    "before_counts": {
+      "Verified": 0,
+      "Partially supported": 9,
+      "Sources disagree": 0,
+      "Unverified": 15
+    },
+    "after_counts": {
+      "Verified": 0,
+      "Partially supported": 17,
+      "Sources disagree": 0,
+      "Unverified": 7
+    },
+    "upgraded_to_partially_supported": [
+      "rf.tmd.legacy03",
+      "rf.whiplash.legacy02",
+      "rf.whiplash.legacy03",
+      "rf.myofascial_pain.legacy02",
+      "rf.myofascial_pain.legacy03",
+      "rf.hip_osteoarthritis.legacy01",
+      "rf.piriformis_syndrome.legacy03",
+      "rf.migraine.legacy04"
+    ],
+    "three_axis_trigger_urgency_referral_verified_on_all_24": true,
+    "force_approvals": 0,
+    "provenance_status_unchanged": true
   }
 }

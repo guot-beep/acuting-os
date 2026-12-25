@@ -1,6 +1,6 @@
 {
   "matrix_id": "p21_remaining_24_rf_evidence_governance_matrix",
-  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 2",
+  "dispatch_ref": "SOL Dispatch 2026-12-24 Task 2 + SOL Dispatch 13 Task A (2026-12-24)",
   "mode": "REVIEW_ONLY / STAGING",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
@@ -18,6 +18,12 @@
     "superseded_20261223_not_resubmitted": 3,
     "remaining_governed_here": 24,
     "classification_counts": {
+      "Verified": 0,
+      "Partially supported": 17,
+      "Sources disagree": 0,
+      "Unverified": 7
+    },
+    "classification_counts_before_dispatch13": {
       "Verified": 0,
       "Partially supported": 9,
       "Sources disagree": 0,
@@ -43,7 +49,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Note: PMC13155800 (RBGO 2026) supports Endometriosis Fertility Index guiding ART referral timing, but does NOT cover the full tubal-disease + severe-endometriosis + azoospermia specialist-referral triad; requires NICE CG156 / ASRM primary guideline full text.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.breech_presentation.legacy04",
@@ -69,7 +80,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Confirm whether SOL/Ting can verify ACOG Practice Bulletin No. 221 (PMID 32332415) or RCOG No. 20a full text directly to lift this item?"
+      "sol_question_to_rule": "Confirm whether SOL/Ting can verify ACOG Practice Bulletin No. 221 (PMID 32332415) or RCOG No. 20a full text directly to lift this item?",
+      "three_axis_check": {
+        "trigger_symptom": "Supported (procedure scope) — PMC13663295 (PMID 42477611, 2026) confirms ECV is an obstetric procedure manually turning a breech fetus.",
+        "urgency_level": "Not applicable (procedural safety rule rather than acute symptom triage).",
+        "referral_action": "Unverified full-text gap — ACOG Practice Bulletin No. 221 (PMID 32332415) & RCOG Green-top Guideline No. 20a mandate obstetrician performance with fetal heart rate monitoring & cesarean capability, but primary guideline PDFs are paywalled/not open-access verified locally."
+      }
     },
     {
       "record_id": "rf.lateral_epicondylitis.legacy03",
@@ -89,7 +105,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Requires acute elbow trauma / orthopedic guideline full text linking post-traumatic severe lateral elbow pain to avulsion fracture.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.trigger_finger.legacy02",
@@ -109,7 +130,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Requires hand-surgery guideline full text linking post-traumatic finger locking to flexor tendon rupture or foreign body.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.piriformis_syndrome.legacy03",
@@ -117,19 +143,33 @@
       "trigger_en": "Night pain, weight loss → rule out pelvic tumour",
       "trigger_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Night pain, weight loss → rule out pelvic tumour",
-          "clause_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
+          "clause_en": "Night pain + unexplained weight loss as general MSK CPG malignancy red flags",
+          "clause_zh": "夜間痛合併體重減輕為一般骨骼肌肉惡性腫瘤紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional Weight loss, Increasing Pain at night."
+        },
+        {
+          "clause_en": "Specific piriformis-syndrome guideline tying night pain + weight loss to \"pelvic tumour\" with urgency tier",
+          "clause_zh": "梨狀肌症候群專屬指引指明排除骨盆腫瘤與急迫分級",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "No dedicated piriformis/deep gluteal syndrome guideline verified linking this exact pair to pelvic tumour triage."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain unverified warning pending a deep-gluteal/pelvic-mass differential guideline?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — general MSK malignancy cluster verified in PMC12195327; pelvic-tumour specificity unverified.",
+        "urgency_level": "Unverified gap — no guideline urgency tier verified.",
+        "referral_action": "Unverified gap — pelvic imaging / oncology referral pathway not verified in dedicated piriformis guideline."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Red Flags Review)"
+      ]
     },
     {
       "record_id": "rf.fibromyalgia.legacy03",
@@ -149,7 +189,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Requires ACR 2016 / EULAR fibromyalgia guideline full text verifying fixed focal pain triggering structural workup (PMC13401112 & PMC13802251 note differential/misclassification broadly without this exact red-flag rule).",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.myofascial_pain.legacy02",
@@ -157,19 +202,34 @@
       "trigger_en": "Fever, weight loss → rule out infection or tumour",
       "trigger_zh": "發燒、體重減輕 → 排除感染或腫瘤",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Fever, weight loss → rule out infection or tumour",
-          "clause_zh": "發燒、體重減輕 → 排除感染或腫瘤",
+          "clause_en": "Fever and unexplained weight loss as MSK/spinal CPG red flags for infection or malignancy",
+          "clause_zh": "發燒與不明原因體重減輕為骨骼肌肉／脊椎指引之感染或腫瘤紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional weight loss, Fever; Infection = Fever >=38°C. PMC11618059 / PMID 39639931 (2024): all neck CPGs citing cancer list unexplained weight loss; 75% citing spinal infection list fever."
+        },
+        {
+          "clause_en": "Myofascial-pain-specific clinical guideline specifying exact urgency tier and referral action",
+          "clause_zh": "肌筋膜疼痛專屬臨床指引與急迫分級",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "Evidence is derived from spine/neck MSK CPG reviews rather than a dedicated myofascial pain syndrome CPG."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Confirm whether general MSK CPG red-flag definitions (PMC12195327 + PMC11618059) are acceptable as non_whitelist_evidence for systemic infection/malignancy exclusion on myofascial pain.",
+      "three_axis_check": {
+        "trigger_symptom": "Supported across MSK/spinal CPGs (PMC12195327 & PMC11618059).",
+        "urgency_level": "Unverified gap — urgency tier not uniformly defined for myofascial pain specifically.",
+        "referral_action": "Partially supported — specialist/medical evaluation to exclude serious systemic pathology."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Red Flags Review)",
+        "PMC11618059 / PMID 39639931 (Arch Physiother 2024 — Neck Pain CPG Red Flags Systematic Review)"
+      ]
     },
     {
       "record_id": "rf.myofascial_pain.legacy03",
@@ -177,19 +237,34 @@
       "trigger_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
       "trigger_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
-          "clause_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
+          "clause_en": "Progressive neurological symptoms warranting urgent/emergency referral & MRI to exclude myelopathy/radiculopathy",
+          "clause_zh": "進行性神經症狀須緊急／當日轉介與 MRI 排除脊髓或神經根病變",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 cites Canadian guideline MRI indication for \"major or progressive neurologic deficit\"; PMC11618059 / PMID 39639931 specifies urgent referral for suspected myelopathy with long-lasting symptoms and emergency referral for new-onset neurological signs/symptoms."
+        },
+        {
+          "clause_en": "Dedicated myofascial-pain-specific guideline explicitly pairing radiculopathy + myelopathy",
+          "clause_zh": "肌筋膜痛專屬指引同時涵蓋神經根與脊髓病變",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "Derived from spine/neck CPG reviews rather than a myofascial-pain-specific guideline."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Approve using spinal/neck CPG reviews (PMC12195327 + PMC11618059) as non_whitelist_evidence for neurological escalation on myofascial pain?",
+      "three_axis_check": {
+        "trigger_symptom": "Supported across spinal/neck CPGs (PMC12195327 & PMC11618059).",
+        "urgency_level": "Supported for myelopathy/progressive deficit (urgent vs emergency per PMC11618059).",
+        "referral_action": "Partially supported — urgent/emergency specialist referral & MRI (spinal CPG scope)."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Red Flags Review)",
+        "PMC11618059 / PMID 39639931 (Arch Physiother 2024 — Neck Pain CPG Red Flags Systematic Review)"
+      ]
     },
     {
       "record_id": "rf.migraine.legacy04",
@@ -197,19 +272,33 @@
       "trigger_en": "Aura lasting over an hour or always the same side → needs further assessment",
       "trigger_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Aura lasting over an hour or always the same side → needs further assessment",
-          "clause_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
+          "clause_en": "Visual aura lasting >60 minutes occurs in ~6.6%–14% of migraine-with-aura cohorts (requiring differentiation from TIA/stroke rather than assuming infarction)",
+          "clause_zh": "視覺先兆逾 60 分鐘於偏頭痛研究佔 6.6%–14%（須與短暫性腦缺血／中風鑑別，非等同中風）",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12210593 / PMID 40597581 (J Headache Pain 2025 systematic review): \"All five studies indicated that visual aura could last more than 60 min: 10%, 8%, 6.6%, 14%, and 10.2%.\""
+        },
+        {
+          "clause_en": "Aura lasting >60 minutes OR always on the same side (side-locked) formally triggering neuroimaging/further assessment",
+          "clause_zh": "先兆逾 1 小時或每次同側觸發神經影像／進一步評估指引",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "SNNOOP10 (Do et al., Neurology 2019, PMID 30587518) and NICE CG150 / EHF guidelines address atypical/prolonged/side-locked aura workup, but primary full text was not locally open-access verified (PMC13104203 timed out)."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Confirm whether SOL/Ting can verify SNNOOP10 (PMID 30587518) / ICHD-3 prolonged aura criteria directly while keeping provenance_status=\"not_found\"?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — prolonged aura (>60 min) epidemiology verified in PMC12210593; side-locked aura neuroimaging criterion awaits open-access SNNOOP10/IHS/NICE CG150 full text.",
+        "urgency_level": "Unverified gap — urgent stroke/TIA rule-out vs routine outpatient MRI depends on acute onset and focal deficits.",
+        "referral_action": "Unverified gap — primary headache society guideline full text needed."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12210593 / PMID 40597581 (J Headache Pain 2025 — What does a migraine aura look like? Systematic Review)"
+      ]
     },
     {
       "record_id": "rf.diminished_ovarian_reserve.legacy02",
@@ -229,7 +318,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Requires ASRM/ESHRE diminished ovarian reserve committee opinion full text for time-sensitive reproductive-medicine referral.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.diminished_ovarian_reserve.legacy03",
@@ -249,7 +343,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Requires NAMS/ESHRE/NICE NG23 menopause/POI guideline full text for QoL-impacting menopausal symptoms.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.thin_endometrium.legacy02",
@@ -269,7 +368,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "three_axis_check": {
+        "trigger_symptom": "Unverified — Note: PMC13726749 (ESGE-ESHRE-IFFS 2026) addresses hysteroscopic reporting templates, not thin-endometrium RIF referral criteria; requires ESHRE 2023 RIF full text.",
+        "urgency_level": "Unverified — no official guideline urgency tier verified.",
+        "referral_action": "Unverified — no official guideline referral action verified."
+      }
     },
     {
       "record_id": "rf.whiplash.legacy02",
@@ -277,19 +381,34 @@
       "trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
       "trigger_zh": "進行性神經症狀 → 神經外科評估",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Progressive neurological symptoms → neurosurgical assessment",
-          "clause_zh": "進行性神經症狀 → 神經外科評估",
+          "clause_en": "Progressive neurological symptoms / suspected myelopathy -> urgent or emergency specialist referral & MRI",
+          "clause_zh": "進行性神經症狀／疑似脊髓病變 → 緊急或當日專科轉介與 MRI",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC11618059 / PMID 39639931 (Arch Physiother 2024 Neck Pain CPG Systematic Review) verbatim: \"urgent referral in patients with some concerning features – such as suspected myelopathy with long-lasting symptoms; or emergency referral... such as suspected myelopathy with new-onset neurological signs or symptoms\"; PMC12195327 / PMID 40572690 cites Canadian guideline MRI indication for \"major or progressive neurologic deficit\"."
+        },
+        {
+          "clause_en": "Specifically requiring \"neurosurgical assessment\" in all progressive whiplash neurological cases",
+          "clause_zh": "特定指明「神經外科評估」",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "Neck pain CPGs specify urgent/emergency specialist evaluation and MRI rather than exclusively neurosurgical referral in every presentation."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Approve staging PMC11618059 + PMC12195327 in non_whitelist_evidence and decide whether \"neurosurgical assessment\" wording should remain or broaden to \"urgent/emergency neurological or neurosurgical assessment\"?",
+      "three_axis_check": {
+        "trigger_symptom": "Supported (CPG systematic review) — PMC11618059 & PMC12195327 verify progressive neurological deficits / suspected cervical myelopathy.",
+        "urgency_level": "Supported (CPG systematic review) — urgent referral (long-lasting myelopathy) or emergency referral (new-onset neurological signs/symptoms).",
+        "referral_action": "Partially supported — CPGs endorse urgent/emergency specialized referral & MRI; exclusive \"neurosurgical\" phrasing not verbatim across all CPGs."
+      },
+      "dispatch13_verified_sources": [
+        "PMC11618059 / PMID 39639931 (Arch Physiother 2024 — Neck Pain CPG Red Flags Systematic Review)",
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Red Flags Review)"
+      ]
     },
     {
       "record_id": "rf.whiplash.legacy03",
@@ -297,19 +416,34 @@
       "trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
       "trigger_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Severe headache or swallowing/voice change → rule out vascular injury",
-          "clause_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
+          "clause_en": "New/unusual severe headache or neck pain after trauma raising suspicion for cervical artery dissection",
+          "clause_zh": "外傷後劇烈或異常頭痛／頸痛須警覺頸動脈／椎動脈剝離",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC11618059 / PMID 39639931 identifies artery dissection (n=7 red flags across neck CPGs); PMC13875923 / PMID 43202032 (2026) notes patients may present with new or unusual neck pain and/or headache when cervical artery dissection is already present; PMC12812544 / PMID 41561120 (2025) notes headache, dizziness, and visual disturbances in vascular complication screening."
+        },
+        {
+          "clause_en": "Swallowing (dysphagia) or voice change (dysphonia) specifically verified in open-access primary IFOMPT Cervical Vascular Framework",
+          "clause_zh": "吞嚥困難或發聲異常專指血管損傷（IFOMPT 全文）",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "IFOMPT Cervical Framework (Rushton et al.) addresses lower cranial nerve signs (dysphagia/dysphonia) in CAD, but primary IFOMPT text is not open-access in Europe PMC XML; PMC11618059 noted Bier et al. listed dysphagia under cancer red flags."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Keep provenance_status=\"not_found\" until primary IFOMPT Cervical Framework or AHA/ASA CAD guideline full text is verified for dysphagia/dysphonia?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — severe/unusual headache for CAD verified in PMC11618059 & PMC13875923; dysphagia/dysphonia vascular linkage awaits open-access IFOMPT primary full text.",
+        "urgency_level": "Unverified gap — immediate emergency vascular triage tier awaits primary IFOMPT / AHA/ASA cervical artery dissection guideline full text.",
+        "referral_action": "Unverified gap — emergency medical escalation / vascular imaging pathway awaits primary guideline full text."
+      },
+      "dispatch13_verified_sources": [
+        "PMC11618059 / PMID 39639931 (Arch Physiother 2024 — Neck Pain CPG Red Flags Systematic Review)",
+        "PMC13875923 / PMID 43202032 (Cureus 2026 — Cervical artery dissection headache/neck pain presentation)"
+      ]
     },
     {
       "record_id": "rf.hip_osteoarthritis.legacy01",
@@ -317,19 +451,34 @@
       "trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
       "trigger_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Rest or night pain with weight loss → rule out tumour or infection",
-          "clause_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
+          "clause_en": "Rest pain, night pain, and unexplained weight loss as MSK CPG red flags for malignancy or infection",
+          "clause_zh": "休息痛、夜間痛與體重減輕為骨骼肌肉指引之腫瘤或感染紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional Weight loss, Increasing Pain at night, Continuous Pain at rest; Infection = Intense night pain and rest pain. PMC12565147 / PMID 41156041 (2025): clustering red flags such as cancer history + unexplained weight loss substantially raises diagnostic accuracy (LR+ = 10.25)."
+        },
+        {
+          "clause_en": "Hip-OA-specific guideline (e.g., NICE NG226 / AAOS Hip OA) specifying urgency tier and referral pathway",
+          "clause_zh": "髖關節退化專屬指引與轉介急迫分級",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "Current verified full texts are general MSK/spinal CPG reviews rather than hip-OA-specific CPGs."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Keep provenance_status=\"not_found\" pending NICE NG226/AAOS Hip OA full text, or allow PMC12195327 as non_whitelist_evidence?",
+      "three_axis_check": {
+        "trigger_symptom": "Supported in general MSK CPG review (PMC12195327 & PMC12565147).",
+        "urgency_level": "Unverified gap — hip-specific urgency tier requires NICE NG226 / NG12 or AAOS Hip OA full text.",
+        "referral_action": "Partially supported — specialist/imaging evaluation to rule out malignancy or septic arthritis."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Red Flags Review)",
+        "PMC12565147 / PMID 41156041 (J Clin Med 2025 — Diagnostic Utility of Red Flags for Malignancies)"
+      ]
     },
     {
       "record_id": "rf.tmd.legacy03",
@@ -337,19 +486,35 @@
       "trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
       "trigger_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
-          "clause_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
-          "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "clause_en": "Progressive facial numbness / cranial nerve dysfunction warrants urgent neurological assessment and neuroimaging",
+          "clause_zh": "進行性面部麻木／顱神經功能異常須緊急神經學評估與影像檢查",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC13719273 / PMID 42758912 (Rambam Maimonides Med J 2026) verbatim: \"Urgent neurological assessment and neuroimaging are required when facial pain is accompanied by acute focal neurological deficits... progressive cranial nerve dysfunction\"; PMC13706627 / PMID 42930803 (J Pers Med 2026 TMD Clinical Framework): \"paresthesia, sensory loss... cranial nerve signs... should prompt diagnostic caution and referral or co-management.\""
+        },
+        {
+          "clause_en": "Unilateral facial pain + facial numbness / cranial nerve deficits pointing to underlying head-and-neck malignancy",
+          "clause_zh": "單側臉痛合併面部麻木與顱神經缺損提示頭頸部腫瘤",
+          "status": "supported_by_case_report_only",
+          "evidence": "PMC13220590 / PMID 41998601 (BMC Oral Health 2026, case report): refractory unilateral facial pain + facial numbness + late-onset cranial nerve deficits pointed to nasopharyngeal carcinoma. Whitelist society guideline (e.g., AAOP/NICE) not yet open-access verified."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger)."
+      "sol_question_to_rule": "Decide whether paired non-whitelist full-text clinical reviews (PMC13719273 + PMC13706627) are sufficient for non_whitelist_evidence staging on rf.tmd.legacy03 while awaiting an official society guideline.",
+      "three_axis_check": {
+        "trigger_symptom": "Supported (non-whitelist full text) — PMC13719273, PMC13706627, PMC13220590 directly cover facial numbness/sensory loss and progressive cranial nerve dysfunction.",
+        "urgency_level": "Supported (non-whitelist full text) — PMC13719273 specifies urgent neurological assessment and neuroimaging.",
+        "referral_action": "Supported (non-whitelist full text) — neurological assessment, neuroimaging, and referral/co-management; remains Partially supported pending official whitelisted society/government guideline."
+      },
+      "dispatch13_verified_sources": [
+        "PMC13719273 / PMID 42758912 (Rambam Maimonides Med J 2026 — Orofacial/Jaw Pain Clinical Review)",
+        "PMC13706627 / PMID 42930803 (J Pers Med 2026 — Physical Therapy Clinical Framework for TMD)",
+        "PMC13220590 / PMID 41998601 (BMC Oral Health 2026 — Nasopharyngeal carcinoma masquerading as jaw pain, case report)"
+      ]
     },
     {
       "record_id": "rf.frozen_shoulder.legacy02",
@@ -381,7 +546,17 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Keep provenance_status=\"not_found\" until a single guideline explicitly ties night pain + weight loss/fever to infection/tumour, or authorize splitting into separate atomic red-flag clauses?"
+      "sol_question_to_rule": "Keep provenance_status=\"not_found\" until a single guideline explicitly ties night pain + weight loss/fever to infection/tumour, or authorize splitting into separate atomic red-flag clauses?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — PMC12195327 (Medicina 2025 MSK CPG Review) lists night pain + unexplained weight loss for malignancy and fever >=38°C + intense night pain for infection; PMC9730981 (2022) confirms weight loss -> tumour and fever+local signs -> infection; CAUTION: PMC13287040 (2026 NHS review) notes 39% of frozen-shoulder leaflets report night pain in benign frozen shoulder itself, so night pain must cluster with systemic flags.",
+        "urgency_level": "Partially supported — PMC12125935 (PMID 40448083, 2025 UK implementation study) highlights urgent red flags (e.g., tumour); BESS/BOA same-day septic joint vs 2-week cancer pathway not locally open-access verified verbatim.",
+        "referral_action": "Partially supported — urgent secondary care / imaging / exclusion of infection or tumour; official BESS/BOA primary PDF page still unverified locally."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — Standardized Definition of Red Flags in Musculoskeletal Care: CPG Review)",
+        "PMC12125935 / PMID 40448083 (Health Res Policy Syst 2025 — Frozen shoulder implementation & urgent red flags)",
+        "PMC13287040 / PMID 42332346 (Musculoskeletal Care 2026 — NHS Frozen Shoulder PILs: night pain specificity caveat)"
+      ]
     },
     {
       "record_id": "rf.de_quervain.legacy03",
@@ -407,7 +582,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Retain unverified warning until an acute wrist-trauma guideline directly links post-traumatic severe radial wrist pain to radial styloid fracture?"
+      "sol_question_to_rule": "Retain unverified warning until an acute wrist-trauma guideline directly links post-traumatic severe radial wrist pain to radial styloid fracture?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — radial styloid fracture recognized as differential, but severe post-traumatic pain trigger lacks open-access wrist-trauma CPG full-text verification.",
+        "urgency_level": "Unverified gap — requires ACR/AAOS acute wrist trauma guideline full text.",
+        "referral_action": "Unverified gap — acute radiograph / orthopedic assessment not verified in cited source."
+      }
     },
     {
       "record_id": "rf.plantar_fasciitis.legacy01",
@@ -439,7 +619,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Should SOL review whether \"inability to bear weight after trauma\" should distinguish acute calcaneal fracture vs overuse stress fracture while sourcing night/rest pain?"
+      "sol_question_to_rule": "Should SOL review whether \"inability to bear weight after trauma\" should distinguish acute calcaneal fracture vs overuse stress fracture while sourcing night/rest pain?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — PMC12121967 (PMID 40443585, 2025) confirms calcaneal stress fracture mimics heel pain/plantar fasciitis; night/rest pain remains unverified in full-text CPG, and \"inability to bear weight after trauma\" clinically points to acute calcaneal fracture (Ottawa rules) rather than overuse stress fracture.",
+        "urgency_level": "Unverified gap — SOL clinical wording review recommended to separate acute post-traumatic fracture from overuse stress fracture.",
+        "referral_action": "Unverified gap — imaging/orthopedic referral pathway not verified in single full-text CPG."
+      }
     },
     {
       "record_id": "rf.acute_lumbar_sprain.legacy03",
@@ -465,7 +650,15 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Retain unverified warning until an official LBP guideline (NICE/ACP/ACR) is checked verbatim for trauma + inability to bear weight?"
+      "sol_question_to_rule": "Retain unverified warning until an official LBP guideline (NICE/ACP/ACR) is checked verbatim for trauma + inability to bear weight?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — PMC12195327 (PMID 40572690, 2025 MSK CPG Review) verbatim lists: \"Fracture = Major/significant trauma, Sudden onset (of pain), Loading pain, Severe onset of pain\"; however, \"unable to bear weight\" is NOT verbatim in spinal fracture CPG criteria (typically a lower-limb trauma criterion).",
+        "urgency_level": "Unverified gap — exact urgency tier (emergency vs same-day imaging) depends on trauma mechanism/neurological status and is not uniformly standardized across cited CPGs.",
+        "referral_action": "Partially supported — diagnostic imaging / fracture exclusion after significant trauma."
+      },
+      "dispatch13_verified_sources": [
+        "PMC12195327 / PMID 40572690 (Medicina 2025 — MSK CPG Fracture Red Flags verbatim cluster)"
+      ]
     },
     {
       "record_id": "rf.pms.legacy03",
@@ -491,7 +684,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Keep unverified warning pending ACOG/RCOG PMS guideline full-text verification of rapid functional worsening?"
+      "sol_question_to_rule": "Keep unverified warning pending ACOG/RCOG PMS guideline full-text verification of rapid functional worsening?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — suicidality/safety risk supported in prior source; \"rapid worsening affecting occupational function\" not verified in full-text RCOG Green-top Guideline No. 48 (PMID 27900828 paywalled).",
+        "urgency_level": "Unverified gap — crisis vs urgent psychiatric escalation threshold requires full-text RCOG/ACOG PMS guideline.",
+        "referral_action": "Unverified gap — specialist mental-health/gynecology referral wording pending primary guideline full text."
+      }
     },
     {
       "record_id": "rf.pmdd.legacy03",
@@ -517,7 +715,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Keep unverified warning pending ACOG/APA PMDD guideline full-text verification?"
+      "sol_question_to_rule": "Keep unverified warning pending ACOG/APA PMDD guideline full-text verification?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — suicidal ideation/self-harm risk supported in prior source; \"rapid worsening\" escalation wording not verified in open-access ACOG/APA PMDD CPG.",
+        "urgency_level": "Unverified gap — emergency crisis (988/911) vs urgent referral threshold pending primary guideline full text.",
+        "referral_action": "Unverified gap — pending full-text ACOG/APA PMDD guideline."
+      }
     },
     {
       "record_id": "rf.medial_epicondylitis.legacy03",
@@ -543,7 +746,12 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Retain unverified warning and check whether pediatric/adolescent age scope should be clarified by SOL?"
+      "sol_question_to_rule": "Retain unverified warning and check whether pediatric/adolescent age scope should be clarified by SOL?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — avulsion fracture listed as differential in prior source; acute post-traumatic severe pain trigger (predominantly pediatric/adolescent skeletally immature elbows) lacks open-access CPG full text.",
+        "urgency_level": "Unverified gap — urgent radiograph/orthopedic urgency not verified.",
+        "referral_action": "Unverified gap — SOL check recommended on adolescent age scope."
+      }
     },
     {
       "record_id": "rf.de_quervain.legacy02",
@@ -569,7 +777,34 @@
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Retain unverified warning until a hand-surgery guideline directly pairs numbness in de Quervain with superficial radial nerve exclusion?"
+      "sol_question_to_rule": "Retain unverified warning until a hand-surgery guideline directly pairs numbness in de Quervain with superficial radial nerve exclusion?",
+      "three_axis_check": {
+        "trigger_symptom": "Partially supported — PMC13511665 (PMID 42647349, 2026) notes dorsal wrist superficial radial nerve Tinel sign elicits dorsal thumb paresthesia; prior source listed superficial radial nerve irritation as differential.",
+        "urgency_level": "Unverified gap — no guideline specifies urgency tier for sensory numbness in suspected de Quervain.",
+        "referral_action": "Unverified gap — no hand-surgery CPG full text verified specifying formal referral pathway."
+      }
     }
-  ]
+  ],
+  "updated_at": "2026-12-24",
+  "dispatch13_summary": {
+    "upgraded_unverified_to_partially_supported_count": 8,
+    "upgraded_ids": [
+      "rf.tmd.legacy03",
+      "rf.whiplash.legacy02",
+      "rf.whiplash.legacy03",
+      "rf.myofascial_pain.legacy02",
+      "rf.myofascial_pain.legacy03",
+      "rf.hip_osteoarthritis.legacy01",
+      "rf.piriformis_syndrome.legacy03",
+      "rf.migraine.legacy04"
+    ],
+    "strengthened_existing_partial_ids": [
+      "rf.frozen_shoulder.legacy02",
+      "rf.acute_lumbar_sprain.legacy03"
+    ],
+    "three_axis_breakdown_added_to_all_24": true,
+    "force_approvals": 0,
+    "provenance_status_changes": 0,
+    "red_flags_deleted": 0
+  }
 }
