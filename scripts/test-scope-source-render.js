@@ -9,6 +9,8 @@
  *   S3 來源檔有寫的,整句都在畫面上             S4 來源檔沒寫的印「未載明」;有寫的不准印「未載明」
  *   S5 標了「未提針灸」的卡,中英兩邊要一起標    S6 梅尼爾氏症卡要印出 NIDCD「沒有證據顯示有效」那句
  *   S7 來源不准只寫分級名(guideline、course …):2026-12-24 有 3 張卡只印「guideline」,看不出是哪一份文件
+ *   S8 標題不准跟內文相反(2026-12-25):「針灸可作為」底下不准接「針灸無法…」「不可用於…」或轉診句;
+ *      先講用途的句子也不准被標成限制。判準與程式的規則分開寫:逐句讀過的例子 + 只看開頭幾個字的檢查。
  * 負控:拿掉「未載明」、整行不印、不分語言,每一種都要被抓到。
  *
  * 用法:node scripts/test-scope-source-render.js */
@@ -63,6 +65,27 @@ function audit(source) {
   return { bad, seen };
 }
 
+const LIMIT_CARDS = ["postpartum_hemorrhage", "aneurysm", "upper_gi_bleeding", "aortic_dissection", "giant_cell_arteritis", "pneumothorax", "type_1_diabetes", "bladder_stones", "dementia", "leukemia", "appendicitis"];
+const ROLE_CARDS = ["menieres", "chronic_low_back_pain", "lumbar_disc_herniation", "knee_osteoarthritis", "globus_pharyngitis", "celiac_disease", "occipital_neuralgia", "renal_cyst", "asthma", "hiv_infection"];
+const HEAD = { bilingual: { can: "針灸可作為", limit: ["⚠️ 針灸範圍限制"], neg: /^(?:針灸|針刺)?(?:並|亦|尚|目前)?(?:不|無|非|未|沒有|避免|禁)/ },
+  english: { can: "Acupuncture may serve as", limit: ["⚠️ Out of scope", "⚠️ Acupuncture scope limits"], neg: /^(?:acupuncture )?(?:cannot|does not|do not|should not|must not|has no|is not|not|no|none|never|avoid)\b/i } };
+function headings(source) {
+  const bad = []; let limits = 0, cans = 0;
+  for (const [mode, H] of Object.entries(HEAD)) {
+    const cards = cardsIn(source, mode);
+    for (const r of records) {
+      const raw = squash((r[MODES[mode].key] || {}).can_treat || ""); if (!raw) continue;
+      const rows = [...(cards.get(r.id) || "").matchAll(/<p class="k-scope-(?:can|precaution)"><strong>([\s\S]*?)<\/strong>([\s\S]*?)<\/p>/g)].map((m) => [text(m[1]), text(m[2])]);
+      const hit = rows.filter(([h]) => h === H.can || H.limit.includes(h)), at = `${r.id}/${mode}`, id = r.id.slice(5);
+      if (hit.length !== 1) { bad.push(at); continue; }
+      const isCan = hit[0][0] === H.can; if (isCan) cans++; else limits++;
+      if ((isCan && (H.neg.test(hit[0][1]) || LIMIT_CARDS.includes(id))) || (!isCan && ROLE_CARDS.includes(id))) bad.push(at);
+      if (mode === "english" && id === "dementia" && hit[0][0] === "⚠️ Out of scope") bad.push(at);
+    }
+  }
+  return { bad, limits, cans };
+}
+
 let fail = 0;
 const ok = (cond, msg) => { console.log(`${cond ? "  ok  " : "  FAIL"} ${msg}`); if (!cond) fail++; };
 const few = (list) => (list.length ? `:${list.slice(0, 5).join("、")}` : "");
@@ -88,5 +111,15 @@ const N2 = audit(cut(/<small class="k-scope-source">[^\n]*<\/small>/, "")).bad.S
 ok(N2 === records.length * 2, `負控:整行不印,${records.length} 張 × 2 全部抓到(抓到 ${N2})`);
 const N3 = audit(cut('contentMode === "english" ? c.acupuncture_scope_en : c.acupuncture_scope_zh', "c.acupuncture_scope_zh")).bad.S3.length;
 ok(N3 > 0, `負控:英文模式印成中文來源,抓到 ${N3}`);
+
+const H = headings(SRC), known = new Set(records.map((r) => r.id.slice(5)));
+ok([...LIMIT_CARDS, ...ROLE_CARDS].every((id) => known.has(id)), "S8 逐句讀過的例子都還在庫裡(不在 = 測試失明)");
+ok(H.limits > 0 && H.cans > 0 && !H.bad.length, `S8 標題跟著內文走:可作為 ${H.cans}、範圍限制 ${H.limits}(兩種語言合計),相反的 ${H.bad.length}${few(H.bad)}`);
+const N4 = headings(cut("canIsExclusion || opensWithLimit(canText)", "canIsExclusion")).bad.length;
+ok(N4 > 100, `負控:拿掉「先講限制」的判斷,抓到 ${N4}`);
+const N5 = headings(cut("canIsExclusion || opensWithLimit(canText)", "true")).bad.length;
+ok(N5 === ROLE_CARDS.length * 2, `負控:全部標成限制,抓到 ${N5}`);
+const N6 = headings(cut('"⚠️ Acupuncture scope limits"', '"⚠️ Out of scope"')).bad.length;
+ok(N6 === 1, `負控:「至多可輔助」的卡印成 Out of scope,抓到 ${N6}`);
 
 console.log(fail ? `FAIL test-scope-source-render: ${fail}` : "PASS test-scope-source-render"); process.exit(fail ? 1 : 0);
