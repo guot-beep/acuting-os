@@ -1285,7 +1285,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/32"
+        "https://cloudtcm.com/disease/tcm/32",
+        "Cochrane 2010 — Acupuncture for uterine fibroids (PMID 20091625): https://pubmed.ncbi.nlm.nih.gov/20091625/",
+        "Front Med 2023 — Acupuncture for uterine fibroids, systematic review (PMID 38152298): https://pubmed.ncbi.nlm.nih.gov/38152298/"
       ],
       "red_flag_refs": [
         "rf.uterine_fibroids.legacy01",
@@ -1345,16 +1347,16 @@
         "precautions": "急性劇痛（提示肌瘤變性或扭轉）與快速增大不屬於針灸處理範圍",
         "co_management": "與病人的婦產科醫師聯絡確認肌瘤大小、位置與生育計畫",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NICHD 臨床資料整理）",
-        "note": "尚未查到專屬於子宮肌瘤的針灸療效臨床指引，此為執業範圍謹慎建議"
+        "source": "Cochrane 系統性回顧（2010），PMID 20091625；系統性回顧（2023，11 個隨機試驗），PMID 38152298",
+        "note": "尚未查到專屬於子宮肌瘤的針灸療效臨床指引，此為執業範圍謹慎建議。Cochrane 沒有找到合格的試驗，結論是效果仍不確定。2023 年回顧報告肌瘤體積縮小，但試驗之間差異很大。"
       },
       "acupuncture_scope_en": {
         "can_treat": "Adjunctive symptom care for bleeding/pain only; do not claim to shrink fibroids without evidence",
         "precautions": "Acute severe pain (suggesting degeneration/torsion) and rapid growth are outside acupuncture scope",
         "co_management": "Contact the patient's OB/GYN to confirm fibroid size, location and fertility plans",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NICHD clinical materials)",
-        "note": "No acupuncture-specific efficacy guideline for uterine fibroids was located; this is a scope-of-practice caution"
+        "source": "Cochrane systematic review (2010), PMID 20091625; systematic review (2023, 11 RCTs), PMID 38152298",
+        "note": "No acupuncture-specific efficacy guideline for uterine fibroids was located; this is a scope-of-practice caution. Cochrane found no eligible trials and concluded that effectiveness remains uncertain. The 2023 review reported smaller fibroid volume, but its trials were highly heterogeneous."
       },
       "sign_symptom_ids": [
         "sym.heavy_menstrual_bleeding"
@@ -1363,7 +1365,19 @@
         "nih_nichd_overview",
         "research_pack_batch_k_reproductive_gyne_urology"
       ],
-      "source_status": "draft_pending_ting_review"
+      "source_status": "draft_pending_ting_review",
+      "field_sources": {
+        "acupuncture_scope_zh": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NICHD 臨床資料整理）",
+          "PMID 20091625: abstract (opened and checked 2026-12-24)",
+          "PMID 38152298: abstract and parts of the full text (opened and checked 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NICHD clinical materials)",
+          "PMID 20091625: abstract (opened and checked 2026-12-24)",
+          "PMID 38152298: abstract and parts of the full text (opened and checked 2026-12-24)"
+        ]
+      }
     },
     {
       "id": "cond.primary_dysmenorrhea",
@@ -43160,7 +43174,9 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/56"
+        "https://cloudtcm.com/disease/tcm/56",
+        "Medicine (Baltimore) 2024 — Acupuncture-related therapies for acute herpes zoster, network meta-analysis (PMID 38758864): https://pubmed.ncbi.nlm.nih.gov/38758864/",
+        "Ann Palliat Med 2022 — Acupuncture for herpes zoster, systematic review (PMID 35249352): https://pubmed.ncbi.nlm.nih.gov/35249352/"
       ],
       "aliases_zh": [
         "蛇串瘡"
@@ -43267,16 +43283,16 @@
         "precautions": "不得針刺穿過活動性水泡；須採感染管制措施，眼部侵犯須立即轉診眼科",
         "co_management": "若使用抗病毒藥物治療，與病人的處方醫師聯絡確認治療進度",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch M Infectious Disease（依據 CDC 臨床資料整理）",
-        "note": "尚未查到專屬於帶狀皰疹的針灸療效臨床指引，此為執業範圍謹慎建議"
+        "source": "系統性回顧（2024，59 個隨機試驗，急性帶狀皰疹），PMID 38758864；系統性回顧（2022，11 個試驗），PMID 35249352",
+        "note": "尚未查到專屬於帶狀皰疹的針灸療效臨床指引，此為執業範圍謹慎建議。止痛效果說法不一：2024 年回顧認為疼痛和皮膚病灶都有改善，但說還需要更高品質的試驗；2022 年回顧說對止痛沒有明顯效果。"
       },
       "acupuncture_scope_en": {
         "can_treat": "Adjunctive care for pain and skin symptoms",
         "precautions": "Do not needle through active vesicles; use infection-control precautions and urgent ophthalmology for eye involvement",
         "co_management": "If antiviral treatment is used, contact the prescriber to confirm treatment progress",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch M Infectious Disease (compiled from CDC clinical materials)",
-        "note": "No acupuncture-specific efficacy guideline for herpes zoster was located; this is a scope-of-practice caution"
+        "source": "Systematic review (2024, 59 RCTs, acute herpes zoster), PMID 38758864; systematic review (2022, 11 trials), PMID 35249352",
+        "note": "No acupuncture-specific efficacy guideline for herpes zoster was located; this is a scope-of-practice caution. Findings on pain conflict: the 2024 review reported improvement in both pain and skin lesions but called for higher-quality trials; the 2022 review reported no obvious effect on pain relief."
       },
       "sign_symptom_ids": [
         "sym.pruritus"
@@ -43298,6 +43314,16 @@
         ],
         "etiology_en": [
           "translated 2026-08-19 from the record's own etiology_zh"
+        ],
+        "acupuncture_scope_zh": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch M Infectious Disease（依據 CDC 臨床資料整理）",
+          "PMID 38758864: abstract and parts of the full text (opened and checked 2026-12-24)",
+          "PMID 35249352: abstract (opened and checked 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch M Infectious Disease (compiled from CDC clinical materials)",
+          "PMID 38758864: abstract and parts of the full text (opened and checked 2026-12-24)",
+          "PMID 35249352: abstract (opened and checked 2026-12-24)"
         ]
       },
       "import_artifacts": [
@@ -50360,7 +50386,8 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/873"
+        "https://cloudtcm.com/disease/tcm/873",
+        "PLoS One 2017 — Acupuncture for benign prostatic hyperplasia, systematic review (PMID 28376120): https://pubmed.ncbi.nlm.nih.gov/28376120/"
       ],
       "aliases_zh": [
         "良性攝護腺肥大",
@@ -50452,16 +50479,16 @@
         "precautions": "急性尿滯留為急症，不應以針灸延遲導尿",
         "co_management": "與病人的泌尿科醫師聯絡確認治療進度，不建議病人自行停用 alpha 阻斷劑或 5-alpha 還原酶抑制劑",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NIDDK 臨床資料整理）",
-        "note": "尚未查到專屬於良性攝護腺增生的針灸療效臨床指引，此為執業範圍謹慎建議"
+        "source": "系統性回顧（2017，8 個隨機試驗），PMID 28376120",
+        "note": "尚未查到專屬於良性攝護腺增生的針灸療效臨床指引，此為執業範圍謹慎建議。4–6 週時症狀分數比假針小幅改善，12–18 週時沒有顯著差異；作者說臨床意義還需要更嚴謹的研究確認。"
       },
       "acupuncture_scope_en": {
         "can_treat": "Adjunctive urinary symptom care only",
         "precautions": "Acute retention is urgent and must not be treated with acupuncture delay",
         "co_management": "Contact the patient's urologist to confirm treatment status; do not advise the patient to stop alpha blockers or 5-alpha-reductase inhibitors",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NIDDK clinical materials)",
-        "note": "No acupuncture-specific efficacy guideline for BPH was located; this is a scope-of-practice caution"
+        "source": "Systematic review (2017, 8 RCTs), PMID 28376120",
+        "note": "No acupuncture-specific efficacy guideline for BPH was located; this is a scope-of-practice caution. Symptom scores improved slightly more than with sham at 4–6 weeks, with no significant difference at 12–18 weeks; the authors say the clinical significance still needs more rigorous studies."
       },
       "sign_symptom_ids": [
         "sym.urinary_retention",
@@ -50490,6 +50517,14 @@
         ],
         "western_pathology_en": [
           "translated with the western_pathology_zh refill, same source"
+        ],
+        "acupuncture_scope_zh": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NIDDK 臨床資料整理）",
+          "PMID 28376120: abstract (opened and checked 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NIDDK clinical materials)",
+          "PMID 28376120: abstract (opened and checked 2026-12-24)"
         ]
       },
       "import_artifacts": [
@@ -51200,7 +51235,8 @@
       "source_type": "sourced_cloudtcm_record",
       "entity_type": "biomedical_condition",
       "sources": [
-        "https://cloudtcm.com/disease/tcm/1496"
+        "https://cloudtcm.com/disease/tcm/1496",
+        "Sex Med Rev 2026 — Acupuncture for erectile dysfunction, systematic review (PMID 42364146): https://pubmed.ncbi.nlm.nih.gov/42364146/"
       ],
       "aliases_zh": [
         "陽痿"
@@ -51315,16 +51351,16 @@
         "precautions": "須留意藥物交互作用（如同時使用硝酸鹽類藥物者禁用 PDE5 抑制劑）及性行為所需的心血管耐受度",
         "co_management": "與病人的泌尿科／心臟科醫師聯絡確認共病狀態，不建議病人自行停用相關藥物",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NIDDK 臨床資料整理）",
-        "note": "尚未查到專屬於勃起功能障礙的針灸療效臨床指引，此為執業範圍謹慎建議"
+        "source": "系統性回顧（2026，21 個隨機試驗），PMID 42364146",
+        "note": "尚未查到專屬於勃起功能障礙的針灸療效臨床指引，此為執業範圍謹慎建議。勃起功能分數有改善，但作者評定證據品質極低到中等，還不能下定論。"
       },
       "acupuncture_scope_en": {
         "can_treat": "Adjunctive role is limited; medication interactions and cardiovascular fitness for sexual activity matter",
         "precautions": "Watch for medication interactions (e.g. PDE5 inhibitors are contraindicated with nitrates) and cardiovascular tolerance for sexual activity",
         "co_management": "Contact the patient's urologist/cardiologist to confirm comorbidity status; do not advise the patient to stop related medication",
         "evidence": "unknown",
-        "source": "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NIDDK clinical materials)",
-        "note": "No acupuncture-specific efficacy guideline for ED was located; this is a scope-of-practice caution"
+        "source": "Systematic review (2026, 21 RCTs), PMID 42364146",
+        "note": "No acupuncture-specific efficacy guideline for ED was located; this is a scope-of-practice caution. Erectile function scores improved, but the authors rated the evidence very low to moderate and say no definitive conclusion can be drawn."
       },
       "content_source": [
         "nih_niddk_overview",
@@ -51365,6 +51401,14 @@
         ],
         "western_pathology_en": [
           "translated with the western_pathology_zh refill, same source"
+        ],
+        "acupuncture_scope_zh": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology（依據 NIDDK 臨床資料整理）",
+          "PMID 42364146: abstract (opened and checked 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "AcuTing OS Disease Knowledge Research Pack — Batch K Reproductive/Gyne/Urology (compiled from NIDDK clinical materials)",
+          "PMID 42364146: abstract (opened and checked 2026-12-24)"
         ]
       }
     },
@@ -71270,14 +71314,16 @@
         "precautions": "治療前應排除旋轉肌全層撕裂或其他紅旗徵象;肩部深層(尤其鎖骨下/上斜方肌區域)針刺應避免過深以防氣胸等神經血管損傷風險。",
         "co_management": "與主治醫師/物理治療師聯繫確認診斷與治療進度,出現紅旗徵象需轉診影像評估。",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "系統性回顧（2024，5 個隨機試驗），PMID 39287298；假針對照試驗（2024），PMID 38948487",
+        "note": "也有反面結果：2017 年多中心隨機試驗（227 人，PMID 28106306）在 6 個月時，運動加針灸或電針沒有比只做運動更好。2024 年回顧的作者也說人數少、各研究差異大，還需要更多研究。"
       },
       "acupuncture_scope_en": {
         "can_treat": "May be used as adjunct pain relief and functional improvement for subacromial impingement, particularly when combined with exercise therapy; systematic reviews and sham-controlled RCTs report improved pain and shoulder function with manual acupuncture.",
         "precautions": "Full-thickness rotator cuff tear or other red flags should be excluded before treatment; avoid excessive needling depth in the shoulder region (especially infraclavicular/upper trapezius) due to pneumothorax and neurovascular injury risk.",
         "co_management": "Coordinate with the prescribing physician/physical therapist on diagnosis and treatment progress; refer for imaging if red flags appear.",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "Systematic review (2024, 5 RCTs), PMID 39287298; sham-controlled trial (2024), PMID 38948487",
+        "note": "There is also a contrary result: in a 2017 multicentre randomised trial (227 people, PMID 28106306), adding acupuncture or electro-acupuncture to exercise was no better than exercise alone at 6 months. The authors of the 2024 review also note few patients and heterogeneity, and call for more research."
       },
       "related_eastern_diseases": [
         "tdis.bi_zheng",
@@ -71320,12 +71366,19 @@
           "Physiopedia: Subacromial Impingement Cluster (retrieved 2026-08)"
         ],
         "acupuncture_scope_zh": [
-          "PMC11404868: Effects of acupuncture on shoulder impingement syndrome: systematic review and meta-analysis (retrieved 2026-08); PMC11214356: sham-controlled RCT (retrieved 2026-08)"
+          "PMC11404868: Effects of acupuncture on shoulder impingement syndrome: systematic review and meta-analysis (retrieved 2026-08); PMC11214356: sham-controlled RCT (retrieved 2026-08)",
+          "PMID 28106306: multicentre RCT, exercise vs exercise plus acupuncture or electro-acupuncture, no significant between-group difference at 6 months; abstract (opened and checked 2026-12-24)"
         ],
         "acupuncture_scope_en": [
-          "PMC11404868: Effects of acupuncture on shoulder impingement syndrome: systematic review and meta-analysis (retrieved 2026-08); PMC11214356: sham-controlled RCT (retrieved 2026-08)"
+          "PMC11404868: Effects of acupuncture on shoulder impingement syndrome: systematic review and meta-analysis (retrieved 2026-08); PMC11214356: sham-controlled RCT (retrieved 2026-08)",
+          "PMID 28106306: multicentre RCT, exercise vs exercise plus acupuncture or electro-acupuncture, no significant between-group difference at 6 months; abstract (opened and checked 2026-12-24)"
         ]
-      }
+      },
+      "sources": [
+        "Medicine (Baltimore) 2024 — Acupuncture for shoulder impingement syndrome, systematic review (PMID 39287298): https://pubmed.ncbi.nlm.nih.gov/39287298/",
+        "Integr Med Res 2024 — Acupuncture for subacromial impingement, sham-controlled trial (PMID 38948487): https://pubmed.ncbi.nlm.nih.gov/38948487/",
+        "Eur J Pain 2017 — Acupuncture and electro-acupuncture for subacromial pain, multicentre trial (PMID 28106306): https://pubmed.ncbi.nlm.nih.gov/28106306/"
+      ]
     },
     {
       "id": "cond.shoulder_labral_tear",
@@ -72428,14 +72481,16 @@
         "precautions": "III級以上高度滑脫或合併神經學紅旗徵象者避免以針灸作為主要處置;不穩定節段附近應避免過深脊旁針刺。",
         "co_management": "與主治醫師/骨科聯繫確認滑脫等級與神經學狀態,出現紅旗徵象需立即轉診。",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "美國內科醫師學會（ACP）2017 下背痛指引，PMID 28192789（一般慢性下背痛，不是脊椎滑脫專屬）",
+        "note": "另一份指引看法相反：英國 NICE NG59 建議不要用針灸處理下背痛，不論有沒有坐骨神經痛。沒有找到脊椎滑脫專屬的針灸指引或系統性回顧。"
       },
       "acupuncture_scope_en": {
         "can_treat": "May serve as adjunct pain and muscle-tension management for mechanical low back pain in low-grade (I-II) spondylolisthesis, alongside multimodal care such as exercise therapy; this is extrapolated from general chronic low back pain evidence, not spondylolisthesis-specific evidence.",
         "precautions": "Not appropriate as primary treatment for grade III+ slips or when red-flag neurologic signs are present; avoid deep paraspinal needling near unstable segments.",
         "co_management": "Coordinate with the prescribing physician/orthopedist to confirm slip grade and neurologic status; refer immediately if red flags appear.",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "American College of Physicians (ACP) low back pain guideline 2017, PMID 28192789 (general chronic low back pain, not specific to spondylolisthesis)",
+        "note": "Another guideline disagrees: UK NICE NG59 says not to offer acupuncture for managing low back pain with or without sciatica. No acupuncture guideline or systematic review specific to spondylolisthesis was found."
       },
       "related_eastern_diseases": [
         "tdis.yao_tong",
@@ -72478,12 +72533,20 @@
           "StatPearls: Spondylolisthesis (NBK430767, ncbi.nlm.nih.gov, retrieved 2026-08)"
         ],
         "acupuncture_scope_zh": [
-          "ACP Clinical Practice Guideline: Noninvasive Treatments for Low Back Pain (Ann Intern Med, acpjournals.org, retrieved 2026-08) — evidence for nonspecific chronic low back pain, extrapolated"
+          "ACP Clinical Practice Guideline: Noninvasive Treatments for Low Back Pain (Ann Intern Med, acpjournals.org, retrieved 2026-08) — evidence for nonspecific chronic low back pain, extrapolated",
+          "PMID 28192789: Recommendation 2 lists acupuncture for chronic low back pain (moderate-quality evidence); abstract (opened and checked 2026-12-24)",
+          "NICE NG59 1.2.8: do not offer acupuncture for managing low back pain with or without sciatica (opened and checked 2026-12-24)"
         ],
         "acupuncture_scope_en": [
-          "ACP Clinical Practice Guideline: Noninvasive Treatments for Low Back Pain (Ann Intern Med, acpjournals.org, retrieved 2026-08) — evidence for nonspecific chronic low back pain, extrapolated"
+          "ACP Clinical Practice Guideline: Noninvasive Treatments for Low Back Pain (Ann Intern Med, acpjournals.org, retrieved 2026-08) — evidence for nonspecific chronic low back pain, extrapolated",
+          "PMID 28192789: Recommendation 2 lists acupuncture for chronic low back pain (moderate-quality evidence); abstract (opened and checked 2026-12-24)",
+          "NICE NG59 1.2.8: do not offer acupuncture for managing low back pain with or without sciatica (opened and checked 2026-12-24)"
         ]
-      }
+      },
+      "sources": [
+        "Ann Intern Med 2017 — ACP guideline, noninvasive treatments for low back pain (PMID 28192789): https://pubmed.ncbi.nlm.nih.gov/28192789/",
+        "NICE NG59 — Low back pain and sciatica, recommendations: https://www.nice.org.uk/guidance/ng59/chapter/Recommendations"
+      ]
     },
     {
       "id": "cond.spondylolysis",
@@ -80044,18 +80107,20 @@
         }
       ],
       "acupuncture_scope_zh": {
-        "can_treat": "可作為焦慮相關症狀(緊繃、睡眠障礙)之輔助管理,配合認知行為/暴露療法等心理治療;現有系統性回顧針對焦慮症整體之實證支持,並非廣場恐懼症專門實證。",
+        "can_treat": "可作為焦慮相關症狀(緊繃、睡眠障礙)之輔助管理,配合認知行為/暴露療法等心理治療;現有系統性回顧針對廣泛性焦慮症之實證支持,並非廣場恐懼症專門實證。",
         "precautions": "不能替代暴露式心理治療;治療前應篩檢自殺意念,並注意恐慌發作症狀有時與心臟/呼吸系統急症相似,須先排除。",
         "co_management": "與主治精神科醫師/心理治療師聯繫協調。",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "系統性回顧（2021，20 個隨機試驗，全部是廣泛性焦慮症），PMID 33516258",
+        "note": "廣場恐懼症本身只找到 1 篇個案報告（恐慌症合併廣場恐懼症，1 人，PMID 39444102）。"
       },
       "acupuncture_scope_en": {
-        "can_treat": "May serve as adjunct management for anxiety-related symptoms (tension, sleep disturbance) alongside CBT/exposure therapy; existing systematic review evidence supports acupuncture for anxiety disorders broadly, not agoraphobia specifically.",
+        "can_treat": "May serve as adjunct management for anxiety-related symptoms (tension, sleep disturbance) alongside CBT/exposure therapy; existing systematic review evidence supports acupuncture for generalized anxiety disorder, not agoraphobia specifically.",
         "precautions": "Not a substitute for exposure-based psychotherapy; screen for suicidal ideation before treatment, and note panic symptoms can mimic cardiac/respiratory emergencies which must be excluded first.",
         "co_management": "Coordinate with the treating psychiatrist/therapist.",
         "evidence": "guideline",
-        "source": "guideline"
+        "source": "Systematic review (2021, 20 RCTs, all in generalized anxiety disorder), PMID 33516258",
+        "note": "For agoraphobia itself, only one case report was found (panic disorder with agoraphobia, one patient, PMID 39444102)."
       },
       "related_eastern_diseases": [
         "tdis.bu_mei"
@@ -80096,12 +80161,18 @@
           "StatPearls: Agoraphobia (NBK554387, retrieved 2026-08)"
         ],
         "acupuncture_scope_zh": [
-          "Springer Nature/Ann Gen Psychiatry: Effectiveness of acupuncture on anxiety disorder — systematic review and meta-analysis (link.springer.com, retrieved 2026-08) — broad anxiety-disorder evidence, not agoraphobia-specific"
+          "Springer Nature/Ann Gen Psychiatry: Effectiveness of acupuncture on anxiety disorder — systematic review and meta-analysis (link.springer.com, retrieved 2026-08) — all 20 RCTs enrolled generalised anxiety disorder, not agoraphobia-specific",
+          "PMID 33516258 / PMC7847562: abstract (opened and checked 2026-12-24)"
         ],
         "acupuncture_scope_en": [
-          "Springer Nature/Ann Gen Psychiatry: Effectiveness of acupuncture on anxiety disorder — systematic review and meta-analysis (link.springer.com, retrieved 2026-08) — broad anxiety-disorder evidence, not agoraphobia-specific"
+          "Springer Nature/Ann Gen Psychiatry: Effectiveness of acupuncture on anxiety disorder — systematic review and meta-analysis (link.springer.com, retrieved 2026-08) — all 20 RCTs enrolled generalised anxiety disorder, not agoraphobia-specific",
+          "PMID 33516258 / PMC7847562: abstract (opened and checked 2026-12-24)"
         ]
-      }
+      },
+      "sources": [
+        "Ann Gen Psychiatry 2021 — Acupuncture for anxiety disorder, systematic review (PMID 33516258): https://pubmed.ncbi.nlm.nih.gov/33516258/",
+        "J Acupunct Meridian Stud 2024 — Panic disorder with agoraphobia, case report (PMID 39444102): https://pubmed.ncbi.nlm.nih.gov/39444102/"
+      ]
     },
     {
       "id": "cond.separation_anxiety_disorder",
@@ -101287,19 +101358,19 @@
           "factor": "攝護腺肥大或膀胱出口阻塞",
           "direction": "increases",
           "modifiable": false,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         },
         {
           "factor": "神經性膀胱",
           "direction": "increases",
           "modifiable": false,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         },
         {
           "factor": "導尿管或膀胱異物",
           "direction": "increases",
           "modifiable": true,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         }
       ],
       "risk_factors_en": [
@@ -101307,19 +101378,19 @@
           "factor": "Enlarged prostate or bladder outlet obstruction",
           "direction": "increases",
           "modifiable": false,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         },
         {
           "factor": "Neurogenic bladder",
           "direction": "increases",
           "modifiable": false,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         },
         {
           "factor": "Catheter or foreign body in the bladder",
           "direction": "increases",
           "modifiable": true,
-          "source": "NIDDK — Bladder Stones"
+          "source": "MedlinePlus — Bladder Stones"
         }
       ],
       "red_flags_zh": [
@@ -101328,21 +101399,21 @@
           "urgency_level": "urgent",
           "recommended_action": "先接受醫療評估，再決定是否進行針灸。",
           "rationale": "可能代表病情惡化、急症或需要標準醫療處置。",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NIDDK — Symptoms & Causes of Urinary Retention"
         },
         {
           "finding": "發燒寒顫合併泌尿症狀",
           "urgency_level": "urgent",
           "recommended_action": "先接受醫療評估，再決定是否進行針灸。",
           "rationale": "可能代表病情惡化、急症或需要標準醫療處置。",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NHS — Bladder Stones"
         },
         {
           "finding": "大量血尿、嚴重疼痛或嘔吐",
           "urgency_level": "urgent",
           "recommended_action": "先接受醫療評估，再決定是否進行針灸。",
           "rationale": "可能代表病情惡化、急症或需要標準醫療處置。",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NHS — Bladder Stones（血尿、排尿劇痛；沒有提到嘔吐）"
         }
       ],
       "red_flags_en": [
@@ -101351,21 +101422,21 @@
           "urgency_level": "urgent",
           "recommended_action": "Obtain medical assessment before deciding on acupuncture.",
           "rationale": "May indicate deterioration, an emergency, or need for standard medical treatment.",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NIDDK — Symptoms & Causes of Urinary Retention"
         },
         {
           "finding": "Fever and chills with urinary symptoms",
           "urgency_level": "urgent",
           "recommended_action": "Obtain medical assessment before deciding on acupuncture.",
           "rationale": "May indicate deterioration, an emergency, or need for standard medical treatment.",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NHS — Bladder Stones"
         },
         {
           "finding": "Heavy blood in urine, severe pain, or vomiting",
           "urgency_level": "urgent",
           "recommended_action": "Obtain medical assessment before deciding on acupuncture.",
           "rationale": "May indicate deterioration, an emergency, or need for standard medical treatment.",
-          "source": "NIDDK — Bladder Stones"
+          "source": "NHS — Bladder Stones (blood in urine, severe pain when peeing; vomiting not mentioned)"
         }
       ],
       "acupuncture_scope_zh": {
@@ -101373,7 +101444,7 @@
         "precautions": "尿滯留、感染或急性疼痛時不延誤泌尿急症處置。",
         "co_management": "與泌尿科共同管理影像、移除結石及根本阻塞原因。",
         "evidence": "unknown",
-        "source": "NIDDK — Bladder Stones",
+        "source": "臨床判斷（沒有找到針灸治療膀胱結石的研究）",
         "note": "未找到可支持本病療效宣稱的病種專屬針灸指引；此欄僅界定輔助範圍與共同照護。"
       },
       "acupuncture_scope_en": {
@@ -101381,54 +101452,60 @@
         "precautions": "Do not delay urgent urologic care for retention, infection, or acute pain.",
         "co_management": "Co-manage imaging, stone removal, and the obstructive cause with urology.",
         "evidence": "unknown",
-        "source": "NIDDK — Bladder Stones",
+        "source": "Clinical judgment (no study of acupuncture as a treatment for bladder stones was found)",
         "note": "No condition-specific acupuncture guideline supporting an efficacy claim was identified; this entry only defines adjunctive scope and co-management."
       },
       "sources": [
-        "NIDDK — Bladder Stones: https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-stones"
+        "MedlinePlus — Bladder Stones: https://medlineplus.gov/ency/article/001275.htm",
+        "NHS — Bladder Stones: https://www.nhs.uk/conditions/bladder-stones/",
+        "NIDDK — Symptoms & Causes of Urinary Retention: https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"
       ],
       "field_sources": {
         "summary_zh": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "summary_en": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "western_context_zh": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "western_context_en": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "western_pathology_zh": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "western_pathology_en": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "etiology_zh": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "etiology_en": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones"
         ],
         "risk_factors_zh": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones (lists foreign objects in the bladder; catheters are not named separately)"
         ],
         "risk_factors_en": [
-          "NIDDK — Bladder Stones"
+          "MedlinePlus — Bladder Stones (lists foreign objects in the bladder; catheters are not named separately)"
         ],
         "red_flags_zh": [
-          "NIDDK — Bladder Stones"
+          "NIDDK: Symptoms & Causes of Urinary Retention (unable to urinate, see a professional right away)",
+          "NHS: Bladder stones (urgent advice for fever or shivering, blood in urine, severe pain when peeing)",
+          "Vomiting is not on either page: established clinical knowledge, not source-verified — flag for Ting to source-check"
         ],
         "red_flags_en": [
-          "NIDDK — Bladder Stones"
+          "NIDDK: Symptoms & Causes of Urinary Retention (unable to urinate, see a professional right away)",
+          "NHS: Bladder stones (urgent advice for fever or shivering, blood in urine, severe pain when peeing)",
+          "Vomiting is not on either page: established clinical knowledge, not source-verified — flag for Ting to source-check"
         ],
         "acupuncture_scope_zh": [
-          "NIDDK — Bladder Stones"
+          "Clinical judgment; Europe PMC search 2026-12-24 found no study of acupuncture as a treatment for bladder stones"
         ],
         "acupuncture_scope_en": [
-          "NIDDK — Bladder Stones"
+          "Clinical judgment; Europe PMC search 2026-12-24 found no study of acupuncture as a treatment for bladder stones"
         ]
       }
     },
@@ -110583,6 +110660,294 @@
         ],
         "sign_symptom_ids": [
           "StatPearls PMID 29262171 (2026)"
+        ]
+      }
+    },
+    {
+      "id": "cond.rhabdomyolysis",
+      "entity_type": "biomedical_condition",
+      "name_zh": "橫紋肌溶解症",
+      "name_en": "Rhabdomyolysis",
+      "category": "pain_msk",
+      "icd_hint": "M62.82",
+      "aliases_zh": [
+        "橫紋肌溶解"
+      ],
+      "aliases_en": [
+        "Rhabdo"
+      ],
+      "review_status": "draft",
+      "authored_by": "model_draft",
+      "summary_zh": "橫紋肌溶解症是骨骼肌受損分解,肌紅蛋白、肌酸激酶與電解質等細胞內容物進入血液的臨床症候群,可造成急性腎損傷、電解質異常與心律不整。常見表現是肌肉痛、無力與深色尿,但只憑症狀無法確定,需要抽血驗肌酸激酶。",
+      "summary_en": "Rhabdomyolysis is a clinical syndrome in which skeletal muscle breaks down and releases intracellular contents such as myoglobin, creatine kinase and electrolytes into the blood. It can cause acute kidney injury, electrolyte disturbance and arrhythmia. Muscle pain, weakness and dark urine are common, but symptoms alone cannot confirm it; blood testing for creatine kinase is needed.",
+      "western_context_zh": "橫紋肌溶解症的診斷須結合臨床表現、病史及血清肌酸激酶（CK）檢驗；目前沒有適用於所有情況的單一診斷門檻，常用的共識參考值為CK超過正常值上限5倍或超過1,000 IU/L。早期CK可能尚未升高，單次正常結果不能排除本病，須由醫師安排必要的重複檢驗並追蹤趨勢。CK數值不能單獨判定疾病嚴重程度或腎損傷風險，亦須評估腎功能、電解質及必要的心電圖。尿液試紙陰性或尿色正常不能排除本病。熱傷害、脫水與橫紋肌溶解症可能有相似表現，亦可能同時存在，須由醫療人員評估。醫療處置包括及早評估補液需求、必要時靜脈輸液、監測並處理電解質異常及腎損傷；部分病人需透析。本段僅供臨床知識與文件對照，不作為自行治療指示。",
+      "western_context_en": "Diagnosis of rhabdomyolysis requires correlation of clinical findings and history with serum creatine kinase (CK) testing. No single diagnostic threshold applies to every situation; commonly used consensus reference criteria include CK above five times the upper limit of normal or above 1,000 IU/L. CK may not yet be elevated early in the course, and one normal result does not exclude rhabdomyolysis. Clinicians should arrange repeat testing and trend monitoring when indicated. CK alone cannot establish disease severity or kidney injury risk; renal function, electrolytes, and an ECG when indicated must also be assessed. A negative urine dipstick or normal urine color does not exclude rhabdomyolysis. Heat-related illness, dehydration, and rhabdomyolysis may present similarly and may coexist, requiring medical evaluation. Medical management includes early assessment of fluid requirements, intravenous fluids when indicated, and monitoring and management of electrolyte disturbances and kidney injury. Some patients require dialysis. This section provides clinical knowledge and documentation context only, not self-treatment instructions.",
+      "western_pathology_zh": "骨骼肌損傷後，肌紅蛋白及其他細胞內容物進入血液；肌紅蛋白相關的腎毒性及其他病理機轉可造成急性腎損傷。肌肉細胞釋出的鉀等電解質亦可能導致危險的心律不整。病因包括創傷或擠壓傷、長時間不動或肌肉受壓、過度體力活動、感染、代謝性肌病、藥物或其他物質、癲癇發作及遺傳性肌肉疾病。",
+      "western_pathology_en": "Following skeletal muscle injury, myoglobin and other cellular contents enter the bloodstream. Myoglobin-related nephrotoxicity and other pathological mechanisms may cause acute kidney injury. Electrolytes released from injured muscle cells, including potassium, may cause dangerous cardiac arrhythmias. Causes include trauma or crush injuries, prolonged immobilization or muscle compression, excessive physical exertion, infections, metabolic myopathies, medications or other substances, seizures, and inherited muscle disorders.",
+      "red_flags_zh": [
+        "無論是否有運動或勞動史，出現肌肉疼痛明顯超過預期、茶色或可樂色尿、異常疲倦而無法完成平常做得到的活動，任何一項均應立即停止活動並前往急診，評估是否為橫紋肌溶解症及進行CK檢驗。不得將症狀直接視為一般運動後痠痛。若出現肌肉無力、肢體無法活動或其他須呼叫急救的警訊，立即撥打911或當地急救電話。",
+        "尿液顏色正常或試紙陰性不能排除本病。症狀可能在肌肉受傷後數小時到數天才出現,跟一般延遲性痠痛的時間重疊,不能只憑時間判斷",
+        "尿量比平常減少：可能已有急性腎損傷或其他嚴重併發症，立即撥打911或當地急救電話。",
+        "疑似橫紋肌溶解症時，若出現新發心悸、昏厥、抽搐、嘔吐、胸痛或呼吸困難，可能代表電解質異常、心律不整或其他嚴重併發症，立即撥打911或當地急救電話。",
+        "患肢出現明顯超過傷勢預期的疼痛、持續加重的劇痛或肌肉被牽拉時疼痛顯著加劇，尤其伴隨局部腫脹、緊繃或刺麻感時，須警覺急性腔室症候群並立即前往急診。麻木、肌力下降或癱瘓可能代表嚴重或較晚期的神經肌肉損傷，不得等待這些症狀出現才就醫。若出現肌肉無力、肢體無法活動或無法安全前往急診，立即撥打911或當地急救電話。"
+      ],
+      "red_flags_en": [
+        "Regardless of whether exercise or physical work preceded the symptoms, muscle pain substantially greater than expected, tea- or cola-colored urine, or unusual fatigue preventing completion of normal activities warrants immediately stopping activity and going to an emergency department for evaluation of possible rhabdomyolysis and CK testing. Do not assume that these symptoms are ordinary post-exercise soreness. If muscle weakness, inability to move a body part, or other emergency-service warning signs are present, call 911 or the local emergency number immediately.",
+        "Normal urine color or a negative dipstick does not exclude it. Symptoms may begin hours to days after the muscle injury, overlapping with ordinary delayed soreness, so timing alone cannot tell them apart",
+        "Urine output below the person's usual level may indicate acute kidney injury or another serious complication. Call 911 or the local emergency number immediately.",
+        "In suspected rhabdomyolysis, new palpitations, fainting, seizures, vomiting, chest pain, or difficulty breathing may indicate electrolyte disturbances, cardiac arrhythmias, or other serious complications. Call 911 or the local emergency number immediately.",
+        "Limb pain substantially greater than expected for the injury, progressively worsening severe pain, or markedly increased pain when the affected muscles are stretched, particularly with swelling, tightness, or tingling, raises concern for acute compartment syndrome and requires immediate emergency department evaluation. Numbness, loss of muscle strength, or paralysis may indicate severe or advanced neuromuscular injury. Do not wait for these symptoms to develop before seeking care. If muscle weakness, inability to move the limb, or inability to travel safely to the emergency department is present, call 911 or the local emergency number immediately."
+      ],
+      "risk_factors_zh": [
+        {
+          "factor": "創傷或擠壓傷（暴露風險部分可預防）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        },
+        {
+          "factor": "長時間不動、肌肉受壓或長時間手術",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "劇烈或過度體力活動",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "高溫暴露",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)"
+        },
+        {
+          "factor": "statin及其他相關藥物或藥物交互作用。服用statin期間出現疑與藥物相關的新發、不明原因肌肉症狀，應暫停statin並當日聯絡開藥醫師；疑似急症時立即就醫，不得等待。未經醫師評估，不自行恢復statin",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24);DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+        },
+        {
+          "factor": "古柯鹼、安非他命、海洛因、PCP等物質",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "過量飲酒",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "癲癇發作",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "某些感染",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "低血磷與低血鉀（可由醫療人員評估及矯正）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "嚴重脫水（可能加重病情與腎損傷風險）",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "遺傳性肌肉疾病",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        }
+      ],
+      "risk_factors_en": [
+        {
+          "factor": "Trauma or crush injuries (exposure risk is partially preventable)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        },
+        {
+          "factor": "Prolonged immobilization, muscle compression, or lengthy surgery",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "Intense or excessive physical exertion",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Heat exposure",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)"
+        },
+        {
+          "factor": "Statins and other implicated medications or drug interactions. If new, unexplained muscle symptoms potentially related to statin use develop, temporarily stop the statin and contact the prescriber that day. Seek immediate care if an emergency is suspected. Do not restart the statin without medical evaluation",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23);ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24);DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)"
+        },
+        {
+          "factor": "Substances such as cocaine, amphetamines, heroin, and PCP",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Excessive alcohol use",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)"
+        },
+        {
+          "factor": "Seizures",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Certain infections",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Low phosphate and potassium levels (potentially correctable; require medical evaluation)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Severe dehydration (may worsen the condition and increase kidney injury risk)",
+          "direction": "increases",
+          "modifiable": true,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        },
+        {
+          "factor": "Inherited muscle diseases",
+          "direction": "increases",
+          "modifiable": false,
+          "source": "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        }
+      ],
+      "acupuncture_scope_zh": {
+        "can_treat": "疑似或急性橫紋肌溶解症不適用於針灸、推拿或按摩處置。本限制屬於臨床安全與轉診政策，並非對針灸療效的研究結論；目前本卡尚未完成相關針灸證據評估",
+        "precautions": "應立即停止活動並轉送急診評估；符合急救警訊者，立即撥打911或當地急救電話。不得以任何輔助療法延誤緊急醫療",
+        "co_management": "恢復期是否適合重新運動或接受輔助療法，須由主治醫師依病情及恢復狀況評估",
+        "evidence": "unknown",
+        "source": null
+      },
+      "acupuncture_scope_en": {
+        "can_treat": "Acupuncture, manual therapy, and massage are not appropriate interventions for suspected or acute rhabdomyolysis. This restriction represents a clinical safety and referral policy, not a conclusion from acupuncture efficacy research; acupuncture evidence has not been evaluated for this card",
+        "precautions": "Stop activity immediately and arrange emergency department evaluation. Call 911 or the local emergency number if emergency-service warning signs are present. Complementary therapies must not delay emergency medical care",
+        "co_management": "Resumption of exercise or consideration of complementary therapies during recovery requires assessment by the treating physician",
+        "evidence": "unknown",
+        "source": null
+      },
+      "field_sources": {
+        "summary_zh": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        ],
+        "summary_en": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)"
+        ],
+        "western_context_zh": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "western_context_en": [
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "western_pathology_zh": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)"
+        ],
+        "western_pathology_en": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)"
+        ],
+        "red_flags_zh": [
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "AHA: Symptoms, Diagnosis and Monitoring of Arrhythmia — https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia (read 2026-12-24)",
+          "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/ (read 2026-12-24)",
+          "分級與用語依 SOL C1 裁定(2026-12-24):docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md"
+        ],
+        "red_flags_en": [
+          "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+          "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+          "AAST clinical consensus: rhabdomyolysis (PMC8804685) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/ (read 2026-12-24)",
+          "AHA: Symptoms, Diagnosis and Monitoring of Arrhythmia — https://www.heart.org/en/health-topics/arrhythmia/symptoms-diagnosis--monitoring-of-arrhythmia (read 2026-12-24)",
+          "AAOS OrthoInfo: Compartment Syndrome — https://orthoinfo.aaos.org/en/diseases--conditions/compartment-syndrome/ (read 2026-12-24)",
+          "分級與用語依 SOL C1 裁定(2026-12-24):docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md"
+        ],
+        "risk_factors_zh": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
+          "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+          "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+          "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        ],
+        "risk_factors_en": [
+          "MedlinePlus: Rhabdomyolysis — https://medlineplus.gov/ency/article/000473.htm (reviewed 2025-09-02; read 2026-12-23)",
+          "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+          "StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
+          "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+          "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+          "CDC/NIOSH: Risk Factors — https://www.cdc.gov/niosh/rhabdo/risk-factors/index.html (read 2026-12-24)"
+        ],
+        "acupuncture_scope_zh": [
+          "clinical safety and referral policy (SOL C1 ruling 2026-12-24); acupuncture evidence not assessed",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
+        ],
+        "acupuncture_scope_en": [
+          "clinical safety and referral policy (SOL C1 ruling 2026-12-24); acupuncture evidence not assessed",
+          "CDC/NIOSH: Treatment of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/treatment/index.html (read 2026-12-24)"
         ]
       }
     }

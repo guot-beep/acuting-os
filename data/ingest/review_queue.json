@@ -13,29 +13,29 @@
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
   "updated_at": "2026-12-24",
-  "main_sha": "e2380fce",
+  "main_sha": "7dcc3e3e",
   "totals": {
-    "packages": 44,
-    "with_contract_patch": 26,
+    "packages": 46,
+    "with_contract_patch": 28,
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 3864,
+    "needs_approval": 4023,
     "blocked": 0,
     "awaiting": {
-      "ting": 1297,
-      "sol": 1815,
-      "clinical_safety": 1815
+      "ting": 1405,
+      "sol": 1972,
+      "clinical_safety": 1972
     },
-    "no_sol_or_ting_gate": 1593,
-    "superseded_items": 60,
-    "returned_by_review": 80,
+    "no_sol_or_ting_gate": 1595,
+    "superseded_items": 127,
+    "returned_by_review": 55,
     "by_class": {
       "A_architecture_only": 0,
-      "B_shape_or_evidence_returned": 80,
-      "C_clinical_safety": 1815,
-      "D_ting": 2049,
-      "E_superseded": 60
+      "B_shape_or_evidence_returned": 55,
+      "C_clinical_safety": 1972,
+      "D_ting": 2051,
+      "E_superseded": 127
     }
   },
   "packages": [
@@ -176,35 +176,37 @@
     },
     {
       "package_id": "package08_r4_cards",
-      "branch": "claude/c9-r4-cards-landing-20261223",
+      "branch": "claude/sol-c1-verdict-20261224",
       "scope": "R4 需要的兩張新卡提案:cond.rhabdomyolysis、sym.myalgia(不建 cond.doms)",
       "record_count": "2 新卡",
-      "source_verification": "in_review",
-      "sol_review": "pending",
-      "clinical_safety": "pending",
+      "source_verification": "approved",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
       "architecture_review": "approved",
-      "integration_readiness": "not_ready",
-      "blockers": [
-        "SOL 與臨床安全核准(核准後照 docs/ANTIGRAVITY_HANDOFF.md Package 08 的指令落庫)"
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "89b4416a"
       ],
-      "integration_commits": [],
       "staging_dir": "data/staging/package08/r4_cards",
-      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。",
+      "architecture_review_note": "2026-12-23 C9 revision 2:check 待核准 2、擋下 0。危險徵象改 911、寫明痠痛 48–72 小時與橫紋肌溶解重疊、不能只憑時間分辨。中醫鑑別欄刻意留空,要有教材頁碼才寫。 2026-12-24 revision 3:SOL 定稿逐字帶入;模擬入庫 30 支驗證器全過。",
       "gate": {
         "patch_files": [
           "p08_r4_cards.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 2,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 2,
+          "architecture": 0,
           "ting": 0,
-          "sol": 2,
-          "clinical_safety": 2
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 0
-      }
+        "no_sol_or_ting_gate": 0,
+        "applied": 2
+      },
+      "sol_review_note": "不要重送。SOL 2026-12-24 覆審 revision 3:16 條臨床安全全過、內容 15 過;最後 1 條(創傷改「可介入」)已照定稿改成 revision 4,SOL 說不必重送。原文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md、sol_verdict_c1_rev3_20261224.md。"
     },
     {
       "package_id": "package09",
@@ -1048,31 +1050,30 @@
     {
       "package_id": "package12_atomic",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
         "分類記錄 146 筆名稱與舊 id 對照讀過:要跟藥卡一起上,先上會是空分類;G-CSF 受體位置的重複字已改",
         "SOL + 臨床安全未核准(153 張全部含安全欄)",
-        "退件 8 張仍未過:Antigravity 12/23 晚上重交 7 張(35b3e82a),逐張對標籤後都還有錯;理由在 master_manifest.json return_to_antigravity.redelivery_2026_12_24",
         "111 張的 325 個 safety flag 不在 16 字詞彙表",
         "SOL 要判的題:標的 7 題在 data/ingest/drugtarget_atomization.json sol_questions,另加 ketorolac 哺乳 1 題在 master_manifest.json sol_questions",
-        "4 張非處方標籤的卡內容超出標籤(levonorgestrel、famotidine、polyethylene glycol、bisacodyl),要補出處",
-        "29 張 36 條禁忌、警語或嚴重反應在引用的標籤找不到:逐條在 master_manifest.json 三個 label_*_check_2026_12_24(text、scope、adverse)的 needs_source_zh,要補出處或由 SOL 裁定刪除",
-        "mycophenolate 四欄仍寫 REMS,標籤沒有這一段,列入 SOL 題"
+        "mycophenolate 四欄仍寫 REMS,標籤沒有這一段,列入 SOL 題",
+        "退件 9 張:原 8 張加上 levonorgestrel(SOL 裁定要照產品拆成 3 張);理由在 master_manifest.json",
+        "上線前要補兩份登記:152 張都還沒登記在 data/pharmacology/dailymed_api_responses.json 與 medlineplus_verified_links.json,驗證器會擋"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_atomic",
       "branch": "claude/p12-atomic-staging-20261221",
       "scope": "P12 六批 161 味藥 + 分類法合併成一份,標的全部原子化(Ting 2026-12-21 核准甲方案)",
-      "record_count": "藥 161(可審 153、退件 8)、分類記錄 146(類別 81、標的 62、系統 3)",
+      "record_count": "藥 161(可審 152、退件 9)、分類記錄 146(類別 81、標的 62、系統 3)",
       "depends_on_order": [
         "p12_atomic_taxonomy",
         "p12_atomic_drugs"
       ],
       "architecture_review_note": "標的拆解、舊 id 對照、欄位契約已核准;不等於醫學內容核准。 2026-12-24:56 張的 112 條英文說明逐條對過後補回;22 張寫錯標籤章節號的懷孕哺乳等欄已照標籤改正,其中 15 張整欄重寫。 第十二輪:153 張的黑框與禁忌逐張對過各自引用的標籤全文,改 67 張;再查自稱黑框的句子與交互作用欄的「禁用」,改 15 張;再拿標籤的交互作用節對,30 張補上漏掉的併用警告;再拿標籤第 5 節與不良反應對,30 張補上漏掉的警告、9 張加註來源待補;合計 97 張。49 張補回標籤有、卡上漏掉的內容,29 張 36 條在引用的標籤找不到。剩下的次要小標列在 manifest,不補。",
-      "head_sha": "c06c1c59",
+      "head_sha": "133e2db7",
       "base_main_sha": "f975ea6a",
       "merges_clean_with_main": true,
       "touches_outside_staging": false,
@@ -1092,24 +1093,24 @@
           "clinical_safety": 162
         },
         "no_sol_or_ting_gate": 145
-      }
+      },
+      "sol_review_note": "2026-12-24:29 張 36 條來源缺口 SOL 已逐條裁定並套進稿件(原文 docs/research_packs/sol_batches_20261224/SOL_VERDICT_P12.md)。只裁這 36 條,不等於核准 152 張。"
     },
     {
       "package_id": "package12_main_safety_zh",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "approved",
       "integration_readiness": "not_ready",
       "blockers": [
-        "67 條中文對讀過;SOL 題組 C2,SOL + 臨床安全未核准",
-        "28 條退件:現行英文跟標籤對不上、沒出處或來源劑型不對,要先改英文(SOL 題組 C3)。逐條理由在 data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json"
+        "剩 atropine 3 條暫不處理:SOL 要求先把針劑與眼藥水分開(Q4-1 到 Q4-3)"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package12_main_safety_zh",
       "branch": "antigravity/p12-main65-safety-zh-translation-20261221",
       "scope": "main 既有 65 張西藥的安全欄中文(監測、過量、腎、肝等)",
-      "record_count": "95(修正稿 67 + 退件 28)",
+      "record_count": "95(67 條改由 c2_live_drug_monitoring_20261224 接手、25 條由 c3_live_drug_safety_20261224 接手、atropine 3 條暫停)",
       "companion_branch": "claude/p12-atomic-staging-20261221",
       "head_sha": "c5619cae",
       "base_main_sha": "f975ea6a",
@@ -1120,24 +1121,93 @@
           "p12_main_safety_zh_67.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 67,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 67,
+          "architecture": 0,
           "ting": 0,
-          "sol": 67,
-          "clinical_safety": 67
+          "sol": 0,
+          "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 0,
-        "returned_by_review": 28,
-        "note": "數字以 claude_lift 那份為準"
+        "returned_by_review": 3,
+        "note": "SOL 裁定後 67 條英文也要一起改,舊稿不要再用",
+        "superseded": 67
       },
       "claude_lift": "data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_67.patch.json",
       "superseded_patches": [
         "p12_main65_safety_zh_immediate_7.patch.json",
         "p12_main65_field_extension_88.patch.json",
         "p12_main65_safety_zh_field_extension_candidates_88.json"
-      ]
+      ],
+      "superseded_by": "c2_live_drug_monitoring_20261224、c3_live_drug_safety_20261224"
+    },
+    {
+      "package_id": "c3_live_drug_safety_20261224",
+      "branch": "claude/c3-live-drug-safety-20261224",
+      "scope": "已上線西藥的安全說明修正(SOL C3 與補問)",
+      "record_count": "85 條、23 張藥卡",
+      "source_verification": "approved",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "Ting 同意寫核准檔並上線"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/c3_live_drug_safety_20261224",
+      "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C3.md。跟 C2 一起模擬寫入:檢查全過、缺陷數沒有變多。",
+      "head_sha": "2f740a77",
+      "gate": {
+        "patch_files": [
+          "c3_live_drug_safety.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 85,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 85,
+          "ting": 47,
+          "sol": 83,
+          "clinical_safety": 83
+        },
+        "no_sol_or_ting_gate": 2
+      }
+    },
+    {
+      "package_id": "c2_live_drug_monitoring_20261224",
+      "branch": "claude/c3-live-drug-safety-20261224",
+      "scope": "已上線西藥的監測、過量與監測補充(SOL C2、G1–G8、H1–H16)",
+      "record_count": "143 條、42 張藥卡",
+      "source_verification": "approved",
+      "sol_review": "partial",
+      "clinical_safety": "partial",
+      "architecture_review": "approved",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "14 條監測補充的英文與 ticagrelor 一處黑框誤標(K1)還沒給 SOL 看過:ChatGPT 分頁當晚沒有回應",
+        "Ting 同意寫核准檔並上線"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/c2_live_drug_monitoring_20261224",
+      "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C2.md。監測補充 14 條的英文是 Claude 照核准中文譯的。",
+      "head_sha": "2f740a77",
+      "gate": {
+        "patch_files": [
+          "c2_live_drug_monitoring_20261224.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 143,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 143,
+          "ting": 61,
+          "sol": 143,
+          "clinical_safety": 143
+        },
+        "no_sol_or_ting_gate": 0
+      }
     },
     {
       "package_id": "package17_batch5",

@@ -32,7 +32,8 @@ export function memoryCore(keys) {
 }
 
 export function start(port = 0, options = {}) {
-  const handle = createClinicalHandler({ core: memoryCore(seed(options)), devBypass: true, version: "practice", dbName: "memory-practice", environment: "practice" });
+  const handle = createClinicalHandler({ core: options.core || memoryCore(seed(options)), devBypass: true, version: "practice", dbName: "memory-practice", environment: "practice" });
+  const root = options.root || ROOT;   // 測試用:同一本病例庫配另一版網頁
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
     if (url.pathname.startsWith("/__clinical/")) {
@@ -41,8 +42,8 @@ export function start(port = 0, options = {}) {
       res.writeHead(out.status, Object.fromEntries(out.headers));
       return res.end(await out.text());
     }
-    const file = path.join(ROOT, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
-    if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
+    const file = path.join(root, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
+    if (!file.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
     res.writeHead(200, { "content-type": (TYPES[path.extname(file)] || "application/octet-stream") + ";charset=utf-8", "cache-control": "no-store" });
     if (url.pathname !== "/" ) return fs.createReadStream(file).pipe(res);
     res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · 關掉就清空</p>`));

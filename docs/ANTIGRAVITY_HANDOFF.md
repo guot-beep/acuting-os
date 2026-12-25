@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十三輪,對照 main `7d80efb3`,44 包,**退件 80 條**,待核准 3,864 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-24 第十四輪,對照 main `7dcc3e3e`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -17,7 +17,7 @@
 | `package06` | `antigravity/p06-swcs-board-pack-20261216` @ `d78be22f` | 研究文件 | partial |
 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `b5696ef2` | 待核准 49(Ting 44 · SOL/安全 40)· 退件 4 | not_ready |
 | `package07_batch2` | `antigravity/p07-batch2-safety-research-20261216` @ `e6625c90` | 研究文件 | not_ready |
-| `package08` | `antigravity/p08-patient-education-research-20261216` @ `51a96b57`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張待核准(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
+| `package08` | `antigravity/p08-patient-education-research-20261216` @ `51a96b57`;P23 `antigravity/p23-personalized-patient-education-20261223` @ `72973c88` | 研究文件;新卡 2 張已入庫(`package08_r4_cards`) | not_ready(正式上線暫停;R4 只有中英文,其他語言未翻) |
 | `package09` | `antigravity/p09-global-localization-audit-20261216` @ `c84a53c7` | 研究文件 | not_ready |
 | `package10` | `antigravity/p10-knowledge-graph-audit-20261216` @ `a21c04f9` | 研究文件 | not_ready |
 | `package11` | `antigravity/p11-clinic-entry-exam-matrix-20261216` @ `8da37837` | 研究文件 | not_ready |
@@ -41,8 +41,10 @@
 | `package18_19` | `antigravity/p18-19-diagnostics-labs-imaging-batch1-20261216` @ `09949847` | 研究文件 | not_ready |
 | `package18_batch2` | `antigravity/p18-symptom-differential-chains-batch2-20261217` @ `9c276786` | 待核准 135(Ting 133 · SOL/安全 50) · **修正稿在 main** | not_ready |
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
-| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `c06c1c59` | 待核准 307(Ting 0 · SOL/安全 162) · 黑框、禁忌、交互作用與不良反應已對標籤,見第十二輪 | not_ready |
-| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | **退件 28** · 待核准 67(Ting 0 · SOL/安全 67) · **修正稿在 `data/staging/package12_main_safety_zh_c9/`** | not_ready |
+| `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `133e2db7` | 待核准 307(Ting 0 · SOL/安全 162) · 36 條來源缺口 SOL 已裁,見第十四輪 | not_ready |
+| `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 由下面兩包接手;剩 atropine 3 條暫停 | not_ready(**不要再重交**) |
+| `c3_live_drug_safety_20261224` | `claude/c3-live-drug-safety-20261224` @ `2f740a77` | 待核准 85(Ting 47 · SOL/安全 83)· SOL 已裁 | 等 Ting |
+| `c2_live_drug_monitoring_20261224` | 同上 | 待核准 143(Ting 61 · SOL/安全 143)· SOL 已裁,14 條英文與 K1 待看 | 等 SOL、Ting |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
 | `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `9a7f2540` | 待核准 89(Ting 64 · SOL/安全 28) · **修正稿在 main** | not_ready |
@@ -71,6 +73,23 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十四輪:SOL 裁定 C2、C3 與 P12 來源缺口(2026-12-24 晚上,Claude)
+
+| 題組 | 結果 |
+|---|---|
+| C3 線上西藥安全 35 條 | 已裁,做成 85 條修正稿(23 張藥卡) |
+| C2 監測與過量 67 條,加補問 G1–G8、H1–H16 | 已裁,做成 143 條修正稿(42 張藥卡) |
+| P12 來源缺口 29 張 36 條 | 已裁並套進 `claude/p12-atomic-staging-20261221` @ `133e2db7`;可審 152 張、退件 9 張 |
+| C1 兩張新卡 | 已上線(`89b4416a`) |
+
+**不要再重交** C2、C3 涵蓋的西藥安全欄:SOL 的定稿連英文一起改了,舊的 67 條中文對不上新英文。
+
+**可以做的兩件(都是研究稿,不要改正式資料)**:
+1. levonorgestrel 照產品拆成 3 張稿(SOL 裁定),每張只引自己的標籤。
+2. atropine 分成針劑與眼藥水兩份,各引各的標籤;SOL 說分開之前 3 條安全欄都不能寫。
+
+**寫西藥稿時要注意**:同一張卡的「監測需求」與「監測補充」是兩格,都會印出來;改一格要同時看另一格,不然畫面上會同時出現新舊兩種說法。
 
 ### 🔁 第十三輪:P21、灸法、P08 R4、西藥 28 條重交(2026-12-24 傍晚,Claude)
 
@@ -202,10 +221,8 @@
 **Package 08 R4**
 - **日、韓、西、俄、越五語 700/700 條是「AI 草稿」標籤加英文原文,沒有翻譯。** `zh-Hans` 半轉換。契約檢查只看格式,15/15 PASS 看不出來。沒翻就留空寫進 `gaps`。
 - `edu.post_exercise_soreness` 五處:快速加重的無力要列 911,不是當天就醫;例行回診 7 天,來源是超過 3 天;高峰 24–72 小時,來源是 48–72;要寫「尿色正常也不能排除」;PMID 30537791 不支持主動恢復的建議。
-- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已由 Claude 改到 revision 2,在分支 `claude/c9-r4-cards-landing-20261223`,等核准。核准檔照原話寫好後才跑:
-```bash
-node scripts/knowledge-ingest.js apply data/staging/package08/r4_cards/p08_r4_cards.patch.json --approvals data/ingest/approvals/<核准檔>.json
-```
+- **SOL 2026-12-24 的分級比現稿嚴**:`edu.post_exercise_soreness` 不可再用「快速加重的無力」「尿量銳減」當門檻;有肌肉無力、尿量比平常少就打 911。中英定稿在上面那份原文的 Q-B,照抄;這只核准這一句,不是整個模組。
+- 兩張新卡(`sym.myalgia`、`cond.rhabdomyolysis`)已於 2026-12-24 入庫(SOL 覆審核准、Ting「入庫並上線」,[原文](research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md))。不要再送、不要再改稿。
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 

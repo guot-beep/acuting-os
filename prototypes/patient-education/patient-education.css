@@ -1,0 +1,104 @@
+/* 病人衛教原型樣式。顏色沿用 styles.css 的 Ocean Flow;上線時併進 styles.css。 */
+:root { --ink: #183b4b; --muted: #4f6875; --line: #dce9ee; --line-strong: #b9d2dc; --paper: #f6fafc; --panel: #fff; --surface-2: #edf5f7;
+  --accent: #286b7e; --accent-dark: #234c60; --warn: #b3412b; --ask: #8a5a12; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans KR", "Malgun Gothic", "Yu Gothic", "Segoe UI", Arial, sans-serif; }
+.pe-proto { padding: .6rem 1rem; background: var(--accent-dark); color: #fff; font-size: .9rem; }
+.pe-app { max-width: 56rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+.pe-en { color: var(--muted); font-size: .88em; font-weight: 400; }
+.pe-head { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: flex-start; }
+.pe-head h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+.pe-notice { margin: .3rem 0 0; color: var(--warn); }
+.pe-notice .pe-en { color: inherit; }
+.pe-seg, .pe-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pe-btn, .pe-case { min-height: 44px; padding: .45rem .9rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pe-btn:hover, .pe-case:hover { border-color: var(--accent); }
+.pe-btn[aria-pressed="true"], .pe-case[aria-pressed="true"], .pe-main { background: var(--accent); border-color: var(--accent); color: #fff; }
+[aria-pressed="true"] .pe-en, .pe-main .pe-en { color: #e3f0f4; }
+.pe-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pe-flag[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
+:is(button, input, select, textarea, summary, .pe-file:focus-within):focus-visible { outline: 3px solid #1f8aa8; outline-offset: 2px; }
+.pe-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem; margin: 1rem 0; }
+.pe-case .pe-en { display: block; }
+.pe-step { margin-top: 1.25rem; padding: 1rem 1.1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.pe-step h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; margin: 0 0 .75rem; font-size: 1.15rem; }
+.pe-num { color: var(--accent); font-variant-numeric: tabular-nums; }
+.pe-step ul { list-style: none; margin: 0; padding: 0; }
+.pe-hint { margin: .5rem 0; color: var(--muted); font-size: .92rem; }
+.pe-empty { margin: 0; color: var(--muted); }
+.pe-stop { margin-bottom: .75rem; padding: .8rem 1rem; border-radius: 8px; background: #fbe9e5; color: #8b2c1a; font-size: 1.1rem; }
+.pe-stop--ask { background: #fdf1da; color: #6d450a; }
+.pe-stop .pe-en { color: inherit; }
+.pe-faults { margin: 0 0 .75rem !important; color: var(--ask); }
+.pe-flags { display: grid; gap: .5rem; }
+.pe-flags .pe-btn { width: 100%; }
+.pe-reqs, .pe-actions { display: grid; gap: .75rem; }
+.pe-req { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(7rem, auto) 2fr; gap: .4rem 1rem; align-items: center; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.pe-req:last-child { border-bottom: 0; padding-bottom: 0; }
+.pe-req-name small { display: block; color: var(--muted); }
+.pe-req.is-blocking .pe-req-state { color: var(--ask); font-weight: 700; }
+.pe-req > .pe-hint, .pe-release { grid-column: 1 / -1; margin: 0; }
+.pe-release, .pe-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.pe-release label, .pe-field { display: grid; gap: .25rem; font-size: .92rem; }
+input:not([type="checkbox"]):not([type="file"]), select, textarea { width: 100%; min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; }
+.pe-action { padding: .75rem .9rem; border: 1px solid var(--line-strong); border-radius: 8px; }
+.pe-action.is-blocked { background: var(--surface-2); }
+.pe-pick { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; }
+input[type="checkbox"] { width: 1.3rem; height: 1.3rem; margin: .2rem 0 0; accent-color: var(--accent); }
+.pe-tag { color: var(--accent); font-size: .85rem; }
+.pe-line { display: block; }
+.pe-line[lang="en"]:not(:first-of-type) { color: var(--muted); }
+.pe-why { margin: .5rem 0 .4rem; color: var(--ask); font-size: .95rem; }
+.pe-why .pe-en { color: inherit; }
+.pe-edit, .pe-cover { margin-top: .75rem; }
+summary { min-height: 32px; cursor: pointer; color: var(--accent); }
+.pe-cover li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.pe-cover b { font-weight: 400; color: var(--muted); text-align: right; }
+.pe-cover pre { overflow-x: auto; font-size: .82rem; }
+.pe-prompt { margin-top: .75rem; }
+.pe-check { display: flex; gap: .5rem; margin: .75rem 0; }
+.pe-file { position: relative; overflow: hidden; }
+.pe-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#pe-handout-step .pe-seg { margin-bottom: 1rem; }
+
+/* ---- 病人那一頁 ---- */
+.pe-handout { margin: 1rem auto 0; padding: 1.4rem; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; overflow-wrap: anywhere; }
+.pe-handout--mobile { max-width: 24.4rem; }
+.pe-handout--a4 { max-width: 50rem; }
+.pe-handout--large { max-width: 50rem; font-size: 1.5rem; line-height: 1.55; }
+.pe-handout h3, .pe-handout h4, .pe-handout p { margin: 0; }
+.pe-handout h3 { font-size: 1.5em; line-height: 1.3; }
+.pe-handout h4 { margin: 1.1em 0 .35em; font-size: 1.05em; }
+.pe-handout ul { display: grid; gap: .6em; }
+.pe-pair { display: grid; gap: .15em .9em; }
+.pe-pair > span + span { color: #3f5966; }
+.pe-handout--a4.pe-langs-2 .pe-pair, .pe-handout--a4.pe-langs-2 .pe-title { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.pe-numbered { display: grid; grid-template-columns: 1.5em 1fr; margin-bottom: .8em; }
+.pe-numbered > b { color: var(--accent); }
+.pe-safety { margin-top: 1em; padding-top: .2em; border-top: 2px solid var(--line-strong); }
+.pe-tier { margin-top: 1em; padding: .1em .9em .9em; border: 1px solid var(--line-strong); border-radius: 6px; }
+.pe-tier > ul:first-child { margin-top: .8em !important; }
+.pe-tier--emergency { border: 2px solid var(--warn); }
+.pe-tier--emergency h4 { color: var(--warn); }
+.pe-teach { margin-top: 1em; }
+.pe-mark { padding: .4em 0; color: var(--warn); font-size: .85rem; text-align: center; }
+.pe-picture { display: block; max-width: 100%; max-height: 22rem; margin: 1rem auto; }
+
+@media (max-width: 40rem) {
+  .pe-req { grid-template-columns: 1fr auto; }
+  .pe-req > .pe-row { grid-column: 1 / -1; }
+  .pe-release, .pe-grid2 { grid-template-columns: 1fr; }
+  .pe-step { padding: .9rem .8rem 1rem; }
+  .pe-handout { padding: 1rem; }
+  .pe-handout--a4.pe-langs-2 .pe-pair, .pe-handout--a4.pe-langs-2 .pe-title { grid-template-columns: 1fr; }
+}
+@page { size: A4; margin: 14mm; @bottom-center { content: "原型示範 · 內容未核准 · Prototype, not for patients"; color: #b3412b; font-size: 9pt; } }
+@media print {
+  body { background: #fff; }
+  .pe-proto, .pe-head, .pe-cases, .pe-step:not(#pe-handout-step), .pe-noprint, #pe-handout-step > h2 { display: none !important; }
+  .pe-app, .pe-step { max-width: none; margin: 0; padding: 0; border: 0; }
+  .pe-handout { max-width: none; margin: 0; padding: 0; border: 0; }
+  .pe-handout--a4.pe-langs-2 .pe-pair, .pe-handout--a4.pe-langs-2 .pe-title { grid-template-columns: 1fr 1fr; }
+  .pe-item, .pe-tier, .pe-safety li, .pe-teach { break-inside: avoid; }
+  .pe-newpage { break-before: page; }
+}
