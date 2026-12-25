@@ -186,7 +186,7 @@
       "op": "correct",
       "record_id": "drug.warfarin",
       "field": "pregnancy_lactation_en",
-      "value": "Warfarin is contraindicated during pregnancy except in women with mechanical heart valves at high risk of thromboembolism when specialist assessment determines that benefits may outweigh risks. Warfarin may cause congenital malformations, fetal hemorrhage, pregnancy loss, or fetal death. If pregnancy occurs, contact the treating specialist promptly; do not independently discontinue or modify anticoagulation.",
+      "value": "Warfarin is contraindicated during pregnancy except in women with mechanical heart valves at high risk of thromboembolism when specialist assessment determines that benefits may outweigh risks. Warfarin embryopathy may include nasal hypoplasia, stippled epiphyses, and impaired fetal growth. Central nervous system and ocular abnormalities, fetal hemorrhage, pregnancy loss, and fetal death have also been reported. If pregnancy occurs, contact the treating specialist promptly; do not independently discontinue or modify anticoagulation.",
       "expect": "Contraindicated in pregnancy (teratogenic; causes fetal warfarin syndrome, nasal hypoplasia, and CNS anomalies).",
       "reason": "SOL 2026-12-24 C3-Q1-5:醫學 REVISE、臨床安全 REVISE、P0",
       "sources": [
@@ -202,7 +202,7 @@
       "op": "fill",
       "record_id": "drug.warfarin",
       "field": "pregnancy_lactation_zh",
-      "value": "華法林於妊娠期間禁忌使用，但具有高血栓栓塞風險的機械心臟瓣膜孕婦，經專科醫師評估治療利益可能大於風險者除外。華法林可能造成先天畸形、胎兒出血、流產或胎兒死亡。發現懷孕應立即聯絡治療專科醫師，不可自行停止或調整抗凝治療。",
+      "value": "華法林於妊娠期間禁忌使用，但具有高血栓栓塞風險的機械心臟瓣膜孕婦，經專科醫師評估治療利益可能大於風險者除外。華法林胚胎病變可能包括鼻部發育不全、點狀骨骺及胎兒生長遲滯。另有中樞神經系統異常、眼部異常、胎兒出血、流產及胎兒死亡的報告。發現懷孕應立即聯絡治療專科醫師，不可自行停止或調整抗凝治療。",
       "reason": "SOL 2026-12-24 C3-Q1-5:醫學 REVISE、臨床安全 REVISE、P0",
       "sources": [
         {
@@ -964,7 +964,7 @@
         "Drug combinations: sympathomimetics, other MAO inhibitors, serotonergic agents (including SSRIs and SNRIs), TCAs, buspirone, bupropion, meperidine, dextromethorphan, guanethidine, alcohol, and other incompatible CNS depressants or related compounds",
         "Washout: observe drug-specific intervals, generally at least 14 days, and at least five weeks after stopping fluoxetine before starting phenelzine",
         "Foods: high-tyramine or high-dopamine foods",
-        "Elective surgery and anesthesia: require advance coordination with the prescribing clinician"
+        "Patients taking phenelzine should not undergo elective surgery requiring general anesthesia or receive cocaine or local anesthetics containing sympathomimetic vasoconstrictors. Discontinue phenelzine at least 10 days before elective surgery under the prescribing clinician's supervision. Consider the potential additive hypotensive effects of spinal anesthesia."
       ],
       "expect": [
         "Pheochromocytoma",
@@ -995,7 +995,7 @@
         "藥物併用：交感神經刺激劑、其他 MAO 抑制劑、血清素作用藥物（包括 SSRI、SNRI）、TCA、Buspirone、Bupropion、Meperidine、Dextromethorphan、Guanethidine、酒精及其他不相容的中樞神經抑制劑或相關化合物",
         "停藥間隔：遵守各藥物的規定，通常至少 14 天；停用 Fluoxetine 後須至少間隔五週才能開始使用苯乙肼",
         "飲食：高酪胺或高多巴胺食物",
-        "選擇性手術及麻醉：須事先與處方醫師協調"
+        "服用苯乙肼的患者不應接受需要全身麻醉的選擇性手術，亦不得使用古柯鹼或含交感神經作用血管收縮劑的局部麻醉藥。選擇性手術前應在處方醫師監督下至少提前 10 天停用苯乙肼。另須考量脊髓麻醉可能產生的加成性低血壓風險。"
       ],
       "expect": [
         "嗜鉻細胞腫",
@@ -1134,8 +1134,7 @@
       "value": [
         "History of hypersensitivity to phenytoin, any inactive ingredient, or other hydantoins",
         "Previous acute hepatotoxicity caused by phenytoin",
-        "Concomitant use of delavirdine",
-        "Injection only: sinus bradycardia, sinoatrial block, second- or third-degree AV block, or Adams-Stokes syndrome"
+        "Concomitant use of delavirdine"
       ],
       "expect": [
         "Sinus bradycardia, sinoatrial block, 2nd or 3rd degree AV block",
@@ -1148,11 +1147,6 @@
           "type": "url",
           "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
           "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
         }
       ]
     },
@@ -1164,8 +1158,7 @@
       "value": [
         "曾對苯妥英、任何非活性成分或其他乙內醯脲類藥物過敏",
         "曾發生由苯妥英引起的急性肝毒性",
-        "併用 Delavirdine",
-        "僅限注射劑：竇性心搏過緩、竇房阻滯、二度或三度房室傳導阻滯，或 Adams-Stokes 症候群"
+        "併用 Delavirdine"
       ],
       "expect": [
         "竇性心跳過緩、竇房阻滯、二度或三度房室傳導阻滯",
@@ -1178,33 +1171,6 @@
           "type": "url",
           "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
           "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
-        }
-      ]
-    },
-    {
-      "item_id": "c3_live_drug_safety_20261224.q7_3.phenytoin.field_sources.contraindications_en",
-      "op": "source_update",
-      "record_id": "drug.phenytoin",
-      "field": "field_sources.contraindications_en",
-      "value": [
-        "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 (phenytoin sodium injection §4; second label — supports only the item marked \"Injection only\")"
-      ],
-      "reason": "SOL 2026-12-24 C3-Q7-3:醫學 REVISE、臨床安全 REVISE、P0(補上實際依據的標籤章節)",
-      "sources": [
-        {
-          "type": "url",
-          "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
         }
       ]
     },
@@ -1320,8 +1286,7 @@
         "Second- or third-degree AV block, except in patients with a functioning ventricular pacemaker",
         "Systolic blood pressure below 90 mmHg",
         "Known hypersensitivity to diltiazem",
-        "Acute myocardial infarction with pulmonary congestion documented on admission",
-        "Injection only: IV diltiazem given together with, or within a few hours of, an IV beta-blocker"
+        "Acute myocardial infarction with pulmonary congestion documented on admission"
       ],
       "expect": [
         "Sick sinus syndrome (except with functioning pacemaker)",
@@ -1336,11 +1301,6 @@
           "type": "url",
           "id": "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7",
           "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:bba03666-ff4f-4bf6-fa92-78e1ec2d9073",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 — diltiazem hydrochloride injection CONTRAINDICATIONS"
         }
       ]
     },
@@ -1354,8 +1314,7 @@
         "二度或三度房室傳導阻滯，但具有正常運作心室節律調節器者除外",
         "收縮壓低於 90 mmHg",
         "已知對地爾硫卓過敏",
-        "入院時已確認伴隨肺充血的急性心肌梗塞",
-        "僅限注射劑：靜脈 Diltiazem 與靜脈 β 阻斷劑同時或數小時內併用"
+        "入院時已確認伴隨肺充血的急性心肌梗塞"
       ],
       "expect": [
         "病竇症候群（有功能心律器除外）",
@@ -1370,33 +1329,6 @@
           "type": "url",
           "id": "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7",
           "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:bba03666-ff4f-4bf6-fa92-78e1ec2d9073",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 — diltiazem hydrochloride injection CONTRAINDICATIONS"
-        }
-      ]
-    },
-    {
-      "item_id": "c3_live_drug_safety_20261224.q7_6.diltiazem.field_sources.contraindications_en",
-      "op": "source_update",
-      "record_id": "drug.diltiazem",
-      "field": "field_sources.contraindications_en",
-      "value": [
-        "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 (diltiazem hydrochloride injection CONTRAINDICATIONS; second label — supports only the item marked \"Injection only\")"
-      ],
-      "reason": "SOL 2026-12-24 C3-Q7-6:醫學 REVISE、臨床安全 REVISE、P0(補上實際依據的標籤章節)",
-      "sources": [
-        {
-          "type": "url",
-          "id": "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7"
-        },
-        {
-          "type": "url",
-          "id": "dailymed:bba03666-ff4f-4bf6-fa92-78e1ec2d9073",
-          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 — diltiazem hydrochloride injection CONTRAINDICATIONS"
         }
       ]
     },
@@ -1460,6 +1392,7 @@
         "Heart failure: use with caution; can worsen systolic heart failure.",
         "Hypotension.",
         "Drug interactions: inhibits CYP3A4; multiple significant interactions including cyclosporine, simvastatin.",
+        "Intravenous diltiazem only: Do not administer with intravenous beta-blockers concurrently or within a few hours of one another.",
         "Beta-blockers: Concomitant therapy may increase the risk of excessive cardiac conduction suppression and requires clinical assessment."
       ],
       "expect": [
@@ -1487,6 +1420,7 @@
         "心衰竭：謹慎使用；可能加重收縮性心衰竭。",
         "低血壓。",
         "藥物交互作用：抑制CYP3A4；與環孢素、辛伐他汀等多種藥物有顯著交互作用。",
+        "僅限地爾硫卓靜脈注射劑：不得與靜脈注射 β 阻斷劑同時或在相隔數小時內給藥。",
         "β 阻斷劑：併用可能增加過度抑制心臟傳導的風險，須經臨床評估。"
       ],
       "expect": [
@@ -1501,6 +1435,185 @@
           "type": "url",
           "id": "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7",
           "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f4.phenytoin.warnings_en",
+      "op": "correct",
+      "record_id": "drug.phenytoin",
+      "field": "warnings_en",
+      "value": [
+        "Serious Dermatologic Reactions: SJS/TEN risk. Discontinue at first sign of rash.",
+        "CYP Enzyme Induction: Potent inducer of CYP3A4, CYP2C9, and P-glycoprotein, reducing efficacy of oral contraceptives, warfarin, and corticosteroids.",
+        "Phenytoin injection only: Contraindicated in patients with sinus bradycardia, sinoatrial block, second- or third-degree AV block, or Adams–Stokes syndrome."
+      ],
+      "expect": [
+        "Serious Dermatologic Reactions: SJS/TEN risk. Discontinue at first sign of rash.",
+        "CYP Enzyme Induction: Potent inducer of CYP3A4, CYP2C9, and P-glycoprotein, reducing efficacy of oral contraceptives, warfarin, and corticosteroids."
+      ],
+      "reason": "SOL 2026-12-24 C3-F4(REVISE、P0):針劑專屬禁忌移出口服禁忌清單,改放獨立標示的警語",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
+        },
+        {
+          "type": "url",
+          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f4.phenytoin.warnings_zh",
+      "op": "correct",
+      "record_id": "drug.phenytoin",
+      "field": "warnings_zh",
+      "value": [
+        "嚴重皮膚反應：SJS/TEN 風險。出現皮疹徵兆應立即停藥。",
+        "CYP 酵素誘導：強效 CYP3A4、CYP2C9 及 P-gp 誘導劑，降低口服避孕藥、華法林與類固醇療效。",
+        "僅限苯妥英注射劑：竇性心搏過緩、竇房阻滯、二度或三度房室傳導阻滯，或 Adams–Stokes 症候群患者禁用。"
+      ],
+      "expect": [
+        "嚴重皮膚反應：SJS/TEN 風險。出現皮疹徵兆應立即停藥。",
+        "CYP 酵素誘導：強效 CYP3A4、CYP2C9 及 P-gp 誘導劑，降低口服避孕藥、華法林與類固醇療效。"
+      ],
+      "reason": "SOL 2026-12-24 C3-F4(REVISE、P0):針劑專屬禁忌移出口服禁忌清單,改放獨立標示的警語",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
+        },
+        {
+          "type": "url",
+          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f4.phenytoin.field_sources.warnings_en",
+      "op": "source_update",
+      "record_id": "drug.phenytoin",
+      "field": "field_sources.warnings_en",
+      "value": [
+        "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 (phenytoin sodium injection §4; second label — supports only the line marked as injection only)"
+      ],
+      "reason": "SOL 2026-12-24 C3-F4:針劑禁忌各自標來源",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e"
+        },
+        {
+          "type": "url",
+          "id": "dailymed:6922f32f-8bed-4c09-8103-27987bcbd104",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 — phenytoin sodium injection §4"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f4.diltiazem.field_sources.warnings_en",
+      "op": "source_update",
+      "record_id": "drug.diltiazem",
+      "field": "field_sources.warnings_en",
+      "value": [
+        "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 (diltiazem hydrochloride injection CONTRAINDICATIONS; second label — supports only the line marked as injection only)"
+      ],
+      "reason": "SOL 2026-12-24 C3-F4:針劑禁忌各自標來源",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7"
+        },
+        {
+          "type": "url",
+          "id": "dailymed:bba03666-ff4f-4bf6-fa92-78e1ec2d9073",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 — diltiazem hydrochloride injection CONTRAINDICATIONS"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f3.phenelzine.warnings_en",
+      "op": "correct",
+      "record_id": "drug.phenelzine",
+      "field": "warnings_en",
+      "value": [
+        "Hypertensive Crisis & Tyramine Foods: Ingestion of tyramine-rich foods (aged cheeses, red wine, cured meats, yeast extracts) can trigger fatal hypertensive crisis. Maintain dietary restriction for 2 weeks after stopping phenelzine.",
+        "Serotonin syndrome and washout: Allow at least 14 days after stopping phenelzine before initiating another antidepressant, a serotonergic agent, or buspirone. Allow at least 14 days after stopping another MAO inhibitor or a serotonin reuptake inhibitor before starting phenelzine, except for fluoxetine, which requires at least five weeks after discontinuation. Allow sufficient additional time when necessary for clearance of other serotonergic drugs and their active metabolites. All medication transitions must be medically supervised."
+      ],
+      "expect": [
+        "Hypertensive Crisis & Tyramine Foods: Ingestion of tyramine-rich foods (aged cheeses, red wine, cured meats, yeast extracts) can trigger fatal hypertensive crisis. Maintain dietary restriction for 2 weeks after stopping phenelzine.",
+        "Serotonin Syndrome & Washout: 14-day washout period required before starting another antidepressant (5 weeks for fluoxetine)."
+      ],
+      "reason": "SOL 2026-12-24 C3-F3(REVISE、P0):fluoxetine 停藥間隔方向",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f3.phenelzine.warnings_zh",
+      "op": "correct",
+      "record_id": "drug.phenelzine",
+      "field": "warnings_zh",
+      "value": [
+        "高血壓危機與酪胺食物：攝取富含酪胺食物（乳酪、紅酒、臘肉、酵母萃取物）可誘發致命高血壓危機。停藥後 2 週內須維持飲食限制。",
+        "血清素症候群與停藥間隔：停用苯乙肼後，至少間隔 14 天才可開始其他抗憂鬱藥、血清素作用藥物或 Buspirone。停用其他 MAO 抑制劑或血清素再攝取抑制劑後，至少間隔 14 天才可開始苯乙肼，但 Fluoxetine 例外，停藥後至少須間隔五週。必要時應延長間隔，以確保其他血清素作用藥物及其活性代謝物充分清除。所有藥物轉換均須在醫療監督下進行。"
+      ],
+      "expect": [
+        "高血壓危機與酪胺食物：攝取富含酪胺食物（乳酪、紅酒、臘肉、酵母萃取物）可誘發致命高血壓危機。停藥後 2 週內須維持飲食限制。",
+        "血清素症候群與洗脫期：換用其他抗憂鬱藥前須嚴格遵守 14 天洗脫期（Fluoxetine 須 5 週）。"
+      ],
+      "reason": "SOL 2026-12-24 C3-F3(REVISE、P0):fluoxetine 停藥間隔方向",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:fa041652-fdde-4794-a8d2-279dd309e075",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f6.rivaroxaban.pharmacokinetics",
+      "op": "fill",
+      "record_id": "drug.rivaroxaban",
+      "field": "pharmacokinetics",
+      "value": {
+        "elimination_en": "In a Phase 1 study, approximately 36% of the administered rivaroxaban dose was recovered unchanged in urine.",
+        "elimination_zh": "第一階段臨床研究顯示，約 36% 的利伐沙班給藥劑量以原型藥物經尿液排出。"
+      },
+      "reason": "SOL 2026-12-24 C3-F6(APPROVE):原本寫在腎功能欄的 36% 移到這裡保留",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:10db92f9-2300-4a80-836b-673e1ae91610",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610 — XARELTO §12.3"
+        }
+      ]
+    },
+    {
+      "item_id": "c3_live_drug_safety_20261224.f6.rivaroxaban.field_sources.pharmacokinetics",
+      "op": "source_update",
+      "record_id": "drug.rivaroxaban",
+      "field": "field_sources.pharmacokinetics",
+      "value": [
+        "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610 (XARELTO label §12.3)"
+      ],
+      "reason": "來源",
+      "sources": [
+        {
+          "type": "url",
+          "id": "dailymed:10db92f9-2300-4a80-836b-673e1ae91610",
+          "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610"
         }
       ]
     }

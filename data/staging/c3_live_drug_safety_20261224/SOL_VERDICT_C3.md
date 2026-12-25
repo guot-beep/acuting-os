@@ -154,3 +154,72 @@ dailymed.nlm.nih.gov
 35/35 條裁定完成。P0 修復優先獨立提交；Atropine 三條在劑型一致性確認前不得自動發布。其他非 P0 修訂仍屬必改項目，並非允許保留線上舊文字。
 
 P0 清單（21 條）： Q1-1、Q1-2、Q1-3、Q1-4、Q1-5、Q2-1、Q2-2、Q2-3、Q2-4、Q2-5、Q3-7、Q3-9、Q4-1、Q5-2、Q6-1、Q7-1、Q7-2、Q7-3、Q7-4、Q7-5、Q7-6。 HOLD 清單（3 條）： Q4-1、Q4-2、Q4-3。
+
+---
+
+# 回問 7 點的覆審裁定(同一對話,2026-12-24 19:07 送出)
+
+SOL｜C3 回問正式覆審裁定
+
+已重新開啟指定 DailyMed 標籤核對。確認 F1 所指出的嚴重血小板減少確實列於標籤 Highlights，前次裁定未涵蓋此處，現予修正。
+
+以下共 10 條裁定，包含 F5a–F5d。
+
+C3-F1 | 裁定:APPROVE | 同意保留嚴重血小板減少，因 Highlights 明列此禁忌，雖然完整 §4 未重複列出，仍不應刪除。 | EN: Severe thrombocytopenia; history of heparin-induced thrombocytopenia (HIT) or HIT with thrombosis (HITT); known hypersensitivity to heparin or porcine products; inability to perform appropriate coagulation testing during full-dose heparin therapy; uncontrolled active bleeding unless attributable to disseminated intravascular coagulation. | ZH: 嚴重血小板減少；曾有肝素誘發性血小板減少症（HIT）或合併血栓（HITT）病史；已知對肝素或豬來源製品過敏；使用全治療劑量肝素期間無法進行必要的凝血功能檢查；無法控制的活動性出血，但因瀰漫性血管內凝血（DIC）所致者除外。
+HEPARIN SODIUM injection, solution
++2
+
+C3-F2 | 裁定:REVISE | 標籤明確限制選擇性手術及特定麻醉方式，前次定稿僅要求事先協調並不充分。 | EN: Patients taking phenelzine should not undergo elective surgery requiring general anesthesia or receive cocaine or local anesthetics containing sympathomimetic vasoconstrictors. Discontinue phenelzine at least 10 days before elective surgery under the prescribing clinician's supervision. Consider the potential additive hypotensive effects of spinal anesthesia. | ZH: 服用苯乙肼的患者不應接受需要全身麻醉的選擇性手術，亦不得使用古柯鹼或含交感神經作用血管收縮劑的局部麻醉藥。選擇性手術前應在處方醫師監督下至少提前 10 天停用苯乙肼。另須考量脊髓麻醉可能產生的加成性低血壓風險。
+PHENELZINE SULFATE tablet, film coated
+
+C3-F3 | 裁定:REVISE | P0:YES；原有文字可能使患者停用 Fluoxetine 僅 14 天便開始使用 Phenelzine，具有嚴重血清素症候群風險，必須明確區分轉換方向。 | EN: Serotonin syndrome and washout: Allow at least 14 days after stopping phenelzine before initiating another antidepressant, a serotonergic agent, or buspirone. Allow at least 14 days after stopping another MAO inhibitor or a serotonin reuptake inhibitor before starting phenelzine, except for fluoxetine, which requires at least five weeks after discontinuation. Allow sufficient additional time when necessary for clearance of other serotonergic drugs and their active metabolites. All medication transitions must be medically supervised. | ZH: 血清素症候群與停藥間隔：停用苯乙肼後，至少間隔 14 天才可開始其他抗憂鬱藥、血清素作用藥物或 Buspirone。停用其他 MAO 抑制劑或血清素再攝取抑制劑後，至少間隔 14 天才可開始苯乙肼，但 Fluoxetine 例外，停藥後至少須間隔五週。必要時應延長間隔，以確保其他血清素作用藥物及其活性代謝物充分清除。所有藥物轉換均須在醫療監督下進行。
+PHENELZINE SULFATE tablet, film coated
+
+C3-F4 | 裁定:REVISE | 兩項注射劑禁忌均經核實，允許暫時保留在同卡的獨立劑型警示區，但不得混入口服劑型的結構化禁忌清單。 | EN: Phenytoin injection only: Contraindicated in patients with sinus bradycardia, sinoatrial block, second- or third-degree AV block, or Adams–Stokes syndrome. Intravenous diltiazem only: Do not administer with intravenous beta-blockers concurrently or within a few hours of one another. | ZH: 僅限苯妥英注射劑： 竇性心搏過緩、竇房阻滯、二度或三度房室傳導阻滯，或 Adams–Stokes 症候群患者禁用。僅限地爾硫卓靜脈注射劑： 不得與靜脈注射 β 阻斷劑同時或在相隔數小時內給藥。 | 執行條件：須有獨立劑型標示及各自來源；若 UI 或資料結構無法隔離，先保留於 staging，待針劑卡建立後入庫。
+PHENYTOIN SODIUM injection
++1
+
+C3-F5a | 裁定:REVISE | 同意 Atropine 主卡改為注射劑型，但妊娠哺乳說明須補足不可延誤救命治療及哺乳暴露降低措施。 | EN: Pregnancy: Available data are insufficient to determine the risk of adverse developmental outcomes associated with atropine injection. Untreated severe or life-threatening muscarinic events pose risks to both mother and fetus; necessary life-sustaining treatment should not be withheld because of pregnancy. Lactation: Trace amounts of atropine have been detected in human milk following oral administration. Data on milk concentrations after intravenous injection, effects on breastfed infants, and milk production are unavailable. To reduce potential infant exposure, the mother may express and discard breast milk for 24 hours after injection before resuming breastfeeding. | ZH: 妊娠：現有資料不足以判定阿托品注射劑相關的不良胎兒發育風險。未經治療的嚴重或危及生命的毒蕈鹼性事件對母體及胎兒均有風險，不應因妊娠而延誤必要的救命治療。哺乳：口服阿托品後曾於母乳中檢出微量藥物，但缺乏靜脈注射後乳汁藥物濃度、對哺乳嬰兒及乳汁分泌影響的資料。為降低嬰兒可能的藥物暴露，可考慮於注射後 24 小時內擠出並丟棄母乳，再恢復哺乳。
+ATROPINE SULFATE injection, solution
++1
+
+C3-F5b | 裁定:APPROVE | 注射劑標籤未提供特定腎功能劑量方案，而 §12.3 確實載明原型藥物的尿液排泄比例。 | EN: No specific renal impairment dosing recommendations are provided in the injection labeling. Approximately 13–50% of atropine is excreted unchanged in urine. | ZH: 阿托品注射劑標籤未提供腎功能不全專屬劑量建議。約 13–50% 的阿托品以原型藥物經尿液排出。
+ATROPINE SULFATE injection, solution
++1
+
+C3-F5c | 裁定:REVISE | 肝臟代謝說法有依據，但應精確表述為酵素水解，不能進一步推論固定減量比例。 | EN: No specific hepatic impairment dosing recommendations are provided in the injection labeling. A substantial proportion of atropine undergoes enzymatic hydrolysis, particularly in the liver. | ZH: 阿托品注射劑標籤未提供肝功能不全專屬劑量建議。相當比例的阿托品經酵素水解分解，尤其是在肝臟。
+ATROPINE SULFATE injection, solution
++1
+
+C3-F5d | 裁定:REVISE | 注射劑 §4 確實未列正式禁忌，但 §5.1 明確警告過敏性休克，不應自行將警告改寫為未經標籤支持的絕對禁忌。 | EN: No formal contraindications are listed for this atropine sulfate injection product. Atropine may cause anaphylaxis. A history of serious hypersensitivity requires individualized clinical risk-benefit assessment and readiness to manage anaphylaxis. | ZH: 本硫酸阿托品注射劑產品未列正式禁忌，但阿托品可能引起過敏性休克。曾有嚴重過敏反應的患者須接受個別臨床風險與效益評估，並做好處理過敏性休克的準備。
+ATROPINE SULFATE injection, solution
++1
+
+C3-F6 | 裁定:APPROVE | 同意更換完整 XARELTO 標籤，原 2.5 mg 學名藥標籤不支持目前卡片列出的全部適應症，且 36% 原型尿液排泄有 §12.3 依據。 | EN: In a Phase 1 study, approximately 36% of the administered rivaroxaban dose was recovered unchanged in urine. | ZH: 第一階段臨床研究顯示，約 36% 的利伐沙班給藥劑量以原型藥物經尿液排出。 | 執行：移至 pharmacokinetics 欄，更換完整 XARELTO 標籤，逐欄重新核對。
+RIVAROXABAN- rivaroxaban tablet
++2
+
+C3-F7 | 裁定:APPROVE | 同意恢復華法林胚胎病變的重要考試知識細節，但必須保留機械心臟瓣膜孕婦的例外及不可自行中斷抗凝治療的警示。 | EN: Warfarin is contraindicated during pregnancy except in women with mechanical heart valves at high risk of thromboembolism when specialist assessment determines that benefits may outweigh risks. Warfarin embryopathy may include nasal hypoplasia, stippled epiphyses, and impaired fetal growth. Central nervous system and ocular abnormalities, fetal hemorrhage, pregnancy loss, and fetal death have also been reported. If pregnancy occurs, contact the treating specialist promptly; do not independently discontinue or modify anticoagulation. | ZH: 華法林於妊娠期間禁忌使用，但具有高血栓栓塞風險的機械心臟瓣膜孕婦，經專科醫師評估治療利益可能大於風險者除外。華法林胚胎病變可能包括鼻部發育不全、點狀骨骺及胎兒生長遲滯。另有中樞神經系統異常、眼部異常、胎兒出血、流產及胎兒死亡的報告。發現懷孕應立即聯絡治療專科醫師，不可自行停止或調整抗凝治療。
+WARFARIN SODIUM- warfarin tablet
+
+最終執行裁定
+
+新增 P0：F3。
+
+Atropine：來源更換 APPROVED，整卡發布暫維持 HOLD。
+
+採用 Henry Schein 注射劑標籤 後，必須完成以下核對才能解除整卡 HOLD：
+
+注射途徑、濃度及適應症專屬劑量。
+
+缺血性心臟病的總劑量限制。
+
+§5.1–5.7 全部重要警告。
+
+此產品含 Benzyl Alcohol 的新生兒毒性警告。
+
+移除眼用劑型資料，另建獨立眼用卡。
+
+ATROPINE SULFATE injection, solution
+
+F5a–F5d 的文字可先進入 staging；本次裁定不等於整卡已獲上線授權。其餘修正可依既有審核與發布閘門繼續執行。
