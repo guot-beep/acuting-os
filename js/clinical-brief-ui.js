@@ -177,7 +177,7 @@
     "病名": "case title", "主訴": "chief complaint", "既往史": "past history", "現病史": "history of present illness", "用藥": "medication text", "婦科史": "menstrual and obstetric history", "西醫診斷": "biomedical diagnosis",
     "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
     "成效指標": "outcome measures", "不良事件": "adverse events", "方藥": "herbs", "用穴": "points", "西醫檢查": "biomedical exam", "S/O 與症狀卡": "S/O and symptom cards",
-    "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)": "Drug card flag × herb or supplement card flag", "中藥卡旗標 × 最近處方": "Herb card flag × recent prescriptions" };
+    "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)": "Drug card flag × herb or supplement card flag", "交互檢查的比對範圍": "Interaction check coverage", "中藥卡旗標 × 最近處方": "Herb card flag × recent prescriptions" };
   // 規則自己的標籤要一字不差才換(js/preshift.js KEYWORD_RULES);「懷孕 LMP unknown」這種她寫的內容不能被切掉前半。
   const CUE_LABELS = { "氣胸 Pneumothorax": "Pneumothorax", "懷孕 / 備孕 Pregnancy / TTC": "Pregnancy / TTC", "高血壓 Hypertension": "Hypertension", "抗凝血 / 抗血小板 Anticoagulant": "Anticoagulant",
     "心律調節器 Pacemaker": "Pacemaker", "癲癇 Seizure": "Seizure", "出血傾向 Bleeding disorder": "Bleeding disorder", "糖尿病 Diabetes": "Diabetes", "癌症 Cancer / 化療": "Cancer / chemotherapy", "紅旗 Red flag": "Red flag" };
@@ -187,6 +187,15 @@
     const en = CUE_TERMS[t] || CUE_LABELS[t] || null;
     return en && tail ? en + CUE_TAILS[tail] : en;
   }
+  // 「為什麼沒有比對」的英文;鍵 = js/interaction-check.js 的 WHY(validate-interaction-check.js 守著兩邊一致)
+  const GAP_WHY_EN = { "知識庫沒有這張卡": "no card in the library", "沒有連到知識庫卡片": "not linked to a card", "連到舊版藥物資料": "linked to an old drug record", "用藥狀態不明": "status unknown",
+    "此方沒有結構化組成": "formula has no structured ingredients", "知識庫裡找不到這個項目": "not found in the library", "方裡這一味沒有連到中藥卡": "this ingredient has no herb card",
+    "只有文字,沒有連到方劑卡或中藥卡": "text only, not linked to a formula or herb card", "藥卡沒有記載中藥或補充劑的配對": "drug card lists no herb or supplement pairs",
+    "藥卡沒有標風險類別": "drug card has no risk flags", "中藥卡沒有標風險類別": "herb card has no risk flags", "補充劑卡沒有標交互類別": "supplement card has no interaction flags",
+    "藥卡標的風險,中藥卡沒有對應的類別": "herb cards have no matching risk class", "藥卡標的風險,補充劑卡沒有對應的類別": "supplement cards have no matching risk class",
+    "藥卡標的風險,中藥卡和補充劑卡都沒有對應的類別": "herb and supplement cards have no matching risk class",
+    "風險類別對照表沒有載入": "risk class table not loaded", "藥卡沒有寫針刺注意": "drug card has no needling note" };
+  const gapEn = (value) => value.split(";").map((part) => { const m = /^([\s\S]+)\(([^()]+)\)$/.exec(part); return m && GAP_WHY_EN[m[2]] ? `${m[1].replace(/、/g, ", ")} (${GAP_WHY_EN[m[2]]})` : part; }).join("; ");
   const CARD_LANG = (quote) => /[\u4e00-\u9fff]/.test(quote) ? " (card text in Chinese)" : "";
   const CUE_RULES = [
     [/^確認:(.+?)\(病歷寫的可能是「沒有」:「([\s\S]*)」\)$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)} (the record may say "no": "${b}")`],
@@ -201,6 +210,7 @@
     [/^再量一次 ([\s\S]+)\(上次 ([^)]*)\)$/, (a, b) => `Measure again: ${a} (last ${b})`],
     [/^上次就診是 (\d+) 天前:近況、用藥、旗標都要重新問$/, (a) => `Last visit was ${a} days ago. Ask again about current condition, medicines and flags`],
     [/^兩張卡都標了([^:]+):(.+?) × (.+?) —— 不是交互作用的證據$/, (a, b, c) => `Both cards are flagged「${a}」: ${b} × ${c.replace(/、/g, ", ")}. This is not evidence of an interaction`],
+    [/^交互檢查沒有比對到:([\s\S]+)。沒有提醒不代表沒有風險$/, (a) => `Interaction check did not cover: ${gapEn(a)}. No alert does not mean no risk`],
     [/^(\S+?):針刺注意「([\s\S]*)」$/, (a, b) => `${a}: needling caution「${b}」${CARD_LANG(b)}`],
     [/^目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `No current medicines on record, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
     [/^目前用藥只有文字、沒有整理成清單,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Current medicines are recorded as text only, not as a list, so herbs could not be checked against them. Ask what medicines are taken and add them to the list. Recent prescriptions touch: ${a}`],
