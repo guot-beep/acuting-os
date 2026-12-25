@@ -322,6 +322,24 @@
     return { formulaLinks: [...f], herbLinks: [...h], dates: [...dates].sort() };
   }
 
+  /** D38 交互檢查:目前用藥 × 上次處方 / 在用的補充劑。三層各自一行,措辭固定;判斷是醫師的。
+   *  最後一行(低等級,不進「今天先看」)點名哪幾項其實沒有比對到:藥卡沒標風險類別、沒有卡、處方只有文字……
+   *  過去這些項目在診前單上完全不出聲,看起來像比過沒事(2026-12-24)。沒有目前用藥 → 這一行不出現(另有「問用藥」提醒)。 */
+  function addInteraction(list, add, ic, sourceA) {
+    if (!ic) return;
+    for (const a of arr(ic.tierA)) add(list, `${a.drugName} × ${a.otherName}${a.via ? "(" + a.via + ")" : ""}:${a.evidenceLabel}${a.effectZh ? " — " + clip(a.effectZh, 80) : ""}`, sourceA, { level: "high" });
+    const groups = new Map();
+    for (const b of arr(ic.tierB)) {
+      const k = b.drugId + "|" + b.riskClassId;
+      const g = groups.get(k) || { drug: b.drugName, risk: b.riskName, others: [] };
+      g.others.push(b.otherName + (b.via ? "(" + b.via + ")" : ""));
+      groups.set(k, g);
+    }
+    for (const g of groups.values()) add(list, `兩張卡都標了${g.risk}:${g.drug} × ${g.others.join("、")} —— 不是交互作用的證據`, "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)", { level: "low" });
+    for (const c of arr(ic.tierC)) add(list, `${c.drugName}:針刺注意「${clip(str(c.noteZh || c.noteEn).replace(/\*\*([^*]+)\*\*/g, "$1"), 120)}」`, `藥卡「${c.drugName}」的針刺注意`, { level: "high" });
+    if (str(ic.notComparedText)) add(list, `交互檢查沒有比對到:${ic.notComparedText}。沒有提醒不代表沒有風險`, "交互檢查的比對範圍", { level: "low", kind: "ic_gap" });
+  }
+
   function buildDrafts(item, last, attention, o) {
     const d = { ask: [], problems: [], points: [], suggestions: [], herbs: [] };
     const add = (list, text, source, extra) => { const t = str(text).trim(); if (t) list.push(Object.assign({ text: t, source }, extra || {})); };
@@ -330,7 +348,8 @@
       if (a.level === "mention") add(d.ask, `確認:${a.label}`, `病歷只在「${a.source}」文字提到,沒有正式旗標`, { kind: "mention" });
       else if (a.level === "maybe") add(d.ask, a.family ? `確認:${a.label}:「${a.snippet}」` : `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`, { kind: "maybe" });
     }
-    if (!last) return d;
+    // 初診也要列(2026-12-24 修正):新病人記了用藥、還沒有就診紀錄時,藥卡的針刺注意過去算了卻沒印出來。
+    if (!last) { addInteraction(d.problems, add, o.ic, "藥卡標籤的中藥交互列 × 結構化用藥"); return d; }
     const when = str(last.visitDate) || "上次";
     const src = (field) => `${when} SOAP「${field}」`;
     const q = splitSupervisorField(last.referralOrSupervisorQuestion).question;
@@ -373,20 +392,7 @@
     if (!d.points.length) add(d.points, firstFilled(last.pointsUsed, arr(last.acupointLinks)), src("用穴"));
     // 解析一定會漏(「Ren 12, 6」「3 yellows」「shàng lián quán」「Zheng Jin」):畫面上永遠附病歷原文,穴位不會因為解析漏掉而從診前單消失
     d.pointsRaw = str(last.pointsUsed).trim();
-    // D38 交互檢查:目前用藥 × 上次處方 / 在用的補充劑。三層各自一行,措辭固定;判斷是醫師的。
-    const ic = o.ic;
-    if (ic) {
-      for (const a of arr(ic.tierA)) add(d.problems, `${a.drugName} × ${a.otherName}${a.via ? "(" + a.via + ")" : ""}:${a.evidenceLabel}${a.effectZh ? " — " + clip(a.effectZh, 80) : ""}`, "藥卡標籤的中藥交互列 × " + src("方藥"), { level: "high" });
-      const groups = new Map();
-      for (const b of arr(ic.tierB)) {
-        const k = b.drugId + "|" + b.riskClassId;
-        const g = groups.get(k) || { drug: b.drugName, risk: b.riskName, others: [] };
-        g.others.push(b.otherName + (b.via ? "(" + b.via + ")" : ""));
-        groups.set(k, g);
-      }
-      for (const g of groups.values()) add(d.problems, `兩張卡都標了${g.risk}:${g.drug} × ${g.others.join("、")} —— 不是交互作用的證據`, "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)", { level: "low" });
-      for (const c of arr(ic.tierC)) add(d.problems, `${c.drugName}:針刺注意「${clip(str(c.noteZh || c.noteEn).replace(/\*\*([^*]+)\*\*/g, "$1"), 120)}」`, `藥卡「${c.drugName}」的針刺注意`, { level: "high" });
-    }
+    addInteraction(d.problems, add, o.ic, "藥卡標籤的中藥交互列 × " + src("方藥"));
     for (const ev of arr(last.adverseEvents)) add(d.problems, `上次發生過:${str(ev.nameText || ev.eventId)}`, src("不良事件"), { level: "high" });
     // 6. 建議(上次的治則 / 計畫 / 醫囑 / 無效時的備案,原文)
     add(d.suggestions, last.treatmentPrinciple ? `治則:${clip(str(last.treatmentPrinciple).trim(), 120)}` : "", src("治則"));

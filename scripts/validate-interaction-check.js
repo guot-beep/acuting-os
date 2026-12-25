@@ -12,6 +12,8 @@
  *   措辭   :任何輸出都不准出現「無交互作用」;沒命中一定說「這不代表安全」;B 層一定說「不是交互作用的證據」。
  *   渲染   :病例頁交互檢查卡三層都畫得出來;模組沒載入要明說;來源被拿掉時要說「這一列沒有來源」(突變測試)。
  *   診前單 :結構化用藥的出血風險跟「文字提到」分開列;A/B/C 進「可能遇到的問題」;沒給引擎時不假裝比對過。
+ *   沒得比 :卡片在、但那一層要讀的欄位是空的 → 畫面點名哪一項、缺哪一塊(2026-12-24)。全庫每一張藥卡、
+ *           每一首方的每一味都掃:不是「比過」就是「點名沒比」,沒有第三種。測資用突變的知識庫,不靠哪張卡現在剛好沒標。
  *
  * 所有病例都是虛構的(沒有 patientCode、caseTitle)。抽 0 筆 = FAIL,不准空跑通過。
  * 用法:node scripts/validate-interaction-check.js
@@ -221,6 +223,114 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   check("負控:日期在今天之後的處方不算", askOf(sF).length === 0);
   check("措辭:不說「無交互作用」、不判斷輕重", !/無交互作用|嚴重|危險/.test(JSON.stringify(aA)));
 }
+
+// ── 沒得比也要說(2026-12-24)──
+{
+  const W = IC.WHY;
+  const mut = (fn) => { const k = JSON.parse(JSON.stringify({ pharmDrugs: K.pharmDrugs, herbs: K.herbs, formulas: K.formulas, supplementRecords: K.supplementRecords, medications: K.medications, integrativeFlagCrosswalk: K.integrativeFlagCrosswalk, safetyFlagVocabulary: K.safetyFlagVocabulary })); fn(k, (sec, id) => k[sec].records.find((r) => r.id === id)); return k; };
+  const has = (list, id, why) => list.some((g) => g.id === id && g.why === why);
+  const page = (k, exposures, n, extra) => renderer(true, k).renderInteractionCheckCard(fixtureCase(exposures, [n]), extra);
+  const GAN = "herb.gan_cao", SHAO = "herb.chi_shao";
+  check("固定測資:甘草、赤芍、華法林、二甲雙胍都有旗標(突變前)", [GAN, SHAO].every((id) => recs("herbs").find((h) => h.id === id).safety_flags.length) && ["drug.warfarin", "drug.metformin"].every((id) => recs("pharmDrugs").find((d) => d.id === id).integrative_clinical_flags.length));
+
+  // 1. 藥卡沒有旗標(欄位不存在 / 空陣列都算)
+  for (const [label, v] of [["欄位不存在", undefined], ["空陣列", []]]) {
+    const k = mut((_, f) => { const d = f("pharmDrugs", "drug.warfarin"); if (v) d.integrative_clinical_flags = v; else delete d.integrative_clinical_flags; });
+    const g = IC.check(k, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] });
+    check(`藥卡沒有旗標(${label}):B 層 0 條,而且點名這張藥卡沒標`, g.tierB.length === 0 && has(g.gaps.B, "drug.warfarin", W.drugNoFlags) && g.scopeB.length === 0, g.gaps.B);
+    const h = page(k, [ex("drug.warfarin")], note("2026-01-09", [FXZ]));
+    check(`病例頁(${label}):說「沒有比對:華法林(藥卡沒有標風險類別)」,不說「沒有兩張卡都標了」`, h.includes(`⃠ 沒有比對:華法林(${W.drugNoFlags})。${IC.TEXT.notAssurance}`) && !/沒有兩張卡都標了/.test(h), h.slice(-900));
+    check(`沒有旗標時不點名中藥(${label}):一個藥都比不到,列中藥沒有意義`, !g.gaps.B.some((x) => x.why === W.herbNoFlags));
+  }
+  // 2. 有旗標、但對側沒有對應類別
+  const kOdd = mut((_, f) => { f("pharmDrugs", "drug.warfarin").integrative_clinical_flags = ["bone_health"]; });
+  check("藥卡旗標跟中藥卡沒有共同類別 → 點名,原因寫對側沒有", has(IC.check(kOdd, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] }).gaps.B, "drug.warfarin", W.noHerbClass));
+  check("……只有補充劑時寫補充劑卡、兩種都有時寫兩側", has(IC.check(kOdd, { exposures: [ex("drug.warfarin"), ex("supp.omega_3")] }).gaps.B, "drug.warfarin", W.noSuppClass) && has(IC.check(kOdd, { exposures: [ex("drug.warfarin"), ex("supp.omega_3")], herbLinks: [GAN] }).gaps.B, "drug.warfarin", W.noBothClass));
+  check("……這次沒有中藥也沒有補充劑 → 不點名(本來就沒東西要比)", IC.check(kOdd, { exposures: [ex("drug.warfarin")] }).gaps.B.length === 0);
+  check("對照表沒載入 → 明說,不推給卡片", has(IC.check(mut((k) => { k.integrativeFlagCrosswalk = null; }), { exposures: [ex("drug.warfarin")], herbLinks: [GAN] }).gaps.B, "drug.warfarin", W.noCrosswalk));
+  // 3. 中藥卡沒有旗標
+  const kHerb = mut((_, f) => { delete f("herbs", SHAO).safety_flags; });
+  const gHerb = IC.check(kHerb, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] });
+  check("中藥卡沒有旗標:那一味不在 B 層命中裡,但點名沒比", !gHerb.tierB.some((b) => b.otherId === SHAO) && has(gHerb.gaps.B, SHAO, W.herbNoFlags) && gHerb.tierB.length > 0);
+  const hHerb = page(kHerb, [ex("drug.warfarin")], note("2026-01-09", [FXZ]));
+  check("病例頁:別的藥材有命中時,沒標的那一味照樣點名", /出血類:華法林/.test(hHerb) && /⃠ 沒有比對:[^<]*赤芍[^<]*中藥卡沒有標風險類別/.test(hHerb));
+  // 4. 補充劑:空陣列 = 標過沒有(SUPP_CARD_TEMPLATE 規則 3);整張卡沒有欄位才算沒得比
+  const noField = mut((_, f) => { for (const n of f("supplementRecords", "supp.omega_3").key_safety_notes) delete n.interaction_flags; });
+  const emptied = mut((_, f) => { for (const n of f("supplementRecords", "supp.omega_3").key_safety_notes) n.interaction_flags = []; });
+  const suppGap = (k) => has(IC.check(k, { exposures: [ex("drug.warfarin"), ex("supp.omega_3")] }).gaps.B, "supp.omega_3", W.suppNoFlags);
+  check("補充劑卡:沒有旗標欄位 → 點名;每條都標成空陣列 → 算比過,不點名", suppGap(noField) && !suppGap(emptied) && !suppGap(K));
+  // 5. A 層:一個藥有配對、一個沒有
+  const two = IC.check(K, { exposures: [ex("drug.warfarin"), ex("drug.metformin")], herbLinks: [GAN] });
+  check("固定測資:二甲雙胍的藥卡沒有配對列、華法林有", two.drugs.find((d) => d.agentId === "drug.metformin").comparedRows === 0 && two.comparedA > 0);
+  const hTwo = page(K, [ex("drug.warfarin"), ex("drug.metformin")], note("2026-01-09", [], [GAN]));
+  check("病例頁 A 層:說比了 N 條,另外點名沒有配對可比的藥", hTwo.includes(IC.noHitText(two.comparedA)) && new RegExp(`沒有比對:[^<]*二甲雙胍[^<]*${W.drugNoRows}`).test(hTwo) && !new RegExp(`華法林[^<]*${W.drugNoRows}`).test(hTwo));
+  const hZero = page(K, [ex("drug.metformin")], note("2026-01-09", [], [GAN]));
+  check("病例頁 A 層:一條都沒有 → 說沒有比對,不說「已比對 0 條」", hZero.includes(IC.noHitText(0)) && !/已比對 0 條/.test(hZero) && /沒有比對/.test(IC.noHitText(0)));
+  // 6. 範圍句:比了哪幾類
+  check("病例頁 B 層:寫明比了哪幾類、哪一側", /比對了:中藥 × 華法林\(出血類\)、二甲雙胍[^<]*\(血糖類\)/.test(hTwo), hTwo.slice(-900));
+  const both = IC.scopeText(IC.check(K, { exposures: [ex("drug.warfarin"), ex("drug.metformin"), ex("supp.omega_3")], herbLinks: [GAN] }).scopeB);
+  check("範圍句:中藥、補充劑兩側分開寫(血糖類沒有補充劑旗標 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
+  // 7. C 層
+  const kNote = mut((_, f) => { const d = f("pharmDrugs", "drug.warfarin"); d.acupuncture_note_zh = ""; d.acupuncture_note_en = ""; });
+  check("病例頁 C 層:藥卡沒寫針刺注意 → 說沒有寫", /C · [\s\S]*⃠ 藥卡沒有寫針刺注意:華法林。/.test(page(kNote, [ex("drug.warfarin")], note("2026-01-09", [FXZ]))) && !/藥卡沒有寫針刺注意/.test(h1));
+  // 8. 舊版 med.*、狀態不明、組成裡沒連卡的一味、只有文字的處方
+  const med = recs("medications")[0];
+  const gMed = IC.check(K, { exposures: [ex(med.id)], herbLinks: [GAN] });
+  check("舊版 med.* 用藥:不算比過", gMed.drugs[0].checked === false && gMed.drugs[0].reason === IC.TEXT.legacyCard && has(gMed.notCompared, med.id, W.legacyCard));
+  check("沒有任何一張藥卡 → A 層說沒有西藥可比,B 層不畫", (() => { const h = page(K, [ex(med.id)], note("2026-01-09", [], [GAN])); return h.includes(IC.TEXT.noDrugCard) && !/B · /.test(h) && h.includes(IC.TEXT.legacyCard); })());
+  for (const st of ["unknown", ""]) {
+    const hU = page(K, [Object.assign(ex("drug.warfarin"), { status: st })], note("2026-01-09", [FXZ]));
+    check(`用藥狀態「${st || "空白"}」:不當成在用去比,但說沒比`, hU.includes("華法林:" + IC.TEXT.statusUnknown) && !/出血類:/.test(hU));
+  }
+  const kComp = mut((_, f) => { const c = f("formulas", FXZ).composition.find((x) => x.herb_id === "herb.hong_hua"); delete c.herb_id; });
+  const gComp = IC.check(kComp, { exposures: [ex("drug.warfarin")], formulaLinks: [FXZ] });
+  check("組成裡有一味沒連到中藥卡 → 點名那一味,其他味照比", gComp.unresolved.some((u) => /紅花/.test(u.name) && u.text === IC.TEXT.herbNoCard) && gComp.tierB.length > 0, gComp.unresolved);
+  const hText = page(K, [ex("drug.warfarin")], Object.assign(note("2026-01-09"), { formulaHerbs: "逍遙散 加 香附(虛構)" }));
+  check("處方欄只有文字 → 說沒有連到卡片、未比對", hText.includes(IC.TEXT.rxTextOnly));
+  const noRx = (t) => IC.check(K, { exposures: [ex("drug.warfarin")], rxText: t }).unresolved.length;
+  check("處方欄整欄只寫「無 / none」不算有處方;方名以「無」開頭的照算", ["無", "none", "No herbs.", "未開藥", "—", ""].every((t) => noRx(t) === 0) && noRx("無比山藥丸(虛構)") === 1);
+  check("有連到卡片時不因為處方欄有文字就說沒比", IC.check(K, { exposures: [ex("drug.warfarin")], herbLinks: [GAN], rxText: "甘草 3g(虛構)" }).unresolved.length === 0);
+
+  // 9. 全庫掃:每一張藥卡、每一首方的每一味,不是「比過」就是「點名沒比」
+  const silentDrugs = recs("pharmDrugs").filter((d) => { const g = IC.check(K, { exposures: [ex(d.id)], formulaLinks: [FXZ] }); return !g.scopeB.some((x) => x.drugId === d.id) && !g.gaps.B.some((x) => x.id === d.id); });
+  check(`全庫 ${recs("pharmDrugs").length} 張藥卡:B 層沒有一張默默不出聲`, recs("pharmDrugs").length > 0 && silentDrugs.length === 0, silentDrugs.map((d) => d.id));
+  let rows = 0; const silentHerbs = [];
+  for (const f of recs("formulas")) {
+    const g = IC.check(K, { exposures: [ex("drug.warfarin")], formulaLinks: [f.id] });
+    if (g.unresolved.some((u) => u.text === IC.TEXT.noComposition)) continue;
+    for (const c of f.composition || []) {
+      rows++;
+      const id = String(c.herb_id || ""), card = recs("herbs").find((x) => x.id === id);
+      const said = !card ? g.unresolved.some((u) => u.name && u.name.includes(c.herb_zh || c.name_zh)) : (card.safety_flags || []).length ? g.herbs.some((x) => x.herbId === id) : g.gaps.B.some((x) => x.id === id);
+      if (!said) silentHerbs.push(`${f.name_zh}:${c.herb_zh || id}`);
+    }
+  }
+  check(`全庫方劑組成 ${rows} 列 × 華法林:沒有一味默默不出聲`, rows > 1000 && silentHerbs.length === 0, silentHerbs.slice(0, 8));
+
+  // 10. 診前單:一行、低等級、不進「今天先看」;初診也有
+  const kPs = mut((_, f) => { delete f("pharmDrugs", "drug.metformin").integrative_clinical_flags; });
+  const fnOf = (k) => (item, last) => IC.check(k, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText: (last && last.formulaHerbs) || "" });
+  const gapRows = (s) => s.drafts.problems.filter((p) => p.kind === "ic_gap");
+  const sum = (k, exposures, notes) => P.summarizeCase({ id: "case_fixture_gap", agentExposures: exposures, soapNotes: notes }, { today: "2026-01-16", interactionCheck: fnOf(k) });
+  const sG = sum(kPs, [ex("drug.metformin"), ex("drug.fixture_not_in_kb", "current", { nameText: "虛構藥" })], [note("2026-01-09", [], [GAN])]);
+  check("診前單:沒比對到的併成一行,點名沒標的藥和沒有卡的藥", gapRows(sG).length === 1 && /二甲雙胍/.test(gapRows(sG)[0].text) && /虛構藥\(知識庫沒有這張卡\)/.test(gapRows(sG)[0].text) && gapRows(sG)[0].text.includes(W.drugNoFlags), gapRows(sG));
+  check("診前單:那一行是低等級,不進「今天先看」", gapRows(sG)[0].level === "low" && !sG.quick.watch.some((w) => /交互檢查沒有比對到/.test(w.text)));
+  check("診前單負控:全部都比得到 → 沒有這一行", gapRows(sum(K, [ex("drug.warfarin")], [note("2026-01-09", [], [GAN])])).length === 0);
+  check("診前單負控:沒有目前用藥 → 沒有這一行(另有「問用藥」提醒)", gapRows(sum(K, [], [note("2026-01-09", [FXZ])])).length === 0);
+  const sFirst = sum(kPs, [ex("drug.warfarin"), ex("drug.metformin")], []);
+  check("初診(還沒有就診紀錄)也列藥卡的針刺注意與沒比對到的", sFirst.drafts.problems.some((p) => p.level === "high" && /^華法林:針刺注意/.test(p.text)) && gapRows(sFirst).length === 1, sFirst.drafts.problems);
+
+  // 11. 措辭、跳脫、英文對照
+  const evil = page(kPs, [ex("drug.metformin", "current", { nameText: "<img src=x onerror=1>" })], note("2026-01-09", [], [GAN]));
+  check("名字照樣跳脫(不把她打的字當成 HTML)", evil.includes("&lt;img src=x") && !/<img/.test(evil));
+  check("沒得比的句子也不說「無交互作用」、不說安全、不判斷輕重", !/無交互作用|沒有交互作用|安全無虞|嚴重|危險/.test(JSON.stringify([W, IC.TEXT, gapRows(sG), hTwo, hZero, hText]).split("不判斷嚴重度").join("")));
+  const Brief = require("../js/clinical-brief-ui.js");
+  const enOf = (why) => Brief.cueEn(`交互檢查沒有比對到:Fixture A、Fixture B(${why})。沒有提醒不代表沒有風險`);
+  check("每一個原因都有英文(引擎改字而英文沒跟上 → 這裡紅)", Object.values(W).every((w) => /^Interaction check did not cover: Fixture A, Fixture B \(/.test(enOf(w)) && !/[\u4e00-\u9fff]/.test(enOf(w))), Object.entries(W).filter(([, w]) => /[\u4e00-\u9fff]/.test(enOf(w))).map((x) => x[0]));
+  check("英文:兩組原因都換、名字裡的括號不會切錯", Brief.cueEn(`交互檢查沒有比對到:二甲雙胍(美福明)(${W.drugNoFlags});Fixture C(${W.herbNoFlags})。沒有提醒不代表沒有風險`) === "Interaction check did not cover: 二甲雙胍(美福明) (drug card has no risk flags); Fixture C (herb card has no risk flags). No alert does not mean no risk");
+  check("英文:診前單那一行的來源也有", Brief.cueEn(gapRows(sG)[0].source) === "Interaction check coverage");
+}
+check("app.js:病例頁與診前單都把處方欄原文交給引擎判斷(只有文字的處方才說得出來)", /rxText: rx\?\.formulaHerbs/.test(app) && /unconfirmedRx\?\.\(text\) \? "" : text/.test(app));
 
 // ── 接線 ──
 const iIC = html.indexOf('src="js/interaction-check.js"'), iPs = html.indexOf('src="js/preshift.js"'), iApp = html.indexOf('src="app.js"');

@@ -7839,7 +7839,9 @@ function renderLifestyleAdverseEventsView(note) {
  *   模組沒載入          → 「⃠ 交互檢查沒有執行:模組未載入」
  *   藥沒有卡            → 引擎的 TEXT.noCard / noAgentId 原句
  *   方劑沒有結構化組成  → TEXT.noComposition 原句
- *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」 */
+ *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」
+ *   有卡、但那一層要讀的欄位是空的 → 「⃠ 沒有比對:呋塞米(藥卡沒有標風險類別)…」(引擎的 gaps;2026-12-24)
+ *   處方只有文字、沒有連到卡片     → TEXT.rxTextOnly 原句(rx.rxText 傳處方欄原文,引擎判斷) */
 /* opts(SOAP 表單即時版用;病例頁不傳):
  *   rx              { formulaLinks, herbLinks } —— 取代「最近一次 SOAP」,即表單上正在選的處方
  *   rxWhen          範圍句裡處方那一段的說法
@@ -7851,14 +7853,14 @@ function renderInteractionCheckCard(item, opts = {}) {
   const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
   const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
-  if (!active.length) {
-    // 病例頁:沒有目前用藥 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
+  if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
+    // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
     return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⃠ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
   }
   if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⃠ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
   const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
-  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [] } : { formulaLinks: [], herbLinks: [] });
+  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
   const r = IC.check(K, { exposures, ...rx });
   const T = IC.TEXT;
   const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
@@ -7869,8 +7871,10 @@ function renderInteractionCheckCard(item, opts = {}) {
       : escapeHtml(s);
   }).join(" · ");
   const parts = [];
-  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
-  const unchecked = r.drugs.filter((d) => !d.checked);
+  // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
+  const gapLine = (text) => `<p class="interaction-unchecked">⃠ ${escapeHtml(text)}</p>`;
+  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
+  const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
     parts.push(`<ul class="interaction-unchecked">${unchecked.map((d) => `<li>${escapeHtml(d.name || "(未命名)")}:${escapeHtml(d.reason)}</li>`).join("")}</ul>`);
   }
@@ -7880,10 +7884,12 @@ function renderInteractionCheckCard(item, opts = {}) {
   // A
   const aBody = r.tierA.length
     ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⃠ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
-    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitText(r.comparedA) : T.noPrescription)}</p>`;
-  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}</div>`);
-  // B
-  if (r.hasOtherSide) {
+    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitTextA(r) : T.noPrescription)}</p>`;
+  // 別的藥有比到時才另外列;全部都沒有配對可比時 noHitTextA 已經說了
+  const aGap = r.hasOtherSide && r.comparedA > 0 && r.gaps.A.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.A)}。`) : "";
+  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}${aGap}</div>`);
+  // B(目前用藥裡一張藥卡都沒有 → A 那一層已經說「沒有比對」,這裡不再畫一個空的)
+  if (r.hasOtherSide && r.hasDrugCard) {
     const flagNames = (flags) => flags.map((f) => f.label).filter(Boolean).join("、");
     // 一組 = 一種藥 × 一類風險,底下列所有命中的中藥 / 補充劑(一味一行會洗版,讀不出重點)
     // 表單即時版:一組一行、藥材名用頓號串起來(開方當下只要知道「哪幾味」;各卡旗標原文在病例頁那張卡上)
@@ -7892,12 +7898,17 @@ function renderInteractionCheckCard(item, opts = {}) {
       : r.tierB.length
       ? `<ul>${IC.groupTierB(r.tierB).map((g) => `<li><strong>${escapeHtml(g.riskName)}:${escapeHtml(g.drugName)}</strong>${flagNames(g.drugFlags) ? `(藥卡:${escapeHtml(flagNames(g.drugFlags))})` : ""} ×
           <ul>${g.items.map((b) => `<li>${escapeHtml(b.otherName)}${b.via ? `(${escapeHtml(b.via)})` : ""}${flagNames(b.otherFlags) ? ` <span class="interaction-other-flags">${b.otherKind === "supp" ? "補充劑卡" : "中藥卡"}:${escapeHtml(flagNames(b.otherFlags))}</span>` : ""}${b.otherQuotes.map((q) => `<small>「${escapeHtml(q)}」</small>`).join("")}</li>`).join("")}</ul></li>`).join("")}</ul>`
-      : `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>`;
-    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4><p class="interaction-tier-note"><small>${escapeHtml(T.tierBNote)}</small></p>${bBody}</div>`);
+      : r.scopeB.length ? `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>` : "";
+    // 比了哪幾類一定寫出來(跟 A 的「已比對 N 條」同一個道理);沒得比的另外一行點名
+    const bScope = r.scopeB.length ? `<p class="interaction-tier-note"><small>比對了:${escapeHtml(IC.scopeText(r.scopeB))}。${escapeHtml(T.tierBNote)}</small></p>` : "";
+    const bGap = r.gaps.B.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.B)}。${T.notAssurance}`) : "";
+    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4>${bScope}${bBody}${bGap}</div>`);
   }
-  // C
-  if (r.tierC.length) {
-    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4><ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul></div>`);
+  // C(表單即時版只在真的有針刺注意時畫:那裡是在選中藥,哪張藥卡沒寫針刺注意在病例頁那張卡上)
+  const cGap = !opts.live && r.gaps.C.length ? gapLine(`藥卡沒有寫針刺注意:${IC.gapNames(r.gaps.C)}。`) : "";
+  if (r.tierC.length || cGap) {
+    const cBody = r.tierC.length ? `<ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul>` : "";
+    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4>${cBody}${cGap}</div>`);
   }
   return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}" data-interaction-check>${head}${parts.join("")}</section>`;
 }
@@ -11039,7 +11050,10 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
       interactionCheck: (item, last) => {
         const IC = window.AcuTingInteractionCheck, K = globalThis.ACUTING_KNOWLEDGE;
         if (!IC || !K) return null;
-        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [] });
+        // 處方欄原文只用來判斷「有寫處方、但沒連到卡片」;標明沒確認有開的(unconfirmedRx)不算,跟病例頁採用處方同一條規則
+        const text = (last && last.formulaHerbs) || "";
+        const rxText = text && window.AcuTingAutoLink?.unconfirmedRx?.(text) ? "" : text;
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText });
       },
       // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
       examQuestions: (last) => {
@@ -11171,7 +11185,7 @@ function renderClinicalCaseDetail(item) {
       ${(() => {
         const rx = brief.rx;
         return renderInteractionCheckCard(item, {
-          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [] },
+          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [], rxText: rx?.formulaHerbs || "" },
           rxWhen: rx ? `${rx.visitDate} 原記處方` : "未記載可採用的歷史處方",
         });
       })()}

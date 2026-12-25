@@ -12,6 +12,10 @@
  * 系統不判斷嚴重度、不擋處方、不跳視窗。「沒命中」永遠寫「已比對 N 條…這不代表安全」,
  * 「無交互作用」這幾個字不准出現(真值表會掃)。
  *
+ * 沒得比也要說(2026-12-24):卡片在、但那一層要讀的欄位是空的(藥卡沒標風險類別、中藥卡沒有 safety_flags、
+ * 藥卡沒寫針刺注意……)→ 進 gaps,畫面列出名字與缺哪一塊。過去三層都不出聲,
+ * 只剩「沒有兩張卡都標了同一類風險」,讀起來像查過沒事。這裡只說哪張卡缺什麼,不判斷那個藥有沒有風險。
+ *
  * 單一形狀:畫面只讀 buildIndex 的輸出,不直接讀藥卡的 herb_drug_interactions_graded ——
  * 之後非標籤來源的 herb_drug_edges.json(第 3 期)也併進同一個 buildIndex,畫面不用改。
  * (設計原本寫「建置時產生索引」;改成執行時由同一個函式推出,驗證器呼叫的也是這個函式,形狀只有一種。)
@@ -34,9 +38,38 @@
     tierCHeading: "針刺注意(藥卡原文)",
     noPrescription: "沒有可比對的處方或中藥 / 補充劑。",
     noActiveDrug: "目前沒有「使用中 / 需要時」的用藥。",
+    legacyCard: "⃠ 沒有比對:連到的是舊版藥物資料,改連到新的藥卡才會比對",
+    herbNoCard: "⃠ 方裡這一味沒有連到中藥卡,未比對",
+    rxTextOnly: "⃠ 只有文字,沒有連到方劑卡或中藥卡,未比對",
+    statusUnknown: "⃠ 用藥狀態不明,未比對;先確認還有沒有在吃",
+    noDrugCard: "沒有比對:目前用藥裡沒有連到藥卡的西藥;這不代表安全。",
+    notAssurance: "沒有提醒不代表沒有風險。",
   };
-  // 有卡、沒命中:一定帶比對了幾條。0 條時也照實說 0 條 —— 0 條不等於安全,只等於沒有資料可比。
-  const noHitText = (n) => `已比對 ${n} 條有記載的配對,沒有符合;這不代表安全。`;
+  // 「為什麼沒有比對」的短句,跟名字併成一組顯示。英文對照在 js/clinical-brief-ui.js 的 GAP_WHY_EN(真值表守著兩邊一致)。
+  const WHY = {
+    noCard: "知識庫沒有這張卡",
+    noAgentId: "沒有連到知識庫卡片",
+    legacyCard: "連到舊版藥物資料",
+    statusUnknown: "用藥狀態不明",
+    noComposition: "此方沒有結構化組成",
+    notInKnowledge: "知識庫裡找不到這個項目",
+    herbNoCard: "方裡這一味沒有連到中藥卡",
+    rxTextOnly: "只有文字,沒有連到方劑卡或中藥卡",
+    drugNoRows: "藥卡沒有記載中藥或補充劑的配對",
+    drugNoFlags: "藥卡沒有標風險類別",
+    herbNoFlags: "中藥卡沒有標風險類別",
+    suppNoFlags: "補充劑卡沒有標交互類別",
+    noHerbClass: "藥卡標的風險,中藥卡沒有對應的類別",
+    noSuppClass: "藥卡標的風險,補充劑卡沒有對應的類別",
+    noBothClass: "藥卡標的風險,中藥卡和補充劑卡都沒有對應的類別",
+    noCrosswalk: "風險類別對照表沒有載入",
+    noNote: "藥卡沒有寫針刺注意",
+  };
+  // 有卡、沒命中:一定帶比對了幾條。0 條 = 沒有資料可比,直接這樣說(「已比對 0 條…沒有符合」讀起來像查過)。
+  const noHitText = (n) => (n > 0 ? `已比對 ${n} 條有記載的配對,沒有符合;這不代表安全。` : "沒有比對:藥卡沒有記載任何中藥或補充劑的配對;這不代表安全。");
+  const NO_RX = /^(?:無|沒有|沒開藥?|未開藥?|無處方|none|no herbs?|n\/?a|[-—]+)[\s。.]*$/i;
+  /** A 層沒命中時的整句。r = check() 的結果。 */
+  const noHitTextA = (r) => (r.hasDrugCard ? noHitText(r.comparedA) : TEXT.noDrugCard);
 
   // 標籤列 evidence 的顯示字;查不到的值顯示「證據等級未標」,不印生 enum。
   const EVIDENCE_LABELS = {
@@ -116,23 +149,29 @@
   const SUPP_FLAG_LABELS = { anticoagulant: "抗凝相關", thyroid: "甲狀腺相關", immunosuppressant: "免疫抑制劑相關" };
 
   const isActive = (e) => e && (e.status === "current" || e.status === "prn");
+  // 沒寫狀態、或寫 unknown:不知道還有沒有在吃 → 不當成在用去比,但要說沒比(跟診前卡「狀態不明」同一把尺)
+  const isUnsure = (e) => !!e && ["", "unknown"].includes(str(e.status).trim());
 
   /** 把處方展開成中藥清單。formulaLinks / herbLinks 是 id(SOAP 的 picker 存的就是 id)。 */
   function expandPrescription(K, rx) {
     const herbs = new Map();   // herbId → { herbId, name, via: [{ kind, formulaId, formulaName }] }
-    const unresolved = [];     // { id, text }
+    const unresolved = [];     // { id, name?, text, why }
     const addHerb = (herbId, via) => {
       const hit = lookup(K, herbId);
-      if (!hit) { unresolved.push({ id: herbId, text: TEXT.notInKnowledge }); return; }
+      if (!hit) { unresolved.push({ id: herbId, text: TEXT.notInKnowledge, why: WHY.notInKnowledge }); return; }
       const cur = herbs.get(herbId) || { herbId, name: nameOf(hit.record), via: [] };
       cur.via.push(via);
       herbs.set(herbId, cur);
     };
     for (const fid of arr(rx && rx.formulaLinks).map(str).filter(Boolean)) {
       const hit = lookup(K, fid);
-      if (!hit) { unresolved.push({ id: fid, text: TEXT.notInKnowledge }); continue; }
+      if (!hit) { unresolved.push({ id: fid, text: TEXT.notInKnowledge, why: WHY.notInKnowledge }); continue; }
       const comp = arr(hit.record.composition).filter((c) => c && str(c.herb_id).startsWith("herb."));
-      if (!comp.length) { unresolved.push({ id: fid, name: nameOf(hit.record), text: TEXT.noComposition }); continue; }
+      if (!comp.length) { unresolved.push({ id: fid, name: nameOf(hit.record), text: TEXT.noComposition, why: WHY.noComposition }); continue; }
+      // 組成表裡沒有 herb_id 的那一味(例:龜鹿二仙膠的鹿角)也要說沒比對,不能因為別味有連就整首當作比過
+      for (const c of arr(hit.record.composition)) {
+        if (c && !str(c.herb_id).startsWith("herb.")) unresolved.push({ id: fid, name: `${nameOf(hit.record)}的${str(c.herb_zh || c.name_zh || c.herb_en || c.name_en).trim() || "一味藥"}`, text: TEXT.herbNoCard, why: WHY.herbNoCard });
+      }
       const seen = new Set();
       for (const c of comp) {
         if (seen.has(c.herb_id)) continue;
@@ -165,6 +204,11 @@
     const supps = [];            // 補充劑:既是 A/B 的「另一側」,本身也可能有卡
     const rxHerbs = expandPrescription(K, input);
     const herbMap = new Map(rxHerbs.herbs.map((h) => [h.herbId, h]));
+    // 處方欄只有文字、沒有連到任何卡片 → 沒有東西可以展開,要說出來。整欄只寫「無 / none」不算有處方。
+    const rxText = str(input && input.rxText).trim();
+    if (rxText && !NO_RX.test(rxText) && !arr(input.formulaLinks).length && !arr(input.herbLinks).length) {
+      rxHerbs.unresolved.push({ id: "", name: "處方欄", text: TEXT.rxTextOnly, why: WHY.rxTextOnly });
+    }
 
     for (const e of exposures) {
       const id = str(e.agentId).trim();
@@ -181,11 +225,13 @@
         continue;
       }
       const hit = lookup(K, id);
+      // med.* 是舊版名單(D15,只留給舊病例解析),三層都不讀它 → 算沒比對,不能因為「查得到」就當作比過
+      const miss = !id ? "noAgentId" : !hit ? "noCard" : hit.section === "medications" ? "legacyCard" : "";
       const row = {
         exposureId: str(e.id), agentId: id,
         name: label || (hit ? nameOf(hit.record) : ""),
-        checked: !!hit,
-        reason: !id ? TEXT.noAgentId : hit ? "" : TEXT.noCard,
+        checked: !miss,
+        reason: miss ? TEXT[miss] : "", why: miss ? WHY[miss] : "",
         section: hit ? hit.section : "",
         flags: [], acupunctureNote: null, comparedRows: 0,
       };
@@ -201,6 +247,10 @@
       }
       drugs.push(row);
     }
+    const unsure = arr(input && input.exposures).filter(isUnsure).map((e) => {
+      const hit = lookup(K, e.agentId);
+      return { id: str(e.agentId).trim(), name: str(e.nameText).trim() || (hit ? nameOf(hit.record) : "(未命名的用藥)"), text: TEXT.statusUnknown, why: WHY.statusUnknown };
+    });
     const herbs = [...herbMap.values()];
     const drugRows = drugs.filter((d) => d.section === "pharmDrugs");
 
@@ -261,6 +311,43 @@
       }
     }
 
+    // 比了哪幾類(scopeB:每一側、每個藥各比了什麼)、哪幾項在這一層完全沒得比(gaps.B)。
+    //   藥卡沒有旗標          → 不管這次有沒有處方都列:少的不只是配對,診前單的出血風險提醒也讀同一個欄位。
+    //   有旗標、但對側沒有對應類別 → 只在有對側、而且兩側都比不到時列(比得到一側的,scopeB 已經寫明是哪一側)。
+    //   中藥 / 補充劑沒有旗標 → 只在「至少一個藥比得到那一側」時列,不然點名了也沒有意義。
+    const sides = [
+      herbs.length ? { side: "中藥", key: "herb_flags" } : null,
+      supps.length ? { side: "補充劑", key: "supplement_flags" } : null,
+    ].filter(Boolean);
+    const noClassWhy = !classes.length ? WHY.noCrosswalk : sides.length === 2 ? WHY.noBothClass : supps.length ? WHY.noSuppClass : WHY.noHerbClass;
+    const scopeB = [];
+    const gapsB = [];
+    for (const d of drugRows) {
+      if (!d.flags.length) { gapsB.push({ id: d.agentId, name: d.name, why: WHY.drugNoFlags }); continue; }
+      const mine = sides.map((s) => ({ side: s.side, drugId: d.agentId, drugName: d.name,
+        classes: classes.filter((rc) => arr(rc[s.key]).length && d.flags.some((f) => arr(rc.drug_flags).includes(f.id))).map((rc) => str(rc.name_zh || rc.name_en)) }))
+        .filter((x) => x.classes.length);
+      scopeB.push(...mine);
+      if (sides.length && !mine.length) gapsB.push({ id: d.agentId, name: d.name, why: noClassWhy });
+    }
+    if (scopeB.some((x) => x.side === "中藥")) {
+      for (const h of herbs) {
+        const hr = lookup(K, h.herbId);
+        if (!arr(hr && hr.record.safety_flags).length) gapsB.push({ id: h.herbId, name: h.name, why: WHY.herbNoFlags });
+      }
+    }
+    if (scopeB.some((x) => x.side === "補充劑")) {
+      // 補充劑卡的規格(SUPP_CARD_TEMPLATE)要求每條備註都標交互旗標,空陣列 = 標過、沒有 → 算比過;整張卡沒有這個欄位才算沒得比
+      for (const s of supps) {
+        if (!arr(s.record.key_safety_notes).some((n) => n && Array.isArray(n.interaction_flags))) gapsB.push({ id: s.suppId, name: s.name, why: WHY.suppNoFlags });
+      }
+    }
+    const gaps = {
+      A: drugRows.filter((d) => !d.comparedRows).map((d) => ({ id: d.agentId, name: d.name, why: WHY.drugNoRows })),
+      B: gapsB,
+      C: drugRows.filter((d) => !d.acupunctureNote).map((d) => ({ id: d.agentId, name: d.name, why: WHY.noNote })),
+    };
+
     // 同一組 藥 × 東西 已經有 A(有記載的配對)時,B 不再重列 —— A 是更強的那一層,重列只會稀釋它。
     const aPairs = new Set(tierA.map((a) => a.drugId + "|" + a.otherId));
     for (let i = tierB.length - 1; i >= 0; i--) if (aPairs.has(tierB[i].drugId + "|" + tierB[i].otherId)) tierB.splice(i, 1);
@@ -279,10 +366,21 @@
       }).map((h) => ({ herbId: h.herbId, name: h.name, via: viaText(h.via) })),
     })).filter((r) => r.herbs.length);
 
+    // 診前單與匯出用的一份:沒有卡的藥 + B 層沒得比的 + 處方裡沒比對到的(A、C 層的空欄位太常見,只在病例頁那張卡上列)。
+    // 用藥清單裡一個西藥都沒有 → 空的:沒有西藥時整件事都沒得比,診前單另有「問用藥」提醒。
+    const hasMedicine = drugs.some((d) => d.section !== "supplementRecords");
+    const notCompared = !hasMedicine ? unsure : [
+      ...unsure, ...drugs.filter((d) => !d.checked).map((d) => ({ id: d.agentId, name: d.name || "(未命名的用藥)", why: d.why })),
+      ...gapsB,
+      ...rxHerbs.unresolved.map((u) => ({ id: u.id, name: u.name || "處方裡的一項", why: u.why })),
+    ];
+
     return {
-      drugs, herbs, supplements: supps.map((s) => ({ suppId: s.suppId, name: s.name })), herbRisk,
+      drugs, unsure, herbs, supplements: supps.map((s) => ({ suppId: s.suppId, name: s.name })), herbRisk,
       unresolved: rxHerbs.unresolved,
       tierA, tierB, tierC,
+      scopeB, gaps, hasDrugCard: drugRows.length > 0, hasMedicine,
+      notCompared, notComparedText: gapText(notCompared),
       comparedA: drugRows.reduce((n, d) => n + d.comparedRows, 0),
       hasOtherSide: herbs.length > 0 || supps.length > 0,
     };
@@ -305,7 +403,25 @@
     return [...groups.values()];
   }
 
-  const api = { TEXT, noHitText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel };
+  /** 同一個原因併成一組:「呋塞米、地高辛(藥卡沒有標風險類別);桃仁(中藥卡沒有標風險類別)」。沒有 → ""。 */
+  function gapText(gaps) {
+    const by = new Map();
+    for (const g of arr(gaps)) {
+      const names = by.get(g.why) || [];
+      if (!names.includes(g.name)) names.push(g.name);
+      by.set(g.why, names);
+    }
+    return [...by].map(([why, names]) => `${names.join("、")}(${why})`).join(";");
+  }
+  const gapNames = (gaps) => [...new Set(arr(gaps).map((g) => g.name))].join("、");
+  /** B 層比了哪幾類:「中藥 × 華法林(出血類)、舍曲林(出血類、鎮靜類)」 */
+  function scopeText(scopeB) {
+    const by = new Map();
+    for (const x of arr(scopeB)) by.set(x.side, [...new Set([...(by.get(x.side) || []), `${x.drugName}(${x.classes.join("、")})`])]);
+    return [...by].map(([side, list]) => `${side} × ${list.join("、")}`).join(";");
+  }
+
+  const api = { TEXT, WHY, isUnsure, noHitText, noHitTextA, gapText, gapNames, scopeText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingInteractionCheck = api;
 })(typeof window !== "undefined" ? window : globalThis);
