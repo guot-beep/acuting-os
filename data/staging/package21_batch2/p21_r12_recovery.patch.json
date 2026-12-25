@@ -3,8 +3,8 @@
   "package_id": "package21_batch2",
   "batch": "r12_returned_recovery",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-  "base_main_sha": "a29837b0",
-  "scope": "Round 12 P21 recovery: repairs the 3 still-returned items (cond.genitourinary_syndrome_menopause EN/ZH with corrected RBGO journal name + scoped vaginal-estrogen PMB & endometrial PMB source; rf.uterine_fibroids.legacy03 with postmenopausal sarcoma suspicion + rapid-growth 2.6% non-equivalence caveat in non_whitelist_evidence) plus cond.gestational_diabetes EN/ZH (RF1/RF2 nausea/vomiting/polyuria preceding DKA in pregnancy; RF3/RF4 kept unverified). Zero resubmission of the 12 items already adopted in queue_lift_20261223/p21_returned_recovery.patch.json; 0 urgency downgrades; 0 provenance_status mutations.",
+  "base_main_sha": "410eb27e",
+  "scope": "Round 12 P21 recovery (expanded): fixes all 3 Round 12 still-returned items (cond.genitourinary_syndrome_menopause EN/ZH, rf.uterine_fibroids.legacy03) plus all 7 additional returned conditions (cond.gestational_diabetes, cond.anal_fistula, cond.atrial_flutter, cond.vocal_cord_dysfunction, cond.dyshidrotic_eczema, cond.melasma, cond.excoriation_disorder — 8/8 returned conditions = 16 EN+ZH items with strict per-RF scoping and explicit unverified subclaim markers) and 4 additional completely verified rf.* items in non_whitelist_evidence (rf.meniscus_injury.legacy01, rf.endometriosis.legacy01, rf.carpal_tunnel.legacy03, rf.secondary_dysmenorrhea.legacy04). Zero resubmission of the 12 items Claude adopted into queue_lift_20261223/p21_returned_recovery.patch.json; 0 urgency downgrades; 0 provenance_status mutations.",
   "items": [
     {
       "item_id": "package21_batch2.r12_recovery.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
@@ -123,6 +123,457 @@
           "type": "pubmed",
           "id": "41694185",
           "locator": "PMC12895550 — Prz Menopauzalny (2025/2026), postmenopausal uterine enlargement & 2.6% rapid growth caveat"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.anal_fistula.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "Oxford Academic: Diagnosing Crohn's disease in presumed cryptoglandular perianal fistulas — PREFAB Delphi consensus (academic.oup.com, retrieved 2026-08); Fournier's gangrene: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "J Crohns Colitis (2025, PMC11783332, PMID 39777453): PREFAB Expert Delphi Consensus — supports RF1/RF2 colonoscopy referral for perianal fistula with clinical major criteria (unintentional weight loss, unexplained diarrhea, >1 internal fistula openings, fistula involving other organs, recurrent fistulation, proctitis, anal stenosis) and cites red flags age <40 and >2 previous perianal interventions (AUC 0.83)",
+        "Front Surg (2026, PMC13585740, PMID 42761041) & World J Emerg Surg (2025, PMC12326778, PMID 40770721): Fournier gangrene / perianal necrotizing fasciitis — supports RF3 rapidly progressive life-threatening perineal/perianal necrotizing soft-tissue infection (20%–50% mortality) requiring immediate emergency care and surgical source control",
+        "established biomedical knowledge (RF1 rectal bleeding, mucus discharge, and tenesmus are not listed as separate PREFAB major criteria — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery replacing PMID 43114038 (no abstract). Full-text Europe PMC XML check of PREFAB Delphi consensus (PMC11783332) and Fournier/PNF articles (PMC13585740, PMC12326778); rectal bleeding/mucus/tenesmus kept explicitly unverified.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39777453",
+          "locator": "PMC11783332 — J Crohns Colitis (2025), PREFAB Delphi consensus major criteria & red flags (<40y, >2 prior interventions)"
+        },
+        {
+          "type": "pubmed",
+          "id": "42761041",
+          "locator": "PMC13585740 — Front Surg (2026), Fournier gangrene rapidly progressive perianal emergency"
+        },
+        {
+          "type": "pubmed",
+          "id": "40770721",
+          "locator": "PMC12326778 — World J Emerg Surg (2025), perianal necrotizing fasciitis rapid progression & 20–50% mortality"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.anal_fistula.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "Oxford Academic: Diagnosing Crohn's disease in presumed cryptoglandular perianal fistulas — PREFAB Delphi consensus (academic.oup.com, retrieved 2026-08); Fournier's gangrene: established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "J Crohns Colitis（2025，PMC11783332，PMID 39777453）：克隆氏症肛周瘻管 PREFAB 德爾菲共識 — 支持第 1、2 條肛周瘻管合併體重減輕、不明原因腹瀉、40 歲以下、多發／複雜／反覆瘻管或逾兩次肛周處置須轉介大腸鏡評估",
+        "Front Surg（2026，PMC13585740，PMID 42761041）與 World J Emerg Surg（2025，PMC12326778，PMID 40770721）：會陰及肛周壞死性筋膜炎／Fournier 壞疽 — 支持第 3 條進展迅速、死亡率 20%–50% 之致命急症須立即送急診與緊急手術清創",
+        "established biomedical knowledge（第 1 條直腸出血、黏液便與裡急後重非該共識單列之主要條件）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：以全文查核之 PREFAB 共識（PMC11783332）與壞死性筋膜炎文獻（PMC13585740、PMC12326778）取代無摘要之 PMID 43114038；未單列細項保留待查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "39777453",
+          "locator": "PMC11783332 — J Crohns Colitis (2025), PREFAB Delphi consensus major criteria & red flags (<40y, >2 prior interventions)"
+        },
+        {
+          "type": "pubmed",
+          "id": "42761041",
+          "locator": "PMC13585740 — Front Surg (2026), Fournier gangrene rapidly progressive perianal emergency"
+        },
+        {
+          "type": "pubmed",
+          "id": "40770721",
+          "locator": "PMC12326778 — World J Emerg Surg (2025), perianal necrotizing fasciitis rapid progression & 20–50% mortality"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.atrial_flutter.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "established biomedical knowledge (1:1 conduction hemodynamic collapse, cardioembolic stroke, decompensated heart failure signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "J Arrhythm (2026, PMC13687593, PMID 42923076): 2026 APHRS Guidelines Part III — supports RF1 1:1 AV conduction proarrhythmia risk in atrial flutter (specifically highlighted during Class I AAD therapy) and RF2 electrical cardioversion as first choice in hemodynamically unstable atrial arrhythmias; JACC Case Rep (2026, PMC13420648, PMID 42171559, case-report level) documents atrial flutter with palpitations and hypotension requiring urgent cardioversion",
+        "J Clin Med (2026, PMC13763755, PMID 43030695) & prior PMC11885911: prospective cohort confirming both atrial fibrillation and atrial flutter carry increased risks of thromboembolism/stroke (RF3) and heart failure (RF4)",
+        "established biomedical knowledge (exact ~250–300/min rate in RF1, specific chest pain/dyspnea/syncope triage list in RF2, focal neurological deficit EMS wording in RF3, and specific decompensated HF symptom list in RF4 not verbatim in cited full texts — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery replacing PMID 37603670 (EP ablation review without red flags). Full-text check of 2026 APHRS Guidelines Part III, PMC13763755, and PMC13420648; specific rate numbers and symptom lists explicitly marked unverified.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42923076",
+          "locator": "PMC13687593 — J Arrhythm (2026), APHRS Guidelines Part III: 1:1 atrial flutter conduction & cardioversion in hemodynamic instability"
+        },
+        {
+          "type": "pubmed",
+          "id": "43030695",
+          "locator": "PMC13763755 — J Clin Med (2026), thromboembolism and heart failure risk in atrial flutter"
+        },
+        {
+          "type": "pubmed",
+          "id": "42171559",
+          "locator": "PMC13420648 — JACC Case Rep (2026), case report of hemodynamically unstable atrial flutter requiring urgent cardioversion"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.atrial_flutter.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "PMC: Antithrombotic therapy in atrial flutter: To anticoagulate or not (PMC11885911)",
+        "established biomedical knowledge (1:1 conduction hemodynamic collapse, cardioembolic stroke, decompensated heart failure signs) — not source-verified via dedicated red-flag search, flag for Ting to source-check"
+      ],
+      "value": [
+        "J Arrhythm（2026，PMC13687593，PMID 42923076）：2026 亞太心律學會指引第三部 — 支持第 1 條心房撲動 1:1 房室傳導促心律不整風險（特指使用第一類抗心律不整藥物時）及第 2 條血流動力學不穩定應首選電擊複律；JACC Case Rep（2026，PMC13420648，PMID 42171559，病例報告層級）記載心房撲動併心悸低血壓行緊急電擊複律",
+        "J Clin Med（2026，PMC13763755，PMID 43030695）並保留原 PMC11885911：前瞻世代研究確認心房顫動與心房撲動皆增加血栓栓塞中風（第 3 條）及心衰竭（第 4 條）風險",
+        "established biomedical knowledge（第 1 條每分鐘 250–300 下確切數值、第 2 條胸痛／呼吸困難／暈厥清單、第 3 條局部神經缺損送醫措辭及第 4 條特定失代償症狀清單於上開全文未逐字載明）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：以全文查核之 2026 APHRS 指引第三部與世代研究取代無紅旗之 PMID 37603670；未逐字出現之數字與症狀清單保留待查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42923076",
+          "locator": "PMC13687593 — J Arrhythm (2026), APHRS Guidelines Part III: 1:1 atrial flutter conduction & cardioversion in hemodynamic instability"
+        },
+        {
+          "type": "pubmed",
+          "id": "43030695",
+          "locator": "PMC13763755 — J Clin Med (2026), thromboembolism and heart failure risk in atrial flutter"
+        },
+        {
+          "type": "pubmed",
+          "id": "42171559",
+          "locator": "PMC13420648 — JACC Case Rep (2026), case report of hemodynamically unstable atrial flutter requiring urgent cardioversion"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "ERJ Open Res (2026, PMC13591297, PMID 42769740) & Neurogenic PVFM Systematic Review (2026, PMC13583960, PMID 42715799): supports RF2 partial scope — VCD/ILO mimics or coexists with asthma and ERS/ELS consensus emphasizes laryngoscopy as reference standard; objective laryngoscopic visualization is critical for distinguishing PVFM from vocal fold paralysis, structural laryngeal lesions, subglottic stenosis, and asthma",
+        "established biomedical knowledge (RF1 cyanosis/altered consciousness/inability to speak emergency trigger, RF2 specific inhaler-unresponsive progressive tumor wording, and RF3 pediatric/adolescent psychosocial mental health referral not verified in cited full texts — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery scoping PMID 42715799 & adding ERJ Open Res PMID 42769740 strictly to RF2 structural-lesion/subglottic-stenosis differential; RF1 and RF3 explicitly marked unverified.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42769740",
+          "locator": "PMC13591297 — ERJ Open Res (2026), VCD/ILO asthma mimic & ERS/ELS laryngoscopy standard"
+        },
+        {
+          "type": "pubmed",
+          "id": "42715799",
+          "locator": "PMC13583960 — Neurogenic PVFM Systematic Review (2026), distinguishing from structural laryngeal lesions and subglottic stenosis"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "ERJ Open Res（2026，PMC13591297，PMID 42769740）與神經性異常聲帶運動系統性回顧（2026，PMC13583960，PMID 42715799）：支持第 2 條部分內容 — 聲帶功能異常常模擬或共存於氣喘，歐洲共識以喉鏡為診斷標準，且喉鏡客觀檢視對區分喉部結構病灶、聲門下狹窄、聲帶麻痺及氣喘至關重要",
+        "established biomedical knowledge（第 1 條發紺／意識改變／無法言語急症、第 2 條吸入劑無效惡化之腫瘤警訊，以及第 3 條兒童青少年心理社會轉介於上述全文未查得直接依據）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：嚴格限縮 PMID 42715799 並補入 PMID 42769740 僅支持第 2 條結構性病灶與聲門下狹窄鑑別；第 1、3 條保留待查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42769740",
+          "locator": "PMC13591297 — ERJ Open Res (2026), VCD/ILO asthma mimic & ERS/ELS laryngoscopy standard"
+        },
+        {
+          "type": "pubmed",
+          "id": "42715799",
+          "locator": "PMC13583960 — Neurogenic PVFM Systematic Review (2026), distinguishing from structural laryngeal lesions and subglottic stenosis"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "JAAD Case Rep (2026, PMC12882649, PMID 41657523, case-report level) & Case Rep Dermatol (2025, PMC12659641, PMID 41321615, case-report level): supports RF2 — palmoplantar bullous pemphigoid (<5% of cases) and pemphigus vulgaris may mimic dyshidrotic eczema/pompholyx and delay diagnosis, requiring punch biopsy of a fresh blister to distinguish autoimmune bullous dermatoses",
+        "established biomedical knowledge (RF1 purulent discharge, spreading warmth/erythema, or fever indicating secondary bacterial infection requiring oral antibiotics not verified by an open-access dyshidrotic-eczema guideline in this batch — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery replacing PMID 42144272 (REIDAC registry without red flags). Explicitly marks case-report level for RF2 bullous mimics and keeps RF1 secondary bacterial infection unverified.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41657523",
+          "locator": "PMC12882649 — JAAD Case Rep (2026), palmoplantar bullous pemphigoid mimicking pompholyx diagnosed by punch biopsy"
+        },
+        {
+          "type": "pubmed",
+          "id": "41321615",
+          "locator": "PMC12659641 — Case Rep Dermatol (2025), pemphigus vulgaris mimicking dyshidrotic eczema"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "JAAD Case Rep（2026，PMC12882649，PMID 41657523，病例報告層級）與 Case Rep Dermatol（2025，PMC12659641，PMID 41321615，病例報告層級）：支持第 2 條 — 掌蹠大疱性類天疱瘡（少於 5% 個案）與尋常性天疱瘡可模擬汗疱疹並延誤診斷，須取新發水疱切片排除大疱性皮膚病",
+        "established biomedical knowledge（第 1 條化膿、擴大紅腫熱痛或發燒提示續發細菌感染須評估口服抗生素尚未查得汗疱疹專屬開放全文指引）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：取代無紅旗依據之 PMID 42144272；明確標示第 2 條為病例報告層級，第 1 條續發細菌感染保留待查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "41657523",
+          "locator": "PMC12882649 — JAAD Case Rep (2026), palmoplantar bullous pemphigoid mimicking pompholyx diagnosed by punch biopsy"
+        },
+        {
+          "type": "pubmed",
+          "id": "41321615",
+          "locator": "PMC12659641 — Case Rep Dermatol (2025), pemphigus vulgaris mimicking dyshidrotic eczema"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.melasma.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "American Academy of Dermatology (AAD) Melanoma ABCDEs (https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes): general skin-cancer warning criteria supporting RF1 asymmetric, irregular-bordered, or evolving pigmented lesions warranting melanoma exclusion (not melasma-specific)",
+        "Cureus (2026, PMC13218396, PMID 42220732, case-report & literature-review level): supports RF2 partial scope — Addison disease (primary adrenal insufficiency) can present with asymmetric, irregular hyperpigmented facial/mucosal macules",
+        "established biomedical knowledge (RF2 hemochromatosis differential and RF3 biopsy referral after months of refractory standard therapy not verified by an open-access melasma guideline — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery replacing unverified PMID 29083744. Strictly scopes AAD ABCDEs as general melanoma criteria and PMC13218396 as case-report level for Addison disease; hemochromatosis and RF3 remain unverified.",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes",
+          "locator": "AAD Melanoma ABCDEs — general pigmented-lesion melanoma warning criteria"
+        },
+        {
+          "type": "pubmed",
+          "id": "42220732",
+          "locator": "PMC13218396 — Cureus (2026), facial hyperpigmentation secondary to Addison disease (primary adrenal insufficiency)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.melasma.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check"
+      ],
+      "value": [
+        "美國皮膚科學會黑色素瘤 ABCDE 警訊（https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes）：一般皮膚癌警訊準則，支持第 1 條不對稱、邊界不規則或快速變化色素病灶須排除黑色素瘤（非肝斑專屬指引）",
+        "Cureus（2026，PMC13218396，PMID 42220732，病例報告與文獻回顧層級）：支持第 2 條部分內容 — 原發性腎上腺功能不全（愛迪生氏病）可表現為臉部及口腔黏膜不規則色素沉著",
+        "established biomedical knowledge（第 2 條血色素沉著症與第 3 條標準治療數月仍惡化須轉診切片尚未查得肝斑專屬開放全文指引）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：取代未核實之 PMID 29083744；嚴格區分一般黑色素瘤警訊與病例報告層級，血色素沉著症及第 3 條保留待查證標記。",
+      "sources": [
+        {
+          "type": "web",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/find/at-risk/abcdes",
+          "locator": "AAD Melanoma ABCDEs — general pigmented-lesion melanoma warning criteria"
+        },
+        {
+          "type": "pubmed",
+          "id": "42220732",
+          "locator": "PMC13218396 — Cureus (2026), facial hyperpigmentation secondary to Addison disease (primary adrenal insufficiency)"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.excoriation_disorder.field_sources.red_flags_en",
+      "op": "correct",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_en",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (dermatologic infection risk from chronic skin picking is a standard clinical concern)"
+      ],
+      "value": [
+        "JAAD Int (2026, PMC13715404, PMID 42953357): supports RF1/RF2/RF4 complication & comorbidity scope — unrecognized skin-picking disorder may lead to tissue damage, scarring, infection, and psychosocial impairment, and recognition should prompt assessment of behavioral triggers and psychiatric comorbidities",
+        "Pediatric Psychodermatology (2026, PMC13013953, PMID 41697633): supports RF4 partial scope — body dysmorphic disorder (BDD) co-occurs with or contributes to body-focused repetitive behaviors such as skin picking",
+        "established biomedical knowledge (RF1 antibiotic/dermatology referral threshold, RF2 subcutaneous-depth plastic surgery/wound-care criteria, RF3 self-harm intent vs suicidal ideation psychiatric referral, and RF4 psychosis reassessment not verified in cited full texts — flag for Ting to source-check)"
+      ],
+      "reason": "Round 12 recovery replacing PMID 42858128 (none of 4 RFs found). Strictly scopes infection/scarring/BDD comorbidity statements and retains explicit unverified markers for antibiotic/surgical thresholds, RF3 suicidality/NSSI distinction, and psychosis differential.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42953357",
+          "locator": "PMC13715404 — JAAD Int (2026), skin-picking tissue damage, scarring, infection, and psychiatric comorbidity assessment"
+        },
+        {
+          "type": "pubmed",
+          "id": "41697633",
+          "locator": "PMC13013953 — Pediatric Psychodermatology (2026), BDD co-occurrence with skin picking"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.cond.excoriation_disorder.field_sources.red_flags_zh",
+      "op": "correct",
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_zh",
+      "expect": [
+        "established biomedical knowledge, not source-verified — flag for Ting to source-check (dermatologic infection risk from chronic skin picking is a standard clinical concern)"
+      ],
+      "value": [
+        "JAAD Int（2026，PMC13715404，PMID 42953357）：支持第 1、2、4 條併發症與共病評估範圍 — 未獲辨識之摳皮症可導致組織損傷、疤痕、感染與心理社會障礙，並應評估行為誘因與精神共病",
+        "Pediatric Psychodermatology（2026，PMC13013953，PMID 41697633）：支持第 4 條部分內容 — 身體臆形症常與摳皮等身體焦點重複行為共病或促成之",
+        "established biomedical knowledge（第 1 條抗生素／皮膚科轉診門檻、第 2 條皮下組織缺損整形外科標準、第 3 條自傷意圖／自殺意念轉介精神科及第 4 條思覺失調鑑別於上述全文未查得直接依據）— 請 Ting 覆核來源"
+      ],
+      "reason": "第十二輪修復：取代未查得紅旗之 PMID 42858128；嚴格限縮於併發症與身體臆形症共病，其餘轉介標準與自殺／思覺失調條目保留待查證標記。",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42953357",
+          "locator": "PMC13715404 — JAAD Int (2026), skin-picking tissue damage, scarring, infection, and psychiatric comorbidity assessment"
+        },
+        {
+          "type": "pubmed",
+          "id": "41697633",
+          "locator": "PMC13013953 — Pediatric Psychodermatology (2026), BDD co-occurrence with skin picking"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.rf.meniscus_injury.legacy01.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.meniscus_injury.legacy01",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/42670835/",
+          "source_org": "PubMed / PMC (Non-Whitelist Educational Review — Acta Orthopaedica)",
+          "page_title": "An Acta Orthopaedica educational article: Current strategies for meniscal preservation in anterior cruciate ligament reconstruction (PMC13527611)",
+          "section": "Meniscal Tear Patterns & Management",
+          "quote_en": "Anteriorly dislocated bucket-handle tear resulting in a clinically \"locked knee\" with extension deficit. ... In acute cases with a locked knee, early surgery—ideally within the first few weeks—is advised to restore motion and prevent neuromuscular dysfunction.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Round 12 recovery for partial-support return (prior source lacked bucket-handle tear). Full-text Europe PMC XML (PMC13527611 / PMID 42670835) directly supports true locked knee with extension deficit caused by bucket-handle tear requiring early surgical assessment/referral. Staged in non_whitelist_evidence only; provenance_status and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42670835",
+          "locator": "PMC13527611 — Acta Orthop (2026), bucket-handle tear clinically locked knee with extension deficit & early surgical management"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.rf.endometriosis.legacy01.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.endometriosis.legacy01",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/40397032/",
+          "source_org": "PubMed / PMC (Non-Whitelist Practice Recommendations — European Society of Emergency Radiology / European Radiology)",
+          "page_title": "ESR Essentials: Gynaecological causes of acute pelvic pain in women: a primer for emergent evaluation—practice recommendations by the European Society of Emergency Radiology (PMC12559156)",
+          "section": "Complicated Endometriomas",
+          "quote_en": "Spontaneous rupture of an endometriotic cyst is rare and torsion rarely occurs because of adhesions, however, these should still be considered in patients with endometriosis.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Round 12 recovery replacing disease-definition quote. Full-text Europe PMC XML (PMC12559156 / PMID 40397032, ESR Essentials practice recommendations for acute pelvic pain) directly supports considering ruptured or torsed endometrioma while accurately noting both are rare due to adhesions. Staged in non_whitelist_evidence only; provenance_status and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "40397032",
+          "locator": "PMC12559156 — Eur Radiol (2025), ESR Essentials acute pelvic pain: spontaneous rupture & torsion of endometrioma"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.rf.carpal_tunnel.legacy03.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.carpal_tunnel.legacy03",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/40735493/",
+          "source_org": "PubMed / PMC (Non-Whitelist Clinical Review — J Hand Surg Glob Online)",
+          "page_title": "A Review of Perilunate Dislocations and Concomitant Acute Carpal Tunnel Syndrome: When Should the Carpal Tunnel be Released? (PMC12304676)",
+          "section": "Pathophysiology & Treatment Algorithm",
+          "quote_en": "Acute carpal tunnel syndrome secondary to a PLD may occur from direct compression of the median nerve by the displaced carpus itself or as a result of posttraumatic narrowing of the carpal tunnel from hematoma formation or tissue edema. ... Acute, traumatic PLDs often require urgent intervention in the form of early open reduction and surgical stabilization. ... perform a thorough physical examination and determine if there is numbness and tingling in the median nerve distribution.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Round 12 recovery replacing disease-definition quote. Full-text Europe PMC XML (PMC12304676 / PMID 40735493) directly supports acute posttraumatic swelling/edema and median-nerve numbness signaling acute carpal tunnel syndrome requiring urgent intervention (scope note: reviews perilunate dislocations as a major traumatic cause). Staged in non_whitelist_evidence only; provenance_status and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "40735493",
+          "locator": "PMC12304676 — J Hand Surg Glob Online (2025), traumatic edema/numbness -> acute carpal tunnel syndrome urgent intervention"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_batch2.r12_recovery.rf.secondary_dysmenorrhea.legacy04.non_whitelist_evidence",
+      "op": "fill",
+      "record_id": "rf.secondary_dysmenorrhea.legacy04",
+      "field": "non_whitelist_evidence",
+      "value": [
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/35350465/",
+          "source_org": "PubMed / PMC (Non-Whitelist Clinical Guideline — ESHRE / Human Reproduction Open)",
+          "page_title": "ESHRE guideline: endometriosis (PMC8951218)",
+          "section": "Diagnosis of Endometriosis",
+          "quote_en": "The GDG recommends that clinicians should consider the diagnosis of endometriosis in individuals presenting with the following cyclical and non-cyclical signs and symptoms: dysmenorrhoea, deep dyspareunia, dysuria, dyschezia, painful rectal bleeding or haematuria...",
+          "retrieved_at": "2026-12-24"
+        },
+        {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/43217344/",
+          "source_org": "PubMed / PMC (Non-Whitelist Systematic Review — Cureus)",
+          "page_title": "Surgery Versus Medical Treatment for Deep Infiltrating Endometriosis: A Systematic Review (PMC13886976)",
+          "section": "Abstract",
+          "quote_en": "Deep infiltrating endometriosis (DIE) is associated with chronic pelvic pain, dysmenorrhea, deep dyspareunia, bowel and urinary symptoms, infertility, and impaired quality of life.",
+          "retrieved_at": "2026-12-24"
+        }
+      ],
+      "reason": "Round 12 recovery replacing disease-definition quote. Paired full-text Europe PMC XML verification of ESHRE 2022 guideline (PMC8951218: cyclical deep dyspareunia, dysuria, dyschezia) and DIE systematic review (PMC13886976: deep dyspareunia + bowel and urinary symptoms specifically in deep infiltrating endometriosis). Staged in non_whitelist_evidence only; provenance_status and urgency unchanged.",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35350465",
+          "locator": "PMC8951218 — Hum Reprod Open (2022), ESHRE guideline: cyclical deep dyspareunia, dysuria, dyschezia"
+        },
+        {
+          "type": "pubmed",
+          "id": "43217344",
+          "locator": "PMC13886976 — Cureus (2026), DIE associated with deep dyspareunia, bowel and urinary symptoms"
         }
       ]
     }

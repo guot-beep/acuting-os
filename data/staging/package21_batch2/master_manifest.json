@@ -477,26 +477,22 @@
     }
   },
   "round12_recovery_20261224": {
-    "adopted_in_round12_not_resubmitted": "12 items (5 condition cards / 10 items + 2 rf.* items) adopted by Claude into data/staging/queue_lift_20261223/p21_returned_recovery.patch.json; superseded prior recovery files removed to prevent duplicate submission.",
-    "repaired_in_p21_r12_recovery_patch": {
-      "patch_file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
-      "items": 5,
-      "details": [
-        "cond.genitourinary_syndrome_menopause (EN+ZH): fixed PMID 35576939 journal to Rev Bras Ginecol Obstet (RBGO), restricted scope strictly to PMB during vaginal estrogen therapy, added PMC13781181 (PMID 43054967) for endometrial malignancy PMB warning, kept discharge/cervical/RF2/RF3 unverified",
-        "rf.uterine_fibroids.legacy03 (non_whitelist_evidence): replaced with PMC12895550 (PMID 41694185) supporting postmenopausal enlargement raising sarcoma suspicion while explicitly noting rapid growth is NOT equivalent to sarcoma (2.6% of 580 sarcomas)",
-        "cond.gestational_diabetes (EN+ZH): added PMC11733887 (PMID 39822589) supporting nausea/vomiting/polyuria preceding DKA in pregnancy; kept altered mental status, RF3 preeclampsia, and RF4 decreased fetal movement unverified"
-      ]
-    },
-    "remaining_gaps": {
-      "conditions_6_still_pending_society_cpg_fulltext": [
-        "cond.atrial_flutter",
-        "cond.anal_fistula",
-        "cond.vocal_cord_dysfunction",
-        "cond.melasma",
-        "cond.dyshidrotic_eczema",
-        "cond.excoriation_disorder"
-      ],
-      "rf_registry_28_honestly_held": "28 remaining non-superseded rf.* items (plus 3 already-sourced on main excluded) remain un-filled in non_whitelist_evidence to preserve unverified markers until full-claim society/gov CPGs are retrieved."
-    }
+    "patch_file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+    "total_items": 21,
+    "conditions_repaired": 8,
+    "condition_items_en_zh": 16,
+    "rf_items_repaired_non_whitelist": 5,
+    "round12_3_returns_repaired": [
+      "cond.genitourinary_syndrome_menopause (EN+ZH)",
+      "rf.uterine_fibroids.legacy03 (non_whitelist_evidence)"
+    ],
+    "claude_adopted_12_not_resubmitted": true,
+    "superseded_rf_not_resubmitted": [
+      "rf.male_infertility.legacy01",
+      "rf.ankle_sprain.legacy01",
+      "rf.ankle_sprain.legacy03"
+    ],
+    "remaining_rf_gaps_count": 24,
+    "remaining_rf_gaps_note": "24 rf.* entries remain evidence_incomplete (including partial-support items such as rf.frozen_shoulder.legacy02 where night pain was not directly tied to tumor/infection in PMC9730981). Not submitted to avoid prematurely clearing unverified warnings; provenance_status and urgency untouched."
   }
 }
