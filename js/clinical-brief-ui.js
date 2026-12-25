@@ -173,7 +173,7 @@
    * 認得樣板才換;認不得(她自己寫的旗標、藥卡原句)就照原文印,不猜。 */
   const CUE_TERMS = { "氣胸": "Pneumothorax", "氣胸史": "Pneumothorax history", "懷孕": "Pregnancy", "懷孕 / 備孕": "Pregnancy / TTC", "高血壓": "Hypertension", "抗凝血": "Anticoagulant",
     "抗凝血藥": "Anticoagulant drug", "心律調節器": "Pacemaker", "癲癇": "Seizure", "出血傾向": "Bleeding disorder", "糖尿病": "Diabetes", "癌症": "Cancer", "紅旗": "Red flag",
-    "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)",
+    "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)", "用藥帳(藥名比對,沒有藥卡旗標,請核對)": "Medication list (matched by name, no drug card flag; please verify)",
     "病名": "case title", "主訴": "chief complaint", "既往史": "past history", "現病史": "history of present illness", "用藥": "medication text", "婦科史": "menstrual and obstetric history", "西醫診斷": "biomedical diagnosis",
     "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
     "成效指標": "outcome measures", "不良事件": "adverse events", "方藥": "herbs", "用穴": "points", "西醫檢查": "biomedical exam", "S/O 與症狀卡": "S/O and symptom cards",
@@ -181,10 +181,11 @@
   // 規則自己的標籤要一字不差才換(js/preshift.js KEYWORD_RULES);「懷孕 LMP unknown」這種她寫的內容不能被切掉前半。
   const CUE_LABELS = { "氣胸 Pneumothorax": "Pneumothorax", "懷孕 / 備孕 Pregnancy / TTC": "Pregnancy / TTC", "高血壓 Hypertension": "Hypertension", "抗凝血 / 抗血小板 Anticoagulant": "Anticoagulant",
     "心律調節器 Pacemaker": "Pacemaker", "癲癇 Seizure": "Seizure", "出血傾向 Bleeding disorder": "Bleeding disorder", "糖尿病 Diabetes": "Diabetes", "癌症 Cancer / 化療": "Cancer / chemotherapy", "紅旗 Red flag": "Red flag" };
+  const CUE_TAILS = { "(可能是家人的)": " (may be a family member)", "(可能是過敏,不是在用)": " (may be an allergy, not current use)" };
   function cueTerm(value) {
-    const raw = text(value).trim(), family = raw.endsWith("(可能是家人的)"), t = family ? raw.slice(0, -"(可能是家人的)".length) : raw;
+    const raw = text(value).trim(), tail = Object.keys(CUE_TAILS).find((x) => raw.endsWith(x)) || "", t = tail ? raw.slice(0, -tail.length) : raw;
     const en = CUE_TERMS[t] || CUE_LABELS[t] || null;
-    return en && family ? en + " (may be a family member)" : en;
+    return en && tail ? en + CUE_TAILS[tail] : en;
   }
   // 「為什麼沒有比對」的英文;鍵 = js/interaction-check.js 的 WHY(validate-interaction-check.js 守著兩邊一致)
   const GAP_WHY_EN = { "知識庫沒有這張卡": "no card in the library", "沒有連到知識庫卡片": "not linked to a card", "連到舊版藥物資料": "linked to an old drug record", "用藥狀態不明": "status unknown",
@@ -198,7 +199,7 @@
   const CARD_LANG = (quote) => /[\u4e00-\u9fff]/.test(quote) ? " (card text in Chinese)" : "";
   const CUE_RULES = [
     [/^確認:(.+?)\(病歷寫的可能是「沒有」:「([\s\S]*)」\)$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)} (the record may say "no": "${b}")`],
-    [/^確認:(.+?\(可能是家人的\)):「([\s\S]*)」$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)}: "${b}"`],
+    [/^確認:(.+?\((?:可能是家人的|可能是過敏,不是在用)\)):「([\s\S]*)」$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)}: "${b}"`],
     [/^確認:(.+)$/, (a) => cueTerm(a) && `Confirm: ${cueTerm(a)}`],
     [/^上次扎過 (.+?),病人有(.+?) —— 穴位卡:([\s\S]+)$/, (a, b, c) => cueTerm(b) && `Needled last time: ${a.replace(/、/g, ", ")}. On record: ${cueTerm(b)}. Point card: ${c.replace(/;/g, "; ")}${CARD_LANG(c)}`],
     [/^(.+?):病人有(.+?),穴位卡寫「([\s\S]*)」$/, (a, b, c) => cueTerm(b) && `${a}: on record, ${cueTerm(b)}. Point card: 「${c}」${CARD_LANG(c)}`],

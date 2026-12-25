@@ -241,9 +241,12 @@ jobs:
       - name: SQLite clinical service + browser adapter
         run: node scripts/test-clinical-sqlite-service.js
       # 沒有通行證的裝置(2026-12-23 修 bug):輸入框原本關不掉,把公開的知識庫也蓋住(違反 D33 附記)。
-      # 按鈕與 Esc 關得掉、關掉後病例仍唯讀(零寫入)、徽章與橫條能再叫出來;第一次設定框同一套;負控 11 條。
+      # 按鈕與 Esc 關得掉、關掉後病例仍唯讀(零寫入)、徽章與橫條能再叫出來;第一次設定框同一套;每一條都有負控。
       - name: passphrase prompt can be dismissed, cases stay read-only, prompt can be reopened
         run: node scripts/test-passphrase-prompt-dismiss.js
+      # 病例讀不到時,首頁題數、學習佇列、搜尋、知識卡、筆記匯出不准寫成「沒有」;真的是空的照舊說沒有(2026-12-24)。
+      - name: unreadable cases are never shown as empty (home, learning queue, search, cards, notes)
+        run: node scripts/test-locked-cases-not-empty.js
 
       # D33 D1 積木(純 Node 可測,不需 Cloudflare 帳號):
       - name: Access JWT verification (RS256 only, JWKS rotation, alg-confusion negatives)
@@ -912,6 +915,10 @@ jobs:
 
       - name: AVS checkout engine E2E (incl. Codex NO-GO probes)
         run: node scripts/test-avs-checkout.js
+
+      # C8 Rev 2(SOL 2026-12-23):命令列與網站印同一份、結帳畫面的安全確認、舊定稿重印不變。全部虛構資料。
+      - name: C8 safety integration (CLI = website, SOL rulings on screen, finalized reprints unchanged)
+        run: node scripts/test-c8-rc-integration.js
 
       # P1 pre-visit transport(2026-08-12,SOL/Codex transport audit HIGH-1/
       # HIGH-2/MED-1 修復後納入 blocking):payload shape + §7 必要欄位 +
