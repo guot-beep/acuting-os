@@ -92,6 +92,10 @@
         ],
         "warnings_en": [
           "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#PRECAUTIONS",
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#ADVERSE_REACTIONS"
         ]
       },
       "review_status": "draft",
@@ -105,7 +109,13 @@
       ],
       "medlineplus_title": "Furosemide",
       "medlineplus_verified_on": "2026-08-09",
-      "medlineplus_scope": "ingredient_broad"
+      "medlineplus_scope": "ingredient_broad",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects",
+        "orthostatic_hypotension",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.hydrochlorothiazide",
@@ -170,6 +180,10 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.hydrochlorothiazide",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/31a3d1cb-0f52-4818-965d-7584374bb23e.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#PRECAUTIONS",
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#ADVERSE_REACTIONS"
         ]
       },
       "gap_note_zh": "課件在禁忌/黑框/交互作用/孕期四類為 0。禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入 —— 原 setid b7c9e05f… 的 SPL XML 端點回應 404,已換為同一藥廠 (REMEDYREPACK) 的現行標籤,見 dailymed_api_responses.json 的 supersedes_setid。該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -226,7 +240,13 @@
       "physiologic_effect_en": "Increased excretion of sodium and chloride in approximately equivalent amounts, with natriuresis sometimes accompanied by some loss of potassium and bicarbonate; after oral use diuresis begins within 2 hours, peaks at about 4 hours and lasts about 6 to 12 hours. The label states that the mechanism of the antihypertensive effect of thiazides is unknown and that hydrochlorothiazide does not usually affect normal blood pressure.",
       "physiologic_effect_zh": "使鈉與氯以大致相等的量排出,利鈉的同時可能伴隨部分鉀與碳酸氫根流失;口服後 2 小時內開始利尿,約 4 小時達高峰,持續約 6 至 12 小時。標籤載明 thiazide 類降血壓的作用機轉未明,且本藥通常不影響正常血壓。",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 31a3d1cb-0f52-4818-965d-7584374bb23e)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 31a3d1cb-0f52-4818-965d-7584374bb23e), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 31a3d1cb-0f52-4818-965d-7584374bb23e), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects",
+        "orthostatic_hypotension",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.spironolactone",
@@ -280,6 +300,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.spironolactone",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b119ed8a-289a-46c5-9778-6b07e4c061c4.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:b119ed8a-289a-46c5-9778-6b07e4c061c4#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "gap_note_zh": "本藥在 W5-diuretics 課件出現 0 次,考試層內容全部來自 Pharmacology Summary。適應症、禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入;該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -340,7 +363,12 @@
       "physiologic_effect_en": "Increased excretion of sodium and water while potassium is retained; acts as both a diuretic and an antihypertensive by competing with aldosterone for receptor sites",
       "physiologic_effect_zh": "增加鈉與水的排出,同時保留鉀;藉由與醛固酮競爭受體結合位,兼具利尿與降血壓作用",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid b119ed8a-289a-46c5-9778-6b07e4c061c4)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b119ed8a-289a-46c5-9778-6b07e4c061c4), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b119ed8a-289a-46c5-9778-6b07e4c061c4), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.acetazolamide",
@@ -411,6 +439,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.acetazolamide",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/268db224-d5db-457c-86bc-972c9fe07917.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:268db224-d5db-457c-86bc-972c9fe07917#PRECAUTIONS"
         ]
       },
       "adverse_effect_note_zh": "課件標明這些副作用見於慢性使用。",
@@ -450,7 +481,13 @@
       "physiologic_effect_en": "Renal loss of bicarbonate, which carries out sodium, water and potassium, alkalinizing the urine and promoting diuresis; in the eye, decreased aqueous humor secretion lowers intraocular pressure; in the central nervous system, inhibition appears to retard abnormal paroxysmal excessive neuronal discharge",
       "physiologic_effect_zh": "腎臟排出碳酸氫根,連帶帶走鈉、水與鉀,使尿液鹼化並促進利尿;在眼部則減少房水分泌而降低眼壓;在中樞神經系統則似可抑制神經元異常陣發性過度放電",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 268db224-d5db-457c-86bc-972c9fe07917)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 268db224-d5db-457c-86bc-972c9fe07917), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 268db224-d5db-457c-86bc-972c9fe07917), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "sedation_dizziness",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.mannitol",
@@ -631,8 +668,8 @@
         "大範圍區域阻斷或腰椎阻斷麻醉",
         "惡性高血壓"
       ],
-      "pregnancy_lactation_en": "Contraindicated in pregnancy (teratogenic; causes fetal warfarin syndrome, nasal hypoplasia, and CNS anomalies).",
-      "monitoring_requirements_en": "Routine INR monitoring required; target therapeutic range usually 2.0-3.0 (2.5-3.5 for mechanical prosthetic valves).",
+      "pregnancy_lactation_en": "Warfarin is contraindicated during pregnancy except in women with mechanical heart valves at high risk of thromboembolism when specialist assessment determines that benefits may outweigh risks. Warfarin embryopathy may include nasal hypoplasia, stippled epiphyses, and impaired fetal growth. Central nervous system and ocular abnormalities, fetal hemorrhage, pregnancy loss, and fetal death have also been reported. If pregnancy occurs, contact the treating specialist promptly; do not independently discontinue or modify anticoagulation.",
+      "monitoring_requirements_en": "Regular INR monitoring is required. For many indications, the therapeutic INR range is 2.0–3.0. For mechanical prosthetic valves, targets depend on valve type, position, and patient-specific thromboembolic risk. The cited label recommends a target INR of 2.5 (range 2.0–3.0) for bileaflet mechanical valves or Medtronic Hall tilting-disc valves in the aortic position in patients with sinus rhythm and no left atrial enlargement. A target INR of 3.0 (range 2.5–3.5) is listed for tilting-disc or bileaflet valves in the mitral position and for caged-ball or caged-disc valves. Individual targets should follow current valve-specific clinical guidelines.",
       "integrative_clinical_flags": [
         "bleeding_risk",
         "procedural_safety"
@@ -1011,7 +1048,16 @@
         "Heparin-induced thrombocytopenia (HIT/HITT): do not initiate warfarin as initial therapy during acute HIT; wait until platelet count recovers while bridged with a non-heparin anticoagulant to avoid limb gangrene.",
         "Genetic variation (CYP2C9, VKORC1) and dietary vitamin K fluctuations markedly alter dose response; age >=65 years and INR >4.0 substantially increase major bleeding risk."
       ],
-      "monitoring_note_zh": "所有用藥病人皆須常規監測 INR（一般目標 2.0–3.0；機械心臟瓣膜 2.5–3.5）：起始期每日測至穩定，之後每 1–4 週追蹤；調整劑量、加減併用藥物／中草藥或飲食維生素 K 變動時須加密測 INR，並同步注意出血徵象與血紅素／腎功能。"
+      "monitoring_note_zh": "起始期每日測 INR 至穩定，之後每 1–4 週追蹤；調整劑量、加減併用藥物／中草藥或飲食維生素 K 變動時須加密測 INR，並同步注意出血徵象與血紅素／腎功能。INR 目標值見「監測需求」。",
+      "pregnancy_lactation_zh": "華法林於妊娠期間禁忌使用，但具有高血栓栓塞風險的機械心臟瓣膜孕婦，經專科醫師評估治療利益可能大於風險者除外。華法林胚胎病變可能包括鼻部發育不全、點狀骨骺及胎兒生長遲滯。另有中樞神經系統異常、眼部異常、胎兒出血、流產及胎兒死亡的報告。發現懷孕應立即聯絡治療專科醫師，不可自行停止或調整抗凝治療。",
+      "serious_adverse_effects_zh": [
+        "致命性出血",
+        "華法林誘發性皮膚壞死",
+        "紫趾症候群",
+        "重大顱內出血或消化道出血"
+      ],
+      "monitoring_requirements_zh": "必須定期監測 INR；多數適應症的治療目標區間為 2.0–3.0。機械人工心瓣膜患者的目標值須依瓣膜種類、位置及個人血栓栓塞風險決定。依所引仿單，竇性心律且無左心房擴大的患者，若使用主動脈瓣位置的雙葉機械瓣膜或 Medtronic Hall 傾斜碟瓣，目標 INR 為 2.5（範圍 2.0–3.0）。二尖瓣位置的傾斜碟瓣或雙葉機械瓣膜，以及籠球瓣或籠碟瓣，目標 INR 為 3.0（範圍 2.5–3.5）。個別患者的目標值應依現行瓣膜專屬臨床指引決定。",
+      "monitoring_note_en": "Check INR daily after starting until stable, then every 1–4 weeks. Recheck more often after dose changes, when other medicines or Chinese herbs are added or stopped, or when dietary vitamin K intake changes. Also watch for signs of bleeding and follow hemoglobin and renal function. For INR targets, see Monitoring requirements."
     },
     {
       "id": "drug.clopidogrel",
@@ -1252,20 +1298,22 @@
       ],
       "warnings_zh": [
         "CYP2C19 低代謝者療效顯著下降（黑框警語）：clopidogrel 為前驅藥，須經 CYP2C19 活化；避免併用強／中效 CYP2C19 抑制劑（如 omeprazole、esomeprazole），並考慮其他 P2Y12 抑制劑。",
-        "一般出血風險：不可逆抑制血小板功能持續整個血小板壽命（7–10 天）；擇期手術若不希望持續抗血小板作用，通常須於術前停藥 5 天，並儘早於止血穩定後恢復。",
+        "一般出血風險：不可逆抑制血小板功能持續整個血小板壽命（7–10 天）。重大出血風險手術若必須暫停用藥，由處方醫療團隊在可行情況下於術前停藥 5 天，並於止血後儘早恢復。患者不得自行停藥。",
         "提前停用風險：任意停藥（特別是冠狀動脈支架置入後）顯著升高心血管栓塞與支架血栓風險；須儘量縮短必要停藥時間。",
         "血栓性血小板減少性紫斑症（TTP）：罕見但可致命，可於用藥 2 週內即發作，表現為血小板減少、微血管病性溶血性貧血、神經症狀、腎功能惡化與發燒，須緊急血漿置換。",
         "Thienopyridine 類交叉過敏（如對 prasugrel 或 ticlopidine 曾有過敏／皮疹／血管性水腫／血液異常者須審慎評估）。"
       ],
       "warnings_en": [
         "Diminished antiplatelet effect in CYP2C19 poor metabolizers (boxed warning): clopidogrel is a prodrug requiring CYP2C19 activation; avoid concomitant omeprazole or esomeprazole and consider an alternative P2Y12 inhibitor.",
-        "General risk of bleeding: platelet inhibition is irreversible for the lifespan of the platelet (7-10 days); interrupt therapy 5 days prior to elective surgery when an antiplatelet effect is not desired, and resume as soon as hemostasis is achieved.",
+        "General risk of bleeding: platelet inhibition is irreversible for the lifespan of the platelet (7–10 days). If interruption is necessary for surgery with major bleeding risk, the prescribing team should interrupt therapy 5 days before surgery when feasible and resume as soon as hemostasis is achieved. Patients must not stop treatment on their own.",
         "Premature discontinuation: increases risk of cardiovascular events and stent thrombosis; minimize lapses in therapy.",
         "Thrombotic thrombocytopenic purpura (TTP): rare, potentially fatal, may occur within 2 weeks of initiation (thrombocytopenia, microangiopathic hemolytic anemia, neurologic findings, renal dysfunction, fever); requires urgent plasmapheresis.",
         "Cross-reactivity among thienopyridines: hypersensitivity (rash, angioedema, hematologic reactions) has been reported in patients with prior hypersensitivity to prasugrel or ticlopidine."
       ],
-      "monitoring_requirements_en": "No routine coagulation or platelet-function testing required (not INR). Consider CYP2C19 genetic testing when poor metabolizer status is suspected; monitor for signs of bleeding and TTP (bruising, petechiae, fever, neurologic changes), and plan a 5-day preoperative hold before elective surgery when appropriate.",
-      "monitoring_note_zh": "無常規凝血監測（非 INR）。懷疑 CYP2C19 低代謝時可考慮基因檢測；追蹤出血與 TTP 警訊（瘀斑、發燒、神經學變化），並於擇期手術前規劃 5 天停藥評估。"
+      "monitoring_requirements_en": "Monitor for bleeding and thrombotic thrombocytopenic purpura (TTP). Possible signs of TTP include purplish spots on the skin or in the mouth, neurologic changes, and fever; suspected TTP requires urgent hospital evaluation and treatment. CYP2C19 genetic testing may help identify poor metabolizers. If interruption is necessary for surgery with major bleeding risk, the prescribing team should plan a five-day interruption when feasible and resume treatment promptly after hemostasis. Patients must not discontinue treatment independently.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。手術前是否停藥由處方醫療團隊決定，條件見「監測需求」。",
+      "monitoring_requirements_zh": "監測出血及血栓性血小板減少性紫斑症（TTP）。TTP 的可能徵象包括皮膚或口腔出現紫色斑點、神經學變化及發燒；疑似 TTP 須立即至醫院接受評估及治療。CYP2C19 基因檢測可協助辨識低代謝者。重大出血風險手術若必須暫停用藥，應由處方醫療團隊在可行情況下規劃術前五天停藥，並於止血後儘速恢復治療。患者不得自行停藥。",
+      "monitoring_note_en": "No routine coagulation monitoring (INR is not used). The prescribing team decides whether to interrupt treatment before surgery; for the conditions, see Monitoring requirements."
     },
     {
       "id": "drug.apixaban",
@@ -1337,7 +1385,7 @@
         ]
       },
       "acupuncture_note_zh": "黑框第二段講的是**神經軸麻醉與脊椎穿刺**,不是針灸。標籤沒有針對針刺給任何門檻,不要把這一條讀成「不能針」,也不要縮成「比較會出血」—— 它指名的後果是長期或永久癱瘓。臨床上可用的判斷是:督脈與夾脊等近脊椎深刺要特別謹慎,並確認最近一次服藥時間。DOAC 沒有 INR 可查,這是它與 warfarin 最大的差別。",
-      "monitoring_note_zh": "無常規凝血指標監測（不同於 warfarin，不可用 INR 評估藥效）。應追蹤腎功能（血清肌酸酐／CrCl）、年齡（≥80 歲）與體重（≤60 kg）以判斷非瓣膜性心房顫動是否須減量至 2.5 mg BID（三項達兩項），並觀察血紅素與出血徵象及末次服藥時間。",
+      "monitoring_note_zh": "定期追蹤血紅素；評估出血、疑似過量或規劃手術及侵入性處置時，應確認並記錄末次服藥時間。非瓣膜性心房顫動的減量條件見「監測需求」。",
       "rxnorm_rxcui": "1364430",
       "indications_en": [
         "Reduction of risk of stroke and systemic embolism in nonvalvular atrial fibrillation",
@@ -1429,9 +1477,13 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR does NOT reflect apixaban anticoagulation). Assess renal function (serum creatinine/CrCl), age (>=80 years), and body weight (<=60 kg) for nonvalvular AF dose reduction (2.5 mg BID if >=2 of 3 criteria met), plus periodic hemoglobin/hematocrit and clinical bleeding signs.",
+      "monitoring_requirements_en": "Routine coagulation testing is not required; INR is unsuitable for assessing apixaban's anticoagulant effect. For adult nonvalvular atrial fibrillation, the 2.5 mg twice-daily regimen applies when at least two criteria are met: age ≥80 years, body weight ≤60 kg, or serum creatinine ≥1.5 mg/dL. Assess renal function and promptly investigate signs of bleeding.",
       "renal_considerations_en": "In nonvalvular AF, reduce dose to 2.5 mg BID if >=2 of: serum creatinine >=1.5 mg/dL, age >=80 years, body weight <=60 kg. Clinical efficacy/safety data in ESRD on hemodialysis are limited; monitor closely for bleeding.",
-      "hepatic_considerations_en": "No dose adjustment required in mild hepatic impairment (Child-Pugh A); limited data in moderate (Child-Pugh B); NOT recommended in severe hepatic impairment (Child-Pugh C)."
+      "hepatic_considerations_en": "No dose adjustment is required in Child-Pugh A. In Child-Pugh B, dosing recommendations cannot be established because of limited clinical experience and possible coagulation abnormalities. Use is not recommended in Child-Pugh C.",
+      "monitoring_requirements_zh": "不需常規凝血功能檢測；INR 不適合評估阿哌沙班的抗凝效果。成人非瓣膜性心房顫動患者符合年齡 ≥80 歲、體重 ≤60 kg、血清肌酸酐 ≥1.5 mg/dL 三項中至少兩項時，採每日兩次、每次 2.5 mg 的劑量。應評估腎功能並及時調查出血徵象。",
+      "renal_considerations_zh": "非瓣膜性心房顫動若符合「血清肌酐 >=1.5 mg/dL、年齡 >=80 歲、體重 <=60 kg」其中至少兩項，應減量為 2.5 mg 每日兩次；血液透析末期腎病之臨床療效與安全性資料有限，須嚴密監測出血。",
+      "hepatic_considerations_zh": "Child-Pugh A 級無須調整劑量；B 級因臨床經驗有限及可能存在凝血異常，無法提供劑量建議；C 級不建議使用。",
+      "monitoring_note_en": "Check hemoglobin periodically. When assessing bleeding or suspected overdose, or when planning surgery or an invasive procedure, confirm and record the time of the last dose. For dose-reduction criteria in nonvalvular atrial fibrillation, see Monitoring requirements."
     },
     {
       "id": "drug.rivaroxaban",
@@ -1493,13 +1545,19 @@
           "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#WARNINGS_AND_PRECAUTIONS"
         ],
         "monitoring_requirements_en": [
-          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DOSAGE_AND_ADMINISTRATION"
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DOSAGE_AND_ADMINISTRATION",
+          "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610 (XARELTO, full strengths; second label — supports taking the 15 mg and 20 mg tablets with food)"
         ],
         "renal_considerations_en": [
-          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#USE_IN_SPECIFIC_POPULATIONS"
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#USE_IN_SPECIFIC_POPULATIONS",
+          "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#DRUG_INTERACTIONS",
+          "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610 (XARELTO label §2.1, §5.4, §7.2, §8.6; second label — this card's own label covers only the 2.5 mg CAD/PAD tablet)"
         ],
         "hepatic_considerations_en": [
           "dailymed:481b7802-5093-43e7-bbd9-1532197eb6e6#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "pharmacokinetics": [
+          "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610 (XARELTO label §12.3)"
         ]
       },
       "acupuncture_note_zh": "黑框第二段講的是**神經軸麻醉與脊椎穿刺**,不是針灸。標籤沒有針對針刺給任何門檻,不要把這一條讀成「不能針」,也不要縮成「比較會出血」—— 它指名的後果是長期或永久癱瘓。臨床上可用的判斷是:督脈與夾脊等近脊椎深刺要特別謹慎,並確認最近一次服藥時間。DOAC 沒有 INR 可查,這是它與 warfarin 最大的差別。",
@@ -1593,8 +1651,15 @@
         }
       ],
       "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR does NOT measure rivaroxaban effect). Assess renal function (CrCl) before initiation and periodically during therapy, screen hepatic function (avoid Child-Pugh B/C), verify 15 mg/20 mg doses are taken with food, and monitor hemoglobin/bleeding signs.",
-      "renal_considerations_en": "Renally cleared (~36% unchanged). Nonvalvular AF: reduce to 15 mg daily with evening meal if CrCl <=50 mL/min. VTE treatment/prophylaxis: avoid use if CrCl <30 mL/min (per indication thresholds in label).",
-      "hepatic_considerations_en": "Avoid in moderate (Child-Pugh B) and severe (Child-Pugh C) hepatic impairment or any hepatic disease with coagulopathy."
+      "renal_considerations_en": "Adult XARELTO dosing is indication-specific. For nonvalvular atrial fibrillation, administer 20 mg once daily with the evening meal when CrCl is above 50 mL/min, or 15 mg once daily with the evening meal when CrCl is 50 mL/min or below. Clinical outcome data are lacking in patients with end-stage renal disease on dialysis. For adult DVT/PE treatment, recurrence prevention, and labeled VTE prophylaxis indications, closely monitor for bleeding when CrCl is 15–29 mL/min; avoid use below 15 mL/min, including patients on dialysis. Reassess renal function periodically. In patients with CrCl 15 to below 80 mL/min, avoid combined P-gp and moderate CYP3A inhibitors unless the anticipated benefit justifies the risk.",
+      "hepatic_considerations_en": "Avoid in moderate (Child-Pugh B) and severe (Child-Pugh C) hepatic impairment or any hepatic disease with coagulopathy.",
+      "renal_considerations_zh": "成人 XARELTO 劑量依適應症而異。非瓣膜性心房顫動患者，CrCl 大於 50 mL/min 時每日一次 20 mg，CrCl 小於或等於 50 mL/min 時每日一次 15 mg，均隨晚餐服用。末期腎病透析患者缺乏臨床療效及安全性結果資料。成人深層靜脈血栓、肺栓塞治療、預防復發及核准的 VTE 預防適應症，CrCl 15–29 mL/min 時應密切監測出血；低於 15 mL/min 者，包括透析患者，應避免使用。定期重新評估腎功能。CrCl 15 至低於 80 mL/min 時，應避免併用同時抑制 P-gp 與中度抑制 CYP3A 的藥物，除非預期利益大於風險。",
+      "pharmacokinetics": {
+        "elimination_en": "In a Phase 1 study, approximately 36% of the administered rivaroxaban dose was recovered unchanged in urine.",
+        "elimination_zh": "第一階段臨床研究顯示，約 36% 的利伐沙班給藥劑量以原型藥物經尿液排出。"
+      },
+      "monitoring_requirements_zh": "不需常規凝血功能監測（與華法林不同，INR 不可用於衡量利伐沙班抗凝效果）。給藥前與治療期間須定期評估腎功能（CrCl）、篩檢肝功能（避開 Child-Pugh B／C 級）、確認 15 mg 與 20 mg 劑量皆隨餐服用，並追蹤血紅素與出血徵象。",
+      "hepatic_considerations_zh": "中度（Child-Pugh B）及重度（Child-Pugh C）肝功能不全，或任何合併凝血病變之肝病患者均應避免使用。"
     },
     {
       "id": "drug.dabigatran",
@@ -1674,7 +1739,7 @@
       "exam_trap_zh": "⚠️ 機械性人工心臟瓣膜:達比加群是禁忌,華法林是適應症 —— 方向完全相反。這是 DOAC 不能一律取代 warfarin 的具體例子。",
       "exam_trap_en": "Mechanical prosthetic heart valve: contraindicated for dabigatran, but an indication for warfarin. DOACs do not simply replace warfarin.",
       "acupuncture_note_zh": "黑框第二段指的是神經軸麻醉與脊椎穿刺,不是針灸。無常規凝血監測指標。",
-      "monitoring_note_zh": "無常規凝血指標監測（不同於 warfarin，INR 不靈敏且不可用於調劑量）。用藥前與臨床腎功能可能下降時須追蹤 CrCl，確認整顆吞服不拆開膠囊，並觀察出血與血紅素變化。",
+      "monitoring_note_zh": "觀察血紅素變化；膠囊整顆吞服，不可拆開。腎功能須定期評估，頻率見「監測需求」。",
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a610024.html",
       "medlineplus_url_kind": "verified_exact",
       "medlineplus_title": "Dabigatran",
@@ -1772,8 +1837,11 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "No routine coagulation monitoring (unlike warfarin, INR is insensitive and NOT used to guide dosing; aPTT/ECT/dTT are qualitative/specialized only). Assess renal function (CrCl) before initiation and periodically when clinical decline is suspected; verify capsules are swallowed whole and monitor for bleeding.",
-      "renal_considerations_en": "Predominantly renally eliminated (~80%). NVAF: 150 mg BID if CrCl >30 mL/min; 75 mg BID if CrCl 15-30 mL/min; dosing cannot be recommended if CrCl <15 mL/min or on dialysis. VTE indications: avoid if CrCl <=30 mL/min."
+      "monitoring_requirements_en": "Routine measurement of anticoagulant activity is generally unnecessary in adults. When assessment is clinically required, use aPTT or ECT rather than INR. Assess renal function before treatment and periodically thereafter, more frequently when renal deterioration is possible. Acute renal failure requires discontinuation and consideration of alternative anticoagulation. Swallow capsules whole and monitor for bleeding.",
+      "renal_considerations_en": "For adult nonvalvular atrial fibrillation, the usual dose is 150 mg twice daily for CrCl above 30 mL/min and 75 mg twice daily for CrCl 15–30 mL/min. No dosing recommendation is available for CrCl below 15 mL/min or dialysis. For DVT/PE treatment, recurrence prevention, and prophylaxis following hip replacement, dosing recommendations cannot be provided for CrCl 30 mL/min or below or dialysis. Renal impairment and concomitant P-gp inhibition can increase dabigatran exposure; apply the indication-specific interaction restrictions and dose modifications before prescribing.",
+      "renal_considerations_zh": "成人非瓣膜性心房顫動患者，CrCl 大於 30 mL/min 時通常為每日兩次 150 mg；CrCl 15–30 mL/min 時為每日兩次 75 mg。CrCl 低於 15 mL/min 或透析患者，無可提供的建議劑量。深層靜脈血栓、肺栓塞治療、預防復發及髖關節置換術後預防血栓，CrCl 小於或等於 30 mL/min 或透析患者，無可提供的建議劑量。腎功能不全合併 P-gp 抑制作用可能增加達比加群暴露量，處方前須依各適應症核對交互作用限制及劑量調整規定。",
+      "monitoring_requirements_zh": "成人通常不需常規測量抗凝活性；臨床需要時使用 aPTT 或 ECT，而非 INR。治療前及治療期間應定期評估腎功能，可能發生腎功能下降時增加監測頻率。發生急性腎衰竭時須停藥並考慮替代抗凝治療。膠囊須整粒吞服，並監測出血。",
+      "monitoring_note_en": "Watch for changes in hemoglobin. Swallow capsules whole; do not open them. Assess renal function periodically; for frequency, see Monitoring requirements."
     },
     {
       "id": "drug.ticagrelor",
@@ -1885,14 +1953,14 @@
       ],
       "rxnorm_rxcui": "1116632",
       "warnings_zh": [
-        "重大與致命出血（黑框警語）及阿斯匹靈劑量限制：併用 aspirin 維持劑量超過 100 mg/day 會降低 ticagrelor 療效，維持劑量應控制於 75–100 mg/day；擇期手術前通常停藥 5 天。",
+        "重大或可能致命的出血屬黑框警語。併用阿斯匹靈時，建議每日維持劑量為 75–100 mg；較高的維持劑量可能降低替格瑞洛療效。部分經皮冠狀動脈介入治療（PCI）後的患者，可依血栓與出血風險考慮替格瑞洛單藥治療。過早停藥會增加心血管事件風險。重大出血風險手術若須暫停用藥，由處方醫療團隊在可行情況下於術前停藥 5 天，並於止血後儘速恢復。患者不得自行停藥。",
         "呼吸困難（dyspnea）：發生率約 14%，多為輕至中度且常自行緩解，但若持續加重或影響耐受度須評估心肺病因並考慮換藥。",
         "緩脈性心律不整（bradyarrhythmias）：可能引起心室暫停或房室傳導阻滯，原有病竇症候群或二／三度房室傳導阻滯而無節律器者須慎用。",
         "重度肝功能不全（Child-Pugh C）應避免使用：ticagrelor 經肝臟代謝，重度肝損會升高血中暴露量並加重凝血合成不足之出血風險。",
         "提前停用風險：任意停藥會升高心肌梗塞、中風及支架血栓風險；亦可能引起無症狀血清肌酸酐或尿酸輕度升高（痛風風險者須留意）。"
       ],
       "warnings_en": [
-        "Significant/fatal bleeding and aspirin maintenance dose limit (boxed warning): aspirin maintenance doses >100 mg/day reduce ticagrelor effectiveness — keep concomitant aspirin at 75-100 mg/day; interrupt 5 days before elective surgery when possible.",
+        "Significant or potentially fatal bleeding is a boxed warning. When aspirin is coadministered, the recommended daily maintenance dose is 75–100 mg; higher maintenance doses may reduce ticagrelor effectiveness. In selected patients following PCI, ticagrelor monotherapy may be considered according to thrombotic and bleeding risks. Premature discontinuation increases cardiovascular risk. If interruption is necessary for surgery with major bleeding risk, the prescribing team should interrupt treatment 5 days before surgery when feasible and restart promptly after hemostasis. Patients must not discontinue treatment independently.",
         "Dyspnea: reported in ~14% of patients, typically mild-to-moderate and self-limiting; evaluate underlying cardiopulmonary causes if severe or persistent.",
         "Bradyarrhythmias: ventricular pauses and AV block can occur; use with caution in patients with sick sinus syndrome or 2nd/3rd-degree AV block without a pacemaker.",
         "Severe hepatic impairment: avoid use due to increased ticagrelor exposure and reduced coagulation factor synthesis.",
@@ -1951,18 +2019,21 @@
           "with": "drug.aspirin",
           "with_label_en": "Aspirin (>100 mg/day maintenance)",
           "with_label_zh": "阿斯匹靈（維持劑量 >100 mg/day）",
-          "effect_en": "Maintenance aspirin doses >100 mg/day reduce ticagrelor clinical effectiveness (boxed warning).",
-          "effect_zh": "阿斯匹靈維持劑量 >100 mg/day 會降低 ticagrelor 臨床療效（黑框警語）。",
+          "effect_en": "When coadministered with aspirin, the recommended aspirin maintenance dose is 75–100 mg daily. Maintenance doses above 100 mg/day may reduce the clinical effectiveness of ticagrelor and should be avoided.",
+          "effect_zh": "與阿斯匹靈併用時，建議阿斯匹靈每日維持劑量為 75–100 mg；超過 100 mg/day 可能降低 ticagrelor 的臨床療效，應避免使用。",
           "evidence": "documented_clinical",
           "label_recommendation_en": "Keep aspirin <=100 mg/day",
           "sources": [
-            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#BOXED_WARNING"
+            "dailymed:557351f1-47b7-216d-e063-6394a90afb51#DOSAGE_AND_ADMINISTRATION"
           ]
         }
       ],
-      "monitoring_requirements_en": "No routine coagulation monitoring (not INR). Verify concomitant aspirin maintenance dose stays at 75-100 mg/day, monitor for bleeding, dyspnea, and bradyarrhythmias, monitor digoxin levels if coadministered, and hold 5 days before elective surgery when possible.",
-      "monitoring_note_zh": "無常規凝血監測（非 INR）。務必核對併用 aspirin 維持劑量不超過 75–100 mg/day；追蹤出血、呼吸困難與緩脈症狀；併用 digoxin 時監測其血中濃度；擇期手術前規劃停藥 5 天。",
-      "hepatic_considerations_en": "Avoid use in severe hepatic impairment (Child-Pugh C); no dose adjustment for mild impairment."
+      "monitoring_requirements_en": "Monitor bleeding, dyspnea, and bradyarrhythmias. When aspirin is coadministered, verify the recommended maintenance dose of 75–100 mg daily. Monitor digoxin levels when ticagrelor is initiated or changed. When interruption is necessary for surgery with major bleeding risk, allow five days before surgery when feasible. Any perioperative interruption must be directed by the prescribing team; restart promptly after hemostasis.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。手術前是否停藥由處方醫療團隊決定，條件見「監測需求」。",
+      "hepatic_considerations_en": "Avoid use in severe hepatic impairment (likely increased exposure and bleeding risk; not studied). Experience is limited in moderate hepatic impairment; consider the risks and benefits of treatment, noting that ticagrelor exposure may increase. No dosage adjustment is needed in mild hepatic impairment.",
+      "hepatic_considerations_zh": "嚴重肝功能不全應避免使用（暴露量與出血風險可能增加且未經研究）。中度肝功能不全臨床經驗有限，應權衡治療利弊並留意替格瑞洛暴露量可能上升。輕度肝功能不全無須調整劑量。",
+      "monitoring_requirements_zh": "監測出血、呼吸困難及緩慢性心律不整。併用阿斯匹靈時，確認建議維持劑量為每日 75–100 mg。開始或調整替格瑞洛治療時，應監測地高辛血中濃度。重大出血風險手術若須暫停用藥，應於可行情況下提前五天停藥。圍手術期停藥須由處方醫療團隊決定，並於止血後儘速恢復治療。",
+      "monitoring_note_en": "No routine coagulation monitoring (INR is not used). The prescribing team decides whether to interrupt treatment before surgery; for the conditions, see Monitoring requirements."
     },
     {
       "id": "drug.prasugrel",
@@ -2122,8 +2193,9 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "No routine coagulation monitoring (not INR). Screen for prior TIA/stroke (contraindicated), age >=75 years, and body weight <60 kg (consider 5 mg maintenance dose); monitor for bleeding and TTP signs, and hold >=7 days prior to elective surgery when possible.",
-      "monitoring_note_zh": "無常規凝血監測（非 INR）。用藥前務必核對無 TIA／中風史（禁忌）、年齡（≥75 歲一般不建議）與體重（<60 kg 考慮 5 mg 維持劑量）；追蹤出血與 TTP 警訊，擇期手術前規劃停藥至少 7 天。"
+      "monitoring_requirements_en": "Prior TIA or stroke and active pathological bleeding are contraindications. Prasugrel is generally not recommended at age ≥75 years, except in selected high-risk patients with diabetes or previous myocardial infarction. Consider a 5 mg maintenance dose in patients weighing less than 60 kg. Monitor bleeding and TTP. When feasible, interruption before surgery should be planned by the prescribing team at least seven days in advance.",
+      "monitoring_note_zh": "無常規凝血監測（非 INR）。用藥前務必核對無 TIA／中風史（禁忌）、年齡（≥75 歲一般不建議）與體重（<60 kg 考慮 5 mg 維持劑量）；追蹤出血與 TTP 警訊，擇期手術前規劃停藥至少 7 天。",
+      "monitoring_requirements_zh": "既往短暫性腦缺血發作、中風或活動性病理性出血均屬禁忌。75 歲以上通常不建議使用普拉格雷，但部分糖尿病或既往心肌梗塞的高風險患者可經評估後考慮使用。體重低於 60 kg 者可考慮 5 mg 維持劑量。監測出血與 TTP；可行情況下，由處方醫療團隊規劃術前至少七天停藥。"
     },
     {
       "id": "drug.aspirin",
@@ -2214,8 +2286,9 @@
       "integrative_clinical_flags": [
         "bleeding_risk"
       ],
-      "monitoring_requirements_en": "OTC 81 mg Drug Facts scope only (no routine INR/aPTT monitoring): watch for stomach bleeding warning signs (feeling faint, bloody/black stools, vomiting blood, persistent stomach pain), severe allergic reaction (hives, facial swelling, shock, asthma/wheezing), or ringing in ears/hearing loss — stop use and seek medical evaluation promptly. Professional antiplatelet monitoring and graded drug interactions remain pending designation of a professional Rx monograph.",
-      "monitoring_note_zh": "【OTC 81 mg Drug Facts 範圍，無常規 INR/aPTT】監測胃出血警訊（頭暈欲厥、血便／黑便、吐血、持續胃痛）、嚴重過敏反應（蕁麻疹、臉腫、休克、氣喘喘鳴）與耳鳴／聽力下降，出現即停藥就醫。專業處方級抗血小板機轉與分級交互作用與 OTC 分層管理，待 SOL 核定專業來源後補齊。"
+      "monitoring_requirements_en": "For OTC aspirin 81 mg, watch for gastrointestinal bleeding, including faintness, bloody or black stools, vomiting blood, and persistent stomach pain. Stop use and seek urgent medical evaluation if bleeding or a serious allergic reaction occurs, particularly facial swelling, wheezing, or shock. Stop use and contact a healthcare professional if tinnitus or hearing loss develops.",
+      "monitoring_note_zh": "【OTC 81 mg Drug Facts 範圍，無常規 INR/aPTT】監測胃出血警訊（頭暈欲厥、血便／黑便、吐血、持續胃痛）、嚴重過敏反應（蕁麻疹、臉腫、休克、氣喘喘鳴）與耳鳴／聽力下降，出現即停藥就醫。專業處方級抗血小板機轉與分級交互作用與 OTC 分層管理，待 SOL 核定專業來源後補齊。",
+      "monitoring_requirements_zh": "使用 81 mg 非處方阿斯匹靈時，應留意胃腸道出血徵象，包括暈厥感、血便或黑便、吐血及持續胃痛。若出現出血或嚴重過敏反應，尤其是臉部腫脹、喘鳴或休克，應停止使用並立即接受醫療評估。若出現耳鳴或聽力下降，應停止使用並聯絡醫療專業人員。"
     },
     {
       "id": "drug.enoxaparin",
@@ -2342,14 +2415,16 @@
         "肝素誘發血小板減少症（HIT/HITT）：曾有 HIT 病史（100 天內或檢出循環抗體為禁忌）者須高度警覺；血小板降至 <100,000/mm3 時須立即停藥並改用非肝素抗凝劑。",
         "人工心臟瓣膜（特別是孕婦）：尚未證實長期使用之血栓預防安全與療效；曾報告孕婦機械瓣膜血栓致母嬰死亡案例。",
         "嚴重腎功能不全（CrCl <30 mL/min）會造成抗 Xa 暴露顯著增加與出血風險上升，必須依標籤調整減量；低體重病人（女性 <45 kg、男性 <57 kg）暴露量亦較高。",
-        "椎管內／硬膜外血腫黑框警語：執行硬膜外／脊髓麻醉或穿刺須嚴格遵守給藥與導管置入／拔除時間間隔，並密切觀察下肢麻木無力或大小便失禁。"
+        "椎管內／硬膜外血腫黑框警語：執行硬膜外／脊髓麻醉或穿刺須嚴格遵守給藥與導管置入／拔除時間間隔，並密切觀察下肢麻木無力或大小便失禁。",
+        "肥胖患者的血栓栓塞風險較高；對於 BMI 超過 30 kg/m² 的患者，enoxaparin 預防性劑量的安全性與有效性尚未充分確立，且劑量調整尚無共識，應密切觀察血栓栓塞的徵象與症狀。"
       ],
       "warnings_en": [
         "Increased risk of hemorrhage: heightened in elderly, renal impairment, recent GI ulceration, recent brain/spinal/ophthalmic surgery, uncontrolled hypertension, or concomitant antiplatelets/NSAIDs; NOT interchangeable unit-for-unit with unfractionated heparin or other LMWHs.",
         "Heparin-induced thrombocytopenia (HIT/HITT): contraindicated with HIT within 100 days or circulating antibodies; discontinue immediately if platelets fall below 100,000/mm3 and switch to a non-heparin anticoagulant.",
         "Prosthetic heart valves (especially in pregnant women): safety and efficacy for thromboprophylaxis have not been adequately studied; valve thrombosis resulting in maternal and fetal deaths has been reported.",
         "Severe renal impairment (CrCl <30 mL/min): anti-Xa exposure increases substantially, requiring mandatory dosage reduction; low-weight patients (<45 kg women, <57 kg men) also have higher exposure.",
-        "Spinal/epidural hematoma boxed warning: observe strict timing intervals for neuraxial catheter placement/removal and monitor frequently for lower-extremity numbness/weakness or bowel/bladder dysfunction."
+        "Spinal/epidural hematoma boxed warning: observe strict timing intervals for neuraxial catheter placement/removal and monitor frequently for lower-extremity numbness/weakness or bowel/bladder dysfunction.",
+        "Patients with obesity are at increased risk of thromboembolism. In patients with a BMI above 30 kg/m², the safety and efficacy of prophylactic enoxaparin doses remain incompletely established, and there is no consensus on dose adjustment. Monitor closely for signs and symptoms of thromboembolism."
       ],
       "drug_interactions_graded": [
         {
@@ -2377,9 +2452,12 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Routine aPTT or INR monitoring is NOT used. Monitor periodic CBC including platelet counts (for HIT), stool occult blood, and baseline/periodic renal function (CrCl <30 mL/min requires dose adjustment). Consider peak anti-Xa levels only in selected populations (severe renal impairment, pregnancy, extremes of body weight).",
-      "monitoring_note_zh": "不以常規 aPTT 或 INR 監測。須定期追蹤 CBC 含血小板計數（偵測 HIT）、糞便潛血與腎功能（CrCl <30 mL/min 須減量）；僅於重度腎不全、孕婦或極端體重等特定族群考慮監測峰值 anti-Xa 活性。",
-      "renal_considerations_en": "CrCl <30 mL/min: mandatory dose reduction (e.g., 30 mg SC once daily for prophylaxis; 1 mg/kg SC once daily for DVT/PE/ACS treatment per label); monitor closely for bleeding."
+      "monitoring_requirements_en": "Monitor CBC, platelet counts, stool occult blood, renal function, and clinical bleeding. PT/INR and aPTT are unsuitable for measuring enoxaparin's anticoagulant effect. Anti-factor Xa testing may be considered in renal impairment, abnormal coagulation results, or bleeding. Adjust dosing when CrCl is below 30 mL/min. Pregnant women with mechanical prosthetic heart valves receiving enoxaparin are at risk of valve thrombosis and may require frequent peak and trough anti-factor Xa monitoring with specialist-directed dose adjustment.",
+      "monitoring_note_zh": "定期追蹤血小板計數以偵測 HIT。抗 Xa 因子活性的檢測時機見「監測需求」。",
+      "renal_considerations_en": "CrCl below 30 mL/min requires indication-specific dose adjustment. Per the cited label, DVT prophylaxis in specified surgical or acutely ill medical patients uses 30 mg subcutaneously once daily. For inpatient acute DVT with or without PE, or outpatient acute DVT without PE, when used with warfarin, the regimen is 1 mg/kg subcutaneously once daily. For prevention of ischemic complications of unstable angina or non-Q-wave MI with aspirin, the regimen is 1 mg/kg subcutaneously once daily. Acute STEMI with concomitant aspirin requires age-specific initial dosing: patients younger than 75 years receive an initial 30 mg IV bolus plus 1 mg/kg subcutaneously, followed by 1 mg/kg subcutaneously once daily; patients aged 75 years or older receive 1 mg/kg subcutaneously once daily without an initial IV bolus. Follow the product-specific dosing table and monitor closely for bleeding.",
+      "monitoring_requirements_zh": "監測全血球計數、血小板、糞便潛血、腎功能及臨床出血徵象。PT／INR 和 aPTT 不適合衡量依諾肝素的抗凝效果。腎功能不全、凝血檢驗異常或發生出血時，可考慮抗 Xa 因子活性檢測。CrCl 低於 30 mL/min 時須調整劑量。裝有機械人工心瓣膜的孕婦使用依諾肝素時具有瓣膜血栓形成風險，可能需要頻繁監測抗 Xa 因子活性的峰值及谷值，並由專科醫師指導調整劑量。",
+      "renal_considerations_zh": "CrCl 低於 30 mL/min 時，須依適應症調整劑量。依所引仿單，特定手術或急性疾病患者的深部靜脈血栓預防劑量為皮下注射 30 mg 每日一次。住院急性深部靜脈血栓合併或未合併肺栓塞，或門診急性深部靜脈血栓未合併肺栓塞，與華法林併用時為皮下注射 1 mg/kg 每日一次。不穩定型心絞痛或非 Q 波心肌梗塞的缺血性併發症預防，與阿斯匹靈併用時為皮下注射 1 mg/kg 每日一次。急性 STEMI 併用阿斯匹靈時，未滿 75 歲者起始靜脈推注 30 mg 加皮下注射 1 mg/kg，之後皮下注射 1 mg/kg 每日一次；75 歲以上者為皮下注射 1 mg/kg 每日一次，不給予起始靜脈推注。應依該製劑仿單劑量表執行，並嚴密監測出血。",
+      "monitoring_note_en": "Check platelet counts periodically to detect HIT. For when to consider anti-factor Xa testing, see Monitoring requirements."
     },
     {
       "id": "drug.heparin",
@@ -2398,16 +2476,18 @@
       "updated_at": "2026-08-11",
       "gap_note_zh": "機轉、適應症、不良反應、作用部位與生理效應已於 2026-08-11 自標籤補入。交互作用、劑量、孕期仍待補。",
       "contraindications_en": [
+        "History of heparin-induced thrombocytopenia (HIT) or HIT with thrombosis (HITT)",
         "Severe thrombocytopenia",
-        "Known hypersensitivity to heparin or pork products",
-        "When suitable blood coagulation tests cannot be performed at appropriate intervals",
-        "An uncontrolled active bleeding state, except when due to disseminated intravascular coagulation"
+        "Known hypersensitivity to heparin or porcine products",
+        "Inability to perform appropriate coagulation testing at required intervals during full-dose heparin therapy",
+        "Uncontrolled active bleeding, unless attributable to disseminated intravascular coagulation (DIC)"
       ],
       "contraindications_zh": [
+        "曾有肝素誘發性血小板減少症（HIT）或合併血栓（HITT）病史",
         "嚴重血小板減少",
-        "對肝素或豬類製品過敏",
-        "無法在適當間隔進行合適凝血檢驗時",
-        "無法控制的活動性出血,但因瀰漫性血管內凝血(DIC)所致者除外"
+        "已知對肝素或豬來源製品過敏",
+        "使用全治療劑量肝素時，無法依適當間隔完成必要的凝血功能檢查",
+        "無法控制的活動性出血，但因瀰漫性血管內凝血（DIC）所致者除外"
       ],
       "warnings_en": [
         "Heparin-induced thrombocytopenia (HIT) is a serious antibody-mediated reaction that may progress to venous and arterial thrombosis (HITT). If the platelet count falls below 100,000/mm3 or recurrent thrombosis develops, promptly discontinue heparin, evaluate for HIT and HITT, and administer an alternative anticoagulant.",
@@ -2565,8 +2645,9 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Monitor aPTT (target typically 1.5-2.0x control for therapeutic IV dosing; ACT for high-dose procedures), periodic platelet counts (evaluate for HIT/HITT if <100,000/mm3 or >=50% drop), hematocrit, and occult blood in stool; verify vial concentration and total dose before every administration.",
-      "monitoring_note_zh": "治療性給藥須定期監測 aPTT（高劑量手術用 ACT）、血小板計數（偵測 HIT/HITT，低於 100,000/mm3 或再發血栓須立即停藥）、血比容與糞便潛血；每次給藥前務必雙重核對藥瓶濃度與劑量以防致命給藥錯誤。"
+      "monitoring_requirements_en": "Monitor therapeutic IV heparin using the institution's validated coagulation protocol. Per the cited label, dosage is considered adequate when aPTT is 1.5–2 times normal. Monitor platelet count, hematocrit, stool occult blood, and bleeding. If the platelet count falls below 100,000/mm³ or recurrent thrombosis occurs, promptly discontinue heparin and evaluate for HIT/HITT; a substantial platelet decline also warrants urgent HIT assessment. Verify product concentration and total dose before administration.",
+      "monitoring_note_zh": "治療性給藥須定期監測 aPTT（高劑量手術用 ACT）、血小板計數（偵測 HIT/HITT，低於 100,000/mm3 或再發血栓須立即停藥）、血比容與糞便潛血；每次給藥前務必雙重核對藥瓶濃度與劑量以防致命給藥錯誤。",
+      "monitoring_requirements_zh": "靜脈治療劑量肝素應依醫療機構經驗證的凝血監測規範調整。依所引仿單，aPTT 達正常值的 1.5–2 倍時視為劑量足夠。監測血小板、血比容、糞便潛血及出血徵象。血小板低於 100,000/mm³ 或再次發生血栓時，應立即停用肝素並評估 HIT／HITT；血小板顯著下降亦須緊急評估 HIT。給藥前核對製劑濃度及總劑量。"
     },
     {
       "id": "drug.losartan",
@@ -2676,6 +2757,11 @@
         ],
         "rxnorm_rxcui": [
           "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json (losartan, tty=IN, verified 2026-12-16) — Bound SPL: LOSARTAN POTASSIUM TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.] — matches losartan (IN 52175)."
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#ADVERSE_REACTIONS",
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#DRUG_INTERACTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a695008.html",
@@ -2694,7 +2780,17 @@
       "site_of_action_zh": "第一型血管收縮素 II 受體 (AT1),分布於血管平滑肌與腎上腺等多種組織",
       "physiologic_effect_en": "Blockade of the vasoconstrictor and aldosterone-secreting effects of angiotensin II; a 100 mg dose inhibits the pressor effect of angiotensin II by about 85% at peak, with 25% to 40% inhibition persisting for 24 hours. Unlike ACE inhibitors, losartan does not affect the response to bradykinin.",
       "physiologic_effect_zh": "阻斷血管收縮素 II 的血管收縮與促醛固酮分泌作用;100 mg 劑量在作用高峰可抑制其升壓效應約 85%,24 小時後仍維持 25% 至 40% 的抑制。與 ACE 抑制劑不同,losartan 不影響對緩激肽的反應。",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "warnings_zh": [
+        "胎兒毒性",
+        "血容積或鈉鹽耗竭患者發生低血壓",
+        "腎功能受損",
+        "高血鉀症"
+      ],
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.lisinopril",
@@ -2765,8 +2861,8 @@
         "遺傳性或特發性血管神經性水腫",
         "糖尿病患者禁止聯合使用阿利吉崙 (aliskiren)"
       ],
-      "renal_considerations_en": "Dose reduction required in renal impairment (eGFR < 30 mL/min). Monitor serum creatinine and potassium.",
-      "pregnancy_lactation_en": "Boxed warning for fetal toxicity (Category D in 2nd/3rd trimesters). Discontinue immediately if pregnancy detected.",
+      "renal_considerations_en": "Dose adjustment based on creatinine clearance (CrCl): for CrCl 10–30 mL/min, halve the usual initial dose; for CrCl <10 mL/min or hemodialysis, initiate at 2.5 mg once daily. Monitor renal function (serum creatinine) and serum potassium.",
+      "pregnancy_lactation_en": "Boxed warning: fetal toxicity. Use in the second and third trimesters reduces fetal renal function and increases fetal and neonatal morbidity and death. When pregnancy is detected, discontinue as soon as possible.",
       "monitoring_requirements_en": "Monitor renal function (BUN/creatinine) and serum potassium baseline and periodically.",
       "integrative_clinical_flags": [
         "cough_side_effect",
@@ -2835,7 +2931,16 @@
       "site_of_action_zh": "血管收縮素轉換酶 (ACE) —— 一種胜肽基二肽酶,負責把血管收縮素 I 轉為血管收縮素 II",
       "physiologic_effect_en": "Decreased plasma angiotensin II leading to decreased vasopressor activity and decreased aldosterone secretion, which may produce a small increase in serum potassium; supine and standing blood pressure fall to about the same extent with no compensatory tachycardia, with onset at one hour and peak reduction by six hours",
       "physiologic_effect_zh": "血漿中血管收縮素 II 下降,升壓活性與醛固酮分泌隨之減少,血鉀可能因此略為上升;臥姿與站姿血壓下降幅度相近,且不會出現代償性心搏過速,口服後約 1 小時起效、6 小時達最大降壓效果",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "renal_considerations_zh": "依肌酐清除率（CrCl）調整劑量：CrCl 10–30 mL/min 起始劑量減半；CrCl <10 mL/min 或血液透析者起始劑量為每日一次 2.5 毫克。治療期間監測腎功能（血清肌酐）與血鉀。",
+      "pregnancy_lactation_zh": "黑框警語：胎兒毒性。第二、三孕期使用會降低胎兒腎功能，並增加胎兒與新生兒的併發症與死亡。發現懷孕應儘快停藥。",
+      "serious_adverse_effects_zh": [
+        "血管性水腫（頭頸部／危及氣道暢通）",
+        "雙側腎動脈狹窄患者發生急性腎衰竭",
+        "嚴重高血鉀症",
+        "胎兒損傷或死亡"
+      ],
+      "monitoring_requirements_zh": "基線與定期監測腎功能（尿素氮 BUN／肌酐）及血清鉀濃度。"
     },
     {
       "id": "drug.metoprolol",
@@ -2915,10 +3020,10 @@
         "病竇症候群（除非已植入永久性心律調節器）",
         "對美托洛爾或產品任何成分過敏"
       ],
-      "renal_considerations_en": "No major dosage adjustment required in renal impairment.",
-      "hepatic_considerations_en": "Consider lower initial dose in severe hepatic impairment due to decreased CYP2D6 clearance.",
-      "pregnancy_lactation_en": "Pregnancy Category C; may cause fetal bradycardia and hypoglycemia near term.",
-      "monitoring_requirements_en": "Monitor blood pressure, heart rate, and ECG during dosage titration.",
+      "renal_considerations_en": "No dose reduction is necessary solely because of chronic renal failure.",
+      "hepatic_considerations_en": "Not formally studied in hepatic impairment; blood levels of metoprolol are likely to increase substantially in patients with hepatic impairment. Initiate at doses lower than those recommended for a given indication and increase gradually.",
+      "pregnancy_lactation_en": "Crosses the placenta. Neonates exposed during pregnancy may have hypotension, hypoglycemia, bradycardia and respiratory depression; observe and manage accordingly.",
+      "monitoring_requirements_en": "Monitor heart rate and blood pressure during initiation and dose titration, and watch for signs of worsening heart failure or bronchospasm.",
       "integrative_clinical_flags": [
         "bradycardia",
         "orthostatic_hypotension",
@@ -2996,7 +3101,17 @@
       "physiologic_effect_zh": "靜止與運動時的心率及心輸出量下降、運動時收縮壓下降、抑制 isoproterenol 誘發的心搏過速,並減少反射性姿勢性心搏過速;竇房結節律變慢,房室結傳導減緩",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 151079c5-6360-45ed-8118-885543d6a4ad)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 151079c5-6360-45ed-8118-885543d6a4ad), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 151079c5-6360-45ed-8118-885543d6a4ad), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_zh": "起始用藥與劑量調整期間監測心率與血壓，並觀察是否有心臟衰竭惡化或支氣管痙攣徵象。",
+      "hepatic_considerations_zh": "尚未於肝功能不全族群進行正式研究；肝功能受損時美托洛爾血中濃度可能明顯上升，應以低於一般適應症建議之劑量起始並緩慢調升。",
+      "pregnancy_lactation_zh": "可通過胎盤。孕期暴露的新生兒可能出現低血壓、低血糖、心搏過緩與呼吸抑制，須觀察並處置。",
+      "serious_adverse_effects_zh": [
+        "嚴重心搏過緩",
+        "心臟傳導阻滯",
+        "失代償性心臟衰竭",
+        "易感患者發生支氣管痙攣"
+      ],
+      "renal_considerations_zh": "慢性腎衰竭患者無須單純因腎功能不全而降低劑量。"
     },
     {
       "id": "drug.amlodipine",
@@ -3245,6 +3360,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.digoxin",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/dbc0bc24-f250-47e8-8d10-6aef551823d7.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:dbc0bc24-f250-47e8-8d10-6aef551823d7#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -3272,7 +3390,11 @@
       "physiologic_effect_zh": "心肌與傳導系統的細胞內鈣離子可用量增加,收縮力上升、自律性提高、傳導速度減慢;另經由間接的副交感興奮影響竇房結與房室結。心輸出量增加,肺動脈壓、肺微血管楔壓與全身血管阻力下降。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid dbc0bc24-f250-47e8-8d10-6aef551823d7)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid dbc0bc24-f250-47e8-8d10-6aef551823d7), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid dbc0bc24-f250-47e8-8d10-6aef551823d7), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "hypokalemia_increases_toxicity",
+        "bradycardia"
+      ]
     },
     {
       "id": "drug.albuterol",
@@ -3358,9 +3480,9 @@
       ],
       "pregnancy_lactation_en": "Risk Summary: There are no adequate and well-controlled studies of albuterol sulfate in pregnant women. Albuterol should be used during pregnancy only if the potential benefit justifies the potential risk to the fetus.",
       "pregnancy_lactation_zh": "風險摘要：目前尚無針對孕婦使用沙丁胺醇的充分對照研究。孕期僅在潛在益處大於對胎兒潛在風險時方可使用。",
-      "renal_considerations_en": "No dosage adjustment necessary; monitor in severe renal impairment.",
+      "renal_considerations_en": "The inhalation aerosol labeling does not provide specific renal impairment dosing recommendations. Individualize treatment according to clinical assessment. Monitor for clinically significant hypokalemia when risk factors are present, including concomitant potassium-depleting diuretics.",
       "hepatic_considerations_en": "No specific dosage adjustment reported.",
-      "monitoring_requirements_en": "Monitor lung function (FEV1/peak flow), heart rate, blood pressure, serum potassium, and frequency of rescue inhaler use.",
+      "monitoring_requirements_en": "Monitor respiratory symptoms, lung function when indicated, heart rate, blood pressure, and rescue inhaler use. Assess serum potassium in patients at risk of hypokalemia. Increasing rescue inhaler requirements or reduced treatment response warrants prompt reevaluation of asthma control and the treatment regimen.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.nonselective_beta_blockers",
@@ -3374,7 +3496,8 @@
       ],
       "integrative_clinical_flags": [
         "cough_side_effect",
-        "tachycardia"
+        "tachycardia",
+        "electrolyte_hypokalemia"
       ],
       "tcm_relation_note_zh": "Albuterol 為急救哮喘吸入劑（SABA）。中醫診治肺氣虛哮喘或痰熱平喘時，須詢問患者救急吸入劑使用頻率；頻繁使用代表氣喘未控制，不可逕行停用西藥吸入劑。",
       "board_priority": "high",
@@ -3431,6 +3554,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.albuterol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/583c6408-45cc-9121-e063-6294a90afcc4.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:583c6408-45cc-9121-e063-6294a90afcc4#PRECAUTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682145.html",
@@ -3444,7 +3570,10 @@
       "physiologic_effect_zh": "活化腺苷酸環化酶使細胞內環腺苷單磷酸上升,進而活化蛋白激酶 A,抑制肌凝蛋白磷酸化並降低細胞內鈣離子濃度,使氣管到終末細支氣管的所有氣道平滑肌鬆弛;albuterol 屬功能性拮抗劑,不論引發痙攣的物質為何皆能使氣道鬆弛",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 583c6408-45cc-9121-e063-6294a90afcc4)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 583c6408-45cc-9121-e063-6294a90afcc4), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 583c6408-45cc-9121-e063-6294a90afcc4), no boxed-warning section (LOINC 34066-1) is coded.",
+      "renal_considerations_zh": "本吸入氣霧劑標籤未提供腎功能不全專屬劑量建議，應依臨床評估個別調整治療。具有低血鉀風險因子者，包括併用可能造成鉀流失的利尿劑時，應監測具臨床意義的低血鉀風險。",
+      "monitoring_requirements_zh": "監測呼吸症狀、依臨床需要評估肺功能，並追蹤心率、血壓及急救吸入劑使用情形。具低血鉀風險者應評估血清鉀。急救吸入劑使用需求增加或原有治療效果下降時，應儘速重新評估氣喘控制及治療方案。",
+      "hepatic_considerations_zh": "未報告特定劑量調整建議。"
     },
     {
       "id": "drug.atropine",
@@ -3545,7 +3674,7 @@
       ],
       "integrative_clinical_flags": [
         "sedation_dizziness",
-        "bradycardia"
+        "tachycardia"
       ],
       "tcm_relation_note_zh": "Atropine 具強烈「燥濕昂陽」之抗膽鹼作用（口乾、無汗、瞳孔散大、心跳加快）。針灸治療胃腸痙攣或心跳過緩時，若患者已接受阿托品，切勿將藥物所致之口乾舌紅目赤誤診為陰虛火旺或實熱證。",
       "board_priority": "high",
@@ -3602,6 +3731,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.atropine",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a116af5c-ba4c-408c-9a02-4bc33772aa8d.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:a116af5c-ba4c-408c-9a02-4bc33772aa8d#ADVERSE_REACTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682487.html",
@@ -3703,8 +3835,8 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Excreted in human milk in small amounts.",
       "pregnancy_lactation_zh": "懷孕級別 C。少量分泌至母乳中。",
-      "renal_considerations_en": "Initiate at lowest dose in renal impairment due to increased sensitivity.",
-      "hepatic_considerations_en": "Reduce dose in hepatic impairment due to decreased drug clearance.",
+      "renal_considerations_en": "No specific renal impairment dosing regimen is provided in the product labeling. Initiate prazosin at 1 mg and increase gradually under clinical supervision because of the risk of first-dose syncope and orthostatic hypotension.",
+      "hepatic_considerations_en": "No specific dosing regimen for hepatic impairment is established in the product labeling. Individualize treatment according to clinical assessment and tolerability.",
       "monitoring_requirements_en": "Monitor blood pressure (sitting and standing) especially after initial dose and dosage increases.",
       "drug_interactions_graded": [
         {
@@ -3758,7 +3890,8 @@
           "dailymed:2f86fc8e-71c1-4749-b67e-86d86cf1d984#WARNINGS"
         ],
         "renal_considerations_en": [
-          "dailymed:2f86fc8e-71c1-4749-b67e-86d86cf1d984#PREGNANCY"
+          "dailymed:2f86fc8e-71c1-4749-b67e-86d86cf1d984#PREGNANCY",
+          "dailymed:2f86fc8e-71c1-4749-b67e-86d86cf1d984#WARNINGS"
         ],
         "hepatic_considerations_en": [
           "dailymed:2f86fc8e-71c1-4749-b67e-86d86cf1d984#PREGNANCY"
@@ -3789,7 +3922,10 @@
       "physiologic_effect_zh": "降低全周邊阻力使血壓下降,而心輸出量、心率、腎血流與腎絲球過濾率沒有臨床上顯著的變化。與傳統甲型阻斷劑不同,其降壓作用通常不伴隨反射性心搏過速。標籤明載其降壓作用的確切機轉仍屬未知。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 2f86fc8e-71c1-4749-b67e-86d86cf1d984), no boxed-warning section (LOINC 34066-1) is coded.",
+      "renal_considerations_zh": "本產品標籤未提供腎功能不全專屬劑量方案。因具有首劑暈厥及姿勢性低血壓風險，哌唑嗪應以 1 mg 起始，並在醫療監督下逐步調整劑量。",
+      "hepatic_considerations_zh": "本產品標籤未建立肝功能不全患者的專屬劑量方案，應依臨床評估及耐受性個別調整治療。",
+      "monitoring_requirements_zh": "監測坐姿與站姿血壓，尤其於首次給藥及調升劑量後。"
     },
     {
       "id": "drug.propranolol",
@@ -3868,29 +4004,33 @@
       ],
       "warnings_en": [
         "Abrupt Discontinuation: Taper dosage gradually over 1-2 weeks to avoid rebound angina or MI.",
-        "Bronchospastic disease: Contraindicated in asthma and COPD due to blockade of beta-2 mediated bronchodilation.",
-        "Masking hypoglycemia: May mask hypoglycemia-induced tachycardia in diabetic patients."
+        "Bronchospastic disease: Contraindicated in bronchial asthma. Generally avoid in patients with nonallergic bronchospasm (e.g., COPD) because of blockade of beta-2 mediated bronchodilation, unless specialist assessment establishes an appropriate indication.",
+        "Masking hypoglycemia: May mask hypoglycemia-induced tachycardia in diabetic patients.",
+        "Heart failure: Generally avoid in patients with overt congestive heart failure, unless specialist assessment establishes an appropriate indication."
       ],
       "warnings_zh": [
         "突發停藥：應於 1-2 週內逐漸減量，以避免反彈性心絞痛或心肌梗塞。",
-        "支氣管痙攣性疾病：氣喘及 COPD 患者禁忌（阻斷 beta-2 介導之支氣管擴張）。",
-        "掩蓋低血糖：可能掩蓋糖尿病患者低血糖所致之心跳過速。"
+        "支氣管痙攣性疾病：支氣管氣喘禁用。非過敏性支氣管痙攣（如 COPD）患者原則上應避免使用（阻斷 beta-2 介導之支氣管擴張），除非經專科評估具有適當適應症。",
+        "掩蓋低血糖：可能掩蓋糖尿病患者低血糖所致之心跳過速。",
+        "心衰竭：顯性鬱血性心衰竭患者原則上應避免使用，除非經專科評估具有適當適應症。"
       ],
       "contraindications_en": [
-        "Asthma, COPD, or history of severe bronchospasm",
-        "Sinus bradycardia, 2nd or 3rd degree AV block, cardiogenic shock",
-        "Decompensated heart failure"
+        "Cardiogenic shock",
+        "Sinus bradycardia, or atrioventricular block greater than first degree",
+        "Bronchial asthma",
+        "Known hypersensitivity to propranolol hydrochloride"
       ],
       "contraindications_zh": [
-        "氣喘、COPD 或嚴重支氣管痙攣病史",
-        "竇性心跳過緩、二度或三度房室傳導阻滯、心源性休克",
-        "失代償性心衰竭"
+        "心因性休克",
+        "竇性心搏過緩，或超過一度的房室傳導阻滯",
+        "支氣管氣喘",
+        "已知對鹽酸普萘洛爾過敏"
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. May cause intrauterine growth restriction, neonatal bradycardia, and hypoglycemia.",
       "pregnancy_lactation_zh": "懷孕級別 C。可能造成胎兒宮內生長遲緩、新生兒心跳過緩與低血糖。",
       "renal_considerations_en": "Use caution in renal impairment; clearance may be reduced.",
-      "hepatic_considerations_en": "Bioavailability increased in hepatic impairment due to reduced first-pass metabolism; reduce dose.",
-      "monitoring_requirements_en": "Monitor heart rate, blood pressure, ECG, blood glucose in diabetics, and respiratory status.",
+      "hepatic_considerations_en": "Use caution in hepatic impairment. Cirrhosis may increase unbound propranolol exposure and prolong its half-life. Individualize dosing according to clinical response and tolerability.",
+      "monitoring_requirements_en": "Monitor heart rate, blood pressure, and symptoms of bronchospasm. Assess ECG and blood glucose when clinically indicated, particularly in patients at risk of conduction abnormalities or hypoglycemia. Propranolol may mask warning signs of hypoglycemia.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.beta2_agonists",
@@ -3975,7 +4115,10 @@
       "physiologic_effect_zh": "與乙型腎上腺素促效劑競爭受體結合位,使心律、心肌收縮力與血管擴張對乙型刺激的反應等比例下降。標籤載明其降壓機轉尚未確立;可能的促成因素包括心輸出量下降、抑制腎臟腎素釋放,以及腦部血管運動中樞的張力性交感輸出減弱。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 1cd914b6-b250-4b11-8404-41db3589361e)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 1cd914b6-b250-4b11-8404-41db3589361e), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 1cd914b6-b250-4b11-8404-41db3589361e), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_zh": "監測心率、血壓及支氣管痙攣徵象。依臨床需要檢查心電圖及血糖，尤其有心臟傳導異常或低血糖風險的患者。普萘洛爾可能掩蓋低血糖警訊。",
+      "renal_considerations_zh": "腎功能不全須謹慎使用，藥物清除率可能降低。",
+      "hepatic_considerations_zh": "肝功能不全患者須謹慎使用。肝硬化可能增加游離普萘洛爾的藥物暴露量並延長半衰期；應依臨床反應及耐受性個別調整劑量。"
     },
     {
       "id": "drug.clonidine",
@@ -4068,9 +4211,9 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Excreted in human milk; use caution in nursing mothers.",
       "pregnancy_lactation_zh": "懷孕級別 C。分泌至母乳中；哺乳期婦女慎用。",
-      "renal_considerations_en": "Reduce dose and adjust frequency in renal impairment.",
+      "renal_considerations_en": "Patients may benefit from a lower initial dose; monitor carefully. No supplemental dose is needed after hemodialysis.",
       "hepatic_considerations_en": "No specific dosage adjustment provided; monitor clinical response.",
-      "monitoring_requirements_en": "Monitor blood pressure, heart rate, level of sedation, and signs of rebound hypertension.",
+      "monitoring_requirements_en": "Monitor blood pressure, heart rate, and sedation. Avoid abrupt discontinuation because severe rebound hypertension and other serious withdrawal complications may occur. Taper under prescribing-clinician supervision.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.antihypertensives",
@@ -4155,7 +4298,10 @@
       "physiologic_effect_zh": "減少中樞神經系統的交感輸出,使周邊阻力、腎血管阻力、心率與血壓下降;口服後 30 至 60 分鐘血壓開始下降,2 至 4 小時降幅最大。腎血流與腎絲球過濾率大致不變,姿勢反射保持完整,因此姿勢性症狀輕微且少見。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 8171776a-dd14-4dcc-8860-3c27d8ea9504)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 8171776a-dd14-4dcc-8860-3c27d8ea9504), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 8171776a-dd14-4dcc-8860-3c27d8ea9504), no boxed-warning section (LOINC 34066-1) is coded.",
+      "renal_considerations_zh": "可能適合較低的起始劑量，並仔細監測。血液透析後不需補充劑量。",
+      "monitoring_requirements_zh": "監測血壓、心率及鎮靜程度。避免突然停藥，以防嚴重反彈性高血壓及其他撤藥併發症；須由處方醫師指導逐步減量。",
+      "hepatic_considerations_zh": "未提供特定劑量調整建議；監測臨床反應。"
     },
     {
       "id": "drug.disulfiram",
@@ -4241,9 +4387,9 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Safety in pregnancy has not been established.",
       "pregnancy_lactation_zh": "懷孕級別 C。孕期安全性尚未確立。",
-      "renal_considerations_en": "Use caution in renal failure; no specific dosage adjustment provided.",
-      "hepatic_considerations_en": "Contraindicated in severe hepatic impairment or baseline active hepatitis. Monitor LFTs.",
-      "monitoring_requirements_en": "Monitor baseline LFTs, CBC, serum chemistry, and signs of disulfiram-alcohol reaction.",
+      "renal_considerations_en": "Use with extreme caution in acute or chronic nephritis; the label gives no renal dose adjustment.",
+      "hepatic_considerations_en": "Use with extreme caution in patients with hepatic cirrhosis or insufficiency. Liver function testing is recommended before treatment, after 10–14 days, and periodically thereafter. Severe hepatitis and potentially fatal liver failure may occur even in patients without previous liver dysfunction. Promptly evaluate jaundice, dark urine, unexplained fatigue, anorexia, nausea, or vomiting.",
+      "monitoring_requirements_en": "Obtain baseline liver function tests and repeat them after 10–14 days. Continue monitoring CBC, serum chemistry, and liver function. Assess symptoms of hepatitis and disulfiram-alcohol reactions promptly.",
       "drug_interactions_graded": [
         {
           "with": "drug.metronidazole",
@@ -4299,10 +4445,12 @@
           "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#WARNINGS"
         ],
         "renal_considerations_en": [
-          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#PREGNANCY"
+          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#PREGNANCY",
+          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#WARNINGS"
         ],
         "hepatic_considerations_en": [
-          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#PREGNANCY"
+          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#PREGNANCY",
+          "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#WARNINGS"
         ],
         "site_of_action_en": [
           "dailymed:d3832a1a-a140-49c1-a7df-134fa81341e3#CLINICAL_PHARMACOLOGY"
@@ -4323,7 +4471,10 @@
       "site_of_action_zh": "酒精氧化過程中的乙醛階段 —— 標籤只描述被阻斷的步驟,並未指名該酵素",
       "physiologic_effect_en": "Blood acetaldehyde during alcohol metabolism may reach 5 to 10 times the concentration seen with the same amount of alcohol alone, producing the disulfiram-alcohol reaction. The reaction is proportional to the dose of both disulfiram and alcohol and persists as long as alcohol is being metabolized; disulfiram does not appear to change the rate of alcohol elimination, and sensitivity increases the longer the patient remains on therapy.",
       "physiologic_effect_zh": "服藥後代謝酒精時,血中乙醛濃度可達單獨飲用同量酒精時的 5 至 10 倍,因而引發雙硫侖—酒精反應。此反應與雙硫侖及酒精的劑量成正比,並持續到酒精代謝完畢為止;雙硫侖似乎不改變酒精的排除速率,且服藥愈久,對酒精愈敏感。",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "renal_considerations_zh": "急性或慢性腎炎須極度小心使用；標籤沒有腎功能劑量調整。",
+      "hepatic_considerations_zh": "肝硬化或肝功能不全患者須極度謹慎使用。建議於治療前、開始治療後 10–14 天及後續治療期間定期檢查肝功能。即使無既往肝功能異常，仍可能出現嚴重肝炎或致命性肝衰竭。若出現黃疸、深色尿液、不明原因疲倦、食慾不振、噁心或嘔吐，應立即接受醫療評估。",
+      "monitoring_requirements_zh": "治療前檢查肝功能，並於開始治療後 10–14 天複查。持續監測全血球計數、血清生化及肝功能。出現肝炎或雙硫崙與酒精反應的症狀時，應及時評估。"
     },
     {
       "id": "drug.phenytoin",
@@ -4396,27 +4547,29 @@
       ],
       "warnings_en": [
         "Serious Dermatologic Reactions: SJS/TEN risk. Discontinue at first sign of rash.",
-        "CYP Enzyme Induction: Potent inducer of CYP3A4, CYP2C9, and P-glycoprotein, reducing efficacy of oral contraceptives, warfarin, and corticosteroids."
+        "CYP Enzyme Induction: Potent inducer of CYP3A4, CYP2C9, and P-glycoprotein, reducing efficacy of oral contraceptives, warfarin, and corticosteroids.",
+        "Phenytoin injection only: Contraindicated in patients with sinus bradycardia, sinoatrial block, second- or third-degree AV block, or Adams–Stokes syndrome."
       ],
       "warnings_zh": [
         "嚴重皮膚反應：SJS/TEN 風險。出現皮疹徵兆應立即停藥。",
-        "CYP 酵素誘導：強效 CYP3A4、CYP2C9 及 P-gp 誘導劑，降低口服避孕藥、華法林與類固醇療效。"
+        "CYP 酵素誘導：強效 CYP3A4、CYP2C9 及 P-gp 誘導劑，降低口服避孕藥、華法林與類固醇療效。",
+        "僅限苯妥英注射劑：竇性心搏過緩、竇房阻滯、二度或三度房室傳導阻滯，或 Adams–Stokes 症候群患者禁用。"
       ],
       "contraindications_en": [
-        "Sinus bradycardia, sinoatrial block, 2nd or 3rd degree AV block",
-        "Stokes-Adams syndrome",
-        "Hypersensitivity to phenytoin or other hydantoins"
+        "History of hypersensitivity to phenytoin, any inactive ingredient, or other hydantoins",
+        "Previous acute hepatotoxicity caused by phenytoin",
+        "Concomitant use of delavirdine"
       ],
       "contraindications_zh": [
-        "竇性心跳過緩、竇房阻滯、二度或三度房室傳導阻滯",
-        "斯托克氏-亞當斯症候群 (Stokes-Adams)",
-        "對苯妥英或其他乙內醯脲類過敏"
+        "曾對苯妥英、任何非活性成分或其他乙內醯脲類藥物過敏",
+        "曾發生由苯妥英引起的急性肝毒性",
+        "併用 Delavirdine"
       ],
       "pregnancy_lactation_en": "Pregnancy Category D. Fetal hydantoin syndrome (craniofacial abnormalities, hypoplastic nails, microcephaly).",
       "pregnancy_lactation_zh": "懷孕級別 D。胎兒苯妥英症候群（顱顏畸形、指甲發育不全、小頭畸形）。",
-      "renal_considerations_en": "Unbound free fraction of phenytoin is increased in uremia; monitor free phenytoin levels.",
-      "hepatic_considerations_en": "Saturable hepatic clearance reduced in liver disease; monitor free therapeutic levels.",
-      "monitoring_requirements_en": "Monitor serum phenytoin total levels (10-20 mcg/mL) & free levels (1-2 mcg/mL), LFTs, CBC, ECG during IV, and oral hygiene/gums.",
+      "renal_considerations_en": "Renal disease may increase the unbound fraction of phenytoin; therapeutic monitoring should be based on unbound serum concentrations.",
+      "hepatic_considerations_en": "Hepatic disease may increase the unbound fraction of phenytoin and susceptibility to toxicity. Monitor unbound serum concentrations and clinical signs of toxicity.",
+      "monitoring_requirements_en": "Monitor serum phenytoin concentrations when clinically indicated. The usual total concentration range is 10–20 mcg/mL and the unbound range is 1–2 mcg/mL. In renal or hepatic disease and hypoalbuminemia, use unbound concentrations to guide monitoring. Assess hematologic and hepatic abnormalities and maintain good dental hygiene.",
       "drug_interactions_graded": [
         {
           "with": "drug.warfarin",
@@ -4454,7 +4607,8 @@
           "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e#CONTRAINDICATIONS"
         ],
         "warnings_en": [
-          "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e#WARNINGS_AND_PRECAUTIONS"
+          "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e#WARNINGS_AND_PRECAUTIONS",
+          "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6922f32f-8bed-4c09-8103-27987bcbd104 (phenytoin sodium injection §4; second label — supports only the line marked as injection only)"
         ],
         "adverse_effects_en": [
           "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e#ADVERSE_REACTIONS"
@@ -4500,7 +4654,10 @@
       "physiologic_effect_zh": "減少神經元持續性的高頻放電",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid ef4e97a7-cd18-47a9-a016-2eca5481a87e)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_zh": "依臨床需要監測苯妥英血中濃度。一般總濃度範圍為 10–20 mcg/mL，游離濃度範圍為 1–2 mcg/mL。腎病、肝病或低白蛋白血症患者應以游離濃度作為監測依據。注意血液及肝功能異常，並維持良好口腔衛生。",
+      "renal_considerations_zh": "腎病可能增加苯妥英的游離比例；治療藥物監測應以血清游離濃度為依據。",
+      "hepatic_considerations_zh": "肝病可能增加苯妥英的游離比例及藥物毒性風險；應監測血清游離濃度與臨床毒性徵象。"
     },
     {
       "id": "drug.carbamazepine",
@@ -4593,22 +4750,24 @@
         "低血鈉風險，常與抗利尿激素分泌不當症候群（SIADH）相關。高齡患者及使用利尿劑者風險較高。"
       ],
       "contraindications_en": [
-        "History of bone marrow depression",
-        "Hypersensitivity to carbamazepine or tricyclic compounds",
-        "Co-administration with or within 14 days of MAOIs",
-        "Coadministration with nefazodone"
+        "Previous bone marrow depression",
+        "Hypersensitivity to carbamazepine",
+        "Known sensitivity to tricyclic compounds",
+        "Concurrent use of nefazodone",
+        "Concomitant use with MAO inhibitors is not recommended; discontinue the MAO inhibitor at least 14 days before initiating carbamazepine, or longer when clinically appropriate"
       ],
       "contraindications_zh": [
-        "骨髓抑制病史",
-        "對卡馬西平或三環類化合物過敏",
-        "併用或 14 天內曾使用 MAO 抑制劑",
-        "與 nefazodone 併用"
+        "既往骨髓抑制",
+        "對卡馬西平過敏",
+        "已知對三環類化合物過敏",
+        "併用 Nefazodone",
+        "不建議與 MAO 抑制劑併用；開始卡馬西平治療前須至少停用 MAO 抑制劑 14 天，必要時依臨床情況延長間隔"
       ],
       "pregnancy_lactation_en": "Pregnancy Category D. Causes major congenital malformations (neural tube defects / spina bifida).",
       "pregnancy_lactation_zh": "懷孕級別 D。造成重大先天性畸形（神經管缺陷 / 脊柱裂）。",
-      "renal_considerations_en": "Baseline and periodic complete urinalysis and blood urea nitrogen (BUN) testing are recommended because renal dysfunction has been reported. Carefully assess treatment benefits and risks in patients with previous renal damage.",
-      "hepatic_considerations_en": "Liver function must be assessed before treatment and periodically thereafter, particularly in patients with a history of liver disease. Carefully assess the benefits and risks before prescribing to patients with previous hepatic damage. Discontinue carbamazepine, based on clinical judgment, when new or worsening clinical or laboratory evidence of hepatic dysfunction or injury warrants withdrawal, or in the presence of active liver disease. Avoid use in patients with a history of hepatic porphyria.",
-      "monitoring_requirements_en": "Monitor baseline CBC & platelet count, LFTs, serum sodium, HLA-B*1502 status, and therapeutic levels (4-12 mcg/mL).",
+      "renal_considerations_en": "Obtain baseline and periodic urinalysis and blood urea nitrogen (BUN). Monitor serum sodium as clinically indicated, particularly in older adults, patients taking diuretics, or those with symptoms suggestive of hyponatremia. Carbamazepine-associated hyponatremia may result from SIADH. Symptomatic hyponatremia requires prompt clinical assessment. Carefully assess treatment benefits and risks in patients with previous renal damage.",
+      "hepatic_considerations_en": "Obtain liver function tests before treatment and periodically thereafter, especially in patients with a history of liver disease. Discontinue carbamazepine when clinically indicated by new or worsening hepatic dysfunction, evidence of liver injury, or active liver disease. Discontinuation should be medically supervised because abrupt withdrawal may precipitate seizures. Carefully assess the benefits and risks before prescribing to patients with previous hepatic damage. Avoid use in patients with a history of hepatic porphyria.",
+      "monitoring_requirements_en": "Obtain baseline CBC, platelet count, and liver function tests; monitor hematologic and hepatic abnormalities and serum sodium as indicated. Screen genetically at-risk patients for HLA-B*15:02 before treatment. Generally avoid carbamazepine in allele-positive patients unless benefits clearly outweigh risks. The usual therapeutic serum concentration is 4–12 mcg/mL.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.oral_contraceptives",
@@ -4621,7 +4780,8 @@
         }
       ],
       "integrative_clinical_flags": [
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "electrolyte_hyponatremia"
       ],
       "tcm_relation_note_zh": "Carbamazepine 為三叉神經痛（中醫面痛、頭風）首選西藥。具經典黑框警告「再生不良性貧血」與 HLA-B*1502 基因型史蒂芬斯-強森症候群（SJS）毒性。中醫診治三叉神經痛患者，須詢問基因篩檢與全血球複查狀況。",
       "board_priority": "high",
@@ -4663,15 +4823,20 @@
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "renal_considerations_en": [
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS",
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "hepatic_considerations_en": [
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS",
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "physiologic_effect_en": [
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#MECHANISM_OF_ACTION"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682237.html",
@@ -4681,7 +4846,10 @@
       "medlineplus_scope": "ingredient_broad",
       "physiologic_effect_en": "In animal models carbamazepine reduces polysynaptic responses and blocks post-tetanic potentiation, depresses thalamic potential and bulbar and polysynaptic reflexes, and greatly reduces or abolishes pain induced by stimulation of the infraorbital nerve. The label states that the mechanism of action remains unknown.",
       "physiologic_effect_zh": "在動物模式中,carbamazepine 可減少多突觸反應並阻斷強直後增益,抑制視丘電位與延腦、多突觸反射,且能大幅減輕或消除刺激眶下神經所誘發的疼痛。標籤明載其作用機轉仍屬未知。",
-      "updated_at": "2026-12-24"
+      "updated_at": "2026-12-24",
+      "hepatic_considerations_zh": "治療前及治療期間須定期檢查肝功能，尤其是具有肝病史的患者。若出現新發或惡化的肝功能異常、肝損傷證據或活動性肝病，應依臨床判斷停藥。停藥應由醫療專業人員監督，以免突然停藥誘發癲癇發作。曾有肝臟損傷者，處方前須審慎權衡治療效益與風險。有肝性紫質症病史者應避免使用本藥。",
+      "renal_considerations_zh": "治療前及治療期間定期進行尿液檢查與血中尿素氮（BUN）檢測。依臨床情況監測血鈉，尤其是高齡患者、使用利尿劑者或出現疑似低血鈉症狀者。卡馬西平引起的低血鈉可能與抗利尿激素分泌不當症候群（SIADH）有關。出現症狀性低血鈉時應立即進行臨床評估。曾有腎臟損傷者，須審慎權衡治療效益與風險。",
+      "monitoring_requirements_zh": "治療前檢查全血球計數、血小板及肝功能；依臨床需要追蹤血液、肝功能及血鈉異常。具遺傳風險的患者須於用藥前篩檢 HLA-B*15:02；陽性患者通常應避免使用，除非預期益處明確大於風險。一般治療血中濃度為 4–12 mcg/mL。"
     },
     {
       "id": "drug.ethosuximide",
@@ -4761,9 +4929,9 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Crosses placenta; use only if clearly needed.",
       "pregnancy_lactation_zh": "懷孕級別 C。通過胎盤；僅於明確需要時使用。",
-      "renal_considerations_en": "Use caution in renal impairment; monitor therapeutic blood levels.",
-      "hepatic_considerations_en": "Use caution in hepatic impairment; baseline and periodic LFTs recommended.",
-      "monitoring_requirements_en": "Monitor therapeutic plasma levels (40-100 mcg/mL), CBC, renal & liver function.",
+      "renal_considerations_en": "Use extreme caution in patients with known renal disease. Periodic urinalysis is recommended; assess renal function and serum drug concentrations when clinically indicated.",
+      "hepatic_considerations_en": "Use extreme caution in patients with known hepatic disease. Periodic liver function testing is recommended.",
+      "monitoring_requirements_en": "Monitor periodic CBC, urinalysis, and liver function tests. Assess serum drug concentrations when clinically indicated; the usual therapeutic range is 40–100 mcg/mL. Investigate signs of infection or blood disorders promptly.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.hydantoin_antiseizure",
@@ -4849,7 +5017,10 @@
       "physiologic_effect_zh": "抑制失神(小發作)癲癇中伴隨意識中斷、每秒三週期的陣發性棘慢波活動,並減少癲癇樣發作的頻率",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 19c924c2-f558-4c78-9277-2d7e0df2f505)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 19c924c2-f558-4c78-9277-2d7e0df2f505), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 19c924c2-f558-4c78-9277-2d7e0df2f505), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_zh": "定期監測全血球計數、尿液分析及肝功能。依臨床需要檢測血中藥物濃度，一般治療濃度為 40–100 mcg/mL。出現感染或血液異常徵象時應儘速評估。",
+      "renal_considerations_zh": "已知腎病患者須極度謹慎使用。建議定期進行尿液分析，並依臨床需要評估腎功能及血中藥物濃度。",
+      "hepatic_considerations_zh": "已知肝病患者須極度謹慎使用，並定期監測肝功能。"
     },
     {
       "id": "drug.gabapentin",
@@ -4944,8 +5115,8 @@
       "pregnancy_lactation_en": "Pregnancy Category C. Excreted in human milk; use caution.",
       "pregnancy_lactation_zh": "懷孕級別 C。分泌至母乳中；慎用。",
       "renal_considerations_en": "Eliminated almost entirely unchanged by the kidneys: mandatory dose reduction based on CrCl (<60 mL/min) and supplemental post-hemodialysis dosing in ESRD.",
-      "hepatic_considerations_en": "No dosage adjustment required (drug is not metabolized by the liver).",
-      "monitoring_requirements_en": "Monitor renal function (CrCl), sedation, dizziness, peripheral edema, and respiratory status when combined with opioids.",
+      "hepatic_considerations_en": "Not metabolized by the liver; not studied in hepatic impairment.",
+      "monitoring_requirements_en": "Monitor renal function, sedation, dizziness, and peripheral edema. Closely monitor respiratory depression and sedation in patients receiving other CNS depressants, including opioids, and those with underlying respiratory impairment.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.opioids",
@@ -5053,7 +5224,10 @@
       "physiologic_effect_zh": "標籤載明 gabapentin 產生鎮痛與抗癲癇作用的確切機轉未明。其結構雖與神經傳導物質 GABA 相關,卻不影響 GABA 的結合、再攝取或分解。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 507bf6d0-e7a2-413d-9848-cd2445a1411d)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 507bf6d0-e7a2-413d-9848-cd2445a1411d), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 507bf6d0-e7a2-413d-9848-cd2445a1411d), no boxed-warning section (LOINC 34066-1) is coded.",
+      "hepatic_considerations_zh": "不經肝臟代謝；沒有肝功能不全病人的研究。",
+      "monitoring_requirements_zh": "監測腎功能、鎮靜程度、頭暈及周邊水腫。併用其他中樞神經抑制劑（包括鴉片類藥物）或本身有呼吸功能障礙者，須嚴密監測呼吸抑制及過度鎮靜。",
+      "renal_considerations_zh": "幾乎完全以原形經腎臟排泄：CrCl <60 mL/min 必須依腎功能調降劑量，末期腎病血液透析後須給予補充劑量。"
     },
     {
       "id": "drug.carbidopa_levodopa",
@@ -5139,9 +5313,9 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Inhibits prolactin secretion; caution in nursing mothers.",
       "pregnancy_lactation_zh": "懷孕級別 C。抑制催乳素分泌；哺乳期慎用。",
-      "renal_considerations_en": "No specific dosage adjustment provided; monitor for enhanced adverse effects.",
-      "hepatic_considerations_en": "Use caution in severe hepatic impairment.",
-      "monitoring_requirements_en": "Monitor motor function, dyskinesias, blood pressure, mental status/psychosis, and skin examination for melanoma.",
+      "renal_considerations_en": "Use caution in patients with renal disease. No specific renal dose-adjustment regimen is established in the cited label. Periodically assess renal function during extended therapy.",
+      "hepatic_considerations_en": "Use caution in patients with hepatic disease and periodically assess hepatic function during long-term therapy.",
+      "monitoring_requirements_en": "Monitor motor response, dyskinesia, blood pressure, psychiatric symptoms, and skin changes suggestive of melanoma. During extended treatment, periodically assess hepatic, hematopoietic, cardiovascular, and renal function. Arrange periodic skin examinations by qualified clinicians.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.mao_inhibitors",
@@ -5228,7 +5402,10 @@
       "physiologic_effect_zh": "carbidopa 抑制周邊去羧基化,使更多 levodopa 得以送入腦部,達到相同療效所需的 levodopa 劑量約可減少 75%,並提高其血中濃度、把半衰期由約 50 分鐘延長到約 1.5 小時;合併使用時 levodopa 引起噁心嘔吐的發生率也較低",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ace5274-b6cf-414c-b9c0-f60e28a9cea5), no boxed-warning section (LOINC 34066-1) is coded.",
+      "monitoring_requirements_zh": "監測運動功能反應、異動症、血壓、精神症狀及疑似黑色素瘤的皮膚變化。長期治療應定期評估肝臟、造血、心血管及腎功能，並由具適當資格的臨床人員定期進行皮膚檢查。",
+      "renal_considerations_zh": "腎病患者須謹慎使用。所引仿單未建立特定腎功能劑量調整方案；長期治療應定期評估腎功能。",
+      "hepatic_considerations_zh": "肝病患者須謹慎使用，長期治療期間應定期評估肝功能。"
     },
     {
       "id": "drug.phenelzine",
@@ -5296,29 +5473,39 @@
       "boxed_warning_zh": "自殺傾向與抗憂鬱藥黑框警告：兒童、青少年及青年 (18-24歲) 服用抗憂鬱藥治療 MDD 時，自殺意念與行為風險增加。",
       "warnings_en": [
         "Hypertensive Crisis & Tyramine Foods: Ingestion of tyramine-rich foods (aged cheeses, red wine, cured meats, yeast extracts) can trigger fatal hypertensive crisis. Maintain dietary restriction for 2 weeks after stopping phenelzine.",
-        "Serotonin Syndrome & Washout: 14-day washout period required before starting another antidepressant (5 weeks for fluoxetine)."
+        "Serotonin syndrome and washout: Allow at least 14 days after stopping phenelzine before initiating another antidepressant, a serotonergic agent, or buspirone. Allow at least 14 days after stopping another MAO inhibitor or a serotonin reuptake inhibitor before starting phenelzine, except for fluoxetine, which requires at least five weeks after discontinuation. Allow sufficient additional time when necessary for clearance of other serotonergic drugs and their active metabolites. All medication transitions must be medically supervised."
       ],
       "warnings_zh": [
         "高血壓危機與酪胺食物：攝取富含酪胺食物（乳酪、紅酒、臘肉、酵母萃取物）可誘發致命高血壓危機。停藥後 2 週內須維持飲食限制。",
-        "血清素症候群與洗脫期：換用其他抗憂鬱藥前須嚴格遵守 14 天洗脫期（Fluoxetine 須 5 週）。"
+        "血清素症候群與停藥間隔：停用苯乙肼後，至少間隔 14 天才可開始其他抗憂鬱藥、血清素作用藥物或 Buspirone。停用其他 MAO 抑制劑或血清素再攝取抑制劑後，至少間隔 14 天才可開始苯乙肼，但 Fluoxetine 例外，停藥後至少須間隔五週。必要時應延長間隔，以確保其他血清素作用藥物及其活性代謝物充分清除。所有藥物轉換均須在醫療監督下進行。"
       ],
       "contraindications_en": [
+        "Hypersensitivity to phenelzine or its ingredients",
         "Pheochromocytoma",
-        "Congestive heart failure or severe renal disease",
-        "Concomitant use of sympathomimetics, SSRIs, SNRIs, TCAs, meperidine, dextromethorphan, or tyramine-rich foods",
-        "Severe hepatic impairment"
+        "Congestive heart failure",
+        "Severe renal impairment or renal disease",
+        "History of liver disease, or abnormal liver function tests",
+        "Drug combinations: sympathomimetics, other MAO inhibitors, serotonergic agents (including SSRIs and SNRIs), TCAs, buspirone, bupropion, meperidine, dextromethorphan, guanethidine, alcohol, and other incompatible CNS depressants or related compounds",
+        "Washout: observe drug-specific intervals, generally at least 14 days, and at least five weeks after stopping fluoxetine before starting phenelzine",
+        "Foods: high-tyramine or high-dopamine foods",
+        "Patients taking phenelzine should not undergo elective surgery requiring general anesthesia or receive cocaine or local anesthetics containing sympathomimetic vasoconstrictors. Discontinue phenelzine at least 10 days before elective surgery under the prescribing clinician's supervision. Consider the potential additive hypotensive effects of spinal anesthesia."
       ],
       "contraindications_zh": [
-        "嗜鉻細胞腫",
-        "充血性心衰竭或嚴重腎臟疾病",
-        "併用交感神經刺激劑、SSRI、SNRI、TCA、Meperidine、Dextromethorphan 或富含酪胺食物",
-        "嚴重肝功能受損"
+        "對苯乙肼或其成分過敏",
+        "嗜鉻細胞瘤",
+        "鬱血性心衰竭",
+        "嚴重腎功能不全或腎臟疾病",
+        "肝病史，或肝功能檢查異常",
+        "藥物併用：交感神經刺激劑、其他 MAO 抑制劑、血清素作用藥物（包括 SSRI、SNRI）、TCA、Buspirone、Bupropion、Meperidine、Dextromethorphan、Guanethidine、酒精及其他不相容的中樞神經抑制劑或相關化合物",
+        "停藥間隔：遵守各藥物的規定，通常至少 14 天；停用 Fluoxetine 後須至少間隔五週才能開始使用苯乙肼",
+        "飲食：高酪胺或高多巴胺食物",
+        "服用苯乙肼的患者不應接受需要全身麻醉的選擇性手術，亦不得使用古柯鹼或含交感神經作用血管收縮劑的局部麻醉藥。選擇性手術前應在處方醫師監督下至少提前 10 天停用苯乙肼。另須考量脊髓麻醉可能產生的加成性低血壓風險。"
       ],
       "pregnancy_lactation_en": "Pregnancy Category C. Safety in pregnancy and lactation has not been established.",
       "pregnancy_lactation_zh": "懷孕級別 C。孕期及哺乳期安全性尚未確立。",
-      "renal_considerations_en": "Contraindicated in severe renal disease or renal failure.",
-      "hepatic_considerations_en": "Contraindicated in severe liver disease or abnormal LFTs.",
-      "monitoring_requirements_en": "Monitor blood pressure frequently (for orthostatic hypotension or hypertensive crisis), suicidal ideation, LFTs, and adherence to tyramine-restricted diet.",
+      "renal_considerations_en": "Contraindicated in severe renal impairment or renal disease.",
+      "hepatic_considerations_en": "Contraindicated with a history of liver disease or abnormal liver function tests.",
+      "monitoring_requirements_en": "Monitor blood pressure frequently, orthostatic symptoms, suicidal thoughts or behavior, and adherence to dietary restrictions. Avoid prohibited tyramine-rich foods during treatment and for two weeks after discontinuation. A history of liver disease or abnormal liver function tests is a contraindication. Symptoms suggesting hypertensive crisis require immediate medical evaluation.",
       "drug_interactions_graded": [
         {
           "with": "drugclass.ssris",
@@ -5374,10 +5561,12 @@
           "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS"
         ],
         "renal_considerations_en": [
-          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS"
+          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS",
+          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#CONTRAINDICATIONS"
         ],
         "hepatic_considerations_en": [
-          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS"
+          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS",
+          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#CONTRAINDICATIONS"
         ],
         "site_of_action_en": [
           "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#CLINICAL_PHARMACOLOGY"
@@ -5395,7 +5584,10 @@
       "site_of_action_zh": "單胺氧化酶 —— 一套廣泛分布於全身的複雜酵素系統",
       "physiologic_effect_en": "The label is explicitly non-committal: it states that drugs inhibiting monoamine oxidase in the laboratory are associated with a number of clinical effects, and that it is unknown whether MAO inhibition itself, other pharmacologic actions, or an interaction of both is responsible for the clinical effects observed.",
       "physiologic_effect_zh": "標籤在此處刻意保留:僅說明在實驗室中抑制單胺氧化酶的藥物會伴隨多種臨床效應,而所觀察到的臨床效果究竟來自單胺氧化酶抑制本身、其他藥理作用,或兩者交互所致,目前並不清楚。",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "renal_considerations_zh": "嚴重腎功能不全或腎臟疾病禁忌使用。",
+      "hepatic_considerations_zh": "有肝病史或肝功能檢查異常者禁忌使用。",
+      "monitoring_requirements_zh": "頻繁監測血壓、姿勢性低血壓症狀、自殺意念或行為，以及飲食限制的遵從情形。治療期間及停藥後兩週均須避免仿單列明的高酪胺食物。既往肝病或肝功能檢查異常屬禁忌。疑似高血壓危象時須立即就醫。"
     },
     {
       "id": "drug.levothyroxine",
@@ -5476,6 +5668,10 @@
         ],
         "boxed_warning_en": [
           "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#BOXED_WARNING"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#DRUG_INTERACTIONS"
         ]
       },
       "review_status": "draft",
@@ -5495,7 +5691,10 @@
       "physiologic_effect_en": "Thyroid hormones act through control of DNA transcription and protein synthesis: T3 and T4 diffuse into the nucleus and bind thyroid receptor proteins, and the hormone-nuclear receptor complex activates gene transcription and synthesis of messenger RNA and cytoplasmic proteins. Physiological actions are produced predominantly by T3, approximately 80% of which is derived from T4 by deiodination in peripheral tissues. Oral levothyroxine is a synthetic T4 that exerts the same physiologic effect as endogenous T4, maintaining normal T4 levels where a deficiency is present.",
       "physiologic_effect_zh": "甲狀腺素透過調控 DNA 轉錄與蛋白質合成發揮作用:T3 與 T4 擴散進入細胞核並結合甲狀腺素受體蛋白,所形成的激素—核受體複合體再啟動基因轉錄與信使 RNA、細胞質蛋白的合成。生理作用主要由 T3 產生,其中約 80% 由 T4 在周邊組織去碘而來。口服 levothyroxine 為合成的 T4,作用與內生性 T4 相同,可在缺乏時維持正常的 T4 濃度。",
       "boxed_warning_zh": "黑框警語：包括左旋甲狀腺素在內的甲狀腺素不得用於治療肥胖或減重。在正常或超出正常範圍的劑量，尤其與擬交感神經胺合用時，可能產生嚴重或威脅生命的毒性效應。",
-      "boxed_warning_en": "BOXED WARNING: Thyroid hormones, including levothyroxine, should not be used for the treatment of obesity or weight loss. Doses within or above the normal range may produce serious or life-threatening toxic effects particularly when given with sympathomimetic amines."
+      "boxed_warning_en": "BOXED WARNING: Thyroid hormones, including levothyroxine, should not be used for the treatment of obesity or weight loss. Doses within or above the normal range may produce serious or life-threatening toxic effects particularly when given with sympathomimetic amines.",
+      "integrative_clinical_flags": [
+        "glucose_effects"
+      ]
     },
     {
       "id": "drug.prednisone",
@@ -5586,7 +5785,8 @@
         "immunosuppression",
         "infection_risk",
         "glucose_effects",
-        "bone_health"
+        "bone_health",
+        "electrolyte_hypokalemia"
       ],
       "field_sources": {
         "mechanism_en": [
@@ -5619,6 +5819,9 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#ADVERSE_REACTIONS"
         ]
       },
       "review_status": "draft",
@@ -5688,7 +5891,8 @@
         }
       ],
       "monitoring_requirements_en": "Monitor blood pressure, blood glucose, serum electrolytes (potassium), body weight/edema, mood/psychiatric changes, and signs of infection (corticosteroids mask fever/inflammation); for prolonged therapy also monitor bone mineral density (osteoporosis risk), ocular pressure/cataracts, and taper gradually to prevent HPA-axis adrenal crisis.",
-      "monitoring_note_zh": "監測血壓、血糖、血鉀、體重水腫、情緒變化與隱性感染（類固醇可能掩蓋發燒發炎）；長期療程另須追蹤骨密度、眼壓／白內障，且停藥必須漸進減量以防 HPA 軸腎上腺危象。"
+      "monitoring_note_zh": "監測血壓、血糖、血鉀、體重水腫、情緒變化與隱性感染（類固醇可能掩蓋發燒發炎）；長期療程另須追蹤骨密度、眼壓／白內障，且停藥必須漸進減量以防 HPA 軸腎上腺危象。",
+      "monitoring_requirements_zh": "監測血壓、血糖、血清電解質（血鉀）、體重／水腫、情緒精神變化及感染徵象（類固醇會遮蔽發燒與發炎表現）；長期治療另須監測骨密度（骨質疏鬆風險）及眼壓／白內障，停藥須漸進減量，以防下視丘—腦垂體—腎上腺軸受抑制而發生腎上腺危象。"
     },
     {
       "id": "drug.semaglutide",
@@ -5979,30 +6183,34 @@
         "室上性心動過速：心房顫動/撲動的心率控制（靜脈劑型）；陣發性室上性心動過速（靜脈劑型）"
       ],
       "contraindications_en": [
-        "Sick sinus syndrome (except with functioning pacemaker)",
-        "Second- or third-degree AV block (except with functioning pacemaker)",
-        "Severe hypotension (systolic < 90 mmHg)",
-        "Acute myocardial infarction with pulmonary congestion",
-        "Concomitant IV beta-blockers"
+        "Sick sinus syndrome, except in patients with a functioning ventricular pacemaker",
+        "Second- or third-degree AV block, except in patients with a functioning ventricular pacemaker",
+        "Systolic blood pressure below 90 mmHg",
+        "Known hypersensitivity to diltiazem",
+        "Acute myocardial infarction with pulmonary congestion documented on admission"
       ],
       "contraindications_zh": [
-        "病竇症候群（有功能心律器除外）",
-        "二度或三度房室傳導阻滯（有功能心律器除外）",
-        "嚴重低血壓（收縮壓<90 mmHg）",
-        "伴肺充血的急性心肌梗塞",
-        "禁止與靜脈注射β阻斷劑合用"
+        "病竇症候群，但具有正常運作心室節律調節器者除外",
+        "二度或三度房室傳導阻滯，但具有正常運作心室節律調節器者除外",
+        "收縮壓低於 90 mmHg",
+        "已知對地爾硫卓過敏",
+        "入院時已確認伴隨肺充血的急性心肌梗塞"
       ],
       "warnings_en": [
         "Cardiac conduction abnormalities: can cause bradycardia and AV block — monitor ECG.",
         "Heart failure: use with caution; can worsen systolic heart failure.",
         "Hypotension.",
-        "Drug interactions: inhibits CYP3A4; multiple significant interactions including cyclosporine, simvastatin."
+        "Drug interactions: inhibits CYP3A4; multiple significant interactions including cyclosporine, simvastatin.",
+        "Intravenous diltiazem only: Do not administer with intravenous beta-blockers concurrently or within a few hours of one another.",
+        "Beta-blockers: Concomitant therapy may increase the risk of excessive cardiac conduction suppression and requires clinical assessment."
       ],
       "warnings_zh": [
         "心臟傳導異常：可能引起心跳過緩與房室傳導阻滯——監測心電圖。",
         "心衰竭：謹慎使用；可能加重收縮性心衰竭。",
         "低血壓。",
-        "藥物交互作用：抑制CYP3A4；與環孢素、辛伐他汀等多種藥物有顯著交互作用。"
+        "藥物交互作用：抑制CYP3A4；與環孢素、辛伐他汀等多種藥物有顯著交互作用。",
+        "僅限地爾硫卓靜脈注射劑：不得與靜脈注射 β 阻斷劑同時或在相隔數小時內給藥。",
+        "β 阻斷劑：併用可能增加過度抑制心臟傳導的風險，須經臨床評估。"
       ],
       "adverse_effects_en": [
         "Bradycardia",
@@ -6037,7 +6245,8 @@
           "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#CONTRAINDICATIONS"
         ],
         "warnings_en": [
-          "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#WARNINGS"
+          "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#WARNINGS",
+          "DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bba03666-ff4f-4bf6-fa92-78e1ec2d9073 (diltiazem hydrochloride injection CONTRAINDICATIONS; second label — supports only the line marked as injection only)"
         ],
         "adverse_effects_en": [
           "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#ADVERSE_REACTIONS"
@@ -6056,6 +6265,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.diltiazem",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/196fc367-330e-4d15-b1d6-084ad3f97ae7.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#WARNINGS"
         ]
       },
       "review_status": "draft",
@@ -6075,7 +6287,10 @@
       "physiologic_effect_en": "Inhibition of calcium ion influx during membrane depolarization produces dilation of epicardial and subendocardial coronary arteries and inhibits coronary artery spasm; myocardial oxygen demand falls through reductions in heart rate and systemic blood pressure at submaximal and maximal exercise workloads",
       "physiologic_effect_zh": "抑制細胞膜去極化時的鈣離子內流,使心外膜與心內膜下的冠狀動脈擴張並抑制冠狀動脈痙攣;在次大與最大運動負荷下降低心率與全身血壓,因而減少心肌耗氧量",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 196fc367-330e-4d15-b1d6-084ad3f97ae7)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 196fc367-330e-4d15-b1d6-084ad3f97ae7), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 196fc367-330e-4d15-b1d6-084ad3f97ae7), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia"
+      ]
     },
     {
       "id": "drug.atenolol",
@@ -6183,6 +6398,10 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.atenolol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ca8dd77-cdac-41fe-a742-b1b32551203b.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#ADVERSE_REACTIONS",
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#WARNINGS"
         ]
       },
       "review_status": "draft",
@@ -6202,7 +6421,12 @@
       "physiologic_effect_en": "Beta1-selective adrenergic blockade without membrane stabilizing or intrinsic sympathomimetic (partial agonist) activity",
       "physiologic_effect_zh": "選擇性阻斷乙型第一型腎上腺素受體,不具膜穩定作用,也沒有內在擬交感(部分促效)活性",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 4ca8dd77-cdac-41fe-a742-b1b32551203b)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ca8dd77-cdac-41fe-a742-b1b32551203b), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ca8dd77-cdac-41fe-a742-b1b32551203b), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia",
+        "masking_hypoglycemia",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.carvedilol",
@@ -6234,17 +6458,21 @@
       ],
       "contraindications_en": [
         "Bronchial asthma or related bronchospastic conditions",
-        "Second- or third-degree AV block without functioning pacemaker",
-        "Sick sinus syndrome without functioning pacemaker",
+        "Second- or third-degree AV block",
+        "Sick sinus syndrome",
+        "Severe bradycardia (unless a permanent pacemaker is in place)",
         "Cardiogenic shock or decompensated heart failure requiring IV inotropic therapy",
-        "Severe bradycardia"
+        "Severe hepatic impairment",
+        "History of a serious hypersensitivity reaction (e.g., Stevens-Johnson syndrome, anaphylaxis, angioedema) to carvedilol or any component"
       ],
       "contraindications_zh": [
-        "支氣管哮喘或相關支氣管痙攣疾病",
-        "無功能心律器的二度或三度房室傳導阻滯",
-        "無功能心律器的病竇症候群",
-        "心原性休克或需靜脈正性肌力藥物的失代償性心衰竭",
-        "嚴重心跳過緩"
+        "支氣管氣喘或相關支氣管痙攣疾病",
+        "二度或三度房室傳導阻滯",
+        "病竇症候群",
+        "嚴重心跳過緩（已裝永久性心律調節器者除外）",
+        "心因性休克，或需靜脈強心藥物的失代償性心衰竭",
+        "嚴重肝功能不全",
+        "對 carvedilol 或任何成分曾有嚴重過敏反應（如史蒂芬強生症候群、過敏性休克、血管性水腫）"
       ],
       "warnings_en": [
         "Abrupt cessation: angina, MI, and arrhythmia can occur — taper gradually.",
@@ -6312,6 +6540,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.carvedilol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/32098c09-7580-4975-a3e1-31b619c04c69.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:32098c09-7580-4975-a3e1-31b619c04c69#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -6331,7 +6562,13 @@
       "physiologic_effect_en": "Combined nonselective beta-blockade and alpha1-blockade with no intrinsic sympathomimetic activity; in heart failure it significantly reduced systemic blood pressure, pulmonary artery pressure, right atrial pressure, systemic vascular resistance and heart rate, while stroke volume index increased",
       "physiologic_effect_zh": "同時具非選擇性乙型阻斷與甲型第一型阻斷作用,且無內在擬交感活性;用於心衰竭時可明顯降低全身血壓、肺動脈壓、右心房壓、全身血管阻力與心率,而每搏輸出量指數上升",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 32098c09-7580-4975-a3e1-31b619c04c69)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 32098c09-7580-4975-a3e1-31b619c04c69), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 32098c09-7580-4975-a3e1-31b619c04c69), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia",
+        "masking_hypoglycemia",
+        "orthostatic_hypotension",
+        "glucose_effects"
+      ]
     },
     {
       "id": "drug.letrozole",
@@ -6727,7 +6964,7 @@
           "dailymed:1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa#OVERDOSAGE"
         ]
       },
-      "overdose_en": "Overdose (including ingestion >50g) has occurred; hypoglycemia in ~10% of cases (causal link not established); lactic acidosis reported in ~32% of overdose cases. Metformin is dialyzable (clearance up to 170 mL/min); hemodialysis may be useful for drug removal.",
+      "overdose_en": "Metformin overdose may cause life-threatening lactic acidosis; hypoglycemia has also been reported. The cited label describes historical overdose reports, including ingestion exceeding 50 g, with lactic acidosis reported in approximately 32% and hypoglycemia in approximately 10% of overdose cases; a causal relationship with hypoglycemia was not established. These reports do not establish a safe overdose threshold. Any suspected overdose requires urgent medical evaluation. If metformin-associated lactic acidosis is diagnosed or strongly suspected, discontinue metformin, provide hospital-based supportive care, and initiate prompt hemodialysis. Metformin can be removed by hemodialysis, with clearance reaching 170 mL/min under favorable hemodynamic conditions.",
       "drug_interactions_en": [
         "Carbonic anhydrase inhibitors (topiramate, zonisamide, acetazolamide, dichlorphenamide): may increase risk of lactic acidosis",
         "Drugs reducing metformin clearance (OCT2/MATE inhibitors — ranolazine, vandetanib, dolutegravir, cimetidine): may increase metformin exposure and lactic acidosis risk",
@@ -6770,7 +7007,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。標籤未指定單一分子標的,故 drugtarget_id 留空,誠實反映標籤本身的不確定性,而非漏填。PCOS 之仿單外使用落差已於 off_label_en/zh 說明。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "二甲雙胍過量可能造成危及生命的乳酸中毒，亦曾報告低血糖。所引仿單記載歷史過量通報，包括攝入超過 50 g 的案例；約 32% 過量案例報告乳酸中毒，約 10% 報告低血糖，但低血糖與藥物的因果關係未確立。這些報告並不代表存在安全的過量門檻。任何疑似過量均須緊急接受醫療評估。若確診或高度懷疑二甲雙胍相關乳酸中毒，須立即停藥、於醫院進行支持性治療並儘速執行血液透析。二甲雙胍可經血液透析移除，在良好血液動力學條件下，清除率可達 170 mL/min。"
     },
     {
       "id": "drug.progesterone",
@@ -6899,7 +7137,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。這是本批 CRITICAL 落差最大的一張卡——標籤禁忌孕期,診所卻常用於黃體期/早期妊娠支持,已在 off_label_en/zh 與 contraindications 逐項標註,務必讓臨床使用者看到此區別,避免誤讀「孕期禁忌」為反對 ART 用法的安全訊號。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "目前尚未於人體進行過量研究；如發生過量應停藥並給予症狀支持治療。"
     },
     {
       "id": "drug.estradiol",
@@ -7032,7 +7271,7 @@
           "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/4083/properties.json (estradiol, tty=IN, verified 2026-12-16) — Card is Estradiol (oral micronized), bound SPL: ESTRADIOL TABLET [A-S MEDICATION SOLUTIONS] (not valerate ester) — matches estradiol (IN 4083)."
         ]
       },
-      "overdose_en": "Serious ill effects have not been reported following acute ingestion of large doses of estrogen-containing oral contraceptives by young children; overdosage may cause nausea/vomiting and withdrawal bleeding in females.",
+      "overdose_en": "Estrogen overdose may cause nausea, vomiting, and withdrawal bleeding. Historical observations involving accidental ingestion of estrogen-containing oral contraceptives do not establish the safety of estradiol overdose. Seek medical or poison-center advice after suspected overdose.",
       "drug_interactions_en": [
         "CYP3A4 inducers (St. John's Wort/Hypericum perforatum, phenobarbital, carbamazepine, rifampin): may reduce plasma estrogen concentrations, decreasing therapeutic effect and/or altering bleeding profile",
         "CYP3A4 inhibitors (erythromycin, clarithromycin, ketoconazole, itraconazole, ritonavir, grapefruit juice): may increase plasma estrogen concentrations and side effects",
@@ -7074,7 +7313,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。落差同 progesterone:標籤孕期禁忌(Category X)針對非孕期 HRT 適應症,ART/FET 子宮內膜準備用法未被涵蓋,已於 off_label_en/zh 詳述,避免誤讀。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "雌激素過量可能引起噁心、嘔吐及撤退性出血。既往含雌激素口服避孕藥的誤服觀察資料，不能證實雌二醇過量的安全性。疑似過量時應尋求醫療或毒物管制中心指導。"
     },
     {
       "id": "drug.zolpidem",
@@ -7242,7 +7482,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。唑吡坦為 Schedule IV 管制藥物。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "上市後經驗顯示，單獨使用唑吡坦或併用中樞神經抑制劑過量，曾導致嗜睡至昏迷不等之意識障礙、心血管及／或呼吸抑制，甚至致死結局。"
     },
     {
       "id": "drug.lorazepam",
@@ -7362,7 +7603,7 @@
           "dailymed:6c5356b1-c199-49ad-bb00-fd67c6691f74#OVERDOSAGE"
         ]
       },
-      "overdose_en": "Characterized by CNS depression ranging from drowsiness to coma; severe cases may develop respiratory depression and coma. Combination with other CNS depressants (alcohol, opioids) may be fatal. Flumazenil can reverse sedative effects but may precipitate withdrawal/seizures, particularly with long-term dependence.",
+      "overdose_en": "Lorazepam overdose may cause CNS depression, respiratory depression, and coma, with potentially fatal outcomes when combined with other CNS depressants, including alcohol and opioids. Immediate medical assessment and supportive care are required. Flumazenil may precipitate severe withdrawal or seizures, particularly in dependent patients or mixed overdoses, and should be used only by qualified clinicians when appropriate.",
       "drug_interactions_en": [
         "Opioids: increased respiratory depression risk (different CNS respiratory-control receptor sites)",
         "Other CNS depressants (alcohol, barbiturates, antipsychotics, sedative/hypnotics, anxiolytics, antidepressants, narcotic analgesics, sedative antihistamines, anticonvulsants, anesthetics): additive CNS-depressant effects",
@@ -7407,7 +7648,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。勞拉西泮為 Schedule IV 管制藥物。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "勞拉西泮過量可能造成中樞神經抑制、呼吸抑制及昏迷；與其他中樞神經抑制劑（包括酒精及鴉片類藥物）併用時可能致命。須立即接受醫療評估及支持性治療。氟馬西尼可能誘發嚴重戒斷反應或癲癇，尤其長期依賴或混合過量患者，僅能由具資格的臨床人員評估後適當使用。"
     },
     {
       "id": "drug.alprazolam",
@@ -7530,7 +7772,7 @@
           "dailymed:0cf8b567-201b-44fa-8fd3-c74023aff44f#OVERDOSAGE"
         ]
       },
-      "overdose_en": "Characterized by CNS depression ranging from drowsiness to coma; severe cases may develop respiratory depression and coma. Combination with other CNS depressants may be fatal. Flumazenil can reverse sedative effects but risk of withdrawal seizures, particularly with long-term dependence.",
+      "overdose_en": "Alprazolam overdose may cause profound CNS depression, respiratory depression, or coma. Co-ingestion of other CNS depressants, including alcohol and opioids, may be fatal. Seek immediate medical assessment and supportive care. Flumazenil carries a risk of severe withdrawal and seizures, especially in benzodiazepine-dependent patients and mixed overdoses; its use requires specialist clinical assessment.",
       "drug_interactions_en": [
         "Opioids: increased respiratory depression risk",
         "Other CNS depressants: additive CNS-depressant effects",
@@ -7577,7 +7819,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。阿普唑侖為 Schedule IV 管制藥物。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "阿普唑侖過量可能造成嚴重中樞神經抑制、呼吸抑制或昏迷；同時攝入其他中樞神經抑制劑（包括酒精及鴉片類藥物）可能致命。須立即接受醫療評估及支持性治療。氟馬西尼可能造成嚴重戒斷反應及癲癇，尤其苯二氮平類藥物依賴者及混合過量患者，須經專業臨床評估後使用。"
     },
     {
       "id": "drug.sertraline",
@@ -7690,7 +7933,8 @@
       "pregnancy_lactation_zh": "孕期:暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關;已發表流行病學研究顯示第一孕期暴露之重大先天缺陷風險與背景值無差異,惟部分研究顯示特定缺陷增加(尚無定論)。第三孕期暴露對新生兒有臨床注意事項。哺乳:已發表資料顯示人乳中舍曲林/代謝物濃度低(一項匯總分析約為母體血清濃度之 2%);研究中之嬰兒未見不良反應。",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "electrolyte_hyponatremia"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑或近期手術患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據,不自行設定門檻。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫,不宜以證型延誤處置。",
@@ -7725,9 +7969,12 @@
         ],
         "overdose_en": [
           "dailymed:52c88667-c67e-4d42-b319-afb354713b1e#OVERDOSAGE"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:52c88667-c67e-4d42-b319-afb354713b1e#WARNINGS_AND_PRECAUTIONS"
         ]
       },
-      "overdose_en": "Reported effects include seizures (may be delayed), altered mental status/coma, cardiovascular toxicity (QRS/QTc prolongation, hypertension more common than hypotension), and serotonin syndrome (higher risk with multi-drug proserotonergic overdose). Consider activated charcoal early; contact Poison Control.",
+      "overdose_en": "Sertraline overdose may cause delayed seizures, altered consciousness or coma, delayed cardiovascular toxicity including QRS/QTc prolongation, blood pressure abnormalities, and serotonin syndrome. Seek immediate medical or poison-center guidance. Activated charcoal may be considered by medical professionals in appropriate early presentations.",
       "drug_interactions_en": [
         "MAOIs (incl. linezolid, IV methylene blue): contraindicated — serotonin syndrome risk",
         "Pimozide: contraindicated — QTc prolongation/arrhythmia risk",
@@ -7786,7 +8033,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "舍曲林過量可能引發延遲性癲癇發作、意識改變或昏迷、延遲性心血管毒性（包括 QRS／QTc 延長）、血壓異常及血清素症候群。應立即尋求醫療或毒物管制中心指導；適當的早期病例可由醫療專業人員評估是否使用活性碳。"
     },
     {
       "id": "drug.escitalopram",
@@ -7891,7 +8139,8 @@
       "pregnancy_lactation_zh": "有抗憂鬱藥物孕期暴露登錄系統可供通報。暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關。現有已發表流行病學/上市後資料未確立與重大先天缺陷或流產風險增加之關聯。SSRI(含艾司西酞普蘭)孕期暴露有新生兒持續性肺動脈高壓 (PPHN) 及新生兒適應不良之風險。艾司西酞普蘭與消旋西酞普蘭之動物生殖試驗顯示,劑量高於人體治療劑量時對胚胎/胎兒及產後發育有不良影響(含胎兒結構異常)。未治療之憂鬱症本身即帶有母胎風險(孕期停用抗憂鬱藥物較易復發)。",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "electrolyte_hyponatremia"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫。",
@@ -7923,6 +8172,10 @@
         ],
         "drug_interactions_en": [
           "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#DRUG_INTERACTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_en": [
@@ -8105,7 +8358,7 @@
           "dailymed:1f74b23d-f2eb-4c18-a583-d608b7713694#OVERDOSAGE"
         ]
       },
-      "overdose_en": "Death from overdose has occurred, typically with concurrent CNS depressants (alcohol, chloral hydrate, diazepam, amobarbital, chlordiazepoxide, meprobamate). Most severe reported reactions with trazodone alone: priapism, respiratory arrest, seizures, ECG changes (QT prolongation), SIADH. No specific antidote; consider multiple-drug involvement.",
+      "overdose_en": "Fatal overdoses involving trazodone and other CNS depressants, including alcohol, have been reported. Severe manifestations of trazodone overdose alone include priapism, respiratory arrest, seizures, QT prolongation, and SIADH. No specific antidote is available. Suspected overdose requires immediate medical assessment, including consideration of other ingested substances.",
       "drug_interactions_en": [
         "MAOIs (including linezolid, IV methylene blue): contraindicated — serotonin syndrome risk",
         "Other serotonergic drugs (triptans, TCAs/SSRIs, fentanyl, lithium, tramadol, tryptophan, buspirone, St. John's Wort): increased serotonin syndrome risk",
@@ -8168,7 +8421,8 @@
       "gap_note_zh": "本卡為診所常用頻率擴充新建(原方劑課程未涵蓋)。off_label_en/zh 已標明此藥於本診所最常見的低劑量助眠用法,與本標籤核准之憂鬱症劑量範圍/實證基礎不同。",
       "review_status": "draft",
       "authored_by": "Claude",
-      "updated_at": "2026-08-11"
+      "updated_at": "2026-08-11",
+      "overdose_zh": "已有曲唑酮與其他中樞神經抑制劑（包括酒精）共同過量而死亡的報告。單獨曲唑酮過量亦可能造成陰莖異常持續勃起、呼吸停止、癲癇發作、QT 延長及抗利尿激素分泌不當症候群（SIADH）。目前無專一解毒劑。疑似過量須立即接受醫療評估，包括確認是否同時攝入其他物質。"
     },
     {
       "id": "drug.ibuprofen",
@@ -8352,9 +8606,12 @@
       "review_status": "draft",
       "authored_by": "Claude",
       "updated_at": "2026-08-11",
-      "monitoring_requirements_en": "Use lowest effective dose for shortest duration; monitor blood pressure, renal function (serum creatinine/eGFR), hemoglobin/hematocrit during chronic use, and clinical signs of GI ulceration/bleeding or fluid retention.",
-      "monitoring_note_zh": "採最低有效劑量與最短療程；慢性使用者須追蹤血壓、腎功能、血紅素及消化道潰瘍出血或水腫警訊，並留意與低劑量阿斯匹靈的競爭拮抗。",
-      "renal_considerations_en": "Avoid in advanced renal disease; monitor renal function closely in CKD, elderly, heart failure, or concomitant RAS-blocker/diuretic use."
+      "monitoring_requirements_en": "Use the lowest effective dose for the shortest necessary duration. Monitor blood pressure throughout treatment and assess for GI bleeding, fluid retention, and renal dysfunction. Periodically monitor CBC and serum chemistry during long-term therapy.",
+      "monitoring_note_zh": "布洛芬可能干擾低劑量阿斯匹靈的抗血小板作用。因心血管保護而服用阿斯匹靈者，併用布洛芬前應諮詢醫療專業人員，不得自行停用阿斯匹靈。長期使用者應定期追蹤血紅素及相關血液檢查。血壓須於整個治療期間監測，見「監測需求」。",
+      "renal_considerations_en": "Avoid in advanced renal disease; monitor renal function closely in CKD, elderly, heart failure, or concomitant RAS-blocker/diuretic use.",
+      "monitoring_requirements_zh": "採最低有效劑量及最短必要療程。整個治療期間監測血壓，並評估消化道出血、液體滯留及腎功能異常。長期使用時定期監測全血球計數及血清生化檢查。",
+      "renal_considerations_zh": "晚期腎病應避免使用；慢性腎病、高齡、心臟衰竭或併用 RAS 阻斷劑／利尿劑患者須嚴密監測腎功能。",
+      "monitoring_note_en": "Ibuprofen may interfere with the antiplatelet effect of low-dose aspirin. People taking aspirin for cardiovascular protection should consult a healthcare professional before using ibuprofen and must not stop aspirin on their own. Long-term users should have hemoglobin and related blood tests checked periodically. Monitor blood pressure throughout treatment; see Monitoring requirements."
     },
     {
       "id": "drug.naproxen",
@@ -8536,9 +8793,12 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Use lowest effective dose for shortest duration; monitor blood pressure, renal function (CrCl/serum creatinine), CBC/hemoglobin, liver enzymes during chronic use, and clinical signs of GI bleeding or edema/heart failure exacerbation.",
-      "monitoring_note_zh": "採最低有效劑量與最短療程；長期使用須追蹤血壓、腎功能、血紅素／CBC、肝功能及胃腸道出血或水腫心衰惡化警訊。",
-      "renal_considerations_en": "Not recommended in moderate-to-severe renal impairment (CrCl <30 mL/min); monitor renal function closely in CKD or volume depletion."
+      "monitoring_requirements_en": "Use the lowest effective dose for the shortest necessary duration. Monitor blood pressure during initiation and throughout therapy. Assess renal function and signs of GI bleeding, edema, or worsening heart failure. Consider periodic CBC and serum chemistry testing during long-term treatment.",
+      "monitoring_note_zh": "長期使用者可依臨床情況考慮定期監測血紅素、全血球計數及肝功能。血壓須自起始治療起於整個療程監測，見「監測需求」。",
+      "renal_considerations_en": "Not recommended in moderate-to-severe renal impairment (CrCl <30 mL/min); monitor renal function closely in CKD or volume depletion.",
+      "monitoring_requirements_zh": "採最低有效劑量及最短必要療程。起始治療及整個療程均須監測血壓，並評估腎功能、消化道出血、水腫或心臟衰竭惡化徵象。長期治療時可考慮定期檢查全血球計數及血清生化。",
+      "renal_considerations_zh": "中重度腎功能不全（CrCl <30 mL/min）不建議使用；慢性腎病或血容積不足的患者須嚴密監測腎功能。",
+      "monitoring_note_en": "For long-term users, consider periodic hemoglobin, CBC, and liver function tests as clinically indicated. Monitor blood pressure from the start of treatment and throughout therapy; see Monitoring requirements."
     },
     {
       "id": "drug.acetaminophen",
@@ -8673,9 +8933,13 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Verify total 24-hour acetaminophen intake from ALL single-ingredient and combination OTC/prescription products (do not exceed labeled adult daily maximum—commonly 3,000–4,000 mg/day, lower in hepatic impairment or chronic alcohol use); monitor AST/ALT and bilirubin in patients with liver disease or suspected overdose.",
-      "monitoring_note_zh": "務必加總所有單方與複方成藥／處方藥的 24 小時總劑量（成人不超過標示日上限，肝病或長期飲酒者須更嚴格減量）；肝病或疑過量者須監測 AST/ALT 與膽紅素。",
-      "hepatic_considerations_en": "Severe hepatic impairment or active severe liver disease carries heightened hepatotoxicity risk; reduce maximum daily dose or consult prescriber."
+      "monitoring_requirements_en": "Reconcile acetaminophen intake from all prescription and OTC products over 24 hours. For this 500 mg gelcap product, do not exceed six gelcaps (3,000 mg) in 24 hours unless directed by a clinician. The liver warning identifies intake above 4,000 mg in 24 hours as a risk for severe liver injury; this is not the recommended daily dose. Avoid combining acetaminophen-containing products. Patients with liver disease should consult a clinician before use, and daily consumption of three or more alcoholic drinks increases liver injury risk. Suspected overdose requires immediate medical or poison control assessment, even without symptoms.",
+      "monitoring_note_zh": "核對所有單方及複方成藥與處方藥中的乙醯胺酚成分，確認 24 小時總劑量不超過適用的每日上限；不得自行合併使用多種含乙醯胺酚的製劑。肝病或長期飲酒者用藥前應先諮詢醫療專業人員，不得自行調整劑量。疑似過量即使沒有症狀亦須立即尋求醫療協助，由醫療人員評估血中乙醯胺酚濃度、AST／ALT、膽紅素及其他必要檢查。",
+      "hepatic_considerations_en": "Patients with liver disease should consult a healthcare professional before using acetaminophen. Severe hepatic impairment or active severe liver disease requires individualized clinical assessment. Do not self-adjust the maximum daily dose or combine multiple acetaminophen-containing products.",
+      "monitoring_requirements_zh": "核對 24 小時內所有處方及非處方藥品中的乙醯胺酚總攝取量。本 500 mg 膠囊產品每日不得超過 6 顆（3,000 mg），除非醫療專業人員另有指示。標籤所列 24 小時超過 4,000 mg 為嚴重肝損傷風險警示，並非建議每日劑量。避免同時使用其他含乙醯胺酚的產品。有肝病者使用前應諮詢醫療專業人員，每日飲用三杯或以上酒精飲料亦會增加肝損傷風險。懷疑過量時，即使尚無症狀，也應立即就醫或聯絡毒物控制中心。",
+      "overdose_zh": "過量警語：一旦發生過量，應立即尋求醫療協助或聯繫毒物管制中心（1-800-222-1222）。即使未見明顯徵象或症狀，成人與兒童均須迅速接受醫療處置。",
+      "hepatic_considerations_zh": "肝病患者使用乙醯胺酚前應諮詢醫療專業人員。重度肝功能不全或活動性嚴重肝病須接受個別臨床評估。不得自行調整每日最高劑量或合併使用多種含乙醯胺酚的製劑。",
+      "monitoring_note_en": "Check every single-ingredient and combination OTC and prescription product for acetaminophen, and confirm that the 24-hour total does not exceed the applicable daily maximum; do not combine acetaminophen-containing products on your own. People with liver disease or long-term alcohol use should consult a healthcare professional before use and must not adjust the dose themselves. Suspected overdose requires immediate medical help even without symptoms; clinicians will assess the serum acetaminophen level, AST/ALT, bilirubin, and other necessary tests."
     },
     {
       "id": "drug.cyclobenzaprine",
@@ -8797,7 +9061,8 @@
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b09ca979-ab6b-441b-a66f-41ca32eae6cb.xml"
         ],
         "monitoring_requirements_en": [
-          "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS"
+          "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS",
+          "https://pubmed.ncbi.nlm.nih.gov/37139824/"
         ],
         "hepatic_considerations_en": [
           "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS"
@@ -8873,9 +9138,12 @@
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid b09ca979-ab6b-441b-a66f-41ca32eae6cb)未標記黑框警語區段(LOINC 34066-1)。",
       "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b09ca979-ab6b-441b-a66f-41ca32eae6cb), no boxed-warning section (LOINC 34066-1) is coded.",
-      "monitoring_requirements_en": "Intended for short-term use only (typically 2–3 weeks). Monitor for excessive sedation, anticholinergic effects (urinary retention, blurred vision, dry mouth, confusion—avoid in older adults per Beers criteria), serotonin syndrome with serotonergic agents, and cardiac arrhythmias/conduction abnormalities.",
+      "monitoring_requirements_en": "Use cyclobenzaprine only for short-term treatment, generally no longer than 2–3 weeks. The 2023 AGS Beers Criteria recommend generally avoiding cyclobenzaprine in adults aged 65 years and older because of sedation, anticholinergic effects, and fracture risk. If treatment is clinically justified despite these risks, the immediate-release tablet labeling recommends starting with a 5 mg dose and titrating slowly. Monitor for excessive sedation, anticholinergic effects, serotonin syndrome, and cardiac rhythm or conduction abnormalities.",
       "monitoring_note_zh": "僅供短期使用（通常 2–3 週）。監測過度嗜睡、抗膽鹼副作用（尿瀦留、視力模糊、譫妄——高齡者依 Beers 準則多建議避免）、血清素症候群及心律傳導異常。",
-      "hepatic_considerations_en": "Start at 5 mg and titrate slowly in mild hepatic impairment; NOT recommended in moderate-to-severe hepatic impairment."
+      "hepatic_considerations_en": "Start at 5 mg and titrate slowly in mild hepatic impairment; NOT recommended in moderate-to-severe hepatic impairment.",
+      "monitoring_requirements_zh": "環苯扎林僅適合短期治療，通常不超過 2–3 週。2023 年 AGS Beers Criteria 建議 65 歲及以上成人原則上避免使用，因其具有鎮靜、抗膽鹼副作用及骨折風險。若經臨床評估仍有必要使用，速放錠標籤建議由 5 mg 劑量開始並緩慢調整。監測過度鎮靜、抗膽鹼副作用、血清素症候群及心律或傳導異常。",
+      "overdose_zh": "最常見為嗜睡與心搏過速；次常見震顫、激動、昏迷、共濟失調、高血壓、構音不清、意識混亂、頭暈、噁心嘔吐與幻覺；罕見但危急包括心跳驟停、胸痛、心律不整、嚴重低血壓、癲癇發作及抗精神病藥惡性症候群。心電圖 QRS 變寬為重要毒性指標，應聯繫毒物管制中心處置。",
+      "hepatic_considerations_zh": "輕度肝功能不全應自 5 mg 起始並緩慢調量；中重度肝功能不全不建議使用。"
     },
     {
       "id": "drug.celecoxib",
@@ -9039,9 +9307,12 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Monitor blood pressure, cardiovascular symptoms (boxed warning: CV thrombotic risk—contraindicated for CABG perioperative pain), renal function, CBC, and GI bleeding signs; screen for sulfonamide allergy and CYP2C9 poor metabolizer status.",
-      "monitoring_note_zh": "監測血壓、心血管血栓警訊（黑框警語，禁用於 CABG 圍術期止痛）、腎功能、CBC 與胃出血徵象；用藥前核對磺胺類藥物過敏史與 CYP2C9 代謝狀態。",
-      "hepatic_considerations_en": "Reduce daily dose by 50% in moderate hepatic impairment (Child-Pugh B); NOT recommended in severe hepatic impairment (Child-Pugh C)."
+      "monitoring_requirements_en": "Monitor blood pressure, cardiovascular symptoms, renal function, and GI bleeding. Consider periodic CBC and serum chemistry during long-term therapy. Screen for labeled hypersensitivity contraindications, including allergic-type reactions to sulfonamides. In adults known or suspected to be CYP2C9 poor metabolizers, initiate at half the lowest recommended dose. Celecoxib is contraindicated in the setting of CABG surgery.",
+      "monitoring_note_zh": "心血管血栓風險屬黑框警語。用藥前須核對磺胺類藥物過敏史，曾對磺胺類藥物發生過敏型反應者屬仿單禁忌。不要求所有患者常規接受 CYP2C9 基因篩檢；已知或疑似 CYP2C9 低代謝者的起始劑量見「監測需求」。",
+      "hepatic_considerations_en": "Reduce daily dose by 50% in moderate hepatic impairment (Child-Pugh B); NOT recommended in severe hepatic impairment (Child-Pugh C).",
+      "monitoring_requirements_zh": "監測血壓、心血管症狀、腎功能及消化道出血。長期治療可考慮定期檢查全血球計數及血清生化。篩檢仿單列明的過敏禁忌，包括對磺胺類藥物曾發生過敏型反應者。已知或疑似 CYP2C9 低代謝的成人，應以最低建議劑量的一半起始。冠狀動脈繞道手術相關情境禁忌使用塞來昔布。",
+      "hepatic_considerations_zh": "中度肝功能不全（Child-Pugh B）每日劑量應減半；重度肝功能不全（Child-Pugh C）不建議使用。",
+      "monitoring_note_en": "Cardiovascular thrombotic risk is a boxed warning. Check for sulfonamide allergy before use; a previous allergic-type reaction to sulfonamides is a labeled contraindication. Routine CYP2C9 genetic testing is not required for all patients; for the starting dose in known or suspected CYP2C9 poor metabolizers, see Monitoring requirements."
     },
     {
       "id": "drug.omeprazole",
@@ -9599,6 +9870,12 @@
         ],
         "renal_considerations_en": [
           "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#BOXED_WARNING",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
         ]
       },
       "review_status": "draft",
@@ -9684,10 +9961,18 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Monitor closely for respiratory depression and sedation (especially within the first 24–72 hours of initiation or dose escalation, boxed warning), bowel function (prophylactic bowel regimen for opioid-induced constipation), signs of misuse/opioid use disorder, orthostatic hypotension, and ensure naloxone rescue availability for high-risk patients.",
-      "monitoring_note_zh": "起始或增量後前 24–72 小時須密切監測呼吸抑制與過度鎮靜（黑框警語）；追蹤便秘預防、姿勢性低血壓、濫用風險，並對高風險病人評估備用 naloxone 解毒劑。",
-      "hepatic_considerations_en": "Initiate at lower doses (1/3 to 1/2 of usual starting dose) in hepatic impairment and titrate cautiously while monitoring for respiratory depression.",
-      "renal_considerations_en": "Oxycodone and metabolites accumulate in renal impairment; initiate with a lower dose and titrate slowly while monitoring sedation and respiratory status."
+      "monitoring_requirements_en": "Monitor respiratory depression and excessive sedation throughout therapy, particularly during initiation and dose escalation. Assess bowel function, hypotension, misuse, and opioid use disorder. Discuss access to opioid overdose reversal agents, such as naloxone and nalmefene, especially for patients at increased overdose risk.",
+      "monitoring_note_zh": "整個治療期間都須監測呼吸抑制與過度鎮靜，起始或增量後尤其重要（黑框警語）。另留意便秘預防與姿勢性低血壓。",
+      "hepatic_considerations_en": "Start with a lower than usual dose and titrate carefully; monitor for respiratory depression, sedation and hypotension.",
+      "renal_considerations_en": "Oxycodone and metabolites accumulate in renal impairment; initiate with a lower dose and titrate slowly while monitoring sedation and respiratory status.",
+      "hepatic_considerations_zh": "以低於一般的劑量起始並小心調整；監測呼吸抑制、鎮靜與低血壓。",
+      "monitoring_requirements_zh": "整個治療期間均須監測呼吸抑制及過度鎮靜，尤其起始治療及增加劑量時。評估排便功能、低血壓、藥物誤用及鴉片類藥物使用障礙。應討論取得鴉片類過量逆轉藥物（如 naloxone、nalmefene）的方式，尤其對過量風險較高的患者。",
+      "renal_considerations_zh": "腎功能不全時羥考酮與代謝物易蓄積；應自較低劑量起始並緩慢調整，同時嚴密監測鎮靜與呼吸狀態。",
+      "monitoring_note_en": "Monitor for respiratory depression and excessive sedation throughout treatment, especially after starting or increasing the dose (boxed warning). Also address constipation prevention and orthostatic hypotension.",
+      "integrative_clinical_flags": [
+        "sedation_dizziness",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.insulin_glargine",
@@ -9794,6 +10079,9 @@
         ],
         "drug_interactions_graded": [
           "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -9863,6 +10151,10 @@
             "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
           ]
         }
+      ],
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects"
       ]
     },
     {
@@ -9987,6 +10279,10 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_graded": [
@@ -10040,7 +10336,12 @@
         }
       ],
       "monitoring_requirements_en": "Monitor blood pressure, renal function (serum creatinine/eGFR), and serum potassium after initiation and dose titration; confirm pregnancy status in patients of childbearing potential (boxed warning: fetal toxicity—discontinue immediately if pregnancy is detected).",
-      "monitoring_note_zh": "起始與調量後須追蹤血壓、腎功能（肌酸酐／eGFR）與血鉀；具生育能力者須確認無懷孕（黑框警語：胎兒毒性，發現懷孕應立即停藥）。"
+      "monitoring_note_zh": "起始與調量後須追蹤血壓、腎功能（肌酸酐／eGFR）與血鉀；具生育能力者須確認無懷孕（黑框警語：胎兒毒性，發現懷孕應立即停藥）。",
+      "monitoring_requirements_zh": "起始與調量後監測血壓、腎功能（血清肌酐／eGFR）及血清鉀；具懷孕可能者須確認懷孕狀態（胎兒毒性黑框警語——發現懷孕立即停藥）。",
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.simvastatin",
@@ -10206,8 +10507,10 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Assess fasting lipid panel at baseline and 4–12 weeks after initiation/titration, baseline liver enzymes (and as clinically indicated for hepatotoxicity signs), and counsel patients to report unexplained muscle pain, tenderness, or weakness promptly (check CK if myopathy suspected).",
-      "monitoring_note_zh": "用藥前與調量後 4–12 週追蹤血脂，檢查基線肝功能（有肝損症狀時再驗），並提醒出現不明原因肌肉痠痛、壓痛或無力須立即回報評估肌酸激酶（CK）。"
+      "monitoring_requirements_en": "Assess LDL-C as clinically appropriate, beginning as early as four weeks after initiation. Consider liver enzyme testing before treatment and thereafter when clinically indicated. Advise patients to promptly report unexplained muscle pain, tenderness, or weakness. Evaluate CK when myopathy is suspected, and discontinue simvastatin if CK is markedly elevated or myopathy is diagnosed or suspected. Promptly discontinue treatment if serious hepatic injury with clinical symptoms, hyperbilirubinemia, or jaundice occurs.",
+      "monitoring_note_zh": "出現不明原因肌肉痠痛、壓痛或無力時須立即回報，評估肌酸激酶（CK）。血脂與肝酵素的檢查時機見「監測需求」。",
+      "monitoring_requirements_zh": "依臨床情況評估 LDL-C，最早可於開始治療四週後進行。考慮於治療前檢測肝酵素，並於後續有臨床指徵時追蹤。提醒患者若出現不明原因的肌肉疼痛、壓痛或無力，應立即回報。疑似肌病變時評估 CK，若 CK 明顯升高，或已診斷或疑似肌病變，應停止辛伐他汀治療。若出現伴隨臨床症狀、高膽紅素血症或黃疸的嚴重肝損傷，應立即停藥。",
+      "monitoring_note_en": "Report unexplained muscle pain, tenderness, or weakness immediately so that creatine kinase (CK) can be assessed. For when to check lipids and liver enzymes, see Monitoring requirements."
     },
     {
       "id": "drug.fluoxetine",
@@ -10343,6 +10646,10 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_graded": [
@@ -10395,8 +10702,15 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Monitor closely for clinical worsening, suicidality, or unusual behavioral changes (especially during initial weeks and dose changes in adolescents/young adults, boxed warning); monitor for serotonin syndrome, bleeding signs, hyponatremia/SIADH in older adults, and QT prolongation risk factors.",
-      "monitoring_note_zh": "特別在起始數週與調量期密切觀察憂鬱惡化、自殺意念或行為異常（青少年與年輕成人黑框警語）；另監測血清素症候群、出血徵象與高齡低血鈉（SIADH）。"
+      "monitoring_requirements_en": "Monitor all patients for clinical worsening, suicidal thoughts or behavior, and unusual behavioral changes, particularly during the initial months and after dose increases or decreases. Monitor serotonin syndrome, bleeding, hyponatremia, and QT-related risks. Consider ECG monitoring in patients with relevant arrhythmia risk factors.",
+      "monitoring_note_zh": "自殺風險及異常行為監測適用於所有患者；兒童、青少年及年輕成人的自殺意念與行為風險增加屬黑框警語。高齡者、使用利尿劑或血容量不足者須特別留意低血鈉風險，部分病例可能與 SIADH 有關。監測期間見「監測需求」。",
+      "monitoring_requirements_zh": "所有患者均須監測臨床惡化、自殺意念或行為及異常行為變化，尤其治療最初數月與調高或降低劑量後。監測血清素症候群、出血、低血鈉及 QT 延長相關風險。具相關心律不整危險因子者可考慮心電圖監測。",
+      "monitoring_note_en": "Monitoring for suicidality and unusual behavior applies to all patients; the increased risk of suicidal thoughts and behavior in children, adolescents, and young adults is a boxed warning. Watch closely for hyponatremia in older adults, people taking diuretics, and people who are volume-depleted; some cases may be related to SIADH. For timing, see Monitoring requirements.",
+      "integrative_clinical_flags": [
+        "bleeding_risk",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.diclofenac",
@@ -10532,6 +10846,10 @@
         ],
         "hepatic_considerations_en": [
           "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#BOXED_WARNING",
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
         ]
       },
       "drug_interactions_graded": [
@@ -10572,10 +10890,18 @@
           ]
         }
       ],
-      "monitoring_requirements_en": "Use the lowest effective dose for the shortest duration. Monitor blood pressure, renal function (serum creatinine/eGFR), liver transaminases (diclofenac carries higher hepatotoxicity signal among NSAIDs—measure AST/ALT periodically during long-term therapy), CBC, and signs of GI bleeding or cardiovascular events.",
-      "monitoring_note_zh": "採最低有效劑量與最短療程。長期用藥須監測血壓、腎功能（肌酸酐／eGFR）、肝功能轉胺酶（diclofenac 肝毒性訊號在 NSAID 中較顯著）、CBC 及胃腸道出血／心血管警訊。",
+      "monitoring_requirements_en": "Use the lowest effective dose for the shortest necessary duration. Monitor blood pressure, renal function, and signs of gastrointestinal or cardiovascular complications. Measure liver transaminases at baseline and periodically during long-term therapy, including within 4–8 weeks of initiation. Consider periodic CBC and serum chemistry testing.",
+      "monitoring_note_zh": "臨床研究曾觀察到雙氯芬酸較其他 NSAIDs 更常出現肝轉胺酶升高。血壓須於起始及整個治療期間監測，並依患者風險與臨床需要評估腎功能，尤其是腎功能不全、心臟衰竭、脫水或血容量不足者。肝轉胺酶檢查時機見「監測需求」。",
       "renal_considerations_en": "Avoid in advanced renal disease unless benefits outweigh risks; monitor renal function closely in CKD, heart failure, or concomitant RAS-blocker/diuretic therapy.",
-      "hepatic_considerations_en": "Monitor AST/ALT within 4–8 weeks of initiating long-term diclofenac therapy and discontinue immediately if hepatic signs/symptoms or persistent transaminase elevation develop."
+      "hepatic_considerations_en": "Measure liver transaminases before treatment and within 4–8 weeks after initiation of long-term therapy, with subsequent periodic monitoring. Discontinue diclofenac immediately if abnormal liver tests persist or worsen, hepatic symptoms occur, or relevant systemic manifestations develop.",
+      "monitoring_requirements_zh": "採最低有效劑量及最短必要療程。監測血壓、腎功能及消化道或心血管併發症徵象。長期治療應於用藥前及治療期間定期檢查肝轉胺酶，包括起始後 4–8 週內複查。可考慮定期監測全血球計數及血清生化。",
+      "renal_considerations_zh": "除非益處大於風險否則晚期腎病避免使用；慢性腎病、心臟衰竭或併用 RAS 阻斷劑／利尿劑須嚴密監測腎功能。",
+      "hepatic_considerations_zh": "長期治療應於用藥前及起始後 4–8 週內檢查肝轉胺酶，之後定期監測。若肝功能檢查異常持續或惡化、出現肝病症狀或相關全身性反應，須立即停用雙氯芬酸。",
+      "monitoring_note_en": "In an open-label controlled study, liver transaminase elevations were observed more frequently with diclofenac than with other NSAIDs. Monitor blood pressure at initiation and throughout treatment, and assess renal function according to individual risk and clinical need, especially in patients with renal impairment, heart failure, dehydration, or hypovolemia. For when to check liver transaminases, see Monitoring requirements.",
+      "integrative_clinical_flags": [
+        "bleeding_risk",
+        "electrolyte_hyperkalemia"
+      ]
     }
   ]
 }

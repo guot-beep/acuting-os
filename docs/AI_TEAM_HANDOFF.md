@@ -179,6 +179,27 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 
 **同一輪另外核對了 Antigravity 夜間整理與 P22 重交稿**,結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十一輪」。**SOL／Ting 注意**:夜間整理的穴位矩陣把別穴的針法接到期門等穴上(寫成直刺,講義是斜刺),灸法矩陣漏掉 17 穴「不建議灸」的原文;兩份都不要拿來裁定。線上的卡沒有受影響。
 
+## 2026-12-25 Claude:線上西藥安全修正入庫(C3 85 條、C2 145 條,45 張藥卡)
+
+- SOL 逐條裁定,Ting 2026-12-25「西藥修正上線，排程繼續」。入庫 commit `608e6e20`,核准檔與回滾檔在 `data/ingest/approvals/`、`data/ingest/audit/`。
+- 退回:`node scripts/knowledge-ingest.js rollback <稽核檔>`,先退 C2 再退 C3,然後 build-data。
+- 還沒做:rivaroxaban 主標籤換成 XARELTO;atropine 3 條等針劑與眼藥水分開。
+
+## 2026-12-24 Claude:審核佇列第十四輪,線上西藥修正稿(已入庫,見上一段)
+
+- 分支 `claude/c3-live-drug-safety-20261224` @ `2f740a77`:C3 85 條加 C2 143 條,改 45 張線上藥卡,其中 36 張有 SOL 標成 P0 的句子。正式資料還沒動,沒有核准檔。
+- 兩份一起模擬寫入最新 main:228 條全部寫入,6 項檢查全過,缺陷數沒有變多;印出 6 張卡讀過。
+- 還沒完:14 條「監測補充」的英文與 ticagrelor 一處黑框誤標沒給 SOL 看過;rivaroxaban 主標籤還沒換成 XARELTO;atropine 3 條暫停。
+- 新登記欄位 `monitoring_note_en`(中文欄的英文對側,畫面本來就會印)。
+- P12 新卡:36 條來源缺口已裁並套進稿件;上線前要先登記 152 張的 DailyMed 與 MedlinePlus。
+
+## 2026-12-24 Claude:審核佇列第十三輪與 SOL 直接送審
+
+- Ting 12/24 授權 Claude 直接把 C1–C5 交給 ChatGPT SOL,不再人工轉貼。送審包與裁定原文都放 `docs/research_packs/sol_batches_20261224/`。C4、C5 就是 SOL 已裁過的 P20 第一批 21 張,不重問,由 P20 複審涵蓋。
+- 佇列 44 包,待核准 3,843 → 3,864、退件 101 → 80。正式醫學資料 0 筆變動,網站不變。
+- **線上 65 張西藥的禁忌欄全部對過標籤禁忌節**:6 張少列標籤明列的禁忌(heparin 缺 HIT 病史、carvedilol 缺嚴重肝功能不全與過敏史、phenytoin 缺肝毒性病史與 delavirdine、carbamazepine 缺 nefazodone、propranolol 與 diltiazem 缺過敏),已補進 C3(Q7)送審。黑框沒有整個主題缺漏。
+- Antigravity 重交結果見 `docs/ANTIGRAVITY_HANDOFF.md`「第十三輪」。
+
 ## 2026-12-24 Claude:審核佇列第十二輪(P12 西藥、P21 與 R4 重交)
 
 - 佇列 44 包,待核准 3,831 → 3,843、退件 113 → 101。正式醫學資料 0 筆變動,網站不變。

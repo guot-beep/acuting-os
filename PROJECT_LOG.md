@@ -1,3 +1,40 @@
+## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
+
+- **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。
+- **改正**:carbamazepine 拿掉低血鉀(標籤寫的是低血鈉);眼用 atropine 的心跳過慢改成心跳過快。
+- **新旗標**:`electrolyte_hyponatremia`、`hypokalemia_increases_toxicity`(digoxin:它不造成低血鉀,但低血鉀會增加它的毒性;跟甘草等中藥會提醒)。
+- **carbamazepine**(標籤 v12):補固定型藥疹與全身大皰型、HLA-A*3101、低血鈉;肝腎欄各補標籤寫的注意事項。12-25 上線的 C3 版文字保留。
+- **沒照 SOL 做的**:diltiazem 姿勢性低血壓(卡片引用的標籤沒有這句)、albuterol 血糖(只見於大劑量靜脈注射)、atenolol 血糖(已由「可能掩蓋低血糖」涵蓋)、18 張卡的「頭暈」(會讓降壓藥跟安神藥誤配成鎮靜類)。losartan、lisinopril 低血鈉與 oxycodone 呼吸抑制照 SOL 意見暫緩。
+- 重現:`node scripts/validate-interaction-check.js`、`node scripts/validate-pharm-standard.js`。裁定原文在 `data/staging/carbamazepine_label_v12_20261224/`。
+
+# 2026-12-25 — 線上西藥安全修正入庫:230 條、45 張藥卡(Claude;SOL 逐條裁定,Ting「西藥修正上線，排程繼續」)
+
+- C3 85 條(禁忌、警語、交互作用)、C2 145 條(監測、過量、監測補充);改動 217 欄,被清空 0 欄、陣列變少 0 欄。
+- SOL 補問三 16 條:13 條照用;diclofenac 英文、ticagrelor 併用阿斯匹靈、enoxaparin 肥胖病人警語 3 條照定稿改。
+- 5 張抗凝血/抗血小板卡的「監測補充」變短,是把細節移到「監測需求」,不是刪除。
+- 審核佇列第十六輪:待核准 4,023 → 3,795;R4 衛教 5 題紅旗急迫程度 SOL 都要改,交 Antigravity。
+- 重現:`node scripts/knowledge-ingest.js check data/staging/c2_live_drug_monitoring_20261224/c2_live_drug_monitoring_20261224.patch.json` → 已套用 145。
+
+# 2026-12-25 — 審核佇列第十五輪:P08 R4、P23、P21 登記檔(Claude;只有文件,正式資料 0 筆變動)
+
+- R4 16 處修正都對,5 題紅旗急迫程度整理好等 SOL;P23 退兩處小修(核准人漏掉 Ting、一個錯字);P21 依據表收,引文 9/9 在全文裡。
+- 細節見 `docs/ANTIGRAVITY_HANDOFF.md` 第十五輪。
+
+# 2026-12-24 — 審核佇列第十四輪:SOL 裁完 C2、C3 與 P12 來源缺口(Claude;Ting 授權直接送審;正式資料 0 筆變動)
+
+- C3 35 條、C2 67 條加補問 24 題(G 8、H 16)、P12 36 條都有逐條裁定,原文各自存檔。
+- 做成線上西藥修正稿 228 條(C3 85、C2 143),45 張藥卡;分支 `claude/c3-live-drug-safety-20261224`。還沒寫核准檔,要 Ting 同意才上線。
+- 重現:在該分支跑 `node scripts/knowledge-ingest.js check data/staging/c3_live_drug_safety_20261224/c3_live_drug_safety.patch.json`,C2 那份同理;兩份都是 0 擋下。
+- 途中發現同一張卡有兩格監測說明,只改一格會讓新舊說法同時印在畫面上,所以加問 H1–H16。
+- 佇列:46 包、待核准 4,023、退件 55。
+- 下一步:14 條英文與 K1 送 SOL;問 Ting 要不要上線。
+
+## 2026-12-24 — 審核佇列第十三輪、SOL 直接送審包(Claude;只有文件與待審稿)
+
+- P21 重交 21 條全收,待核准 3,843 → 3,864、退件 101 → 80;灸法 10 穴引文與頁碼 10/10 對。
+- C3 送審包 35 條(28 條加補題 7 條):線上 65 張西藥的禁忌欄全部對過標籤,6 張少列標籤明列的禁忌。
+- 正式醫學資料 0 筆變動,網站不變。細節見 `docs/AI_TEAM_HANDOFF.md`。
+
 ## 2026-12-25 — 只有西藥的病人,中藥注意事項預設不勾(Claude;Ting「改成不勾」,修 bug)
 
 - 結帳畫面的「請依本次提供的方式使用中藥或營養品…」原本只要有任何用藥就預設勾。現在使用中的用藥全部確定是西藥時預設不勾,仍列出、可自行勾選。
