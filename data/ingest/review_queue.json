@@ -12,29 +12,29 @@
     "2026-12-21 架構審查:狀態值只能用 policy 第 2 條那六個詞 —— 本次一度自創 reviewed_conditional,被 CI 的 `knowledge-ingest.js queue --check` 擋下。「機械層過、契約層未決」一律記 partial,細節寫 architecture_review_note 與 architecture_review_doc。",
     "2026-12-21 續工:totals 只算沒被取代的 patch。no_sol_or_ting_gate = 引擎只要求架構核准的條目 —— 仍是醫學內容,Ting 沒點頭前不落庫(「架構核准不等於醫學內容核准」)。安全欄規則補了 danger、acumethod、monitoring、renal_*、hepatic_*、mistreatment_*,之前只等架構。"
   ],
-  "updated_at": "2026-12-24",
-  "main_sha": "0e707697",
+  "updated_at": "2026-12-25",
+  "main_sha": "3edc0690",
   "totals": {
     "packages": 46,
     "with_contract_patch": 28,
     "superseded": 7,
     "legacy_or_research": 11,
     "ready": 0,
-    "needs_approval": 4023,
+    "needs_approval": 3795,
     "blocked": 0,
     "awaiting": {
-      "ting": 1405,
-      "sol": 1972,
-      "clinical_safety": 1972
+      "ting": 1297,
+      "sol": 1746,
+      "clinical_safety": 1746
     },
-    "no_sol_or_ting_gate": 1595,
+    "no_sol_or_ting_gate": 1593,
     "superseded_items": 127,
     "returned_by_review": 55,
     "by_class": {
       "A_architecture_only": 0,
       "B_shape_or_evidence_returned": 55,
-      "C_clinical_safety": 1972,
-      "D_ting": 2051,
+      "C_clinical_safety": 1746,
+      "D_ting": 2049,
       "E_superseded": 127
     }
   },
@@ -159,7 +159,8 @@
         "第 15 題 edu.post_exercise_soreness 用字已全部改對(51a96b57)",
         "SOL 未驗收;驗收前不開放選取",
         "patient_education 正式集合等第一批內容核准才登記,登記時整筆列為安全層",
-        "第十五輪(2026-12-25):R4 1cf9e82f 的 16 處修正都對;5 題紅旗急迫程度等 SOL;P23 aa7a6105 退兩處小修(核准人漏掉 Ting、「慢行」錯字)"
+        "第十五輪(2026-12-25):R4 1cf9e82f 的 16 處修正都對;5 題紅旗急迫程度已送 SOL(見第十六輪);P23 aa7a6105 退兩處小修(核准人漏掉 Ting、「慢行」錯字)",
+        "第十六輪(2026-12-25):R1–R5 紅旗急迫程度 SOL 已裁,五題都要改,定稿在 docs/research_packs/sol_batches_20261224/SOL_VERDICT_R4_URGENCY.md;等 Antigravity 逐字帶入。不是整張卡核准"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package08",
@@ -1152,63 +1153,66 @@
       "sol_review": "approved",
       "clinical_safety": "approved",
       "architecture_review": "approved",
-      "integration_readiness": "not_ready",
-      "blockers": [
-        "Ting 同意寫核准檔並上線"
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "608e6e20"
       ],
-      "integration_commits": [],
       "staging_dir": "data/staging/c3_live_drug_safety_20261224",
       "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C3.md。跟 C2 一起模擬寫入:檢查全過、缺陷數沒有變多。",
-      "head_sha": "2f740a77",
+      "head_sha": "608e6e20",
       "gate": {
         "patch_files": [
           "c3_live_drug_safety.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 85,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 85,
-          "ting": 47,
-          "sol": 83,
-          "clinical_safety": 83
+          "architecture": 0,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 2
-      }
+        "no_sol_or_ting_gate": 0,
+        "applied": 85
+      },
+      "sol_review_note": "Ting 2026-12-25「西藥修正上線，排程繼續」。"
     },
     {
       "package_id": "c2_live_drug_monitoring_20261224",
       "branch": "claude/c3-live-drug-safety-20261224",
       "scope": "已上線西藥的監測、過量與監測補充(SOL C2、G1–G8、H1–H16)",
-      "record_count": "143 條、42 張藥卡",
+      "record_count": "145 條、42 張藥卡",
       "source_verification": "approved",
-      "sol_review": "partial",
-      "clinical_safety": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
       "architecture_review": "approved",
-      "integration_readiness": "not_ready",
-      "blockers": [
-        "14 條監測補充的英文與 ticagrelor 一處黑框誤標(K1)還沒給 SOL 看過:ChatGPT 分頁當晚沒有回應",
-        "Ting 同意寫核准檔並上線"
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "608e6e20"
       ],
-      "integration_commits": [],
       "staging_dir": "data/staging/c2_live_drug_monitoring_20261224",
       "architecture_review_note": "SOL 2026-12-24 逐條裁定,原文 SOL_VERDICT_C2.md。監測補充 14 條的英文是 Claude 照核准中文譯的。",
-      "head_sha": "2f740a77",
+      "head_sha": "608e6e20",
       "gate": {
         "patch_files": [
           "c2_live_drug_monitoring_20261224.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 143,
+        "needs_approval": 0,
         "blocked": 0,
         "awaiting": {
-          "architecture": 143,
-          "ting": 61,
-          "sol": 143,
-          "clinical_safety": 143
+          "architecture": 0,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
         },
-        "no_sol_or_ting_gate": 0
-      }
+        "no_sol_or_ting_gate": 0,
+        "applied": 145
+      },
+      "sol_review_note": "SOL 2026-12-25 補問三:J1–J14 英文 13 條照用、J12 改;K1、K2 照定稿改。Ting 2026-12-25「西藥修正上線，排程繼續」。"
     },
     {
       "package_id": "package17_batch5",

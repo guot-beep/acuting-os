@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-25 第十五輪,對照 main `0674374a`,46 包,**退件 55 條**,待核准 4,023 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-25 第十六輪,對照 main `3edc0690`,46 包,**退件 55 條**,待核准 3,795 條,可直接入庫 0 條)。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -43,8 +43,8 @@
 | `package18_symptoms` | `antigravity/p18-symptom-differential-chains-batch1-20261216` @ `15f67b03` | 待核准 151(Ting 113 · SOL/安全 34) | not_ready |
 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `133e2db7` | 待核准 307(Ting 0 · SOL/安全 162) · 36 條來源缺口 SOL 已裁,見第十四輪 | not_ready |
 | `package12_main_safety_zh` | `antigravity/p12-main65-safety-zh-translation-20261221` @ `c5619cae` | 由下面兩包接手;剩 atropine 3 條暫停 | not_ready(**不要再重交**) |
-| `c3_live_drug_safety_20261224` | `claude/c3-live-drug-safety-20261224` @ `2f740a77` | 待核准 85(Ting 47 · SOL/安全 83)· SOL 已裁 | 等 Ting |
-| `c2_live_drug_monitoring_20261224` | 同上 | 待核准 143(Ting 61 · SOL/安全 143)· SOL 已裁,14 條英文與 K1 待看 | 等 SOL、Ting |
+| `c3_live_drug_safety_20261224` | `claude/c3-live-drug-safety-20261224` @ `608e6e20` | **85 條已入庫** | integrated |
+| `c2_live_drug_monitoring_20261224` | 同上 | **145 條已入庫** | integrated |
 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | 待核准 94(Ting 65 · SOL/安全 94) · **修正稿在 main** | not_ready |
 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | 待核准 123(Ting 68 · SOL/安全 116) · **修正稿在 main** | not_ready |
 | `package18_batch3` | `antigravity/p18-symptom-differential-chains-batch3-20261221` @ `9a7f2540` | 待核准 89(Ting 64 · SOL/安全 28) · **修正稿在 main** | not_ready |
@@ -73,6 +73,12 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十六輪:線上西藥修正入庫、R4 五題紅旗裁定(2026-12-25 早上,Claude)
+
+- 線上西藥安全修正 230 條、45 張藥卡已入庫。**不要再重交這些欄位的舊稿。**
+- **R4 要你做的一件事**:SOL 裁定 R1–R5 五題都要改(便秘、坐骨神經痛、壓力焦慮、經血過多、更年期)。中英定稿在 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_R4_URGENCY.md`,急診與當日就醫兩欄逐字帶入,不要改寫;「安排回診」那欄不動。這只核准急迫程度,不是整張卡通過。
+- 更年期的「持續心悸伴隨頭昏」SOL 也一併移到急診,原本沒問到這一句。
 
 ### 🔁 第十五輪:P08 R4、P23、P21 登記檔(2026-12-25 凌晨,Claude)
 
