@@ -1,3 +1,9 @@
+# 2026-12-25 — C10 結案:學習中心上線後複驗(Claude)
+
+- 驗收腳本修一個漏洞:`UAT_ONLY=4` 會悄悄跳過第 4 項;現在點名的項目沒留紀錄就算失敗。
+- 重現:`node scripts/uat-release-readiness.js <main a6ad0b91 工作樹>`「PASS 46 · FAIL 0 · INFO 2」。
+- 全文:[RELEASE_READINESS_C10_2026-12-23](docs/RELEASE_READINESS_C10_2026-12-23.md)。
+
 # 2026-12-23 — C10 學習中心入口(Claude;Ting「改指學習中心」)
 
 - 分支 claude/study-hub-entry-20261223(`82cb3d09`):C5 + main `db27c59a` + `index.html` 一個連結。沒有併 main、沒有部署。
