@@ -2,7 +2,7 @@
 版本:repo guot-beep/acuting-os,data/pharmacology/drugs.json @ 03db675c。標籤於 2026-12-24 從 DailyMed 讀取。引文都已逐字比對過標籤全文。補充標籤:XARELTO setid 10db92f9-2300-4a80-836b-673e1ae91610(2026-09)、Atropine Sulfate Injection(Medefil)setid fbfdf718-befe-ad22-e053-6294a90a3715。
 「線上」是現在網站顯示的字。請逐條裁定醫學正確性與臨床安全性;A 案是 Claude 的稿,B 案是 Antigravity 12/24 重交的稿(分支 antigravity/p12-main65-safety-zh-translation-20261221 @ facb34ab)。兩案都不是正確答案,可以選一案、混用或重寫;有疑問請自己開標籤核對。卡片是給臨床讀者看的,不要留內部流程文字(例如「原卡誤引」「標籤列在注意事項而非禁忌欄」)。
 
-請用下面的格式,每條一行,共 29 條,不要省略、不要只回摘要:
+請用下面的格式,每條一行,共 35 條,不要省略、不要只回摘要:
 C3-Q1-1|醫學:APPROVE 或 REVISE 或 REJECT 或 HOLD|臨床安全:APPROVE 或 REVISE 或 REJECT 或 HOLD|P0:YES 或 NO|理由一句|採 A 或 B 就寫 A/B;REVISE 請寫完整的英文定稿與中文定稿
 規則:
 - P0 = 線上現在的字會讓使用者低估重大風險(禁忌、黑框、重大交互作用、停藥或急診)。
@@ -10,7 +10,7 @@ C3-Q1-1|醫學:APPROVE 或 REVISE 或 REJECT 或 HOLD|臨床安全:APPROVE 或 R
 - 「清空」的條目:請確認刪掉後不會少掉重要警告;會的話改給替代句與來源。
 - 必改與建議請分開寫。
 - 全部逐條之後,最後一行寫:P0 清單、HOLD 清單。
-這份裁定只針對這 29 條,不代表核准其他卡片。
+這份裁定只針對這 35 條,不代表核准其他卡片。
 
 ### C3-Q1-1|drug.phenelzine|苯乙肼 Phenelzine|tablet, film coated / oral
 標籤:PHENELZINE SULFATE TABLET, FILM COATED [MYLAN PHARMACEUTICALS INC.];https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fa041652-fdde-4794-a8d2-279dd309e075
@@ -358,3 +358,64 @@ B 案中文:僅屬非處方 81 毫克標示範圍（無常規凝血數值監測�
 A 案英文:Replace items: "Congestive heart failure or severe renal disease" → "Congestive heart failure", "Severe renal impairment or renal disease"; "Severe hepatic impairment" → "History of liver disease or abnormal liver function tests".
 A 案中文:兩條改成:「鬱血性心衰竭」「嚴重腎功能不全或腎臟疾病」「有肝病史或肝功能檢查異常」。
 
+## C3-Q7　禁忌欄少列標籤明列的禁忌(12/24 晚上全部 65 張線上西藥對標籤禁忌節後補題;這幾條沒有 B 案)
+
+### C3-Q7-1|drug.heparin|肝素 Heparin|injection / intravenous, subcutaneous
+標籤:HEPARIN SODIUM INJECTION, SOLUTION [CARDINAL HEALTH 107, LLC]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ea0a519-dc7c-42e3-939e-2a7c80eedd25
+欄位:contraindications|性質:禁忌
+線上英文:Severe thrombocytopenia / Known hypersensitivity to heparin or pork products / When suitable blood coagulation tests cannot be performed at appropriate intervals / An uncontrolled active bleeding state, except when due to disseminated intravascular coagulation
+線上中文:嚴重血小板減少 / 對肝素或豬類製品過敏 / 無法在適當間隔進行合適凝血檢驗時 / 無法控制的活動性出血,但因瀰漫性血管內凝血(DIC)所致者除外
+標籤原文:§4「History of heparin-induced thrombocytopenia and heparin-induced thrombocytopenia and thrombosis」
+差異:標籤把曾有 HIT／HITT 列為第一條禁忌,卡上禁忌欄只有「嚴重血小板減少」。血小板已回升、但曾有 HIT 的人會被漏掉。警語欄有講 HIT,但沒說有病史就禁用。
+A 案英文(整欄):History of heparin-induced thrombocytopenia (HIT) or heparin-induced thrombocytopenia and thrombosis (HITT) / Severe thrombocytopenia / Known hypersensitivity to heparin or pork products / When suitable blood coagulation tests cannot be performed at appropriate intervals / An uncontrolled active bleeding state, except when due to disseminated intravascular coagulation
+A 案中文(整欄):曾有肝素誘發性血小板低下症(HIT)或合併血栓(HITT)病史 / 嚴重血小板減少 / 對肝素或豬類製品過敏 / 無法在適當間隔進行合適凝血檢驗時 / 無法控制的活動性出血,但因瀰漫性血管內凝血(DIC)所致者除外
+
+### C3-Q7-2|drug.carvedilol|卡維地洛 Carvedilol|tablet, film coated / oral
+標籤:CARVEDILOL tablet, film coated [Zydus Pharmaceuticals USA Inc.]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32098c09-7580-4975-a3e1-31b619c04c69
+欄位:contraindications|性質:禁忌
+線上英文:Bronchial asthma or related bronchospastic conditions / Second- or third-degree AV block without functioning pacemaker / Sick sinus syndrome without functioning pacemaker / Cardiogenic shock or decompensated heart failure requiring IV inotropic therapy / Severe bradycardia
+線上中文:支氣管哮喘或相關支氣管痙攣疾病 / 無功能心律器的二度或三度房室傳導阻滯 / 無功能心律器的病竇症候群 / 心原性休克或需靜脈正性肌力藥物的失代償性心衰竭 / 嚴重心跳過緩
+標籤原文:§4「Patients with severe hepatic impairment」「Patients with a history of a serious hypersensitivity reaction」「Severe bradycardia (unless a permanent pacemaker is in place)」
+差異:缺「嚴重肝功能不全」與「嚴重過敏史」兩條。另外標籤的節律器例外只寫在嚴重心跳過緩,卡上卻把例外寫在房室傳導阻滯與病竇症候群,等於放寬。
+A 案英文(整欄):Bronchial asthma or related bronchospastic conditions / Second- or third-degree AV block / Sick sinus syndrome / Severe bradycardia (unless a permanent pacemaker is in place) / Cardiogenic shock or decompensated heart failure requiring IV inotropic therapy / Severe hepatic impairment / History of a serious hypersensitivity reaction (e.g., Stevens-Johnson syndrome, anaphylaxis, angioedema) to carvedilol or any component
+A 案中文(整欄):支氣管氣喘或相關支氣管痙攣疾病 / 二度或三度房室傳導阻滯 / 病竇症候群 / 嚴重心跳過緩(已裝永久性心律調節器者除外) / 心因性休克,或需靜脈強心藥物的失代償性心衰竭 / 嚴重肝功能不全 / 對 carvedilol 或任何成分曾有嚴重過敏反應(如史蒂芬強生症候群、過敏性休克、血管性水腫)
+
+### C3-Q7-3|drug.phenytoin|苯妥英 Phenytoin|capsule, extended release / oral
+標籤:PHENYTOIN SODIUM CAPSULE, EXTENDED RELEASE [A-S MEDICATION SOLUTIONS]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ef4e97a7-cd18-47a9-a016-2eca5481a87e
+欄位:contraindications|性質:禁忌
+線上英文:Sinus bradycardia, sinoatrial block, 2nd or 3rd degree AV block / Stokes-Adams syndrome / Hypersensitivity to phenytoin or other hydantoins
+線上中文:竇性心跳過緩、竇房阻滯、二度或三度房室傳導阻滯 / 斯托克氏-亞當斯症候群 (Stokes-Adams) / 對苯妥英或其他乙內醯脲類過敏
+標籤原文:§4「A history of prior acute hepatotoxicity attributable to phenytoin」「Coadministration with delavirdine」
+差異:缺「曾因 phenytoin 急性肝毒性」與「併用 delavirdine」。卡上的心跳過緩、傳導阻滯、Stokes-Adams 不在這份口服膠囊標籤的禁忌節,請裁要不要標明只適用靜脈注射。
+A 案英文(整欄):History of prior acute hepatotoxicity attributable to phenytoin / Coadministration with delavirdine / Hypersensitivity to phenytoin or other hydantoins / Intravenous phenytoin: sinus bradycardia, sinoatrial block, 2nd or 3rd degree AV block; Stokes-Adams syndrome
+A 案中文(整欄):曾發生可歸因於 phenytoin 的急性肝毒性 / 併用 delavirdine / 對苯妥英或其他乙內醯脲類過敏 / 靜脈注射劑型:竇性心跳過緩、竇房阻滯、二度或三度房室傳導阻滯;斯托克氏-亞當斯症候群 (Stokes-Adams)
+
+### C3-Q7-4|drug.carbamazepine|卡馬西平 Carbamazepine|tablet / oral
+標籤:CARBAMAZEPINE TABLET [REMEDYREPACK INC.]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52cf3ba9-0a7c-4809-830e-af93d1532726
+欄位:contraindications|性質:禁忌
+線上英文:History of bone marrow depression / Hypersensitivity to carbamazepine or tricyclic compounds / Co-administration with or within 14 days of MAOIs
+線上中文:骨髓抑制病史 / 對卡馬西平或三環類化合物過敏 / 併用或 14 天內曾使用 MAO 抑制劑
+標籤原文:§CONTRAINDICATIONS「Coadministration of carbamazepine with nefazodone is contraindicated」
+差異:缺「併用 nefazodone」。
+A 案英文(整欄):History of bone marrow depression / Hypersensitivity to carbamazepine or tricyclic compounds / Co-administration with or within 14 days of MAOIs / Coadministration with nefazodone
+A 案中文(整欄):骨髓抑制病史 / 對卡馬西平或三環類化合物過敏 / 併用或 14 天內曾使用 MAO 抑制劑 / 併用 nefazodone
+
+### C3-Q7-5|drug.propranolol|普萘洛爾 Propranolol|tablet / oral
+標籤:PROPRANOLOL HYDROCHLORIDE TABLET [REMEDYREPACK INC.]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cd914b6-b250-4b11-8404-41db3589361e
+欄位:contraindications|性質:禁忌
+線上英文:Asthma, COPD, or history of severe bronchospasm / Sinus bradycardia, 2nd or 3rd degree AV block, cardiogenic shock / Decompensated heart failure
+線上中文:氣喘、COPD 或嚴重支氣管痙攣病史 / 竇性心跳過緩、二度或三度房室傳導阻滯、心源性休克 / 失代償性心衰竭
+標籤原文:§CONTRAINDICATIONS「in patients with known hypersensitivity to propranolol hydrochloride」
+差異:缺「對 propranolol 過敏」。
+A 案英文(整欄):Asthma, COPD, or history of severe bronchospasm / Sinus bradycardia, 2nd or 3rd degree AV block, cardiogenic shock / Decompensated heart failure / Known hypersensitivity to propranolol hydrochloride
+A 案中文(整欄):氣喘、COPD 或嚴重支氣管痙攣病史 / 竇性心跳過緩、二度或三度房室傳導阻滯、心源性休克 / 失代償性心衰竭 / 已知對 propranolol 過敏
+
+### C3-Q7-6|drug.diltiazem|地爾硫卓 Diltiazem|tablet / oral
+標籤:DILTIAZEM HYDROCHLORIDE tablet [ScieGen Pharmaceuticals, Inc.]|https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=196fc367-330e-4d15-b1d6-084ad3f97ae7
+欄位:contraindications|性質:禁忌
+線上英文:Sick sinus syndrome (except with functioning pacemaker) / Second- or third-degree AV block (except with functioning pacemaker) / Severe hypotension (systolic < 90 mmHg) / Acute myocardial infarction with pulmonary congestion / Concomitant IV beta-blockers
+線上中文:病竇症候群（有功能心律器除外） / 二度或三度房室傳導阻滯（有功能心律器除外） / 嚴重低血壓（收縮壓<90 mmHg） / 伴肺充血的急性心肌梗塞 / 禁止與靜脈注射β阻斷劑合用
+標籤原文:§CONTRAINDICATIONS「Patients who have demonstrated hypersensitivity to the drug」
+差異:缺「對本藥過敏」。
+A 案英文(整欄):Sick sinus syndrome (except with functioning pacemaker) / Second- or third-degree AV block (except with functioning pacemaker) / Severe hypotension (systolic < 90 mmHg) / Acute myocardial infarction with pulmonary congestion / Concomitant IV beta-blockers / Demonstrated hypersensitivity to diltiazem
+A 案中文(整欄):病竇症候群（有功能心律器除外） / 二度或三度房室傳導阻滯（有功能心律器除外） / 嚴重低血壓（收縮壓<90 mmHg） / 伴肺充血的急性心肌梗塞 / 禁止與靜脈注射β阻斷劑合用 / 曾對 diltiazem 過敏
