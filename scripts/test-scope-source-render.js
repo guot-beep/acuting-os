@@ -11,6 +11,7 @@
  *   S7 來源不准只寫分級名(guideline、course …):2026-12-24 有 3 張卡只印「guideline」,看不出是哪一份文件
  *   S8 標題不准跟內文相反(2026-12-25):「針灸可作為」底下不准接「針灸無法…」「不可用於…」或轉診句;
  *      先講用途的句子也不准被標成限制。判準與程式的規則分開寫:逐句讀過的例子 + 只看開頭幾個字的檢查。
+ *   S9 整張卡不准印出 ** 記號(2026-12-25,40 張);有英文說明的卡,英文模式不准再印那段中文
  * 負控:拿掉「未載明」、整行不印、不分語言,每一種都要被抓到。
  *
  * 用法:node scripts/test-scope-source-render.js */
@@ -33,7 +34,13 @@ function stub() {
     querySelector() { return null; }, querySelectorAll() { return []; }, closest() { return null; }, remove() {},
   };
 }
+const rendered = new Map();                                 // 同一份程式、同一種語言只畫一次
 function cardsIn(source, mode) {
+  const key = mode + source;
+  if (!rendered.has(key)) rendered.set(key, renderCards(source, mode));
+  return rendered.get(key);
+}
+function renderCards(source, mode) {
   const hosts = {}, body = stub();
   Object.assign(body.dataset, { activeWs: "condition", contentMode: mode });
   const document = { body, addEventListener() {}, dispatchEvent() {}, createElement: stub, getElementById: (id) => (hosts[id] ||= stub()), querySelector: () => null, querySelectorAll: () => [] };
@@ -121,5 +128,23 @@ const N5 = headings(cut("canIsExclusion || opensWithLimit(canText)", "true")).ba
 ok(N5 === ROLE_CARDS.length * 2, `負控:全部標成限制,抓到 ${N5}`);
 const N6 = headings(cut('"⚠️ Acupuncture scope limits"', '"⚠️ Out of scope"')).bad.length;
 ok(N6 === 1, `負控:「至多可輔助」的卡印成 Out of scope,抓到 ${N6}`);
+
+const all = JSON.parse(fs.readFileSync(path.join(ROOT, "data/pathology/condition_canon_shortlist.json"), "utf8")).records;
+const translated = all.filter((r) => filled((r.acupoint_protocol_evidence || {}).evidence_note_en)).map((r) => r.id);
+function marks(source) {
+  const stars = [], chinese = [];
+  let shown = 0;
+  for (const mode of Object.keys(MODES)) for (const [id, html] of cardsIn(source, mode)) {
+    if (html.includes("**")) stars.push(`${id}/${mode}`);
+    if (mode === "english" && translated.includes(id)) { if (/No one has checked the evidence/.test(html)) shown++; if (/沒有人逐穴查證/.test(html)) chinese.push(id); }
+  }
+  return { stars, chinese, shown };
+}
+const S9 = marks(SRC);
+ok(S9.shown > 0 && !S9.stars.length && !S9.chinese.length, `S9 英文說明印出 ${S9.shown} 張,印出 ** 的 ${S9.stars.length}${few(S9.stars)},英文模式仍印中文的 ${S9.chinese.length}${few(S9.chinese)}`);
+const N7 = marks(cut('.replace(/\\*\\*([^*]+)\\*\\*/g, "<strong>$1</strong>"); };', "; };")).stars.length;
+ok(N7 > 0, `負控:不轉粗體,抓到 ${N7}`);
+const N8 = marks(cut('contentMode === "english" && noteEn ? "" : noteZh', "noteZh")).chinese.length;
+ok(N8 === S9.shown, `負控:英文模式照印中文,抓到 ${N8}`);
 
 console.log(fail ? `FAIL test-scope-source-render: ${fail}` : "PASS test-scope-source-render"); process.exit(fail ? 1 : 0);

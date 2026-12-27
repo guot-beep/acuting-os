@@ -3,9 +3,17 @@
 - **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
 - **D42** 理學檢查分兩層:Core 50 分母不動,Clinical Extension 10 另外算。`tier` 欄位與統計隔離還沒做,第一張擴充卡入庫前要先做。
 - **D41** 補記:衛教 Mode B 維持關閉,R4、P23 沒有上線權限。
-- **整合佇列**:`docs/INTEGRATION_QUEUE.md`,由 `review_queue.json` 產生。47 包逐份對 main `f93e6e04` 重跑閘門,待核准 3,790、擋下 2、可直接入庫 0。
+- **整合佇列**:`docs/INTEGRATION_QUEUE.md`,由 `review_queue.json` 產生。47 包逐份對 main `ed52c02d` 重跑閘門,待核准 3,790、擋下 2、可直接入庫 0。
 - 新發現:P13 第 2 批有 2 條會洗掉 12/24 上線的針灸出處(閘門擋住);P13 要排在 P22 前面,反過來會被擋。
 - 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
+
+## 2026-12-27 — 英文模式補譯治療內容說明與通行碼視窗,`**` 改印成粗體(Claude;Ting「修好並上線」)
+
+- **說明**:73 張病症卡「沒有人逐穴查證過療效來源」那段補 `evidence_note_en`(畫面上印得出來的 38 張);中文一字未動,中英數字逐張相同。英文模式有譯文時只印譯文。
+- **通行碼視窗**:輸入框、第一次設定框、錯誤訊息、左下徽章、病例頁橫條都有英文;切換語言時徽章與橫條跟著換。鎖定行為沒有改。
+- **星號**:病症卡 40 張印出 `**`,改印粗體(說明與西醫脈絡兩處)。`js/reader-text.js` 沒動:其他卡自己會轉粗體。
+- 沒做:另外 31 張的查證說明是逐張寫的研究摘要,英文模式仍印中文並標「Original text: Chinese」;29 張共用預設穴位的說明不上畫面,也沒譯。
+- 重現:`node scripts/test-scope-source-render.js`(S9)、`node scripts/test-passphrase-prompt-dismiss.js`、`node scripts/validate-protocol-evidence-render.js --self-test`。
 
 ## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
 

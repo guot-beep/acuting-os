@@ -203,7 +203,11 @@
    * 關掉的只是框 —— 毒丸 backend 已經裝好,病例照樣讀不到、寫不進。
    * 真正的危險是「看到一本空簿子」(病例頁會寫 0 筆病例),所以關掉之後由 renderLockEntry 接手:
    * 每一頁的左下徽章、病例類頁面頂端的橫條,都說「鎖著」並且能再把框叫出來。 */
-  const DISMISS_BUTTON = '<button type="button" data-dismiss style="margin-top:8px;width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;cursor:pointer;">先看知識庫</button>';
+  /* 這支檔比 app.js 早跑,語言直接讀她存的設定(同 app.js 的 CONTENT_MODE_KEY);讀不到就用中文。 */
+  function tr(zh, en) {
+    try { return global.localStorage.getItem("acuting-content-mode-v1") === "english" ? en : zh; } catch (_) { return zh; }
+  }
+  const dismissButton = () => '<button type="button" data-dismiss style="margin-top:8px;width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;cursor:pointer;">' + tr("先看知識庫", "Browse the knowledge base") + '</button>';
   function makeDismissible(wrap) {
     const d = global.document;
     const before = d.activeElement;
@@ -230,7 +234,10 @@
   function renderLockEntry(needsSetup, open) {
     const d = global.document;
     if (!d || !d.body) return;
-    const action = needsSetup ? "設定通行碼" : "輸入通行碼";
+    const action = () => (needsSetup ? tr("設定通行碼", "Set a passcode") : tr("輸入通行碼", "Enter passcode"));
+    const labels = [];                                     // 切換語言時重寫這幾句
+    const say = (el, words) => { const put = () => { el.textContent = words(); }; put(); labels.push(put); };
+    d.addEventListener("acuting:content-mode", () => labels.forEach((put) => put()));
     const badge = d.getElementById(BADGE_ID);
     if (badge) {
       badge.textContent = "";
@@ -238,7 +245,7 @@
       const b = d.createElement("button");
       b.type = "button";
       b.style.cssText = "display:block;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:transparent;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:left;cursor:pointer;";
-      b.textContent = "🔒 病例鎖著(唯讀) — " + action;
+      say(b, () => tr("🔒 病例鎖著(唯讀) — ", "🔒 Cases locked (read-only) — ") + action());
       b.addEventListener("click", open);
       badge.appendChild(b);
     }
@@ -255,13 +262,13 @@
     bar.id = LOCK_BAR_ID;
     bar.setAttribute("role", "note");
     const text = d.createElement("span");
-    text.textContent = needsSetup
-      ? "🔒 病例庫還沒設定通行碼。這一頁現在看不到病例資料,也不會存檔。"
-      : "🔒 病例鎖著,不是空的。輸入通行碼之前,這一頁看不到資料,也不會存檔。";
+    say(text, () => (needsSetup
+      ? tr("🔒 病例庫還沒設定通行碼。這一頁現在看不到病例資料,也不會存檔。", "🔒 No passcode has been set for the case library yet. This page cannot show case data and will not save.")
+      : tr("🔒 病例鎖著,不是空的。輸入通行碼之前,這一頁看不到資料,也不會存檔。", "🔒 Cases are locked, not empty. Until you enter the passcode, this page cannot show data and will not save.")));
     const go = d.createElement("button");
     go.type = "button";
     go.style.cssText = "min-height:44px;width:auto;padding:8px 18px;border:0;border-radius:9px;background:#fff;color:#7f1d1d;font-weight:600;font-size:15px;cursor:pointer;";
-    go.textContent = action;
+    say(go, action);
     go.addEventListener("click", open);
     bar.appendChild(text);
     bar.appendChild(go);
@@ -281,21 +288,22 @@
     wrap.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;";
     wrap.innerHTML =
       '<form style="background:#fff;max-width:430px;width:100%;border-radius:14px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:15px/1.6 system-ui,-apple-system,&quot;Noto Sans TC&quot;,sans-serif;color:#0f172a;">' +
-      '<h2 style="margin:0 0 6px;font-size:19px;">設定病例通行碼(只做這一次)</h2>' +
-      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">先貼一次設定碼,然後訂一句妳自己記得住的話。' +
-      '之後所有裝置都用那句話進病例,設定碼就作廢了。</p>' +
-      '<label style="display:block;font-size:13px;color:#334155;margin-bottom:4px;">設定碼</label>' +
+      '<h2 style="margin:0 0 6px;font-size:19px;">' + tr("設定病例通行碼(只做這一次)", "Set the case passcode (one time only)") + '</h2>' +
+      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">' + tr("先貼一次設定碼,然後訂一句妳自己記得住的話。之後所有裝置都用那句話進病例,設定碼就作廢了。",
+        "Paste the setup code once, then choose a phrase you will remember. Every device will use that phrase to open cases, and the setup code stops working.") + '</p>' +
+      '<label style="display:block;font-size:13px;color:#334155;margin-bottom:4px;">' + tr("設定碼", "Setup code") + '</label>' +
       '<input data-code type="text" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
       'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;font-family:ui-monospace,monospace;" placeholder="xxxx-xxxx-xxxx-xxxx">' +
-      '<label style="display:block;font-size:13px;color:#334155;margin:12px 0 4px;">妳要訂的通行碼</label>' +
+      '<label style="display:block;font-size:13px;color:#334155;margin:12px 0 4px;">' + tr("妳要訂的通行碼", "Your new passcode") + '</label>' +
       '<input data-p1 type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
-      'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="例如:白虎湯加石膏四十克">' +
+      'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="' + tr("例如:白虎湯加石膏四十克", "Example: a sentence only you would think of") + '">' +
       '<input data-p2 type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
-      'style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="再打一次確認">' +
-      '<p style="margin:8px 0 0;color:#64748b;font-size:12.5px;">中文一個字算 2 分、其他算 1 分,總分至少 16、字數至少 8。不要用生日、電話、診所名字。</p>' +
+      'style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="' + tr("再打一次確認", "Type it again to confirm") + '">' +
+      '<p style="margin:8px 0 0;color:#64748b;font-size:12.5px;">' + tr("中文一個字算 2 分、其他算 1 分,總分至少 16、字數至少 8。不要用生日、電話、診所名字。",
+        "Each Chinese character counts 2 points, anything else 1. You need at least 16 points and 8 characters. Do not use birthdays, phone numbers or the clinic name.") + '</p>' +
       '<p data-err style="margin:10px 0 0;color:#b91c1c;font-size:13.5px;min-height:1.2em;"></p>' +
-      '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">設定並進入病例</button>' +
-      DISMISS_BUTTON +
+      '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">' + tr("設定並進入病例", "Set passcode and open cases") + '</button>' +
+      dismissButton() +
       "</form>";
     const form = wrap.querySelector("form");
     const code = wrap.querySelector("[data-code]");
@@ -305,32 +313,32 @@
     const btn = wrap.querySelector('button[type="submit"]');
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      if (!code.value.trim()) { err.textContent = "還沒貼設定碼。"; return; }
+      if (!code.value.trim()) { err.textContent = tr("還沒貼設定碼。", "Paste the setup code first."); return; }
       // 兩次不一致就在這裡擋掉:打錯字卻設定成功,等於當場把自己鎖在門外
-      if (p1.value !== p2.value) { err.textContent = "兩次打的通行碼不一樣。"; return; }
-      if (!p1.value) { err.textContent = "還沒訂通行碼。"; return; }
-      btn.disabled = true; btn.textContent = "設定中…"; err.textContent = "";
+      if (p1.value !== p2.value) { err.textContent = tr("兩次打的通行碼不一樣。", "The two passcodes do not match."); return; }
+      if (!p1.value) { err.textContent = tr("還沒訂通行碼。", "Choose a passcode first."); return; }
+      btn.disabled = true; btn.textContent = tr("設定中…", "Setting up…"); err.textContent = "";
       let r;
       try {
         r = transport("POST", API + "/auth/setup", JSON.stringify({ setup_code: code.value.trim(), passphrase: p1.value }),
           { "Content-Type": "application/json; charset=utf-8", "X-AcuTing-Client": "clinical-store" });
       } catch (e) { r = { status: 0, text: "", error: String((e && e.message) || e) }; }
-      btn.disabled = false; btn.textContent = "設定並進入病例";
+      btn.disabled = false; btn.textContent = tr("設定並進入病例", "Set passcode and open cases");
       let j = null;
       try { j = JSON.parse(r.text); } catch (_) { j = null; }
       if (r.status === 200 && j && typeof j.token === "string" && j.token) {
         code.value = ""; p1.value = ""; p2.value = "";     // 不留在 DOM 裡
-        if (!writeToken(j.token)) { err.textContent = "瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。"; return; }
-        btn.textContent = "設定好了,重新載入…";
+        if (!writeToken(j.token)) { err.textContent = tr("瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。", "The browser will not store the access pass (private window?). Try a normal window."); return; }
+        btn.textContent = tr("設定好了,重新載入…", "Done. Reloading…");
         try { global.location.reload(); } catch (_) { /* */ }
         return;
       }
-      if (r.status === 400) { err.textContent = (j && j.message) || "通行碼強度不夠,再想長一點的。"; return; }
-      if (r.status === 401) { err.textContent = "設定碼不對。整段貼上,連字號也要。"; return; }
-      if (r.status === 410) { err.textContent = "這個病例庫已經設定過了。用妳訂的通行碼登入,重新整理頁面。"; return; }
-      if (r.status === 429) { err.textContent = (j && j.message) || "試太多次了,等一下再試。"; return; }
-      if (r.status === 0) { err.textContent = "連不上伺服器,檢查網路後再試。"; return; }
-      err.textContent = "伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。";
+      if (r.status === 400) { err.textContent = tr((j && j.message) || "通行碼強度不夠,再想長一點的。", "That passcode is not accepted. Try a longer one."); return; }
+      if (r.status === 401) { err.textContent = tr("設定碼不對。整段貼上,連字號也要。", "Wrong setup code. Paste all of it, including the hyphens."); return; }
+      if (r.status === 410) { err.textContent = tr("這個病例庫已經設定過了。用妳訂的通行碼登入,重新整理頁面。", "A passcode has already been set. Reload the page and sign in with it."); return; }
+      if (r.status === 429) { err.textContent = tr((j && j.message) || "試太多次了,等一下再試。", "Too many attempts. Wait a while, then try again."); return; }
+      if (r.status === 0) { err.textContent = tr("連不上伺服器,檢查網路後再試。", "Cannot reach the server. Check your connection and try again."); return; }
+      err.textContent = tr("伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。", "Unexpected server response (HTTP " + r.status + "). Give this number to Claude.");
     });
     makeDismissible(wrap);
     d.body.appendChild(wrap);
@@ -348,13 +356,14 @@
     wrap.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.92);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;";
     wrap.innerHTML =
       '<form style="background:#fff;max-width:420px;width:100%;border-radius:14px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:15px/1.6 system-ui,-apple-system,&quot;Noto Sans TC&quot;,sans-serif;color:#0f172a;">' +
-      '<h2 style="margin:0 0 6px;font-size:19px;">輸入病例通行碼</h2>' +
-      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">這台裝置第一次開病例才要輸入,之後 30 天內免打。<br>知識庫(穴位、方劑、中藥)不需要通行碼。</p>' +
+      '<h2 style="margin:0 0 6px;font-size:19px;">' + tr("輸入病例通行碼", "Enter the case passcode") + '</h2>' +
+      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">' + tr("這台裝置第一次開病例才要輸入,之後 30 天內免打。<br>知識庫(穴位、方劑、中藥)不需要通行碼。",
+        "You only need this the first time you open cases on this device. After that it lasts 30 days.<br>The knowledge base (points, formulas, herbs) needs no passcode.") + '</p>' +
       '<input type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
-      'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="妳訂的那句話">' +
+      'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="' + tr("妳訂的那句話", "The phrase you chose") + '">' +
       '<p data-err style="margin:10px 0 0;color:#b91c1c;font-size:13.5px;min-height:1.2em;"></p>' +
-      '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">進入病例</button>' +
-      DISMISS_BUTTON +
+      '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">' + tr("進入病例", "Open cases") + '</button>' +
+      dismissButton() +
       '</form>';
     const form = wrap.querySelector("form");
     const input = wrap.querySelector("input");
@@ -363,27 +372,27 @@
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
       const pass = input.value;
-      if (!pass) { err.textContent = "還沒輸入。"; return; }
-      btn.disabled = true; btn.textContent = "檢查中…"; err.textContent = "";
+      if (!pass) { err.textContent = tr("還沒輸入。", "Enter the passcode first."); return; }
+      btn.disabled = true; btn.textContent = tr("檢查中…", "Checking…"); err.textContent = "";
       let r;
       try {
         r = transport("POST", API + "/auth", JSON.stringify({ passphrase: pass }),
           { "Content-Type": "application/json; charset=utf-8", "X-AcuTing-Client": "clinical-store" });
       } catch (e) { r = { status: 0, text: "", error: String((e && e.message) || e) }; }
-      btn.disabled = false; btn.textContent = "進入病例";
+      btn.disabled = false; btn.textContent = tr("進入病例", "Open cases");
       let j = null;
       try { j = JSON.parse(r.text); } catch (_) { j = null; }
       if (r.status === 200 && j && typeof j.token === "string" && j.token) {
         input.value = "";                                  // 通行碼不留在 DOM 裡
-        if (!writeToken(j.token)) { err.textContent = "瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。"; return; }
-        btn.textContent = "好了,重新載入…";
+        if (!writeToken(j.token)) { err.textContent = tr("瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。", "The browser will not store the access pass (private window?). Try a normal window."); return; }
+        btn.textContent = tr("好了,重新載入…", "Done. Reloading…");
         try { global.location.reload(); } catch (_) { /* */ }
         return;
       }
-      if (r.status === 429) { err.textContent = (j && j.message) || "試太多次了,等一下再試。"; return; }
-      if (r.status === 401) { err.textContent = "通行碼不對。注意大小寫與空白。"; return; }
-      if (r.status === 0) { err.textContent = "連不上伺服器,檢查網路後再試。"; return; }
-      err.textContent = "伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。";
+      if (r.status === 429) { err.textContent = tr((j && j.message) || "試太多次了,等一下再試。", "Too many attempts. Wait a while, then try again."); return; }
+      if (r.status === 401) { err.textContent = tr("通行碼不對。注意大小寫與空白。", "Wrong passcode. Check capital letters and spaces."); return; }
+      if (r.status === 0) { err.textContent = tr("連不上伺服器,檢查網路後再試。", "Cannot reach the server. Check your connection and try again."); return; }
+      err.textContent = tr("伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。", "Unexpected server response (HTTP " + r.status + "). Give this number to Claude.");
     });
     makeDismissible(wrap);
     d.body.appendChild(wrap);
