@@ -4072,6 +4072,8 @@
       ["sensory_loss_safety_zh", "感覺缺失時的針刺／施灸安全", "Needling and heat safety with sensory loss"],
       ["local_needling_contraindications_zh", "患部局部施術禁忌", "Local needling contraindications"],
     ];
+    /* 資料裡的 **重點** 印成粗體,不印星號。只吃已經 esc() 過的字。 */
+    const boldMarks = (escaped) => { return escaped.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); };
     const protocolEvidenceBlock = (c) => {
       const ev = c && c.acupoint_protocol_evidence;
       if (!ev || !ev.protocol_status) return "";
@@ -4079,7 +4081,8 @@
       if (!L) return "";
       const [zh, en, fg, bg] = L;
       const sourceLine = value => /[\u3400-\u9fff]/.test(value) ? modeText(value, "Original text: Chinese · " + value) : value;
-      const note = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
+      const noteZh = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
+      const note = contentMode === "english" && noteEn ? "" : noteZh;      // 英文模式有譯文就不再印中文
       const rationale = contentMode === "english"
         ? (usableText(ev.point_rationale_en) || usableText(ev.point_rationale_zh))
         : usableText(ev.point_rationale_zh);
@@ -4088,8 +4091,8 @@
       return `<div class="k-protocol-evidence" style="background:${bg};color:${fg};padding:8px 12px;border-radius:6px;margin:6px 0;font-size:0.92em;">
         <strong>${esc(modeText(zh, en))}</strong>
         ${rationale ? `<p style="margin:4px 0 0;">${esc(sourceLine(rationale))}</p>` : ""}
-        ${note ? `<p style="margin:4px 0 0;">${esc(sourceLine(note))}</p>` : ""}
-        ${noteEn && noteEn !== note ? `<p lang="en">${esc(sourceLine(noteEn))}</p>` : ""}
+        ${note ? `<p style="margin:4px 0 0;">${boldMarks(esc(sourceLine(note)))}</p>` : ""}
+        ${noteEn && noteEn !== note ? `<p lang="en" style="margin:4px 0 0;">${boldMarks(esc(sourceLine(noteEn)))}</p>` : ""}
         ${conflict ? `<p style="margin:4px 0 0;"><strong>${esc(modeText("與現有卡片說法衝突", "Conflicts with the existing card"))}：</strong>${esc(
             sourceLine([conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ ")))}</p>` : ""}
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
@@ -4193,7 +4196,7 @@
     const longTextBlock = (c, labelZh, labelEn, zhKey, enKey) => {
       const text = usableText(contentMode === "english" ? (c[enKey] || c[zhKey]) : (c[zhKey] || c[enKey]));
       if (!text) return "";
-      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${esc(originalText(text)).replace(/\n/g, "<br>")}</p></details>`;
+      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${boldMarks(esc(originalText(text))).replace(/\n/g, "<br>")}</p></details>`;
     };
 
     /* 名稱歷史(D38 第 8 點):病名會改(PCOS → PMOS,Lancet 2026-05-12),代碼不改。
