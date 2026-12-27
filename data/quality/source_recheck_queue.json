@@ -2,13 +2,5 @@
   "_comment": "超過查核週期、還沒重查的來源(顯式佇列;D38 第 9 點,設計 §13.3A)。scripts/validate-source-freshness.js 要求每份過期的標籤都在這裡;重查完(清單的取得日期更新)就把那一筆拿掉,閘門會擋住「已不過期還留在佇列」。不抄取得日期進來 —— 正本只在清單。狀態只有 pending。",
   "version": 1,
   "policy": "data/config/source_watch_policy.json",
-  "entries": [
-    {
-      "kind": "dailymed_label",
-      "setid": "52cf3ba9-0a7c-4809-830e-af93d1532726",
-      "drug_id": "drug.carbamazepine",
-      "queued_on": "2026-11-29",
-      "status": "pending"
-    }
-  ]
+  "entries": []
 }

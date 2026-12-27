@@ -2,6 +2,7 @@
 
 > **狀態:架構裁定(Claude,2026-12-22,SOL-ANTI-20261221-R4 與 Rev 2 的 C-R4-01~05)。REVIEW_ONLY,Production Authorization = NOT_GRANTED。**
 > 醫學內容由 SOL 與 Ting 核准;架構通過不等於內容核准。DECISIONS D41 已由 Ting 核准(2026-12-24,只含架構)。
+> 內容已核准 3 個:下背痛、頭痛與偏頭痛、經痛(中英文)。Ting 直接核准,**SOL 與臨床安全沒有審過**;紀錄 `data/ingest/approvals/package08_r4_education__1_20261224.json`。這是單次決定,其餘照 §1 第 2 點。
 > 可執行版:`scripts/patient-education-contract.js`(純函式,沒有接到任何畫面);測試 `scripts/test-patient-education-contract.js`。
 > 不另建病例系統:病人資料只掛在現有病例 / SOAP / AVS v3 上。
 
@@ -9,13 +10,13 @@
 
 | 東西 | 位置 | 誰寫 |
 |---|---|---|
-| 衛教模組 `edu.*`(零病人資料) | 現在:`data/staging/package08/r4/`(R4 是 P08 的子包,同一條分支)。正式集合預留 `data/patient_education/modules.json`(key `records`) | Antigravity → 閘門 → Claude 落庫 |
+| 衛教模組 `edu.*`(零病人資料) | 已核准:`data/patient_education/modules.json`(key `records`)。待審:`data/staging/package08/r4/`(R4 是 P08 的子包,同一條分支) | Antigravity → 閘門 → Claude 落庫 |
 | 這次就診選了哪些(P08 Schema 2) | `soap.avsSnapshots[]` 的草稿與定稿,不另開紀錄表 | 醫師在 checkout |
 | 下次追蹤(P08 Schema 3) | 下一次 SOAP 既有欄位:`ifIneffectivePlan`、`adverseEvents`、`outcomeMetrics`、`prePostScores` | 醫師 |
 | 臨床狀態、功能、語言、飲食(§4) | 病例的 additive 欄位(存檔層已接,`scripts/test-education-data-layer.js`;**還沒有畫面會寫**) | 醫師 / 病人自述 |
 
-正式集合**現在不登記**進 `scripts/lib/knowledge-collections.js`:那張表的規則是沒有正式檔就不登記。之前用
-`node scripts/patient-education-contract.js check <檔>` 自檢。第一批內容核准後,同一個 commit 做完這五件:
+交件前用 `node scripts/patient-education-contract.js check <檔>` 自檢;正式集合用 `… landed`(內容指紋要跟核准紀錄相同,改一個字就要重新核准)。
+第 1–4 點已於 2026-12-24 接好;第 5 點的差異與 Ting 2026-12-25 的裁定,列在第一份核准紀錄的 `less_urgent_than_red_flag_registry`:
 
 1. 開 `data/patient_education/modules.json`(`{ "records": [] }`),登記 `patient_education: { file, key: "records", prefixes: ["edu."] }`。
 2. **把 `patient_education` 加進 `SAFETY_COLLECTIONS`**:整筆都要 SOL + 臨床安全兩個核准。不能靠欄名判斷:現行安全欄名規則

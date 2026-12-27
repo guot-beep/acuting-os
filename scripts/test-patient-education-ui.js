@@ -20,7 +20,8 @@ const pickAll = (m) => m.view().actions.forEach((a) => m.dispatch("select", { va
 
 // 分母:fixture 不能是空的
 ok("fixture 有 17 個模組、5 個病例", drafts.length === 17 && cases.length === 5);
-ok("fixture 裡沒有任何模組自稱已核准", drafts.every((m) => m.review_status === "draft"));
+const landed = JSON.parse(read("data/patient_education/modules.json")).records.filter((m) => m.review_status === "approved");
+ok("fixture 裡已核准的就是正式集合那幾個,內容相同", landed.length > 0 && JSON.stringify(drafts.filter((m) => m.review_status !== "draft")) === JSON.stringify(landed));
 
 // 瀏覽器載入器跑的是同一份契約
 for (const t of ["", "abc", "頸肩痛 ".repeat(40), "x".repeat(55), "x".repeat(56), "x".repeat(64)]) ok(`sha256 長度 ${t.length}`, Loader.sha256Hex(t) === crypto.createHash("sha256").update(t).digest("hex"));
@@ -85,7 +86,7 @@ ok("有確認人和理由才解除", ac().state === "known_absent");
 m = start("demo-neck"); m.dispatch("module", { value: "edu.neck_shoulder_pain" }); pickAll(m);
 ok("8 種語言", m.view().locales.length === 8);
 ok("沒問過偏好 → 不替她選語言", !m.view().primary && !m.view().ready && /還沒問/.test(html(m)));
-ok("韓日俄未審 → 不可用且有原因", ["ko", "ja", "ru"].every((l) => { const x = m.view().locales.find((y) => y.id === l); return !x.ok && x.reason === "TRANSLATION_NOT_REVIEWED"; }));
+ok("韓日俄沒有審過的翻譯 → 不可用且有原因", ["ko", "ja", "ru"].every((l) => { const x = m.view().locales.find((y) => y.id === l); return !x.ok && ["TRANSLATION_MISSING", "TRANSLATION_NOT_REVIEWED"].includes(x.reason); }));
 m.dispatch("primary", { value: "ko" });
 ok("硬選未審語言也印不出來", !m.view().ready && !/data-handout/.test(html(m)));
 m.dispatch("primary", { value: "zh-Hant" }); m.dispatch("secondary", { value: "en" });

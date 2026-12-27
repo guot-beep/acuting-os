@@ -389,6 +389,17 @@ check("app.js:開 SOAP 表單與還原草稿時都重算即時檢查 + 展開有
 check("app.js:開病例表單與還原草稿時都展開有內容的收合區", (app.match(/revealFilledFormExtras\(caseForm\)/g) || []).length >= 2);
 check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 display 蓋掉)", /\[data-legacy-if-empty\]\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(fs.readFileSync(path.join(ROOT, "styles.css"), "utf8")));
 
+// ── 藥卡旗標補齊(SOL 2026-12-25 裁定)──
+{
+  const d = (id) => recs("pharmDrugs").find((x) => x.id === id);
+  const g = IC.check(K, { exposures: [ex("drug.digoxin"), ex("drug.furosemide")], herbLinks: ["herb.gan_cao"] });
+  const low = g.tierB.filter((b) => /低血鉀/.test(b.className || b.class_zh || JSON.stringify(b)));
+  check("甘草 × 呋塞米、甘草 × 地高辛:低血鉀類都會提醒", ["drug.digoxin", "drug.furosemide"].every((id) => low.some((b) => JSON.stringify(b).includes(id))), g.tierB);
+  check("地高辛:標的是「低血鉀會增加毒性」,不標成會造成低血鉀", d("drug.digoxin").integrative_clinical_flags.includes("hypokalemia_increases_toxicity") && !d("drug.digoxin").integrative_clinical_flags.includes("electrolyte_hypokalemia"));
+  check("卡馬西平:標低血鈉,不標低血鉀", d("drug.carbamazepine").integrative_clinical_flags.includes("electrolyte_hyponatremia") && !d("drug.carbamazepine").integrative_clinical_flags.includes("electrolyte_hypokalemia"));
+  check("眼用阿托品:心跳過快,不是過慢", d("drug.atropine").integrative_clinical_flags.includes("tachycardia") && !d("drug.atropine").integrative_clinical_flags.includes("bradycardia"));
+}
+
 // 組合用符號 U+20E0 會疊在下一個字上,把「沒有比對」的「沒」遮住,讀起來意思相反(2026-12-25 手機截圖抓到)。一律用 U+2298。
 const uiFiles = ["app.js", "index.html", ...fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js")).map((f) => "js/" + f)];
 const overlapping = uiFiles.filter((f) => /\u20e0|\\u20e0/i.test(fs.readFileSync(path.join(ROOT, f), "utf8")));

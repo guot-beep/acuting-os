@@ -99,6 +99,7 @@ summary { min-height: 32px; cursor: pointer; color: var(--accent); }
   .pe-app, .pe-step { max-width: none; margin: 0; padding: 0; border: 0; }
   .pe-handout { max-width: none; margin: 0; padding: 0; border: 0; }
   .pe-handout--a4.pe-langs-2 .pe-pair, .pe-handout--a4.pe-langs-2 .pe-title { grid-template-columns: 1fr 1fr; }
-  .pe-item, .pe-tier, .pe-safety li, .pe-teach { break-inside: avoid; }
+  .pe-item, .pe-tier li, .pe-safety li, .pe-teach { break-inside: avoid; }
+  .pe-tier h4 { break-after: avoid; } /* 警訊框可以跨頁:多條急症句會比一頁長,整框不拆會印出只有標題的空白頁 */
   .pe-newpage { break-before: page; }
 }

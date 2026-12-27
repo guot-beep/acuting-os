@@ -83,11 +83,34 @@ const breaks = {
   "紅旗只有英文": (m) => { delete m.defined_red_flags[0].text_zh; }, "沒有急症紅旗": (m) => { m.defined_red_flags[0].tier = "same_day"; },
   "病人文字有代碼": (m) => { m.actions[0].instruction_en = "See cond.migraine"; }, "動作 id 不屬於模組": (m) => { m.actions[0].action_id = "edu.other.a"; },
   "AI 當來源": (m) => { m.sources[0].type = "gemini"; }, "沒寫外送": (m) => { delete m.external_image; },
-  "沒寫來源狀態": (m) => { delete m.actions[0].evidence_status; }, "來源指不到": (m) => { m.actions[0].source_ids = ["9"]; },
+  "沒寫來源狀態": (m) => { delete m.actions[0].evidence_status; }, "自己開 Mode B": (m) => { m.mode_b_enabled = true; }, "來源指不到": (m) => { m.actions[0].source_ids = ["9"]; },
   "翻譯自填已審": (m) => { m.translations = { ko: { ...tr(m), status: "clinically_reviewed", reviewed_by: "x", reviewed_at: "2026-12-01" } }; },
   "翻譯缺句": (m) => { m.translations = { ko: tr(m) }; delete m.translations.ko.strings.teach_back; },
 };
 for (const [n, f] of Object.entries(breaks)) { const m = good(); f(m); eq(`模組:${n}`, C.checkModule(m, { known }).length > 0, true); }
+
+// --- 正式集合:approved 一定要有對得上內容的核准紀錄
+{
+  const L = C.readLanded(), clone = (x) => JSON.parse(JSON.stringify(x));
+  const check = (m, approvals = L.approvals) => C.checkLanded(m, { known: L.known, approvals });
+  eq("正式集合不是空的", L.modules.length > 0 && L.modules.some((m) => m.review_status === "approved"), true);
+  for (const m of L.modules) eq(`正式集合 ${m.id}`, check(m), []);
+  const m = L.modules.find((x) => x.review_status === "approved");
+  const doc = L.approvals.find((a) => (a.content_sha256 || {})[m.id] === C.contentHash(m));
+  const bad = { "改一個字": (x) => { x.actions[0].instruction_zh += "。"; }, "紅旗改等級": (x) => { x.defined_red_flags[0].tier = "same_day"; }, "少一條不要": (x) => { x.contraindications.pop(); },
+    "拿掉條件": (x) => { x.actions.forEach((a) => { a.requires = []; }); }, "沒有複審日": (x) => { delete x.review_due_at; }, "狀態亂填": (x) => { x.review_status = "clinically_reviewed"; } };
+  for (const [n, f] of Object.entries(bad)) { const x = clone(m); f(x); eq(`核准後${n} → 擋`, check(x).length > 0, true); }
+  eq("沒有核准紀錄 → 擋", check(m, []), ["沒有核准紀錄"]);
+  eq("草稿可以放,多出來的欄位不行", [check({ ...m, review_status: "draft" }, []), check({ ...m, review_status: "draft", approved_by: "x" }, [])], [[], ["不認得的欄位 approved_by"]]);
+  const record = (f) => { const a = clone(doc); f(a); return check(m, [a]).length; };
+  eq("核准紀錄原樣 → 過", record(() => {}), 0);
+  eq("沒審又沒寫 Ting 決定不送審 → 擋", record((a) => { a.owner_waived_review = []; a.approvals[m.id] = { ting: "approved", sol: "not_reviewed", clinical_safety: "not_reviewed" }; }), 1);
+  eq("只有 SOL、沒有臨床安全 → 擋", record((a) => { a.owner_waived_review = []; a.approvals[m.id] = { ting: "approved", sol: "approved" }; }), 1);
+  eq("兩邊都審過 → 過", record((a) => { a.owner_waived_review = []; a.approvals[m.id] = { ting: "approved", sol: "approved", clinical_safety: "approved" }; }), 0);
+  eq("沒有 Ting 的核准 → 擋", record((a) => { a.approvals[m.id] = { sol: "approved", clinical_safety: "approved" }; }), 1);
+  const moved = Object.fromEntries(Object.entries(clone(m)).reverse());
+  eq("只換欄位順序不算改內容", C.contentHash(moved), C.contentHash(m));
+}
 
 // --- 外部插圖
 const open = { lifestyleAllowed: true };

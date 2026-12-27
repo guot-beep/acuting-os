@@ -85,6 +85,8 @@ const INTEGRATIVE_CLINICAL_FLAGS = new Set([
   'masking_hypoglycemia',
   'electrolyte_hyperkalemia',
   'electrolyte_hypokalemia',
+  'electrolyte_hyponatremia',
+  'hypokalemia_increases_toxicity',
   'procedural_safety',
   'cough_side_effect',
   'angioedema_risk',
