@@ -1,0 +1,303 @@
+{
+  "dataset": "school_exam_scope",
+  "exam": "clinic_entry_exam",
+  "official_blueprint": false,
+  "policy": [
+    "依 Bastyr 課件整理的複習分類,不是學校公布的考試範圍,也沒有配分。官方範圍檔到了再改 official_blueprint。",
+    "members 只寫選取條件(穴位分類、經絡、集合、課程編號),不抄卡片 id,也不抄內容;成員由畫面現算。",
+    "related_board_nodes 只是「考綱裡相近的節點」。校內考試與 NCBAHM 國考是兩個範圍,畫面要分開標,不准互相宣稱(D40 §1)。",
+    "members = null 代表現在沒有可用的結構化資料,gap_zh 寫原因;畫面照實顯示缺口,不准拿別的卡頂替。"
+  ],
+  "source": "antigravity/p11-clinic-entry-exam-matrix-20261216@8da37837(13 領域;經絡拆兩類,SWCS 拆三類)",
+  "domains": [
+    {
+      "id": "cee.five_shu",
+      "title_zh": "五輸穴",
+      "title_en": "Five Shu points",
+      "members": {
+        "point_categories": [
+          "five_shu.jing_well",
+          "five_shu.ying_spring",
+          "five_shu.shu_stream",
+          "five_shu.jing_river",
+          "five_shu.he_sea"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/5E and 5 Shu points updated.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.a",
+        "ACPL III.B.4.j"
+      ]
+    },
+    {
+      "id": "cee.yuan_luo",
+      "title_zh": "原穴、絡穴",
+      "title_en": "Yuan-source and Luo-connecting points",
+      "members": {
+        "point_categories": [
+          "yuan",
+          "luo"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/Wk 2 Yuan source and luo.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.h"
+      ]
+    },
+    {
+      "id": "cee.xi_cleft",
+      "title_zh": "郄穴",
+      "title_en": "Xi-cleft points",
+      "members": {
+        "point_categories": [
+          "xi"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/Window to the Sky & Xi-Cleft points.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.k"
+      ]
+    },
+    {
+      "id": "cee.influential",
+      "title_zh": "八會穴",
+      "title_en": "Eight influential points",
+      "members": {
+        "point_categories": [
+          "influential.zang",
+          "influential.fu",
+          "influential.qi",
+          "influential.xue",
+          "influential.jin",
+          "influential.mai",
+          "influential.gu",
+          "influential.sui"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.c"
+      ]
+    },
+    {
+      "id": "cee.confluent",
+      "title_zh": "八脈交會穴",
+      "title_en": "Eight confluent points",
+      "members": {
+        "point_categories": [
+          "confluent"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/8 confluent p2021.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.d"
+      ]
+    },
+    {
+      "id": "cee.mu_shu",
+      "title_zh": "募穴、背俞穴",
+      "title_en": "Front-Mu and Back-Shu points",
+      "members": {
+        "point_categories": [
+          "front_mu",
+          "back_shu"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.f",
+        "ACPL III.B.4.g"
+      ]
+    },
+    {
+      "id": "cee.lower_he",
+      "title_zh": "下合穴",
+      "title_en": "Lower He-Sea points",
+      "members": {
+        "point_categories": [
+          "lower_he"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/5E and 5 Shu points updated.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.4.a"
+      ]
+    },
+    {
+      "id": "cee.command",
+      "title_zh": "四總穴",
+      "title_en": "Command points",
+      "members": null,
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.1"
+      ],
+      "gap_zh": "point_category_members.json 還沒有總穴、四海、天窗穴這幾類"
+    },
+    {
+      "id": "cee.crossing",
+      "title_zh": "交會穴",
+      "title_en": "Crossing points",
+      "members": null,
+      "course_sources": [
+        "curriculum/acupoints/AP Point Book (1).pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.3.a"
+      ],
+      "gap_zh": "只有散文標註,沒有結構化名單"
+    },
+    {
+      "id": "cee.channels_primary",
+      "title_zh": "十二正經循行",
+      "title_en": "Twelve primary channels",
+      "members": {
+        "channels": [
+          "LU",
+          "LI",
+          "ST",
+          "SP",
+          "HT",
+          "SI",
+          "BL",
+          "KI",
+          "PC",
+          "TE",
+          "GB",
+          "LR"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Divergent, muscle and primary - boards.docx.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.3.a"
+      ]
+    },
+    {
+      "id": "cee.channels_extra",
+      "title_zh": "奇經八脈",
+      "title_en": "Eight extraordinary vessels",
+      "members": {
+        "channels": [
+          "Du",
+          "Ren",
+          "Chong",
+          "Dai",
+          "Yangqiao",
+          "Yinqiao",
+          "Yangwei",
+          "Yinwei"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Divergent, muscle and primary - boards.docx.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III.B.3.a"
+      ]
+    },
+    {
+      "id": "cee.location_needling",
+      "title_zh": "定位與針刺深淺",
+      "title_en": "Point location and needling",
+      "members": {
+        "collections": [
+          "acupoints",
+          "extra_points"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/AP Point Book (1).pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL I",
+        "ACPL IV.A"
+      ]
+    },
+    {
+      "id": "cee.cnt_safety",
+      "title_zh": "潔針技術與緊急處置",
+      "title_en": "Clean needle technique and emergencies",
+      "members": null,
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/Techniques 1 & 2 Notes.md"
+      ],
+      "related_board_nodes": [
+        "ACPL II"
+      ],
+      "gap_zh": "CNT 手冊原書未核對(SOURCE_PENDING),沒有結構化內容"
+    },
+    {
+      "id": "cee.physical_exam",
+      "title_zh": "理學檢查(SWCS2)",
+      "title_en": "Physical exam (SWCS2)",
+      "members": {
+        "exam_refs": "swcs2_lab#"
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf"
+      ],
+      "related_board_nodes": []
+    },
+    {
+      "id": "cee.swcs1_skills",
+      "title_zh": "理學檢查技能(SWCS1)",
+      "title_en": "Physical exam skills (SWCS1)",
+      "members": null,
+      "course_sources": [],
+      "related_board_nodes": [],
+      "gap_zh": "15 組在 package06 Track E,照契約「檢驗與檢查」一節轉 add_record"
+    },
+    {
+      "id": "cee.swcs3_labs",
+      "title_zh": "檢驗判讀(SWCS3)",
+      "title_en": "Laboratory interpretation (SWCS3)",
+      "members": null,
+      "course_sources": [],
+      "related_board_nodes": [],
+      "gap_zh": "9 類在 package06 Track E,等第一批 lab.* 核准後開集合"
+    },
+    {
+      "id": "cee.point_selection_ddx",
+      "title_zh": "選穴與鑑別診斷",
+      "title_en": "Point selection and differential diagnosis",
+      "members": {
+        "collections": [
+          "symptoms",
+          "patterns",
+          "comparisons"
+        ]
+      },
+      "course_sources": [
+        "curriculum/acupoints/Competency+checklist+-+Acupuncture.pdf",
+        "curriculum/acupoints/Point Selection - Channel.pdf"
+      ],
+      "related_board_nodes": [
+        "ACPL III"
+      ]
+    }
+  ]
+}

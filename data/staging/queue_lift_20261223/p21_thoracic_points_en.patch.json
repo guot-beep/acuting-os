@@ -1,0 +1,170 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package21",
+  "batch": "thoracic_points_en",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "290f89e5",
+  "scope": "P21-B: Candidate acupoint safety updates for SOL ruling — ST26-29 English pregnancy cautions, SI14/SP17/SP18 pneumothorax warnings, and CV14/GV1 organ hazard + direction-conflict documentation (no premature needling-direction overwrite).",
+  "items": [
+    {
+      "item_id": "package21_lift.batch2.SI14.danger",
+      "op": "fill",
+      "record_id": "SI14",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk near the lung apex — oblique insertion only; never deep or perpendicular."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        }
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.139. Source-comparison notes removed from reader text."
+    },
+    {
+      "item_id": "package21_lift.batch2.SI14.cautions_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun lateral to T1 spinous process; oblique 0.5-0.8 cun."
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.139. Source-comparison notes removed from reader text.",
+      "value": [
+        "Upper back near the lung apex, 3 cun lateral to T1: pneumothorax risk. Needle obliquely, 0.3-0.7 cun; control the angle and avoid deep insertion."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.batch2.SI14.contraindications_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.139. Source-comparison notes removed from reader text.",
+      "value": "Do not needle deeply or perpendicularly: this point is near the lung apex (pneumothorax risk).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p139",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p139"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.batch2.SP17.danger",
+      "op": "fill",
+      "record_id": "SP17",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk — needle obliquely or transversely along the intercostal space only; never deep or perpendicular."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        }
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.108. Source-comparison notes removed from reader text."
+    },
+    {
+      "item_id": "package21_lift.batch2.SP17.cautions_en",
+      "op": "correct",
+      "record_id": "SP17",
+      "field": "cautions_en",
+      "expect": [
+        "5th intercostal space; oblique/transverse 0.5-0.8 cun."
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.108. Source-comparison notes removed from reader text.",
+      "value": [
+        "Chest point in the 5th intercostal space: pneumothorax risk. Needle obliquely or transversely along the intercostal space, 0.3-0.5 cun; avoid deep insertion.",
+        "Chest pain or breathing difficulty: emergency assessment first."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.batch2.SP17.contraindications_en",
+      "op": "correct",
+      "record_id": "SP17",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.108. Source-comparison notes removed from reader text.",
+      "value": "Do not needle deeply or perpendicularly: the lung lies beneath this point (pneumothorax risk).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p108",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p108"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.batch2.SP18.danger",
+      "op": "fill",
+      "record_id": "SP18",
+      "field": "danger",
+      "value": [
+        "Pneumothorax risk — needle obliquely or transversely along the intercostal space only; never deep or perpendicular."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        }
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.109. Source-comparison notes removed from reader text."
+    },
+    {
+      "item_id": "package21_lift.batch2.SP18.cautions_en",
+      "op": "correct",
+      "record_id": "SP18",
+      "field": "cautions_en",
+      "expect": [
+        "4th intercostal space; oblique/transverse 0.5-0.8 cun."
+      ],
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.109. Source-comparison notes removed from reader text.",
+      "value": [
+        "Chest point in the 4th intercostal space with the lung beneath: pneumothorax risk. Needle obliquely or transversely along the intercostal space, 0.3-0.5 cun; never needle deeply."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        }
+      ]
+    },
+    {
+      "item_id": "package21_lift.batch2.SP18.contraindications_en",
+      "op": "correct",
+      "record_id": "SP18",
+      "field": "contraindications_en",
+      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+      "reason": "English safety text matching the Chinese caution; angle and depth from AP Point Book PDF p.109. Source-comparison notes removed from reader text.",
+      "value": "Do not needle deeply or perpendicularly: the lung lies beneath this point (pneumothorax risk).",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "AP_Point_Book_p109",
+          "locator": "curriculum/acupoints/AP Point Book (1).pdf#p109"
+        }
+      ]
+    }
+  ]
+}

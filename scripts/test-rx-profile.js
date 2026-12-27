@@ -125,6 +125,20 @@ for (const t of ["Gui Zhi Tang 30, Ban Xia 40. 5g. Tid. Dissolve", "桂枝湯 40
   ok(v.prescriptions.length === 1, "P19 同一味的結構化連結不准再多算一張方", v.prescriptions.length);
 }
 
+{
+  // 2026-12-21 第三輪:拼音簡稱與炮製字,配真的藥庫(只讀中藥 / 方劑正本)
+  const rd = (p) => JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", p), "utf8"));
+  const K = { herbs: rd("data/herbs/herb_canon_shortlist.json"), formulas: rd("data/herbs/formulas.json") };
+  const real = R.buildResolver(K), id = (n) => (real(n) || {}).id || "";
+  const want = { "Mai Dong": "herb.mai_men_dong", "麥冬": "herb.mai_men_dong", "Sheng Di": "herb.sheng_di_huang", "生地": "herb.sheng_di_huang", "Dan Pi": "herb.mu_dan_pi", "Fa Ban Xia": "herb.ban_xia", "Zhi Fu Zi": "herb.fu_zi", "Chao Bai Zhu": "herb.bai_zhu",
+    "Zhi Gan Cao": "herb.zhi_gan_cao", "Zhi Mu": "herb.zhi_mu", "Sheng Jiang": "herb.sheng_jiang", "Sheng Ma": "herb.sheng_ma", "Gui Pi Wan": "formula.gui_pi_tang", "歸脾丸": "formula.gui_pi_tang", "Sheng Mai Yin": "formula.sheng_mai_san" };
+  for (const [n, w] of Object.entries(want)) ok(id(n) === w, "P20 拼音簡稱 / 炮製字對到正名", { n, got: id(n), want: w });
+  ok(id("Zhi Gui Zhi Tang") === "", "P20 去炮製字不准對到方劑(負控)", id("Zhi Gui Zhi Tang"));
+  const names = [K.herbs, K.formulas].flatMap((c) => c.records).filter((r) => r.review_status !== "deprecated" && r.pinyin);
+  const wrong = names.filter((r) => id(r.pinyin) !== r.id).map((r) => r.id);
+  ok(names.length > 500 && !wrong.length, "P20 每張卡自己的拼音都還對得到自己(新規則沒有搶名字)", { n: names.length, wrong });
+}
+
 // ── 2. 病歷 → 期間內的就診 ──
 const note = (id, visitDate, formulaHerbs, extra) => Object.assign({ id, visitDate, formulaHerbs, formulaLinks: [], herbLinks: [] }, extra || {});
 const CASES = [

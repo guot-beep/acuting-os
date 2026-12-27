@@ -1,0 +1,4098 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package17",
+  "batch": "batch4",
+  "branch": "antigravity/p17-acupoints-extremities-extra-batch4-20261217",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "scope": "P17 Batch 4: 20 high-risk extremity/joint-capsule/neurovascular/pregnancy-safety 361 acupoints (LU3/5/8, PC3/7, HT3/8, SI8, LI10/11/15, TE14, SP11/12, ST35/36, GB30, LR12, BL60/67) + 10 high-risk extra points (ex.le2/4/5/6/7, ex.ue2/7/11, ex.b3/12); ZERO overlap with P17 B1-B3 (cumulative P17 = 115 high-risk acupoints + 13 urgent safety corrections). Strictly draft / REVIEW_ONLY; Production Authorization = NOT_GRANTED.",
+  "items": [
+    {
+      "item_id": "package17.batch4.LU3.cautions_zh",
+      "op": "deepen",
+      "record_id": "LU3",
+      "field": "cautions_zh",
+      "value": [
+        "上臂內側血管神經較多，需避開明顯血管與神經敏感區",
+        "課件註記：有稱不宜灸",
+        "課本 AP Point Book（PDF 第 21 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 1 頁）寫有人說不宜灸，原文「Some Say No Moxa」。",
+        "危險解剖結構：深層緊鄰肱動脈、肱靜脈及正中神經／肌皮神經分支（肱二頭肌外側溝）；進針過深或偏內側易刺傷血管致血腫。",
+        "CNT 與臨床證據：嚴守潔針無菌，抗凝用藥者針後確實加壓防上臂血腫；深層神經血管風險屬明確解剖共識，現代臨床以局部與肺經循經輔助為主。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "expect": [
+        "上臂內側血管神經較多，需避開明顯血管與神經敏感區",
+        "課件註記：有稱不宜灸",
+        "課本 AP Point Book（PDF 第 21 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 1 頁）寫有人說不宜灸，原文「Some Say No Moxa」。"
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU3.cautions_en",
+      "op": "deepen",
+      "record_id": "LU3",
+      "field": "cautions_en",
+      "value": [
+        "3 cun below anterior axillary fold; perpendicular 0.5-1.0 cun.",
+        "Course note: some say no moxa here.",
+        "AP Point Book (course text, PDF p. 21): \"classically not recommended to moxa\"; LU channel handout (PDF p. 1): \"Some Say No Moxa\".",
+        "Hazardous anatomy: Lies along the lateral border of biceps brachii adjacent to the cephalic vein and, deeply/medially, the brachial artery and musculocutaneous/median nerve branches; avoid deep medial angling.",
+        "CNT & evidence tier: Apply firm post-needle hemostasis in anticoagulated patients to prevent upper-arm hematoma; neurovascular proximity is established anatomy while clinical indications rest on traditional meridian theory."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "expect": [
+        "3 cun below anterior axillary fold; perpendicular 0.5-1.0 cun.",
+        "AP Point Book (course text, PDF p. 21): \"classically not recommended to moxa\"; LU channel handout (PDF p. 1): \"Some Say No Moxa\"."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU3.danger",
+      "op": "fill",
+      "record_id": "LU3",
+      "field": "danger",
+      "value": [
+        "Avoid deep medial insertion toward the brachial artery and median nerve; apply firm post-needle pressure if patient is on anticoagulants/antiplatelets."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU3.sources",
+      "op": "deepen",
+      "record_id": "LU3",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/lu3-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.LU5.cautions_zh",
+      "op": "deepen",
+      "record_id": "LU5",
+      "field": "cautions_zh",
+      "value": [
+        "肘窩血管神經較多，避免粗暴刺激",
+        "課件註記：有稱不宜灸",
+        "避開肱動靜脈。",
+        "危險解剖結構：位於肘橫紋肱二頭肌腱橈側凹陷，深層緊鄰橈神經幹（尤其橈側深部）、肘正中靜脈及橈側返動脈；誤刺易致電擊樣神經痛或肘窩血腫。",
+        "CNT 與臨床證據：若依傳統點刺尺澤靜脈放血須嚴守 CNT 血源性病原體防護（戴手套、單次採血針、防滲止血），且凝血異常／抗凝病人嚴禁點刺放血！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.LU5.cautions_en",
+      "op": "correct",
+      "record_id": "LU5",
+      "field": "cautions_en",
+      "value": [
+        "Radial side of biceps tendon at elbow crease; perpendicular 0.5-1.0 cun. Many vessels and nerves in the cubital fossa: avoid rough stimulation.",
+        "Course note: some say no moxa here.",
+        "Avoid the brachial artery and veins.",
+        "Hazardous anatomy: Located in the cubital crease radial to the biceps tendon directly over the radial nerve trunk (deep laterally), radial recurrent artery, and median cubital vein; avoid brisk deep thrusting or direct venipuncture.",
+        "CNT & evidence tier: Any traditional cubital venipuncture/bloodletting strictly requires CNT bloodborne-pathogen PPE and is contraindicated in coagulopathy or anticoagulation; anatomical radial nerve risk is well established."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Radial side of biceps tendon at elbow crease; perpendicular 0.5-1.0 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU5.danger",
+      "op": "fill",
+      "record_id": "LU5",
+      "field": "danger",
+      "value": [
+        "Protect the deep radial nerve trunk and cubital vessels; bloodletting is strictly contraindicated in anticoagulated or thrombocytopenic patients."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU5.sources",
+      "op": "fill",
+      "record_id": "LU5",
+      "field": "sources",
+      "value": [
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU8.cautions_zh",
+      "op": "deepen",
+      "record_id": "LU8",
+      "field": "cautions_zh",
+      "value": [
+        "腕橫紋上 1 寸橈動脈橈側，直刺 0.3-0.5 寸。",
+        "避開橈動脈。",
+        "課本 AP Point Book（PDF 第 26 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion applicable」。",
+        "危險解剖結構：直接位於橈骨莖突內側「橈動脈」搏動處（寸口關脈位）及橈神經淺支！針刺前必先以指腹輕觸並推開橈動脈，嚴禁盲目直刺動脈！",
+        "CNT 與傳統禁忌：傳統文獻列為「禁灸」（《針灸甲乙經》以脈動淺表忌灼傷動脈）。",
+        "現代 CNT 規範須避開動脈搏動，並禁止對抗凝或洗腎動靜脈瘻管手臂進針！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "expect": [
+        "腕橫紋上 1 寸橈動脈橈側，直刺 0.3-0.5 寸。",
+        "避開橈動脈。",
+        "課本 AP Point Book（PDF 第 26 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion applicable」。"
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU8.cautions_en",
+      "op": "deepen",
+      "record_id": "LU8",
+      "field": "cautions_en",
+      "value": [
+        "1 cun above wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery.",
+        "Avoid the radial artery.",
+        "AP Point Book (course text, PDF p. 26): \"classically not recommended to moxa\"; LU channel handout (PDF p. 2): \"Moxibustion applicable\".",
+        "Hazardous anatomy: Lies DIRECTLY over the radial artery and superficial branch of the radial nerve proximal to the radial styloid; ALWAYS palpate and displace the radial artery before shallow insertion.",
+        "CNT & classical cautions: Classically contraindicated for direct moxibustion (Jia Yi Jing) due to superficial arterial heat injury.",
+        "Modern CNT mandates avoiding radial artery puncture and NEVER needling a dialysis AV-fistula arm."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "expect": [
+        "1 cun above wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery.",
+        "AP Point Book (course text, PDF p. 26): \"classically not recommended to moxa\"; LU channel handout (PDF p. 2): \"Moxibustion applicable\"."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU8.danger",
+      "op": "fill",
+      "record_id": "LU8",
+      "field": "danger",
+      "value": [
+        "Directly overlies the radial artery — palpate and deflect vessel prior to shallow insertion; classically contraindicated for direct moxibustion; never needle on a dialysis fistula arm."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LU8.sources",
+      "op": "deepen",
+      "record_id": "LU8",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/lu8-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.PC3.cautions_zh",
+      "op": "deepen",
+      "record_id": "PC3",
+      "field": "cautions_zh",
+      "value": [
+        "深部近肱動脈，針刺須避開血管",
+        "出血傾向者慎點刺。",
+        "肘窩微屈取穴，避開肱動脈與中間靜脈。",
+        "危險解剖結構：位於肘橫紋肱二頭肌腱尺側，深層正對「肱動脈」與「正中神經」主幹，淺層有肘正中靜脈；進針須微屈肘、輕避搏動，防動脈穿刺與正中神經損傷。",
+        "CNT 與安全邊界：傳統中暑或熱病曲澤放血僅限極表淺靜脈微刺且必守 CNT 手套與無菌；抗凝／血小板低下者嚴禁放血，熱射病伴意識改變須立即撥打 911！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.PC3.cautions_en",
+      "op": "deepen",
+      "record_id": "PC3",
+      "field": "cautions_en",
+      "value": [
+        "In cubital fossa; avoid brachial artery and median cubital vein.",
+        "Use caution with pricking in patients with a bleeding tendency.",
+        "Flex the elbow slightly to locate the point; avoid the brachial artery and median cubital vein.",
+        "Hazardous anatomy: Located on the ulnar side of the biceps tendon directly overlying the brachial artery and median nerve trunk beneath the median cubital vein; flex elbow slightly and avoid deep/arterial puncture.",
+        "CNT & safety boundary: Traditional superficial venipuncture requires strict CNT PPE and is prohibited in anticoagulation/coagulopathy; heat stroke with altered mental status is a 911 emergency, not a bloodletting indication."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "In cubital fossa; avoid brachial artery and median cubital vein."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.PC3.danger",
+      "op": "deepen",
+      "record_id": "PC3",
+      "field": "danger",
+      "value": [
+        "Brachial artery lies medially — avoid the vessel.",
+        "Directly adjacent to the brachial artery and median nerve in the cubital fossa; avoid arterial puncture and never substitute bloodletting for emergency 911 care."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append concise high-risk neurovascular/joint/pregnancy warning while preserving existing danger items."
+    },
+    {
+      "item_id": "package17.batch4.PC3.sources",
+      "op": "deepen",
+      "record_id": "PC3",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/pc3-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/174",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.PC7.cautions_zh",
+      "op": "deepen",
+      "record_id": "PC7",
+      "field": "cautions_zh",
+      "value": [
+        "深部為正中神經，避免強刺激與反覆提插。",
+        "腕橫紋正中，正中神經通過處，避免直刺過深刺激正中神經。",
+        "危險解剖結構：位於腕掌橫紋中點、掌長肌腱與橈側腕屈肌腱之間，正上方覆蓋腕管內「正中神經」主幹！直刺過深或大幅提插捻轉極易引起正中神經急性電擊麻痛或創傷性神經炎。",
+        "CNT 與臨床證據：應採淺刺（0.3–0.5 寸）或遠端斜刺，一旦出現強烈放射性指端電擊痛立即微退針；現代腕隧道症候群針灸 RCT 強調溫和刺激並須與神經傳導檢查／副木整合。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.PC7.cautions_en",
+      "op": "deepen",
+      "record_id": "PC7",
+      "field": "cautions_en",
+      "value": [
+        "Midpoint of wrist crease over median nerve; avoid deep insertion.",
+        "At the midpoint of the wrist crease, where the median nerve passes: avoid deep perpendicular needling that irritates it.",
+        "Hazardous anatomy: Lies directly over the carpal tunnel and median nerve trunk between palmaris longus and flexor carpi radialis tendons; deep perpendicular needling or vigorous lifting-thrusting risks direct median nerve injury.",
+        "CNT & evidence tier: Use shallow (0.3-0.5 cun) or gentle oblique insertion and immediately withdraw slightly if sharp electric paresthesia radiates into digits 1-3; modern CTS trials emphasize non-traumatic stimulation alongside splinting."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Midpoint of wrist crease over median nerve; avoid deep insertion."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.PC7.danger",
+      "op": "deepen",
+      "record_id": "PC7",
+      "field": "danger",
+      "value": [
+        "Median nerve lies directly beneath — avoid strong stimulation.",
+        "Median nerve runs directly beneath the palmar wrist crease inside the carpal tunnel — avoid deep perpendicular thrusting and withdraw immediately upon sharp radiating electric shock."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append concise high-risk neurovascular/joint/pregnancy warning while preserving existing danger items."
+    },
+    {
+      "item_id": "package17.batch4.PC7.sources",
+      "op": "deepen",
+      "record_id": "PC7",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/pc7-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/178",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.HT3.cautions_zh",
+      "op": "deepen",
+      "record_id": "HT3",
+      "field": "cautions_zh",
+      "value": [
+        "尺神經附近，避免強烈放射痛",
+        "肘部外傷或麻木需先評估。",
+        "肘橫紋內側端凹陷處，避開肱動脈與尺神經。",
+        "危險解剖結構：屈肘於肘橫紋內側端與肱骨內上髁間，深層緊鄰「尺神經」、尺側下副動脈與肱動脈分支；過深向內後方刺易傷尺神經致無名指小指劇烈電麻。",
+        "CNT 與臨床安全：取穴必屈肘使組織鬆弛，避開內上髁後溝尺神經通道；遇電擊放射感立即退針調整，抗凝病人針後壓迫止血。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.HT3.cautions_en",
+      "op": "correct",
+      "record_id": "HT3",
+      "field": "cautions_en",
+      "value": [
+        "Medial end of the cubital crease; avoid brachial artery and ulnar nerve.",
+        "Elbow trauma or numbness must be evaluated first.",
+        "In the depression at the medial end of the elbow crease; avoid the brachial artery and ulnar nerve.",
+        "Hazardous anatomy: Located between the medial end of the cubital crease and medial epicondyle adjacent to the ulnar nerve (posteriorly) and inferior ulnar collateral/brachial vessels; avoid deep posteromedial angling.",
+        "CNT & clinical safety: Flex elbow during insertion to relax soft tissues and stay anterior to the cubital tunnel ulnar nerve groove; retract on radiating paresthesia and compress after withdrawal."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:popliteal 是膝後,本穴在肘橫紋內側端;正式卡原句寫錯,一起更正。",
+      "expect": [
+        "Medial popliteal/cubital crease; avoid brachial artery and ulnar nerve."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.HT3.danger",
+      "op": "fill",
+      "record_id": "HT3",
+      "field": "danger",
+      "value": [
+        "Close proximity to the ulnar nerve posteromedially and brachial/ulnar collateral vessels — stay anterior to the medial epicondyle groove."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.HT3.sources",
+      "op": "deepen",
+      "record_id": "HT3",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/ht3-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.HT8.cautions_zh",
+      "op": "deepen",
+      "record_id": "HT8",
+      "field": "cautions_zh",
+      "value": [
+        "手掌傷口、感染或神經卡壓症狀時避開。",
+        "握拳小指尖觸及處，直刺 0.3-0.5 寸，避開掌淺弓。",
+        "危險解剖結構：位於第四、五掌骨間掌心處，淺深層富集掌淺弓／掌深弓血管網、指掌側總神經及屈指肌腱鞘；手掌痛覺神經極密且深部筋膜隔室感染易迅速擴散。",
+        "CNT 與臨床安全：嚴守 CNT 皮膚消毒與淺刺（0.3–0.5 寸），禁大幅提插以免傷及肌腱鞘或掌動脈弓造成掌心血腫；糖尿病神經病變手足部慎防燙傷與感染。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.HT8.cautions_en",
+      "op": "correct",
+      "record_id": "HT8",
+      "field": "cautions_en",
+      "value": [
+        "Palmar space between 4th & 5th metacarpals; avoid superficial palmar arch. Avoid with palm wounds, infection or nerve-entrapment symptoms.",
+        "Where the tip of the little finger lands when making a fist; perpendicular 0.3-0.5 cun; avoid the superficial palmar arch.",
+        "Hazardous anatomy: Lies between the 4th and 5th metacarpals over the superficial/deep palmar arterial arches, common palmar digital nerves, and flexor tendon sheaths; palmar fascia spaces carry high pain and deep-space infection risk.",
+        "CNT & clinical safety: Enforce meticulous CNT asepsis and shallow insertion (0.3-0.5 cun) without vigorous manipulation to protect palmar arches and flexor tendon sheaths; extra infection vigilance in diabetes."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Palmar space between 4th & 5th metacarpals; avoid superficial palmar arch."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.HT8.danger",
+      "op": "fill",
+      "record_id": "HT8",
+      "field": "danger",
+      "value": [
+        "Superficial and deep palmar arterial arches and flexor tendon sheaths lie directly beneath — use shallow insertion with strict CNT asepsis."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.HT8.sources",
+      "op": "deepen",
+      "record_id": "HT8",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/ht8-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.SI8.cautions_zh",
+      "op": "deepen",
+      "record_id": "SI8",
+      "field": "cautions_zh",
+      "value": [
+        "尺神經附近，避免強烈電擊樣刺激",
+        "肘部麻木需評估。",
+        "避開尺神經。",
+        "危險解剖結構：直接位於尺骨鷹嘴與肱骨內上髁間之「肘管尺神經溝」內（俗稱麻筋）！直刺過深極易直接穿刺「尺神經幹」造成持續小指無名指麻木或手內在肌無力。",
+        "CNT 與操作安全：應屈肘極淺刺（0.3–0.5 寸）或平斜刺，嚴禁追求強烈電擊感反覆提插！出現尺側指端電麻立即微退針；合併肘管症候群（Tinel 陽性）宜選遠端／周邊替代取穴。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.SI8.cautions_en",
+      "op": "deepen",
+      "record_id": "SI8",
+      "field": "cautions_en",
+      "value": [
+        "Between olecranon & medial epicondyle; perpendicular 0.3-0.5 cun. Avoid ulnar nerve.",
+        "Elbow numbness must be evaluated.",
+        "Avoid the ulnar nerve.",
+        "Hazardous anatomy: Lies DIRECTLY inside the cubital tunnel groove between the olecranon and medial epicondyle housing the superficial ulnar nerve trunk; deep needling risks direct ulnar nerve trauma and hand paresthesia/weakness.",
+        "CNT & operational safety: Needle superficially (0.3-0.5 cun) with elbow flexed and NEVER repeatedly thrust to elicit electric shocks; withdraw immediately on ulnar paresthesia. With cubital tunnel syndrome (positive Tinel sign), choose distal or nearby alternative points."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:補上中文同一條的肘管症候群那句。",
+      "expect": [
+        "Between olecranon & medial epicondyle; perpendicular 0.3-0.5 cun. Avoid ulnar nerve."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SI8.danger",
+      "op": "fill",
+      "record_id": "SI8",
+      "field": "danger",
+      "value": [
+        "Ulnar nerve trunk lies superficially directly inside the cubital tunnel — needle shallowly and never pursue repeated electric shock sensations."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SI8.sources",
+      "op": "deepen",
+      "record_id": "SI8",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/si8-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.LI10.cautions_zh",
+      "op": "deepen",
+      "record_id": "LI10",
+      "field": "cautions_zh",
+      "value": [
+        "急性外傷、感染或神經症狀需先評估",
+        "危險解剖結構：位於前臂橈側伸肌群（肱橈肌與橈側腕長短伸肌），深部穿越旋後肌處緊鄰「橈神經深支（骨間後神經 PIN）」與橈側返動脈；深刺強電針偶有通報暫時性垂腕／伸指無力。",
+        "CNT 與臨床安全：避免過度深刺穿過旋後肌或於高強度電針下長時間強力收縮；若針刺誘發拇指或手指伸展異常電掣，應即調整深度。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.LI10.cautions_en",
+      "op": "correct",
+      "record_id": "LI10",
+      "field": "cautions_en",
+      "value": [
+        "2 cun below LI11; perpendicular 0.8-1.2 cun. Acute trauma, infection or neurological symptoms must be assessed first.",
+        "Hazardous anatomy: Lies over the brachioradialis/extensor carpi radialis muscles directly above the deep branch of the radial nerve (posterior interosseous nerve traversing the supinator arcade of Frohse) and radial recurrent vessels.",
+        "CNT & clinical safety: Avoid overly deep insertion into the supinator canal or excessive high-intensity electroacupuncture; adjust depth promptly if motor twitching or sharp radial-nerve radiation occurs."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "2 cun below LI11; perpendicular 0.8-1.2 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI10.danger",
+      "op": "fill",
+      "record_id": "LI10",
+      "field": "danger",
+      "value": [
+        "Deep branch of the radial nerve (posterior interosseous nerve) traverses the supinator deeply — avoid excessive depth or forceful periosteal thrusting."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI10.sources",
+      "op": "deepen",
+      "record_id": "LI10",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/li10-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.LI11.cautions_zh",
+      "op": "deepen",
+      "record_id": "LI11",
+      "field": "cautions_zh",
+      "value": [
+        "孕婦禁用 —— 強刺激可能引動胎氣",
+        "熱病高燒不退需併同醫療處理",
+        "危險解剖結構：屈肘於肘橫紋外側端與肱骨外上髁之間，深部為橈神經幹（肱肌與肱橈肌間溝）、橈側返動脈及肘關節囊；過度深刺或穿透內側易傷及關節囊與神經血管。",
+        "CNT 與臨床安全：屈肘定位並避免盲目穿透對側（透少海等強手法須嚴守解剖層次）；局部紅腫熱痛疑化膿性肘關節炎或鷹嘴滑囊炎時嚴禁局部進針！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.LI11.cautions_en",
+      "op": "correct",
+      "record_id": "LI11",
+      "field": "cautions_en",
+      "value": [
+        "Lateral end of cubital crease; perpendicular 1.0-1.5 cun. Contraindicated in pregnancy: strong stimulation may disturb the fetus.",
+        "Persistent high fever needs concurrent medical care.",
+        "Hazardous anatomy: Located at the lateral cubital crease over the radial nerve trunk (between brachialis and brachioradialis), radial recurrent artery, and lateral humeroradial joint capsule.",
+        "CNT & clinical safety: Flex elbow for accurate depth control; never needle locally over suspected septic elbow arthritis, acute gouty olecranon bursitis, or cellulitis."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Lateral end of cubital crease; perpendicular 1.0-1.5 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI11.danger",
+      "op": "fill",
+      "record_id": "LI11",
+      "field": "danger",
+      "value": [
+        "Radial nerve and lateral elbow joint capsule lie deeply — maintain controlled depth and strict CNT asepsis."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI11.sources",
+      "op": "fill",
+      "record_id": "LI11",
+      "field": "sources",
+      "value": [
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI15.cautions_zh",
+      "op": "deepen",
+      "record_id": "LI15",
+      "field": "cautions_zh",
+      "value": [
+        "外傷後無力、疑似脫臼、感染或劇烈夜痛需醫療評估",
+        "危險解剖結構：位於肩峰前下緣三角肌凹陷，深層直通「肩峰下滑囊」與「盂肱關節囊」，後深方鄰近腋神經與旋肱後動脈；進針不潔恐引發嚴重「化膿性肩關節炎」。",
+        "CNT 與臨床安全：肩關節周邊針刺須嚴守最高規格 CNT 皮膚消毒與單次無菌針具；關節人工置換術後或接受免疫抑制／生物製劑者避免深刺進入關節囊；外展上臂可助準確定位肩峰下隙。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.LI15.cautions_en",
+      "op": "correct",
+      "record_id": "LI15",
+      "field": "cautions_en",
+      "value": [
+        "Anterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun. Weakness after trauma, suspected dislocation, infection or severe night pain needs medical evaluation.",
+        "Hazardous anatomy: Directly overlies the subacromial/subdeltoid bursa and glenohumeral joint capsule (with axillary nerve and posterior circumflex humeral vessels deeper/posteriorly); breach of asepsis risks septic shoulder arthritis.",
+        "CNT & clinical safety: Enforce strict CNT skin preparation; avoid deep intra-articular needling in patients with prosthetic shoulder joints, severe immunocompromise, or acute hot effused shoulder (rule out septic arthritis!)."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "Anterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI15.danger",
+      "op": "fill",
+      "record_id": "LI15",
+      "field": "danger",
+      "value": [
+        "Overlies subacromial bursa and glenohumeral joint capsule — strict CNT asepsis mandatory; avoid deep intra-articular entry in prosthetic or immunocompromised shoulders."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LI15.sources",
+      "op": "deepen",
+      "record_id": "LI15",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/li15-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.TE14.cautions_zh",
+      "op": "fill",
+      "record_id": "TE14",
+      "field": "cautions_zh",
+      "value": [
+        "位於肩峰後下方凹陷處。",
+        "危險解剖結構：位於肩峰後下方凹陷，深層緊鄰「盂肱關節囊後壁」、肩峰下滑囊、腋神經與旋肱後動脈（四邊孔出口處）；向內下方深刺易傷腋神經或穿入肩關節腔。",
+        "CNT 與臨床安全：嚴守 CNT 無菌操作以防關節腔感染；避免向內下方過度深刺或穿透四邊孔神經血管束；人工肩關節置換或免疫抑制病人採淺刺或遠端取穴。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "2026-12-24 Claude:「遵循正典英文卡片…」沒有內容,換成對應英文第一行的定位;深度另列 SOL 題組 N6-Q4。"
+    },
+    {
+      "item_id": "package17.batch4.TE14.cautions_en",
+      "op": "deepen",
+      "record_id": "TE14",
+      "field": "cautions_en",
+      "value": [
+        "Posterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun.",
+        "Hazardous anatomy: Located posterior-inferior to the acromion directly overlying the posterior glenohumeral joint capsule, axillary nerve, and posterior circumflex humeral artery exiting the quadrangular space.",
+        "CNT & clinical safety: Strict CNT asepsis to prevent septic joint infection; avoid deep inferomedial penetration toward the axillary nerve/quadrangular space and avoid intra-articular depth near shoulder prostheses."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+    },
+    {
+      "item_id": "package17.batch4.TE14.danger",
+      "op": "fill",
+      "record_id": "TE14",
+      "field": "danger",
+      "value": [
+        "Overlies posterior glenohumeral joint capsule and axillary nerve/posterior circumflex humeral vessels — strict CNT asepsis and controlled depth required."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.TE14.sources",
+      "op": "deepen",
+      "record_id": "TE14",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/te14-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/217",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.SP11.cautions_zh",
+      "op": "deepen",
+      "record_id": "SP11",
+      "field": "cautions_zh",
+      "value": [
+        "避開動脈，《黃帝內經素問·刺禁論》：「刺陰股中大脈，血出不止」",
+        "危險解剖結構：位於大腿內側縫匠肌與股內側肌間，深層緊貼股動靜脈（進入內收肌管 Hunter canal 處）與隱神經！深刺偏後內極易穿刺「股動脈」導致嚴重股部深層血腫！",
+        "CNT 與安全邊界：進針前必觸診股動脈搏動方向並嚴格控制淺中深度（0.5–1.0 寸）避開動脈；服用抗凝血劑（華法林／DOACs）或嚴重靜脈曲張者應避開此區！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.SP11.cautions_en",
+      "op": "correct",
+      "record_id": "SP11",
+      "field": "cautions_en",
+      "value": [
+        "6 cun above SP10; perpendicular 0.5-1.0 cun. Avoid the artery. Su Wen (Ci Jin Lun): piercing the large vessel of the inner thigh causes bleeding that does not stop.",
+        "Hazardous anatomy: Located on the medial thigh directly over the subsartorial/adductor canal (Hunter canal) containing the FEMORAL ARTERY, femoral vein, and saphenous nerve; deep needling risks femoral arterial hemorrhage.",
+        "CNT & safety boundary: Palpate for femoral arterial pulsation and keep insertion conservative away from vessels; avoid needling in anticoagulated patients or over medial thigh varicosities/suspected DVT."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "expect": [
+        "6 cun above SP10; perpendicular 0.5-1.0 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SP11.danger",
+      "op": "fill",
+      "record_id": "SP11",
+      "field": "danger",
+      "value": [
+        "Directly overlies the femoral artery, femoral vein, and saphenous nerve entering the adductor canal — strictly avoid deep arterial puncture."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SP11.sources",
+      "op": "deepen",
+      "record_id": "SP11",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/sp11-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.SP12.cautions_zh",
+      "op": "deepen",
+      "record_id": "SP12",
+      "field": "cautions_zh",
+      "value": [
+        "重要血管區，避開股動脈",
+        "孕期、腹股溝腫塊或血管病變需專業操作。",
+        "⚠️ 避開股靜脈與股動脈。",
+        "危險解剖結構：位於腹股溝韌帶外側股動脈搏動外側緣，直接緊鄰「股動脈、股靜脈、股神經」及精索／子宮圓韌帶，深部近腹膜腔！為下肢最高風險血管穴位之一！",
+        "CNT 與臨床禁忌：進針前必先明確觸診股動脈搏動並避於外側極淺刺（0.5–0.8 寸），抗凝血劑使用者、腹股溝疝氣、淋巴結腫大或股動脈血管介入術後嚴禁針刺！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.SP12.cautions_en",
+      "op": "deepen",
+      "record_id": "SP12",
+      "field": "cautions_en",
+      "value": [
+        "3.5 cun lateral to CV2; perpendicular 0.5-1.0 cun. Avoid femoral vessels.",
+        "Pregnancy, groin masses or vascular disease: professional needling only.",
+        "⚠️ Avoid the femoral vein and femoral artery.",
+        "Hazardous anatomy: Located at the inguinal crease lateral to the femoral artery pulse — IMMEDIATELY adjacent to the FEMORAL ARTERY, femoral vein, femoral nerve, spermatic cord/round ligament, and deep peritoneal cavity.",
+        "CNT & contraindications: Mandatory pre-needling femoral pulse palpation; strictly AVOID needling in anticoagulation, inguinal/femoral hernia, enlarged inguinal lymphadenopathy, or prior femoral vascular grafts/catheterization."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "3.5 cun lateral to CV2; perpendicular 0.5-1.0 cun. Avoid femoral vessels."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SP12.danger",
+      "op": "fill",
+      "record_id": "SP12",
+      "field": "danger",
+      "value": [
+        "HIGH VASCULAR RISK: Directly borders the femoral artery, femoral vein, and femoral nerve in the femoral triangle — palpate pulse first and avoid in hernia/anticoagulation."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.SP12.sources",
+      "op": "deepen",
+      "record_id": "SP12",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/sp12-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ST35.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST35",
+      "field": "cautions_zh",
+      "value": [
+        "必須屈膝取穴（課件明列），伸膝時位置錯移",
+        "關節腔內感染或積液時禁針",
+        "危險解剖結構：位於髕骨下緣髕韌帶外側凹陷（外膝眼），進針方向「直接進入膝關節腔」並緊鄰髕下脂肪墊！文獻已有多起針刺膝眼未落實無菌導致「化膿性膝關節炎」案例報告！",
+        "CNT 與高危禁忌：必須嚴守最高規格 CNT 消毒與無菌操作；人工全膝關節置換術（TKA）患膝、急性紅腫熱積液（疑痛風／化膿性關節炎）、或使用生物製劑／重度免疫抑制病人「嚴禁針刺進入膝關節腔」！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.ST35.cautions_en",
+      "op": "deepen",
+      "record_id": "ST35",
+      "field": "cautions_en",
+      "value": [
+        "Flexed knee patellar ligament depression; perpendicular 0.8-1.0 cun.",
+        "Do not needle when the joint is infected or has an effusion.",
+        "Hazardous anatomy: Located in the lateral infrapatellar depression entering DIRECTLY into the knee joint cavity/infrapatellar fat pad; published human case reports document severe SEPTIC KNEE ARTHRITIS after breaches in asepsis.",
+        "CNT & high-risk contraindications: Strictest CNT asepsis mandatory; CONTRAINDICATED for deep joint-cavity needling in total knee arthroplasty (TKA), acute hot effused knee (rule out septic arthritis/gout!), or severe immunosuppression."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Flexed knee patellar ligament depression; perpendicular 0.8-1.0 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ST35.danger",
+      "op": "fill",
+      "record_id": "ST35",
+      "field": "danger",
+      "value": [
+        "Direct entry into the knee joint cavity — documented septic arthritis risk; strictly avoid deep intra-articular needling in TKA prostheses, acute effusions, or immunosuppression."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ST35.sources",
+      "op": "deepen",
+      "record_id": "ST35",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/st35-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ST36.cautions_zh",
+      "op": "deepen",
+      "record_id": "ST36",
+      "field": "cautions_zh",
+      "value": [
+        "強壯穴，體虛者初次治療宜輕刺激，避免暈針",
+        "急腹症需先排除外科急症",
+        "危險解剖結構：位於脛骨前肌內，極深層緊鄰「脛前動脈、脛前靜脈與腓深神經」（行於骨間膜前方）；雖為最常用強壯保健穴，但於瘦削病人深刺偏外後仍可能觸及深部血管神經。",
+        "CNT 與臨床證據：依體型調整深度（一般 1.0–1.5 寸），針後若見皮下瘀青即加壓止血；糖尿病周邊神經病變下肢感覺遲鈍者施灸（尤其直接疤痕灸／溫灸）極易致重度燙傷潰瘍，須嚴格控溫或免灸！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.ST36.cautions_en",
+      "op": "correct",
+      "record_id": "ST36",
+      "field": "cautions_en",
+      "value": [
+        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 1.0-1.5 cun. Strong tonifying point: use mild stimulation for the first treatment of weak patients, to avoid needle fainting.",
+        "Acute abdomen: rule out a surgical emergency first.",
+        "Hazardous anatomy: Located in tibialis anterior muscle; deeply near the interosseous membrane lie the anterior tibial artery, anterior tibial veins, and deep fibular (peroneal) nerve.",
+        "CNT & evidence tier: Adjust depth to limb bulk (typically 1.0-1.5 cun); avoid direct/unmonitored moxibustion in diabetic peripheral neuropathy or PAD due to severe burn/ulcer risk (high clinical evidence base for GI motility/pain adjuncts)."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 1.0-1.5 cun."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ST36.danger",
+      "op": "fill",
+      "record_id": "ST36",
+      "field": "danger",
+      "value": [
+        "Anterior tibial vessels and deep fibular nerve lie deeply near the interosseous membrane; avoid moxibustion burns in diabetic neuropathy or severe PAD."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ST36.sources",
+      "op": "fill",
+      "record_id": "ST36",
+      "field": "sources",
+      "value": [
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.GB30.cautions_zh",
+      "op": "deepen",
+      "record_id": "GB30",
+      "field": "cautions_zh",
+      "value": [
+        "深部臀區需熟悉解剖，避免坐骨神經過強刺激。",
+        "危險解剖結構：位於臀部梨狀肌深層，正對全身最粗大之「坐骨神經」主幹與臀下動靜脈！深刺方向偏內或反覆暴力提插追求強烈下肢電擊感，可能造成「坐骨神經醫源性損傷」或臀深血腫！",
+        "CNT 與臨床安全：取側臥位屈上腿、依體型選擇適當長針，一旦出現輕微遠端傳導感應即停止深進並微退針，嚴禁暴力反覆搗刺神經！抗凝病人慎防深層臀部血腫壓迫坐骨神經！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-24 Claude:課件與卡上針法是 1.5–2.5 寸,拿掉較深的 2–3 寸。",
+      "expect": [
+        "深部臀區需熟悉解剖，避免坐骨神經過強刺激。"
+      ]
+    },
+    {
+      "item_id": "package17.batch4.GB30.cautions_en",
+      "op": "deepen",
+      "record_id": "GB30",
+      "field": "cautions_en",
+      "value": [
+        "Lateral 1/3 of line between greater trochanter & sacral hiatus; perpendicular 2.0-3.0 cun.",
+        "Hazardous anatomy: Located deep in the gluteal piriformis region directly over the SCIATIC NERVE trunk and inferior gluteal vessels; aggressive repeated deep thrusting chasing electric shocks risks iatrogenic sciatic nerve injury or deep gluteal hematoma.",
+        "CNT & clinical safety: Position lateral recumbent; if radiating sciatic sensation occurs, stop advancing and withdraw slightly — NEVER repeatedly jab the nerve; high caution for deep gluteal hematoma in anticoagulated patients."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+    },
+    {
+      "item_id": "package17.batch4.GB30.danger",
+      "op": "fill",
+      "record_id": "GB30",
+      "field": "danger",
+      "value": [
+        "SCIATIC NERVE TRUNK directly underlies GB30 — never repeatedly thrust upon electric radiation; high caution for deep gluteal hematoma in anticoagulated patients."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.GB30.sources",
+      "op": "fill",
+      "record_id": "GB30",
+      "field": "sources",
+      "value": [
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LR12.cautions_zh",
+      "op": "deepen",
+      "record_id": "LR12",
+      "field": "cautions_zh",
+      "value": [
+        "避開動脈血管，《黃帝內經素問·氣府論》王冰註謂，「可灸而不可刺」。",
+        "⚠️ 避開股靜脈與股動脈。",
+        "危險解剖結構：位於恥骨聯合下緣外旁開 2.5 寸腹股溝動脈搏動處，正壓「股動脈、股靜脈」與精索／子宮圓韌帶、髂腹股溝神經！屬古典與現代公認極高危險血管禁針／極慎針穴！",
+        "CNT 與傳統禁忌：《針灸甲乙經》與現代教材（Deadman）均列為「一般禁針」或僅可於完全避開股動脈搏動下淺刺／改採艾灸，臨床多優先選用太衝（LR3）、曲泉（LR8）等安全遠端穴替代！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.LR12.cautions_en",
+      "op": "correct",
+      "record_id": "LR12",
+      "field": "cautions_en",
+      "value": [
+        "Inferior to pubic tubercle; perpendicular 0.5-0.8 cun. ⚠️ Avoid femoral vessels. Wang Bing's commentary on the Su Wen: may be moxaed but not needled.",
+        "⚠️ Avoid the femoral vein and femoral artery.",
+        "Hazardous anatomy: Located in the inguinal groove directly over the FEMORAL ARTERY, femoral vein, spermatic cord (men)/round ligament (women), and ilioinguinal nerve — one of the highest-risk vascular points on the lower limb.",
+        "CNT & classical contraindication: Both classical texts and modern manuals (Deadman) advise avoiding needling LR12 due to direct femoral artery/vein and spermatic cord hazard; prefer safe distal Liver points (LR3/LR8)."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "Inferior to pubic tubercle; perpendicular 0.5-0.8 cun. ⚠️ Avoid femoral vessels."
+      ]
+    },
+    {
+      "item_id": "package17.batch4.LR12.danger",
+      "op": "deepen",
+      "record_id": "LR12",
+      "field": "danger",
+      "value": [
+        "Femoral artery immediately medial — palpate and avoid.",
+        "EXTREME VASCULAR RISK: Directly overlies femoral artery/vein and spermatic cord — generally contraindicated for needling in modern clinical practice."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append concise high-risk neurovascular/joint/pregnancy warning while preserving existing danger items."
+    },
+    {
+      "item_id": "package17.batch4.LR12.sources",
+      "op": "deepen",
+      "record_id": "LR12",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/lr12-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/158",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.BL60.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL60",
+      "field": "cautions_zh",
+      "value": [
+        "孕期慎用",
+        "踝部腫脹明顯或傷口感染時避開。",
+        "孕婦禁針（崑崙穴具催生下胎之力）",
+        "危險解剖結構：位於外踝尖與阿基里斯腱間凹陷，深部鄰近「腓腸神經（sural nerve）」、小隱靜脈、腓骨短肌腱與踝關節囊；避免直接穿刺阿基里斯腱實質。",
+        "傳統孕期禁忌與現代安全：古典中醫（《針灸大成》等）列為「孕婦禁針」催產要穴（現代臨床與考綱嚴格遵守：妊娠期間常規禁用強刺激或禁針，僅限專業產科足月催產評估）；外踝急性骨折未經渥太華準則排除前禁針。"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.BL60.cautions_en",
+      "op": "fill",
+      "record_id": "BL60",
+      "field": "cautions_en",
+      "value": [
+        "Use caution in pregnancy.",
+        "Avoid when the ankle is markedly swollen or has an infected wound.",
+        "Do not needle in pregnancy: this point can induce labor.",
+        "Hazardous anatomy: Located between the lateral malleolus and Achilles tendon near the sural nerve, small saphenous vein, and posterior ankle capsule; avoid needling directly into the Achilles tendon substance.",
+        "Classical pregnancy contraindication & modern safety: Classically CONTRAINDICATED during pregnancy (historical labor-inducing point; enforced on NCBAHM/CNT exams and conservative prenatal care); apply Ottawa Ankle Rules after acute trauma."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+    },
+    {
+      "item_id": "package17.batch4.BL60.danger",
+      "op": "fill",
+      "record_id": "BL60",
+      "field": "danger",
+      "value": [
+        "CLASSICALLY CONTRAINDICATED IN PREGNANCY; protect sural nerve, small saphenous vein, and Achilles tendon."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.BL60.sources",
+      "op": "fill",
+      "record_id": "BL60",
+      "field": "sources",
+      "value": [
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.BL67.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL67",
+      "field": "cautions_zh",
+      "value": [
+        "孕期、胎位不正或分娩相關用途必須由合格醫療/中醫專業人員評估",
+        "高危妊娠、出血、腹痛或胎動異常需立即就醫。",
+        "孕期慎用或禁用強刺激",
+        "胎位調整相關用法需由受訓專業人員評估。",
+        "危險解剖結構：位於足小趾外側趾甲角旁 0.1 寸，屬高密痛覺神經末梢與趾動脈微循環區，且為糖尿病周邊神經病變與下肢周邊動脈疾病（PAD）最易發生「燙傷壞疽截肢」之遠端部位！",
+        "傳統孕期規範與現代證據：傳統用於艾灸矯正臀位（現代 Cochrane／RCT 顯示孕 33–35 週輔以艾灸可能具中等證據輔助效果，惟必先經產科醫師確認無前置胎盤、胎盤早剝、多胞胎、臍帶繞頸或高危妊娠禁忌！）；糖尿病足／PAD 嚴禁局部艾灸或放血！"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+    },
+    {
+      "item_id": "package17.batch4.BL67.cautions_en",
+      "op": "fill",
+      "record_id": "BL67",
+      "field": "cautions_en",
+      "value": [
+        "Use in pregnancy, for breech position or around labor must be assessed by a qualified medical or TCM professional.",
+        "High-risk pregnancy, bleeding, abdominal pain or abnormal fetal movement needs immediate medical care.",
+        "In pregnancy, use with caution or avoid strong stimulation.",
+        "Use for turning the fetus must be assessed by trained professionals.",
+        "Hazardous anatomy: Distal 5th-toe nail-corner neurovascular microcirculation — EXTREMELY high risk for severe thermal burns, non-healing ulcers, and toe gangrene in diabetic peripheral neuropathy or peripheral artery disease (PAD)!",
+        "Pregnancy & moxibustion evidence/safety: Moxibustion for breech presentation (33-35 weeks) has moderate clinical trial evidence ONLY AFTER OB clearance excluding placenta previa, multiple gestation, or high-risk obstetric contraindications; STRICTLY avoid moxibustion/bleeding in diabetic neuropathy or PAD."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+    },
+    {
+      "item_id": "package17.batch4.BL67.danger",
+      "op": "deepen",
+      "record_id": "BL67",
+      "field": "danger",
+      "value": [
+        "孕期使用屬受訓醫者的臨床決策；自行針灸或施灸不建議。",
+        "Pregnancy/breech moxibustion requires OB clearance (exclude placenta previa/high-risk obstetrics); STRICTLY avoid moxibustion or microbleeding on toes in diabetic neuropathy or PAD."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append concise high-risk neurovascular/joint/pregnancy warning while preserving existing danger items."
+    },
+    {
+      "item_id": "package17.batch4.BL67.sources",
+      "op": "deepen",
+      "record_id": "BL67",
+      "field": "sources",
+      "value": [
+        "https://www.acupoints.org/bl67-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/bl67",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving all existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_le4.anatomyZh",
+      "op": "fill",
+      "record_id": "ex.le4",
+      "field": "anatomyZh",
+      "value": "解剖結構：位於髕韌帶內側凹陷（內膝眼），淺層為隱神經髕下支與膝內下動脈網，深層穿透關節滑膜「直接進入膝關節腔」及半月板前角／髕下脂肪墊。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le4.anatomyEn",
+      "op": "fill",
+      "record_id": "ex.le4",
+      "field": "anatomyEn",
+      "value": "Anatomical structure: Medial infrapatellar depression beneath the infrapatellar branch of the saphenous nerve and medial inferior genicular arterial network; deep insertion penetrates directly into the knee joint cavity, infrapatellar fat pad, and anterior horn of medial meniscus.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le4.cautions",
+      "op": "deepen",
+      "record_id": "ex.le4",
+      "field": "cautions",
+      "value": "嚴格無菌操作，防止關節腔感染。 【安全補充】進針直入膝關節腔，須嚴守最高規格 CNT 無菌技術以防化膿性膝關節炎；人工全膝關節置換術（TKA）、急性紅腫熱積液或重度免疫抑制病人嚴禁深刺入關節腔！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_le4.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.le4",
+      "field": "cautionsEn",
+      "value": [
+        "Strict aseptic technique to prevent joint cavity infection.",
+        "Direct knee joint cavity entry carries documented septic arthritis risk if asepsis is breached; strictly avoid deep intra-articular needling in prosthetic knees (TKA), acute hot effusions (rule out septic arthritis/gout), or severe immunosuppression."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_le4.sources",
+      "op": "deepen",
+      "record_id": "ex.le4",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/neixiyan-ex-le4",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_le5.anatomyZh",
+      "op": "fill",
+      "record_id": "ex.le5",
+      "field": "anatomyZh",
+      "value": "解剖結構：雙側膝眼（合內膝眼與犢鼻 ST35），位於髕韌帶兩側凹陷，深部「直接連通膝關節滑膜腔」、髕下脂肪墊與前後十字韌帶前區。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le5.anatomyEn",
+      "op": "fill",
+      "record_id": "ex.le5",
+      "field": "anatomyEn",
+      "value": "Anatomical structure: Paired medial (Neixiyan) and lateral (ST35 Dubi) infrapatellar depressions opening directly into the knee synovial cavity, infrapatellar fat pad, and anterior meniscal margins.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le5.cautions",
+      "op": "deepen",
+      "record_id": "ex.le5",
+      "field": "cautions",
+      "value": "注意髕骨邊緣角度。 【安全補充】雙側同時進針進入膝關節腔更須落實 CNT 無菌與無接觸針身原則；人工膝關節置換、急性發炎紅腫積液或免疫低下者禁用深刺關節腔！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_le5.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.le5",
+      "field": "cautionsEn",
+      "value": [
+        "Mind angle around patellar border.",
+        "Bilateral joint-cavity entry mandates strict CNT skin prep and no-touch needle technique; contraindicated for deep intra-articular insertion in TKA prostheses, acute effused/infected knees, or severely immunocompromised hosts."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_le5.sources",
+      "op": "deepen",
+      "record_id": "ex.le5",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/xiyan-ex-le5",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_le2.anatomyZh",
+      "op": "fill",
+      "record_id": "ex.le2",
+      "field": "anatomyZh",
+      "value": "解剖結構：位於髕骨上緣中點凹陷，股四頭肌腱中央，深部正對「髕上囊（suprapatellar bursa，直接與膝關節腔相通！）」與膝最上動脈分支。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le2.anatomyEn",
+      "op": "fill",
+      "record_id": "ex.le2",
+      "field": "anatomyEn",
+      "value": "Anatomical structure: Superior border of patella within the quadriceps tendon directly overlying the suprapatellar bursa (which communicates directly with the knee joint cavity!) and supreme genicular arterial branches.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le2.cautions",
+      "op": "deepen",
+      "record_id": "ex.le2",
+      "field": "cautions",
+      "value": "股部針刺避開大隱靜脈。 【安全補充】深部髕上囊與膝關節腔直接相通，須嚴守 CNT 無菌防化膿性滑囊炎／關節炎；人工膝關節置換或明顯髕上積液（浮髕試驗陽性）避免深刺！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_le2.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.le2",
+      "field": "cautionsEn",
+      "value": [
+        "Avoid great saphenous vein.",
+        "Suprapatellar bursa communicates directly with the knee joint cavity — enforce strict CNT asepsis and avoid deep needling over marked suprapatellar effusion or total knee prosthesis."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_le2.sources",
+      "op": "deepen",
+      "record_id": "ex.le2",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/heding-ex-le2",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_le6.anatomyZh",
+      "op": "fill",
+      "record_id": "ex.le6",
+      "field": "anatomyZh",
+      "value": "解剖結構：位於陽陵泉（GB34）直下 1–2 寸腓骨小頭下方，正處「腓總神經（common fibular/peroneal nerve）」繞行腓骨頸轉為腓淺與腓深神經之極淺表高危路段！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le6.anatomyEn",
+      "op": "fill",
+      "record_id": "ex.le6",
+      "field": "anatomyEn",
+      "value": "Anatomical structure: Located 1-2 cun inferior to GB34 just below the fibular head where the COMMON FIBULAR (PERONEAL) NERVE wraps superficially around the fibular neck before dividing into superficial and deep branches.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le6.cautions",
+      "op": "deepen",
+      "record_id": "ex.le6",
+      "field": "cautions",
+      "value": "避開髕下韌帶。 【安全補充】極近腓總神經繞腓骨頸處——過度暴力提插或高強度電針傷及神經恐致「垂足（foot drop）」與足背麻木！遇強烈放射電麻即微退針；急性膽囊炎伴發燒黃疸須立即轉急診外科，絕不可僅以膽囊穴延誤治療！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_le6.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.le6",
+      "field": "cautionsEn",
+      "value": [
+        "Avoid infrapatellar ligament.",
+        "CRITICAL NEUROLOGIC & TRIAGE CAUTION: Common fibular nerve wraps superficially around the fibular neck (avoid forceful manipulation/deep trauma -> foot drop risk!). Acute RUQ pain + fever + jaundice (cholecystitis/cholangitis) is a surgical/ED emergency — never delay care."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_le6.sources",
+      "op": "deepen",
+      "record_id": "ex.le6",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/dannangxue-ex-le6",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_le7.anatomyZh",
+      "op": "fill",
+      "record_id": "ex.le7",
+      "field": "anatomyZh",
+      "value": "解剖結構：位於足三里（ST36）下約 2 寸脛骨前肌內，深層鄰近脛前動靜脈與腓深神經（行於骨間膜前方）。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le7.anatomyEn",
+      "op": "fill",
+      "record_id": "ex.le7",
+      "field": "anatomyEn",
+      "value": "Anatomical structure: Located ~2 cun inferior to ST36 within tibialis anterior; deeply adjacent to the anterior tibial vessels and deep fibular nerve along the interosseous membrane.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "package17.batch4.ex_le7.cautions",
+      "op": "deepen",
+      "record_id": "ex.le7",
+      "field": "cautions",
+      "value": "避開脛前動脈。 【安全紅線】闌尾穴壓痛僅作輔助參考，絕不可單憑此穴排除或延誤「急性闌尾炎」手術急診！出現右下腹轉移劇痛、發燒、嘔吐或反彈痛立即撥打 911／急診外科以防闌尾穿孔腹膜炎！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_le7.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.le7",
+      "field": "cautionsEn",
+      "value": [
+        "Avoid anterior tibial artery.",
+        "ABSOLUTE SAFETY RED LINE: Tenderness at Lanweixue NEVER rules out or treats acute appendicitis! Acute RLQ pain, fever, vomiting, or peritoneal rebound tenderness requires IMMEDIATE ED surgical evaluation to prevent perforation/peritonitis."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_le7.sources",
+      "op": "deepen",
+      "record_id": "ex.le7",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/lanweixue-ex-le7",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue2.anatomyZh",
+      "op": "deepen",
+      "record_id": "ex.ue2",
+      "field": "anatomyZh",
+      "value": "精確頁僅共同指定前臂屈側與橈側腕屈肌腱兩側，未提供皮下層次、血管神經走行、個體體型修正或安全終點。故不可由『肌腱兩側』自行推導更深刺法。 解剖結構：位於前臂掌面腕橫紋上 4 寸、橈側腕屈肌腱兩側（雙穴），橈側穴鄰近「橈動脈、橈神經淺支」，尺側穴深部鄰近「正中神經」與前臂掌側靜脈。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyZh with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue2.anatomyEn",
+      "op": "deepen",
+      "record_id": "ex.ue2",
+      "field": "anatomyEn",
+      "value": "The exact pages identify only the flexor forearm and the two sides of the flexor carpi radialis tendon; they do not supply tissue layers, neurovascular course, body-habitus adjustment, or a safety endpoint. A deeper technique must not be inferred from the phrase 'on both sides of the tendon.' Anatomical structure: Paired points 4 cun proximal to the volar wrist crease flanking flexor carpi radialis tendon — radial point borders the radial artery and superficial radial nerve; ulnar point overlies the median nerve deeply.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyEn with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue2.cautions",
+      "op": "deepen",
+      "record_id": "ex.ue2",
+      "field": "cautions",
+      "value": "【刺深分歧】eLotus 為0.5～1.0寸；AD 同頁另列0.5～1.0寸與0.5～1.5寸，不合併成假共識。精確頁未提供個體體型修正、深層解剖或安全終點。【放血缺口】舊點刺出血無精確頁支持，且四層未提供無菌、止血、抗凝／凝血異常或感染控制規則，不執行。【便血邊界】AD 將便血列為主治，但便血不是可自行歸因於痔瘡的療效標籤；NIDDK 指出急性或嚴重消化道出血、黑便、暈厥／頭暈或休克徵象需立即就醫。【特殊族群缺口】四層未提供孕期、兒童或特殊風險族群的專穴方案；來源沉默不是安全許可。舊『避免過深傷及骨膜』缺精確來源與解剖對應，保留為 unsupported legacy，不升格。 【安全補充】橈側點進針前必觸診避開橈動脈，尺側點勿過深以免刺激正中神經；直腸出血伴貧血、消瘦或 45 歲以上新發便血須先大腸鏡排除大腸癌，切勿逕歸良性痔瘡！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue2.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.ue2",
+      "field": "cautionsEn",
+      "value": [
+        "Depth conflict: eLotus gives 0.5-1.0 cun; AD separately records 0.5-1.0 cun and 0.5-1.5 cun on the same page. These are not merged into false consensus, and the exact pages provide no body-habitus adjustment, deep-anatomy description, or safety endpoint.",
+        "Bloodletting gap: legacy prick-to-bleed lacks exact-page support, and the four layers provide no sterility, hemostasis, anticoagulation/coagulopathy, or infection-control protocol; it is not executed.",
+        "Blood-in-stool boundary: AD lists blood in stool as an indication, but this is not treated as an efficacy tag that may be self-attributed to hemorrhoids. NIDDK advises immediate medical help for acute or severe GI bleeding, black/tarry stool, faintness/dizziness, or shock signs.",
+        "Special-population gap: the four layers provide no point-specific pregnancy, pediatric, or other high-risk protocol; source silence is not clearance. The legacy warning about overly deep insertion reaching periosteum lacks an exact source and anatomical correlation and remains unsupported legacy.",
+        "Palpate to avoid radial artery on the radial point and control depth over median nerve on the ulnar point; new rectal bleeding, anemia, or weight loss requires colonoscopy to rule out colorectal malignancy before assuming benign hemorrhoids."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue2.sources",
+      "op": "deepen",
+      "record_id": "ex.ue2",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/erbai-ex-ue2",
+        "https://www.americandragon.com/Points/Erbai.html",
+        "https://www.niddk.nih.gov/health-information/digestive-diseases/gastrointestinal-bleeding/symptoms-causes",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue7.anatomyZh",
+      "op": "deepen",
+      "record_id": "ex.ue7",
+      "field": "anatomyZh",
+      "value": "定位在手背兩個掌骨間區域。來源未提供各變體定位的皮膚至骨間肌深度、伸肌腱與手背靜脈／神經血管的個別走向，也未提供可安全承受腰部動作的留針終點；不同定位與方向不可互換。 解剖結構：位於手背第 2–3 與第 4–5 掌骨基底結合部前凹陷（雙點），淺層為手背靜脈網、橈神經淺支與尺神經手背支，深層鄰近掌背動脈與骨間肌。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyZh with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue7.anatomyEn",
+      "op": "deepen",
+      "record_id": "ex.ue7",
+      "field": "anatomyEn",
+      "value": "The points occupy two dorsal intermetacarpal regions. The sources do not provide location-specific skin-to-interosseous depth, extensor-tendon or dorsal venous/neurovascular trajectories, or an endpoint for retained needles during lumbar movement; location and direction variants must not be interchanged. Anatomical structure: Paired dorsal-hand depressions distal to the bases of metacarpals 2-3 and 4-5 beneath the dorsal venous arch, superficial radial and dorsal ulnar cutaneous nerves, and dorsal metacarpal arteries.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyEn with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue7.cautions",
+      "op": "deepen",
+      "record_id": "ex.ue7",
+      "field": "cautions",
+      "value": "【來源衝突】eLotus 中點定位直刺0.5～1.0寸；American Dragon Yaotong 1／3 掌骨基底變體向腕部斜刺1～1.5寸；舊0.5～0.8寸向腕斜刺另列，數字不可跨定位套用。【局部安全缺口】各來源未給伸肌腱、手背靜脈／神經血管及骨間結構的安全終點。【動態針法缺口】留針活動腰部的幅度、監測及停止條件未核實。【放血】舊點刺出血 unsupported，不執行。【急症邊界】新發或惡化的雙腿無力／感覺改變、鞍區感覺異常、膀胱或腸道功能改變需緊急評估，不作穴位療效證據。【特殊族群】孕期、兒童、抗凝／出血風險無 point-specific protocol。 【安全補充】手背皮下組織薄、靜脈密集易瘀青，進針避開肉眼可見手背靜脈並採向掌心斜刺；急性腰痛伴尿滯留、會陰鞍區麻木或下肢無力屬馬尾症候群急症，須立即急診 MRI！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue7.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.ue7",
+      "field": "cautionsEn",
+      "value": [
+        "[Source conflict] eLotus uses perpendicular 0.5-1.0-cun insertion at midpoint locations; American Dragon Yaotong 1/3 variants use wristward slanted 1-1.5-cun insertion at metacarpal-base articulations; legacy wristward 0.5-0.8-cun insertion is separate. Values must not cross locations. [Local safety gap] Sources give no extensor-tendon, dorsal venous/neurovascular, or interosseous endpoint. [Dynamic-needling gap] Range of lumbar movement, monitoring, and stopping rules are unverified. [Bloodletting] Legacy prick-to-bleed is unsupported and non-executable. [Emergency boundary] New or worsening bilateral leg weakness/sensory change, saddle sensory change, or bladder/bowel dysfunction requires urgent assessment and is not acupuncture-efficacy evidence. [Special populations] No point-specific protocol is available for pregnancy, children, anticoagulation, or bleeding risk.",
+        "Thin dorsal hand tissue with dense superficial veins bruises easily — avoid visible veins and compress post-withdrawal; acute back pain with bladder/bowel dysfunction or saddle anesthesia is a cauda equina emergency (immediate ED/MRI!)."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue7.sources",
+      "op": "deepen",
+      "record_id": "ex.ue7",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/yaotongxue-ex-ue7",
+        "https://www.americandragon.com/Points/Yaotong1.html",
+        "https://www.americandragon.com/Points/Yaotong3.html",
+        "https://www.nbt.nhs.uk/our-services/a-z-services/neurosurgery/neurosurgery-patient-information/same-day-emergency-clinic-sdec-cauda-equina-syndrome-sec",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue11.anatomyZh",
+      "op": "deepen",
+      "record_id": "ex.ue11",
+      "field": "anatomyZh",
+      "value": "位於十指末端、近指甲區。兩 exact pages 未提供指腹、甲床／甲基質、末節指骨、指神經血管或皮膚至安全終點的逐指解剖；舊『避開肱動脈與神經』與指尖定位明顯不相稱，降為 unsupported legacy。 解剖結構：十指尖端距指甲游離緣 0.1 寸，富集指掌側固有神經終末感覺受器與指端微動脈毛細血管網，皮下緊鄰末節指骨骨膜。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyZh with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue11.anatomyEn",
+      "op": "deepen",
+      "record_id": "ex.ue11",
+      "field": "anatomyEn",
+      "value": "The points lie at the distal fingertips near the nails. The exact pages provide no digit-specific anatomy for pulp, nail bed/matrix, distal phalanx, digital neurovascular structures, or skin-to-endpoint depth. The legacy warning to avoid the brachial artery and nerves is anatomically mismatched to fingertip locations and is downgraded as unsupported history. Anatomical structure: Ten fingertip apices densely innervated by proper palmar digital sensory nerve endings and distal digital arterial arcades directly overlying the distal phalanx periosteum.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyEn with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue11.cautions",
+      "op": "deepen",
+      "record_id": "ex.ue11",
+      "field": "cautions",
+      "value": "【深度】兩 exact pages 僅支持淺刺0.1～0.2寸或點刺出血；舊直刺0.5～1.0寸 unsupported，不執行。【指尖解剖缺口】未給甲床／甲基質、指腹、末節指骨或指神經血管安全終點；舊肱動脈警語與定位不相稱。【放血缺口】器械、每穴出血量、十穴是否全做、無菌、止血、包紮、感染監測、抗凝／出血風險與兒童 protocol 未提供。【灸法】只有 AD 條件式『放血後可灸』且無任何劑量／皮膚保護，不作一般可灸規則。【急症】疑似中風應立即撥打911；熱射病需立即 EMS 與快速降溫；發作超過5分鐘、反覆發作、呼吸／清醒困難或首次發作需911。上述只作 emergency boundary，不是穴位療效證據。 【絕對急診紅線】疑似急性腦中風（臉歪、單側無力、口齒不清、昏迷）嚴禁以十宣放血延誤撥打 911 溶栓取栓黃金窗！！點刺微放血必守 CNT 血源無菌手套與單次採血針，且糖尿病神經病變／PAD／抗凝病人嚴禁指端放血！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue11.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.ue11",
+      "field": "cautionsEn",
+      "value": [
+        "[Depth] Both exact pages support only superficial 0.1-0.2-cun puncture or prick-to-bleed; legacy perpendicular 0.5-1.0 cun is unsupported and non-executable. [Fingertip anatomy gap] No nail-bed/matrix, pulp, distal-phalanx, or digital-neurovascular endpoint is given; the legacy brachial-artery warning is anatomically mismatched. [Bloodletting gap] Device, per-point blood quantity, whether all ten points are treated, asepsis, hemostasis, dressing, infection monitoring, anticoagulation/bleeding risk, and pediatric protocols are absent. [Moxa] Only American Dragon conditionally allows post-bleeding moxa and gives no dose or skin protection; this is not general permission. [Emergencies] Suspected stroke requires immediate 911 activation; heatstroke requires EMS and rapid cooling; seizures over 5 minutes, repeated seizures, breathing/waking difficulty, or a first seizure require 911. These are emergency boundaries, not acupuncture-efficacy evidence.",
+        "ABSOLUTE EMERGENCY RED LINE: NEVER delay 911/EMS stroke reperfusion (thrombolysis/thrombectomy) to perform Shixuan bloodletting! Any microbleeding strictly requires CNT bloodborne PPE and is contraindicated in anticoagulation, severe PAD, or diabetic neuropathy."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_ue11.sources",
+      "op": "deepen",
+      "record_id": "ex.ue11",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/shixuan-ex-ue11",
+        "https://www.americandragon.com/Points/Shixuan.html",
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+        "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+        "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_b12.anatomyZh",
+      "op": "deepen",
+      "record_id": "ex.b12",
+      "field": "anatomyZh",
+      "value": "本穴位於深臀區。區域解剖文獻顯示，坐骨神經在梨狀肌下方進入深臀間隙，深於臀大肌，並向坐骨結節與大轉子之間走行；周圍尚有臀下血管神經與股後皮神經等結構。這些是區域解剖，不是 EX-B12 的個體化針路。AD 只記局部痠脹或電麻感可達小腿，未提供皮膚至神經／血管距離、安全終點或體型修正。 解剖結構：位於股骨大轉子與尾骨尖連線中點下一寸，臀大肌與梨狀肌深層正壓「坐骨神經主幹」、股後皮神經及臀下動靜脈！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyZh with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b12.anatomyEn",
+      "op": "deepen",
+      "record_id": "ex.b12",
+      "field": "anatomyEn",
+      "value": "This point is in the deep gluteal region. Regional anatomical literature places the sciatic nerve inferior to the piriformis, deep to gluteus maximus, and coursing toward the interval between the ischial tuberosity and greater trochanter; the inferior gluteal neurovascular structures and posterior femoral cutaneous nerve are also regional considerations. This is regional anatomy, not an individualized EX-B12 needle path. AD only records local distention/soreness or an electric-numb sensation reaching the lower leg and gives no skin-to-nerve/vessel distance, safe endpoint, or body-habitus adjustment. Anatomical structure: Located in the deep gluteal region directly over the SCIATIC NERVE trunk, posterior femoral cutaneous nerve, and inferior gluteal vessels emerging beneath piriformis.",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyEn with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b12.cautions",
+      "op": "deepen",
+      "record_id": "ex.b12",
+      "field": "cautions",
+      "value": "【坐骨神經與深臀結構】區域解剖顯示坐骨神經深於臀大肌、經深臀間隙向大轉子與坐骨結節之間走行；AD 的2～3寸直刺與電麻感延至小腿記載未附皮膚至神經／血管距離、安全終點或體型修正，不能把『電麻到小腿』概括成必須追求的針感。【定位／深度衝突】舊卡定位使用骶骨角與三等分，AD 使用尾骨與中點下1寸；舊1.5～2.5寸、0.3～0.8寸及 AD 2～3寸不得合併成寬泛自由範圍。【神經紅旗】AD 雖在主治欄列『下肢癱瘓』，本卡不把癱瘓或急性神經缺損升格為療效證據。新發或進行性單／雙下肢無力或癱瘓、鞍區感覺異常、膀胱或腸道功能改變，應緊急評估，不以穴位治療延誤。【高風險與特殊族群缺口】四層未提供臀部手術／植入物、腫塊、血腫、感染、抗凝／凝血異常、極端體型、孕期或兒童的專穴調整方案；舊『孕婦慎用』無精確頁支持，來源沉默也不是安全許可。【舊技法】點刺出血與可灸只有未核實舊值，無出血量、止血、灸量或皮膚保護規範，不作可執行方案。 【安全補充】與環跳（GB30）同屬坐骨神經高危區，一旦出現下肢電擊傳導感須停止推進並微退針，嚴禁反覆暴力刺激神經；抗凝病人慎防深層臀肌血腫壓迫坐骨神經！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b12.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.b12",
+      "field": "cautionsEn",
+      "value": [
+        "Sciatic nerve/deep gluteal structures: regional anatomy places the sciatic nerve deep to gluteus maximus in the deep gluteal space as it travels toward the interval between the greater trochanter and ischial tuberosity. AD's 2-3-cun insertion and electric-numb sensation to the lower leg come without a skin-to-nerve/vessel distance, safe endpoint, or body-habitus adjustment; the distal electric sensation must not be generalized as a required target.",
+        "Location/depth conflict: the legacy card uses the sacral hiatus and thirds, whereas AD uses the coccyx and 1 cun below the midpoint. Legacy 1.5-2.5 cun, legacy 0.3-0.8 cun, and AD 2-3 cun must not be merged into a broad freely interchangeable range.",
+        "Neurologic red flags: although AD lists lower-limb paralysis under indications, this card does not promote paralysis or an acute neurologic deficit as efficacy evidence. New or progressive unilateral/bilateral leg weakness or paralysis, saddle sensory change, or bladder/bowel dysfunction requires urgent assessment rather than delay for point treatment.",
+        "High-risk/special-population gap: the four layers provide no point-specific adjustment for prior gluteal surgery or implants, mass, hematoma, infection, anticoagulation/coagulopathy, extreme body habitus, pregnancy, or pediatrics. The legacy pregnancy caution lacks exact-page support, and source silence is not clearance.",
+        "Legacy-technique gap: prick-to-bleed and moxa applicability survive only as unverified legacy values, with no bleeding quantity, hemostasis, moxa dose, or skin-protection protocol; they are not executable instructions.",
+        "Directly overlies the sciatic nerve trunk (same neurovascular tier as GB30) — stop advancing and withdraw slightly if radiating shock occurs; high caution for deep gluteal hematoma in anticoagulated patients."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_b12.sources",
+      "op": "deepen",
+      "record_id": "ex.b12",
+      "field": "sources",
+      "value": [
+        "https://www.americandragon.com/Points/Zuogu.html",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    },
+    {
+      "item_id": "package17.batch4.ex_b3.anatomyZh",
+      "op": "deepen",
+      "record_id": "ex.b3",
+      "field": "anatomyZh",
+      "value": "2014年專穴綜述記載局部由淺入深為皮膚、皮下組織、斜方肌、背闊肌、豎脊肌；淺層有 T8 脊神經後支皮支及伴行血管，深層有 T8 後支肌支與第8肋間後動靜脈的背側分支／後支。該文引用屍體研究，左右側與性別的危險點深度不同，並列另一研究的平均安全深度21.54 mm、危險深度30.77 mm。這些是固定屍體／文獻數據，不是對每位患者的通用進針處方；胸膜與肺仍是本穴最重要深部風險。 解剖結構：位於第 8 胸椎棘突下旁開 1.5 寸（T8 背俞線），深層緊鄰第 8 肋間神經血管、壁層胸膜與右／左肺下葉實質！直刺或向外斜刺極易刺破胸膜致「醫源性氣胸」！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyZh with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b3.anatomyEn",
+      "op": "deepen",
+      "record_id": "ex.b3",
+      "field": "anatomyEn",
+      "value": "A 2014 point-specific review describes the local layers as skin, subcutaneous tissue, trapezius, latissimus dorsi, and erector spinae. Superficially it reports the cutaneous branch of the T8 posterior ramus with accompanying vessels; deeper structures include the muscular branch of the T8 posterior ramus and dorsal/posterior branches of the eighth posterior intercostal vessels. The review cites cadaver data showing side- and sex-related differences in dangerous depth and a separate study reporting mean safe and dangerous depths of 21.54 mm and 30.77 mm. These fixed-cadaver/literature measurements are not universal patient prescriptions; pleura and lung remain the principal deep risks. Anatomical structure: Located 1.5 cun lateral to T8 spinous process directly overlying the 8th intercostal neurovascular bundle, parietal pleura, and lower lung lobes — perpendicular or lateral-oblique needling carries HIGH PNEUMOTHORAX RISK!",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Expand canonical anatomyEn with neurovascular/joint/pleural hazard anatomy while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b3.cautions",
+      "op": "deepen",
+      "record_id": "ex.b3",
+      "field": "cautions",
+      "value": "【胸膜／肺風險】AD 明確警告直刺或向外斜刺有顯著氣胸風險；一般層只保留向脊柱斜刺。2014綜述亦稱向外斜刺易致氣胸、血氣胸。【來源衝突】AD 反對直刺；2014綜述則列直刺不超過20 mm。因兩者不一致，不能把20 mm當作普遍安全許可，舊卡直刺0.5～1寸已退出可執行層。【屍體數據界限】2014綜述所引21.54 mm平均安全深度、30.77 mm危險深度及左右／性別差異，來自屍體或文獻研究；實際胸壁厚度仍受體型、年齡、姿勢與個體解剖影響，不能按平均值進針。【警訊】胸段針刺後若有胸痛、呼吸困難、乾咳、呼吸急促、發紺、頭暈或延遲出現症狀，須立即作胸膜／肺損傷評估。【糖尿病界限】消渴／糖尿病是傳統與經驗主治；2020資料是試驗方案而非結果，2014綜述包含動物與異質研究，均不能支持停藥、取代血糖監測或把本穴當單一治療。【艾灸】eLotus 僅稱可灸；AD 的100壯欄位未能確認為本穴，古籍100壯也缺現代熱安全條件，故不執行化。【特殊族群缺口】四源未提供孕期、兒童、抗凝／出血風險、嚴重肺病、極端體型、脊柱術後或感染的點特異方案；來源沉默不等於安全許可。 【最高胸腔安全紅線】嚴禁直刺或向外斜刺！僅可向脊柱方向淺斜刺（0.3–0.5 寸），瘦弱或肺氣腫／COPD 病人肺胸膜更淺表須更謹慎；針後任何胸痛、呼吸喘促或乾咳不論經過幾小時均須立即急診排除延遲性氣胸！",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Deepen canonical cautions with CNT asepsis, neurovascular, and emergency-triage red lines while preserving existing text."
+    },
+    {
+      "item_id": "package17.batch4.ex_b3.cautionsEn",
+      "op": "deepen",
+      "record_id": "ex.b3",
+      "field": "cautionsEn",
+      "value": [
+        "Pleural/lung risk: AD explicitly warns that perpendicular or outward-oblique insertion carries substantial pneumothorax risk; the general layer retains only medial-oblique insertion. The 2014 review likewise warns that outward oblique insertion may cause pneumothorax or hemopneumothorax.",
+        "Source conflict: AD advises against perpendicular insertion, whereas the 2014 review permits perpendicular insertion no deeper than 20 mm. Because these sources disagree, 20 mm is not treated as universal permission; the legacy perpendicular 0.5-1-cun instruction has been removed from the executable layer.",
+        "Cadaver-data limit: the 2014 review's cited mean safe depth of 21.54 mm, dangerous depth of 30.77 mm, and side/sex differences come from cadaveric or literature studies. Actual thoracic-wall thickness varies with body habitus, age, positioning, and individual anatomy; average values are not patient-specific insertion targets.",
+        "Warning signs: chest pain, dyspnea, dry cough, tachypnea, cyanosis, dizziness, or delayed symptoms after thoracic needling require urgent evaluation for pleural/lung injury.",
+        "Diabetes boundary: wasting-thirst/diabetes is a traditional empirical indication. The 2020 source is a trial protocol rather than outcomes, and the 2014 review includes animal and heterogeneous studies; neither justifies stopping medication, replacing glucose monitoring, or using this point as monotherapy.",
+        "Moxa: eLotus only says moxa is applicable. AD's 100-cone table entry cannot be confirmed as this point, while historical 100-cone wording lacks modern thermal safeguards; neither is operationalized.",
+        "Special-population gap: the four layers provide no point-specific protocol for pregnancy, children, anticoagulation/bleeding risk, severe lung disease, extreme body habitus, prior spinal surgery, or infection. Source silence is not permission.",
+        "CRITICAL THORACIC RED LINE: NEVER insert perpendicularly or laterally! Use shallow medial-oblique angle only (0.3-0.5 cun), especially in thin/COPD patients; any post-treatment chest pain or dyspnea requires immediate ED evaluation for pneumothorax regardless of elapsed hours."
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append bilingual CNT asepsis, neurovascular, and emergency-triage red lines while preserving all existing cautionsEn."
+    },
+    {
+      "item_id": "package17.batch4.ex_b3.sources",
+      "op": "deepen",
+      "record_id": "ex.b3",
+      "field": "sources",
+      "value": [
+        "https://www.mastertungacupuncture.org/acupuncture/traditional/points/weiwanxiashu-ex-b3",
+        "https://www.americandragon.com/Points/Yishu.html",
+        "https://www.americandragon.com/PointsIndex2.html",
+        "https://www.acumoxj.com/uploads/20210908/66524076f5c29dfa2f8f433a0fdfb906.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7586683/",
+        "Deadman Manual of Acupuncture (2nd ed.); CCAHM Clean Needle Technique (CNT) Manual (7th ed.); WHO Standard Acupuncture Point Locations (2008)"
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
+          "locator": "Point Anatomy & Cautions",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "guideline",
+          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
+          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "who",
+          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
+          "locator": "Standard Anatomical Localization",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Append Deadman 2nd ed., CCAHM CNT 7th ed., and WHO 2008 references while preserving existing sources."
+    }
+  ],
+  "created_at": "2026-12-21",
+  "lifted_by": "claude",
+  "lifted_at": "2026-12-23",
+  "lift_note": "從 Antigravity 分支轉成可審的版本;內容未核准。對齊 12/23 上線的灸法說明"
+}

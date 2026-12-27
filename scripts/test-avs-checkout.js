@@ -105,6 +105,31 @@ console.log("Extra — formula/medication linked only via the SOAP form's own pi
   assert(d.medicationInstructionsSnapshot[0].dose === "", "no doseText captured at the visit level — stays empty exactly like the ledger path (劑量留空就是留空,不生出「依醫囑」), not a new divergent path");
   assert(ruleIds(d).includes("avs.herb_general"), "hasActiveHerbs correctly true — the herb safety-caution rule fires too, not just the med table");
 
+  // 只有西藥的病人:中藥注意事項照樣列出,但預設不勾(Ting 2026-12-25)。看不懂是不是西藥的,維持預設勾。
+  {
+    const herbTick = (exposures, noteX) => {
+      const dd = AVS.buildDraftSnapshot({ kase: makeCase({ agentExposures: exposures }), note: makeNote({ modalitiesPerformed: ["modality.acupuncture"], ...noteX }), library: LIBRARY, clinic: CLINIC, modalityVocabulary: MODALITY_VOCAB, outcomeMetricDefs: [], nameOfAgent });
+      const a = dd.renderedAdvice.find((x) => x.ruleId === "avs.herb_general");
+      return a ? a.selected : null;
+    };
+    const e = (x) => ({ status: "current", agentId: "", nameText: "", ...x });
+    for (const [label, want, ex, n] of [
+      ["ledger drug card", false, [e({ agentId: "drug.warfarin", agentType: "drug" })]],
+      ["legacy med.* card", false, [e({ agentId: "med.fake" })]],
+      ["drug typed by name only", false, [e({ agentType: "drug", nameText: "Lisinopril" })]],
+      ["drug picked in the SOAP form", false, [], { medicationLinks: ["drug.warfarin"] }],
+      ["supplement card", true, [e({ agentId: "supp.fake", agentType: "supplement" })]],
+      ["supplement typed by name", true, [e({ agentType: "supplement", nameText: "魚油" })]],
+      ["drug plus supplement", true, [e({ agentId: "drug.warfarin", agentType: "drug" }), e({ agentType: "supplement", nameText: "魚油" })]],
+      ["drug plus formula in the SOAP form", true, [e({ agentId: "drug.warfarin", agentType: "drug" })], { formulaLinks: ["formula.gui_zhi_tang"] }],
+      ["drug plus herbs written in the SOAP form", true, [e({ agentId: "drug.warfarin", agentType: "drug" })], { modalitiesPerformed: [], formulaHerbs: "虛構藥材" }],
+      ["drug plus herbal medicine given today", true, [e({ agentId: "drug.warfarin", agentType: "drug" })], { modalitiesPerformed: ["modality.herbal_medicine"] }],
+      ["formula filed under type drug", true, [e({ agentType: "drug", nameText: "加味逍遙散" })]],
+      ["type missing, name only", true, [e({ nameText: "不明" })]],
+      ["no medicine at all: rule not listed", null, []]
+    ]) assert(herbTick(ex, n) === want, `herb caution default tick — ${label}: ${want}`);
+  }
+
   // 用藥帳(agentExposures)裡已經有這個 id 的話,用藥帳的真實 doseText 優先,
   // 不被 SOAP 表單這邊的空白覆蓋,也不會重複出現兩列。
   const kaseWithLedger = makeCase({ agentExposures: [{ agentId: "formula.gui_zhi_tang", nameText: "桂枝湯（帳上）", doseText: "6克", frequencyText: "一天三次", status: "current" }] });
@@ -616,6 +641,40 @@ console.log("DRY_CLINIC_LOG #13 — 加味逍遙散 repro 打到端產物(HTML+T
     // 引擎哪天改成一定給劑量,這條就沒有守備對象了 —— 講出來,不要靜靜地變成空跑的測試
     assert(true, "#14 略過:這個情境下引擎已保證劑量非空(斷言無對象,不是通過)");
   }
+}
+
+console.log("C7 — 安全旗標:否定、不確定、過敏、表單提示寫法");
+{
+  const has = (raw, tok) => AVS.normalizeSafetyFlags([].concat(raw)).has("safety." + tok);
+  for (const [raw, tok] of [["not pregnant", "pregnancy"], ["無糖尿病", "diabetes"], ["沒有懷孕", "pregnancy"], ["denies anticoagulant use", "anticoagulant"], ["no history of bleeding", "bleeding_tendency"],
+    ["未服用抗凝血劑", "anticoagulant"], ["non-diabetic", "diabetes"], ["aspirin allergy", "antiplatelet"], ["對 aspirin 過敏", "antiplatelet"], ["否認出血傾向", "bleeding_tendency"], ["not on warfarin", "anticoagulant"]])
+    assert(!has(raw, tok), `「${raw}」不算有 ${tok}`);
+  // 看起來像否定、其實不能當成沒有:漏掉的代價比多一條提醒大
+  for (const [raw, tok] of [["warfarin stopped 2024", "anticoagulant"], ["無法排除懷孕", "pregnancy"], ["not pregnant?", "pregnancy"], ["not sure if pregnant", "pregnancy"], ["possible pregnancy", "pregnancy"],
+    ["no pregnancy test done", "pregnancy"], ["未做懷孕檢查", "pregnancy"], ["no aspirin today", "antiplatelet"], ["無高血壓、糖尿病", "diabetes"], ["糖尿病,無併發症", "diabetes"], ["沒有停 warfarin", "anticoagulant"],
+    ["no complications, on warfarin", "anticoagulant"], ["aspirin allergy, takes clopidogrel", "antiplatelet"], ["無懷孕檢查", "pregnancy"], ["not controlled diabetes", "diabetes"], ["no longer on chemo", "active_chemotherapy"], ["no warfarin since Monday", "anticoagulant"]])
+  {
+    // SOL 2026-12-23 改了語意的舊預期,逐條登記在版本化契約。舊寫法留在上面的清單;登記過的改驗新語意,沒登記的照舊。
+    const id = `「${raw}」仍要提醒 ${tok}`, ruled = readJson("data/staging/c8_clinical_safety/rev2_contract.json").superseded.find((x) => x.suite === "test-avs-checkout.js" && x.id === id);
+    if (!ruled) assert(has(raw, tok), id);
+    else assert(!has(raw, tok) && AVS.explainSafetyFlags([raw]).some((r) => r.token === "safety." + tok && r.level === "L2"), `${id} → 契約改為:${ruled.now}(${ruled.sol_clause})`);
+  }
+  assert(has(["not pregnant", "pregnant"], "pregnancy"), "同一人兩筆矛盾:有的那筆算數");
+  assert(has("safety.anticoagulant_use", "anticoagulant") && has("safety.possible_pregnancy", "pregnancy"), "表單提示字的寫法對得上建議規則");
+  assert(has("safety.pregnancy", "pregnancy") && AVS.normalizeSafetyFlags(["safety.custom_x"]).has("safety.custom_x"), "標準 token 原樣保留");
+  const d = draftFor(makeCase({ safetyFlags: [] }), makeNote({ modalitiesPerformed: ["modality.acupuncture"], safetyFlagLinks: ["safety.anticoagulant_use"] }));
+  assert(ruleIds(d).includes("avs.anticoagulant_precautions"), "照表單提示填,抗凝血提醒會出現(修正前不會)");
+}
+console.log("C7 — 病人輸出:一般英文字當前綴的內部 id 也擋");
+{
+  for (const x of ["see herb.huang_qi", "FORMULA.gui_zhi_tang", "point.st36", "note.mxyz12", "case.abc", "herb.<b>huang_qi</b>", "herb&#46;huang_qi", "sym.headache", "drug.warfarin"]) assert(AVS.findBannedTokens(x).length > 0, `擋下:${x}`);
+  for (const x of ["Press the point. Then rest.", "<p>Press the point.</p><p>Then rest</p>", "In any case.<br>2 days later", "Take the herb.</li><li>Drink water", "請按壓穴位。", "special note.\nCall us"]) assert(AVS.findBannedTokens(x).length === 0, `不誤擋:${x}`);
+}
+
+{
+  const d = draftFor(makeCase({ agentExposures: [{ agentId: "x", nameText: "虛構藥", doseText: "1", status: "current" }] }), makeNote({ modalitiesPerformed: ["modality.acupuncture"] }));
+  const fin = AVS.finalizeSnapshot([d], d.id, "2026-12-23T00:00:00Z")[0], before = JSON.stringify(fin);
+  d.medicationInstructionsSnapshot[0].name = "改掉"; assert(JSON.stringify(fin) === before, "定稿後改草稿物件,定稿的用藥表不跟著變");
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

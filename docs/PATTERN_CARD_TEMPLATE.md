@@ -194,6 +194,10 @@ differential_patterns:
 | `contraindications_zh` / `_en` | 這個證型不能用什麼(如陰虛忌溫燥) |
 | `cautions_zh` / `_en` | 慎用 |
 | `mistreatment_consequence_zh` / `_en` | 誤治後果(如虛證誤攻導致什麼) |
+| `root_or_branch` | 標本:只准 `root` / `branch` / `both`,不寫散文 |
+
+形狀(2026-12-21 定,P14):禁忌與慎用是**陣列**(單條也包成陣列),誤治後果是字串,中英成對。
+這裡寫的是**治法**禁忌,不是急症紅旗(紅旗仍走 `red_flags_*`);兩者在大卡上是分開的兩區。
 
 ### 4.8 關聯與來源
 

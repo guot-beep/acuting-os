@@ -1,0 +1,30 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch2",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-24",
+  "reviewed_version": "claude/p20-r3-fixes-20261224 @ 4e20c086",
+  "basis": {
+    "ting": "Ting 2026-12-24 原話:「SOL 審完了，把核准的卡整合上線」",
+    "sol_and_clinical_safety": "SOL 2026-12-24「SOL 正式複審裁定｜Package 20 第二批」總表,A(SOL 內容)與 B(臨床安全)兩欄都是 APPROVE,雙項 APPROVE 3/14「可入庫」。supp.potassium:「鉀攝取量、高血鉀、藥物交互作用及無症狀風險均已妥善處理。」supp.l_glutamine:「已正確區分處方用途、重症研究與一般補充劑用途。」supp.l_lysine:「皰疹證據限制、理論性風險及眼部皰疹轉介均已修正。」其餘 11 張維持 HOLD,不在這份核准內。",
+    "architecture": "沿用既有補充劑欄位格式,不新增欄位;拋棄式 worktree 模擬入庫後跑正式驗證器"
+  },
+  "approvals": {
+    "package20.batch2.supp.potassium": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.l_glutamine": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.l_lysine": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

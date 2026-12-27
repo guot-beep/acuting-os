@@ -41,6 +41,7 @@ const VERDICT = {
 
 const records = {};
 const dispositions = [];
+const rereviews = [];
 
 for (const file of LEDGERS) {
   const lines = fs.readFileSync(path.join(PACKS, file), "utf8").split("\n");
@@ -55,6 +56,12 @@ for (const file of LEDGERS) {
       if (!prev || rank.indexOf(verdict) > rank.indexOf(prev.quality)) {
         records[card[1]] = { quality: verdict, reason: card[3], evidence: `${file}:${i + 1}` };
       }
+      return;
+    }
+    // 重審表(2026-12-24):| R-01 | `cond.x` | **CLEARED** | 重審結果與核准 |
+    const again = line.match(/^\|\s*(R-\d+)\s*\|\s*`(cond\.[a-z0-9_]+)`\s*\|\s*\*\*CLEARED\*\*\s*\|\s*([^|]+?)\s*\|/);
+    if (again) {
+      rereviews.push({ id: again[1], card: again[2], note: again[3], evidence: `${file}:${i + 1}` });
       return;
     }
     const disp = line.match(/^\|\s*(F-\d+)\s+([^|]+?)\s*\|\s*([^|]+?)\s*\|/);
@@ -87,6 +94,19 @@ for (const [id, rec] of Object.entries(records)) {
     rec.audit_verdict = rec.quality;
     rec.quality = "REPAIRED";
   }
+}
+
+// 重審:處置表按「缺陷」記,同一條常橫跨十幾張卡,單張修好了也關不掉那一條。
+// 重審表按「卡」記:整張卡重讀過、當時點名的缺陷都不在了、而且 Ting 核准,才拿掉標記。
+// 處置表原樣留著(還沒做的重建仍看得到)。安全暫扣不走這條路。
+for (const r of rereviews) {
+  const rec = records[r.card];
+  if (!rec) throw new Error(`${r.id} 指到沒審過的卡:${r.card}`);
+  if (rec.quality === "SAFETY_HOLD") throw new Error(`${r.id} ${r.card} 是安全暫扣,不能用重審表解除`);
+  if (rec.quality === "REPAIRED") throw new Error(`${r.id} ${r.card} 已經是 REPAIRED,重審列多餘`);
+  rec.audit_verdict = rec.quality;
+  rec.quality = "REPAIRED";
+  rec.rereview = { note: r.note, evidence: r.evidence };
 }
 
 const counts = {};

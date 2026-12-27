@@ -1,0 +1,2671 @@
+{
+ "dataset": "board_topic_map",
+ "contract": "DECISIONS.md D40 §3(basis topic_mapped)",
+ "policy": [
+  "一列一筆紀錄 → 考綱 domain 節點。review_status:draft / approved / rejected;只有 approved(要寫 approved_by)會進 board_tags.json 與畫面。",
+  "來源是 AI 主題對照(P06 Track A),不是考綱逐條點名;未審前不得當考綱宣稱。",
+  "id 必須存在且未退役,build-board-tags.js --check 會擋。"
+ ],
+ "source": "antigravity/p06-swcs-board-pack-20261216@d78be22f data/staging/package06/track_a_curriculum_board_mapping.json",
+ "id_fixes": {
+  "retired_repointed": {
+   "pattern.liver_fire_flaring": "pattern.liver_fire",
+   "pattern.liver_wind_stirring": "pattern.liver_wind",
+   "pattern.insomnia_heart_kidney_disharmony": "pattern.heart_kidney_not_communicating"
+  },
+  "exam_ids_resolved_by_course_ref": {
+   "exam.weber_rinne_hearing": "exam.weber_rinne",
+   "exam.babinski": "exam.babinski_sign",
+   "exam.kernig": "exam.kernig_sign",
+   "exam.brudzinski": "exam.brudzinski_sign",
+   "exam.apley_scratch_test": "exam.apley_scratch",
+   "exam.painful_arc_test": "exam.painful_arc",
+   "exam.drop_arm_test": "exam.drop_arm",
+   "exam.speeds_test": "exam.speed_test",
+   "exam.yergasons_test": "exam.yergason_test",
+   "exam.cozens_test": "exam.cozen_test",
+   "exam.tinels_sign_elbow": "exam.tinel_elbow",
+   "exam.reverse_phalen_test": "exam.reverse_phalen",
+   "exam.slr": "exam.straight_leg_raise",
+   "exam.bonnets_test": "exam.bonnet_test",
+   "exam.faber_patrick_test": "exam.faber_patrick",
+   "exam.yeomans_test": "exam.yeoman_test",
+   "exam.obers_test": "exam.ober_test",
+   "exam.valgus_stress_test": "exam.valgus_stress_knee",
+   "exam.varus_stress_test": "exam.varus_stress_knee",
+   "exam.patellar_grind_test": "exam.patellar_grind",
+   "exam.apley_compression_test": "exam.apley_compression",
+   "exam.apley_distraction_test": "exam.apley_distraction",
+   "exam.knee_ml_stability_test": "exam.knee_ml_stability",
+   "exam.ankle_anterior_drawer": "exam.anterior_drawer_ankle",
+   "exam.ankle_posterior_drawer": "exam.posterior_drawer_ankle",
+   "exam.mortons_test": "exam.morton_test",
+   "exam.thompson": "exam.thompson_test",
+   "exam.homans_sign": "exam.homan_sign"
+  },
+  "dropped": []
+ },
+ "records": [
+  {
+   "id": "cond.acne",
+   "nodes": [
+    "BIO I.A.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.acute_angle_closure_glaucoma",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.acute_bacterial_sinusitis",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.acute_coronary_syndrome",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5",
+    "BIO IV.F.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.anovulation",
+   "nodes": [
+    "BIO I.A.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.aphthous_ulcers",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.appendicitis",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.cancer_supportive",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.A.3",
+    "BIO III.4",
+    "BIO III.7"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.chronic_allergies",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO IV.F.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.chronic_diarrhea",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.circadian_disorder",
+   "nodes": [
+    "BIO I.A.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.depression",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.A.1",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.eye_strain",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.female_infertility",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.globus_pharyngitis",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hearing_loss",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.B.4",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hemorrhoids",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hypertension",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.B.1",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hyperthyroidism",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.C.3",
+    "BIO II.C.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hypotension",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.B.1",
+    "BIO IV.F.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.hypothyroidism",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.C.3",
+    "BIO II.C.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.insulin_resistance",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.C.3",
+    "BIO II.C.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.male_infertility",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.meningitis",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.B.4",
+    "BIO III.2",
+    "BIO III.5",
+    "BIO IV.B.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.morton_neuroma",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.B.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.nausea_vomiting",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.nocturnal_enuresis",
+   "nodes": [
+    "BIO I.A.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.otitis_media",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.4"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.overactive_bladder",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.palpitations",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO II.C.5",
+    "BIO III.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.pneumonia",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.pyelonephritis",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.retinal_detachment",
+   "nodes": [
+    "BIO I.A.3",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "cond.unexplained_infertility",
+   "nodes": [
+    "BIO I.A.3"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.acetaminophen",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.acetazolamide",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.albuterol",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.alprazolam",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.amlodipine",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.apixaban",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.aspirin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.atenolol",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.atorvastatin",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.atropine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.carbamazepine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.carbidopa_levodopa",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.carvedilol",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.celecoxib",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.clomiphene",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.clonidine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.clopidogrel",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.cyclobenzaprine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.dabigatran",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.diclofenac",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.digoxin",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.diltiazem",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.disulfiram",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.enoxaparin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.escitalopram",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.estradiol",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.ethosuximide",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.fluoxetine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.furosemide",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.gabapentin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.heparin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.hydrochlorothiazide",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.ibuprofen",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.insulin_glargine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.letrozole",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.levothyroxine",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.lisinopril",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.lorazepam",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.losartan",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.mannitol",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.metformin",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.metoprolol",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.naproxen",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.omeprazole",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.ondansetron",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.oxycodone",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.pantoprazole",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.phenelzine",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.phenytoin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.prasugrel",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.prazosin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.prednisone",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.progesterone",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.propranolol",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.rivaroxaban",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.rosuvastatin",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.semaglutide",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.sertraline",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.simvastatin",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.spironolactone",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.ticagrelor",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.trazodone",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.valsartan",
+   "nodes": [
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.warfarin",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "drug.zolpidem",
+   "nodes": [
+    "ACPL II.2",
+    "BIO I.B.1",
+    "BIO I.B.2"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.adson_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.anterior_drawer_ankle",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.anterior_drawer_knee",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.apley_compression",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.apley_distraction",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.apley_scratch",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.babinski_sign",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.bonnet_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.brudzinski_sign",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cervical_compression",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cervical_distraction",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cn2_optic",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cn3_oculomotor",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cn5_trigeminal",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cn7_facial",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cn8_vestibulocochlear",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.cozen_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.deep_tendon_reflexes",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.drop_arm",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.faber_patrick",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.finkelstein_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.gait_assessment",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.homan_sign",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.2",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.kernig_sign",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.knee_ml_stability",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.mcmurray",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.mills_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.minors_sign",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.morton_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.ober_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.obrien_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.painful_arc",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.patellar_grind",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.piriformis_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.posterior_drawer_ankle",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.posterior_drawer_knee",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.reverse_phalen",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.romberg_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.scour_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.slump_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.speed_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.straight_leg_raise",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.thompson_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6",
+    "BIO III.2",
+    "BIO III.5"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.tinel_elbow",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.valgus_stress_knee",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.varus_stress_knee",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.weber_rinne",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.4",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.wright_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.yeoman_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "exam.yergason_test",
+   "nodes": [
+    "BIO II.B.1",
+    "BIO II.B.3",
+    "BIO II.B.5",
+    "BIO II.B.6"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.bladder_damp_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.bladder_deficiency_cold",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.blood_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.blood_deficiency_wind_dryness",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.blood_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.blood_lin_excess",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.blood_stasis",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.channel_qi_blood_obstruction",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.chong_mai_qi_rebellion",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.chong_ren_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.chong_ren_disharmony",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cloudy_lin",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cold_congealing_uterus",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cold_damp_encumbering_spleen",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cold_phlegm_obstructing_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cold_stagnation_liver_channel",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.cool_dryness_attacking_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.dai_mai_dysfunction",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.damp_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.damp_heat_lower_burner",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.damp_heat_skin_invasion",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.damp_heat_spleen_stomach",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.deficiency_constipation",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.exterior_cold_interior_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.fatigue_lin",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.food_stagnation",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.gallbladder_heat_invading_stomach",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.gallbladder_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_blood_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_blood_stasis",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_gallbladder_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_kidney_not_communicating",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_kidney_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_liver_blood_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_lung_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_spleen_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_stomach_fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_yang_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heart_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_bi",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_constipation",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_disturbing_chest_diaphragm",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_entering_pericardium",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_lin",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.heat_toxin_blazing",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.jue_yin_mixed_cold_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_essence_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_not_grasping_qi",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_qi_not_firm",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_yang_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_yang_deficiency_water_flooding",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.kidney_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.large_intestine_damp_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.large_intestine_excess_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.large_intestine_fluid_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_blood_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_depression_transforming_fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_fire_invading_stomach",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_fire_scorching_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_gallbladder_damp_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_kidney_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_qi_stagnation",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_spleen_disharmony",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_stomach_disharmony",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_wind",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_yang_rising",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.liver_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_heat_excess",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_kidney_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_kidney_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_qi_deficiency_cold",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_spleen_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_stomach_dryness_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.lung_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.mixed_cold_heat",
+   "nodes": [
+    "FOM II.1.f"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_damp",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_damp_in_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_fire_disturbing_heart",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_heat_in_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_heat_obstructing_heart_orifices",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_misting_heart",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_qi_binding",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.phlegm_stasis_binding",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_blood_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_constipation",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_lin_excess",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_stage_damp_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_stage_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_stagnation_blood_stasis",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.qi_yin_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.san_jiao_damp_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.shao_yang_pattern",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.shao_yin_cold_transformation",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.shao_yin_heat_transformation",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.small_intestine_excess_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_constriction",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_deficiency_damp_encumbrance",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_kidney_yang_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_not_governing_blood",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_qi_sinking",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_stomach_yang_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.spleen_yang_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stomach_cold",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stomach_fire",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stomach_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stomach_qi_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stomach_yin_deficiency",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.stone_lin",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.summerheat_dampness",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.tai_yang_cold_damage",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.tai_yang_water_accumulation",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.tai_yang_wind_strike",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.tai_yin_deficiency_cold",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.true_cold_false_heat",
+   "nodes": [
+    "FOM II.1.f"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.uterus_blood_stasis",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.uterus_deficiency_cold",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.warm_dryness_attacking_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.water_fluid_retention",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.water_qi_attacking_heart",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wei_stage_wind_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_cold",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_cold_damp_bi",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_cold_invading_collaterals",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_cold_invading_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_damp_bi",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_damp_exterior",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_external",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_heat_invading_lung",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.wind_phlegm",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.xue_stage_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yang_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yang_ming_channel_heat",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yang_ming_fu_organ_excess",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yang_qiao_mai_imbalance",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yang_wei_mai_disharmony",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yin_deficiency",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yin_deficiency_fire_flaring",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.yin_qiao_mai_imbalance",
+   "nodes": [
+    "FOM II.1.c",
+    "FOM II.1.d",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  },
+  {
+   "id": "pattern.ying_stage_heat",
+   "nodes": [
+    "FOM II.1.f",
+    "FOM III.1"
+   ],
+   "review_status": "draft"
+  }
+ ]
+}

@@ -158,7 +158,12 @@ const knowledge = {
   })(),
   // §6.5 (B) — points carry tcm_pattern_ids; without the canon in the bundle
   // the card can only print "pat.肝氣鬱結" instead of the pattern's name.
-  tcmPatternCanon: readJson("data/config/tcm_pattern_canon.json"),
+  // 舊代號 pat.<中文> 對到的正式證型一起帶進去,畫面才能換成正式名稱、不重複印(2026-12-24)。
+  tcmPatternCanon: (() => {
+    const canon = readJson("data/config/tcm_pattern_canon.json"), map = readJson("data/config/pattern_alias_map.json");
+    const retired = new Set((map.retired_as_import_artifact || []).map((r) => r.legacy_id));
+    return { ...canon, records: canon.records.map((r) => (map.aliases[r.id] ? { ...r, canonical_id: map.aliases[r.id] } : retired.has(r.id) ? { ...r, retired_as_import_artifact: true } : r)) };
+  })(),
   // D11's fourth namespace. Without it the app has the EDGES but not the
   // TARGETS: Pilot 0 put "key_signs_ids":["sym.headache"] into this bundle
   // while symptoms.json stayed out, so a diagnosis card could only print the
@@ -214,6 +219,7 @@ const knowledge = {
   clinicalExams: readJson("data/exams/clinical_exams.json"),
   // D40 考綱軸:產生檔(scripts/build-board-tags.js),畫面只讀這份;查不到 = 不顯示考綱標記。
   boardTags: readJson("data/exams/board_tags.json"),
+  schoolExamScope: readJson("data/exams/school_exam_scope.json"),
   redFlagPatterns: readJson("data/pathology/red_flag_patterns.json"),
   // Initial-intake minimum dataset (2026-08-09). Self-reported race/ethnicity
   // checkboxes are rendered from this list at runtime — see

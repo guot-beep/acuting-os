@@ -1,0 +1,156 @@
+{
+  "reviewed_at": "2026-12-24",
+  "reviewed_by": "Claude",
+  "links_returned": [
+    {
+      "item_id": "package22.batch1.cond.shoulder_instability.sign_symptom_ids",
+      "record_id": "cond.shoulder_instability",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.weakness"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.spondylolisthesis.sign_symptom_ids",
+      "record_id": "cond.spondylolisthesis",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.radiating_leg_pain"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.ankylosing_spondylitis.sign_symptom_ids",
+      "record_id": "cond.ankylosing_spondylitis",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.morning_stiffness"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+      "record_id": "cond.thoracic_outlet_syndrome",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.neck_pain",
+        "sym.shoulder_pain",
+        "sym.weakness"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.cubital_tunnel_syndrome.sign_symptom_ids",
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.elbow_pain"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.peroneal_nerve_entrapment.sign_symptom_ids",
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.knee_pain"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.radial_nerve_palsy.sign_symptom_ids",
+      "record_id": "cond.radial_nerve_palsy",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.wrist_hand_pain"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.lateral_epicondylitis.sign_symptom_ids",
+      "record_id": "cond.lateral_epicondylitis",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.weakness"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "sign_symptom_ids",
+      "values": [
+        "sym.weakness",
+        "sym.unsteady_gait",
+        "sym.ankle_foot_pain"
+      ],
+      "reason_zh": "卡片自己的病情描述沒有寫到這個症狀,稿子也沒有可以翻的出處。可能是對的,附出處再交"
+    },
+    {
+      "item_id": "package22.batch1.exam.thompson_test.supports_condition_ids",
+      "record_id": "exam.thompson_test",
+      "field": "supports_condition_ids",
+      "values": [
+        "cond.achilles_tendinopathy"
+      ],
+      "reason_zh": "湯普森試驗陽性代表跟腱斷裂,不是跟腱病變。庫裡沒有跟腱斷裂卡;連到跟腱病變會讓人以為可以照慢性病變處理。維持不連"
+    }
+  ],
+  "new_exams_held": {
+    "scope_zh": "D38 第 10 點只收 SWCS2 Lab 的 50 項,50 個編號都已用掉。這 10 張在範圍外,curriculum_refs 填的 swcs2_lab#shoulder_impingement 之類不是課件編號,驗證器會擋。要 Ting 決定檢查卡範圍要不要擴大。",
+    "also_needed_zh": "field_sources 要改成原文引句格式;準確度只能填來源裡有的數字。",
+    "items": [
+      {
+        "item_id": "package22.batch2.exam.neer_impingement",
+        "record_id": "exam.neer_impingement",
+        "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+      },
+      {
+        "item_id": "package22.batch2.exam.hawkins_kennedy",
+        "record_id": "exam.hawkins_kennedy",
+        "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+      },
+      {
+        "item_id": "package22.batch2.exam.empty_can_jobe",
+        "record_id": "exam.empty_can_jobe",
+        "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+      },
+      {
+        "item_id": "package22.batch2.exam.spurling_test",
+        "record_id": "exam.spurling_test",
+        "reason_zh": "特異度「typically >85%」與引句跟全文對不上,要重抄"
+      },
+      {
+        "item_id": "package22.batch2.exam.lachman_test",
+        "record_id": "exam.lachman_test",
+        "reason_zh": "連到半月板損傷與膝關節炎,但這個檢查看的是前十字韌帶。準確度寫 80-85%/90-94%,引用的 StatPearls 寫 87%/93%"
+      },
+      {
+        "item_id": "package22.batch2.exam.thessaly_test",
+        "record_id": "exam.thessaly_test",
+        "reason_zh": "準確度寫 65-90%,引用的研究裡內側半月板只有 56.2%"
+      },
+      {
+        "item_id": "package22.batch2.exam.phalen_test",
+        "record_id": "exam.phalen_test",
+        "reason_zh": "準確度 50-75%/60-80% 在兩篇來源裡都找不到"
+      },
+      {
+        "item_id": "package22.batch2.exam.tinel_wrist",
+        "record_id": "exam.tinel_wrist",
+        "reason_zh": "來源有數字(肌腱鎚叩診合併敏感度 62.1%、特異度 78.9%),卡上只寫「低到中」"
+      },
+      {
+        "item_id": "package22.batch2.exam.monofilament_10g",
+        "record_id": "exam.monofilament_10g",
+        "reason_zh": "來源有數字(敏感度 0.53–0.60),卡上只寫「低到中」"
+      },
+      {
+        "item_id": "package22.batch2.exam.tuning_fork_128hz",
+        "record_id": "exam.tuning_fork_128hz",
+        "reason_zh": "內容抽查沒有發現錯誤,只差範圍決定與來源格式"
+      }
+    ]
+  }
+}

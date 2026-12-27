@@ -1,0 +1,106 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "needling_direction_20261222",
+  "batch": "en_direction_5",
+  "branch": "claude/review-queue-20261222",
+  "base_main_sha": "c9d4166d",
+  "status": "REVIEW_ONLY",
+  "scope": "5 個胸背穴位的英文刺法改成跟中文、課件一致(不再寫直刺)。SOL 尚未裁決。",
+  "items": [
+    {
+      "item_id": "needling_direction_20261222.en_direction_5.SI14.acumethod_en",
+      "op": "correct",
+      "record_id": "SI14",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.7 cun 3 cun lateral to lower border of spinous process of T1.",
+      "expect": "Perpendicular or oblique insertion 0.5–0.8 cun 3 cun lateral to lower border of spinous process of T1.",
+      "reason": "英文寫可直刺 0.5–0.8,課件只有斜刺 0.3–0.7;穴在胸廓後壁",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.139 S.I. 14: \"Obliquely 0.3 - 0.7 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.en_direction_5.SP21.acumethod_en",
+      "op": "correct",
+      "record_id": "SP21",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun on mid-axillary line in 6th intercostal space. Great Luo-Connecting point of Spleen. Primary point for general body aches, weakness & chest oppression (Dabao). CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "expect": "Perpendicular or oblique insertion 0.5–0.8 cun on mid-axillary line in 6th intercostal space. Great Luo-Connecting point of Spleen. Primary point for general body aches, weakness & chest oppression (Dabao). CAUTION: Deep perpendicular insertion risks pneumothorax.",
+      "reason": "英文寫可直刺 0.5–0.8,兩份課件都是斜刺 0.3–0.5;同卡已警告氣胸",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/4 SPLEEN CHANNEL OF FOOT TAI YIN.md",
+          "locator": "middle axillary line, 6th intercostal space: \"Obliquely 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "Sp 21 Dabao: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.en_direction_5.GB22.acumethod_en",
+      "op": "correct",
+      "record_id": "GB22",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun in 4th intercostal space on mid-axillary line.",
+      "expect": "Perpendicular or oblique insertion 0.5–0.8 cun in 4th intercostal space on mid-axillary line.",
+      "reason": "英文寫可直刺 0.5–0.8,兩份課件都是斜刺 0.3–0.5;穴在肋間隙",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "mid-axillary line, 4th intercostal space: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 22: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.en_direction_5.GB23.acumethod_en",
+      "op": "correct",
+      "record_id": "GB23",
+      "field": "acumethod_en",
+      "value": "Oblique insertion 0.3–0.5 cun 1 cun anterior to GB22.",
+      "expect": "Perpendicular or oblique insertion 0.5–0.8 cun 1 cun anterior to GB22.",
+      "reason": "英文寫可直刺 0.5–0.8,兩份課件都是斜刺 0.3–0.5;穴在肋間隙",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/11 GALLBLADDER CHANNEL OF FOOT SHAO YANG.md",
+          "locator": "1 cun anterior to GB 22: \"Oblique 0.3-0.5 inch\""
+        },
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.281 GB 23: \"Obliquely 0.3 - 0.5 cun\""
+        }
+      ]
+    },
+    {
+      "item_id": "needling_direction_20261222.en_direction_5.CV16.acumethod_en",
+      "op": "correct",
+      "record_id": "CV16",
+      "field": "acumethod_en",
+      "value": "Subcutaneous (transverse) insertion 0.3–0.5 cun in 5th intercostal space on sternum midpoint.",
+      "expect": "Perpendicular insertion 0.3–0.5 cun in 5th intercostal space on sternum midpoint.",
+      "reason": "英文寫直刺,中文橫刺、課件皮下刺;胸骨後方是心包",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.334 Ren 16: \"Subcutaneously 0.3 - 0.5 cun\""
+        }
+      ]
+    }
+  ]
+}

@@ -59,6 +59,14 @@
   const providerOf = (P, n) => (n ? str(P.splitSupervisorField(n.referralOrSupervisorQuestion).provider) : "");
   const listOf = (v) => arr(v).map(str).map((s) => s.trim()).filter(Boolean);
 
+  /** 交互檢查到底有沒有比(2026-12-24 修正:用藥清單是空的時候,過去也寫「已比對」)。ic = summarizeCase 的 interaction */
+  function interactionState(ic) {
+    if (!ic) return { checked: false, note: "沒有跑(模組或知識庫沒載入,不代表沒有交互作用)" };
+    if (!ic.hasMedicine) return { checked: false, note: "沒有比對(用藥清單裡沒有西藥,沒有東西可比;不代表安全)" };
+    if (!ic.hasOtherSide) return { checked: false, note: "沒有比對(上次就診沒有連到卡片的處方,也沒有補充劑;不代表安全)" };
+    return { checked: true, note: ic.notComparedText ? "已比對,但有幾項沒有比對到(見下)" : "已比對(結果見下)" };
+  }
+
   function patientEntry(item, pick, o) {
     const v = o.view(item);
     if (!v || !v.summary || !v.P || typeof v.P.pointSets !== "function") throw new Error("view(item) 要回傳 AcuTingClinicalBriefUI.build() 的結果");
@@ -91,8 +99,9 @@
         // summarizeCase 的注意事項(旗標原文、文字提到、可能是否定句 / 家人的),每條帶出處
         attention: arr(s.attention).map((a) => ({ level: str(a.level), label: str(a.label), source: str(a.source), snippet: str(a.snippet),
           negated: !!a.negated, family: !!a.family })),
-        // D38 交互檢查有沒有跑:沒跑(模組 / 知識庫沒載入)就明說,不假裝比對過
-        interactionChecked: !!s.interaction,
+        // D38 交互檢查有沒有真的比:沒跑、沒有西藥、上次沒有處方可比都不算比過(interactionNote 寫是哪一種)
+        interactionChecked: interactionState(s.interaction).checked,
+        interactionNote: interactionState(s.interaction).note,
         problems: arr(s.drafts && s.drafts.problems).map((p) => ({ level: str(p.level), text: str(p.text), source: str(p.source) })),
       },
       lastTreatment: last ? {
@@ -178,7 +187,7 @@
       L.push(...[...sf.flags.map((f) => `- ⚑ ${f}`),
         bullet("過敏:", [sf.allergies.status, sf.allergies.text].filter(Boolean).join(" · ")),
         bullet("目前用藥:", sf.currentMeds), bullet("結構化用藥:", sf.structuredMeds),
-        `- 中藥 × 西藥交互檢查:${sf.interactionChecked ? "已比對(結果見下)" : "沒有跑(模組或知識庫沒載入,不代表沒有交互作用)"}`,
+        `- 中藥 × 西藥交互檢查:${sf.interactionNote}`,
         ...sf.problems.map((x) => `- ${x.level === "high" ? "‼ " : ""}${indent(x.text)}(${x.source})`),
         ...sf.attention.filter((a) => a.level !== "flag").map((a) => `- 確認:${a.label}(${a.source}${a.snippet ? `:「${a.snippet}」` : ""}${a.negated ? ",可能是否定句" : ""}${a.family ? ",可能是家人的" : ""})`)]
         .filter(Boolean), "");

@@ -313,8 +313,10 @@ const TREATMENT_CONTEXT_PICKER_ALLOWLIST = [
 const TREATMENT_CONTEXT_LABEL_PREFIX = "［療程背景］";
 /* D38 西醫檢查模組沒載入時的佔位字。用它的 renderSoapExam* 在 soapExamCtx 附近,
  * 但初次 render(檔案上方)就可能畫到 SOAP 面板 —— 宣告留在那裡是 TDZ(validate-boot-order 抓到,2026-12-01 前移)。 */
-const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⃠ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
+const SOAP_EXAM_MISSING_HTML = `<p class="soap-exam-missing">⊘ 西醫檢查模組未載入:這裡沒有比對,也沒有建議。</p>`;
 
+// 穴位卡「病症卡有列出本穴」的整頁匯入門檻(用在 conditionListsPoint);宣告在這裡同上面的 TDZ 理由。
+const POINT_LINK_DUMP_THRESHOLD = 20;
 const KNOWLEDGE_GAP_STORAGE_KEY = "acuting-knowledge-gaps-v1";
 // A5 缺口雲端同步(說明在 readKnowledgeGaps 上方);宣告在這裡同上面的 TDZ 理由。
 const knowledgeGapKeyOf = (g) => `${g.fieldName}␟${g.query}`;
@@ -512,6 +514,9 @@ function adapt361Record(record) {
     // 361 條逐穴警告存在資料裡,從來沒有一條到過畫面。逐穴的放前面。
     pointCautionsEn: record.cautions_en || [],
     cautionsEn: record.contraindications_en || [],
+    // 修 bug(2026-12-23,安全):danger 原本只併進上面的中文 cautions,28 穴的逐穴危險句(GB22 氣胸、CV2/CV3 孕期)
+    // 在英文模式一條都沒印。單獨留一份給 needlingArticle 的英文分支。
+    dangerLines: (Array.isArray(record.danger) ? record.danger : String(record.danger || "").split("\n")).map((s) => String(s).trim()).filter(Boolean),
     techniqueNotes: needling361Text(record.needling),
     nccaomHighYield: record.nccaom_high_yield || [],
     // Board emphasis, read off the curriculum's own asterisks (2 = **, 1 = *).
@@ -1309,6 +1314,10 @@ function txt(v) {
 function modeText(bilingual, english) {
   return contentMode === "english" ? english : bilingual;
 }
+// 切換語言時不用重畫整頁的版本(setContentMode 會更新 data-mode-text)。
+function modeSpan(bilingual, english) {
+  return `<span data-mode-text data-bilingual="${escapeAttribute(bilingual)}" data-english="${escapeAttribute(english)}">${escapeHtml(modeText(bilingual, english))}</span>`;
+}
 
 function scoreMatch(q, ...fields) {
   const hay = fields.filter(Boolean).map((v) => String(v).toLowerCase());
@@ -1374,6 +1383,7 @@ function unifiedSearch(rawQuery) {
     return { total: scored.length, best: scored.length ? scored[0].s : Infinity, items: scored.slice(0, GR_PER_GROUP).map((x) => x.rec) };
   };
 
+  const symptomNames = new Map(knowledgeRecords("symptoms").map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`]));
   return {
     // Tags are kept short precisely so they can be searched and joined, but the
     // point index never included them — the 151 restored/translated tags were
@@ -1401,9 +1411,11 @@ function unifiedSearch(rawQuery) {
         // (clicking 腰膝痠痛 on a card searches for it and must find these herbs)
         txt(h.condition_tags_zh), txt(h.condition_tags_en), txt(h.indications_zh),
         txt(h.modern_functions_zh), txt(h.actions_en)]),
+    // 內文只比對卡上看得到的字:摘要與症狀標籤。以前比對 tcm_patterns —— 那是匯入的通用分型,卡上不印,
+    // 69 張卡共用同樣幾組字,搜「勃起」會跳出原發性痛經、五十肩等 44 張(2026-12-24 修 bug)。
     conditions: pick(knowledgeRecords("conditionCanon"),
       (c) => [c.name_zh, c.name_en, c.id, idSlug(c.id), txt(c.aliases_zh), txt(c.aliases_en)],
-      (c) => [c.category, txt(c.tcm_patterns)]),
+      (c) => [c.category, c.summary_zh, ...(c.sign_symptom_ids || []).map((id) => symptomNames.get(id))]),
     cases: pick(clinicalCases,
       (c) => [c.patientCode, c.caseTitle],
       (c) => [c.chiefComplaint, txt(c.westernConditions), txt(c.tcmPatterns)]),
@@ -1533,7 +1545,11 @@ function renderGlobalResults(rawQuery) {
       cp.title_en || "", { id: cp.id }));
 
   if (!groups.length) {
-    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(modeText(
+    // 病例讀不到(例如還沒輸入通行碼)時沒有找過病例,不准說「找不到病例」
+    globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(window.__acutingBootIntegrityError ? modeText(
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥或鑑別表。病例沒有載入,這次沒有搜尋病例。`,
+      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
+    ) : modeText(
       `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥或鑑別表。`,
       `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”.`
     ))}</p>`;
@@ -1606,6 +1622,7 @@ function openKnowledgeRecord(kind, id) {
     return api.openPattern(id);
   }
   if (kind === "condition") {
+    if (api?.openConditionPreview?.(id)) return true;
     goToSectionAndFlashCard("conditionGraph", id);   // 病症 grid 是 lazy 的;時序與查不到時的行為見 goToSectionAndFlashCard
     return true;
   }
@@ -1950,16 +1967,26 @@ document.querySelector("#practiceAuditBtn")?.addEventListener("click", (e) => {
   renderPracticeAuditPanel();
 });
 let caseKnowledgeVisit = null;
-caseDetail.addEventListener("click", (event) => {
+document.addEventListener("click", (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest("a.note-term-link");
+  const shiftCard = link?.closest("#preshiftApp [data-ps-entry]");
+  if (!link || (!caseDetail.contains(link) && !shiftCard)) return;
   const destination = link?.getAttribute("href") || "";
   if (!destination.startsWith("#point/") && destination !== "#ws/formula") return;
+  const brief = shiftCard?.querySelector(".clinical-brief");
   caseKnowledgeVisit = {
     link,
     source: window.location.hash,
     destination,
-    top: link.getBoundingClientRect().top
+    top: link.getBoundingClientRect().top,
+    shift: shiftCard && brief ? {
+      entry:shiftCard.dataset.psEntry, date:document.getElementById("psDate")?.value,
+      visit:shiftCard.dataset.psPreviousVisit, caseId:shiftCard.dataset.psReadingCase,
+      depth:brief.dataset.cbDepth,
+      details:[...brief.querySelectorAll("details")].map(d=>d.open),
+      index:[...shiftCard.querySelectorAll("a.note-term-link")].indexOf(link)
+    } : null
   };
 });
 window.addEventListener("hashchange", handlePointHashChange);
@@ -2009,12 +2036,37 @@ if (document.readyState === "complete") setTimeout(settleAcuCardsGate, 0);
 else document.addEventListener("DOMContentLoaded", settleAcuCardsGate);
 window.addEventListener("load", settleAcuCardsGate);
 
+/* 切換語言會整頁重畫,中英文長短不同,原本在看的那張卡會漂走(量到最多約 400px,手機半個畫面)。
+ * 切換前記住畫面中間那一塊,重畫後放回同一個高度。有記錄 id 的用 id 找,沒有的用它在這一頁的位置找。 */
+function readingAnchor() {
+  const page = [...document.querySelectorAll("section[data-workspace]")].find((el) => el.dataset.workspace === document.body.dataset.activeWs && el.offsetHeight);
+  if (!page || window.scrollY < 40) return () => {};
+  let el = null;
+  for (const y of [0.45, 0.35, 0.55, 0.65]) for (const x of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+    el = el || document.elementFromPoint(innerWidth * x, innerHeight * y)?.closest("[data-record-id],[data-code],article,li,tr,details,h3,h4,p");
+    if (el && !page.contains(el)) el = null;
+  }
+  if (!el) return () => {};
+  const top = el.getBoundingClientRect().top;
+  const attr = ["data-record-id", "data-code"].find((name) => el.hasAttribute(name));
+  const same = attr ? `${el.tagName}[${attr}="${CSS.escape(el.getAttribute(attr))}"]` : "";
+  const path = [];
+  for (let node = el; node !== page; node = node.parentElement) path.unshift([...node.parentElement.children].indexOf(node));
+  return () => {
+    const now = (same && [...page.querySelectorAll(same)].find((node) => node.offsetHeight)) || path.reduce((node, i) => node && node.children[i], page);
+    if (now && now.tagName === el.tagName && now.offsetHeight) window.scrollBy({ top: now.getBoundingClientRect().top - top, behavior: "instant" });
+  };
+}
+
 function setContentMode(mode) {
+  const restoreReading = readingAnchor();
   contentMode = mode;
   localStorage.setItem(CONTENT_MODE_KEY, contentMode);
   updateContentModeUI();
   document.dispatchEvent(new CustomEvent("acuting:content-mode", { detail: { mode: contentMode } }));
   render();
+  restoreReading();
+  setTimeout(restoreReading, 0); // 導覽與標題在 microtask 才換字(js/router.js),高度會再變一次
 }
 
 function updateContentModeUI() {
@@ -2027,6 +2079,12 @@ function updateContentModeUI() {
   });
   document.querySelectorAll("[data-mode-aria-label]").forEach((el) => {
     el.setAttribute("aria-label", modeText(el.dataset.bilingualAriaLabel || "", el.dataset.englishAriaLabel || ""));
+  });
+  document.querySelectorAll("[data-mode-placeholder]").forEach((el) => {
+    el.placeholder = modeText(el.dataset.bilingualPlaceholder || "", el.dataset.englishPlaceholder || "");
+  });
+  document.querySelectorAll("[data-mode-title]").forEach((el) => {
+    el.title = modeText(el.dataset.bilingualTitle, el.dataset.englishTitle);
   });
   if (homeSearch) {
     homeSearch.placeholder = modeText(
@@ -2252,14 +2310,26 @@ function handlePointHashChange(event) {
   if (isSyncingPointHash) return;
   const hash = window.location.hash || "";
   const previousHash = event.oldURL ? new URL(event.oldURL).hash : "";
-  const referenceVisit = caseKnowledgeVisit?.link.isConnected ? caseKnowledgeVisit : null;
+  const referenceVisit = caseKnowledgeVisit && (caseKnowledgeVisit.link.isConnected || caseKnowledgeVisit.shift) ? caseKnowledgeVisit : null;
   const openingReference = referenceVisit && previousHash === referenceVisit.source && hash === referenceVisit.destination;
   const returningToCase = referenceVisit && previousHash === referenceVisit.destination && hash === referenceVisit.source;
   if (!openingReference) caseKnowledgeVisit = null;
   if (returningToCase) {
     // Wait for the router's workspace activation and queued anchor scroll.
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const { link, top } = referenceVisit;
+      const { shift, top } = referenceVisit;
+      let link = referenceVisit.link;
+      if (shift) {
+        if(document.getElementById("psDate")?.value!==shift.date)return;
+        const card = [...document.querySelectorAll("#preshiftApp [data-ps-entry]")].find(el=>el.dataset.psEntry===shift.entry && el.dataset.psPreviousVisit===shift.visit && el.dataset.psReadingCase===shift.caseId);
+        const brief=card?.querySelector(".clinical-brief");
+        if(!brief)return;
+        link=card.querySelectorAll("a.note-term-link")[shift.index];
+        if(!link || link.getAttribute("href")!==referenceVisit.destination)return;
+        brief.dataset.cbDepth=shift.depth;
+        brief.querySelectorAll("[data-cb-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cbSet===shift.depth)));
+        brief.querySelectorAll("details").forEach((d,i)=>{if(i<shift.details.length)d.open=shift.details[i];});
+      }
       if (window.location.hash !== hash || !link.offsetParent) return;
       link.focus({ preventScroll: true });
       window.scrollBy({ top: link.getBoundingClientRect().top - top, behavior: "instant" });
@@ -2291,14 +2361,19 @@ let clinicalStoreIntegrityError = (typeof window !== "undefined" && window.__acu
 // Dry Clinic #7:localhost 與 127.0.0.1 是不同 origin = 兩個互不相通的
 // 病人資料庫(2026-08-11 演練實測)。同機別名陷阱只有這一組;真機部署的
 // canonical 網域寫在 docs/DEPLOY_CLOUDFLARE.md SOP,不在此硬編碼。
-(function warnOriginAlias() {
+function warnOriginAlias() {
   if (location.hostname !== "127.0.0.1") return;
-  const el = document.createElement("div");
+  const existing = document.getElementById("originAliasWarning");
+  const el = existing || document.createElement("div");
+  el.id = "originAliasWarning";
   el.setAttribute("role", "alert");
   el.style.cssText = "position:sticky;top:0;z-index:9999;background:#8a1f1f;color:#fff;padding:8px 14px;font-size:.9em;text-align:center";
-  el.textContent = "⚠️ 你正以 127.0.0.1 開啟本系統 — 這裡的病人資料庫與 localhost 的互不相通。臨床紀錄請一律使用同一個網址(建議 localhost),否則資料會分裂在兩邊。";
-  document.body.prepend(el);
-})();
+  el.textContent = modeText("⚠️ 你正以 127.0.0.1 開啟本系統 — 這裡的病人資料庫與 localhost 的互不相通。臨床紀錄請一律使用同一個網址(建議 localhost),否則資料會分裂在兩邊。",
+    "⚠️ You are using 127.0.0.1. Its clinical storage is separate from localhost. Always use the same address (preferably localhost) to keep clinical records together.");
+  if (!existing) document.body.prepend(el);
+}
+warnOriginAlias();
+document.addEventListener("acuting:content-mode", warnOriginAlias);
 
 /* Dry Clinic #7 續:三個入口 = 三個互不相通的病歷庫(file:// / localhost /
  * 部署網址)。localStorage 綁 origin,所以 app 在結構上**看不到**另一個入口
@@ -2349,7 +2424,10 @@ function loadClinicalCases() {
       return AcuTingClinicalStore.load().map(normalizeClinicalCase);
     } catch (e) {
       markBootIntegrityError(e.message);
-      alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
+      // 只是還沒輸入通行碼:輸入框已經在畫面上說明了,不再跳「完整性錯誤」(看起來像壞掉)。
+      // 訊息裡要含有那個框的整句話才算(store 會在外面包一層);其他任何讀取錯誤照樣跳。唯讀鎖上面已經上了,兩種都鎖。
+      const promptFor = window.AcuTingClinicalBackend && window.AcuTingClinicalBackend.passphrasePromptFor;
+      if (!promptFor || !e.message.includes(promptFor)) alert("臨床儲存層完整性錯誤,已進入唯讀保護:\n" + e.message);
       return [];
     }
   }
@@ -2501,9 +2579,9 @@ function clinicalStorageIsCloud() {
   } catch (_) { return false; }
 }
 function clinicalStorageWhere() {
-  if (clinicalStorageIsCloud()) return "正本在雲端 D1";
-  if (window.AcuTingClinicalBackend) return "正本在本機病例服務";
-  return "只存在本機瀏覽器";
+  if (clinicalStorageIsCloud()) return modeText("正本在雲端 D1", "Primary records in cloud D1");
+  if (window.AcuTingClinicalBackend) return modeText("正本在本機病例服務", "Primary records in local clinical service");
+  return modeText("只存在本機瀏覽器", "Stored only in this browser");
 }
 
 function backupAgeDays(meta) {
@@ -2519,15 +2597,18 @@ function renderBackupBanner() {
   if (!stale) { if (existing) existing.remove(); return; }
   const days = meta.lastBackupAt ? Math.floor(backupAgeDays(meta)) : null;
   const label = days === null
-    ? "病歷尚未匯出過備份"
-    : `病歷已 ${days} 天未匯出備份`;
+    ? modeText("病歷尚未匯出過備份", "Clinical records have never been exported")
+    : modeText(`病歷已 ${days} 天未匯出備份`, `Clinical backup is ${days} days old`);
   // 9/06 起正式站的病例在雲端 D1:那裡講「只存在本機瀏覽器」是假話(2026-10-29 Ting 看到)。
   // 備份仍然值得做(雲端也可能被誤刪),所以橫幅留著,只把存放位置講對。橫幅在開機時
   // 就畫,那時雲端後端可能還沒接上 —— 所以已存在時也要重寫文字,不能 early return。
-  const text = `⚠ ${label}（${clinicalCases.length} 筆病例，${clinicalStorageWhere()}）— `;
+  const text = modeText(`⚠ ${label}（${clinicalCases.length} 筆病例，${clinicalStorageWhere()}）— `,
+    `⚠ ${label} (${clinicalCases.length} records, ${clinicalStorageWhere()}) — `);
   if (existing) {
     const span = existing.querySelector(".backup-reminder-text");
     if (span) span.textContent = text;
+    const button = existing.querySelector("button");
+    if (button) button.textContent = modeText("立即匯出", "Export now");
     return;
   }
   const banner = document.createElement("div");
@@ -2535,7 +2616,7 @@ function renderBackupBanner() {
   banner.innerHTML = `<span class="backup-reminder-text">${escapeHtml(text)}</span>`;
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.textContent = "立即匯出";
+  btn.textContent = modeText("立即匯出", "Export now");
   btn.addEventListener("click", exportClinicalCases);
   banner.appendChild(btn);
   document.body.prepend(banner);
@@ -2849,8 +2930,9 @@ function renderOsStatus() {
       ? "Standard · Extra Points · Master Tung · Auricular"
       : "標準經穴 · 經外奇穴 · 董氏奇穴 · 耳穴";
   }
-  if (caseCountEl) caseCountEl.textContent = String(clinicalCases.length);
-  if (caseProgressEl) caseProgressEl.textContent = clinicalCases.length ? `${clinicalCases.length} cases / ${clinicalCases.reduce((sum, item) => sum + item.soapNotes.length, 0)} SOAP` : "病例紀錄入口";
+  if (caseCountEl) caseCountEl.textContent = window.__acutingBootIntegrityError ? "—" : String(clinicalCases.length);
+  if (caseProgressEl) caseProgressEl.textContent = window.__acutingBootIntegrityError ? modeText("病例未載入", "Cases unavailable") :
+    clinicalCases.length ? `${clinicalCases.length} cases / ${clinicalCases.reduce((sum, item) => sum + item.soapNotes.length, 0)} SOAP` : modeText("病例紀錄入口","Clinical records");
   renderHomeQuickGrid();
 }
 
@@ -2865,6 +2947,7 @@ function renderHomeQuickGrid() {
   const K = globalThis.ACUTING_KNOWLEDGE || {};
   const count = (k) => ((K[k] && K[k].records) || []).length;
   const en = contentMode === "english";
+  const countUnavailable = window.__acutingBootIntegrityError;
   const tiles = [];
   // 首頁第一格「今天」(修正:2026-12-01 Ting「重點一目了然」):今日診前單幾位、完成幾位、下一位是誰。
   // 數字問 js/preshift-ui.js(它載入後會再畫一次首頁);沒載入就不畫這格,不猜。
@@ -2900,7 +2983,7 @@ function renderHomeQuickGrid() {
       sub: en ? "Tap to export now" : "按這裡立即匯出" });
   }
   tiles.push(
-    { href: "#ws/cases", eyebrow: en ? "Cases" : "病例", title: String(clinicalCases.length), sub: en ? "clinical records" : "臨床病歷" },
+    { href: "#ws/cases", eyebrow: en ? "Cases" : "病例", title: countUnavailable ? "—" : String(clinicalCases.length), sub: countUnavailable ? (en ? "Case count unavailable" : "無法確認病例數") : en ? "clinical records" : "臨床病歷" },
     { href: "#ws/acu", eyebrow: en ? "Acupoints" : "穴位", title: String(getDataQualityAudit().total), sub: en ? "channel + Tung + auricular + extra" : "經穴+董氏+耳穴+奇穴" },
     { href: "#ws/formula", eyebrow: en ? "Formulas" : "方劑", title: String(count("formulas")), sub: en ? "with composition" : "含組成加減" },
     { href: "#ws/herb", eyebrow: en ? "Herbs" : "中藥", title: String(count("herbs")), sub: en ? "materia medica" : "本草" },
@@ -2921,6 +3004,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down"
+        ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
         ? (en ? `${notesSummary.pending} not exported` : `${notesSummary.pending} 則尚未匯出`)
         : notesSummary.lastExportAt
@@ -2948,7 +3033,7 @@ function renderHomeQuickGrid() {
     <section class="home-today" aria-labelledby="homeTodayTitle">
       <div class="home-section-heading"><h3 id="homeTodayTitle">${en ? "Today's flow" : "今日工作"}</h3><span>${en ? "Prepare · chart · follow through" : "診前準備 · 診療紀錄 · 持續追蹤"}</span></div>
       <div class="home-action-grid">${actions.map(renderTile).join("")}</div>
-      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open} ${en ? "open" : "題待處理"} ↗</b></a>` : ""}
+      ${learning ? `<a class="home-learning" href="#ws/learn"><span><strong>${en ? "Learning queue" : "學習佇列"}</strong><small>${en ? "Questions from your clinical work" : "把臨床遇到的問題，接成下一步學習"}</small></span><b>${learning.open === null ? (en ? "— count unavailable" : "— 無法確認題數") : `${learning.open} ${en ? "open" : "題待處理"}`} ↗</b></a>` : ""}
     </section>
     <section class="home-library" aria-labelledby="homeLibraryTitle">
       <div class="home-section-heading"><h3 id="homeLibraryTitle">${en ? "Your clinical library" : "隨手查閱"}</h3><span>${en ? "Records and knowledge" : "病例與醫學知識"}</span></div>
@@ -2987,23 +3072,23 @@ function renderKnowledgeLineMatrix() {
   const acu = getDataQualityAudit();
   // 2026-08-11 Ting 指正:穴位線是全集(經穴+董氏+耳穴+經外奇穴),不只 361。
   if (acu.total) {
-    lines.push({ zh: "穴位(全集)", en: "Acupoints (all)", n: acu.total, c: acu.sourceCheckedStandard, pct: Math.round((acu.sourceCheckedStandard / acu.total) * 100), note: "經穴+董氏+耳穴+奇穴;分數 = 標準經穴已源審核數" });
+    lines.push({ zh: "穴位(全集)", en: "Acupoints (all)", n: acu.total, c: acu.sourceCheckedStandard, pct: Math.round((acu.sourceCheckedStandard / acu.total) * 100), note: modeText("經穴+董氏+耳穴+奇穴;分數 = 標準經穴已源審核數","Standard, Tung, auricular and extra points. The numerator counts source-checked standard points.") });
   }
   push("中藥", "Herbs", recs("herbs"), "category", "");
   push("方劑", "Formulas", recs("formulas"), "composition", "");
-  push("西醫病名", "Conditions", recs("conditionCanon"), "summary_zh", "目標 300;驗證器逐批收斂中");
-  push("中醫病名", "TCM diseases", recs("tdisRegistry"), "definition_zh", "分批加深中");
+  push("西醫病名", "Conditions", recs("conditionCanon"), "summary_zh", modeText("目標 300;驗證器逐批收斂中","Target 300 · Validation in batches"));
+  push("中醫病名", "TCM diseases", recs("tdisRegistry"), "definition_zh", modeText("分批加深中","Content expansion in batches"));
   push("證型", "Patterns", recs("patternLibrary"), "key_signs_zh", "");
-  push("症狀", "Symptoms", recs("symptoms"), "definition_zh", "驗證器 0 defects");
-  push("補充劑", "Supplements", recs("supplementRecords"), "evidence_snapshot_en", "全數 skeleton 級;interaction 層已建");
-  push("西藥", "Drugs", recs("pharmDrugs"), "mechanism_zh", "draft;DailyMed 補全中");
+  push("症狀", "Symptoms", recs("symptoms"), "definition_zh", modeText("驗證器 0 defects","Validator reported 0 defects"));
+  push("補充劑", "Supplements", recs("supplementRecords"), "evidence_snapshot_en", modeText("全數 skeleton 級;interaction 層已建","Skeleton cards · Interaction layer present"));
+  push("西藥", "Drugs", recs("pharmDrugs"), "mechanism_zh", modeText("draft;DailyMed 補全中","Draft · DailyMed references in progress"));
   push("鑑別比較", "Comparisons", recs("comparisons"), "", "");
   host.innerHTML = lines.map((l) => `
     <article class="kline-row">
-      <div class="kline-name"><strong>${escapeHtml(l.zh)}</strong><small>${escapeHtml(l.en)}</small></div>
+      <div class="kline-name"><strong>${escapeHtml(modeText(l.zh,l.en))}</strong>${modeText(`<small>${escapeHtml(l.en)}</small>`, "")}</div>
       <div class="kline-nums"><span class="kline-count">${l.n}</span><small>records</small></div>
-      <div class="kline-bar" role="img" aria-label="${l.pct}% 有內容"><div class="kline-fill" style="width:${l.pct}%"></div></div>
-      <div class="kline-pct">${l.c}/${l.n}<small>有內容 ${l.pct}%</small></div>
+      <div class="kline-bar" role="img" aria-label="${l.pct}% ${modeText("有內容","coverage")}"><div class="kline-fill" style="width:${l.pct}%"></div></div>
+      <div class="kline-pct">${l.c}/${l.n}<small>${modeText("有內容","Coverage")} ${l.pct}%</small></div>
       <div class="kline-note">${escapeHtml(l.note || "")}</div>
     </article>`).join("");
 }
@@ -3057,7 +3142,7 @@ function renderDatabaseHealth() {
     const next = audit.channels.find((item) => item.missing > 0);
     healthNextTaskEl.textContent = next
       ? `先補 ${next.code} ${next.name}：缺 ${next.missing} / ${next.expected} 個穴位。`
-      : "361 標準經穴已完整，下一步改做來源審核與英文 public-ready。";
+      : modeText("361 標準經穴已完整，下一步改做來源審核與英文 public-ready。","All 361 standard points are present. Next, check sources and English content.");
   }
   if (!healthChannelListEl) return;
   healthChannelListEl.innerHTML = audit.channels.map((item) => {
@@ -3216,6 +3301,9 @@ function renderProgressMatrix() {
   if (!host) return;
   const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0);
   const rows = getDomainProgress().map((d) => {
+    if (window.__acutingBootIntegrityError && d.kind === "case") {
+      return `<tr><td class="pm-label">${modeText("病例 Cases","Cases")}</td><td colspan="5">${modeText("病例未載入，無法確認數量。","Cases unavailable. Count unknown.")}</td></tr>`;
+    }
     const frameworkPct = pct(d.framework, d.frameworkDenominator || d.total);
     const madePct = pct(d.made, d.total);
     const gradeTotal = d.gradeDenominator || d.total;
@@ -3232,10 +3320,10 @@ function renderProgressMatrix() {
     const frameworkLabel = d.frameworkNote || `${d.framework}/${d.total} · ${frameworkPct}%`;
     const madeLabel = d.madeNote || `${d.made}/${d.total} · ${madePct}%`;
     const gradeLabel = d.gradeNote || `${d.grade}/${gradeTotal} · ${gradePct}%`;
-    const verifiedLabel = `${d.sourceChecked}/${verifiedTotal} 已源審核${d.verifiedNote ? ` · ${escapeHtml(d.verifiedNote)}` : ""}${notes ? ` · ${escapeHtml(notes)}` : ""}`;
+    const verifiedLabel = `${d.sourceChecked}/${verifiedTotal} ${modeText("已源審核","source checked")}${d.verifiedNote ? ` · ${escapeHtml(d.verifiedNote)}` : ""}${notes ? ` · ${escapeHtml(notes)}` : ""}`;
     return `
       <tr>
-        <td class="pm-label">${escapeHtml(d.label)}</td>
+        <td class="pm-label">${escapeHtml(modeText(d.label,d.label.replace(/^[^A-Za-z]+/,"")))}</td>
         <td class="pm-total">${totalHtml}</td>
         <td>
           <div class="pm-bar pm-framework"><i style="width:${frameworkPct}%"></i></div>
@@ -3257,7 +3345,7 @@ function renderProgressMatrix() {
   }).join("");
   host.innerHTML = `
     <table class="progress-matrix">
-      <thead><tr><th>層 Layer</th><th>總數</th><th>框架 Framework</th><th>製作 Made</th><th>Grade level</th><th>驗證 Verified</th></tr></thead>
+      <thead><tr><th>${modeText("層 Layer", "Layer")}</th><th>${modeText("總數", "Total")}</th><th>${modeText("框架 Framework", "Framework")}</th><th>${modeText("製作 Made", "Made")}</th><th>Grade level</th><th>${modeText("驗證 Verified", "Verified")}</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
@@ -3946,7 +4034,7 @@ function renderMap(filtered) {
       button.type = "button";
       button.className = `model-point ${modelView === "ear" ? "ear-point" : ""} ${point.code === selectedCode ? "active" : ""}`;
       button.innerHTML = modelView === "ear" ? earPointLabel(point) : escapeHtml(point.code);
-      button.title = `${point.code} ${point.nameZh} ${point.nameEn}`;
+      button.title = `${point.code} ${pointTitle(point)}`;
       button.style.left = `${(projected.x / 360) * 100}%`;
       button.style.top = `${(projected.y / 620) * 100}%`;
       button.style.opacity = String(projected.opacity);
@@ -4833,7 +4921,7 @@ function renderCards(filtered) {
     card.setAttribute(
       "aria-label",
       contentMode === "english"
-        ? `Open acupoint page for ${point.nameEn} ${point.code}`
+        ? `Open acupoint page for ${pointTitle(point)} ${point.code}`
         : `開啟 ${point.nameZh} ${point.code} 單穴頁`
     );
     card.innerHTML = `
@@ -4844,7 +4932,7 @@ function renderCards(filtered) {
         </div>
         <span class="code-pill">${point.code}</span>
       </div>
-      <p>${escapeHtml(contentMode === "english" ? (point.locationEn || point.location) : point.location)}</p>
+      <p>${escapeHtml(contentMode === "english" ? (point.locationEn || `English location unavailable · ${point.location || "—"}`) : point.location)}</p>
       <div class="tag-row">${cardTags(point).map(tag).join("")}</div>
       <div class="card-action-row">
         <span>${contentMode === "english" ? "Open point page" : "開啟單穴頁"}</span>
@@ -4863,8 +4951,8 @@ function renderCards(filtered) {
 }
 
 function pointTitle(point) {
-  if (!point.nameZh || point.nameZh === point.nameEn) return `${point.nameEn}`;
-  return `${point.nameZh} ${point.nameEn}`;
+  if (contentMode === "english") return point.nameEn || point.pinyin || `English name unavailable · ${point.nameZh || point.code}`;
+  return [point.nameZh, point.nameEn].filter((s,i,list)=>s && list.indexOf(s)===i).join(" ") || point.code;
 }
 
 function pointSubtitle(point) {
@@ -4997,7 +5085,6 @@ function renderDetail(point) {
   if (selectedCodeEl) selectedCodeEl.textContent = `${point.code} ${point.nameZh}`;
   const related = relatedPoints(point);
   const pairings = commonPairings(point);
-  const moxaText = point.moxibustion || inferMoxaText(point);
   const sourceLinks = externalPointLinks(point);
   detailCard.innerHTML = `
     <nav class="point-breadcrumb" aria-label="breadcrumb">${escapeHtml(breadcrumbText(point))}</nav>
@@ -5031,7 +5118,7 @@ function renderDetail(point) {
               ${heroFact(contentMode === "english" ? "Channel" : "所屬經絡", contentMode === "english" ? shortMeridianEn(point) : shortMeridian(point), point.code)}
               ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
               ${heroFact(contentMode === "english" ? "Needling" : "針刺/手法", shortTechnique(point), contentMode === "english" ? "Verify with professional sources and clinical training" : "依專業來源與臨床訓練判斷")}
-              ${heroFact(contentMode === "english" ? "Moxibustion" : "艾灸", contentMode === "english" ? moxaTextEn(moxaText) : moxaText, contentMode === "english" ? "Based on presentation and contraindications" : (point.cautions || "依體質與病勢判斷"))}
+              ${moxaHeroFact(point)}
             `}
           </div>
         </section>
@@ -5213,7 +5300,7 @@ function examPearlSection(point) {
   const star = Number(point.exam_star || point.examStar) || 0;
   const en = contentMode === "english";
   const heading = en ? "Exam Pearl" : "考試重點";
-  const pearl = en ? (pearlEn || pearlZh) : pearlZh;
+  const pearl = withholdDepth(point, en ? (pearlEn || pearlZh) : pearlZh);
   const scope = en ? (scopeEn || scopeZh) : scopeZh;
   return `<section class="point-exam-pearl${star >= 2 ? " is-high" : ""}">
     <h3>${star ? (star >= 2 ? "★★ " : "★ ") : "💡 "}${escapeHtml(heading)}</h3>
@@ -5305,6 +5392,23 @@ function pointCompareSection(point) {
 /* §6.5 (B) 連接層 — both vocabularies, because a case is written in 西醫病名
    but the reasoning is 病 → 證 → 穴. LI4 carries 115 conditions, so the list
    collapses past a dozen rather than burying the rest of the card. */
+/* 病症卡自己有沒有把這個穴列出來。20 筆以上是整頁匯入的清單,病症卡只給筆數、不列名
+   (js/knowledge.js 的 DUMP_THRESHOLD,兩邊要同一個數字,scripts/test-point-condition-links.js 會對)。 */
+function conditionListsPoint(condition, code) {
+  const list = Array.isArray(condition && condition.acupoint_protocols) ? condition.acupoint_protocols : [];
+  if (!code || !list.length || list.length >= POINT_LINK_DUMP_THRESHOLD) return false;
+  // 「BL31,32,33,34」這種合寫:逗號後只有數字的,沿用前面的經絡代碼。
+  return list.some((p) => {
+    let prefix = "";
+    return String(typeof p === "string" ? p : (p && p.code) || "").toUpperCase().split(/[,、\s]+/).some((part) => {
+      const m = /^([A-Z-]*?)(\d+)$/.exec(part);
+      if (!m) return part === code;
+      if (m[1]) prefix = m[1];
+      return prefix + Number(m[2]) === code || part === code;
+    });
+  });
+}
+
 function pointLinkSection(point) {
   const K = globalThis.ACUTING_KNOWLEDGE || {};
   const condById = new Map((K.conditionCanon?.records || []).map((c) => [c.id, c]));
@@ -5328,9 +5432,21 @@ function pointLinkSection(point) {
     </div>`;
   };
 
-  const conds = (point.relatedConditions || []).map((id) => condById.get(id)).filter(Boolean);
-  const pats = (point.tcmPatternIds || []).map((id) => patById.get(id)).filter(Boolean);
+  /* 2026-12-24 修 bug:related_conditions 是從病症卡的穴位清單反推的,1,692 條裡只有 340 條病症卡自己還列著;
+     1,082 條來自 20 穴以上的整頁匯入(病症卡寫明不是處方、不列出),270 條來自已撤下的共用四穴樣板。
+     照印就等於把病症卡撤掉的內容從穴位卡放回來 —— 合谷、三陰交因此掛著妊娠劇吐、胎位不正。資料不動,只改顯示。 */
+  const allConds = (point.relatedConditions || []).map((id) => condById.get(id)).filter(Boolean);
+  const conds = allConds.filter((c) => conditionListsPoint(c, point.code));
+  const unlisted = allConds.length - conds.length;
+  const ungraded = conds.filter((c) => ["", "unassessed"].includes((c.acupoint_protocol_evidence || {}).protocol_status || "")).length;
+  /* 舊代號換成對到的正式證型再去重:127 個舊代號有 117 個跟同一穴的正式證型重複印兩次;
+     「氣血不和」「臟腑虛弱」是已判定不登記的匯入樣板,不印(2026-12-24 修 bug)。 */
+  const pats = [...new Set((point.tcmPatternIds || []).map((id) => {
+    const p = patById.get(id);
+    return p && !p.retired_as_import_artifact ? patById.get(p.canonical_id) || p : null;
+  }))].filter(Boolean);
 
+  const patName = (p) => (contentMode === "english" && p.name_en) || p.name_zh;
   const condChip = (c) => {
     const zh = c.name_zh || c.id;
     const en = c.name_en || c.icd10_en || "";
@@ -5377,10 +5493,15 @@ function pointLinkSection(point) {
   const condsSection = condGroupsHtml
     ? `<details class="point-links__auto-wrap">
         <summary>${contentMode === "english"
-          ? `All linked conditions <b>${conds.length}</b> — auto-derived from condition protocols, not ranked by importance`
-          : `全部關聯病症 <b>${conds.length}</b> —— 由病症處方自動連結，未分主次`}</summary>
+          ? `Condition cards that list this point <b>${conds.length}</b> — auto-linked, not a prescription${ungraded ? `; ${ungraded} not yet assessed for evidence` : ""}`
+          : `病症卡有列出本穴 <b>${conds.length}</b> 張 —— 自動連結，不是處方建議${ungraded ? `；其中 ${ungraded} 張還沒查證療效` : ""}`}</summary>
         <div class="point-links__category-wrap">${condGroupsHtml}</div>
       </details>`
+    : "";
+  const unlistedNote = unlisted
+    ? `<p class="k-meta">${contentMode === "english"
+        ? `${unlisted} more links come only from whole-page imports or a withdrawn shared template, with no condition-specific basis, so they are not listed.`
+        : `另有 ${unlisted} 張只來自整頁匯入的清單或已撤下的共用樣板，沒有針對該病的依據，所以不列出。`}</p>`
     : "";
 
   // Curated lead conditions: what this point is actually FOR, in board terms.
@@ -5413,8 +5534,9 @@ function pointLinkSection(point) {
     // canon marks which, so the chip says so rather than presenting them as
     // one flat vocabulary.
     block(contentMode === "english" ? "TCM patterns" : "相關中醫證候", pats, (p) =>
-      `<button type="button" class="point-link point-link--pat${p.kind === "方證" ? " is-formula-pattern" : ""}" data-search-term="${escapeAttribute(p.name_zh)}">${escapeHtml(p.name_zh)}${p.formula_zh ? `<span class="pl-formula">${escapeHtml(p.formula_zh)}</span>` : ""}</button>`),
-    condsSection
+      `<button type="button" class="point-link point-link--pat${p.kind === "方證" ? " is-formula-pattern" : ""}" data-search-term="${escapeAttribute(patName(p))}">${escapeHtml(patName(p))}${p.formula_zh && contentMode !== "english" ? `<span class="pl-formula">${escapeHtml(p.formula_zh)}</span>` : ""}</button>`),
+    condsSection,
+    unlistedNote
   ].join("");
   if (!html) return "";
   return `<section class="study-section point-links">
@@ -5731,6 +5853,12 @@ function primaryFunctionEn(point) {
 }
 
 function shortTechnique(point) {
+  // 修 bug(2026-12-22):內文的 needlingDepthConflict 已經把自相矛盾的危險區穴位 fail-closed,
+  // 這一格卻照印第一行(期門印「直刺0.3～0.5寸」)。同一道判斷,兩個地方都要遵守。
+  const conflict = needlingDepthConflict(point);
+  if (conflict && !conflict.endsWith("-soft")) {
+    return contentMode === "english" ? "⚠️ Source conflict — technique withheld, see below" : "⚠️ 來源衝突，不顯示進針數字（見下方）";
+  }
   // English mode used to still show this tile in Chinese (acumethodZh was
   // checked unconditionally first) even when an English needling method was
   // on record. Check the mode-matching field first, the other language only
@@ -5756,19 +5884,69 @@ function shortTechnique(point) {
   if (depth) return depth;
   const match = text.match(/(?:平刺|直刺|斜刺|oblique|transverse|perpendicular)[^。\n；;]*/i);
   if (match) return match[0];
-  return contentMode === "english" ? "Perpendicular / Oblique needling 0.2-0.5 cun" : "直刺或斜刺 0.2～0.5 寸";
+  // 修 bug(2026-12-22):原本這裡寫死「直刺或斜刺 0.2～0.5 寸」,22 個頭皮穴因此印出沒有來源的角度與深度。沒有就說沒有。
+  return contentMode === "english" ? "Not stated in source — verify before needling" : "來源未載明針法，請查證";
 }
 
+/* 艾灸欄一開頭就寫不宜／禁止的穴(睛明、承泣、人迎、乳中…)。頂端格與內文共用這一支,不要各寫一份判斷。
+ * 修 bug(2026-12-23,安全,Ting 核准):頂端格原本只看「艾灸欄超過 5 個字」就印「可施灸」,
+ * 22 個禁灸穴的頂端因此跟自己的內文相反,英文模式也印「As indicated」。
+ * 同日再補五處(BL5):它的艾灸欄先寫標題,第二句才是「五處穴不可艾灸…請勿嘗試在五處穴上使用」,後面的步驟是講別的穴。 */
+function moxaProhibited(point) {
+  const moxa = String(point.moxaZh || "").trim();
+  return /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(moxa) || /穴不可艾灸。[\s\S]*請勿嘗試在[^。]{1,6}穴上使用/.test(moxa);
+}
+
+/* 「來源說法不一」:艾灸欄寫著步驟,同一張卡的注意事項卻有一行說這一穴不宜灸(Ting 2026-12-23「標上，直接上線」)。
+ * 回傳那幾行原句。一行裡逐句看:「孕婦禁灸」「經期不宜灸」是對象的限制,不是這一穴的爭議;
+ * 「既有『禁灸』…不把禁灸寫成共識」(EX-HN6 耳尖)是找不到來源的舊文字,不能說成「有來源說不宜灸」。
+ * 英文模式先找英文行;沒有英文行就照印中文原句並標明,不能因為沒翻譯就不提。 */
+function moxaDisputeLines(point) {
+  const pick = (value, no, who) => (Array.isArray(value) ? value : String(value || "").split("\n")).map((line) => String(line || "").trim())
+    .filter((line, i, all) => line && all.indexOf(line) === i && line.split(/[。；;]/).some((part) => no.test(part) && !who.test(part)));
+  const zh = pick(point.cautions, /不宜灸|不可灸|禁灸|寫(?:有人說)?不灸/, /孕|妊娠|經期|月經|既有|不把禁灸/);
+  if (contentMode !== "english") return zh;
+  const en = pick(point.pointCautionsEn, /not recommended to moxa|\bno mox(?:a|ibustion)\b/i, /pregnan|menstru/i);
+  return en.length ? en : zh.map((line) => `(source text, Chinese) ${line}`);
+}
+
+/* 頂端的「艾灸」格。不宜灸、來源沒說的穴,小字不可以寫「依體質與病勢判斷」—— 那會把它們說成看情況就能灸。 */
+function moxaHeroFact(point) {
+  const english = contentMode === "english";
+  const text = point.moxibustion || inferMoxaText(point);
+  // 說法不一時,小字印的就是互相不同的那幾句,不是整段注意事項。
+  if (text === "來源說法不一") return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, withholdDepth(point, moxaDisputeLines(point).join("\n")));
+  const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
+    : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
+    : ["依體質與病勢判斷", "Based on presentation and contraindications"];
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
+}
+
+/* 頂端格只准照這張卡自己的文字寫。
+ * 修 bug(2026-12-23,安全,Ting 核准):最後一行原本是「依證溫灸或溫針」/「As indicated / Warm moxibustion」,
+ * 一句灸法都沒寫的卡(董氏穴、頭皮針為主)全都印成可灸 —— 那是程式的預設值,沒有來源。
+ * 董氏穴的來源檔有 moxa_zh,但 277 張只有 10 句、按部位整批套(背部穴也寫「手掌微血管豐富」),不是逐穴來源,不可拿來填這一格。 */
 function inferMoxaText(point) {
-  if (point.moxaZh && point.moxaZh.length > 5) return "可施灸 (詳見內文步驟)";
+  const moxa = String(point.moxaZh || "").trim();
+  if (moxaProhibited(point) || /明列禁灸/.test(moxa)) return "不宜灸";
+  // 奇穴的艾灸欄是查證紀錄,不是步驟:「來源均未說明艾灸」不能因為字數夠長就算可灸。有任何一個來源明寫可灸的照舊。
+  const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法/.test(moxa)
+    && !/(?:[：:記載寫列稱明]『?(?:可灸|艾灸|灸\s*\d))|可配合艾灸/.test(moxa.replace(/未說明(?:艾灸|灸法)/g, ""));
+  if (silent) return "來源未載明";
+  if (moxa.length > 5) return moxaDisputeLines(point).length ? "來源說法不一" : "可施灸 (詳見內文步驟)";
   const caution = `${point.cautions || ""} ${point.techniqueNotes || ""}`;
   if (/禁灸|不宜灸|moxa contraindicated/i.test(caution)) return "不建議";
   if (/艾灸|moxa/i.test(caution)) return "依證適用";
-  return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  // 只認說「這一穴」的句型;灸別的穴(「並艾灸後背心肺區」)不算。
+  const own = `${caution} ${point.needling || ""} ${point.explanationZh || ""}`;
+  if (/可灸|灸\s*\d|灸療[一二三四五六七八九十]|針上灸/.test(own)) return contentMode === "english" ? "As indicated / Warm moxibustion" : "依證溫灸或溫針";
+  return "來源未載明";
 }
 
 function moxaTextEn(text) {
-  if (/不建議|禁|contra/i.test(text)) return "Not recommended";
+  if (/來源未載明/.test(text)) return "Not stated in source";
+  if (/來源說法不一/.test(text)) return "Sources disagree";
+  if (/不建議|不宜|禁|contra/i.test(text)) return "Not recommended";
   if (/適用|moxa|施灸|依證/i.test(text)) return "As indicated";
   return "As indicated / Warm moxibustion";
 }
@@ -6007,7 +6185,7 @@ function combinePointsSection(point) {
   // directly instead of running it through the 中文 card parser below, which
   // expects 一、二、三 / colon patterns that don't apply to English prose.
   if (contentMode === "english" && point.combinePointsEn) {
-    const paragraphs = String(point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
+    const paragraphs = withholdDepth(point, point.combinePointsEn).split(/\n{2,}/).filter(Boolean)
       .map((p) => `<p>${escapeHtml(p).replace(/\n/g, "<br>")}</p>`).join("");
     return studySection(title, paragraphs, "link");
   }
@@ -6018,7 +6196,7 @@ function combinePointsSection(point) {
   // 2. If no pre-structured cards, parse raw combination text dynamically into card grid framework
   if (!cards || cards.length === 0) {
     const rawText = point.combinePointsZh || (point.combinationsZh ? point.combinationsZh.join("\n") : "") || point.applications_zh || "";
-    cards = parseAnyCombinationTextToCards(rawText);
+    cards = parseAnyCombinationTextToCards(withholdDepth(point, rawText));
   }
 
   let cardsHtml = "";
@@ -6046,7 +6224,11 @@ function combinePointsSection(point) {
 function classicalRefsSection(point) {
   if (!point.classicalRefs || !point.classicalRefs.length) return "";
   const title = contentMode === "english" ? "Classical Literature References" : "📜 古籍經典引用";
-  const text = point.classicalRefs.map(r => `《${r.source_zh}》：${r.excerpt_zh}`).join("\n\n");
+  // 有些引文寫的是古代刺法(LU1「針三分」):引文照錄,但要當場標明不是操作指引(SOL 2026-12-21)。
+  const text = point.classicalRefs.map(r => {
+    const note = contentMode === "english" ? (r.note_en || r.note_zh) : r.note_zh;
+    return `《${r.source_zh}》：${r.excerpt_zh}${note ? `\n⚠️ ${note}` : ""}`;
+  }).join("\n\n");
   return studySection(title, text, "book");
 }
 
@@ -6089,9 +6271,74 @@ function needlingDepthConflict(point) {
   // 對整串做 /perpendicular/ 會把警告讀成許可,在兩邊其實一致的穴上誤報衝突。
   const enInstruction = enText.split(/CAUTION|⚠|Contraindicat/i)[0];
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
+  // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
+  // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
+  const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
+  if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
+  // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
+  // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
+  const dangerText = [].concat(point.dangerLines || []).join("\n");
+  const dangerForbidsPerp = /\b(?:never|not|no|avoid)\s+(?:needle\s+|insert\s+)?perpendicular(?:ly)?\b(?!\s+deep)/i.test(dangerText) || /(?:嚴禁|不可|不宜|禁止?)直刺(?!過?深)/.test(dangerText);
+  // CV14(Ting 2026-12-23 核准):危險句不寫「禁直刺」,而是「shallow oblique insertion … only」。只准斜刺/橫刺,就是不准直刺。
+  // 同一句自己提到直刺的不算(那是在講直刺的條件);「shallow insertion only」只限深淺,不限方向,也不算。
+  const dangerObliqueOnly = dangerText.split(/[;。；\n]|\.(?=\s|$)/).some((t) => !/perpendicular|直刺/i.test(t)
+    && (/\b(?:oblique|transverse|subcutaneous)(?:ly)?\b.*\bonly\b|\bonly\s+(?:\w+\s+){0,2}(?:oblique|transverse|subcutaneous)/i.test(t) || /[只僅](?:能|可|准|宜|限)?.{0,6}(?:斜|平|橫|沿皮)刺/.test(t)));
+  if ((dangerForbidsPerp || dangerObliqueOnly) && (/直刺(?:或[^。；，,\d]{0,8})?\s*\d/.test(zhOwn) || /perpendicular/i.test(enInstruction))) return "self";
   if (Number.isFinite(zhMax) && Number.isFinite(enMax) && enMax > zhMax + 0.05) return mark("depth");
   return null;
 }
+
+// 修 bug(2026-12-22,SOL C0):內文與頂端已 fail-closed,但考試重點、配穴、研究段的散文裡還寫著同一個被攔的深度
+// (期門考點「斜刺0.5-0.8寸」)。硬衝突時把「講針刺的句子」裡的深度數字換成標記,其餘文字照印。
+// 不碰「旁開1.5寸」這類定位數字:只換同一句裡在刺/針/insert 之後出現的數字。
+function withholdDepth(point, text) {
+  const conflict = needlingDepthConflict(point);
+  const raw = String(text || "");
+  if (!raw || !conflict || conflict.endsWith("-soft")) return raw;
+  const mark = contentMode === "english" ? "[depth withheld — source conflict]" : "［深度來源衝突，不顯示］";
+  const depth = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/gi;
+  return raw.split(/([。；;\n]|\.(?=\s|$))/).map((part) => {
+    const at = part.search(/刺|進針|insert|needl|perpendicular|oblique|transverse/i);
+    if (at < 0) return part;
+    const held = part.slice(0, at) + part.slice(at).replace(depth, mark);
+    if (conflict === "depth") return held;
+    // 修 bug(2026-12-23,安全):方向本身有衝突(self / angle)時,只換數字會留下「perpendicular [depth withheld]」(GV1)
+    // 或「直刺或向下斜刺［…］」(CV14、BL10),跟同一張卡的警告並排。指示性的直刺一起拿掉,另一個方向留著。
+    // 不動的:同一小句裡先說了禁止的(「嚴禁直刺 …」是警告);中間夾了別的字的(研究描述「先直刺或斜剌缺盆」,不改寫別人的研究)。
+    const end = "\\s*(?=\\[depth withheld|［深度來源衝突)", perp = "(?:perpendicular(?:ly)?(?: insertion)?|直刺)", or = "\\s*(?:\\bor\\b|或|、|/)\\s*";
+    const other = "(?=(?:[向上下內外前後微稍斜平橫沿皮刺\\s]|slightly|oblique(?:ly)?|transverse(?:ly)?|upward|downward|inferiorly|superiorly|insertion)+(?:\\[depth withheld|［深度來源衝突))";
+    const drop = (text, re) => text.replace(new RegExp(re, "gi"), (m, ...a) => {
+      const at = a.find((x) => typeof x === "number"), before = text.slice(0, at).split(/[,，]/).pop();
+      if (/禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i.test(before)) return m;
+      return /^\s/.test(m) && /^\S/.test(text.slice(at + m.length)) ? " " : "";
+    });
+    // 第三道:方向寫在數字後面的(CV22「insert 0.2 cun perpendicularly then turn downward」)
+    return drop(drop(drop(held, perp + or + other), "(?:" + or + ")?" + perp + end), "(?<=source conflict\\]|不顯示］)\\s*" + perp);
+  }).join("");
+}
+
+/* 其他畫面(學習卡、速查、圖譜)要印穴位的針刺文字,一律走這裡,不准直接讀原始欄位。
+ * 收原始記錄(acumethod_zh)或轉換後的穴位(acumethodZh)都行。
+ * status:withheld = 有來源衝突,深度已換成標記;no_data = 沒資料(不等於安全);as_recorded = 沒偵測到衝突(也不等於已核准)。 */
+function pointSafetyApi() {
+  return {
+    view(p) {
+      const s = (v) => (Array.isArray(v) ? v.filter(Boolean).join("\n") : String(v || ""));
+      return { code: p.code, techniqueNotes: s(p.techniqueNotes || p.needling), acumethodZh: s(p.acumethodZh || p.acumethod_zh), acumethodEn: s(p.acumethodEn || p.acumethod_en),
+        cautions: [s(p.cautions), s(p.cautions_zh), s(p.contraindications)].filter(Boolean).join("\n"), dangerLines: s(p.dangerLines || p.danger).split("\n").filter(Boolean) };
+    },
+    conflict(p) { const c = p ? needlingDepthConflict(this.view(p)) : null; return c && !c.endsWith("-soft") ? c : null; },
+    safeField(p, field) {
+      const raw = p ? (Array.isArray(p[field]) ? p[field].filter(Boolean).join("\n") : String(p[field] || "")) : "";
+      if (!raw.trim()) return { status: "no_data", text: "" };
+      if (!this.conflict(p)) return { status: "as_recorded", text: raw };
+      // 針法欄本身整句是指示:方向(直刺)跟深度一起攔,只換數字會留下「Perpendicular insertion」
+      if (/^(acumethod|needling|technique)/i.test(field)) return { status: "withheld", text: contentMode === "english" ? "[needling withheld — source conflict]" : "［針刺方法來源衝突，不顯示］" };
+      return { status: "withheld", text: withholdDepth(this.view(p), raw) };
+    }
+  };
+}
+globalThis.AcuTingPointSafety = pointSafetyApi();
 
 function needlingArticle(point) {
   const parts = [];
@@ -6108,16 +6355,20 @@ function needlingArticle(point) {
   if (depthConflict) {
     parts.push(contentMode === "english"
       ? {
-          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own contraindication field forbids it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
-          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion, the English one prescribes it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          self: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis card contradicts itself: its technique field prescribes perpendicular insertion while its own safety warning forbids or restricts it. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
+          angle: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion angle: the Chinese source forbids perpendicular insertion or gives only oblique/transverse, while the English one prescribes perpendicular. Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
           depth: "⚠️ SOURCE CONFLICT — DO NOT USE AS A NEEDLING GUIDE\nThis point's two sources disagree on insertion depth (the English figure is deeper). Numeric technique is withheld until the sources are reconciled. Consult a verified text.",
         }[depthConflict]
       : {
-          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的禁忌欄寫嚴禁直刺。在來源覆核完成前不顯示數字。請查證教材。",
-          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺而英文指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
+          self: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本卡自相矛盾:針法欄寫直刺,而本卡自己的安全警告禁止或限制直刺。在來源覆核完成前不顯示數字。請查證教材。",
+          angle: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針角度的敘述不一致(中文禁直刺或只給斜刺、橫刺,英文卻指示直刺),在來源覆核完成前不顯示數字。請查證教材。",
           depth: "⚠️ 來源衝突 —— 禁止作為臨床進針指引\n本穴兩份來源對進針深度的敘述不一致(英文側較深),在來源覆核完成前不顯示數字。請查證教材。",
         }[depthConflict]);
   }
+  // 灸法說法不一:那幾句印在艾灸段、步驟前面,安全提醒不再重複同一句。
+  const moxaDisputes = inferMoxaText(point) === "來源說法不一" ? moxaDisputeLines(point) : [];
+  const disputeText = moxaDisputes.length ? withholdDepth(point, moxaDisputes.join("\n")) : "";
+  const exceptDisputes = (text) => text.split("\n").filter((line) => !moxaDisputes.includes(line.trim())).join("\n");
   if (contentMode === "english") {
     if (depthConflict) { /* 數字已被 fail-closed 抑制,見函式頂端 */ }
     else if (point.acumethodEn) parts.push(`TECHNIQUES:\n${point.acumethodEn}`);
@@ -6130,9 +6381,10 @@ function needlingArticle(point) {
     // 這裡不翻譯、不新增內容,只是在中文明文禁灸時不顯示那句生成的「可灸」,
     // 改為原樣呈現中文禁灸聲明。寧可讓英文讀者看到中文,也不要讓他在眼睛旁邊點艾炷。
     const moxaZhText = String(point.moxaZh || "").trim();
-    const moxaProhibited = /^(不宜運用灸法|禁灸|不可灸|不宜灸)/.test(moxaZhText);
-    if (moxaProhibited) {
+    if (moxaProhibited(point)) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n⚠️ ${moxaZhText}`);
+    } else if (disputeText) {
+      parts.push(`MOXIBUSTION & HEAT THERAPY:\n⚠️ Sources disagree on whether to moxa this point. Verify before use.\n${disputeText}\n\n${point.moxaEn || `Steps (source text, Chinese):\n${moxaZhText}`}`);
     } else if (point.moxaEn) {
       parts.push(`MOXIBUSTION & HEAT THERAPY:\n${point.moxaEn}`);
     } else if (moxaZhText) {
@@ -6151,13 +6403,16 @@ function needlingArticle(point) {
     // 逐穴警告優先,通用句在後。兩者都印,因為 cautions_en 常同時帶進針方式,
     // 而 contraindications_en 偶爾(4/361)確實帶了逐穴內容 —— 丟掉哪一邊都會漏。
     // 逐穴那條放前面:讀的人先看到「這一穴會出什麼事」,而不是先看到衛生守則。
-    const perPointEn = asText(point.pointCautionsEn);
+    // 針法被攔時,這一欄常寫著同一個被攔的深度(GB22「oblique/transverse 0.5-0.8 cun」),要走同一道守門。
+    const perPointEn = withholdDepth(point, exceptDisputes(asText(point.pointCautionsEn)));
     const genericEn = asText(point.cautionsEn);
     const enParts = [];
+    // 危險句排最前面。資料是中文的(BL61–BL67)照原文印並標明,不翻譯。
+    for (const line of point.dangerLines || []) enParts.push(/[\u4e00-\u9fff]/.test(line) ? `(source text, Chinese) ${line}` : `⚠️ ${line}`);
     if (perPointEn) enParts.push(perPointEn);
     if (genericEn && genericEn !== perPointEn) enParts.push(genericEn);
     if (enParts.length) parts.push(`CONTRAINDICATIONS:\n${enParts.join("\n")}`);
-    else if (point.cautions) parts.push(`CONTRAINDICATIONS / SAFETY:\n${point.cautions}`);
+    else if (point.cautions) parts.push(`CONTRAINDICATIONS / SAFETY:\n${withholdDepth(point, point.cautions)}`);
   } else {
     if (depthConflict) { /* 數字已被 fail-closed 抑制,見函式頂端 */ }
     else if (point.acumethodZh) parts.push(`【針刺法】\n${point.acumethodZh}`);
@@ -6165,13 +6420,19 @@ function needlingArticle(point) {
 
     if (point.needleSensationZh) parts.push(`【針感】\n${point.needleSensationZh}`);
 
-    if (point.moxaZh) parts.push(`【艾灸與熱療】\n${point.moxaZh}`);
-    if (point.cautions) parts.push(`【安全提醒】\n${point.cautions}`);
+    if (point.moxaZh) parts.push(`【艾灸與熱療】\n${disputeText ? `⚠️ 來源說法不一：有來源說這一穴不宜灸，施灸前請先查證。\n${disputeText}\n\n` : ""}${point.moxaZh}`);
+    // 修 bug(2026-12-23,安全):上面剛說「不顯示數字」,安全提醒卻照印同一個被攔的深度(ST12、SP21、CV22)。走同一道守門,警告的其他字都留。
+    const cautions = exceptDisputes(String(point.cautions || ""));
+    if (cautions.trim()) parts.push(`【安全提醒】\n${withholdDepth(point, cautions)}`);
   }
   return parts.filter(Boolean).join("\n\n");
 }
 
 function evidenceText(point) {
+  return withholdDepth(point, evidenceTextRaw(point));
+}
+
+function evidenceTextRaw(point) {
   // Anatomy has its own display in pointLocationArticle (right after
   // Location, where Ting asked for it) — it used to also print here under
   // 現代研究/臨床提醒, so every point showed its anatomy twice. This section is
@@ -6215,7 +6476,7 @@ function evidenceText(point) {
 }
 
 function cautionText(point) {
-  let cautionStr = point.cautions || "";
+  let cautionStr = withholdDepth(point, point.cautions);
   if (typeof cautionStr !== "string") cautionStr = String(cautionStr);
   const lines = Array.from(new Set(
     cautionStr.split("\n").map(l => l.trim()).filter(l => l.length > 0)
@@ -6387,6 +6648,33 @@ function formatStandardMeta(point) {
   ].filter(Boolean).join("\n");
 }
 
+// 病人衛教需要的臨床事實(docs/PATIENT_EDUCATION_CONTRACT.md §4)。規則只有一條:讀到什麼就留什麼。
+// 不認得的狀態、缺日期、缺來源都原樣保留,由 resolveClinicalState() 判成「不知道」—— 這裡不修正、不補值、不刪列。
+function normalizeClinicalStates(list) {
+  return (Array.isArray(list) ? list : []).filter((e) => e && typeof e === "object" && !Array.isArray(e) && e.key).map((e) => ({
+    key: String(e.key), state: String(e.state || ""), asOf: String(e.asOf || ""), visitId: String(e.visitId || ""),
+    source: String(e.source || ""), confirmedBy: String(e.confirmedBy || ""), reason: String(e.reason || "")
+  }));
+}
+// "" = 沒問過,跟 "unknown"(問了不知道)、"absent"(確認沒有)是三件事。
+function normalizeFunctionalStatus(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return {
+    mobilitySupport: String(v.mobilitySupport || ""), visionFormat: String(v.visionFormat || ""),
+    handDexterity: String(v.handDexterity || ""), fallRisk: String(v.fallRisk || ""),
+    thermalSensation: (Array.isArray(v.thermalSensation) ? v.thermalSensation : []).filter((r) => r && typeof r === "object" && r.site)
+      .map((r) => ({ site: String(r.site), state: String(r.state || ""), asOf: String(r.asOf || "") }))
+  };
+}
+function normalizeHandoutPreference(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return { language: String(v.language || ""), interpreterNeeded: String(v.interpreterNeeded || "") };
+}
+function normalizeFoodPreference(value) {
+  const v = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return { rules: Array.isArray(v.rules) ? v.rules.map(String) : [], cuisines: Array.isArray(v.cuisines) ? v.cuisines.map(String) : [] };
+}
+
 function normalizeClinicalCase(value) {
   return {
     id: String(value.id || createId("case")),
@@ -6527,6 +6815,11 @@ function normalizeClinicalCase(value) {
     // D17 — environmental/toxic exposures, SEPARATE from lifestyle (an
     // exposure happens TO the patient). certainty × timing are two
     // independent axes; 'suspected' is never auto-promoted to 'confirmed'.
+    // 病人衛教契約 §4(2026-12-22,additive;D41 架構已核准;衛教內容未核准,還沒有畫面會寫)。clinicalStates 是 append-only 帳本。
+    clinicalStates: normalizeClinicalStates(value.clinicalStates),
+    functionalStatus: normalizeFunctionalStatus(value.functionalStatus),
+    handoutPreference: normalizeHandoutPreference(value.handoutPreference),
+    foodPreference: normalizeFoodPreference(value.foodPreference),
     environmentalExposures: Array.isArray(value.environmentalExposures)
       ? value.environmentalExposures
           .filter((e) => e && (e.exposureId || e.nameText))
@@ -7549,10 +7842,12 @@ function renderLifestyleAdverseEventsView(note) {
  * 計算全在 js/interaction-check.js(純函式,真值表 scripts/validate-interaction-check.js);這裡只畫。
  * 三層分開畫,一層一個小標題,絕不合併成同一句。系統只列配對與來源:不判斷嚴重度、不擋處方、不跳視窗。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組沒載入          → 「⃠ 交互檢查沒有執行:模組未載入」
+ *   模組沒載入          → 「⊘ 交互檢查沒有執行:模組未載入」
  *   藥沒有卡            → 引擎的 TEXT.noCard / noAgentId 原句
  *   方劑沒有結構化組成  → TEXT.noComposition 原句
- *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」 */
+ *   有卡、沒命中        → noHitText(N):「已比對 N 條…這不代表安全」
+ *   有卡、但那一層要讀的欄位是空的 → 「⊘ 沒有比對:呋塞米(藥卡沒有標風險類別)…」(引擎的 gaps;2026-12-24)
+ *   處方只有文字、沒有連到卡片     → TEXT.rxTextOnly 原句(rx.rxText 傳處方欄原文,引擎判斷) */
 /* opts(SOAP 表單即時版用;病例頁不傳):
  *   rx              { formulaLinks, herbLinks } —— 取代「最近一次 SOAP」,即表單上正在選的處方
  *   rxWhen          範圍句裡處方那一段的說法
@@ -7564,14 +7859,14 @@ function renderInteractionCheckCard(item, opts = {}) {
   const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
   const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
-  if (!active.length) {
-    // 病例頁:沒有目前用藥 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
-    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⃠ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
+  if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
+    // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
+    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⊘ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
   }
-  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⃠ 交互檢查沒有執行:模組未載入</p></section>`;
+  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
   const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
-  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [] } : { formulaLinks: [], herbLinks: [] });
+  const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
   const r = IC.check(K, { exposures, ...rx });
   const T = IC.TEXT;
   const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
@@ -7582,8 +7877,10 @@ function renderInteractionCheckCard(item, opts = {}) {
       : escapeHtml(s);
   }).join(" · ");
   const parts = [];
-  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
-  const unchecked = r.drugs.filter((d) => !d.checked);
+  // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
+  const gapLine = (text) => `<p class="interaction-unchecked">⊘ ${escapeHtml(text)}</p>`;
+  parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
+  const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
     parts.push(`<ul class="interaction-unchecked">${unchecked.map((d) => `<li>${escapeHtml(d.name || "(未命名)")}:${escapeHtml(d.reason)}</li>`).join("")}</ul>`);
   }
@@ -7592,11 +7889,13 @@ function renderInteractionCheckCard(item, opts = {}) {
   }
   // A
   const aBody = r.tierA.length
-    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⃠ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
-    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitText(r.comparedA) : T.noPrescription)}</p>`;
-  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}</div>`);
-  // B
-  if (r.hasOtherSide) {
+    ? `<ul>${r.tierA.map((a) => `<li><strong>${escapeHtml(a.drugName)} × ${escapeHtml(a.otherName)}</strong>${a.via ? `(${escapeHtml(a.via)})` : ""}${a.effectZh ? ` — ${escapeHtml(a.effectZh)}` : ""} <span class="agent-safety-flag">${escapeHtml(a.evidenceLabel)}</span>${a.sources.length ? `<em>來源:${srcHtml(a.sources)}</em>` : `<em>⊘ 這一列沒有來源</em>`}${a.noteZh ? `<small>${escapeHtml(a.noteZh)}</small>` : ""}</li>`).join("")}</ul>`
+    : `<p>${escapeHtml(r.hasOtherSide ? IC.noHitTextA(r) : T.noPrescription)}</p>`;
+  // 別的藥有比到時才另外列;全部都沒有配對可比時 noHitTextA 已經說了
+  const aGap = r.hasOtherSide && r.comparedA > 0 && r.gaps.A.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.A)}。`) : "";
+  parts.push(`<div class="interaction-tier interaction-tier-a"><h4>A · ${escapeHtml(T.tierAHeading)}</h4>${aBody}${aGap}</div>`);
+  // B(目前用藥裡一張藥卡都沒有 → A 那一層已經說「沒有比對」,這裡不再畫一個空的)
+  if (r.hasOtherSide && r.hasDrugCard) {
     const flagNames = (flags) => flags.map((f) => f.label).filter(Boolean).join("、");
     // 一組 = 一種藥 × 一類風險,底下列所有命中的中藥 / 補充劑(一味一行會洗版,讀不出重點)
     // 表單即時版:一組一行、藥材名用頓號串起來(開方當下只要知道「哪幾味」;各卡旗標原文在病例頁那張卡上)
@@ -7605,12 +7904,17 @@ function renderInteractionCheckCard(item, opts = {}) {
       : r.tierB.length
       ? `<ul>${IC.groupTierB(r.tierB).map((g) => `<li><strong>${escapeHtml(g.riskName)}:${escapeHtml(g.drugName)}</strong>${flagNames(g.drugFlags) ? `(藥卡:${escapeHtml(flagNames(g.drugFlags))})` : ""} ×
           <ul>${g.items.map((b) => `<li>${escapeHtml(b.otherName)}${b.via ? `(${escapeHtml(b.via)})` : ""}${flagNames(b.otherFlags) ? ` <span class="interaction-other-flags">${b.otherKind === "supp" ? "補充劑卡" : "中藥卡"}:${escapeHtml(flagNames(b.otherFlags))}</span>` : ""}${b.otherQuotes.map((q) => `<small>「${escapeHtml(q)}」</small>`).join("")}</li>`).join("")}</ul></li>`).join("")}</ul>`
-      : `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>`;
-    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4><p class="interaction-tier-note"><small>${escapeHtml(T.tierBNote)}</small></p>${bBody}</div>`);
+      : r.scopeB.length ? `<p>沒有兩張卡都標了同一類風險的組合;這不代表安全。</p>` : "";
+    // 比了哪幾類一定寫出來(跟 A 的「已比對 N 條」同一個道理);沒得比的另外一行點名
+    const bScope = r.scopeB.length ? `<p class="interaction-tier-note"><small>比對了:${escapeHtml(IC.scopeText(r.scopeB))}。${escapeHtml(T.tierBNote)}</small></p>` : "";
+    const bGap = r.gaps.B.length ? gapLine(`沒有比對:${IC.gapText(r.gaps.B)}。${T.notAssurance}`) : "";
+    parts.push(`<div class="interaction-tier interaction-tier-b"><h4>B · ${escapeHtml(T.tierBHeading)}</h4>${bScope}${bBody}${bGap}</div>`);
   }
-  // C
-  if (r.tierC.length) {
-    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4><ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul></div>`);
+  // C(表單即時版只在真的有針刺注意時畫:那裡是在選中藥,哪張藥卡沒寫針刺注意在病例頁那張卡上)
+  const cGap = !opts.live && r.gaps.C.length ? gapLine(`藥卡沒有寫針刺注意:${IC.gapNames(r.gaps.C)}。`) : "";
+  if (r.tierC.length || cGap) {
+    const cBody = r.tierC.length ? `<ul>${r.tierC.map((c) => `<li><strong>${escapeHtml(c.drugName)}</strong>:${IC.boldMarks(escapeHtml(c.noteZh || c.noteEn))}</li>`).join("")}</ul>` : "";
+    parts.push(`<div class="interaction-tier interaction-tier-c"><h4>C · ${escapeHtml(T.tierCHeading)}</h4>${cBody}${cGap}</div>`);
   }
   return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}" data-interaction-check>${head}${parts.join("")}</section>`;
 }
@@ -7655,10 +7959,10 @@ function updateSoapInteractionHits() {
  * 計算全在 js/exam-check.js(純函式,真值表 scripts/validate-exam-render.js);這裡只畫與收集。
  * 不擋存檔、不跳視窗、紅旗不自動寫進安全旗標(D17 §6)。
  * 查不到時使用者看到什麼(每一種都明說,不靜默):
- *   模組或知識庫沒載入      → 三個區塊都寫「⃠ 西醫檢查模組未載入」
+ *   模組或知識庫沒載入      → 三個區塊都寫「⊘ 西醫檢查模組未載入」
  *   還沒有症狀卡/文字觸發   → 建議區一行灰字說明會出現什麼
  *   有觸發但沒連到檢查卡    → EC.TEXT.noSuggestion(仍可手動加)
- *   列上的 examId 查不到    → 名稱寫「⃠ 知識庫找不到這個檢查:<id>」,結果照樣保留
+ *   列上的 examId 查不到    → 名稱寫「⊘ 知識庫找不到這個檢查:<id>」,結果照樣保留
  *   陽性但卡上沒寫怎麼辦    → EC.TEXT.referralUnverified;有寫但沒分級 → EC.TEXT.tierNotStated */
 function soapExamCtx() {
   const EC = window.AcuTingExamCheck, K = globalThis.ACUTING_KNOWLEDGE;
@@ -7874,7 +8178,7 @@ function renderSoapExamView(note) {
   const nameOf = (f) => {
     if (!f.examId) return f.nameText;
     const e = ctx ? ctx.EC.examById(ctx.K, f.examId) : null;
-    return e ? e.name_zh : `⃠ 知識庫找不到這個檢查:${f.examId}`;
+    return e ? e.name_zh : `⊘ 知識庫找不到這個檢查:${f.examId}`;
   };
   const resLabel = { "": "沒記", positive: "陽性", negative: "陰性", equivocal: "不確定", not_done: "沒做" };
   const sideLabel = { "": "", L: "左", R: "右", B: "雙側" };
@@ -7978,13 +8282,17 @@ function supplementSafetyNotes(card) {
   const raw = card && card.key_safety_notes;
   if (!Array.isArray(raw)) return { flagged: [], rest: [] };
   const flagged = [], rest = [];
+  const IC = globalThis.AcuTingInteractionCheck;
   for (const n of raw) {
     if (!n || typeof n !== "object") continue;
-    const text = String(n.note_zh || n.note_en || "").trim();
-    if (!text) continue;
-    const flags = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 只有一種語言時(舊卡只有英文)兩種模式都印那一種,安全備註不因缺翻譯而消失;兩種都沒有才略過。
+    const zh = String(n.note_zh || "").trim(), en = String(n.note_en || "").trim();
+    if (!zh && !en) continue;
+    const codes = Array.isArray(n.interaction_flags) ? n.interaction_flags.filter(Boolean).map(String) : [];
+    // 旗標是代號,印對照表的名稱;查不到名稱的不印,備註本身照樣展開(分組看 codes,不看名稱)。
+    const labels = codes.map((c) => (IC ? IC.suppFlagLabel(globalThis.ACUTING_KNOWLEDGE, c) : null)).filter(Boolean);
     const source = n.source && n.source.name ? String(n.source.name) : "";
-    (flags.length ? flagged : rest).push({ text, flags, source });
+    (codes.length ? flagged : rest).push({ text: zh || en, textEn: en || zh, flags: labels.map((l) => l.zh), flagsEn: labels.map((l) => l.en), source });
   }
   return { flagged, rest };
 }
@@ -8027,7 +8335,7 @@ function medicationSafetyNotes(card) {
 function renderAgentExposureSafety(exposure) {
   const found = lookupAgentSafetyCard(exposure.agentId);
   if (!found.checked) {
-    return `<div class="agent-safety agent-safety-unchecked"><small>⃠ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
+    return `<div class="agent-safety agent-safety-unchecked"><small>⊘ 未做安全檢查:${escapeHtml(found.reason)}</small></div>`;
   }
   const boxed = safetyFieldList(found.card, "boxed_warning_zh", "boxed_warning_en");
   const contra = safetyFieldList(found.card, "contraindications_zh", "contraindications_en");
@@ -8035,6 +8343,9 @@ function renderAgentExposureSafety(exposure) {
   const med = medicationSafetyNotes(found.card);
   // 三種卡片形狀的備註併成同一組(來源不同,可行動性判準相同)
   const notes = { flagged: [...supp.flagged, ...med.flagged], rest: [...supp.rest, ...med.rest] };
+  // 補充劑備註有中英兩份(textEn / flagsEn),跟著語言模式換;西藥備註只有一份,照印。
+  const noteText = (n) => (n.textEn ? modeSpan(n.text, n.textEn) : escapeHtml(n.text));
+  const noteFlags = (n) => (n.flagsEn ? modeSpan(n.flags.join(" · "), n.flagsEn.join(" · ")) : n.flags.map(escapeHtml).join(" · "));
   if (!boxed.length && !contra.length && !notes.flagged.length && !notes.rest.length) return "";
   const parts = [];
   // 黑框警告直接展開:FDA 最高級別的警告不該藏在要點開的地方
@@ -8044,7 +8355,7 @@ function renderAgentExposureSafety(exposure) {
   // 帶交互作用標記的補充劑備註 = 可行動的,跟黑框一樣直接展開
   if (notes.flagged.length) {
     parts.push(`<div class="agent-safety-flagged"><strong>⚠ 交互作用註記 Interaction note</strong>${notes.flagged.map((n) =>
-      `<p>${escapeHtml(n.text)}${n.flags.length ? ` <span class="agent-safety-flag">${n.flags.map(escapeHtml).join(" · ")}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
+      `<p>${noteText(n)}${n.flags.length ? ` <span class="agent-safety-flag">${noteFlags(n)}</span>` : ""}${n.source ? `<em>來源:${escapeHtml(n.source)}</em>` : ""}</p>`
     ).join("")}</div>`);
   }
   if (contra.length) {
@@ -8052,7 +8363,7 @@ function renderAgentExposureSafety(exposure) {
   }
   if (notes.rest.length) {
     parts.push(`<details class="agent-safety-contra"><summary>其他安全備註 Other safety notes（${notes.rest.length}）</summary><ul>${notes.rest.map((n) =>
-      `<li>${escapeHtml(n.text)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
+      `<li>${noteText(n)}${n.source ? `<em> — ${escapeHtml(n.source)}</em>` : ""}</li>`
     ).join("")}</ul></details>`);
   }
   return `<div class="agent-safety">${parts.join("")}</div>`;
@@ -8498,7 +8809,7 @@ window.AcuTingCases = {
       ? window.AcuTingLearningQueueUI.cardQaHtml(kind, id) : "";
     if (!rows.length && !qa) return "";
     if (!rows.length) {
-      const only = `<p class="k-case-count">${escapeHtml(`還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
+      const only = `<p class="k-case-count">${escapeHtml(window.__acutingBootIntegrityError ? `病例沒有載入,看不到哪幾診用過這個${nounZh || ""}` : `還沒有就診用過這個${nounZh || ""}`)}</p>${qa}`;
       if (opts && opts.bare) return only;
       return `<section class="k-detail-section k-my-cases"><h3>我的病例 <small>Visits where I used this</small></h3>${only}</section>`;
     }
@@ -8543,7 +8854,13 @@ function renderClinicalCases() {
   // 病例一有變動就重算回顧,否則存完 SOAP 後面板還停在舊數字
   if (practiceAuditOpen) renderPracticeAuditPanel();
   if (learnFromMode) return renderLearnFromReview();
-  if (caseEntryPoint) caseEntryPoint.textContent = `病歷資料庫入口:${entryPointLabel()} —— 換網址開啟會看到另一個(互不相通的)資料庫。`;
+  if (caseEntryPoint) caseEntryPoint.textContent = modeText(`病歷資料庫入口:${entryPointLabel()} —— 換網址開啟會看到另一個(互不相通的)資料庫。`, `Case database at ${entryPointLabel()}. Other URLs have separate databases.`);
+  if (window.__acutingBootIntegrityError && !clinicalCases.length) {
+    caseResultCount.textContent = modeText("病例數未確認", "Case count unavailable");
+    caseList.innerHTML = `<div class="case-empty" role="alert">${modeText("病例未載入，唯讀保護中。請確認網址與連線，再重新整理。","Cases are unavailable. Read-only protection is on. Check the address and connection, then refresh.")}</div>`;
+    renderClinicalCaseDetail(null);
+    return;
+  }
   // 病例頁改版(2026-10-31):以病人為單位的列表。分組/搜尋/篩選/排序全在
   // js/case-search.js 的純函式裡(scripts/validate-case-search.js 有真值表);
   // 模組沒載入時退回舊的逐病例列表,不讓列表整片消失。
@@ -8564,8 +8881,8 @@ function renderClinicalCases() {
     caseList.innerHTML = clinicalCases.length
       ? `<div class="case-empty">搜尋沒有符合的病例。<br>這個入口目前共 ${clinicalCases.length} 筆,清空搜尋即可看到。</div>`
       : `<div class="case-empty case-empty-entry">
-          <strong>這個入口目前有 0 筆病例</strong>
-          <div class="entry-point-line">目前入口:${escapeHtml(entryPointLabel())}</div>
+          <strong>${modeText("這個入口目前有 0 筆病例", "No cases at this address")}</strong>
+          <div class="entry-point-line">${modeText("目前入口", "Current address")} · ${escapeHtml(entryPointLabel())}</div>
           <p>病歷存在瀏覽器裡,而且<strong>綁定開啟網址</strong>。file://、localhost、部署網址是三個互不相通的資料庫。如果你之前記過病例,很可能是開錯入口 —— 資料還在原來那個,沒有消失。</p>
           <p>請改用你上次用的那個網址開啟;確定是第一次使用,就用 patient_code 建立第一筆。</p>
         </div>`;
@@ -8697,17 +9014,17 @@ function renderPatientCaseList() {
   if (!selectedCaseId && clinicalCases.length) selectedCaseId = clinicalCases[0].id;
 
   caseResultCount.textContent = query || res.hiddenByFilters
-    ? `${res.total} / ${res.patientCount} 位病人`
-    : `${res.patientCount} 位病人 · ${clinicalCases.length} 個病例`;
+    ? modeText(`${res.total} / ${res.patientCount} 位病人`, `${res.total} / ${res.patientCount} patients`)
+    : modeText(`${res.patientCount} 位病人 · ${clinicalCases.length} 個病例`, `${res.patientCount} patient${res.patientCount===1?"":"s"} · ${clinicalCases.length} case${clinicalCases.length===1?"":"s"}`);
 
   if (!res.total) {
     caseList.innerHTML = clinicalCases.length
       ? `<div class="case-empty">${query ? `沒有病人符合「${escapeHtml(query)}」。` : "沒有病人符合目前的篩選。"}<br>這個入口共 ${res.patientCount} 位病人${res.hiddenByFilters ? `,其中 ${res.hiddenByFilters} 位被篩選條件排除 —— 把篩選改回「全部」即可看到` : ",清空搜尋即可看到"}。</div>`
       : `<div class="case-empty case-empty-entry">
-          <strong>這個入口目前有 0 筆病例</strong>
-          <div class="entry-point-line">目前入口:${escapeHtml(entryPointLabel())}</div>
-          <p>病歷綁定開啟網址:不同網址是互不相通的資料庫。如果你之前記過病例,很可能是開錯了網址。</p>
-          <p>確定是第一次使用,就按「新增病例」用顯示代號(例 AQZ)建立第一筆,病人編號留空讓系統產生。</p>
+          <strong>${modeText("這個入口目前有 0 筆病例", "No cases at this address")}</strong>
+          <div class="entry-point-line">${modeText("目前入口", "Current address")} · ${escapeHtml(entryPointLabel())}</div>
+          <p>${modeText("病歷綁定開啟網址:不同網址是互不相通的資料庫。如果你之前記過病例,很可能是開錯了網址。", "Each address uses a separate database. If you have saved cases before, check the address.")}</p>
+          <p>${modeText("確定是第一次使用,就按「新增病例」用顯示代號(例 AQZ)建立第一筆,病人編號留空讓系統產生。", "For your first record, choose New case and enter a display code such as AQZ. Leave the patient ID blank to generate it.")}</p>
         </div>`;
     return;
   }
@@ -8752,7 +9069,7 @@ function syncCaseFiltersToggle() {
   if (!btn) return;
   const f = caseListFilters;
   const active = [f.highlight !== "all", !!f.category, f.clinic !== "all", f.stage !== "all", !!f.recentDays, f.flagged, f.undated, f.untagged].filter(Boolean).length;
-  btn.textContent = active ? `篩選 · ${active}` : "篩選";
+  btn.textContent = modeText("篩選", "Filters") + (active ? ` · ${active}` : "");
   btn.classList.toggle("has-active", active > 0);
 }
 
@@ -8843,7 +9160,7 @@ function renderPatientCaseContext(item) {
         ${stage ? "" : `<span class="case-tag-empty">未確認 —— 不顯示月亮</span>`}
       </div>
       <div class="case-tag-line"><span class="case-tag-key">❤️ 類別</span>${hearts || `<span class="case-tag-empty">未分類</span>`}
-        ${suggestion ? `<span class="case-suggest">建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${escapeHtml(S.CASE_CATEGORIES[suggestion.code].zh)}<small>(主訴有「${escapeHtml(suggestion.hits.slice(0, 3).join("」「"))}」)</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
+        ${suggestion ? `<span class="case-suggest">${modeSpan(`建議 ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].zh}`, `Suggested ${S.CASE_CATEGORIES[suggestion.code].icon} ${S.CASE_CATEGORIES[suggestion.code].en}`)}<small>${modeSpan(`(主訴有「${suggestion.hits.slice(0, 3).join("」「")}」)`, `(chief complaint has "${suggestion.hits.slice(0, 3).join('", "')}")`)}</small><button type="button" class="ghost" data-accept-suggest="${suggestion.code}">採用</button></span>` : ""}
         <span class="case-tag-key case-tag-key-inline">情境</span>${chips(item.careContexts || [], (k) => S.CARE_CONTEXTS[k] ? `<span class="case-context">${escapeHtml(S.CARE_CONTEXTS[k].zh)}</span>` : "", "無")}
         ${S.CLINIC_SITES[item.clinicSite] ? `<span class="case-clinic">${escapeHtml(S.CLINIC_SITES[item.clinicSite].zh)}</span>` : ""}
         ${window.AcuTingOutreachUI ? AcuTingOutreachUI.caseChipHtml(item) : ""}
@@ -9190,7 +9507,7 @@ function renderPatientsWorkspace() {
   const { rows, error, pendingCodes, totalRows } = getFilteredPatientRows();
   if (patientResultCount) patientResultCount.textContent = `${rows.length} patients`;
   if (error) {
-    patientList.innerHTML = `<div class="case-empty">病人視圖讀取失敗<br>Patient view failed to load:<br>${escapeHtml(error)}</div>`;
+    patientList.innerHTML = `<div class="case-empty">${modeText("病人視圖讀取失敗 · Patient view failed to load", "Patient view failed to load")}<br>${escapeHtml(error)}</div>`;
     patientDetail.innerHTML = "";
     return;
   }
@@ -9271,9 +9588,10 @@ function renderPatientConflictsHtml(patient) {
     birthYearMonth: "出生年月 birthYearMonth", birthYear: "出生年 birthYear", sex: "性別 sex", genderIdentity: "性別認同 genderIdentity",
     raceEthnicity: "族裔 raceEthnicity", raceEthnicityDetail: "族裔細節 raceEthnicityDetail", occupation: "職業 occupation",
     allergyStatus: "過敏狀態 allergyStatus", allergies: "過敏 allergies",
+    functionalStatus: "功能狀態 functionalStatus", handoutPreference: "衛教語言 handoutPreference", foodPreference: "飲食偏好 foodPreference",
   };
   const rows = Object.entries(conflicts).map(([field, entries]) => `
-    <div class="brief-row"><small>${escapeHtml(fieldLabel[field] || field)}</small><span>${(entries || []).map((e) => escapeHtml(`${e.value || "(空 empty)"} [${caseLabel(e.caseId)}${e.updatedAt ? " · " + String(e.updatedAt).slice(0, 10) : ""}]`)).join(" vs ")}</span></div>
+    <div class="brief-row"><small>${escapeHtml(fieldLabel[field] || field)}</small><span>${(entries || []).map((e) => escapeHtml(`${(e.value && typeof e.value === "object" && !Array.isArray(e.value) ? JSON.stringify(e.value) : e.value) || "(空 empty)"} [${caseLabel(e.caseId)}${e.updatedAt ? " · " + String(e.updatedAt).slice(0, 10) : ""}]`)).join(" vs ")}</span></div>
   `).join("");
   return `
     <div class="visit-brief">
@@ -9991,14 +10309,33 @@ async function applyPatientIdMigrationFromPanel() {
 
 // ---- 就診交接匯入 ----
 // 配對/寫入規則在 js/visit-handoff.js(有真值表);這裡只負責預覽畫面與 R9 寫入。
+function handoffLearningSummary(learning) {
+  // Older receipts have no learning section. Never infer a successful write.
+  if (!learning) return "";
+  if (learning.status === "none") return "學習層 · 本批無需寫入";
+  if (learning.status === "failed") return "學習層未寫入。請重新匯入同一份交接檔補寫。";
+  if (learning.status !== "written") return "學習層 · 寫入狀態待確認";
+  const { added, same, conflicts, gaps } = learning;
+  if (![added, same, conflicts].every(n => Number.isSafeInteger(n) && n >= 0) || !Array.isArray(gaps)) {
+    return "學習層 · 統計不完整，請核對原回執";
+  }
+  return `學習層 · 新增 ${added} 項 · 已有 ${same} 項 · 衝突 ${conflicts} 項${conflicts ? "（保留原內容）" : ""} · 查不到的知識卡 ${gaps.length} 張`;
+}
+
 function handoffReceiptSummary(receipt) {
   const written = receipt.rows.filter(({ status }) => status === "appended" || status === "new_patient").length;
   const errors = receipt.rows.filter(({ status }) => status === "error").length;
   return `共 ${receipt.rows.length} 筆 · 已寫入 ${written} · 未寫入 ${receipt.rows.length - written - errors} · 錯誤 ${errors}`;
 }
 
+function handoffCopySummary(receipt) {
+  // Only aggregate counts and fixed UI wording. Keep identifiers and error text out.
+  return [`匯入回執 · ${handoffReceiptSummary(receipt)}`, handoffLearningSummary(receipt.learning)].filter(Boolean).join("\n");
+}
+
 function handoffReceiptHtml(receipt) {
   if (!receipt) return "";
+  const learningSummary = handoffLearningSummary(receipt.learning);
   const statusLabels = {
     appended: "已新增就診",
     new_patient: "已建立新病人",
@@ -10032,6 +10369,11 @@ function handoffReceiptHtml(receipt) {
       </div>
     </div>
     <p class="handoff-receipt-summary">最近一批回執 · ${handoffReceiptSummary(receipt)}</p>
+    ${learningSummary ? `<p class="handoff-receipt-summary"${receipt.learning.status === "failed" ? ' role="alert"' : ""}>${escapeHtml(learningSummary)}</p>` : ""}
+    ${receipt.learning?.status === "written" && Array.isArray(receipt.learning.gaps) && receipt.learning.gaps.length ? `<details class="handoff-receipt-gaps">
+      <summary>查看未找到的知識卡 ID</summary>
+      <ul>${receipt.learning.gaps.map(id => `<li><code>${escapeHtml(id)}</code></li>`).join("")}</ul>
+    </details>` : ""}
     <p class="handoff-receipt-status" data-ho-receipt-status role="status"></p>
     <ul class="handoff-receipt-rows">${rows}</ul>
   </section>`;
@@ -10075,7 +10417,7 @@ function renderHandoffPanel() {
       <button type="button" class="ghost" data-ho-close>關閉</button>
     </div>
     ${handoffReceiptHtml(receipt)}
-    ${learning?.error ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
+    ${learning?.error && receipt?.learning?.status !== "failed" ? '<p class="code-mig-status is-error" role="alert">學習層未寫入。可重新匯入同一份交接檔補寫。</p>' : ""}
     ${learning?.messages.length ? `<div class="code-mig-result"><strong>學習層匯入結果</strong>
       <ul>${learning.messages.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
     <details class="handoff-rules"><summary>匯入規則 <span lang="en">Import rules</span></summary>
@@ -10126,7 +10468,7 @@ function renderHandoffPanel() {
   });
   panel.querySelector("[data-ho-receipt-copy]")?.addEventListener("click", () => {
     const status = panel.querySelector("[data-ho-receipt-status]");
-    copyTextToClipboard(`匯入回執 · ${handoffReceiptSummary(receipt)}`, (copied) => {
+    copyTextToClipboard(handoffCopySummary(receipt), (copied) => {
       status.textContent = copied ? "已複製去識別摘要。" : "請從提示視窗手動複製摘要。";
     });
   });
@@ -10634,7 +10976,7 @@ function renderVisitBrief(item, notesDesc) {
     // 「無」等於替她回答了一個沒問過的安全問題。同一份程式碼在
     // computeCareReadiness 早就寫下這條規則(「none recorded is
     // indistinguishable from not-asked → partial, never ok」),這裡沒跟上。
-    ltRows.push(["上次以來的不良事件", aeCount ? `本次記錄 ${aeCount} 筆` : "未記錄(不等於沒有)"]);
+    ltRows.push(["上次以來的不良事件", aeCount ? modeText(`本次記錄 ${aeCount} 筆`, `Recorded this visit: ${aeCount}`) : modeText("未記錄(不等於沒有)", "Not recorded. This does not mean none")]);
     if (L.patientPerspective) ltRows.push(["病人今日優先事項", L.patientPerspective]);
     lastTreatmentHtml = `<div class="brief-last">
       <small class="brief-last-label">上次治療 Last treatment</small>
@@ -10713,7 +11055,7 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
         const p = list.find((x) => String(x.code || "").toUpperCase() === code);
         if (!p) return "";
         const en = Array.isArray(p.pointCautionsEn) ? p.pointCautionsEn.join("\n") : String(p.pointCautionsEn || "");
-        return [p.cautions, en].filter(Boolean).join("\n");
+        return withholdDepth(p, [p.cautions, en].filter(Boolean).join("\n"));   // 卡片不顯示的深度,診前單也不引
       },
       metricLabel: (id) => (typeof outcomeMetricPanelLabel === "function" ? outcomeMetricPanelLabel(id) : String(id).replace(/^metric\./, "")),
       formulaName: (id) => (typeof resolveFormulaName === "function" ? resolveFormulaName(id) : id),
@@ -10721,7 +11063,10 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
       interactionCheck: (item, last) => {
         const IC = window.AcuTingInteractionCheck, K = globalThis.ACUTING_KNOWLEDGE;
         if (!IC || !K) return null;
-        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [] });
+        // 處方欄原文只用來判斷「有寫處方、但沒連到卡片」;標明沒確認有開的(unconfirmedRx)不算,跟病例頁採用處方同一條規則
+        const text = (last && last.formulaHerbs) || "";
+        const rxText = text && window.AcuTingAutoLink?.unconfirmedRx?.(text) ? "" : text;
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText });
       },
       // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
       examQuestions: (last) => {
@@ -10756,7 +11101,7 @@ function renderClinicalCaseDetail(item) {
       <div class="case-empty">
         <div>
           <strong>Clinical Case Notebook</strong>
-          <p>新增病例後，這裡會顯示 SOAP 時間線、用穴、方藥、西藥與 outcome。</p>
+          <p>${modeText("新增病例後，這裡會顯示 SOAP 時間線、用穴、方藥、西藥與 outcome。", "The SOAP timeline, points, formulas, medications and outcomes will appear here.")}</p>
         </div>
       </div>
     `;
@@ -10853,7 +11198,7 @@ function renderClinicalCaseDetail(item) {
       ${(() => {
         const rx = brief.rx;
         return renderInteractionCheckCard(item, {
-          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [] },
+          rx: { formulaLinks: rx?.formulaLinks || [], herbLinks: rx?.herbLinks || [], rxText: rx?.formulaHerbs || "" },
           rxWhen: rx ? `${rx.visitDate} 原記處方` : "未記載可採用的歷史處方",
         });
       })()}
@@ -11585,8 +11930,10 @@ function linkifyNoteTerms(value, separators, resolveTerm, fallback) {
 function linkifyPointsUsed(value, fallback = "未填") {
   // Point lists split on commas or any whitespace ("LI4 LR3 太陽").
   const index = buildPointTermIndex();
+  // 病歷寫 SJ5 / LV3 / UB40,卡片是 TE5 / LR3 / BL40(對照同 js/auto-link.js)。只影響連結,原文照印。
+  const alias = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
   return linkifyNoteTerms(value, /([,，、;；\/\n\s]+)/, (term) => {
-    const code = index.get(term.toUpperCase()) || index.get(term) || index.get(term.toLowerCase());
+    const code = index.get(term.toUpperCase()) || index.get(term.toUpperCase().replace(/^([A-Z]+)-?(?=\d+$)/, (_, p) => alias[p] || p)) || index.get(term) || index.get(term.toLowerCase());
     return code ? `#point/${encodeURIComponent(code)}` : "";
   }, fallback);
 }
@@ -11667,6 +12014,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
   const miniCells = [
     cell("用穴 Points", pointsText, linkifyPointsUsed(pointsText)),
     cell("手法 Modalities", modalText),
+    cell("留針 Retention", has(note.retentionMinutes) ? `${note.retentionMinutes} min` : ""),
+    cell("進針數 Needles", note.needleCount),
     cell("方藥 Formula / Herbs", herbText, linkifyFormulaHerbs(herbText)),
     cell("生命徵象 Vitals", note.vitals),
     cell("療效 Outcomes", note.outcomes),
@@ -11701,6 +12050,8 @@ function renderSoapNoteCard(note, { subjective, referral } = recordedSoapReading
         ${miniCells}
         ${formatNumericOutcomeMetrics(note).map(([label, val]) => `<div><small>${escapeHtml(label)}</small><span>${escapeHtml(val)}</span></div>`).join("")}
       </div>
+      ${/* 醫囑與下次追問:原本只有進編輯才看得到(2026-12-24,C11 T5 修正) */""}
+      ${(note.advice || note.followUp) ? `<div class="tcm-dx-row">${cell("醫囑 Advice", note.advice)}${cell("下次追蹤 Follow-up", note.followUp)}</div>` : ""}
       ${renderLifestyleAdverseEventsView(note)}
       ${window.AcuTingPrePostUI?.view(note) || ""}
       ${renderSoapExamView(note)}
@@ -11738,13 +12089,13 @@ function renderCaseTimeline(notes) {
   const nodes = chrono.map((note) => {
     const v = OUTCOME_VERDICTS[note.outcomeVerdict];
     const tone = v ? v.tone : "none";
-    const label = note.visitNumber ? `#${note.visitNumber}` : (note.visitDate || "").slice(5);
+    const label = note.visitNumber ? `#${note.visitNumber}` : AcuTingCaseSearch.shortDate(note.visitDate, "-");
     const snippet = (note.outcomes || note.assessment || "").slice(0, 22);
     return `
       <button type="button" class="case-timeline-node" data-jump-soap="${escapeAttribute(note.id)}" title="${escapeAttribute([note.visitDate, v ? v.zh : ""].filter(Boolean).join(" · "))}">
         <span class="ctl-dot verdict-dot-${tone}"></span>
         <span class="ctl-label">${escapeHtml(label)}</span>
-        <small class="ctl-date">${escapeHtml((note.visitDate || "").slice(5))}</small>
+        <small class="ctl-date">${escapeHtml(AcuTingCaseSearch.shortDate(note.visitDate, "-"))}</small>
         ${snippet ? `<small class="ctl-snip">${escapeHtml(snippet)}</small>` : ""}
       </button>`;
   }).join("");
@@ -13315,6 +13666,34 @@ function renderAvsMedExclusions(kase) {
   return `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>`;
 }
 
+/* 安全確認(C8 Rev 2):只給醫師看。跟 renderAvsMedExclusions 一樣從 live 病例現算,不寫進 snapshot。
+ * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
+const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
+function renderAvsSafetyReview(kase, note) {
+  const tones = { conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" };
+  const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }));
+  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>來源:${escapeHtml(l.sources.join("、"))}</small></div>`;
+  const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
+  return `<section class="avs-co-section" id="avsSafetyReview">
+        <h3>安全確認 Safety check(僅醫師端,不印給病人)</h3>
+        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
+        ${cleared.length ? `<details><summary>判定不用提醒的 ${cleared.length} 項</summary>${cleared.map(row).join("")}</details>` : ""}
+      </section>`;
+}
+
+// 勾了中藥注意事項、卻沒有用藥列 → 提示可能漏填用藥(那幾句會單獨印)。讀畫面上現在的值,不動 avsWorkingDraft。
+function avsDraftWarningsHtml(draft) {
+  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
+}
+function avsDraftFromScreen(body) {
+  const val = (sel, fallback) => { const el = body.querySelector(sel); return el ? el.value : fallback; };
+  return {
+    ...avsWorkingDraft,
+    renderedAdvice: avsWorkingDraft.renderedAdvice.map((a, i) => ({ ...a, selected: body.querySelector(`[data-avs-sel="${i}"]`)?.checked ?? a.selected, text_zh: val(`[data-avs-text="${i}"]`, a.text_zh) })),
+    clinicianAddedAdvice: avsWorkingDraft.clinicianAddedAdvice.map((a, i) => ({ category: val(`[data-avs-custom-cat="${i}"]`, a.category), text_zh: val(`[data-avs-custom-text="${i}"]`, a.text_zh) }))
+  };
+}
+
 function avsAgentNameOf(agentId) {
   if (!agentId) return null;
   const k = globalThis.ACUTING_KNOWLEDGE || {};
@@ -13336,6 +13715,7 @@ function buildAvsDraftFor(kase, note, version) {
     modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
     outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
     nameOfAgent: avsAgentNameOf,
+    drugs: avsDrugRecords(),
     version
   });
 }
@@ -13534,6 +13914,7 @@ function renderAvsCheckout() {
         ${d.todayCare.length ? `<p>${d.todayCare.map(escapeHtml).join("、")}</p>` : `<p class="avs-co-empty">無療法記錄</p>`}
         ${sourceNote}
       </section>
+      ${renderAvsSafetyReview(kase, note)}
       <section class="avs-co-section">
         <h3>2 · 建議指示 Suggested instructions</h3>
         ${adviceRows || `<p class="avs-co-empty">沒有符合的建議(可加自訂指示)。</p>`}
@@ -13547,6 +13928,7 @@ function renderAvsCheckout() {
         <h3>4 · 中藥/營養品 Medicines & herbs</h3>
         ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。</p>` : `<p class="avs-co-empty">目前沒有 active 的中藥/營養品。</p>`}
         ${renderAvsMedExclusions(kase)}
+        <div id="avsDraftWarnings">${avsDraftWarningsHtml(d)}</div>
       </section>
       <section class="avs-co-section">
         <h3>5 · 回診 Follow-up</h3>
@@ -13618,6 +14000,11 @@ function wireAvsCheckoutEvents() {
   });
 
   if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
+
+  const warnBox = body.querySelector("#avsDraftWarnings");
+  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text]").forEach((el) => el.addEventListener("change", () => {
+    if (warnBox) warnBox.innerHTML = avsDraftWarningsHtml(avsDraftFromScreen(body));
+  }));
 
   const addCustomBtn = body.querySelector("#avsAddCustomBtn");
   if (addCustomBtn) addCustomBtn.addEventListener("click", () => {
@@ -13819,6 +14206,8 @@ function findImportHistoryViolations(existingCases, incomingCases) {
         if (!check.ok) violations.push(`${inc.id}/${field}/${row.id}: ${check.reason}`);
       }
     }
+    const states = AcuTingClinicalStore.clinicalStatesExtend(cur.clinicalStates, inc.clinicalStates);
+    if (!states.ok) violations.push(`${inc.id}/clinicalStates: ${states.reason}`);
     // Codex NO-GO HIGH-1:AVS 歷史與 exposure 同等待遇 —— merge 用 incoming
     // 整筆蓋掉同 id case 之前,現存每一份 finalized/superseded snapshot 都
     // 必須在 incoming 以同 id、同 canonical payload 存在(唯一合法變化:
@@ -13946,7 +14335,9 @@ function importClinicalCases(event) {
           const raw = imported[i] && typeof imported[i] === "object" ? imported[i] : {};
           const merged = { ...existing };
           for (const key of Object.keys(inc)) {
-            if (Object.prototype.hasOwnProperty.call(raw, key)) merged[key] = inc[key];
+            if (!Object.prototype.hasOwnProperty.call(raw, key)) continue;
+            const askedOnly = window.AcuTingClinicalStore && AcuTingClinicalStore.PATIENT_OBJECT_FIELDS.includes(key);
+            merged[key] = askedOnly ? AcuTingClinicalStore.keepAnswered(existing[key], inc[key]) : inc[key];
           }
           byId.set(inc.id, merged);
         });
@@ -14248,7 +14639,7 @@ function renderChannelsWorkspace() {
 
   launcher.innerHTML = `
     <div>
-      <div class="channels-launcher-title">🌐 十四正經與奇經八脈速選 / Channels & Extraordinary Meridians</div>
+      <div class="channels-launcher-title">${modeText("🌐 十四正經與奇經八脈速選 / Channels & Extraordinary Meridians", "🌐 Channels & Extraordinary Meridians")}</div>
       <div class="meridian-pills-row">
         ${mainMeridians.map(m => `
           <button type="button" class="meridian-pill-btn ${activeChartMode === '' && activeChannelCode === m.code ? 'active' : ''}" data-ch-code="${m.code}">
@@ -14268,37 +14659,37 @@ function renderChannelsWorkspace() {
     <div>
       
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; flex-wrap: wrap; gap: 0.5rem;">
-    <div class="channels-launcher-title" style="margin-bottom: 0;">📊 eLotus 經典七大特定穴總表 / 7 Major Point Charts & Master Matrices</div>
+    <div class="channels-launcher-title" style="margin-bottom: 0;">${modeText("📊 eLotus 經典七大特定穴總表 / 7 Major Point Charts & Master Matrices", "📊 eLotus · 7 Major Point Charts & Master Matrices")}</div>
     <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
       <a href="https://www.mastertungacupuncture.org/acupuncture/traditional/points/list" target="_blank" rel="noreferrer" class="source-link-chip" style="font-size: 0.82rem; padding: 0.25rem 0.6rem; background: #1f5b3d; color: #ffffff; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem;">
-        🔗 eLotus 權威穴位總表 ↗
+        ${modeText("🔗 eLotus 權威穴位總表 ↗", "🔗 eLotus point directory ↗")}
       </a>
       <a href="https://www.mastertungacupuncture.org/acupuncture/traditional/system/pointcharts" target="_blank" rel="noreferrer" class="source-link-chip" style="font-size: 0.82rem; padding: 0.25rem 0.6rem; background: #2b704c; color: #ffffff; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem;">
-        📊 eLotus 經脈圖表總攬 ↗
+        ${modeText("📊 eLotus 經脈圖表總攬 ↗", "📊 eLotus channel charts ↗")}
       </a>
     </div>
   </div>
       <div class="charts-pills-row">
         <button type="button" class="chart-pill-btn ${activeChartMode === 'fiveshu' ? 'active' : ''}" data-chart-mode="fiveshu">
-          1. 五輸穴總表 (Five Shu Points)
+          ${modeText("1. 五輸穴總表 (Five Shu Points)", "1. Five Shu Points")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'yuanluoxi' ? 'active' : ''}" data-chart-mode="yuanluoxi">
-          2. 原絡郄俞募穴總表 (Yuan, Luo, Xi, Front Mu, Back Shu)
+          ${modeText("2. 原絡郄俞募穴總表 (Yuan, Luo, Xi, Front Mu, Back Shu)", "2. Yuan, Luo, Xi, Front Mu, Back Shu")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'lowerhe' ? 'active' : ''}" data-chart-mode="lowerhe">
-          3. 下合穴/母子補瀉/出入穴 (Lower He Sea, Mother, Child, Entry, Exit)
+          ${modeText("3. 下合穴/母子補瀉/出入穴 (Lower He Sea, Mother, Child, Entry, Exit)", "3. Lower He Sea, Mother, Child, Entry, Exit")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'confluent' ? 'active' : ''}" data-chart-mode="confluent">
-          4. 八脈交會穴與配穴 (Master & Coupled Points)
+          ${modeText("4. 八脈交會穴與配穴 (Master & Coupled Points)", "4. Master & Coupled Points")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'groupluo' ? 'active' : ''}" data-chart-mode="groupluo">
-          5. 組絡穴/經筋交會穴 (Group Luo & Muscle Meridian Meeting)
+          ${modeText("5. 組絡穴/經筋交會穴 (Group Luo & Muscle Meridian Meeting)", "5. Group Luo & Muscle Meridian Meeting")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'huicommand' ? 'active' : ''}" data-chart-mode="huicommand">
-          6. 八會穴與六總穴 (Hui Influential & Command Points)
+          ${modeText("6. 八會穴與六總穴 (Hui Influential & Command Points)", "6. Hui Influential & Command Points")}
         </button>
         <button type="button" class="chart-pill-btn ${activeChartMode === 'fourseaghost' ? 'active' : ''}" data-chart-mode="fourseaghost">
-          7. 四海穴與十三鬼穴 (Four Sea Points & 13 Ghost Points)
+          ${modeText("7. 四海穴與十三鬼穴 (Four Sea Points & 13 Ghost Points)", "7. Four Sea Points & 13 Ghost Points")}
         </button>
       </div>
     </div>
@@ -14469,7 +14860,7 @@ function renderChannelOverviewCard(ch) {
       <div>
         <span class="elotus-banner-brand">${en ? 'TCM Acupuncture · Channel & Vessel Overview' : 'TCM Acupuncture · 經脈與奇經總覽'}</span>
         <div class="elotus-banner-title">
-          <h1>${escapeHtml(ch.nameEn || ch.code)} <small>(${escapeHtml(ch.nameZh || '')})</small></h1>
+          <h1>${escapeHtml(ch.nameEn || ch.code)} ${en ? "" : `<small>(${escapeHtml(ch.nameZh || "")})</small>`}</h1>
         </div>
         <p class="elotus-banner-subtitle">
           ${escapeHtml((ch.aliases_en || []).join(', '))} · ${en ? 'Element' : '屬性 Element'}: ${escapeHtml(ch.element || 'Hand/Foot')} · ${en ? 'Clock' : '時辰 Clock'}: ${escapeHtml(ch.clock_time || '')}
@@ -14498,7 +14889,7 @@ function renderChannelOverviewCard(ch) {
       <div class="channel-points-grid">
         ${(ch.points_list || []).map(p => `
           <a class="channel-point-chip" href="#point/${p.code}" data-point-code="${p.code}">
-            <strong>${p.code}</strong> ${escapeHtml(en ? p.nameEn : p.nameZh)} <small>(${escapeHtml(en ? p.nameZh : p.nameEn)})</small>
+            <strong>${p.code}</strong> ${escapeHtml(en ? p.nameEn || p.code : p.nameZh)} ${en ? "" : `<small>(${escapeHtml(p.nameEn)})</small>`}
           </a>
         `).join('')}
       </div>
@@ -14564,7 +14955,7 @@ function renderChannelOverviewCard(ch) {
           
           <div style="margin-top: 0.85rem;">
             <div class="channel-point-search-bar" style="margin-bottom: 0.85rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <input type="text" id="channelPointSearchInput" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
+              <input type="text" id="channelPointSearchInput" aria-label="${en ? "Search points on this channel" : "搜尋本經穴位 Search points"}" class="form-control" placeholder="${en ? '🔍 Search points, actions, indications (e.g. Insomnia, Hypertension, Migraine...)' : '🔍 搜尋本經穴位、主治、功用（如：失眠、高血壓、偏頭痛...）'}" style="flex: 1; min-width: 260px; max-width: 450px; padding: 0.45rem 0.8rem; border: 1px solid #bce0d0; border-radius: 6px; font-size: 0.9rem;">
               <span id="channelPointSearchCount" style="font-size: 0.82rem; color: #5a7566; font-weight: 700;">${en ? `Showing all ${ch.points_curriculum.length} points` : `顯示全部 ${ch.points_curriculum.length} 穴`}</span>
             </div>
 
@@ -14573,7 +14964,7 @@ function renderChannelOverviewCard(ch) {
                 <div class="channel-point-card-item" style="background: #f9fbf9; border-left: 4px solid #1f5b3d; border-radius: 6px; padding: 0.85rem 1.1rem; border: 1px solid #e2ece7; border-left-width: 4px;">
                   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem;">
                     <a class="matrix-point-link" href="#point/${p.code}" data-point-code="${p.code}" style="font-size: 1.08rem; font-weight: 800; color: #1f5b3d; text-decoration: none;">
-                      ${p.code} ${escapeHtml(en ? p.nameEn : p.nameZh)} ${en ? `<small style="color: #666;">(${escapeHtml(p.nameZh)})</small>` : ''}
+                      ${p.code} ${escapeHtml(en ? p.nameEn : p.nameZh)} ${!en && p.nameEn ? `<small style="color: #666;">(${escapeHtml(p.nameEn)})</small>` : ""}
                     </a>
                     <div>
                       ${categoryBadgesHtml(p.category)}

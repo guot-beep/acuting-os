@@ -1,0 +1,296 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "pregnancy_en_20261223",
+  "batch": "course_10",
+  "branch": "claude/review-queue-g-20261223",
+  "base_main_sha": "17bb79b7",
+  "status": "REVIEW_ONLY",
+  "scope": "10 穴:中文卡有孕期警告、英文畫面沒有,課件有原文。SOL 尚未裁決。",
+  "created_at": "2026-12-23",
+  "items": [
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL31.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL31",
+      "field": "cautions_zh",
+      "value": [
+        "骶孔操作需專業定位",
+        "孕期或骨盆急性症狀需評估。",
+        "課件列為孕婦禁用。"
+      ],
+      "expect": [
+        "骶孔操作需專業定位",
+        "孕期或骨盆急性症狀需評估。"
+      ],
+      "reason": "課件寫孕婦禁用,卡上只寫需評估;原句保留,加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-31: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL31.cautions_en",
+      "op": "fill",
+      "record_id": "BL31",
+      "field": "cautions_en",
+      "value": [
+        "Needling the sacral foramina needs professional point location.",
+        "Pregnancy or acute pelvic symptoms need evaluation first.",
+        "Course text: contraindicated during pregnancy."
+      ],
+      "reason": "英文卡沒有注意事項,孕期警告看不到;逐行翻中文,再加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-31: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL32.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL32",
+      "field": "cautions_zh",
+      "value": [
+        "妊娠、骨盆腔急性發炎或不明出血需避免自行處理。",
+        "課件列為孕婦禁用。"
+      ],
+      "expect": [
+        "妊娠、骨盆腔急性發炎或不明出血需避免自行處理。"
+      ],
+      "reason": "課件寫孕婦禁用,卡上只寫需評估;原句保留,加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-32: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL32.cautions_en",
+      "op": "fill",
+      "record_id": "BL32",
+      "field": "cautions_en",
+      "value": [
+        "Do not self-treat in pregnancy, acute pelvic inflammation or unexplained bleeding.",
+        "Course text: contraindicated during pregnancy."
+      ],
+      "reason": "英文卡沒有注意事項,孕期警告看不到;逐行翻中文,再加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-32: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL33.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL33",
+      "field": "cautions_zh",
+      "value": [
+        "骶孔操作需專業定位",
+        "孕期或急性骨盆症狀需評估。",
+        "課件列為孕婦禁用。"
+      ],
+      "expect": [
+        "骶孔操作需專業定位",
+        "孕期或急性骨盆症狀需評估。"
+      ],
+      "reason": "課件寫孕婦禁用,卡上只寫需評估;原句保留,加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-33: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL33.cautions_en",
+      "op": "fill",
+      "record_id": "BL33",
+      "field": "cautions_en",
+      "value": [
+        "Needling the sacral foramina needs professional point location.",
+        "Pregnancy or acute pelvic symptoms need evaluation first.",
+        "Course text: contraindicated during pregnancy."
+      ],
+      "reason": "英文卡沒有注意事項,孕期警告看不到;逐行翻中文,再加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.5 UB-33: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL34.cautions_zh",
+      "op": "deepen",
+      "record_id": "BL34",
+      "field": "cautions_zh",
+      "value": [
+        "骶部感染、孕期、異常出血或急性疼痛需專業評估。",
+        "課件列為孕婦禁用。"
+      ],
+      "expect": [
+        "骶部感染、孕期、異常出血或急性疼痛需專業評估。"
+      ],
+      "reason": "課件寫孕婦禁用,卡上只寫需評估;原句保留,加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.6 UB-34: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.BL34.cautions_en",
+      "op": "fill",
+      "record_id": "BL34",
+      "field": "cautions_en",
+      "value": [
+        "Sacral infection, pregnancy, abnormal bleeding or acute pain needs professional evaluation.",
+        "Course text: contraindicated during pregnancy."
+      ],
+      "reason": "英文卡沒有注意事項,孕期警告看不到;逐行翻中文,再加課件這句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/7 URINARY BLADDER CHANNEL OF FOOT TAI YANG.pdf",
+          "locator": "p.6 UB-34: \"Contraindicated during pregnancy\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.CV7.cautions_en",
+      "op": "correct",
+      "record_id": "CV7",
+      "field": "cautions_en",
+      "value": [
+        "1 cun below navel; perpendicular 0.8-1.2 cun. Use caution in pregnancy."
+      ],
+      "expect": [
+        "1 cun below navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "中文寫孕婦慎用,英文沒有;英文原句保留,後面補一句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.325 Ren 7 \"Yin's Junction\" Yinjiao: \"USE CAUTIOUSLY IN PREGNANCY\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.CV9.cautions_en",
+      "op": "correct",
+      "record_id": "CV9",
+      "field": "cautions_en",
+      "value": [
+        "1 cun above navel; perpendicular 0.5-1.0 cun. Use caution in pregnancy.",
+        "Avoid the peritoneum."
+      ],
+      "expect": [
+        "1 cun above navel; perpendicular 0.5-1.0 cun."
+      ],
+      "reason": "中文寫孕婦慎用,英文沒有;英文原句保留,後面補一句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.327 Ren 9 \"Water Part\" Shuifen: \"USE CAUTIOUSLY IN PREGNANCY\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.CV10.cautions_en",
+      "op": "correct",
+      "record_id": "CV10",
+      "field": "cautions_en",
+      "value": [
+        "2 cun above navel; perpendicular 0.8-1.2 cun. Use caution in pregnancy."
+      ],
+      "expect": [
+        "2 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "中文寫孕婦慎用,英文沒有;英文原句保留,後面補一句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.328 Ren 10 \"Lower Cavity\" Xiawan: \"USE CAUTIOUSLY IN PREGNANCY\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.CV11.cautions_en",
+      "op": "correct",
+      "record_id": "CV11",
+      "field": "cautions_en",
+      "value": [
+        "3 cun above navel; perpendicular 0.8-1.2 cun. Use caution in pregnancy."
+      ],
+      "expect": [
+        "3 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "中文寫孕婦慎用,英文沒有;英文原句保留,後面補一句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.329 Ren 11 \"Establish Measure\" Jianli: \"USE CAUTIOUSLY IN PREGNANCY\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.CV13.cautions_en",
+      "op": "correct",
+      "record_id": "CV13",
+      "field": "cautions_en",
+      "value": [
+        "5 cun above navel; perpendicular 0.8-1.2 cun. Use caution in pregnancy."
+      ],
+      "expect": [
+        "5 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "中文寫孕婦慎用,英文沒有;英文原句保留,後面補一句",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.331 Ren 13 \"Upper Cavity\" Shangwan: \"USE CAUTIOUSLY IN PREGNANCY\""
+        }
+      ]
+    },
+    {
+      "item_id": "pregnancy_en_20261223.course_10.ST28.cautions_en",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "cautions_en",
+      "value": [
+        "3 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Contraindicated in pregnancy: the course text lists it for expelling a retained placenta or stillborn child, so it strongly disturbs the fetus.",
+        "Lower abdominal point: acute urinary retention needs medical care."
+      ],
+      "expect": [
+        "3 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "reason": "中文寫孕婦禁用,英文沒有;英文原句保留,後面補",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/3 STOMACH CHANNEL OF FOOT YANG MING.pdf",
+          "locator": "p.3 ST 28: \"Dispels stagnation (expel placenta or stillborn child)\""
+        }
+      ]
+    }
+  ]
+}

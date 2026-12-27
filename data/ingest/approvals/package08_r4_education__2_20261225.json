@@ -1,0 +1,38 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package08",
+  "batch": "r4_education_2",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-25",
+  "basis": {
+    "ting": "Ting 2026-12-25 原話:「改好後併入 main」。回答的問題:下背痛的夜間更痛、體重不明原因下降、使用注射藥物改成當天就醫;頭痛加一句「當天看不到醫生,請去急診」;檢查通過後三個主題併入 main",
+    "sol_and_clinical_safety": "沒有送審(Ting 2026-12-24「不審 直接過」)",
+    "architecture": "D41(Ting 2026-12-24「核准 D41」)"
+  },
+  "changed_from": "data/ingest/approvals/package08_r4_education__1_20261224.json",
+  "also_added": "頭痛的出處加 MedlinePlus 000424(新加那句的依據),不是 Ting 點名的項目",
+  "content_sha256": {
+    "edu.low_back_pain": "1b87249526addaee9556d28e6464477f35f2ab1fbcb3c367534e10a441be8cd8",
+    "edu.headache_migraine": "b31ee87fca53e4cc820f864d6cf5c34e21e4ae8db0df4b88dce1ae2886a16866"
+  },
+  "owner_waived_review": [
+    "edu.low_back_pain",
+    "edu.headache_migraine"
+  ],
+  "review_due_at": "2027-12-24(一年;Ting 沒有指定日期)",
+  "scope_limit": "只有這三個主題的中英文。其他衛教主題、其他語言、正式開放給病人、Mode B 都不在內",
+  "approvals": {
+    "edu.low_back_pain": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "not_reviewed",
+      "clinical_safety": "not_reviewed"
+    },
+    "edu.headache_migraine": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "not_reviewed",
+      "clinical_safety": "not_reviewed"
+    }
+  }
+}

@@ -421,6 +421,20 @@
    "validated_by": "scripts/validate-symptom-standard.js Y6",
    "rationale": "\"脹痛 points to 氣滯\" is clinical reasoning authored on the symptom card. \"氣滯證 presents with 脹痛\" is a textbook list authored on the pattern card. Different claims, different provenance, both needed.",
    "path_form": "nested: differentiation_zh[].points_to — verified parseable by scripts/validate-relation-registry.js on a temporary fixture 2026-08-06 (2 variants yielded 3 pattern ids, not objects). A consumer using record[field] naively would get the object array instead."
+  },
+  {
+   "id": "edge.patient_education_triggers",
+   "stored_on": "edu.*",
+   "field": "trigger_refs",
+   "target": "cond.* | sym.* | pattern.* | tdis.*",
+   "file": "data/patient_education/modules.json",
+   "edge_kind": "inferential",
+   "reverse": {
+    "derived_field": null,
+    "note": "反向一律衍生,不在病症卡手填衛教連結(契約 §1 第 4 點)"
+   },
+   "validated_by": "scripts/patient-education-contract.js landed(id 存在、未退役)",
+   "semantics": "possible_topic — 這次就診連到這個診斷時可以考慮給的主題,由醫師選;不是診斷,也不是等同(D41)"
   }
  ],
  "retired_hand_filled_fields": [

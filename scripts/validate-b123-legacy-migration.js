@@ -28,6 +28,14 @@ const gynExp = readJson("data/imports/official/gyn_existing_red_flags_export.jso
 const registry = readJson("data/pathology/red_flag_registry.json");
 const canonIds = new Set(readJson("data/pathology/condition_canon_shortlist.json").records.map((r) => r.id));
 
+/* B2 的唯一例外:Ting 核准改過的句子。只認這裡寫的新句,一字不差;其他照樣要等於凍結的匯出檔。
+ * 2026-12-23 踝扭傷 #1:Ottawa 踝準則是「四步走不了」或「骨頭壓痛」任一項就要照 X 光,原句寫成「且」會漏掉骨折。 */
+const APPROVED_REWORDS = {
+  "rf.ankle_sprain.legacy01": {
+    zh: "踝足外傷後，當下與就診時都無法自行走四步，或內外踝後緣／尖端有骨頭壓痛（Ottawa 踝準則陽性）→ 需 X 光排除骨折",
+    en: "After an ankle or foot injury, unable to take four steps unaided both right away and at the visit, or bony tenderness at the back edge or tip of either malleolus (positive Ottawa ankle rules) → X-ray to exclude fracture",
+  },
+};
 const defects = [];
 const b123 = registry.records.filter((r) => r.origin === "legacy_card_migration_batch123");
 const byId = new Map(registry.records.map((r) => [r.id, r]));
@@ -41,8 +49,9 @@ for (const card of exp.records) {
     const id = `rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`;
     const rec = byId.get(id);
     if (!rec) { defects.push(`B1 missing ${id}`); return; }
-    if (rec.trigger_zh !== zh) defects.push(`B2 zh mutated ${id}`);
-    if (rec.trigger_en !== card.red_flags_en[i]) defects.push(`B2 en mutated ${id}`);
+    const ok = APPROVED_REWORDS[id] || { zh, en: card.red_flags_en[i] };
+    if (rec.trigger_zh !== ok.zh) defects.push(`B2 zh mutated ${id}`);
+    if (rec.trigger_en !== ok.en) defects.push(`B2 en mutated ${id}`);
     if (rec.entity_id !== card.condition_id) defects.push(`B3 ownership ${id}`);
   });
   const count = b123.filter((r) => r.entity_id === card.condition_id).length;

@@ -28,6 +28,16 @@ export const SERVICE = "acuting-clinical-sqlite";   // adapter 認這個標記;D
 export const API = "/__clinical";
 export const CLIENT_HEADER = "x-acuting-client";
 export const AUTH_HEADER = "x-acuting-auth";
+/* 病例加了衛教四欄(D41)之後,載入時還沒有這些欄位的舊網頁一存檔就會把它們整組丟掉。
+ * 新版網頁會帶這個標頭;雲端已經有值時,沒帶的一律 409 —— 舊網頁對 409 的反應本來就是備份內容、請她重新載入。 */
+export const CASE_FIELDS_HEADER = "x-acuting-case-fields";
+const CASE_KEYS = new Set(["acuting-clinical-cases-v1", "acuting-clinical-v2-staging"]);
+const answered = (v) => Array.isArray(v) ? v.length > 0 : v && typeof v === "object" ? Object.values(v).some(answered) : !!v;
+export function hasEducationFields(text) {
+  let v; try { v = JSON.parse(text); } catch (_) { return false; }
+  const cases = Array.isArray(v) ? v : (v && Array.isArray(v.cases) ? v.cases : []);
+  return cases.some((c) => c && ["clinicalStates", "functionalStatus", "handoutPreference", "foodPreference"].some((f) => answered(c[f])));
+}
 export const MAX_BODY = 64 * 1024 * 1024;
 /* 正本鍵不准 DELETE:app 在 v1 世界從不刪主槽;一個失控的 client 迴圈或被劫持的 session 也不能一鍵清空整本簿子。
  * 要「清空」只能寫入 "[]"(留在 history 裡),不能刪列。 */
@@ -230,6 +240,10 @@ export function createClinicalHandler(deps) {
         if (len > MAX_BODY) return json(413, { error: "too_large" });
         const body = await request.text();
         if (body.length > MAX_BODY) return json(413, { error: "too_large" });
+        if (CASE_KEYS.has(key) && !request.headers.get(CASE_FIELDS_HEADER) && hasEducationFields(await core.get(key))) {
+          log(`PUT ${key} 409 (舊版網頁,不認得衛教欄位)`);
+          return conflict({ revision: await core.revision(), expected: ifMatch });
+        }
         const r = await core.put(key, body, ifMatch, auth.actor || null);
         if (!r.ok) { log(`PUT ${key} 409 (rev ${r.revision} ≠ ${r.expected})`); return conflict(r); }
         log(`PUT ${key} ${body.length} chars → rev ${r.revision} ${auth.actor || ""}`);

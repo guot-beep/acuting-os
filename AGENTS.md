@@ -11,6 +11,7 @@
 | `docs/*_CARD_TEMPLATE.md` | 各卡片的格式正本（herb / formula / acupoint / condition / pattern / comparison / symptom / tdis / pharm） | 做該卡片前 |
 | `skills/` | 各線工作流程（extra-point / condition-fill / dispatch） | 被派到該線時 |
 | `docs/KNOWLEDGE_PATCH_CONTRACT.md` | 研究包進正式庫的交件格式（`scripts/knowledge-ingest.js` 檢查與落庫） | 交研究包、整合研究包前 |
+| `docs/PATIENT_EDUCATION_CONTRACT.md` | **病人衛教介面契約(P08 / R4)**:模組格式、紅旗、臨床狀態、外部插圖資料最小化。REVIEW_ONLY | 做衛教內容、衛教畫面、外部 AI 插圖前 |
 
 模板與 skill 衝突時，**以模板為準**。
 

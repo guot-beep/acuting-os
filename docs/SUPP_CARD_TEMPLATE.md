@@ -72,7 +72,8 @@ supp 側),絕不合併。
 3. **interaction_flags 是審閱旗標不是斷言**:特別標抗凝血(warfarin 類)、
    免疫抑制、甲狀腺藥;CR-009 的 supp→drugclass 關係種子屬 staging,經審閱
    才能落到 `related_drugclass_review_flags`。
-4. **category** 必須是 supplement_category_vocabulary.json 八分類之一。
+4. **category** 必須是 supplement_category_vocabulary.json 十一分類之一
+   (2026-12-24 Ting「新增這三類」:`enzymes`、`hormones_precursors`、`homeopathic`)。
 5. 檔案位置:`data/supplements/supplements.json`(單檔起步,`records[]`);
    build-data 以既有 vocab 同模式掛 `supplementRecords` 入 bundle。
 6. D1/D6 照舊:id 一經發行永不改;退場用 `review_status: "deprecated"`。

@@ -38,6 +38,8 @@ Ting 定案。ChatGPT 原提 4 層,補上作用標的與產品層。
 
 ### §1.1 為什麼有 L2 作用標的
 
+**原子規則(Ting 2026-12-21 核准甲方案)**:名字裡不准用 and / & / 斜線串兩個標的;「抑制細胞壁合成」是機轉(寫 `mechanism_*`)、「利尿劑」是分類(L3)、「心血管」是系統(L1),都不是標的。拆分對照與舊 id 在 `data/ingest/drugtarget_atomization.json`,`validate-pharm-standard.js` 會擋複合標的。
+
 考題大量考「不同分類打同一個標的」與「同一個標的的不同藥效」。
 沒有這一層,袢利尿劑與 thiazide 的關係只能寫在散文裡,無法查詢。
 
@@ -116,7 +118,8 @@ PLR 新格式(`4 CONTRAINDICATIONS` / `5 WARNINGS AND PRECAUTIONS` /
 | 欄位 | 對應 SPL | 來源 |
 |---|---|---|
 | `mechanism_en` · `mechanism_zh` | CLINICAL PHARMACOLOGY | **課件**(PPT 教的正是這個) |
-| `drugtarget_id` | — | L2 |
+| `drugtarget_ids` | — | L2,**全部**標的,一個 id 只代表一個分子(2026-12-21 甲方案);沒有分子標的寫 `[]` + `target_note_en/zh` 說原因 |
+| `drugtarget_id` | — | L2,主要標的(舊欄位,保留);要讀標的一律用 `js/drug-target-query.js` 的 `targetIdsOf()` |
 | `site_of_action_en/zh` | CLINICAL PHARMACOLOGY | 課件 |
 | `physiologic_effect_en/zh` | CLINICAL PHARMACOLOGY | 課件 |
 | `onset_duration_en` | CLINICAL PHARMACOLOGY | 標籤（**現況：頂層 0/59 筆,實際已收進 `pharmacokinetics` 物件**） |
@@ -160,7 +163,7 @@ PLR 新格式(`4 CONTRAINDICATIONS` / `5 WARNINGS AND PRECAUTIONS` /
 |---|---|
 | `herb_drug_interactions_zh/en` | **每一條都要來源。** NCCIH / PubMed / 標籤 |
 | `herb_drug_interactions_graded` | 同上,分級結構化版本（8/59 筆在用） |
-| `integrative_clinical_flags` | **受控詞彙,以 `scripts/validate-pharm-standard.js` 的 `INTEGRATIVE_CLINICAL_FLAGS` 為準**（36/59 筆在用）:<br>`bleeding_risk` · `bradycardia` · `tachycardia` · `orthostatic_hypotension` · `sedation_dizziness` · `photosensitivity` · `immunosuppression` · `infection_risk` · `bone_health` · `glucose_effects` · `masking_hypoglycemia` · `electrolyte_hyperkalemia` · `electrolyte_hypokalemia` · `procedural_safety` · `cough_side_effect` · `angioedema_risk`（16 個） |
+| `integrative_clinical_flags` | **受控詞彙,以 `scripts/validate-pharm-standard.js` 的 `INTEGRATIVE_CLINICAL_FLAGS` 為準**（36/59 筆在用）:<br>`bleeding_risk` · `bradycardia` · `tachycardia` · `orthostatic_hypotension` · `sedation_dizziness` · `photosensitivity` · `immunosuppression` · `infection_risk` · `bone_health` · `glucose_effects` · `masking_hypoglycemia` · `electrolyte_hyperkalemia` · `electrolyte_hypokalemia` · `electrolyte_hyponatremia` · `hypokalemia_increases_toxicity`(藥物本身不造成低血鉀,但低血鉀會增加它的毒性;不可跟 `electrolyte_hypokalemia` 混用) · `procedural_safety` · `cough_side_effect` · `angioedema_risk`（18 個） |
 | `acupuncture_note_zh` | 針灸診察與取穴的安全提示（20/59 筆在用） |
 | `related_herb_ids` | 連 `herb.*` |
 | `related_formula_ids` | 連 `formula.*` |

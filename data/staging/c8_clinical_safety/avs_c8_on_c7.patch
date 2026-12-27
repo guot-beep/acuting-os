@@ -1,0 +1,210 @@
+diff --git a/js/avs.js b/js/avs.js
+index 40d96f6..52b2041 100644
+--- a/js/avs.js
++++ b/js/avs.js
+@@ -55,40 +55,117 @@
+     { token: "safety.diabetes", res: [/diabet/i, /糖尿病/] }
+   ];
+
+-  /* 否定句(2026-12-23):只有「否定詞緊貼在用語前面」才算沒有 —— 「無糖尿病」「not pregnant」「denies warfarin use」。
+-   * 其他一律當作有:不確定(「無法排除懷孕」「not pregnant?」)、沒做檢查(「no pregnancy test」)、
+-   * 只是今天沒吃(「no aspirin today」)、停藥(「warfarin stopped 2024」,停多久才算沒有是臨床判斷)。
+-   * 多給一條提醒醫師可以勾掉;少給一條沒有人會發現。 */
+-  const NEG_BEFORE = /(?:^|[^a-z])(?:no|not|non|denies|denied|without|never)[\s-]+(?:(?:any|a|an|known|current|currently|history|of|on|taking|using|use|been|had|have|the)[\s-]+)*$|(?:無|无|沒有|没有|否認|否认|並無|并无|未服用|未使用|未)(?:任何|目前|已知|使用|服用|接受|有|正在|過|过|病史|史)*$/i;
+-  const NEG_UNDONE = /[?？]|不確定|不确定|待確認|待确认|today|yesterday|since|until|last\s|recent|yet|今天|今日|昨|上週|上周|最近|暫時|暂时|^\s*(?:test|screen|lab|check)|^[^,，。]{0,4}(?:檢查|检查|檢驗|检验|測試|测试|驗孕)|\b(?:but|except|unless)\b|但|除/i;
+-  const ALLERGY = /(?:aller\w*|過敏|过敏)/i;
+-  function matchState(clause, m) {
+-    const before = clause.slice(0, m.index), after = clause.slice(m.index + m[0].length).replace(/^[a-z]+/i, "");
+-    if (NEG_BEFORE.test(before) && !NEG_UNDONE.test(after)) return "absent";
+-    // 對某個藥過敏 = 不會在吃它;同一句裡還有「正在吃」就不算
+-    if (/^\s*(?:aller|過敏|过敏)/i.test(after) || /(?:allergic to|allergy to|對|对)\s*$/i.test(before) && ALLERGY.test(clause)) return "allergy";
+-    return "present";
++  /* 自由文字的判讀(C8)。每次提到一個安全項目,判成下列一種狀態:
++   *   present / suspected / unknown / not_assessed / historical / resolved / other_person → 照樣提醒
++   *   absent / allergy / unrelated → 不提醒
++   * **整句都看得懂才准說 absent 或 allergy。** 看不懂的否定、雙重否定、旁邊還有別的話,一律當 unknown、照樣提醒。
++   * 反過來列「哪些字代表其實不算否定」補不完(C7 版漏了「沒有否認懷孕」「not taking warfarin as prescribed」)。
++   * 這是文字判讀,不是臨床確認:confirmed 固定 false,契約 §4 第 6 點,不准拿去寫臨床狀態帳。 */
++  const SILENT_STATES = new Set(["absent", "allergy", "unrelated"]);
++  const SUBJ = "(?:(?:patient|pt|she|he|they|currently|now|is|are|has|have|does|do|states?|reports?|病人|患者|目前|現在|现在|自述|表示)\\s*)*";
++  const NEG_EN = "(?:non[\\s-]*|(?:no|not|denies|denied|without|never)\\s+(?:(?:any|a|an|known|current|currently|history|hx|of|on|take|taking|using|use|been|had|have|the)\\s+)*)";
++  const NEG_ZH = "(?:並無|并无|無|无|沒有|没有|沒|没|否認|否认|未曾|未)(?:任何|已知|使用|服用|接受|有|過|过)*\\s*";
++  const NEG_FULL = new RegExp(`^\\s*${SUBJ}(?:${NEG_EN}|${NEG_ZH})$`, "i");
++  const NEG_START = new RegExp(`^\\s*${SUBJ}(?:${NEG_EN}|${NEG_ZH})`, "i");
++  const NEG_ANY = /(?:^|[^a-z])(?:no|not|non|deny|denies|denied|without|never|cannot|can't|isn't|doesn't)(?:[^a-z]|$)|[無无沒没未非]|否認|否认/i;
++  const TAIL_OK = /^(?:\s*(?:use|usage|therapy|treatment|medications?|meds|drugs?|agents?|disease|disorders?|tendency|tendencies|history|hx|mellitus|at this time|at present|currently|病史|史|病|症|使用|藥物|药物|藥|药|傾向|倾向))*\s*[.!]?\s*$/i;
++  const NEG_AFTER = /^(?:\s*(?:use|history|status|狀況|狀態|病史|史|使用))*\s*(?:[:：]\s*(?:no|none|negative|denied|denies|無|无|沒有|没有|否認|否认|陰性|阴性)|\(\s*[-−]\s*\))\s*[.!]?\s*$/i;
++  const NOT_ASSESSED = /\bnot\s+(?:yet\s+)?(?:been\s+)?(?:assessed|asked|screened|evaluated|tested|checked|documented|recorded|reviewed)\b|\bno\b.*\b(?:assessment|test(?:ing|s)?|screen(?:ing)?|information|info|data|records?|documentation|labs?)\b|未(?:做|經|经)?.{0,8}(?:評估|评估|詢問|询问|問|问|檢查|检查|檢驗|检验|測|测|記錄|记录|篩檢|筛检)|(?:無|无|沒有?|没有?).{0,8}(?:評估|评估|檢查|检查|檢驗|检验|資料|资料|紀錄|記錄|记录|問|问)/i;
++  const UNKNOWN = /\b(?:unknown|unclear|unsure|uncertain|undetermined|not sure|unable to confirm)\b|不詳|不详|不明|不清楚|不知道|不確定|不确定|未知|待確認|待确认|無法|无法/i;
++  const SUSPECTED = /[?？]|\b(?:possible|possibly|probable|suspect(?:ed|s)?|may be|might be|maybe|rule out|likely)\b|\br\/o\b|疑似|可能|懷疑|怀疑|排除/i;
++  const OTHER_PERSON = /\b(?:mother|father|sister|brother|son|daughter|husband|wife|partner|spouse|family|fhx|aunt|uncle|grand(?:mother|father))\b|母親|母亲|父親|父亲|家族|姊|姐|妹|兄|弟|先生|太太|丈夫|配偶|兒子|女兒/i;
++  const HELD = /\b(?:held|on hold|holding|paused?)\b|暫停|暂停/i;
++  const NOT_STOPPED = /\b(?:not|never|without)\s+stop(?:ped|ping)?\b|(?:沒有?|没有?|未|不)\s*停/i;
++  const RESOLVED = /\b(?:stopped|discontinued|completed|finished|resolved|ended|quit|no longer|any\s?more)\b|\bd\/c\b|已停|停用|停藥|停药|停了|不再|結束|结束|完成|痊癒|痊愈|緩解|缓解/i;
++  const HISTORICAL = /\b(?:history of|hx of|previous(?:ly)?|prior|past|former(?:ly)?|used to)\b|\bh\/o\b|曾|過去|过去|以前|病史|懷孕史|妊娠史|產後|产后/i;
++  const ALLERGY_AFTER = /^\s*[:：(]?\s*(?:aller\w*|過敏|过敏)/i;
++  const REACTION_ONLY = /^(?:[\s():：.]|mild|moderate|severe|hives|rash|urticaria|anaphylaxis|swelling|to it|蕁麻疹|荨麻疹|起疹|皮疹|紅疹|休克)*$/i;
++
++  function matchState(clauses, i, m, token) {
++    const clause = clauses[i], before = clause.slice(0, m.index), word = m[0];
++    const after = clause.slice(m.index + word.length).replace(/^(?:[a-z]+|血?[劑剂藥药]物?)/i, "");
++    const isNamed = (s) => SAFETY_ALIASES.some((a) => a.res.some((re) => re.test(s)));
++    const others = clauses.filter((c, j) => j !== i && c.trim() && !isNamed(c));
++    const S = (state, reason) => ({ state, reason });
++    if (/^radiat/i.test(word) && /^radiat(?:ing|es)\b/i.test(clause.slice(m.index))) return S("unrelated", "pain_radiation");
++    if (word === "電療" || (/^radiat/i.test(word) && /pain|ache|numb|tingl|痛|麻/i.test(clause))) return S("unknown", "ambiguous_term");
++    if (/^妊娠$/.test(word) && /^(?:期)?(?:糖尿病|高血壓|高血压)/.test(after) || /^pregnan/i.test(word) && /^[\s-]*induced/i.test(after)) return S("unknown", "compound_term");
++    if (NOT_ASSESSED.test(clause)) return S("not_assessed", "not_assessed");
++    if (UNKNOWN.test(clause)) return S("unknown", "stated_unknown");
++    if (SUSPECTED.test(clause)) return S("suspected", "stated_uncertain");
++    if (OTHER_PERSON.test(clause)) return S("other_person", "about_someone_else");
++    const al = after.match(ALLERGY_AFTER), alBefore = /\b(?:allergic|allergy|allergies)\s+to\s+$/i.test(before) || /[對对]\s*$/.test(before) && /過敏|过敏/.test(after);
++    if (al || alBefore) {
++      if (NEG_ANY.test(before)) return S("unknown", "allergy_negated");   // 「沒有 aspirin 過敏」沒說有沒有在吃
++      const rest = al ? after.slice(al[0].length) : after.replace(/過敏|过敏/, "");
++      return REACTION_ONLY.test(rest) && others.every((c) => REACTION_ONLY.test(c)) ? S("allergy", "allergy_only") : S("unknown", "allergy_with_other_text");
++    }
++    if (NOT_STOPPED.test(clause)) return S("present", "not_stopped");
++    if (HELD.test(clause)) return S("unknown", "temporarily_held");
++    if (RESOLVED.test(clause)) return S("resolved", "stated_resolved");
++    if ((NEG_FULL.test(before) && TAIL_OK.test(after)) || (new RegExp(`^\\s*${SUBJ}$`, "i").test(before) && NEG_AFTER.test(after))) {
++      // 「no bleeding」只說現在沒流血,不是沒有出血傾向;「無懷孕史」「no known pregnancy」不是現在沒懷孕
++      if (token === "safety.bleeding_tendency" && !/tendenc|disorder|history|hx|傾向|倾向|易出血|史/i.test(clause)) return S("unknown", "negation_about_something_else");
++      if (token === "safety.pregnancy" && /history|hx|known|史|已知/i.test(clause)) return S("unknown", "negation_about_something_else");
++      return others.length ? S("unknown", "negation_with_other_text") : S("absent", "stated_absent");
++    }
++    if (NEG_ANY.test(before)) return S("unknown", "negation_not_understood");
++    if (HISTORICAL.test(clause) && !/(?:\b(?:currently|still|now|since)\b|目前|正在|仍|至今)/i.test(clause)) return S("historical", "stated_past");
++    if (!before.trim() && clauses.slice(0, i).some((c) => NEG_START.test(c))) return S("unknown", "negation_scope_unclear");   // 「無高血壓、糖尿病」
++    return S("present", "stated");
+   }
+-  /** 每一條自由文字怎麼判的;給醫師端與測試看,判定本身在 normalizeSafetyFlags。 */
++
++  /* 表單提示字教過的舊寫法 → 標準 token。只收提示字裡真的出現過的兩個,不憑空加。 */
++  const TOKEN_ALIASES = { "safety.anticoagulant_use": ["safety.anticoagulant", "present"], "safety.possible_pregnancy": ["safety.pregnancy", "suspected"] };
++  /* 契約 §4 收下、但還沒有建議規則的 token。認得它們,才不會被文字比對誤接到別的項目(active_heavy_bleeding ≠ bleeding_tendency)。 */
++  const CONTRACT_TOKENS = ["safety.active_heavy_bleeding", "safety.post_exertional_malaise", "safety.hormone_sensitive_malignancy", "safety.potassium_restriction_ordered"];
++
++  /** 每一條輸入怎麼判的,給醫師端與測試看。**每條輸入至少回一列**:對不上任何項目的是 token:null / reason:"no_engine_rule",不准默默消失。 */
+   function explainSafetyFlags(rawFlags) {
+     const rows = [];
++    const add = (raw, token, state, reason) => rows.push({ raw, token, state, reason, confirmed: false });
++    const readText = (raw, text, forbidSilent) => {
++      const clauses = text.split(/[,，;；。、\n]|\band\b/i);
++      let n = 0;
++      clauses.forEach((clause, i) => {
++        for (const alias of SAFETY_ALIASES) for (const re of alias.res) for (const m of clause.matchAll(new RegExp(re.source, "gi"))) {
++          let r = matchState(clauses, i, m, alias.token);
++          if (forbidSilent && SILENT_STATES.has(r.state)) r = { state: "unknown", reason: "unrecognized_token" };
++          add(raw, alias.token, r.state, r.reason); n++;
++        }
++      });
++      return n;
++    };
+     for (const raw of rawFlags || []) {
+       const s = String(raw || "").trim();
+       if (!s) continue;
+-      const isToken = /^safety\./i.test(s);
+-      if (isToken) rows.push({ raw: s, token: s.toLowerCase(), state: "present" });
+-      // safety.anticoagulant_use(表單提示字教人填的寫法)也要對得上 safety.anticoagulant
+-      const text = isToken ? s.slice(7).replace(/_/g, " ") : s;
+-      for (const clause of text.split(/[,，;；。、\n]|\band\b/i)) {
+-        for (const alias of SAFETY_ALIASES) for (const re of alias.res) {
+-          for (const m of clause.matchAll(new RegExp(re.source, "gi"))) rows.push({ raw: s, token: alias.token, state: matchState(clause, m) });
+-        }
++      const parts = /^safety\./i.test(s) ? s.split(/[\s,，、]+(?=safety\.)/i) : [s];
++      for (const p of parts) {
++        const t = p.trim().replace(/[,，、]+$/, "").toLowerCase();
++        if (!/^safety\./.test(t)) {
++          // 選單的「審核提示」id(pregnancy_review):提醒去查,不是說病人有
++          const prompt = /^[a-z_]+_(?:review|caution)$/.test(t), before = rows.length;
++          if (!readText(s, prompt ? t.replace(/_/g, " ") : p, false)) add(s, null, "unknown", "no_engine_rule");
++          else if (prompt) for (const r of rows.slice(before)) { r.state = "unknown"; r.reason = "review_prompt"; }
++        } else if (SAFETY_ALIASES.some((a) => a.token === t) || CONTRACT_TOKENS.includes(t)) add(s, t, "present", "canonical_token");
++        else if (Object.prototype.hasOwnProperty.call(TOKEN_ALIASES, t)) add(s, TOKEN_ALIASES[t][0], TOKEN_ALIASES[t][1], "legacy_token");
++        else { add(s, t, "unknown", "unrecognized_token"); readText(s, t.slice(7).replace(/_/g, " "), true); }   // 自創或退役 token:永遠不能解除提醒
+       }
+     }
+     return rows;
+   }
+   function normalizeSafetyFlags(rawFlags) {
+-    return new Set(explainSafetyFlags(rawFlags).filter((r) => r.state === "present").map((r) => r.token));
++    return new Set(explainSafetyFlags(rawFlags).filter((r) => r.token && !SILENT_STATES.has(r.state)).map((r) => r.token));
++  }
++  /* 契約 §4 第 3 點:懷孕、大量出血的「沒有」只在當次就診有效。病例層的旗標沒有日期,所以病例層寫的「not pregnant」
++   * 不能一直算數;這次就診(note)也寫了沒有,才算沒有。 */
++  const PER_VISIT_TOKENS = new Set(["safety.pregnancy", "safety.active_heavy_bleeding"]);
++  function contextSafety(kase, note) {
++    const visit = explainSafetyFlags(note.safetyFlagLinks), base = explainSafetyFlags(kase.safetyFlags);
++    const absentNow = new Set(visit.filter((r) => r.state === "absent").map((r) => r.token));
++    const tokens = normalizeSafetyFlags([...(kase.safetyFlags || []), ...(note.safetyFlagLinks || [])]);
++    for (const r of base) if (r.state === "absent" && PER_VISIT_TOKENS.has(r.token) && !absentNow.has(r.token)) tokens.add(r.token);
++    return tokens;
+   }
+
+   /* ---- 療法來源解析(§7)------------------------------------------------
+@@ -183,7 +260,7 @@
+       conditions: new Set([...(kase.westernConditions || []), ...(kase.easternDiseases || []), ...(note.westernConditionLinks || []), ...(note.easternDiseaseLinks || [])]),
+       modalityIds: resolved.modalityIds,
+       modalitySource: resolved.source,
+-      safety: normalizeSafetyFlags([...(kase.safetyFlags || []), ...(note.safetyFlagLinks || [])]),
++      safety: contextSafety(kase, note),
+       hasActiveHerbs: activeMeds.length > 0,
+       activeMeds
+     };
+@@ -504,7 +581,8 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+   const BANNED_ID_PREFIXES = ["pattern.", "cond.", "tdis.", "safety.", "modality.", "metric.", "avs."];
+   /* 2026-12-23:這些前綴是普通英文字,不能只比「herb.」(「press the point.」會誤擋)。
+    * 要後面緊接著 id 才算;剝掉 tag 之後兩句會黏在一起(「point.</p><p>Then」),那個變體再要求長得像 id。 */
+-  const BANNED_WORD_PREFIXES = ["herb", "formula", "pair", "point", "note", "case", "soap", "drug", "drugclass", "sym", "exam", "rf", "med", "handoff", "edu"];
++  const BANNED_WORD_PREFIXES = ["herb", "formula", "pair", "point", "note", "case", "soap", "drug", "drugclass", "sym", "exam", "rf", "med", "handoff", "edu",
++    "ear", "tung", "drugtarget", "supp", "functional", "exposure", "expevt", "adverse_event", "western_condition", "eastern_disease"];
+   const WORD_ID = new RegExp(`(?:^|[^a-z0-9_])(${BANNED_WORD_PREFIXES.join("|")})\\.([a-z0-9][a-z0-9_]*)`, "g");
+
+   function canonicalizeForScan(text) {
+@@ -525,7 +603,22 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+         .replace(/&amp;/gi, "&");
+       if (t === prev) break;   // 真定點:再解也不變
+     }
+-    return t.toLowerCase();
++    // 看起來一樣、位元不一樣的寫法先收斂:全形字、零寬字元、軟連字號、各種橫線、&period;
++    return t.replace(/&period;/gi, ".").replace(/&shy;/gi, "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/[\u2010-\u2015\u2212]/g, "-").toLowerCase();
++  }
++
++  /* 代號比對。3 個字以內的代號(LI、HT)要獨立成詞,而且不看 tag 名稱:原本 <li>、<html> 會讓每一份文件都被擋下。
++   * 長代號另外比一次「拿掉空白與橫線」的寫法(FAKE-0001 = FAKE 0001)。 */
++  function hasPatientCode(variant, patientCode) {
++    const code = canonicalizeForScan(patientCode || "").trim();
++    if (!code) return false;
++    if (code.length <= 3) {
++      const re = new RegExp("(?:^|[^a-z0-9])" + code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:[^a-z0-9]|$)");
++      return re.test(variant.replace(/<\/?[a-z][a-z0-9]*/g, "<"));
++    }
++    if (variant.includes(code)) return true;
++    const squash = (s) => s.replace(/[\s_-]+/g, "");
++    return /\d/.test(code) && squash(code).length >= 5 && squash(variant).includes(squash(code));
+   }
+
+   function findBannedTokens(text, patientCode) {
+@@ -535,16 +628,18 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
+     for (const variant of [canon, visible]) {
+       for (const p of BANNED_ID_PREFIXES) if (variant.includes(p)) hits.add(p);
+       for (const m of variant.matchAll(WORD_ID)) if (variant === canon || /_|^[a-z]{1,3}\d/.test(m[2])) hits.add(m[1] + ".");
++      if (/(?:^|[^a-z0-9_])ex\.[a-z]{1,3}\d/.test(variant)) hits.add("ex.");   // 經外奇穴 id;只比「ex.」會誤擋 ex.walking
+       if (/(^|[^a-z])icd[^a-z0-9]?\d*/.test(variant)) hits.add("icd");
+       if (/(^|[^a-z])cpt([^a-z0-9]|$)/.test(variant)) hits.add("cpt");
+-      const code = canonicalizeForScan(patientCode || "").trim();
+-      if (code && variant.includes(code)) hits.add(String(patientCode).trim());
++      if (variant.includes("[object object]")) hits.add("[object Object]");   // 結構寫壞的欄位印成字串
++      if (hasPatientCode(variant, patientCode)) hits.add(String(patientCode).trim());
+     }
+     return [...hits];
+   }
+
+   function checkPatientOutputSafety(html, kase) {
+-    return findBannedTokens(html, kase && kase.patientCode);
++    // 顯示代號(displayCode)是族群字母+姓名縮寫,跟 patientCode 一樣不能印給病人
++    return [...new Set([kase && kase.patientCode, kase && kase.displayCode].flatMap((code) => findBannedTokens(html, code)))];
+   }
+
+   /* ---- 歷史 append-only 比對器(Codex NO-GO HIGH-1 修復)------------------

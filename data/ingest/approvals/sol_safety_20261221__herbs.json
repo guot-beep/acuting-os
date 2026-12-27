@@ -1,0 +1,145 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "sol_safety_20261221",
+  "batch": "herbs",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-22",
+  "basis": {
+    "ting": "Ting 2026-12-22 原話:「核准甘草、丹參入庫」",
+    "sol_and_clinical_safety": "SOL 2026-12-21「SOL DECISION｜Clinical Safety Correction」裁決 B(甘草)、C(丹參孕期)、D(丹參功效、降壓、digoxin 三分法):內容由 SOL 裁定;原文「維持 REVIEW_ONLY,等待 Ting 核准後再正式入庫」,Ting 已核准。SOL 未另行覆核最終修正稿。",
+    "architecture": "沒有新欄位;safety_info 的中文禁忌/慎用併回記錄頂層,依 SOL 驗收要求 E3(修正實際 UI 讀取欄位)"
+  },
+  "removed_before_landing": "digoxin 毒性條目裡 Claude 自加的一句(應依症狀與臨床狀況判斷…)沒有來源、SOL 未裁,入庫前移除",
+  "source_pending": [
+    "《中國藥典》2020 原頁",
+    "三軍總醫院 C0084 頁(SOL 提供;自動讀取被網站拒絕,Claude 未讀到)"
+  ],
+  "approvals": {
+    "sol_safety_20261221.herbs.herb.gan_cao.cautions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.gan_cao.cautions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.gan_cao.cautions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.gan_cao.source_citations": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.safety_info": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.cautions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.cautions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.cautions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.actions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.modern_functions_detail_zh[8].analysis_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.safety_flags": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.import_artifacts": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_safety_20261221.herbs.herb.dan_shen.source_citations": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

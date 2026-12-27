@@ -255,7 +255,7 @@
       for (const [k, label] of CASE_BODY_FIELDS) { const t = flat(c[k]); if (t) out.push({ label, text: t, where, caseId: c.id }); }
       const notes = [...arr(c.soapNotes)];
       notes.forEach((n) => {
-        const visit = (n.visitNumber ? "第 " + n.visitNumber + " 診" : "SOAP") + " · " + (str(n.visitDate) ? str(n.visitDate).slice(5).replace("-", "/") : "日期未填");
+        const visit = (n.visitNumber ? "第 " + n.visitNumber + " 診" : "SOAP") + " · " + (str(n.visitDate) ? shortDate(n.visitDate) : "日期未填");
         for (const [k, label] of NOTE_BODY_FIELDS) { const t = flat(n[k]); if (t) out.push({ label, text: t, where: visit, caseId: c.id, noteId: n.id }); }
       });
     }
@@ -305,6 +305,13 @@
   function localIso(d) {
     const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
     return z.toISOString().slice(0, 10);
+  }
+
+  /** 今年的日期省略年份,不是今年就印完整日期 —— 過了元旦,去年的「12/29」看不出是哪一年(2026-12-24 修 bug)。 */
+  function shortDate(iso, sep, today) {
+    const s = str(iso);
+    if (!isVisitDate(s) || s.slice(0, 4) !== localIso(today || new Date()).slice(0, 4)) return s;
+    return s.slice(5).replace("-", sep || "/");
   }
 
   // 「未分類」= 還沒選主要疾病類別(❤️)。給 Ting 逐位補標籤時用:列出還剩誰。
@@ -509,7 +516,7 @@
     emptyCaseSections,
     CASE_CATEGORIES, MAX_SECONDARY_CATEGORIES, CASE_STAGES, CASE_HIGHLIGHTS, CARE_CONTEXTS, CLINIC_SITES,
     CASE_TIERS, ICPC2_CHAPTERS, ETHNICITY_LETTERS,
-    parseDisplayCode, normalizeDisplayCode, sexLetterOf, ageOf, sexAgeLabel, highlightOf, stageOf, categoryOf, secondaryOf,
+    shortDate, parseDisplayCode, normalizeDisplayCode, sexLetterOf, ageOf, sexAgeLabel, highlightOf, stageOf, categoryOf, secondaryOf,
     caseLabel, caseLabelText,
     groupCasesByPatient, searchPatients, patientPassesFilters, sortPatients, buildPatientList, suggestCategories,
     tokenize, daysBetween, isVisitDate, latestRecordedDate, isUntagged, planDisplayCodes, applyDisplayCodes,

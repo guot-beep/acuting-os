@@ -89,6 +89,7 @@ const APPROVED = new Set([
   // 4.7 safety
   "contraindications_zh", "contraindications_en", "cautions_zh", "cautions_en",
   "mistreatment_consequence_zh", "mistreatment_consequence_en",
+  "root_or_branch",
   // 4.8 relations + provenance.
   // related_conditions is NOT here: it is the derived reverse of
   // cond.related_patterns (D13). Hand-filling it lands as P8 by design.
