@@ -204,7 +204,8 @@ check("原 181 條", "rev2 沒過的,剛好是 rev2_contract.json 列的那幾�
 check("原 181 條", "正式頁面載入的檔案都沒有衛教契約、衛教畫面與 Mode B", () => {
   const list = [...read("index.html").matchAll(/<script[^>]+src="([^"?]+\.js)[^"]*"/g)].map((m) => m[1]).filter((f) => !/^https?:/.test(f));
   if (list.length < 40 || !list.includes("app.js") || !list.includes("js/avs.js")) return `只解析到 ${list.length} 個檔案,不能算通過`;
-  const hit = [["index.html", read("index.html")], ...list.map((f) => [f, read(f)])].filter(([, t]) => /patient-education-(contract|ui)|AcuTingPatientEducation|buildPosterDraftPrompt|buildIllustrationPrompt/.test(t)).map(([f]) => f);
+  const hit = [["index.html", read("index.html")], ...list.map((f) => [f, /^data\/generated\//.test(f) ? read(f).replace(/"validated_by":"[^"]*"/g, "") : read(f)])]   // 關聯登記的 validated_by 只是說明是哪支腳本在檢查,不是載入
+    .filter(([, t]) => /patient-education-(contract|ui)|AcuTingPatientEducation|buildPosterDraftPrompt|buildIllustrationPrompt/.test(t)).map(([f]) => f);
   return !hit.length || hit.join("、");
 });
 put(run, "scripts/test-avs-checkout.js", show(SHA.main, "scripts/test-avs-checkout.js")); put(run, "scripts/generate-avs.js", read("scripts/generate-avs.js"));

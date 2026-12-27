@@ -88,7 +88,7 @@
    "was": "js/ 底下任何一個檔案都不能提到衛教契約或 Mode B 的函式",
    "now": "正式頁面(index.html)實際載入的檔案,都不能提到衛教契約、衛教畫面或 Mode B 的函式",
    "sol_clause": "不是 SOL 裁定改的:D41 衛教架構由 Ting 2026-12-24 核准",
-   "reason_zh": "D41 的原型 js/patient-education-ui.js 進了 main,但 index.html 沒有載入;舊檢查掃整個 js/ 資料夾,把沒上線的原型也算進去。改成只看正式頁面真的載入的檔案,限制沒有放寬",
+   "reason_zh": "D41 的原型 js/patient-education-ui.js 進了 main,但 index.html 沒有載入;舊檢查掃整個 js/ 資料夾,把沒上線的原型也算進去。改成只看正式頁面真的載入的檔案,限制沒有放寬。2026-12-25:生成檔裡關聯登記的 validated_by(寫檢查腳本的檔名)不算載入",
    "replaced_by": [
     "原 181 條/正式頁面載入的檔案都沒有衛教契約、衛教畫面與 Mode B"
    ]

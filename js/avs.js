@@ -66,6 +66,12 @@
     // 「可保栓通」是另一個藥(複方)。不另外列,就會被當成保栓通,漏掉 aspirin
     { term: "可保栓通", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.clopidogrel", "drug.aspirin"], region: "TW", checked: true, source: "臺北市立聯合醫院仿單:可保栓通膜衣錠 CoPlavix,clopidogrel 75 mg + ASA 100 mg" },
     { term: "阿司匹林", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.aspirin"], region: "CN", checked: false, source: "Wikidata Q18216 zh-cn 標籤(zh-tw 是阿斯匹靈、zh-hk 是阿士匹靈);未找到官方來源" },
+    /* 縮寫(Ting 2026-12-25)。前後不能接英文字母(ASAP、NSAID 不算)。
+     * ASA 同形字:5-ASA 是 mesalamine;ASA II / class / PS 是麻醉分級。只排除寫明是那兩種的,單寫「ASA」一律提醒。 */
+    { term: "ASA", re: "(?<![a-z0-9])(?<!5\\s?[-\u2010-\u2015\u2212]\\s?)ASA(?![a-z])(?!\\s*[:：(]?\\s*(?:physical status|PS(?![a-z])|class(?:ification)?(?![a-z])|grade|score|I{2,3}(?![a-z])|分級|分级|麻醉))", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.aspirin"], region: "US/CA", checked: true, source: "MedlinePlus a682878 Aspirin 的 Other names 列 ASA;5-ASA 是 mesalamine(MedlinePlus a688021)" },
+    { term: "DOAC", re: "(?<![a-z])DOACs?(?![a-z])", kind: "class", classes: ["anticoagulant"], drugIds: [], region: "", checked: true, source: "PMID 42630602:direct oral anticoagulants (DOACs),含 dabigatran、rivaroxaban、apixaban、edoxaban" },
+    { term: "NOAC", re: "(?<![a-z])NOACs?(?![a-z])", kind: "class", classes: ["anticoagulant"], drugIds: [], region: "", checked: true, source: "PMID 40449604:non-vitamin K antagonist oral anticoagulants (NOACs)" },
+    { term: "LMWH", re: "(?<![a-z])LMWHs?(?![a-z])", kind: "class", classes: ["anticoagulant"], drugIds: [], region: "", checked: true, source: "PMID 42813213:enoxaparin, a low-molecular-weight heparin (LMWH)" },
     { term: "blood thinner", re: "blood[- ]?thinners?", kind: "umbrella", classes: BOTH, drugIds: [], region: "US", checked: true, source: "MedlinePlus Blood Thinners:包含 anticoagulants 與 antiplatelets" },
     { term: "薄血藥", re: "薄血(?:藥物?|丸)", kind: "umbrella", classes: BOTH, drugIds: [], region: "HK", checked: false, source: "口語;未找到官方定義" },
     { term: "抗凝血藥", re: "anti[- ]?coagul[a-z]*|抗凝(?:血)?(?:藥物?|劑)?", kind: "class", classes: ["anticoagulant"], drugIds: [], region: "", checked: true, source: "類別名稱" },
