@@ -26,13 +26,20 @@
   let node = "ACPL Appendix A", filter = "";
   let view = "overview", query = "", fromSchool = false, cee = null;
   const missed = new Set(), seen = new Set();
-  const lab = r => r.curriculum_refs?.find(ref => /^swcs2_lab#\d+$/.test(ref));
+  const stats = {answered:0, correct:0};
+  const lab = r => r.curriculum_refs?.find(ref => /^swcs2_lab#(?:[1-9]|[1-4]\d|50)$/.test(ref));
   const number = r => Number(lab(r).split("#")[1]);
   function init() {
-    cee = globalThis.AcuTingCee?.create({ K, api, english, text, esc, pair, exams:()=>exams, courses }) || null;
-    exams = (K.clinicalExams?.records || []).filter(r =>
-      r.review_status !== "deprecated" && r.status !== "retired" && lab(r)).sort((a,b) => number(a)-number(b));
+    const slots = new Set(), ids = new Set();
+    exams = (K.clinicalExams?.records || []).filter(r => {
+      const ref=lab(r);
+      if(!ref || !r.id || r.review_status==="deprecated" || r.status==="retired" || slots.has(ref) || ids.has(r.id))return false;
+      slots.add(ref); ids.add(r.id);
+      return true;
+    }).sort((a,b) => number(a)-number(b));
     pool = exams.filter(r => r.positive_finding_en && r.positive_finding_zh && r.name_en && r.name_zh);
+    cee = globalThis.AcuTingCee?.create({ K, api, english, text, esc, pair, exams:()=>exams, courses,
+      quizStats:()=>({...stats,ready:pool.length>=5}) }) || null;
   }
   function link(action, zh, en, hint = "") {
     const label = `<span>${pair(zh,en)}</span><small>${esc(hint)} <b aria-hidden="true">${action.startsWith("https:") ? "↗" : "→"}</b></small>`;
@@ -403,12 +410,13 @@
     }
     host.innerHTML = `<div class="study-lab">
       <div><p class="eyebrow">SWCS 2　/　LAB</p><h3>${pair("理學檢查","Physical examination")}</h3>
-      <p>${text("本頁已練","Practiced here")} ${seen.size} / ${pool.length}　·　${text("重整後清除","Resets on reload")}</p></div>
+      <p>${pair("本頁已練","Practiced here")} ${seen.size} / ${50}　·　${pair("重整後清除","Resets on reload")}</p></div>
       <div class="study-actions">
         ${ready && view !== "quiz" ? `<button data-go="start">${resume ? text("繼續自測","Resume") : text("自測 5 題","5 questions")}</button>` : ""}
         ${view === "browse" ? "" : `<button data-go="browse">${text("速查","Browse")} ${exams.length}</button>`}
         ${missed.size && !resume ? `<button data-go="retry">${text("重練錯題","Retry")} ${missed.size}</button>` : ""}
       </div></div>
+      ${view==="overview" && cee ? cee.tiers() : ""}
       ${view !== "overview" ? `<button data-go="overview">← ${text("學習總覽","Overview")}</button>` : ""}
       ${fromSchool ? `<button type="button" data-go="school">← ${text("入診考課件","Clinic Entry Exam")}</button>` : ""}
       <div class="study-view" tabindex="-1">${({overview,browse:directory,quiz,outline:boardStudy})[view]()}</div>`;
@@ -420,7 +428,14 @@
   }
   host.addEventListener("click", e => {
     const ceeButton = e.target.closest("[data-cee]");
-    if (ceeButton && cee && !ceeButton.disabled) return ceeRender(cee.click(ceeButton.dataset));
+    if (ceeButton && cee && !ceeButton.disabled) {
+      if (ceeButton.dataset.cee==="tier" && view!=="school") {
+        view="school"; fromSchool=false;
+        cee.click(ceeButton.dataset);
+        return render(true);
+      }
+      return ceeRender(cee.click(ceeButton.dataset));
+    }
     const schoolButton = e.target.closest("[data-school-domain],[data-school-group],[data-school-page],[data-school-card]");
     if (schoolButton && !schoolButton.disabled) return schoolAction(schoolButton);
     const b = e.target.closest("button");
@@ -443,7 +458,8 @@
       if (q.answer || !q.options.some(r => r.id === answer)) return;
       q.answer = answer;
       seen.add(q.row.id);
-      if (answer === q.row.id) { round.score++; missed.delete(q.row.id); }
+      stats.answered++;
+      if (answer === q.row.id) { stats.correct++; round.score++; missed.delete(q.row.id); }
       else { missed.add(q.row.id); cee?.progress.set("exam|"+q.row.id, "review"); } // 答錯的進「待複習」
     } else if (go === "next") round.index++;
     else if (go === "retry") start(true);

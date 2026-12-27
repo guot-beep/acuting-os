@@ -77,7 +77,7 @@
     const course = root.AcuTingStudyCourse;
     const app = () => root.ACUTING_APP_DATA || {};
     const progress = makeProgress((() => { try { return root.localStorage; } catch (_) { return null; } })());
-    const st = { page: "dash", branch: "", node: "", leaf: "", cover: false, shown: new Set(), table: "shu",
+    const st = { page: "dash", tier: "core", branch: "", node: "", leaf: "", cover: false, shown: new Set(), table: "shu",
       region: "", symptom: "", step: "", ddx: "", family: "", pattern: "", filter: { type: "", channel: "", region: "", due: false }, deck: null };
     let pointMap, itemList, itemMap;
 
@@ -320,12 +320,33 @@
     const none = (zh, en) => `<p class="cee-gap">${text(zh, en)}</p>`;
     /* 走到警訊這一步就是要看警訊,不再多按一次 */
     const openFlags = c => (ctx.api.redFlagsHtml?.(c) || "").replace(/^<details/, "<details open");
+    function tiers(active="") {
+      const exams=ctx.exams(), learned=exams.filter(e=>progress.state("exam|"+e.id)==="learned").length;
+      const {answered=0,correct=0}=ctx.quizStats?.() || {};
+      const tier=(id,title,stats)=>`<button type="button" data-cee="tier" data-val="${id}" ${active?`aria-pressed="${id===active}"`:""}>
+        <strong>${title}</strong>${stats}</button>`;
+      return `<div class="cee-tiers" role="group" aria-label="SWCS">
+        ${tier("core",pair("核心考試 — 50","Core Examination — 50"),`
+          <span>${pair("本機已學","Learned on device")} <b>${learned} / 50 · ${learned*2}%</b></span>
+          <progress max="50" value="${learned}" aria-label="${text("核心考試進度","Core examination progress")}"></progress>
+          <small>${pair("本次答對／作答","Session correct / answered")} ${correct} / ${answered}</small>`)}
+        ${tier("extension",pair("臨床延伸 — 10","Clinical Extension — 10"),`
+          <span>${pair("未開放","Not open")}</span>
+          <small>${pair("已學","Learned")} — / 10 · ${pair("測驗未開放","Quiz unavailable")}</small>`)}
+      </div>`;
+    }
     function swcs() {
       const exams = ctx.exams(), inRegion = id => exams.filter(e => EXAM_REGION[e.region] === id);
-      const head = `${back("dash", "入診考", "Clinic Entry Exam")}<h3>${pair("西醫臨床 1–3", "SWCS 1–3")}</h3>
+      const title = `<button type="button" class="cee-back" data-cee="page" data-val="dash">← ${pair("入診考","Clinic Entry Exam")}</button>
+        <h3>${pair("西醫臨床 1–3", "SWCS 1–3")}</h3>${tiers(st.tier)}`;
+      if(st.tier==="extension")return title+`<p class="cee-gap" role="status">${pair("臨床延伸尚待核准，暫不提供教材或測驗。進度與核心考試分開計算。","Clinical Extension is awaiting approval. Lessons and quizzes are unavailable. Progress is separate from Core Examination.")}</p>`;
+      const head = title+`
+        ${exams.length<50?`<p class="cee-gap" role="status">${pair("可用核心卡","Core cards available")} ${exams.length} / 50</p>`:""}
+        <div class="study-actions"><button type="button" data-go="browse">${pair("速查核心卡","Browse core cards")}</button>
+        ${ctx.quizStats?.().ready?`<button type="button" data-go="start">${pair("核心自測 5 題","Core quiz · 5 questions")}</button>`:""}</div>
         <div class="cee-regions" role="group" aria-label="${text("身體部位", "Body region")}">${SWCS.map(id => `<button type="button" data-cee="region" data-val="${id}" aria-pressed="${st.region === id}">${pair(...REGIONS[id])} · ${inRegion(id).length || text("缺口", "Gap")}</button>`).join("")}</div>`;
-      if (!st.region) return head + `<p>${text("先選部位，再照看診順序走：症狀、解剖、鑑別、檢查、判讀、警訊。", "Choose a region, then follow the visit order: symptom, anatomy, differential, exam, interpretation, red flags.")}</p>
-        ${none("理學檢查卡目前只有 SWCS 2 的 50 張。SWCS 1 技能與 SWCS 3 檢驗判讀還沒有卡片，先用 Board Prep。", "Exam cards cover SWCS 2 only (50). SWCS 1 skills and SWCS 3 lab interpretation have no cards yet. Use Board Prep.")}${ctx.courses()}`;
+      if (!st.region) return head + `<p>${pair("選擇部位，依序查看症狀、解剖、鑑別、檢查、判讀與警訊。","Choose a region to explore symptoms, anatomy, differential, exams, interpretation and red flags.")}</p>
+        <p class="cee-gap">${pair("核心考試採用西醫臨床二的理學檢查卡。西醫臨床一技能和三的檢驗判讀請見國考準備。","Core cards cover SWCS 2. See Board Prep for SWCS 1 skills and SWCS 3 lab interpretation.")}</p>${ctx.courses()}`;
       const all = inRegion(st.region);
       if (!all.length) return head + none("這個部位還沒有理學檢查卡。", "No physical exam cards for this region yet.");
       const allConds = uniq(all.flatMap(condsOf)), symptoms = uniq(allConds.flatMap(symsOf));
@@ -420,7 +441,13 @@
     const toggle = (key, val) => { st[key] = st[key] === val ? "" : val; };
     function click({ cee: action, val }) {
       const top = { top: true };
+      if (action==="tier") {
+        st.page="swcs";
+        st.tier=val==="extension"?"extension":"core";
+        return {focus:'[data-cee="tier"][aria-pressed="true"]'};
+      }
       if (action === "page") {
+        if(val==="swcs")st.tier="core";
         if (val === "channels") Object.assign(st, { page: "tree", branch: "channels", node: "", leaf: "" });
         else st.page = PAGES[val] ? val : "dash";
         st.shown.clear();
@@ -457,7 +484,7 @@
       st.filter[key] = key === "due" ? target.checked : target.value;
       return { focus: `[data-cee-filter="${key}"]` };
     }
-    return { view: () => `<section class="cee">${PAGES[st.page]()}</section>`, click, change, progress, items, state: st, reset: () => { st.page = "dash"; } };
+    return { tiers, view: () => `<section class="cee">${PAGES[st.page]()}</section>`, click, change, progress, items, state: st, reset: () => { st.page = "dash"; } };
   }
 
   root.AcuTingCee = { create, makeProgress, KEY, REGION_OF, EXAM_REGION, SWCS };
