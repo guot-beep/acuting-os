@@ -1,3 +1,11 @@
+## 2026-12-27 — 英文模式補譯治療內容說明與通行碼視窗,`**` 改印成粗體(Claude;Ting「修好並上線」)
+
+- **說明**:73 張病症卡「沒有人逐穴查證過療效來源」那段補 `evidence_note_en`(畫面上印得出來的 38 張);中文一字未動,中英數字逐張相同。英文模式有譯文時只印譯文。
+- **通行碼視窗**:輸入框、第一次設定框、錯誤訊息、左下徽章、病例頁橫條都有英文;切換語言時徽章與橫條跟著換。鎖定行為沒有改。
+- **星號**:病症卡 40 張印出 `**`,改印粗體(說明與西醫脈絡兩處)。`js/reader-text.js` 沒動:其他卡自己會轉粗體。
+- 沒做:另外 60 張的查證說明是逐張寫的研究摘要,英文模式仍印中文並標「Original text: Chinese」。
+- 重現:`node scripts/test-scope-source-render.js`(S9)、`node scripts/test-passphrase-prompt-dismiss.js`、`node scripts/validate-protocol-evidence-render.js --self-test`。
+
 ## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
 
 - **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。

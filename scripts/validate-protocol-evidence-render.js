@@ -74,7 +74,7 @@ function buildSandbox(contentMode) {
      PROTOCOL_STATUS_LABEL,於是每張卡都回傳空字串,而且看起來像「資料沒接上」。 */
   vm.runInContext(
     grabConst("PROTOCOL_STATUS_LABEL") + "\n" + grabConst("SAFETY_LISTS") + "\n"
-    + grabArrow("protocolEvidenceBlock")
+    + grabArrow("boldMarks") + "\n" + grabArrow("protocolEvidenceBlock")
     + "\nthis.__render = (card) => protocolEvidenceBlock(card);",
     ctx);
   return ctx;
@@ -109,7 +109,7 @@ function main() {
     }
     // 有穴位的卡,證據說明必須上畫面
     const pts = Array.isArray(r.acupoint_protocols) ? r.acupoint_protocols : [];
-    if (pts.length && ev.evidence_note_zh && !html.includes(ctx.esc(ev.evidence_note_zh).slice(0, 24))) {
+    if (pts.length && ev.evidence_note_zh && !html.replace(/<\/?strong>/g, "").includes(ctx.esc(ev.evidence_note_zh).replace(/\*\*/g, "").slice(0, 24))) {
       fail.push(`${r.id} 有 ${pts.length} 個穴位,但 evidence_note_zh 沒有出現在輸出裡`);
     }
     // 有 scope 衝突就必須顯示
@@ -159,6 +159,13 @@ function selfTest() {
       ok: () => /現有證據不支持/.test(render(ctx, { acupoint_protocol_evidence: { protocol_status: "not_supported", sources: [] } })) },
     { name: "evidence_note_zh 會上畫面",
       ok: () => /檢索詞/.test(render(ctx, { acupoint_protocol_evidence: { protocol_status: "no_source", evidence_note_zh: "檢索詞 X,未找到", sources: [] } })) },
+    { name: "**重點** 印成粗體,不印星號;標籤字元照樣跳脫",
+      ok: () => { const h = render(ctx, { acupoint_protocol_evidence: { protocol_status: "unassessed", evidence_note_zh: "甲**乙<i>**丙", sources: [] } });
+        return h.includes("甲<strong>乙&lt;i&gt;</strong>丙") && !h.includes("**"); } },
+    { name: "英文模式:有譯文就只印譯文,沒譯文就印中文並標明",
+      ok: () => { const en = buildSandbox("english"), ev = { protocol_status: "unassessed", evidence_note_zh: "中文說明", sources: [] };
+        const has = render(en, { acupoint_protocol_evidence: { ...ev, evidence_note_en: "English note" } }), none = render(en, { acupoint_protocol_evidence: ev });
+        return /English note/.test(has) && !/中文說明/.test(has) && /Original text: Chinese · 中文說明/.test(none); } },
     { name: "scope_conflict_note 會上畫面",
       ok: () => /衝突/.test(render(ctx, { acupoint_protocol_evidence: { protocol_status: "limited", sources: [],
           scope_conflict_note: { existing_says: "舊說法", source_says: "新來源" } } })) },
