@@ -123,8 +123,11 @@ function checkRenderGuard(knowledgeSrc) {
    * dosage_normalized(2026-08-15,SOL 任務四的整形結果)**同樣要擋**。
    * 它是同一批數字換個形狀 —— 食療與藥用分欄了,但那 80 張的落差還在,
    * 蘇合香也還在。形狀統一不等於內容查證過。
-   * 少擋這一個,前面整套耦合就等於開了後門。 */
-  const wired = [...src.matchAll(/record\.dosage(?!_g\b)/g)]
+   * 少擋這一個,前面整套耦合就等於開了後門。
+   *
+   * 2026-12-27:只放過西藥卡的 dosage_forms_and_routes_zh / _en(劑型與途徑,出自藥品標籤),撞名誤擋。
+   * 放的是完整欄位名;D1 另外要求中藥庫沒有這個欄位,免得有人拿它當後門。 */
+  const wired = [...src.matchAll(/record\.dosage(?!_g\b|_forms_and_routes_(?:zh|en)\b)/g)]
     .filter((m) => !/^record\.dosage_normalized_render_is_allowed/.test(m[0]));
   if (wired.length) {
     const which = [...new Set(wired.map((m) => m[0]))].join("、");
@@ -141,6 +144,8 @@ function checkRenderGuard(knowledgeSrc) {
 
 function checkShapes(recs) {
   const tally = {};
+  const smuggled = recs.filter((r) => Object.keys(r).some((k) => k.startsWith("dosage_forms_and_routes")));
+  if (smuggled.length) fail.push(`D1 中藥卡出現西藥專用欄位 dosage_forms_and_routes(${smuggled.map((r) => r.id).slice(0, 5).join("、")})—— 這個名字 D1 不擋,不能拿來放中藥劑量。`);
   for (const r of recs) { const s = shapeOf(r.dosage); tally[s] = (tally[s] || 0) + 1; }
 
   const known = new Set(["null", "object", "json-string", "plain-string"]);
@@ -369,6 +374,18 @@ function selfTest() {
         fail.length = 0; note.length = 0;
         checkRenderGuard('detailSection("常用劑量", "x", `${esc(record.dosage_normalized.medicinal[0].verbatim)}` + dose.standard_daily_g)');
         return fail.some((f) => f.startsWith("D1 未查證的劑量欄位被接上"));
+      },
+    },
+    {
+      name: "D1 西藥的 dosage_forms_and_routes_zh 不誤擋,但長得像的都照擋",
+      run: () => {
+        const hit = (k) => {
+          fail.length = 0; note.length = 0;
+          checkRenderGuard('detailSection("常用劑量", "x", `${esc(record.' + k + ')}` + dose.standard_daily_g)');
+          return fail.some((f) => f.startsWith("D1 未查證的劑量欄位被接上"));
+        };
+        return !hit("dosage_forms_and_routes_zh") && !hit("dosage_forms_and_routes_en")
+          && ["dosage_forms", "dosage_forms_and_routes_raw", "dosage_form", "dosage_zh", "dosage"].every(hit);
       },
     },
     {
