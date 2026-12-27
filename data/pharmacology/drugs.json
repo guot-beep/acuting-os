@@ -92,6 +92,10 @@
         ],
         "warnings_en": [
           "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#PRECAUTIONS",
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#ADVERSE_REACTIONS"
         ]
       },
       "review_status": "draft",
@@ -105,7 +109,13 @@
       ],
       "medlineplus_title": "Furosemide",
       "medlineplus_verified_on": "2026-08-09",
-      "medlineplus_scope": "ingredient_broad"
+      "medlineplus_scope": "ingredient_broad",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects",
+        "orthostatic_hypotension",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.hydrochlorothiazide",
@@ -170,6 +180,10 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.hydrochlorothiazide",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/31a3d1cb-0f52-4818-965d-7584374bb23e.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#PRECAUTIONS",
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#ADVERSE_REACTIONS"
         ]
       },
       "gap_note_zh": "課件在禁忌/黑框/交互作用/孕期四類為 0。禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入 —— 原 setid b7c9e05f… 的 SPL XML 端點回應 404,已換為同一藥廠 (REMEDYREPACK) 的現行標籤,見 dailymed_api_responses.json 的 supersedes_setid。該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -226,7 +240,13 @@
       "physiologic_effect_en": "Increased excretion of sodium and chloride in approximately equivalent amounts, with natriuresis sometimes accompanied by some loss of potassium and bicarbonate; after oral use diuresis begins within 2 hours, peaks at about 4 hours and lasts about 6 to 12 hours. The label states that the mechanism of the antihypertensive effect of thiazides is unknown and that hydrochlorothiazide does not usually affect normal blood pressure.",
       "physiologic_effect_zh": "使鈉與氯以大致相等的量排出,利鈉的同時可能伴隨部分鉀與碳酸氫根流失;口服後 2 小時內開始利尿,約 4 小時達高峰,持續約 6 至 12 小時。標籤載明 thiazide 類降血壓的作用機轉未明,且本藥通常不影響正常血壓。",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 31a3d1cb-0f52-4818-965d-7584374bb23e)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 31a3d1cb-0f52-4818-965d-7584374bb23e), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 31a3d1cb-0f52-4818-965d-7584374bb23e), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects",
+        "orthostatic_hypotension",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.spironolactone",
@@ -280,6 +300,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.spironolactone",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b119ed8a-289a-46c5-9778-6b07e4c061c4.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:b119ed8a-289a-46c5-9778-6b07e4c061c4#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "gap_note_zh": "本藥在 W5-diuretics 課件出現 0 次,考試層內容全部來自 Pharmacology Summary。適應症、禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入;該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -340,7 +363,12 @@
       "physiologic_effect_en": "Increased excretion of sodium and water while potassium is retained; acts as both a diuretic and an antihypertensive by competing with aldosterone for receptor sites",
       "physiologic_effect_zh": "增加鈉與水的排出,同時保留鉀;藉由與醛固酮競爭受體結合位,兼具利尿與降血壓作用",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid b119ed8a-289a-46c5-9778-6b07e4c061c4)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b119ed8a-289a-46c5-9778-6b07e4c061c4), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b119ed8a-289a-46c5-9778-6b07e4c061c4), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.acetazolamide",
@@ -411,6 +439,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.acetazolamide",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/268db224-d5db-457c-86bc-972c9fe07917.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:268db224-d5db-457c-86bc-972c9fe07917#PRECAUTIONS"
         ]
       },
       "adverse_effect_note_zh": "課件標明這些副作用見於慢性使用。",
@@ -450,7 +481,13 @@
       "physiologic_effect_en": "Renal loss of bicarbonate, which carries out sodium, water and potassium, alkalinizing the urine and promoting diuresis; in the eye, decreased aqueous humor secretion lowers intraocular pressure; in the central nervous system, inhibition appears to retard abnormal paroxysmal excessive neuronal discharge",
       "physiologic_effect_zh": "腎臟排出碳酸氫根,連帶帶走鈉、水與鉀,使尿液鹼化並促進利尿;在眼部則減少房水分泌而降低眼壓;在中樞神經系統則似可抑制神經元異常陣發性過度放電",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 268db224-d5db-457c-86bc-972c9fe07917)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 268db224-d5db-457c-86bc-972c9fe07917), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 268db224-d5db-457c-86bc-972c9fe07917), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "sedation_dizziness",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.mannitol",
@@ -2720,6 +2757,11 @@
         ],
         "rxnorm_rxcui": [
           "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/52175/properties.json (losartan, tty=IN, verified 2026-12-16) — Bound SPL: LOSARTAN POTASSIUM TABLET, FILM COATED [PREFERRED PHARMACEUTICALS INC.] — matches losartan (IN 52175)."
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#ADVERSE_REACTIONS",
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#DRUG_INTERACTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a695008.html",
@@ -2744,6 +2786,10 @@
         "血容積或鈉鹽耗竭患者發生低血壓",
         "腎功能受損",
         "高血鉀症"
+      ],
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "orthostatic_hypotension"
       ]
     },
     {
@@ -3314,6 +3360,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.digoxin",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/dbc0bc24-f250-47e8-8d10-6aef551823d7.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:dbc0bc24-f250-47e8-8d10-6aef551823d7#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -3341,7 +3390,11 @@
       "physiologic_effect_zh": "心肌與傳導系統的細胞內鈣離子可用量增加,收縮力上升、自律性提高、傳導速度減慢;另經由間接的副交感興奮影響竇房結與房室結。心輸出量增加,肺動脈壓、肺微血管楔壓與全身血管阻力下降。",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid dbc0bc24-f250-47e8-8d10-6aef551823d7)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid dbc0bc24-f250-47e8-8d10-6aef551823d7), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid dbc0bc24-f250-47e8-8d10-6aef551823d7), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "hypokalemia_increases_toxicity",
+        "bradycardia"
+      ]
     },
     {
       "id": "drug.albuterol",
@@ -3443,7 +3496,8 @@
       ],
       "integrative_clinical_flags": [
         "cough_side_effect",
-        "tachycardia"
+        "tachycardia",
+        "electrolyte_hypokalemia"
       ],
       "tcm_relation_note_zh": "Albuterol 為急救哮喘吸入劑（SABA）。中醫診治肺氣虛哮喘或痰熱平喘時，須詢問患者救急吸入劑使用頻率；頻繁使用代表氣喘未控制，不可逕行停用西藥吸入劑。",
       "board_priority": "high",
@@ -3500,6 +3554,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.albuterol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/583c6408-45cc-9121-e063-6294a90afcc4.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:583c6408-45cc-9121-e063-6294a90afcc4#PRECAUTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682145.html",
@@ -3617,7 +3674,7 @@
       ],
       "integrative_clinical_flags": [
         "sedation_dizziness",
-        "bradycardia"
+        "tachycardia"
       ],
       "tcm_relation_note_zh": "Atropine 具強烈「燥濕昂陽」之抗膽鹼作用（口乾、無汗、瞳孔散大、心跳加快）。針灸治療胃腸痙攣或心跳過緩時，若患者已接受阿托品，切勿將藥物所致之口乾舌紅目赤誤診為陰虛火旺或實熱證。",
       "board_priority": "high",
@@ -3674,6 +3731,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.atropine",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a116af5c-ba4c-408c-9a02-4bc33772aa8d.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:a116af5c-ba4c-408c-9a02-4bc33772aa8d#ADVERSE_REACTIONS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682487.html",
@@ -4663,23 +4723,31 @@
         "Aplastic anemia and agranulocytosis",
         "Toxic Epidermal Necrolysis (TEN) / SJS",
         "SIADH with severe hyponatremia",
-        "Hepatotoxicity"
+        "Hepatotoxicity",
+        "Fixed drug eruption (FDE) / generalized bullous fixed drug eruption (GBFDE)"
       ],
       "serious_adverse_effects_zh": [
         "再生不良性貧血與顆粒性白血球缺乏症",
         "毒性表皮壞死鬆解症 (TEN) / SJS",
         "SIADH 抗利尿激素分泌異常引致嚴重低血鈉",
-        "肝毒性"
+        "肝毒性",
+        "固定型藥疹（FDE）／全身大皰型固定型藥疹（GBFDE）"
       ],
       "boxed_warning_en": "1. Aplastic Anemia & Agranulocytosis: Risk 5-8 times higher than general population. Obtain baseline CBC. 2. Serious Dermatologic Reactions: SJS/TEN risk significantly heightened in patients carrying HLA-B*1502 allele (common in Asian ancestry). Test for HLA-B*1502 before initiating therapy.",
       "boxed_warning_zh": "1. 再生不良性貧血與顆粒性白血球缺乏症：風險高出一般人群 5-8 倍。須檢測基線全血球計數。2. 嚴重皮膚反應：攜帶 HLA-B*1502 基因型（亞洲血統常見）患者 SJS/TEN 風險顯著升高。開始治療前須進行 HLA-B*1502 基因檢測。",
       "warnings_en": [
         "HLA-B*1502 Screening: Strongly recommended in Asian ancestry patients prior to drug initiation.",
-        "CYP3A4 Auto-Induction: Induces its own metabolism, decreasing serum half-life over first 3-5 weeks of therapy."
+        "CYP3A4 Auto-Induction: Induces its own metabolism, decreasing serum half-life over first 3-5 weeks of therapy.",
+        "Serious skin reactions: Fixed drug eruption (FDE) may present as well-demarcated skin patches recurring at the same sites upon re-exposure. Repeated exposure may lead to generalized bullous fixed drug eruption (GBFDE), which can resemble SJS/TEN. Discontinue carbamazepine upon the first appearance of a rash unless it is clearly unrelated to the drug. If SJS/TEN, FDE, or GBFDE is suspected, do not restart carbamazepine; alternative therapy should be considered. Contact the prescribing clinician immediately to manage discontinuation, as abrupt withdrawal in patients with epilepsy may precipitate seizures or status epilepticus. Suspected SJS/TEN or GBFDE requires immediate emergency medical evaluation.",
+        "HLA-A*3101 (HLA-A*31:01): Moderately associated with carbamazepine-related hypersensitivity reactions, including SJS/TEN, maculopapular eruptions, and DRESS. Carefully weigh treatment benefits and risks before prescribing to patients known to carry this allele. A negative HLA test does not eliminate the risk of hypersensitivity reactions.",
+        "Risk of hyponatremia, often associated with SIADH. Older adults and patients taking diuretics are at increased risk."
       ],
       "warnings_zh": [
         "HLA-B*1502 基因篩檢：強烈建議亞洲血統患者於開始用藥前篩檢。",
-        "CYP3A4 自體誘導：會自體誘導自身的肝臟代謝，於用藥前 3-5 週內使半衰期逐漸縮短。"
+        "CYP3A4 自體誘導：會自體誘導自身的肝臟代謝，於用藥前 3-5 週內使半衰期逐漸縮短。",
+        "嚴重皮膚反應：固定型藥疹（FDE）可表現為再次接觸致敏藥物時，在相同部位反覆出現界線清楚的皮膚斑塊。反覆接觸本藥可能進展為全身大皰型固定型藥疹（GBFDE），其臨床表現可能類似 SJS/TEN。一旦出現皮疹即應停用 carbamazepine，除非已明確判定皮疹與本藥無關。若懷疑 SJS/TEN、FDE 或 GBFDE，不得重新使用本藥，並應考慮替代治療。應立即聯絡開藥醫師處理停藥事宜，因癲癇患者突然停藥可能誘發癲癇發作或癲癇重積狀態。若懷疑 SJS/TEN 或 GBFDE，應立即接受急診評估。",
+        "HLA-A*3101（HLA-A*31:01）：與 carbamazepine 相關過敏反應具有中度關聯，包括 SJS/TEN、斑丘疹及 DRESS。已知攜帶此等位基因的患者，用藥前須審慎權衡治療效益與風險。HLA 檢測陰性並不代表完全沒有發生過敏反應的風險。",
+        "低血鈉風險，常與抗利尿激素分泌不當症候群（SIADH）相關。高齡患者及使用利尿劑者風險較高。"
       ],
       "contraindications_en": [
         "Previous bone marrow depression",
@@ -4697,8 +4765,8 @@
       ],
       "pregnancy_lactation_en": "Pregnancy Category D. Causes major congenital malformations (neural tube defects / spina bifida).",
       "pregnancy_lactation_zh": "懷孕級別 D。造成重大先天性畸形（神經管缺陷 / 脊柱裂）。",
-      "renal_considerations_en": "Obtain baseline and periodic urinalysis and blood urea nitrogen (BUN). Monitor serum sodium as clinically indicated, particularly in older adults, patients taking diuretics, or those with symptoms suggestive of hyponatremia. Carbamazepine-associated hyponatremia may result from SIADH. Symptomatic hyponatremia requires prompt clinical assessment.",
-      "hepatic_considerations_en": "Obtain liver function tests before treatment and periodically thereafter, especially in patients with a history of liver disease. Discontinue carbamazepine when clinically indicated by new or worsening hepatic dysfunction, evidence of liver injury, or active liver disease. Discontinuation should be medically supervised because abrupt withdrawal may precipitate seizures.",
+      "renal_considerations_en": "Obtain baseline and periodic urinalysis and blood urea nitrogen (BUN). Monitor serum sodium as clinically indicated, particularly in older adults, patients taking diuretics, or those with symptoms suggestive of hyponatremia. Carbamazepine-associated hyponatremia may result from SIADH. Symptomatic hyponatremia requires prompt clinical assessment. Carefully assess treatment benefits and risks in patients with previous renal damage.",
+      "hepatic_considerations_en": "Obtain liver function tests before treatment and periodically thereafter, especially in patients with a history of liver disease. Discontinue carbamazepine when clinically indicated by new or worsening hepatic dysfunction, evidence of liver injury, or active liver disease. Discontinuation should be medically supervised because abrupt withdrawal may precipitate seizures. Carefully assess the benefits and risks before prescribing to patients with previous hepatic damage. Avoid use in patients with a history of hepatic porphyria.",
       "monitoring_requirements_en": "Obtain baseline CBC, platelet count, and liver function tests; monitor hematologic and hepatic abnormalities and serum sodium as indicated. Screen genetically at-risk patients for HLA-B*15:02 before treatment. Generally avoid carbamazepine in allele-positive patients unless benefits clearly outweigh risks. The usual therapeutic serum concentration is 4–12 mcg/mL.",
       "drug_interactions_graded": [
         {
@@ -4713,7 +4781,7 @@
       ],
       "integrative_clinical_flags": [
         "sedation_dizziness",
-        "electrolyte_hypokalemia"
+        "electrolyte_hyponatremia"
       ],
       "tcm_relation_note_zh": "Carbamazepine 為三叉神經痛（中醫面痛、頭風）首選西藥。具經典黑框警告「再生不良性貧血」與 HLA-B*1502 基因型史蒂芬斯-強森症候群（SJS）毒性。中醫診治三叉神經痛患者，須詢問基因篩檢與全血球複查狀況。",
       "board_priority": "high",
@@ -4756,14 +4824,19 @@
         ],
         "renal_considerations_en": [
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY",
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "hepatic_considerations_en": [
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PREGNANCY",
-          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS"
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#PRECAUTIONS",
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ],
         "physiologic_effect_en": [
           "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#MECHANISM_OF_ACTION"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:52cf3ba9-0a7c-4809-830e-af93d1532726#WARNINGS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682237.html",
@@ -4773,9 +4846,9 @@
       "medlineplus_scope": "ingredient_broad",
       "physiologic_effect_en": "In animal models carbamazepine reduces polysynaptic responses and blocks post-tetanic potentiation, depresses thalamic potential and bulbar and polysynaptic reflexes, and greatly reduces or abolishes pain induced by stimulation of the infraorbital nerve. The label states that the mechanism of action remains unknown.",
       "physiologic_effect_zh": "在動物模式中,carbamazepine 可減少多突觸反應並阻斷強直後增益,抑制視丘電位與延腦、多突觸反射,且能大幅減輕或消除刺激眶下神經所誘發的疼痛。標籤明載其作用機轉仍屬未知。",
-      "updated_at": "2026-08-11",
-      "hepatic_considerations_zh": "治療前及治療期間須定期檢查肝功能，尤其是具有肝病史的患者。若出現新發或惡化的肝功能異常、肝損傷證據或活動性肝病，應依臨床判斷停藥。停藥應由醫療專業人員監督，以免突然停藥誘發癲癇發作。",
-      "renal_considerations_zh": "治療前及治療期間定期進行尿液檢查與血中尿素氮（BUN）檢測。依臨床情況監測血鈉，尤其是高齡患者、使用利尿劑者或出現疑似低血鈉症狀者。卡馬西平引起的低血鈉可能與抗利尿激素分泌不當症候群（SIADH）有關。出現症狀性低血鈉時應立即進行臨床評估。",
+      "updated_at": "2026-12-24",
+      "hepatic_considerations_zh": "治療前及治療期間須定期檢查肝功能，尤其是具有肝病史的患者。若出現新發或惡化的肝功能異常、肝損傷證據或活動性肝病，應依臨床判斷停藥。停藥應由醫療專業人員監督，以免突然停藥誘發癲癇發作。曾有肝臟損傷者，處方前須審慎權衡治療效益與風險。有肝性紫質症病史者應避免使用本藥。",
+      "renal_considerations_zh": "治療前及治療期間定期進行尿液檢查與血中尿素氮（BUN）檢測。依臨床情況監測血鈉，尤其是高齡患者、使用利尿劑者或出現疑似低血鈉症狀者。卡馬西平引起的低血鈉可能與抗利尿激素分泌不當症候群（SIADH）有關。出現症狀性低血鈉時應立即進行臨床評估。曾有腎臟損傷者，須審慎權衡治療效益與風險。",
       "monitoring_requirements_zh": "治療前檢查全血球計數、血小板及肝功能；依臨床需要追蹤血液、肝功能及血鈉異常。具遺傳風險的患者須於用藥前篩檢 HLA-B*15:02；陽性患者通常應避免使用，除非預期益處明確大於風險。一般治療血中濃度為 4–12 mcg/mL。"
     },
     {
@@ -5595,6 +5668,10 @@
         ],
         "boxed_warning_en": [
           "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#BOXED_WARNING"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#DRUG_INTERACTIONS"
         ]
       },
       "review_status": "draft",
@@ -5614,7 +5691,10 @@
       "physiologic_effect_en": "Thyroid hormones act through control of DNA transcription and protein synthesis: T3 and T4 diffuse into the nucleus and bind thyroid receptor proteins, and the hormone-nuclear receptor complex activates gene transcription and synthesis of messenger RNA and cytoplasmic proteins. Physiological actions are produced predominantly by T3, approximately 80% of which is derived from T4 by deiodination in peripheral tissues. Oral levothyroxine is a synthetic T4 that exerts the same physiologic effect as endogenous T4, maintaining normal T4 levels where a deficiency is present.",
       "physiologic_effect_zh": "甲狀腺素透過調控 DNA 轉錄與蛋白質合成發揮作用:T3 與 T4 擴散進入細胞核並結合甲狀腺素受體蛋白,所形成的激素—核受體複合體再啟動基因轉錄與信使 RNA、細胞質蛋白的合成。生理作用主要由 T3 產生,其中約 80% 由 T4 在周邊組織去碘而來。口服 levothyroxine 為合成的 T4,作用與內生性 T4 相同,可在缺乏時維持正常的 T4 濃度。",
       "boxed_warning_zh": "黑框警語：包括左旋甲狀腺素在內的甲狀腺素不得用於治療肥胖或減重。在正常或超出正常範圍的劑量，尤其與擬交感神經胺合用時，可能產生嚴重或威脅生命的毒性效應。",
-      "boxed_warning_en": "BOXED WARNING: Thyroid hormones, including levothyroxine, should not be used for the treatment of obesity or weight loss. Doses within or above the normal range may produce serious or life-threatening toxic effects particularly when given with sympathomimetic amines."
+      "boxed_warning_en": "BOXED WARNING: Thyroid hormones, including levothyroxine, should not be used for the treatment of obesity or weight loss. Doses within or above the normal range may produce serious or life-threatening toxic effects particularly when given with sympathomimetic amines.",
+      "integrative_clinical_flags": [
+        "glucose_effects"
+      ]
     },
     {
       "id": "drug.prednisone",
@@ -5705,7 +5785,8 @@
         "immunosuppression",
         "infection_risk",
         "glucose_effects",
-        "bone_health"
+        "bone_health",
+        "electrolyte_hypokalemia"
       ],
       "field_sources": {
         "mechanism_en": [
@@ -5738,6 +5819,9 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:d6df3295-3118-49af-be05-b1fab0d4adaa#ADVERSE_REACTIONS"
         ]
       },
       "review_status": "draft",
@@ -6181,6 +6265,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.diltiazem",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/196fc367-330e-4d15-b1d6-084ad3f97ae7.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:196fc367-330e-4d15-b1d6-084ad3f97ae7#WARNINGS"
         ]
       },
       "review_status": "draft",
@@ -6200,7 +6287,10 @@
       "physiologic_effect_en": "Inhibition of calcium ion influx during membrane depolarization produces dilation of epicardial and subendocardial coronary arteries and inhibits coronary artery spasm; myocardial oxygen demand falls through reductions in heart rate and systemic blood pressure at submaximal and maximal exercise workloads",
       "physiologic_effect_zh": "抑制細胞膜去極化時的鈣離子內流,使心外膜與心內膜下的冠狀動脈擴張並抑制冠狀動脈痙攣;在次大與最大運動負荷下降低心率與全身血壓,因而減少心肌耗氧量",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 196fc367-330e-4d15-b1d6-084ad3f97ae7)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 196fc367-330e-4d15-b1d6-084ad3f97ae7), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 196fc367-330e-4d15-b1d6-084ad3f97ae7), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia"
+      ]
     },
     {
       "id": "drug.atenolol",
@@ -6308,6 +6398,10 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.atenolol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ca8dd77-cdac-41fe-a742-b1b32551203b.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#ADVERSE_REACTIONS",
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#WARNINGS"
         ]
       },
       "review_status": "draft",
@@ -6327,7 +6421,12 @@
       "physiologic_effect_en": "Beta1-selective adrenergic blockade without membrane stabilizing or intrinsic sympathomimetic (partial agonist) activity",
       "physiologic_effect_zh": "選擇性阻斷乙型第一型腎上腺素受體,不具膜穩定作用,也沒有內在擬交感(部分促效)活性",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 4ca8dd77-cdac-41fe-a742-b1b32551203b)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ca8dd77-cdac-41fe-a742-b1b32551203b), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 4ca8dd77-cdac-41fe-a742-b1b32551203b), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia",
+        "masking_hypoglycemia",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.carvedilol",
@@ -6441,6 +6540,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.carvedilol",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/32098c09-7580-4975-a3e1-31b619c04c69.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:32098c09-7580-4975-a3e1-31b619c04c69#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -6460,7 +6562,13 @@
       "physiologic_effect_en": "Combined nonselective beta-blockade and alpha1-blockade with no intrinsic sympathomimetic activity; in heart failure it significantly reduced systemic blood pressure, pulmonary artery pressure, right atrial pressure, systemic vascular resistance and heart rate, while stroke volume index increased",
       "physiologic_effect_zh": "同時具非選擇性乙型阻斷與甲型第一型阻斷作用,且無內在擬交感活性;用於心衰竭時可明顯降低全身血壓、肺動脈壓、右心房壓、全身血管阻力與心率,而每搏輸出量指數上升",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 32098c09-7580-4975-a3e1-31b619c04c69)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 32098c09-7580-4975-a3e1-31b619c04c69), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 32098c09-7580-4975-a3e1-31b619c04c69), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "bradycardia",
+        "masking_hypoglycemia",
+        "orthostatic_hypotension",
+        "glucose_effects"
+      ]
     },
     {
       "id": "drug.letrozole",
@@ -7825,7 +7933,8 @@
       "pregnancy_lactation_zh": "孕期:暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關;已發表流行病學研究顯示第一孕期暴露之重大先天缺陷風險與背景值無差異,惟部分研究顯示特定缺陷增加(尚無定論)。第三孕期暴露對新生兒有臨床注意事項。哺乳:已發表資料顯示人乳中舍曲林/代謝物濃度低(一項匯總分析約為母體血清濃度之 2%);研究中之嬰兒未見不良反應。",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "electrolyte_hyponatremia"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑或近期手術患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據,不自行設定門檻。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫,不宜以證型延誤處置。",
@@ -7860,6 +7969,9 @@
         ],
         "overdose_en": [
           "dailymed:52c88667-c67e-4d42-b319-afb354713b1e#OVERDOSAGE"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:52c88667-c67e-4d42-b319-afb354713b1e#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "overdose_en": "Sertraline overdose may cause delayed seizures, altered consciousness or coma, delayed cardiovascular toxicity including QRS/QTc prolongation, blood pressure abnormalities, and serotonin syndrome. Seek immediate medical or poison-center guidance. Activated charcoal may be considered by medical professionals in appropriate early presentations.",
@@ -8027,7 +8139,8 @@
       "pregnancy_lactation_zh": "有抗憂鬱藥物孕期暴露登錄系統可供通報。暴露於 SSRI(尤其產前一個月)與產後大出血風險增加不到 2 倍相關。現有已發表流行病學/上市後資料未確立與重大先天缺陷或流產風險增加之關聯。SSRI(含艾司西酞普蘭)孕期暴露有新生兒持續性肺動脈高壓 (PPHN) 及新生兒適應不良之風險。艾司西酞普蘭與消旋西酞普蘭之動物生殖試驗顯示,劑量高於人體治療劑量時對胚胎/胎兒及產後發育有不良影響(含胎兒結構異常)。未治療之憂鬱症本身即帶有母胎風險(孕期停用抗憂鬱藥物較易復發)。",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "electrolyte_hyponatremia"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫。",
@@ -8059,6 +8172,10 @@
         ],
         "drug_interactions_en": [
           "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#DRUG_INTERACTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:2db02476-325f-ee47-a7e5-b5aed56c364c#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_en": [
@@ -9753,6 +9870,12 @@
         ],
         "renal_considerations_en": [
           "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#USE_IN_SPECIFIC_POPULATIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#BOXED_WARNING",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#ADVERSE_REACTIONS",
+          "dailymed:5a8157d3-ba20-4abf-b0d4-6ad141b31d63#DRUG_INTERACTIONS"
         ]
       },
       "review_status": "draft",
@@ -9845,7 +9968,11 @@
       "hepatic_considerations_zh": "以低於一般的劑量起始並小心調整；監測呼吸抑制、鎮靜與低血壓。",
       "monitoring_requirements_zh": "整個治療期間均須監測呼吸抑制及過度鎮靜，尤其起始治療及增加劑量時。評估排便功能、低血壓、藥物誤用及鴉片類藥物使用障礙。應討論取得鴉片類過量逆轉藥物（如 naloxone、nalmefene）的方式，尤其對過量風險較高的患者。",
       "renal_considerations_zh": "腎功能不全時羥考酮與代謝物易蓄積；應自較低劑量起始並緩慢調整，同時嚴密監測鎮靜與呼吸狀態。",
-      "monitoring_note_en": "Monitor for respiratory depression and excessive sedation throughout treatment, especially after starting or increasing the dose (boxed warning). Also address constipation prevention and orthostatic hypotension."
+      "monitoring_note_en": "Monitor for respiratory depression and excessive sedation throughout treatment, especially after starting or increasing the dose (boxed warning). Also address constipation prevention and orthostatic hypotension.",
+      "integrative_clinical_flags": [
+        "sedation_dizziness",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.insulin_glargine",
@@ -9952,6 +10079,9 @@
         ],
         "drug_interactions_graded": [
           "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "review_status": "draft",
@@ -10021,6 +10151,10 @@
             "dailymed:d5e07a0c-7e14-4756-9152-9fea485d654a#DRUG_INTERACTIONS"
           ]
         }
+      ],
+      "integrative_clinical_flags": [
+        "electrolyte_hypokalemia",
+        "glucose_effects"
       ]
     },
     {
@@ -10145,6 +10279,10 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_graded": [
@@ -10199,7 +10337,11 @@
       ],
       "monitoring_requirements_en": "Monitor blood pressure, renal function (serum creatinine/eGFR), and serum potassium after initiation and dose titration; confirm pregnancy status in patients of childbearing potential (boxed warning: fetal toxicity—discontinue immediately if pregnancy is detected).",
       "monitoring_note_zh": "起始與調量後須追蹤血壓、腎功能（肌酸酐／eGFR）與血鉀；具生育能力者須確認無懷孕（黑框警語：胎兒毒性，發現懷孕應立即停藥）。",
-      "monitoring_requirements_zh": "起始與調量後監測血壓、腎功能（血清肌酐／eGFR）及血清鉀；具懷孕可能者須確認懷孕狀態（胎兒毒性黑框警語——發現懷孕立即停藥）。"
+      "monitoring_requirements_zh": "起始與調量後監測血壓、腎功能（血清肌酐／eGFR）及血清鉀；具懷孕可能者須確認懷孕狀態（胎兒毒性黑框警語——發現懷孕立即停藥）。",
+      "integrative_clinical_flags": [
+        "electrolyte_hyperkalemia",
+        "orthostatic_hypotension"
+      ]
     },
     {
       "id": "drug.simvastatin",
@@ -10504,6 +10646,10 @@
         ],
         "monitoring_requirements_en": [
           "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:c88f33ed-6dfb-4c5e-bc01-d8e36dd97299#ADVERSE_REACTIONS"
         ]
       },
       "drug_interactions_graded": [
@@ -10559,7 +10705,12 @@
       "monitoring_requirements_en": "Monitor all patients for clinical worsening, suicidal thoughts or behavior, and unusual behavioral changes, particularly during the initial months and after dose increases or decreases. Monitor serotonin syndrome, bleeding, hyponatremia, and QT-related risks. Consider ECG monitoring in patients with relevant arrhythmia risk factors.",
       "monitoring_note_zh": "自殺風險及異常行為監測適用於所有患者；兒童、青少年及年輕成人的自殺意念與行為風險增加屬黑框警語。高齡者、使用利尿劑或血容量不足者須特別留意低血鈉風險，部分病例可能與 SIADH 有關。監測期間見「監測需求」。",
       "monitoring_requirements_zh": "所有患者均須監測臨床惡化、自殺意念或行為及異常行為變化，尤其治療最初數月與調高或降低劑量後。監測血清素症候群、出血、低血鈉及 QT 延長相關風險。具相關心律不整危險因子者可考慮心電圖監測。",
-      "monitoring_note_en": "Monitoring for suicidality and unusual behavior applies to all patients; the increased risk of suicidal thoughts and behavior in children, adolescents, and young adults is a boxed warning. Watch closely for hyponatremia in older adults, people taking diuretics, and people who are volume-depleted; some cases may be related to SIADH. For timing, see Monitoring requirements."
+      "monitoring_note_en": "Monitoring for suicidality and unusual behavior applies to all patients; the increased risk of suicidal thoughts and behavior in children, adolescents, and young adults is a boxed warning. Watch closely for hyponatremia in older adults, people taking diuretics, and people who are volume-depleted; some cases may be related to SIADH. For timing, see Monitoring requirements.",
+      "integrative_clinical_flags": [
+        "bleeding_risk",
+        "glucose_effects",
+        "electrolyte_hyponatremia"
+      ]
     },
     {
       "id": "drug.diclofenac",
@@ -10695,6 +10846,10 @@
         ],
         "hepatic_considerations_en": [
           "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#BOXED_WARNING",
+          "dailymed:363764a0-e0a8-3e3f-e063-6294a90ad672#WARNINGS"
         ]
       },
       "drug_interactions_graded": [
@@ -10742,7 +10897,11 @@
       "monitoring_requirements_zh": "採最低有效劑量及最短必要療程。監測血壓、腎功能及消化道或心血管併發症徵象。長期治療應於用藥前及治療期間定期檢查肝轉胺酶，包括起始後 4–8 週內複查。可考慮定期監測全血球計數及血清生化。",
       "renal_considerations_zh": "除非益處大於風險否則晚期腎病避免使用；慢性腎病、心臟衰竭或併用 RAS 阻斷劑／利尿劑須嚴密監測腎功能。",
       "hepatic_considerations_zh": "長期治療應於用藥前及起始後 4–8 週內檢查肝轉胺酶，之後定期監測。若肝功能檢查異常持續或惡化、出現肝病症狀或相關全身性反應，須立即停用雙氯芬酸。",
-      "monitoring_note_en": "In an open-label controlled study, liver transaminase elevations were observed more frequently with diclofenac than with other NSAIDs. Monitor blood pressure at initiation and throughout treatment, and assess renal function according to individual risk and clinical need, especially in patients with renal impairment, heart failure, dehydration, or hypovolemia. For when to check liver transaminases, see Monitoring requirements."
+      "monitoring_note_en": "In an open-label controlled study, liver transaminase elevations were observed more frequently with diclofenac than with other NSAIDs. Monitor blood pressure at initiation and throughout treatment, and assess renal function according to individual risk and clinical need, especially in patients with renal impairment, heart failure, dehydration, or hypovolemia. For when to check liver transaminases, see Monitoring requirements.",
+      "integrative_clinical_flags": [
+        "bleeding_risk",
+        "electrolyte_hyperkalemia"
+      ]
     }
   ]
 }
