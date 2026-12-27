@@ -1,3 +1,9 @@
+## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
+
+- 第一輪 5 條通過、9 條要改;改完覆審,第二版與 SOL 短句版都是內容、臨床安全 APPROVE。採短句版,14 條逐字。原文:`docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness*_20261225.md`。
+- statin 照 SOL 定稿:先問開藥醫師再吃下一劑;有嚴重肌肉損傷警訊就先停並急救。
+- 正式集合 3 → 4 個已核准。病例頁還沒有發衛教單的畫面,這次只有內容入庫。
+
 ## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
 
 - **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。
