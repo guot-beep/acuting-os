@@ -1,3 +1,10 @@
+## 2026-12-27 — 33 張中藥卡補風險旗標(Claude;SOL 裁定,等 Ting 核准才併入 main)
+
+- 33 張原本沒有旗標的中藥卡加 62 個;每一個都先在出處裡找到原句,逐條列在 `data/staging/herb_safety_flags_20261227/ledger.json`。
+- 文字只改 4 處,都是收緊或改正:川牛膝、薑黃、鱉甲的孕期矛盾統一成較嚴的一邊;赤石脂的「反官桂」改成十九畏的說法。
+- 沒套用的(含 8 張放寬孕期/哺乳警語)與理由在同資料夾 `HELD.md`。
+- `safety_flag_vocabulary.json` 補「低血壓」「心律」兩個旗標的中英文名稱。
+
 ## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
 
 - 第一輪 5 條通過、9 條要改;改完覆審,第二版與 SOL 短句版都是內容、臨床安全 APPROVE。採短句版,14 條逐字。原文:`docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness*_20261225.md`。
