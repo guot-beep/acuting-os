@@ -1732,7 +1732,7 @@
       /* herb_id 先(2026-12-15):組成表的 herb_id 是結構化的身分,名字比對只是退路。
          只認名字時,製附子/制附子(herb.fu_zi,卡名「附子」)這類炮製寫法連不到卡,
          沙參、茜草根、旱蓮草還會連到已退役的卡。實測 1653 列:連到卡 1512 → 1652。 */
-      const herb = (item.herb_id && herbById.get(item.herb_id)) || (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
+      const herb = item.herb_id ? herbById.get(item.herb_id) : (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
       const label = [!isEnglishMode() && usableText(item.herb_zh), usableText(item.pinyin), usableText(item.herb_en)].filter(Boolean).join(" • ") || originalText(item.herb_zh) || "Composition item pending";
       const role = displayLabel(usableText(item.role_zh),usableText(item.role_en));
       // 原典用量 dropped from the table on Ting's call (「原典用量不用，全部
@@ -1778,7 +1778,8 @@
         roleReasonHtml = esc(zhReason || enReason);
       }
       return `<tr>
-        <th scope="row"><div>${herb ? relationButton(herb.id, label, "herb") : `<span>${esc(label)}</span>`}${role ? `<small>${esc(role)}</small>` : ""}</div></th>
+        <th scope="row"><div>${herb ? relationButton(herb.id, label, "herb") : `<span>${esc(label)}</span>`}${role ? `<small>${esc(role)}</small>` : ""}
+          ${!herb && item.herb_id ? `<small class="kv-missing">${modeText("未找到引用的藥材卡，不代換。 Herb card unavailable. No substitution.", "Herb card unavailable. No substitution.")} ${esc(item.herb_id)}</small>` : ""}</div></th>
         <td class="k-dose-role">${roleReasonHtml ? roleReasonHtml : '<span class="k-detail-empty">—</span>'}</td>
         <td>${esc(decoctionDose)}${basisTag}</td>
         ${showGranule ? `<td><strong>${esc(granuleDose)}</strong>${granuleContext ? `<small>${esc(granuleContext)}</small>` : ""}</td>` : ""}
@@ -3801,7 +3802,7 @@
               ${formulas.length ? `<p><strong>💊 ${isEn ? "Primary Formulas:" : "代表方劑："}</strong> ${formulas.map(id => entityCardExists(id)
                   ? `<a href="#formulaSection" class="k-entity-chip" onclick="document.getElementById('patternDetailModalOverlay').classList.remove('is-open')">💊 ${esc(entityLabel(id))}</a>`
                   /* 卡不存在就不要給連結:那個 <a> 會關掉大卡、跳到方劑列表,而那張方在列表裡也找不到。 */
-                  : `<span${unresolvedChipAttrs(id, "尚無方劑卡", "no formula card yet")}>💊 ${esc(entityLabel(id))} ⚠</span>`
+                  : `<span${unresolvedChipAttrs(id, "尚無方劑卡", "no formula card yet")}>💊 ${esc(entityLabel(id))} <small class="kv-missing">${modeText("未找到引用的方劑卡，不代換。 Formula card unavailable. No substitution.", "Formula card unavailable. No substitution.")}</small></span>`
                 ).join(" ")}</p>` : ""}
               ${points.length ? `<p><strong>📌 ${isEn ? "Acupuncture Points:" : "針灸配穴："}</strong> ${points.map(code => `<a href="#point/${esc(code)}" class="k-entity-chip" onclick="document.getElementById('patternDetailModalOverlay').classList.remove('is-open')">📌 ${esc(code)}</a>`).join(" ")}</p>` : ""}
               ${/* 配穴理由(63 張證型卡有,先前完全沒上過畫面)。
