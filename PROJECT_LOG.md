@@ -1,3 +1,18 @@
+# 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
+
+- **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
+- **D42** 理學檢查分兩層:Core 50 分母不動,Clinical Extension 10 另外算。`tier` 欄位與統計隔離還沒做,第一張擴充卡入庫前要先做。
+- **D41** 補記:衛教 Mode B 維持關閉,R4、P23 沒有上線權限。
+- **整合佇列**:`docs/INTEGRATION_QUEUE.md`,由 `review_queue.json` 產生。47 包逐份對 main `1d2c103b` 重跑閘門,待核准 3,790、擋下 2、可直接入庫 0。
+- 新發現:P13 第 2 批有 2 條會洗掉 12/24 上線的針灸出處(閘門擋住);P13 要排在 P22 前面,反過來會被擋。
+- 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
+
+
+## 2026-12-25 — 認得 ASA、DOAC、NOAC、LMWH 縮寫(Claude;Ting「補上 ASA、DOAC 縮寫辨識」,修 bug)
+
+- 共用藥名對照(`js/avs.js`)加四個縮寫,診前單、結帳、命令列同時生效。ASA 對到 aspirin;其他三個只提醒「抗凝血」類別,不猜是哪個藥。
+- 5-ASA(mesalamine)與寫明的 ASA 麻醉分級(II、III、class、PS、分級)不提醒;單寫 ASA 一律提醒。
+- 藥卡、病例、舊定稿沒動。重現:`node scripts/test-c8-rc-integration.js`。
 ## 2026-12-27 — 英文模式補譯治療內容說明與通行碼視窗,`**` 改印成粗體(Claude;Ting「修好並上線」)
 
 - **說明**:73 張病症卡「沒有人逐穴查證過療效來源」那段補 `evidence_note_en`(畫面上印得出來的 38 張);中文一字未動,中英數字逐張相同。英文模式有譯文時只印譯文。
