@@ -2110,6 +2110,10 @@
       detailSection("常見不良反應", "Adverse effects", pair(record.adverse_effects_zh, record.adverse_effects_en)),
       detailSection("懷孕與哺乳", "Pregnancy & lactation", pair(record.pregnancy_lactation_zh, record.pregnancy_lactation_en)),
       detailSection("藥物交互作用", "Drug interactions", pair(record.drug_interactions_zh, record.drug_interactions_en)),
+      /* 修 bug(2026-12-27,凍結例外):這三個欄位有內容、有出處,卻沒有地方印。衛教帶「何時撥 911」,
+       * 標籤說明帶「Prolia 與 Xgeva 不可併用」,都是安全話。哪個欄位沒印由 test-pharm-fields-render.js 擋。 */
+      has("patient_education_zh", "patient_education_en") ? detailSection("病人衛教", "Patient education", pair(record.patient_education_zh, record.patient_education_en)) : "",
+      has("formulation_scope_note_zh", "formulation_scope_note_en") ? detailSection("標籤說明", "About the cited label", pair(record.formulation_scope_note_zh, record.formulation_scope_note_en)) : "",
     ].join("");
     // 藥動學是 object,不是文字欄位 —— 逐鍵取出,鍵名照臨床順序而不是資料順序。
     const pk = record.pharmacokinetics && typeof record.pharmacokinetics === "object" ? record.pharmacokinetics : null;
@@ -2123,6 +2127,7 @@
       : "";
 
     const pharmacology = [
+      has("dosage_forms_and_routes_zh", "dosage_forms_and_routes_en") ? detailSection("劑型與給藥途徑", "Dosage forms & routes", pair(record.dosage_forms_and_routes_zh, record.dosage_forms_and_routes_en)) : "",
       detailSection("藥動學", "Pharmacokinetics", pkRows),
       detailSection("作用機轉", "Mechanism of action", pair(record.mechanism_zh, record.mechanism_en)),
       detailSection("藥效學摘要", "Pharmacodynamics", pair(record.pharmacodynamics_summary_zh, record.pharmacodynamics_summary_en)),
