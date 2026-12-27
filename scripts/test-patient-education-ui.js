@@ -138,5 +138,20 @@ for (const c of cases) {
   ok(`${c.id}:英文介面沒有中文`, !/[㐀-鿿]/.test(visible));
 }
 
+// 結帳用:放進別的視窗、由定稿紀錄重印
+{
+  const mod = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../data/patient_education/modules.json"), "utf8")).records.find((x) => x.id === "edu.headache_migraine");
+  const m = UI.createModel({ contract: C, modules: [mod], keyNames, layout: "a4", cases: [{ ...cases[0], redFlagScreen: null, soap: { westernConditionLinks: ["cond.migraine"] } }] });
+  const embed = () => UI.render(m.view(), keyNames, { embed: true });
+  ok("沒問警訊就沒有講義", !m.view().record && !/data-handout|data-act="select"/.test(embed()));
+  m.dispatch("screen", { screen: { status: "done", flags: [] } }); m.dispatch("module", { value: mod.id }); m.dispatch("select", { value: "edu.headache_migraine.trigger_diary" }); m.dispatch("primary", { value: "en" });
+  ok("嵌入版沒有病人清單、改字、插圖、列印鈕", !/pe-cases|pe-edit|pe-prompt|data-act="print"/.test(embed()) && /data-handout/.test(embed()));
+  const rec = m.view().record, again = (r, mods = [mod]) => UI.handoutFromRecord(r, { contract: C, modules: mods });
+  ok("由紀錄重印,跟畫面上那一頁一樣", again(rec).ok && embed().includes(again(rec).html));
+  ok("中文改過一個字就不重印", again(rec, [{ ...mod, title_zh: mod.title_zh + "x" }]).reason === "CONTENT_CHANGED");
+  ok("主題不在了就不重印", again(rec, []).reason === "MODULE_MISSING");
+  ok("沒審過的語言不重印", again({ ...rec, locales: ["ko"] }).reason === "RECORD_INCOMPLETE");
+  ok("急診警訊印在「上面任何一項急診警訊」那句前面", again(rec).html.indexOf("pe-tier--emergency") < again(rec).html.indexOf("pe-safety"));
+}
 console.log(fails.length ? `FAIL — ${fails.length} 條\n  ${fails.join("\n  ")}` : `PASS — ${pass} 條`);
 process.exit(fails.length ? 1 : 0);

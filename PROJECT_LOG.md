@@ -1,3 +1,13 @@
+## 2026-12-27 — 練習站:結帳時選衛教並一起列印(Claude;Ting「開始做」),還沒上線
+
+- **在哪**:`node prototypes/clinic-flow/server.mjs`,結帳視窗第 7 段。正式站的 index.html 沒有載入,`app.js`、`js/avs.js` 沒動。
+- **流程**:先問警訊 → 選主題 → 答目前狀態 → 選建議 → 選語言與版面;選完會寫「會一起印」,跟診後摘要同一次列印,從新的一頁開始。
+- **擋下**:急症或當天就醫的警訊、沒問警訊、狀態沒問、沒核准的主題都不印;答案一改,草稿裡的講義當場拿掉。內容改過版的舊講義不重印,會說明原因。
+- **病歷沒連診斷時可以自己挑主題**(契約 §5 只寫依連結列候選,這是新增的,待 Ting 決定);挑的主題不寫進病歷。
+- **修正**:講義的警訊改印在「請停止」前面,因為核准的文字寫「上面任何一項急診警訊」。
+- **還沒做**:警訊與狀態的回答只留在畫面上,重新整理要重問,不存進病例。
+- 重現:`node scripts/test-patient-education-ui.js`(CI)、`node scripts/validate-education-checkout.js`(要瀏覽器)。
+
 ## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
 
 - **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。

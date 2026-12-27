@@ -1,6 +1,6 @@
 /* 門診流程練習站(C11 T5)。只給本機看:四位虛構病人、病例庫在記憶體裡,關掉就沒了。
  *   node prototypes/clinic-flow/server.mjs [port]      預設 8735
- *   http://localhost:8735/#ws/preshift     頁面就是正式的 index.html,加一條「練習站」橫條
+ *   http://localhost:8735/#ws/preshift     頁面就是正式的 index.html,加一條「練習站」橫條,結帳視窗多一段衛教講義(edu-checkout.js,還沒上線)
  * 病例 API 用正式那一支 handler(src/clinical-handler.mjs),底下換成記憶體;不連 D1、不連外網。
  * 正式站的 index.html 沒有載入這個資料夾的任何檔案。 */
 import http from "node:http";
@@ -46,7 +46,9 @@ export function start(port = 0, options = {}) {
     if (!file.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
     res.writeHead(200, { "content-type": (TYPES[path.extname(file)] || "application/octet-stream") + ";charset=utf-8", "cache-control": "no-store" });
     if (url.pathname !== "/" ) return fs.createReadStream(file).pipe(res);
-    res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · 關掉就清空</p>`));
+    res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · 關掉就清空</p>`)
+      .replace("</head>", `<link rel="stylesheet" href="prototypes/patient-education/patient-education.css"><link rel="stylesheet" href="prototypes/clinic-flow/edu-checkout.css"></head>`)
+      .replace("</body>", `${["prototypes/patient-education/contract-loader.js", "js/patient-education-ui.js", "prototypes/clinic-flow/edu-checkout.js"].map((x) => `<script defer src="${x}"></script>`).join("")}</body>`));
   });
   return new Promise((ok) => server.listen(port, "localhost", () => ok(server)));
 }

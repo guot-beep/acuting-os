@@ -20,6 +20,7 @@
     ["sleep", "睡眠", "Sleep"], ["exercise", "運動及伸展", "Movement and stretching"], ["after", "針灸後注意", "After acupuncture"],
     ["medication", "用藥安全提醒", "Medicine safety"], ["urgent", "就醫警訊", "When to get medical help"]];
   const TOPIC_OF_DOMAIN = { diet: "diet", sleep: "sleep", exercise_and_mobility: "exercise", posture_and_ergonomics: "exercise" };
+  const topicOf = (m, a) => (m.id === POST_NEEDLING ? "after" : TOPIC_OF_DOMAIN[a.domain] || "home");
   const TIER = { emergency: ["立即就醫", "Get emergency help now"], same_day: ["當天就醫", "See a doctor the same day"], routine_follow_up: ["預約回診", "Book a follow-up visit"] };
 
   const KEYS = {
@@ -73,9 +74,9 @@
 
   // -------------------------------------------------------------------------
   // 狀態與推導。view() 每次從頭算,不快取:答案一改,被擋的項目當場從講義消失。
-  function createModel({ contract: C, modules = [], cases = [], keyNames = {}, notice = null, uiLang = "bi" }) {
+  function createModel({ contract: C, modules = [], cases = [], keyNames = {}, notice = null, uiLang = "bi", layout = "mobile" }) {
     const fresh = (caseId) => ({ caseId, moduleId: "", selected: [], overrides: {}, edits: {}, answers: {}, screen: null, primary: null, secondary: "",
-      layout: "mobile", foods: [], imageUrl: "", imageChecked: false, promptChecked: false });
+      layout, foods: [], imageUrl: "", imageChecked: false, promptChecked: false });
     let s = fresh(cases[0] && cases[0].id);
     let lang = uiLang;
 
@@ -121,7 +122,7 @@
         const overridden = Boolean(blocking.length && o && clean(o.reason) && o.signature === signature);
         const pending = a.evidence_status !== "source_verified";
         const edit = s.edits[a.action_id] || {};
-        const topic = m.id === POST_NEEDLING ? "after" : TOPIC_OF_DOMAIN[a.domain] || "home";
+        const topic = topicOf(m, a);
         return { a, id: a.action_id, topic, blocking, signature, overridden, pending, edit, edited: Boolean(clean(edit.en) || clean(edit.zh)),
           allowed: !pending && (!blocking.length || overridden) };
       });
@@ -151,7 +152,7 @@
       v.topics = TOPICS.map(([id, zh, en]) => ({ id, zh, en,
         count: id === "urgent" ? m.defined_red_flags.length : v.actions.filter((x) => x.topic === id).length,
         draftOnly: id === "about" && Boolean(clean(m.patient_summary_zh)) }));
-      if (v.ready) v.record = { moduleId: m.id, moduleHash: C.sourceHash(m), actionIds: v.selected.map((x) => x.id), locales: chosen.map((l) => l.id),
+      if (v.ready) v.record = { moduleId: m.id, moduleHash: C.contentHash(m), layout: s.layout, actionIds: v.selected.map((x) => x.id), locales: chosen.map((l) => l.id),
         overrides: v.selected.filter((x) => x.overridden).map((x) => ({ actionId: x.id, reason: clean(s.overrides[x.id].reason) })) };
       return v;
     }
@@ -185,7 +186,8 @@
 
   // -------------------------------------------------------------------------
   // 印出畫面。只讀 view(),不做判斷。
-  function render(v, keyNames = {}) {
+  // embed = 放進結帳視窗:不印標題列、病人清單、改字、插圖與自己的列印鈕(改過的字不在定稿紀錄裡,重印會變回原文)。
+  function render(v, keyNames = {}, { embed = false } = {}) {
     const en = v.lang === "en";
     const L = (pair) => (en ? esc(pair[1]) : `${esc(pair[0])} <span class="pe-en" lang="en">${esc(pair[1])}</span>`);
     const P = (pair) => (en ? pair[1] : `${pair[0]} ${pair[1]}`);
@@ -197,9 +199,9 @@
     const step = (n, pair, body, id = "") => `<section class="pe-step"${id ? ` id="${id}"` : ""}><h2><span class="pe-num">${n}</span>${L(pair)}</h2>${body}</section>`;
     const out = [];
 
-    out.push(`<header class="pe-head"><div><h1>${L(["病人衛教", "Patient education"])}</h1>${v.notice ? `<p class="pe-notice" role="note">${L(v.notice)}</p>` : ""}</div>
+    if (!embed) out.push(`<header class="pe-head"><div><h1>${L(["病人衛教", "Patient education"])}</h1>${v.notice ? `<p class="pe-notice" role="note">${L(v.notice)}</p>` : ""}</div>
       <div class="pe-seg" role="group" aria-label="${esc(P(["畫面語言", "Screen language"]))}">${btn("uiLang", "bi", ["中英", "Bilingual"], !en)}${btn("uiLang", "en", ["英文", "English"], en)}</div></header>`);
-    out.push(`<nav class="pe-cases" aria-label="${esc(P(["虛構病人", "Fictional patients"]))}">${v.cases.map((c) => `<button type="button" class="pe-case" data-act="case" data-value="${esc(c.id)}" aria-pressed="${c.id === v.c.id}">${L(c.title)}</button>`).join("")}</nav>`);
+    if (!embed) out.push(`<nav class="pe-cases" aria-label="${esc(P(["虛構病人", "Fictional patients"]))}">${v.cases.map((c) => `<button type="button" class="pe-case" data-act="case" data-value="${esc(c.id)}" aria-pressed="${c.id === v.c.id}">${L(c.title)}</button>`).join("")}</nav>`);
 
     // 步驟 1:警訊。永遠在最前面。
     const opts = v.c.redFlagOptions || [];
@@ -245,7 +247,7 @@
         ${x.pending ? `<p class="pe-why">${L(["來源還沒查證,不能給病人。", "Source not verified; cannot be given to patients."])}</p>` : ""}
         ${x.blocking.length ? `<p class="pe-why">${L(["先擋下,因為:", "On hold because:"])} ${x.blocking.map((r) => `${L(keyName(r))}:${L(STATE[r.state] || STATE.unknown)}`).join("、")}</p>
           ${x.pending ? "" : `<label class="pe-field">${L(["醫師看過仍要給,請寫理由", "To give it anyway, the clinician writes a reason"])}<input data-act="override" data-id="${esc(x.id)}" value="${esc((st.overrides[x.id] || {}).reason || "")}"></label>`}` : ""}
-        ${on ? `<details class="pe-edit"${x.edited ? " open" : ""}><summary>${x.edited ? L(["醫師修改過", "Edited by clinician"]) : L(["改這一條的文字", "Edit this text"])}</summary>
+        ${on && !embed ? `<details class="pe-edit"${x.edited ? " open" : ""}><summary>${x.edited ? L(["醫師修改過", "Edited by clinician"]) : L(["改這一條的文字", "Edit this text"])}</summary>
           <label class="pe-field">中文<textarea rows="3" lang="zh-Hant" data-act="edit" data-id="${esc(x.id)}" data-field="zh" placeholder="${esc(x.a.instruction_zh)}">${esc(x.edit.zh || "")}</textarea></label>
           <label class="pe-field">English<textarea rows="3" lang="en" data-act="edit" data-id="${esc(x.id)}" data-field="en" placeholder="${esc(x.a.instruction_en)}">${esc(x.edit.en || "")}</textarea></label></details>` : ""}</li>`;
     };
@@ -263,11 +265,11 @@
       <label class="pe-field">${L(["第二語言", "Second language"])}<select data-act="secondary"><option value="">${esc(P(["不加", "None"]))}</option>${v.locales.filter((l) => l.id !== v.primary).map((l) => option(l, v.secondary)).join("")}</select></label></div>
       ${blockedChoice.map((l) => `<p class="pe-why" role="status">${esc(l.label)}:${why(l.reason)}</p>`).join("")}
       ${off.length ? `<details class="pe-cover"><summary>${L([`${off.length} 種語言還不能用`, `${off.length} language(s) not available`])}</summary><ul>${off.map((l) => `<li>${esc(l.label)}<b>${why(l.reason)}</b></li>`).join("")}</ul></details>` : ""}
-      <div class="pe-row pe-seg" role="group" aria-label="${esc(P(["版面", "Layout"]))}">${Object.entries(LAYOUTS).map(([id, [zh, e]]) => btn("layout", id, [zh, e], st.layout === id)).join("")}</div>`));
+      <div class="pe-row pe-seg" role="group" aria-label="${esc(P(["版面", "Layout"]))}">${Object.entries(LAYOUTS).filter(([id]) => !embed || id !== "mobile").map(([id, [zh, e]]) => btn("layout", id, [zh, e], st.layout === id)).join("")}</div>`));
 
     // 步驟 6:插圖(只有 Mode A:無字插圖)。
     const foods = v.module.food_objects_en || [];
-    out.push(step(6, ["插圖(可略過)", "Illustration (optional)"], v.image.ok ? `
+    if (!embed) out.push(step(6, ["插圖(可略過)", "Illustration (optional)"], v.image.ok ? `
       <p class="pe-hint">${L(["圖裡不放字。病情、注意事項和語言由下面的講義排版,不送到外部 AI。", "The picture has no words. Advice, cautions and languages are laid out in the handout below and are not sent to an outside AI."])}</p>
       ${foods.length ? `<div class="pe-row" role="group" aria-label="${esc(P(["食物,最多 3 樣", "Foods, up to 3"]))}">${foods.map((f) => `<button type="button" class="pe-btn" lang="en" data-act="food" data-value="${esc(f)}" aria-pressed="${st.foods.includes(f)}">${esc(f)}</button>`).join("")}</div>` : ""}
       <textarea class="pe-prompt" rows="4" readonly lang="en" aria-label="${esc(P(["插圖指令", "Image prompt"]))}">${esc(v.image.prompt)}</textarea>
@@ -278,6 +280,11 @@
       : `<ul class="pe-faults">${v.image.reasons.map((r) => `<li>${why(r)}</li>`).join("")}</ul>`));
 
     // 步驟 7:講義。
+    if (embed) {
+      out.push(v.ready ? `<details class="pe-cover" id="pe-handout-step"><summary>${L(["看講義長什麼樣", "See the handout"])}</summary>${handout(v)}</details>`
+        : `<p class="pe-empty">${v.selected.length ? L(["請選一種可以用的語言。", "Choose an available language."]) : L(["請先在第 4 步選至少一條建議。", "Choose at least one item in step 4."])}</p>`);
+      return out.join("");
+    }
     out.push(step(7, ["講義", "Handout"], v.ready ? `<div class="pe-row pe-noprint"><button type="button" class="pe-btn pe-main" data-act="print">${L(["列印", "Print"])}</button></div>${handout(v)}
       <details class="pe-cover pe-noprint"><summary>${L(["定稿時會記下什麼(原型不存檔)", "What would be recorded (this prototype saves nothing)"])}</summary><pre>${esc(JSON.stringify(v.record, null, 2))}</pre></details>`
       : `<p class="pe-empty">${v.selected.length ? L(["請選一種可以用的語言。", "Choose an available language."]) : L(["請先在第 4 步選至少一條建議。", "Choose at least one item in step 4."])}</p>`, "pe-handout-step"));
@@ -310,14 +317,26 @@
       <div class="pe-title">${langs.map((l) => `<h3 lang="${l.id}">${esc(l.strings.title)}</h3>`).join("")}</div>
       ${s.imageUrl && s.imageChecked ? `<img class="pe-picture" src="${esc(s.imageUrl)}" alt="">` : ""}
       ${advice}
-      <div class="pe-safety">${heading("請不要", "Do not")}<ul>${list("contraindications")}</ul>${heading("出現這些情況就停下來", "Stop if this happens")}<ul>${list("stop_conditions")}</ul></div>
       ${flags}
+      <div class="pe-safety">${heading("請不要", "Do not")}<ul>${list("contraindications")}</ul>${heading("出現這些情況就停下來", "Stop if this happens")}<ul>${list("stop_conditions")}</ul></div>
       <div class="pe-teach">${heading("離開前,請說說看", "Before you leave")}${pair("teach_back")}</div>${mark}</article>`;
+  }
+
+  /** 由定稿紀錄重印同一頁。內容改過版就不印,不拿新字冒充舊講義。 */
+  function handoutFromRecord(record, { contract: C, modules = [] }) {
+    const m = modules.find((x) => x.id === (record && record.moduleId));
+    if (!m) return { ok: false, reason: "MODULE_MISSING" };
+    if (C.contentHash(m) !== record.moduleHash) return { ok: false, reason: "CONTENT_CHANGED" };
+    const chosen = (record.locales || []).map((id) => ({ id, ...C.localeDeliverable(m, id) }));
+    const selected = (record.actionIds || []).map((id) => { const a = m.actions.find((x) => x.action_id === id); return a && { a, id, topic: topicOf(m, a) }; });
+    if (!chosen.length || !selected.length || chosen.some((l) => !l.ok) || selected.some((x) => !x)) return { ok: false, reason: "RECORD_INCOMPLETE" };
+    const layout = LAYOUTS[record.layout] ? record.layout : "a4";
+    return { ok: true, module: m, chosen, selected, html: handout({ chosen, selected, module: m, state: { layout }, notice: null }) };
   }
 
   // -------------------------------------------------------------------------
   function mount(root, options) {
-    const model = createModel(options);
+    const model = options.model || createModel(options);
     const doc = root.ownerDocument;
     let imageUrl = "";
     const paint = () => {
@@ -325,7 +344,7 @@
       const id = active && ["act", "value", "key", "site", "id", "field"].map((k) => [k, active.dataset[k]]).filter(([, x]) => x !== undefined);
       const open = [...root.querySelectorAll("details")].map((d) => d.open);
       const y = doc.defaultView.scrollY;
-      root.innerHTML = render(model.view(), model.keyNames);
+      root.innerHTML = render(model.view(), model.keyNames, options);
       const now = root.querySelectorAll("details");
       if (now.length === open.length) now.forEach((d, i) => { d.open = d.open || open[i]; });
       if (id && id.length) {
@@ -333,6 +352,7 @@
         if (same) same.focus({ preventScroll: true });
       }
       doc.defaultView.scrollTo(0, y);
+      if (options.onChange) options.onChange(model.view());
     };
     const go = (type, payload) => { model.dispatch(type, payload); paint(); };
     const dropImage = () => { if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = ""; };
@@ -378,7 +398,7 @@
     return { model, repaint: paint };
   }
 
-  const api = { createModel, render, mount, LOCALES, LAYOUTS, TOPICS, KEYS };
+  const api = { createModel, render, mount, handoutFromRecord, LOCALES, LAYOUTS, TOPICS, KEYS };
   global.AcuTingPatientEducation = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

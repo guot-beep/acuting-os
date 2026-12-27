@@ -138,7 +138,7 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 | 5 語言 | 單語或雙語 | `localeDeliverable()` | 語言看 `handoutPreference`,跟畫面語言無關;沒審過的語言顯示原因,不替換 |
 | 6 輸出 | 手機、A4、大字、口袋卡 | 同一份內容 | 雙語:手機上下、A4 左右、大字上下且每頁最多 2 條、口袋卡建議單語。安全句不可截斷或縮小 |
 | 7 插圖 | Mode A 按鈕;Mode B 預設不出現 | §6 兩個函式 | — |
-| 8 定稿 | 存 `soap.avsSnapshots[]` | 既有 AVS v3 流程 | 另存 `education: { moduleId, moduleHash, actionIds, locales, overrides[] }`;這些代碼只存不印。定稿後不可變 |
+| 8 定稿 | 存 `soap.avsSnapshots[]` | 既有 AVS v3 流程 | 另存 `education: { moduleId, moduleHash, actionIds, locales, layout, overrides[] }`(`moduleHash` = `contentHash()`,中英文任一改過就不能重印);這些代碼只存不印。定稿後不可變 |
 
 第 8 步的 `education` 欄位要先由 Claude 接好存檔與往返測試,Codex 才能寫入。
 
