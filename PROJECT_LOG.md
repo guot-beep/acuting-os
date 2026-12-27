@@ -1,3 +1,12 @@
+# 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
+
+- **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
+- **D42** 理學檢查分兩層:Core 50 分母不動,Clinical Extension 10 另外算。`tier` 欄位與統計隔離還沒做,第一張擴充卡入庫前要先做。
+- **D41** 補記:衛教 Mode B 維持關閉,R4、P23 沒有上線權限。
+- **整合佇列**:`docs/INTEGRATION_QUEUE.md`,由 `review_queue.json` 產生。47 包逐份對 main `f93e6e04` 重跑閘門,待核准 3,790、擋下 2、可直接入庫 0。
+- 新發現:P13 第 2 批有 2 條會洗掉 12/24 上線的針灸出處(閘門擋住);P13 要排在 P22 前面,反過來會被擋。
+- 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
+
 ## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
 
 - 第一輪 5 條通過、9 條要改;改完覆審,第二版與 SOL 短句版都是內容、臨床安全 APPROVE。採短句版,14 條逐字。原文:`docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness*_20261225.md`。
