@@ -3,6 +3,13 @@
 - 共用藥名對照(`js/avs.js`)加四個縮寫,診前單、結帳、命令列同時生效。ASA 對到 aspirin;其他三個只提醒「抗凝血」類別,不猜是哪個藥。
 - 5-ASA(mesalamine)與寫明的 ASA 麻醉分級(II、III、class、PS、分級)不提醒;單寫 ASA 一律提醒。
 - 藥卡、病例、舊定稿沒動。重現:`node scripts/test-c8-rc-integration.js`。
+## 2026-12-27 — 英文模式補譯治療內容說明與通行碼視窗,`**` 改印成粗體(Claude;Ting「修好並上線」)
+
+- **說明**:73 張病症卡「沒有人逐穴查證過療效來源」那段補 `evidence_note_en`(畫面上印得出來的 38 張);中文一字未動,中英數字逐張相同。英文模式有譯文時只印譯文。
+- **通行碼視窗**:輸入框、第一次設定框、錯誤訊息、左下徽章、病例頁橫條都有英文;切換語言時徽章與橫條跟著換。鎖定行為沒有改。
+- **星號**:病症卡 40 張印出 `**`,改印粗體(說明與西醫脈絡兩處)。`js/reader-text.js` 沒動:其他卡自己會轉粗體。
+- 沒做:另外 31 張的查證說明是逐張寫的研究摘要,英文模式仍印中文並標「Original text: Chinese」;29 張共用預設穴位的說明不上畫面,也沒譯。
+- 重現:`node scripts/test-scope-source-render.js`(S9)、`node scripts/test-passphrase-prompt-dismiss.js`、`node scripts/validate-protocol-evidence-render.js --self-test`。
 
 ## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
 
