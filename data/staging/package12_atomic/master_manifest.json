@@ -3185,14 +3185,26 @@
       {
         "file": "data/pharmacology/dailymed_api_responses.json",
         "missing_cards": 152,
-        "why": "dailymed_setid 沒有當日實抓的標籤登記;入庫前用 scripts/refresh-dailymed-evidence.js 的做法逐張實抓"
+        "why": "dailymed_setid 沒有當日實抓的標籤登記;入庫前用 scripts/refresh-dailymed-evidence.js 的做法逐張實抓",
+        "status_2026_12_27": "佐證已備齊 152/152(節名用標籤原文重算過);入庫後跑 node data/staging/package12_atomic/merge_registry.js"
       },
       {
         "file": "data/pharmacology/medlineplus_verified_links.json",
         "missing_cards": 152,
-        "why": "medlineplus_url 標 verified_exact,但登記檔沒有這 152 筆佐證"
+        "why": "medlineplus_url 標 verified_exact,但登記檔沒有這 152 筆佐證",
+        "status_2026_12_27": "佐證已備齊 152/152(節名用標籤原文重算過);入庫後跑 node data/staging/package12_atomic/merge_registry.js"
       }
     ],
     "note": "棘輪對 main 無退步不代表可入庫;這兩份登記補齊前,整包一入庫藥理卡驗證器會多 304 條 P0。"
+  },
+  "registry_2026_12_27": {
+    "note": "出處節名修正 51 處(內文不動):WARNINGS_AND_PRECAUTIONS 改實際節名 24、標籤沒有的 DRUG_INTERACTIONS 拿掉 10、標籤沒有的 PATIENT_COUNSELING_INFORMATION 拿掉 8、劑型改 HOW_SUPPLIED 9。flecainide 主標籤由 Amneal 換成有印黑框的 Epic Pharma(74c1eb2a),臨床內容比對過相同。",
+    "landing_order": [
+      "p12_atomic_taxonomy",
+      "p12_atomic_drugs",
+      "merge_registry.js",
+      "build-data"
+    ],
+    "display_gap": "畫面目前不印:patient_education 78 張、dosage_forms_and_routes 28 張、formulation_scope_note 6 張;入庫時要一起補畫面"
   }
 }

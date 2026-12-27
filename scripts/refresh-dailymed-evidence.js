@@ -37,6 +37,9 @@ const LOINC_TO_NAME = {
   "42228-7": "PREGNANCY",
   "77290-5": "LACTATION",
   "34088-5": "OVERDOSAGE",
+  "34076-0": "PATIENT_COUNSELING_INFORMATION",  // 2026-12-27:P12 新卡會引用這三節
+  "43678-2": "DOSAGE_FORMS_AND_STRENGTHS",
+  "34069-5": "HOW_SUPPLIED",
 };
 
 const dry = process.argv.includes("--dry-run");
