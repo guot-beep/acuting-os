@@ -3,8 +3,14 @@
 - **說明**:73 張病症卡「沒有人逐穴查證過療效來源」那段補 `evidence_note_en`(畫面上印得出來的 38 張);中文一字未動,中英數字逐張相同。英文模式有譯文時只印譯文。
 - **通行碼視窗**:輸入框、第一次設定框、錯誤訊息、左下徽章、病例頁橫條都有英文;切換語言時徽章與橫條跟著換。鎖定行為沒有改。
 - **星號**:病症卡 40 張印出 `**`,改印粗體(說明與西醫脈絡兩處)。`js/reader-text.js` 沒動:其他卡自己會轉粗體。
-- 沒做:另外 60 張的查證說明是逐張寫的研究摘要,英文模式仍印中文並標「Original text: Chinese」。
+- 沒做:另外 31 張的查證說明是逐張寫的研究摘要,英文模式仍印中文並標「Original text: Chinese」;29 張共用預設穴位的說明不上畫面,也沒譯。
 - 重現:`node scripts/test-scope-source-render.js`(S9)、`node scripts/test-passphrase-prompt-dismiss.js`、`node scripts/validate-protocol-evidence-render.js --self-test`。
+
+## 2026-12-25 — 運動後痠痛衛教模組:SOL 兩輪審完,短句版入正式集合(Claude;Ting「同意，入庫上線」)
+
+- 第一輪 5 條通過、9 條要改;改完覆審,第二版與 SOL 短句版都是內容、臨床安全 APPROVE。採短句版,14 條逐字。原文:`docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness*_20261225.md`。
+- statin 照 SOL 定稿:先問開藥醫師再吃下一劑;有嚴重肌肉損傷警訊就先停並急救。
+- 正式集合 3 → 4 個已核准。病例頁還沒有發衛教單的畫面,這次只有內容入庫。
 
 ## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
 
