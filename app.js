@@ -6266,8 +6266,8 @@ function needlingDepthConflict(point) {
   // 危險區判定用「這一穴的文字自己講了什麼器官」,不用穴位代碼名單 —— 名單是我
   // 手寫的,會漏;文字是有來源的。足通谷差 0.2 寸在腳趾上,與膏肓差 0.3 寸在肺上,
   // 不是同一件事:前者藏起數字只損失可用性,後者藏起數字才是安全的一邊。
-  const hazard = /氣胸|傷及肺|肺臟|內臟|心臟|肝脾|大血管|動脈|眼球|眶|延髓|脊髓|胸腔|腹腔/.test(zhText)
-    || /pneumothorax|lung|pleura|artery|eyeball|orbit|spinal cord|medulla|cardiac|heart|viscera/i.test(enText);
+  const hazard = /氣胸|傷及肺|肺臟|肺尖|近肺|內臟|心臟|肝脾|大血管|動脈|眼球|眶|延髓|脊髓|胸腔|腹腔|腎臟|肝臟|脾臟|臟器|傷及膀胱|刺傷膀胱/.test(zhText)
+    || /pneumothorax|lung|pleura|artery|eyeball|orbit|spinal cord|medulla|cardiac|heart|viscera|renal|puncturing the kidney|peritone/i.test(enText);
   const mark = (t) => (hazard ? t : t + "-soft");
   const zhForbidsPerp = /嚴禁直刺|不可直刺|禁直刺|不宜直刺|僅可斜刺|只可斜刺/.test(zhText);
   if (zhForbidsPerp && /直刺\s*\d/.test(zhOwn)) return mark("self");

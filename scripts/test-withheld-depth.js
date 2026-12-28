@@ -87,6 +87,10 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   const G = { techniqueNotes: "向上斜刺0.5～1寸", acumethodZh: "向上斜刺0.5～1寸\n【eLotus/AD 對照】直刺 0.5-1.0 寸。", acumethodEn: "Perpendicular insertion 0.5–1.0 cun below spinous process of T7 vertebra.", cautions: "" };
   ok(ctx.needlingDepthConflict(G) === "angle", "督脈胸椎段:中文向上斜刺、英文直刺 → 攔");
   ok(load((s) => s.replace("|spinous process/i", "/i")).needlingDepthConflict(G) === null, "負控:不認棘突就漏");
+  // SI15(近肺尖)、GB25(深部為腎臟)原本只落到「提醒」那一級,數字照印
+  const mild = { techniqueNotes: "直刺0.3～0.5寸", acumethodZh: "直刺0.3～0.5寸", acumethodEn: "Perpendicular insertion 0.8–1.0 cun." };
+  for (const c of ["近肺尖，需斜刺淺刺並避免深刺", "深部為腎臟，不可深刺。", "右側深刺可能傷及腫大的肝臟"]) ok(ctx.needlingDepthConflict({ ...mild, cautions: c }) === "depth", "硬攔:" + c);
+  ok(ctx.needlingDepthConflict({ ...mild, cautions: "皮膚破損處避免針刺" }) === "depth-soft", "沒提到臟器 → 只提醒,數字照印");
   // 正式資料,另寫一把尺(不共用上面的函式):提到氣胸的穴,英文深過中文自己的針法行,一穴都不准照印
   const top = (t) => Math.max(-1, ...[...String(t || "").matchAll(/(\d+(?:\.\d+)?)\s*(?:寸|cun)/g)].map((m) => +m[1]));
   const deep = pts.filter((p) => { const zh = [p.needling, p.acumethod_zh].map((v) => String(v || "").split("\n")[0]).join("\n"), en = String(p.acumethod_en || "").split(/CAUTION|⚠|\bbelow\b|\blateral\b|\binferior\b|\bsuperior\b|\bin\b|\bon\b|\bat\b/)[0];
