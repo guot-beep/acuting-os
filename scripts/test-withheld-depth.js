@@ -76,4 +76,23 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   const raw = /\.(?:acumethod_(?:zh|en)|acumethod(?:Zh|En)|techniqueNotes)\b/; const off = fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js") && raw.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")) && !/AcuTingPointSafety/.test(fs.readFileSync(path.join(ROOT, "js", f), "utf8")));
   ok(off.length === 0, `js/ 沒有繞過守門直接讀針刺欄位的檔 ${off.join(" ")}`);
 }
+// ---- 2026-12-27:「eLotus/AD 對照」跟英文同源,不能拿來替英文作證;注意事項的定位數字不是深度;督脈棘突間也算危險區 ----
+{
+  const OWN = '.split("\\n").filter((l) => !/【eLotus\\/AD 對照】/.test(l))', noFilter = (s) => { if (!s.includes(OWN)) throw new Error("負控找不到要拿掉的那段"); return s.replace(OWN, '.split("\\n")'); };
+  const E = { techniqueNotes: "直刺0.3～0.5寸", acumethodZh: "直刺0.3～0.5寸\n【eLotus/AD 對照】肩胛骨上角處，直刺 0.5-0.8 寸。", acumethodEn: "Perpendicular insertion 0.5–0.8 cun. CAUTION: risks pneumothorax.", cautions: "" };
+  ok(ctx.needlingDepthConflict(E) === "depth", "中文 0.3～0.5、對照行與英文 0.5–0.8 → 攔");
+  ok(load(noFilter).needlingDepthConflict(E) === null, "負控:對照行沒排除就漏(TE15、GB24、KI27 原本就是這樣漏的)");
+  ok(ctx.needlingDepthConflict({ ...E, acumethodZh: "直刺0.3～0.5寸", cautions: "第 3 胸椎旁開1.5寸,防氣胸" }) === "depth", "注意事項的「旁開1.5寸」不算針刺深度");
+  ok(ctx.needlingDepthConflict({ ...E, acumethodEn: "Perpendicular insertion 0.3–0.5 cun. CAUTION: risks pneumothorax." }) === null, "英文跟中文主針法一樣深 → 不攔");
+  const G = { techniqueNotes: "向上斜刺0.5～1寸", acumethodZh: "向上斜刺0.5～1寸\n【eLotus/AD 對照】直刺 0.5-1.0 寸。", acumethodEn: "Perpendicular insertion 0.5–1.0 cun below spinous process of T7 vertebra.", cautions: "" };
+  ok(ctx.needlingDepthConflict(G) === "angle", "督脈胸椎段:中文向上斜刺、英文直刺 → 攔");
+  ok(load((s) => s.replace("|spinous process/i", "/i")).needlingDepthConflict(G) === null, "負控:不認棘突就漏");
+  // 正式資料,另寫一把尺(不共用上面的函式):提到氣胸的穴,英文深過中文自己的針法行,一穴都不准照印
+  const top = (t) => Math.max(-1, ...[...String(t || "").matchAll(/(\d+(?:\.\d+)?)\s*(?:寸|cun)/g)].map((m) => +m[1]));
+  const deep = pts.filter((p) => { const zh = [p.needling, p.acumethod_zh].map((v) => String(v || "").split("\n")[0]).join("\n"), en = String(p.acumethod_en || "").split(/CAUTION|⚠|\bbelow\b|\blateral\b|\binferior\b|\bsuperior\b|\bin\b|\bon\b|\bat\b/)[0];
+    return top(zh) > 0 && top(en) > top(zh) + 0.05 && /氣胸|pneumothorax/i.test([p.cautions, p.cautions_zh, p.cautions_en, p.contraindications, p.acumethod_en].flat().join("")); });
+  const miss = (c) => deep.filter((p) => { const k = c.needlingDepthConflict(view(p)); return !k || k.endsWith("-soft"); }).map((p) => p.code);
+  ok(miss(ctx).length === 0, `氣胸穴英文較深 ${deep.length} 個全攔 ${miss(ctx).join(" ")}`);
+  ok(deep.length === 0 || miss(load(noFilter)).length > 0, "負控:正式資料拿掉修法就有漏");
+}
 console.log(fail ? `FAIL test-withheld-depth: ${fail}` : "PASS test-withheld-depth"); process.exit(fail ? 1 : 0);
