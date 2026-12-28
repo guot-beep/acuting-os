@@ -1,3 +1,10 @@
+# 2026-12-27 — 針刺深度守門補漏(修 bug,凍結例外)、SOL 裁定 N1–N6 與 E1–E5 存檔(Claude;醫學資料 0 筆變動)
+
+- **守門漏洞**:中文針法欄裡的「【eLotus/AD 對照】」跟英文同源,守門拿它替英文作證,所以 TE15、GB24、KI27、BL13 這些胸背穴照印較深的英文數字。改成只跟本穴自己的針法行比;督脈棘突間、近肺尖、腎肝脾臟器也算危險區。
+- 硬攔 26 → 75 穴(`node scripts/test-withheld-depth.js`,漏出 0 處);胸區「比課件深還照印」25 → 0(`data/audits/point_depth_dossier.json`)。四肢與頭皮 71 穴數字照印,多一句「中英深度不一致,請查證」。
+- **SOL 裁定**:針刺 32 題、停藥與急診 19 題(266 句)。原文在 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_*.md`。不是入庫授權;E 題全部是還沒上線的稿。
+
+
 # 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
 
 - **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
