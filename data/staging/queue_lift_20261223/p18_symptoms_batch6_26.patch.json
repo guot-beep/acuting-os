@@ -3098,7 +3098,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "若有立即自傷／傷人危險或具體行動計畫立即撥打 911 或送急診；非立即身體危機之情緒困擾或自殺念頭提供 988 生命線並加速醫療轉介；醫療評估常規驗 TSH、CBC、維生素 B12、空腹血糖及必要時睡眠評估；用藥史必查類固醇、干擾素、isotretinoin、部分降壓藥、GnRH 促效劑、酒精與鎮靜劑。"
+          "why": "若有立即自傷、傷人危險，正在執行或即將執行自殺計畫，或無法維持自身安全，立即撥打 911。無立即人身危險的心理危機或自殺意念者，應立即聯繫 988 並安排專業評估；若無法確保安全，立即撥打 911。醫療評估常規驗 TSH、CBC、維生素 B12、空腹血糖及必要時睡眠評估；用藥史必查類固醇、干擾素、isotretinoin、部分降壓藥、GnRH 促效劑、酒精與鎮靜劑。"
         }
       ],
       "reason": "Deepen sym.low_mood clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3195,7 +3195,7 @@
         },
         {
           "dimension": "Workup & Medication Audit",
-          "why": "Imminent self-harm/violence risk mandates 911/ED; non-imminent suicidal distress connects to 988 Suicide & Crisis Lifeline plus urgent clinical care; medical workup includes TSH, CBC, B12, and glucose; audit corticosteroids, interferon, isotretinoin, GnRH agonists, alcohol, and sedatives."
+          "why": "If there is immediate danger of self-harm or harm to others, a suicide plan is being or is about to be carried out, or the person cannot stay safe, call 911 immediately. For a mental health crisis or suicidal ideation without immediate physical danger, contact 988 immediately and arrange professional evaluation; if safety cannot be ensured, call 911 immediately. Medical workup includes TSH, CBC, B12, and glucose; audit corticosteroids, interferon, isotretinoin, GnRH agonists, alcohol, and sedatives."
         }
       ],
       "reason": "Bilingual English pair deepening sym.low_mood clinical reasoning chain.",
@@ -5668,7 +5668,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "使用驗證量表 GAD-7（USPSTF 2023 焦慮篩檢指引 PMID:37338866）並依生理警訊檢驗 ECG、TSH、CBC、空腹血糖、電解質及必要時心肌酵素／D-dimer；明確危機分流：「立即自傷／傷人危險、胸痛呼吸困難、血清素症候群或嚴重戒斷立即撥打 911 送急診；非立即身體危機的情緒焦慮危機提供 988 生命線」；用藥史必核對咖啡因、能量飲料、類固醇、甲狀腺素過量、支氣管擴張劑、減充血劑、中樞興奮劑、停藥戒斷及血清素能藥物／聖約翰草併用。"
+          "why": "使用驗證量表 GAD-7（USPSTF 2023 焦慮篩檢指引 PMID:37338866）並依生理警訊檢驗 ECG、TSH、CBC、空腹血糖、電解質及必要時心肌酵素／D-dimer；立即自傷或傷人危險、疑似急性心肺急症、嚴重血清素症候群或危重戒斷症候群，立即撥打 911；無立即人身危險的心理危機則聯繫 988。非立即人身危險的情緒或焦慮危機可聯繫 988；若疑似身體急症或有立即自傷、傷人危險，應撥打 911。用藥史必核對咖啡因、能量飲料、類固醇、甲狀腺素過量、支氣管擴張劑、減充血劑、中樞興奮劑、停藥戒斷及血清素能藥物／聖約翰草併用。"
         }
       ],
       "reason": "Deepen sym.anxiety clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -5741,7 +5741,7 @@
         },
         {
           "dimension": "Workup & Medication Audit",
-          "why": "Use validated GAD-7 (USPSTF 2023 Anxiety Screening PMID:37338866); order ECG, TSH, CBC, glucose, BMP (+/- troponin/D-dimer) when physiologic flags exist; explicit crisis split: imminent self-harm, chest pain/dyspnea, serotonin syndrome, or severe withdrawal -> 911/ED; non-imminent emotional crisis -> 988 Lifeline; audit caffeine, steroids, excess levothyroxine, beta-agonists, decongestants, stimulants, withdrawal, and serotonergic drugs/St. John's wort."
+          "why": "Use validated GAD-7 (USPSTF 2023 Anxiety Screening PMID:37338866); order ECG, TSH, CBC, glucose, BMP (+/- troponin/D-dimer) when physiologic flags exist; for immediate danger of self-harm or harm to others, a suspected acute cardiac or respiratory emergency, severe serotonin syndrome, or critical withdrawal, call 911 immediately; for a mental health crisis without immediate physical danger, contact 988. For an emotional or anxiety crisis without immediate physical danger, 988 can be contacted; if a physical emergency is suspected or there is immediate danger of self-harm or harm to others, call 911. Audit caffeine, steroids, excess levothyroxine, beta-agonists, decongestants, stimulants, withdrawal, and serotonergic drugs/St. John's wort."
         }
       ],
       "reason": "Bilingual English pair deepening sym.anxiety clinical reasoning chain.",
@@ -5776,9 +5776,9 @@
       "value": [
         "第一次出現的急性發作，有胸痛或胸悶、心悸、呼吸困難、出汗 → 恐慌發作與心臟病發作表現相近，不可先假定是焦慮，先排除心臟等急症",
         "新出現的焦慮以身體症狀為主（持續心悸、心跳不規則），或已知有甲狀腺疾病 → 先做身體檢查與檢驗，排除甲狀腺或心律問題",
-        "出現立即自傷、自殺行動計畫／意圖或傷人危險 → 立即撥打 911 或前往急診；若為非立即身體危機之強烈情緒困擾或自殺念頭，立即聯繫 988 自殺與危機生命線（美國／加拿大）並盡速就醫，切勿獨處",
-        "新用、加量或併用血清素藥物（SSRI／SNRI／tramadol／triptans／聖約翰草等）後出現焦慮激動合併發燒、大汗、肌肉僵硬、反射亢進或陣攣 → 高度警示血清素症候群，立即送急診（911）",
-        "突然停用長期大量酒精或苯二氮平類藥物後出現劇烈焦慮、手抖大汗、心跳極快、幻覺或意識混亂 → 嚴重戒斷症候群可引發致命癲癇與譫妄，立即送急診（911）"
+        "正在自傷、具有立即執行自殺計畫的意圖及能力，或出現立即傷人危險時，立即撥打 911。無立即人身危險的強烈情緒困擾或自殺意念者，應立即聯繫 988 並儘速接受心理健康評估；有自傷風險時，應在安全可行的情況下安排可信任人士陪伴；若出現立即危險，撥打 911。",
+        "新用、增加劑量或合併使用血清素相關藥物後，若出現激動、發燒、大量出汗及肌肉僵硬、反射亢進或陣攣，須警覺血清素症候群並立即急診；若出現高熱、明顯意識改變、嚴重僵硬或生命徵象不穩，立即撥打 911。",
+        "長期大量飲酒或使用苯二氮平類藥物者，在突然停用或減量後出現明顯顫抖、激動、大量出汗或心搏過速，須緊急接受醫療評估；若出現幻覺伴行為失控、抽搐、意識混亂或生命徵象不穩，立即撥打 911。不得自行驟停長期使用的苯二氮平類藥物。"
       ],
       "reason": "Safety deepening for sym.anxiety: add explicit 911 vs 988 crisis separation, serotonin syndrome, and life-threatening alcohol/benzodiazepine withdrawal escalation.",
       "sources": [
@@ -5812,9 +5812,9 @@
       "value": [
         "A first-ever acute attack with chest pain or tightness, palpitations, breathlessness and sweating → a panic attack can look like a heart attack; do not assume anxiety, rule out cardiac and other emergencies first",
         "New anxiety dominated by physical symptoms (persistent palpitations, an irregular heartbeat), or known thyroid disease → physical examination and lab tests to rule out thyroid or heart-rhythm problems first",
-        "Imminent self-harm, active suicide plan/intent, or immediate physical danger → call 911 or go to the nearest emergency department immediately; for non-imminent severe emotional distress or suicidal thoughts, contact the 988 Suicide & Crisis Lifeline (US/Canada) and arrange prompt medical care",
-        "Agitation/anxiety after starting, increasing, or combining serotonergic agents (SSRIs/SNRIs, tramadol, triptans, St. John's wort) with fever, diaphoresis, rigidity, hyperreflexia, or clonus → suspected serotonin syndrome; emergency department / 911 immediately",
-        "Severe anxiety with tremor, profuse sweating, tachycardia, hallucinations, or confusion after abrupt cessation of heavy alcohol or benzodiazepines → life-threatening withdrawal risk (seizures/delirium tremens); emergency department / 911 immediately"
+        "If the person is harming themselves, has the intent and ability to carry out a suicide plan immediately, or poses an immediate danger to others, call 911 immediately. For intense emotional distress or suicidal ideation without immediate physical danger, contact 988 immediately and get a prompt mental health evaluation; when there is a risk of self-harm, arrange for a trusted person to stay with them where this is safe and feasible; if immediate danger appears, call 911.",
+        "After starting, increasing, or combining serotonergic medicines, agitation, fever, heavy sweating, and muscle rigidity, hyperreflexia, or clonus should raise suspicion of serotonin syndrome and need immediate emergency department care; with very high fever, marked change in consciousness, severe rigidity, or unstable vital signs, call 911 immediately.",
+        "In a person with long-term heavy alcohol use or benzodiazepine use, marked tremor, agitation, heavy sweating, or rapid heartbeat after suddenly stopping or cutting down needs urgent medical evaluation; with hallucinations and loss of behavioral control, seizure, confusion, or unstable vital signs, call 911 immediately. Do not abruptly stop long-term benzodiazepines on your own."
       ],
       "reason": "Bilingual English pair deepening safety red_flags_en for sym.anxiety.",
       "sources": [

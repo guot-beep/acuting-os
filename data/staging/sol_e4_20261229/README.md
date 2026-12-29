@@ -4,7 +4,7 @@
 裁定原文:`docs/research_packs/sol_batches_20261224/SOL_VERDICT_E3_E5.md`。逐句前後對照:`ledger.json`。
 
 - 64 句:59 句換成 SOL 定稿(中文逐字;英文由 Claude 對譯,SOL 沒看過),5 句照原稿(Q1-15、Q1-16、Q2-7、Q2-13、Q4-6,SOL 沒有另改)。
-- 改在 `data/staging/queue_lift_20261223/`,接在 E3 之後(同一分支)。E5 還沒改。
+- 改在 `data/staging/queue_lift_20261223/`,接在 E3 之後(同一分支)。E5 見 `data/staging/sol_e5_20261229/`。
 - 吐血卡問診 2 條會換掉線上句子,`deepen` 改成 `correct` 並帶 `expect`。
 
 ## 線上現在就有的句子

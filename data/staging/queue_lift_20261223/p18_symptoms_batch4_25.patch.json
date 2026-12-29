@@ -716,7 +716,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "急性單側下肢腫立即急診靜脈超音波（DVT）；雙側新發水腫驗 CMP（白蛋白／肝腎功能）、尿常規與尿蛋白／肌酐比、TSH、BNP；用藥史必核對二氫吡啶類鈣阻斷劑（amlodipine／nifedipine）、NSAIDs、TZDs（pioglitazone）、類固醇、gabapentin／pregabalin 與甘草過量。"
+          "why": "急性單側下肢腫脹須當日接受醫療評估以排除 DVT；若伴胸痛、呼吸困難或昏厥，立即撥打 911。雙側新發水腫驗 CMP（白蛋白／肝腎功能）、尿常規與尿蛋白／肌酐比、TSH、BNP；用藥史必核對二氫吡啶類鈣阻斷劑（amlodipine／nifedipine）、NSAIDs、TZDs（pioglitazone）、類固醇、gabapentin／pregabalin 與甘草過量。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.edema while preserving all existing inquiry entries.",
@@ -799,7 +799,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Acute unilateral leg swelling requires urgent venous duplex (DVT); new bilateral edema warrants CMP (albumin/renal/hepatic), urinalysis/UACR, TSH, and BNP; audit culprit drugs: dihydropyridine CCBs (amlodipine/nifedipine), NSAIDs, pioglitazone, steroids, gabapentinoids, and excessive licorice."
+          "why": "Acute swelling of one leg needs same-day medical evaluation to rule out DVT; with chest pain, difficulty breathing, or fainting, call 911 immediately. New bilateral edema warrants CMP (albumin/renal/hepatic), urinalysis/UACR, TSH, and BNP; audit culprit drugs: dihydropyridine CCBs (amlodipine/nifedipine), NSAIDs, pioglitazone, steroids, gabapentinoids, and excessive licorice."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.edema.",
@@ -3228,7 +3228,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "任何突發視力改變、閃光飛蚊急增、劇烈眼痛或 50 歲以上伴頭痛（GCA）立即轉急診眼科；慢性模糊安排眼科散瞳／眼壓檢查並查 HbA1c、血壓；用藥史必核對皮質類固醇（白內障／青光眼）、hydroxychloroquine（視網膜毒性）、ethambutol、amiodarone、topiramate（雙側急性閉角青光眼！）與抗膽鹼藥。"
+          "why": "突然視力喪失或疑似中風症狀時立即撥打 911；閃光、飛蚊突然增加、視野出現黑幕或劇烈眼痛者立即接受眼科或急診評估；50 歲以上新發頭痛伴巨細胞動脈炎警訊者須當日評估。慢性模糊安排眼科散瞳／眼壓檢查並查 HbA1c、血壓；用藥史必核對皮質類固醇（白內障／青光眼）、hydroxychloroquine（視網膜毒性）、ethambutol、amiodarone、topiramate（雙側急性閉角青光眼！）與抗膽鹼藥。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.blurred_vision while preserving all existing inquiry entries.",
@@ -3303,7 +3303,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Sudden visual loss, new flashes/floaters, severe eye pain, or >50y with headache (GCA) mandates emergency ophthalmology; chronic blur needs dilated eye exam, IOP, HbA1c, and BP; audit steroids, hydroxychloroquine, ethambutol, amiodarone, topiramate (acute angle-closure glaucoma!), and anticholinergics."
+          "why": "For sudden vision loss or suspected stroke symptoms, call 911 immediately; a sudden increase in flashes or floaters, a dark curtain in the visual field, or severe eye pain needs immediate ophthalmology or emergency department evaluation; new headache at age 50 or older with warning signs of giant cell arteritis needs same-day evaluation. Chronic blur needs dilated eye exam, IOP, HbA1c, and BP; audit steroids, hydroxychloroquine, ethambutol, amiodarone, topiramate (acute angle-closure glaucoma!), and anticholinergics."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.blurred_vision.",
@@ -3804,7 +3804,7 @@
     },
     {
       "item_id": "package18.batch4.red_eyes.inquiry_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.red_eyes",
       "field": "inquiry_zh",
       "expect": [
@@ -3836,7 +3836,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "分泌物（黏稠黃膿 vs 清稀）、癢、異物感、畏光、眼痛、視力下降、頭痛噁心 —— 後三者決定要不要立即轉診"
+          "why": "詢問眼部分泌物、搔癢、異物感、畏光、眼痛、視力變化及頭痛噁心；明顯畏光、劇烈眼痛、視力下降或眼痛伴頭痛噁心均須緊急眼科評估。"
         },
         {
           "dimension": "誘因",
@@ -3852,7 +3852,7 @@
         },
         {
           "dimension": "支持與反對鑑別線索",
-          "why": "核心急症分流：無痛、視力正常、水樣／黏液分泌支持結膜炎或結膜下出血；反之「角膜緣周圍深層充血（ciliary flush）、明顯眼痛、畏光、視力下降、瞳孔固定半散大或戴隱形眼鏡」強烈指向急性青光眼、角膜炎／潰瘍或葡萄膜炎，須立即眼科急診！"
+          "why": "核心急症分流：無痛、視力正常、水樣／黏液分泌支持結膜炎或結膜下出血；眼紅若伴明顯眼痛、畏光、視力下降、異常瞳孔或角膜周圍明顯充血，須立即接受眼科或急診評估；隱形眼鏡使用者出現新發紅眼或眼痛，須停止配戴並當日接受眼科評估。"
         },
         {
           "dimension": "理學檢查方向與限制",
@@ -3860,10 +3860,10 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "凡見紅旗或隱形眼鏡戴用者立即轉急診眼科（裂隙燈螢光素染色＋眼壓）；反覆自發結膜下出血測血壓並查抗凝指標（warfarin INR）；用藥史核對抗凝／抗血小板藥、前列腺素類青光眼滴劑（latanoprost 結膜充血）與隱形眼鏡清潔習慣。"
+          "why": "紅眼伴劇烈眼痛、畏光、視力下降或其他急症警訊者立即轉眼科或急診；隱形眼鏡使用者出現紅眼須當日接受眼科評估，由眼科團隊決定裂隙燈、螢光素染色或眼壓檢查需要。反覆自發結膜下出血測血壓並查抗凝指標（warfarin INR）；用藥史核對抗凝／抗血小板藥、前列腺素類青光眼滴劑（latanoprost 結膜充血）與隱形眼鏡清潔習慣。"
         }
       ],
-      "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.red_eyes while preserving all existing inquiry entries.",
+      "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.red_eyes while preserving all existing inquiry entries. SOL E5-Q4-9:線上「後三者決定要不要立即轉診」漏了畏光,整句換成 SOL 定稿,故由 deepen 改為 correct。",
       "sources": [
         {
           "type": "textbook",
@@ -3875,11 +3875,12 @@
           "id": "Maciocia-Diag-2e",
           "locator": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch4.red_eyes.inquiry_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.red_eyes",
       "field": "inquiry_en",
       "expect": [
@@ -3911,7 +3912,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Discharge (thick yellow vs watery), itching, foreign-body sensation, light sensitivity, eye pain, reduced vision, headache with nausea — the last three decide whether to refer immediately"
+          "why": "Ask about eye discharge, itching, foreign-body sensation, light sensitivity, eye pain, vision change, and headache with nausea; marked light sensitivity, severe eye pain, reduced vision, or eye pain with headache and nausea all need urgent ophthalmology evaluation."
         },
         {
           "dimension": "Triggers",
@@ -3927,7 +3928,7 @@
         },
         {
           "dimension": "Supporting vs opposing clues",
-          "why": "Critical triage: painless red eye with intact vision favors conjunctivitis or subconjunctival hemorrhage; ciliary flush, moderate-severe pain, photophobia, decreased acuity, fixed mid-dilated pupil, or contact-lens wear signals acute glaucoma, keratitis/ulcer, or uveitis — emergency ophthalmology!"
+          "why": "Critical triage: painless red eye with intact vision favors conjunctivitis or subconjunctival hemorrhage; red eye with marked eye pain, light sensitivity, reduced vision, an abnormal pupil, or marked redness around the cornea needs immediate ophthalmology or emergency department evaluation; contact-lens wearers with new red eye or eye pain must stop wearing the lenses and have an eye evaluation the same day."
         },
         {
           "dimension": "Physical exam focus & limitations",
@@ -3935,10 +3936,10 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Any red flag or contact-lens wearer needs immediate ophthalmology (slit-lamp fluorescein + IOP); recurrent subconjunctival hemorrhage warrants BP check and INR if on warfarin; audit anticoagulants/antiplatelets and prostaglandin eye drops."
+          "why": "Red eye with severe eye pain, light sensitivity, reduced vision, or other emergency warning signs needs immediate referral to ophthalmology or the emergency department; contact-lens wearers with red eye need a same-day eye evaluation, and the eye care team decides whether slit-lamp, fluorescein staining, or eye pressure tests are needed. Recurrent subconjunctival hemorrhage warrants BP check and INR if on warfarin; audit anticoagulants/antiplatelets and prostaglandin eye drops."
         }
       ],
-      "reason": "Bilingual English pair deepening inquiry_en for sym.red_eyes.",
+      "reason": "Bilingual English pair deepening inquiry_en for sym.red_eyes. SOL E5-Q4-9:線上「後三者決定要不要立即轉診」漏了畏光,整句換成 SOL 定稿,故由 deepen 改為 correct。",
       "sources": [
         {
           "type": "textbook",
@@ -3950,7 +3951,8 @@
           "id": "Maciocia-Diag-2e",
           "locator": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch4.red_eyes.sources",

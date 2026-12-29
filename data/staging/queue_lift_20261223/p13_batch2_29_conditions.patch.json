@@ -331,7 +331,7 @@
       "value": {
         "can_treat": "Adjunctive care for acute pain/edema modulation and subacute neuromuscular rehabilitation ONLY after Ottawa Ankle Rules and syndesmotic/Achilles screening exclude fracture or complete rupture",
         "precautions": "Apply Ottawa Ankle Rules (posterior edge/tip of lateral or medial malleolus tenderness, navicular or base of 5th metatarsal tenderness, inability to bear weight for 4 steps) before any manual therapy or local needling; never needle directly into a suspected acute hemarthrosis, open wound, or unreduced fracture",
-        "co_management": "Refer immediately for X-ray/orthopedic evaluation if Ottawa criteria are positive, squeeze/external-rotation tests suggest syndesmotic (high ankle) injury, Thompson test is abnormal, or neurovascular compromise exists",
+        "co_management": "When ankle imaging criteria are met, or a high ankle sprain or Achilles tendon rupture is suspected, get prompt medical or orthopedic evaluation; marked deformity, open fracture, or abnormal nerve or blood vessel function below the injury needs immediate emergency department care.",
         "evidence": "unknown",
         "source": "PMID 36281183 (Medicine 2022) — Clinical practice guideline synthesis on ankle sprain diagnosis and functional rehabilitation",
         "note": "Early protected mobilization, bracing, and proprioceptive exercise form the evidence cornerstone; prolonged rigid immobilization worsens chronic ankle instability"
@@ -355,7 +355,7 @@
       "value": {
         "can_treat": "經渥太華踝關節準則排除骨折且排除高位脛腓聯合與阿基里斯腱斷裂後，可作為急性鎮痛消腫與亞急性復健之輔助照護",
         "precautions": "施治前必評估渥太華準則（內外踝後緣壓痛、舟狀骨／第五蹠骨基部壓痛、無法負重走四步）；疑有骨折、開放傷口或急性關節血腫處禁局部深刺或強力手法",
-        "co_management": "符合渥太華照 X 光指徵、擠壓試驗疑高位扭傷、湯普森試驗異常或遠端血循神經異常者立即轉診骨科／急診",
+        "co_management": "符合踝部影像檢查指徵、疑似高位踝扭傷或阿基里斯腱斷裂時，應儘速接受醫療或骨科評估；若有明顯畸形、開放性骨折或遠端神經血管功能異常，立即急診。",
         "evidence": "unknown",
         "source": "PMID 36281183（Medicine 2022）——踝關節扭傷臨床指引系統綜述",
         "note": "早期保護性負重活動、護踝與本體感覺訓練為復健基石，過度長期固定反增慢性踝不穩風險。"
@@ -879,7 +879,7 @@
       "value": {
         "can_treat": "Adjunctive care for confirmed uncomplicated neurogenic TOS (nTOS) alongside targeted physical therapy (scapular stabilization, scalene/pectoralis minor unloading); NEVER primary care for venous or arterial TOS",
         "precautions": "CRITICAL NEEDLING DANGER: Anterior/middle scalene and supraclavicular fossa (ST12) directly overly the brachial plexus, subclavian vessels, and lung apex (pneumothorax risk!) — avoid deep needling in the supraclavicular fossa. Provocative tests (Adson, Wright, Roos) have high false-positive rates and cannot diagnose TOS alone",
-        "co_management": "Immediate vascular/ED referral for arterial TOS (pale/cool hand, absent radial pulse, fingertip ischemia/emboli) or venous TOS (acute unilateral swollen, cyanotic, heavy arm -> deep vein thrombosis / Paget-Schroetter); neurology/vascular co-management for progressive hand intrinsic atrophy (Gilliatt-Sumner hand)",
+        "co_management": "When an arm suddenly becomes pale, cold, severely painful, pulseless, or neurologically impaired, start emergency vascular evaluation immediately and call 911 if severe; sudden swelling or cyanosis of one arm also needs urgent medical evaluation. Neurology/vascular co-management for progressive hand intrinsic atrophy (Gilliatt-Sumner hand)",
         "evidence": "unknown",
         "source": "PMID 35963513 (J Shoulder Elbow Surg 2022) — Thoracic outlet syndrome clinical review",
         "note": "Distinguishing nTOS from cervical radiculopathy, ulnar neuropathy at the elbow, and Pancoast apical lung tumor is mandatory before conservative care"
@@ -903,7 +903,7 @@
       "value": {
         "can_treat": "僅限已排除血管型與腫瘤之單純神經型胸廓出口症候群（nTOS）搭配物理治療（肩胛穩定與斜角肌／胸小肌放鬆）之輔助照護；動脈型與靜脈型嚴禁以針灸為主治療",
         "precautions": "極高針刺解剖風險：鎖骨上窩（缺盆 ST12）與斜角肌深層緊鄰臂神經叢、鎖骨下動靜脈及肺尖（氣胸風險），嚴禁深刺鎖骨上窩；誘發試驗（Adson／Wright／Roos）偽陽性高，不可單獨憑試驗確診",
-        "co_management": "若單側上肢突發蒼白冰冷缺血（動脈型）或腫脹發紺沉重（靜脈型血栓）須立即急診血管外科；若出現手部小肌肉萎縮或疑似肺尖腫瘤須轉診專科影像評估",
+        "co_management": "上肢突發蒼白、冰冷、劇痛、無脈或神經功能障礙時，立即啟動急診血管評估，嚴重者撥打 911；單側上肢突發腫脹或發紺亦須緊急醫療評估。若出現手部小肌肉萎縮或疑似肺尖腫瘤須轉診專科影像評估",
         "evidence": "unknown",
         "source": "PMID 35963513（J Shoulder Elbow Surg 2022）——胸廓出口症候群臨床綜述",
         "note": "保守治療前必須與頸神經根壓迫、肘部尺神經病變及肺尖腫瘤（Pancoast tumor）鑑別。"
@@ -2092,7 +2092,7 @@
       "value": {
         "can_treat": "Cautious adjunctive support for mild vasospastic cold extremities or medically managed stable claudication ONLY after PAD severity and foot integrity are medically evaluated",
         "precautions": "CRITICAL SAFETY: NEVER apply direct heat/moxibustion/heat lamps or deep distal foot/toe needling in ischemic or neuropathic limbs (extreme burn, non-healing ulcer, and gangrene risk!); check anticoagulant/antiplatelet use; distinguish vascular claudication from lumbar spinal stenosis",
-        "co_management": "EMERGENCY vascular referral (call 911/ED) for Acute Limb Ischemia (6 Ps: Pain, Pallor, Pulselessness, Poikilothermia, Paresthesia, Paralysis); urgent vascular referral for rest pain, non-healing foot ulcers, or gangrene (CLTI); primary care referral for ABI testing and cardiovascular risk reduction",
+        "co_management": "With warning signs of acute limb ischemia such as sudden severe pain, pallor, pulselessness, coldness, abnormal sensation, or loss of motor function, start emergency medical and vascular surgery evaluation immediately, without waiting for all 6 Ps to appear together; chronic rest pain, non-healing ulcers, or suspected gangrene needs prompt vascular specialist evaluation.",
         "evidence": "unknown",
         "source": "PMID 38743805 (Circulation 2024) — 2024 ACC/AHA Guideline for the Management of Lower Extremity Peripheral Artery Disease",
         "note": "PAD is a major marker of systemic cardiovascular mortality; aggressive vascular risk control and supervised walking therapy supersede symptomatic warmth therapies"
@@ -2116,7 +2116,7 @@
       "value": {
         "can_treat": "僅限醫療評估排除重度缺血與潰瘍後，對輕度循環末梢冰冷或穩定型間歇性跛行提供謹慎輔助照護",
         "precautions": "關鍵安全：嚴重缺血或合併糖尿病感覺遲鈍之遠端下肢與足趾嚴禁直接艾灸、烤燈熱敷或深刺（極高燙傷、難以癒合潰瘍與壞疽截肢風險！）；須核對抗凝抗血小板用藥",
-        "co_management": "出現急性肢體缺血 6P 警訊（劇痛、蒼白、無脈、冰冷、感覺異常、癱瘓）立即急診血管外科！出現靜息痛、足部不癒潰瘍或壞死須盡速血管專科評估，並配合 ABI 檢查與全身心血管風險控制",
+        "co_management": "出現突發劇痛、蒼白、無脈、冰冷、感覺異常或運動功能喪失等急性肢體缺血警訊時，須立即啟動緊急醫療及血管外科評估，不須等待所有 6P 同時出現；慢性靜息痛、不癒合潰瘍或疑似壞死須儘速接受血管專科評估。",
         "evidence": "unknown",
         "source": "PMID 38743805（Circulation 2024）——2024 ACC/AHA 下肢周邊動脈疾病臨床指引",
         "note": "周邊動脈疾病代表全身高心血管死亡風險，戒菸、藥物與監督式步行運動為核心治療。"
