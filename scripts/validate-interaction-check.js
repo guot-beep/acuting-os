@@ -279,7 +279,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   check("病例頁 A 層:一條都沒有 → 說沒有比對,不說「已比對 0 條」", hZero.includes(IC.noHitText(0)) && !/已比對 0 條/.test(hZero) && /沒有比對/.test(IC.noHitText(0)));
   // 6. 範圍句:比了哪幾類
   check("病例頁 B 層:寫明比了哪幾類、哪一側", /比對了:中藥 × 華法林\(出血類\)、二甲雙胍[^<]*\(血糖類\)/.test(hTwo), hTwo.slice(-900));
-  const kNoSuppGlu = mut((k) => { k.integrativeFlagCrosswalk.risk_classes.filter((r) => ["glucose", "vitamin_b12"].includes(r.id)).forEach((r) => { r.supplement_flags = []; }); });
+  const kNoSuppGlu = mut((k) => { k.integrativeFlagCrosswalk.risk_classes.filter((r) => r.id !== "bleeding").forEach((r) => { r.supplement_flags = []; }); });
   const both = IC.scopeText(IC.check(kNoSuppGlu, { exposures: [ex("drug.warfarin"), ex("drug.metformin"), ex("supp.omega_3")], herbLinks: [GAN] }).scopeB);
   check("範圍句:中藥、補充劑兩側分開寫(把血糖類的補充劑旗標拿掉 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
   // 7. C 層
@@ -428,6 +428,10 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   check("二甲雙胍、奧美拉唑、泮托拉唑 × B12:維生素 B12 類提醒", ["metformin", "omeprazole", "pantoprazole"].every((x) => hit(K, "drug." + x, "supp.b12", "vitamin_b12")));
   check("阿托伐他汀 × 綠茶萃取、萊翠唑 × DHEA:A 層一條,帶具名來源,不冒充標籤記載", [["drug.atorvastatin", "supp.green_tea_extract", /^nccih:/], ["drug.letrozole", "supp.dhea", /^official-database:https:\/\/medlineplus/]].every(([x, s, src]) => { const a = both(x, s).tierA; return a.length === 1 && src.test(a[0].sources[0] || "") && !/標籤/.test(a[0].evidenceLabel); }));
   check("負控:瑞舒伐他汀 × 綠茶萃取、呋塞米 × 維生素 D、阿托伐他汀 × B12 不提醒", [["rosuvastatin", "green_tea_extract"], ["furosemide", "vitamin_d3"], ["atorvastatin", "b12"]].every(([x, s]) => { const r = both("drug." + x, "supp." + s); return !r.tierA.length && !r.tierB.length; }));
+  check("四種消炎止痛藥 × 鉀:高血鉀類提醒", ["ibuprofen", "naproxen", "diclofenac", "celecoxib"].every((x) => hit(K, "drug." + x, "supp.potassium", "high_potassium")));
+  check("苯妥英 × 葉酸:A 層一條,帶標籤來源", (() => { const a = both("drug.phenytoin", "supp.folate").tierA; return a.length === 1 && /葉酸/.test(a[0].effectZh) && /^dailymed:/.test(a[0].sources[0] || ""); })());
+  check("華法林 × 維生素 C:華法林藥效類提醒,放 B 層(只有個案報告)", hit(K, "drug.warfarin", "supp.vitamin_c", "warfarin_response") && !both("drug.warfarin", "supp.vitamin_c").tierA.length);
+  check("負控:對乙醯氨基酚 × 鉀、卡馬西平 × 葉酸、阿哌沙班 × 維生素 C 不提醒", [["acetaminophen", "potassium"], ["carbamazepine", "folate"], ["apixaban", "vitamin_c"]].every(([x, s]) => { const r = both("drug." + x, "supp." + s); return !r.tierA.length && !r.tierB.length; }));
   // 中藥 × MAOI:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」(2026-12-29 Ting「補麻黃」)
   const herbHit = (drug, r) => r.tierB.filter((b) => b.riskClassId === "mao_inhibitor" && b.drugId === drug).map((b) => b.otherId);
   check("苯乙肼 × 麻黃、人參:MAOI 類提醒", ["herb.ma_huang", "herb.ren_shen"].every((h) => herbHit("drug.phenelzine", IC.check(K, { exposures: [ex("drug.phenelzine"), ex(h)] })).includes(h)));
