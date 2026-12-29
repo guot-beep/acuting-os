@@ -175,7 +175,7 @@
     "抗凝血藥": "Anticoagulant drug", "心律調節器": "Pacemaker", "癲癇": "Seizure", "出血傾向": "Bleeding disorder", "糖尿病": "Diabetes", "癌症": "Cancer", "紅旗": "Red flag",
     "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)", "用藥帳(藥名比對,沒有藥卡旗標,請核對)": "Medication list (matched by name, no drug card flag; please verify)",
     "病名": "case title", "主訴": "chief complaint", "既往史": "past history", "現病史": "history of present illness", "用藥": "medication text", "婦科史": "menstrual and obstetric history", "西醫診斷": "biomedical diagnosis",
-    "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
+    "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次西藥": "last Western meds", "西藥": "Western meds", "醫囑": "advice", "上次 SOAP 西藥(藥卡旗標)": "Western meds in the last SOAP (drug card flag)", "上次 SOAP 西藥(藥名比對,沒有藥卡旗標,請核對)": "Western meds in the last SOAP (matched by name, no drug card flag; please verify)", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
     "成效指標": "outcome measures", "不良事件": "adverse events", "方藥": "herbs", "用穴": "points", "西醫檢查": "biomedical exam", "S/O 與症狀卡": "S/O and symptom cards",
     "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)": "Drug card flag × herb or supplement card flag", "交互檢查的比對範圍": "Interaction check coverage", "中藥卡旗標 × 最近處方": "Herb card flag × recent prescriptions" };
   // 規則自己的標籤要一字不差才換(js/preshift.js KEYWORD_RULES);「懷孕 LMP unknown」這種她寫的內容不能被切掉前半。
@@ -184,7 +184,8 @@
   const CUE_TAILS = { "(可能是家人的)": " (may be a family member)", "(可能是過敏,不是在用)": " (may be an allergy, not current use)" };
   function cueTerm(value) {
     const raw = text(value).trim(), tail = Object.keys(CUE_TAILS).find((x) => raw.endsWith(x)) || "", t = tail ? raw.slice(0, -tail.length) : raw;
-    const en = CUE_TERMS[t] || CUE_LABELS[t] || null;
+    const dated = /^(\d{4}-\d{2}-\d{2}|較早一診) (.+)$/.exec(t);   // 較早就診的來源:「2026-12-01 西藥」
+    const en = CUE_TERMS[t] || CUE_LABELS[t] || (dated && CUE_TERMS[dated[2]] ? `${dated[1] === "較早一診" ? "earlier visit" : dated[1]} ${CUE_TERMS[dated[2]]}` : null);
     return en && tail ? en + CUE_TAILS[tail] : en;
   }
   // 「為什麼沒有比對」的英文;鍵 = js/interaction-check.js 的 WHY(validate-interaction-check.js 守著兩邊一致)
@@ -401,13 +402,15 @@
     }).join("");
   }
 
-  function medicineRow(c) {
+  function medicineRow(c, lastMeds) {
     const states = { current: null, prn: ["As needed", "需要時用"], unknown: ["Status unknown", "狀態不明"], "": ["Status unknown", "狀態不明"] };
     const listed = arr(c.agentExposures).filter((e) => e && states[e.status || ""] !== undefined).map((e) =>
       `<li>${esc([e.nameText || e.agentId, e.doseText, e.frequencyText].filter(has).join(" · "))}${states[e.status || ""] ? ` <small>(${label(...states[e.status || ""])})</small>` : ""}</li>`).join("");
     const raw = has(c.currentMeds) ? `<div class="cb-original">${esc(text(c.currentMeds))}</div>` : "";
-    return `<div class="cb-row" data-cb-medicines><dt>${label("Current medication", "目前用藥")}</dt><dd>${listed ? `<ul>${listed}</ul>` : ""}${raw}${
-      listed || raw ? "" : `<strong>${label("Not recorded. Ask today.", "沒有記錄,今天要問")}</strong>`}</dd></div>`;
+    const soapMeds = lastMeds ? [lastMeds.text, ...arr(lastMeds.cards).filter((m) => m.ledger !== "listed").map((m) => m.name + (m.ledger === "stopped" ? "(用藥帳已停 stopped in medication list)" : ""))].filter(has) : [];
+    const soap = soapMeds.length ? `<div class="cb-original" data-cb-soap-meds>${esc(soapMeds.join("\n"))} <small>(${label("Written in the last SOAP; not a full list", "上次 SOAP 寫的,不是完整清單")})</small></div>` : "";
+    return `<div class="cb-row" data-cb-medicines><dt>${label("Current medication", "目前用藥")}</dt><dd>${listed ? `<ul>${listed}</ul>` : ""}${raw}${soap}${
+      listed || raw || soap ? "" : `<strong>${label("Not recorded. Ask today.", "沒有記錄,今天要問")}</strong>`}</dd></div>`;
   }
 
   function render(v, options) {
@@ -449,7 +452,7 @@
     };
     const quick = s.quick;
     // 規則只看用藥清單;只有文字時說「沒記錄」會跟旁邊印出來的用藥互相矛盾(C11 T5 修正,只換說法)。
-    const onlyText = has(c.currentMeds) && !arr(c.agentExposures).length;
+    const onlyText = (has(c.currentMeds) || has(s.lastMeds?.text)) && !arr(c.agentExposures).length;
     const asks = (quick?.ask || D.ask).filter((a) => a.kind !== "preceptor" && !String(a.source || "").includes("下次計畫"))
       .map((a) => a.kind === "ask_meds" && onlyText ? { ...a, text: a.text.replace(/^目前用藥沒記錄,/, "目前用藥只有文字、沒有整理成清單,") } : a);
     const isPriority = (a) => a.level === "high" || a.level === "flag" || a.kind === "ask_meds";
@@ -495,7 +498,7 @@
     const progress = row("Outcome", "療效", n.outcomes) + metricRows;
     // 診前卡:目前用藥放在速查(2026-12-24,C11 T5)。原本收在「詳情」裡,看診前要多點一次才看得到抗凝血藥。
     // 只搬位置:用藥帳與原文都照印;沒記錄就說沒記錄,不寫成「沒有用藥」。
-    const medicines = !o.safetyFirst ? "" : medicineRow(c);
+    const medicines = !o.safetyFirst ? "" : medicineRow(c, s.lastMeds);
     const readingModes = `<div class="cb-reading-modes" role="group" aria-label="Reading depth 閱讀層級">
         <button type="button" class="ghost" data-cb-set="quick" aria-pressed="true">${label("Brief", "速查")}</button>
         <button type="button" class="ghost" data-cb-set="clinical" aria-pressed="false">${label("Details", "詳情")}</button>

@@ -3249,7 +3249,7 @@
     },
     {
       "item_id": "package18.batch6.urticaria.inquiry_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.urticaria",
       "field": "inquiry_zh",
       "expect": [
@@ -3297,7 +3297,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;唇舌腫脹、喉嚨緊縮、呼吸困難為血管性水腫或過敏性休克前兆,需立即轉診"
+          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;突發舌頭或咽喉腫脹、喉嚨緊縮或呼吸困難時，立即撥打 911；疑似嚴重過敏反應者依急救計畫使用腎上腺素。"
         },
         {
           "dimension": "緩解與加重因素",
@@ -3313,7 +3313,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "疑似過敏性休克立即肌注腎上腺素（epinephrine）並撥打 911（抗組織胺不可替代腎上腺素！）；無警訊急性蕁麻疹通常不需廣泛過敏原檢測；慢性自發型依 EAACI 指引驗 CBC、CRP／ESR（視需要查 TSH／anti-TPO）；用藥史必核對 NSAIDs／aspirin、β-內醯胺、鴉片類、顯影劑及 ACE 抑制劑（可致無風團之緩激肽型血管性水腫，抗組織胺無效！）。"
+          "why": "疑似嚴重過敏反應時，立即使用腎上腺素並撥打 911；依患者既有急救計畫及施救者合法資格執行，抗組織胺不得取代腎上腺素。無警訊急性蕁麻疹通常不需廣泛過敏原檢測；慢性自發型依 EAACI 指引驗 CBC、CRP／ESR（視需要查 TSH／anti-TPO）；用藥史必核對 NSAIDs／aspirin、β-內醯胺、鴉片類、顯影劑及 ACE 抑制劑（可致無風團之緩激肽型血管性水腫，抗組織胺無效！）。"
         }
       ],
       "reason": "Deepen sym.urticaria clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -3334,11 +3334,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34536239/",
           "locator": "EAACI/GA2LEN/EuroGuiDerm Urticaria Guideline (PMID:34536239) & AAD Clinical Dermatology / SCAR Triage Standards"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch6.urticaria.inquiry_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.urticaria",
       "field": "inquiry_en",
       "expect": [
@@ -3386,7 +3387,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; swelling of the lips/tongue, throat tightness or breathing difficulty signal angioedema or impending anaphylaxis and require immediate referral"
+          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; for sudden tongue or throat swelling, throat tightness, or difficulty breathing, call 911 immediately; for a suspected severe allergic reaction, use epinephrine according to the emergency plan."
         },
         {
           "dimension": "Aggravating and relieving factors",
@@ -3402,7 +3403,7 @@
         },
         {
           "dimension": "Workup & Medication Audit",
-          "why": "Suspected anaphylaxis requires IMMEDIATE IM epinephrine + 911 (antihistamines NEVER replace epinephrine!); acute uncomplicated urticaria needs no broad labs; chronic spontaneous checks CBC and CRP/ESR per EAACI; audit NSAIDs/aspirin, beta-lactams, opioids, contrast, and ACEi (bradykinin angioedema without wheals!)."
+          "why": "For a suspected severe allergic reaction, use epinephrine immediately and call 911, according to the patient's existing emergency plan and the rescuer's legal qualifications; antihistamines must not replace epinephrine. Acute uncomplicated urticaria needs no broad labs; chronic spontaneous checks CBC and CRP/ESR per EAACI; audit NSAIDs/aspirin, beta-lactams, opioids, contrast, and ACEi (bradykinin angioedema without wheals!)."
         }
       ],
       "reason": "Bilingual English pair deepening sym.urticaria clinical reasoning chain.",
@@ -3423,7 +3424,8 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34536239/",
           "locator": "EAACI/GA2LEN/EuroGuiDerm Urticaria Guideline (PMID:34536239) & AAD Clinical Dermatology / SCAR Triage Standards"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch6.urticaria.sources",
@@ -6253,11 +6255,11 @@
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "測完整生命徵象（發燒、低血壓、心搏過速），必檢口腔／眼結膜／外生殖器黏膜（SJS/TEN 關鍵！）、玻片按壓測試是否褪色（區分紅斑與紫癜／瘀點）、分布是否呈單側皮節（帶狀皰疹——鼻尖水泡 Hutchinson 徵象高度警示眼部受累急診！）；限制：早期 SJS/TEN 或壞死性筋膜炎外觀可極似普通紅斑，皮膚劇痛或黏膜異常即應立刻急診。"
+          "why": "在不延誤轉診且取得適當同意的情況下，評估生命徵象、皮疹分布及可見黏膜症狀；快速擴散的紫癜、皮膚劇痛、水泡、脫皮或黏膜糜爛須立即急診；鼻尖或眼周皰疹須緊急眼科評估。皮疹若伴異常劇烈皮痛、快速擴散、水泡、皮膚剝落或黏膜糜爛，須立即急診，若伴休克、意識改變或呼吸困難則立即撥打 911。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "紅旗皮疹立即急診（血培養、CBC 含嗜酸性球、CMP 肝腎功能、凝血與皮膚科會診）；非急症視型態由醫師評估 KOH 真菌鏡檢、皮膚切片、梅毒血清或自體免疫檢驗；用藥史務必精確回溯「過去 8 週內所有新藥、OTC 與草藥」——SJS/TEN 與 DRESS 經典高危藥物包括 lamotrigine、carbamazepine、phenytoin、allopurinol、磺胺類（TMP-SMX）、NSAIDs 與 β-內醯胺抗生素！"
+          "why": "皮疹出現嚴重感染、黏膜受累或其他急症警訊時，立即急診，由接收醫療團隊決定檢驗及專科會診。非急症視型態由醫師評估 KOH 真菌鏡檢、皮膚切片、梅毒血清或自體免疫檢驗；用藥史務必精確回溯「過去 8 週內所有新藥、OTC 與草藥」——SJS/TEN 與 DRESS 經典高危藥物包括 lamotrigine、carbamazepine、phenytoin、allopurinol、磺胺類（TMP-SMX）、NSAIDs 與 β-內醯胺抗生素！"
         }
       ],
       "reason": "Deepen sym.rash clinical reasoning chain with bespoke supporting/opposing clues, physical exam maneuvers & limitations, and targeted workup/medication audit.",
@@ -6334,11 +6336,11 @@
         },
         {
           "dimension": "Physical Exam & Limits",
-          "why": "Check vitals; ALWAYS inspect oral/ocular/genital mucosa (SJS/TEN!), test blanching on diascopy (erythema vs non-blanching petechiae/purpura), and check dermatomal distribution (Hutchinson sign on nasal tip = ophthalmic zoster emergency!); limitation: early SJS/TEN and necrotizing fasciitis can look deceptively mild — severe skin pain or mucosal involvement mandates immediate ED."
+          "why": "Without delaying referral, and with appropriate consent, assess vital signs, rash distribution, and visible mucosal symptoms; rapidly spreading purpura, severe skin pain, blisters, skin peeling, or mucosal erosions needs immediate emergency department care; shingles on the tip of the nose or around the eye needs emergency ophthalmology evaluation. A rash with unusually severe skin pain, rapid spread, blisters, skin peeling, or mucosal erosions needs immediate emergency department care; with shock, altered consciousness, or difficulty breathing, call 911 immediately."
         },
         {
           "dimension": "Workup & Medication Audit",
-          "why": "Red-flag rashes require immediate ED (blood cultures, CBC with eosinophils, CMP, coags, dermatology consult); map EVERY drug, OTC, and herb started within the prior 8 weeks — classic SJS/TEN & DRESS culprits include lamotrigine, carbamazepine, phenytoin, allopurinol, TMP-SMX, NSAIDs, and beta-lactams!"
+          "why": "A rash with warning signs of severe infection, mucosal involvement, or another emergency needs immediate emergency department care; the receiving medical team decides on tests and specialist consultation. Map EVERY drug, OTC, and herb started within the prior 8 weeks — classic SJS/TEN & DRESS culprits include lamotrigine, carbamazepine, phenytoin, allopurinol, TMP-SMX, NSAIDs, and beta-lactams!"
         }
       ],
       "reason": "Bilingual English pair deepening sym.rash clinical reasoning chain.",

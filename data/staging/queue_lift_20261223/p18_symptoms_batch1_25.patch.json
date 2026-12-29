@@ -402,7 +402,7 @@
       "record_id": "sym.facial_redness",
       "field": "red_flags_zh",
       "value": [
-        "突發顏面潮紅合併蕁麻疹、唇舌咽喉腫脹、喘鳴、呼吸困難或頭暈昏厥 → 疑似過敏性休克，立即撥打 911！",
+        "突發顏面潮紅若伴唇舌咽喉腫脹、呼吸困難、喘鳴、昏厥或其他全身性嚴重過敏症狀，立即撥打 911 並依急救計畫使用腎上腺素。",
         "非妊娠成人若血壓收縮壓高於 180 或舒張壓高於 120 mmHg，並伴新發胸痛、呼吸困難、視力異常、劇烈頭痛或神經缺損，應立即撥打 911；若已有疑似中風或心肺急症警訊，不得等待血壓達上述門檻才呼叫急救。",
         "高熱伴意識混亂、頸部僵硬或不褪色紫斑，或高溫暴露後出現疑似熱射病症狀，須立即撥打 911；疑似熱射病時應在等待救護人員期間依急救規範開始降溫。",
         "單側顏面紅腫熱痛迅速擴大伴發燒（顏面丹毒／蜂窩性組織炎或眼眶感染） → 當日緊急醫療評估"
@@ -435,7 +435,7 @@
       "record_id": "sym.facial_redness",
       "field": "red_flags_en",
       "value": [
-        "Sudden facial flushing with hives, lip/tongue/throat swelling, wheezing, dyspnea, or dizziness → suspected anaphylaxis; CALL 911 IMMEDIATELY!",
+        "Sudden facial flushing with lip, tongue, or throat swelling, difficulty breathing, stridor/wheeze, fainting, or other symptoms of a severe systemic allergic reaction: call 911 immediately and use epinephrine according to the emergency plan.",
         "In a non-pregnant adult, blood pressure above 180 systolic or above 120 diastolic mmHg with new chest pain, shortness of breath, vision change, severe headache, or neurologic deficit → call 911 immediately. If there are already warning signs of stroke or a cardiopulmonary emergency, do not wait for blood pressure to reach these levels before calling.",
         "High fever with confusion, neck stiffness, or non-blanching purpura, or suspected heat stroke symptoms after heat exposure → call 911 immediately; for suspected heat stroke, begin cooling according to first-aid guidelines while waiting for responders.",
         "Rapidly spreading unilateral warm tender facial erythema with fever (erysipelas / facial or orbital cellulitis) → urgent same-day medical evaluation"
@@ -1884,7 +1884,7 @@
       "record_id": "sym.sneezing",
       "field": "red_flags_zh",
       "value": [
-        "陣發噴嚏合併喘鳴、胸悶呼吸困難、唇舌眼瞼腫脹或全身蕁麻疹 → 疑似急性過敏性休克或重度氣喘發作，立即撥打 911！",
+        "噴嚏伴喉嚨緊縮、明顯喘鳴、呼吸困難、舌咽腫脹或昏厥時，須警覺嚴重過敏反應或重度氣喘發作，立即撥打 911。",
         "頭部外傷或鼻竇手術後出現單側清亮水樣鼻涕低頭加重 → 立即就醫排除腦脊髓液鼻漏（CSF leak）",
         "持續單側鼻塞、反覆單側鼻出血、顏面麻木或眼眶紅腫視力改變 → 緊急耳鼻喉科評估排除鼻竇腫瘤或眼眶蜂窩性組織炎"
       ],
@@ -1916,7 +1916,7 @@
       "record_id": "sym.sneezing",
       "field": "red_flags_en",
       "value": [
-        "Sneezing accompanied by wheezing, dyspnea, lip/tongue/eyelid swelling, or generalized urticaria → suspected anaphylaxis or acute severe asthma; CALL 911 IMMEDIATELY!",
+        "Sneezing with throat tightness, marked wheezing, difficulty breathing, tongue or throat swelling, or fainting: suspect a severe allergic reaction or a severe asthma attack and call 911 immediately.",
         "Unilateral clear watery nasal drip worsened by leaning forward after head trauma or sinus surgery → urgent evaluation to exclude CSF rhinorrhea",
         "Persistent unilateral nasal obstruction, recurrent unilateral epistaxis, facial numbness, or orbital swelling/visual changes → urgent ENT evaluation"
       ],
@@ -2395,7 +2395,7 @@
       "field": "red_flags_zh",
       "value": [
         "惡風發熱合併劇烈頭痛、頸項僵硬、畏光、意識改變或按壓不褪色紫斑皮疹 → 疑似腦膜炎或敗血症，立即撥打 911！",
-        "惡風寒戰合併呼吸急促、胸痛、口唇發紺、低血壓或免疫低下／化療期發燒（>=38.0°C／100.4°F） → 立即急診評估！",
+        "寒戰伴嚴重呼吸困難、疑似心因性胸痛、發紺、低血壓合併灌流不良或意識改變時，立即撥打 911；化療期間體溫達 38.0°C（100.4°F）應立即聯繫腫瘤科並接受緊急醫療評估。",
         "持續發熱惡風逾 3–5 天不退或先緩解後再度惡化（二次感染／肺炎風險） → 當日醫療評估"
       ],
       "sources": [
@@ -2427,7 +2427,7 @@
       "field": "red_flags_en",
       "value": [
         "Aversion to wind/fever with severe headache, neck stiffness, photophobia, altered mental status, or non-blanching petechial rash → suspected meningitis or sepsis; CALL 911 IMMEDIATELY!",
-        "Aversion to wind/rigors with dyspnea, chest pain, cyanosis, hypotension, or fever >=38.0 C (100.4 F) during chemotherapy/immunosuppression → immediate ED evaluation!",
+        "Chills with severe difficulty breathing, suspected cardiac chest pain, cyanosis, low blood pressure with poor perfusion, or altered consciousness: call 911 immediately; a temperature of 38.0°C (100.4°F) or higher during chemotherapy means contacting oncology immediately and getting emergency medical evaluation.",
         "Persistent fever with chilliness >3–5 days or \"double sickening\" worsening after initial improvement → same-day medical evaluation for pneumonia/bacterial superinfection"
       ],
       "sources": [
@@ -6087,7 +6087,7 @@
     },
     {
       "item_id": "package18.batch1.chills.differentiation_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.chills",
       "field": "differentiation_zh",
       "value": [
@@ -6103,7 +6103,7 @@
           "points_to": [
             "pattern.true_cold_false_heat"
           ],
-          "distinguishing": "寒戰劇烈兼四肢厥冷、脈微，屬危重虛陽外越徵象，需立即就醫"
+          "distinguishing": "劇烈寒戰若伴四肢冰冷、脈搏微弱、意識改變或其他休克徵象，立即撥打 911。"
         },
         {
           "variant": "寒熱往來（一陣惡寒一陣發熱）、口苦咽乾、胸脅苦滿",
@@ -6141,11 +6141,28 @@
           "verified_at": "2026-12-17"
         }
       ],
-      "reason": "Expand TCM pattern differentials from 2 to 4 verified canonical pattern.* links while preserving all existing entries."
+      "reason": "Expand TCM pattern differentials from 2 to 4 verified canonical pattern.* links while preserving all existing entries.",
+      "expect": [
+        {
+          "variant": "惡寒重，發熱輕，無汗，頭身疼痛",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "惡寒明顯重於發熱，兼無汗、脈浮緊，風寒束表"
+        },
+        {
+          "variant": "惡寒戰慄，四肢厥冷，脈微欲絕",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "寒戰劇烈兼四肢厥冷、脈微，屬危重虛陽外越徵象，需立即就醫"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch1.chills.differentiation_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.chills",
       "field": "differentiation_en",
       "value": [
@@ -6161,7 +6178,7 @@
           "points_to": [
             "pattern.true_cold_false_heat"
           ],
-          "distinguishing": "Severe rigors with cold limbs and a faint pulse — a critical sign of Yang collapse; requires immediate medical care"
+          "distinguishing": "For severe chills with cold limbs, weak pulse, altered consciousness, or other signs of shock, call 911 immediately."
         },
         {
           "variant": "Alternating chills and fever with bitter mouth, dry throat, hypochondriac fullness",
@@ -6199,7 +6216,24 @@
           "verified_at": "2026-12-17"
         }
       ],
-      "reason": "Expand TCM pattern differentials from 2 to 4 verified canonical pattern.* links while preserving all existing entries."
+      "reason": "Expand TCM pattern differentials from 2 to 4 verified canonical pattern.* links while preserving all existing entries.",
+      "expect": [
+        {
+          "variant": "Marked chills with mild fever, no sweating, headache and body aches",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "Chills clearly outweigh fever, with no sweating and a floating tight pulse — Wind-Cold binding the exterior"
+        },
+        {
+          "variant": "Violent shivering rigors with cold extremities and a barely-perceptible pulse",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "Severe rigors with cold limbs and a faint pulse — a critical sign of Yang collapse; requires immediate medical care"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch1.chills.sources",

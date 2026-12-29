@@ -2432,7 +2432,7 @@
       "value": {
         "can_treat": "Adjunctive gentle fluid-comfort support ONLY for medically evaluated benign dependent/venous/idiopathic edema; NEVER primary care for uninvestigated or acute organ-failure edema",
         "precautions": "CRITICAL SAFETY: NEVER needle directly into tense edematous skin, lymphedematous limbs (high cellulitis risk!), varicosities, or suspected DVT (avoid massage/cupping on swollen unilateral calf -> PE dislodgement risk!). Sudden facial/hand swelling in pregnancy -> immediate OB preeclampsia check! Avoid herbal diuretics in AKI/CKD/heart failure without physician oversight",
-        "co_management": "Immediate ED referral for acute unilateral swollen warm calf (DVT), dyspnea/orthopnea/pink frothy sputum (acute pulmonary edema), or pregnancy hypertension/headache/visual changes (preeclampsia); primary care workup (BMP, UA, LFT/albumin, BNP, medication review) for all chronic bilateral edema",
+        "co_management": "Sudden swelling and pain in one limb needs same-day evaluation for deep vein thrombosis; for sudden chest pain, marked difficulty breathing, or inability to lie flat with respiratory distress, call 911 immediately; new hypertension in pregnancy needs contact with obstetrics for evaluation, and immediate emergency care if severe symptoms are present. Primary care workup (BMP, UA, LFT/albumin, BNP, medication review) for all chronic bilateral edema",
         "evidence": "unknown",
         "source": "PMID 36379502 (Am Fam Physician 2022) — Peripheral Edema: Evaluation and Management in Primary Care",
         "note": "Idiopathic edema is strictly a diagnosis of exclusion after cardiac, renal, hepatic, thyroid, venous, and medication causes are systematically ruled out"
@@ -2456,7 +2456,7 @@
       "value": {
         "can_treat": "僅限西醫排除心腎肝病變、血栓與藥物原因後之良性或靜脈性輕度水腫輔助照護",
         "precautions": "關鍵安全：單側小腿突發腫脹熱痛嚴禁按摩、拔罐或局部進針（恐致深層靜脈血栓脫落引發致命肺栓塞！）；淋巴水腫肢體禁針刺以防蜂窩性組織炎；孕婦突發臉手水腫立即排查子癇前症；未查明病因前切勿自行開立利水中藥",
-        "co_management": "出現單側腫痛、呼吸喘無法平躺（肺水腫）或孕期高血壓立即急診；慢性雙側水腫轉診家庭醫學科驗腎功能、尿蛋白、白蛋白、BNP 與審查用藥",
+        "co_management": "單側肢體突發腫痛須當日評估深層靜脈栓塞；突發胸痛、明顯呼吸困難或無法平躺且呼吸窘迫時立即撥打 911；孕期新發高血壓須聯繫產科評估，若伴嚴重症狀立即急診。慢性雙側水腫轉診家庭醫學科驗腎功能、尿蛋白、白蛋白、BNP 與審查用藥",
         "evidence": "unknown",
         "source": "PMID 36379502（Am Fam Physician 2022）——基層醫療周邊水腫評估與處置綜述",
         "note": "特發性水腫屬嚴格排除性診斷，必先排查心、腎、肝、靜脈、甲狀腺與藥物因素。"
@@ -2915,7 +2915,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Gentle adjunctive symptom support (fatigue comfort, mild headache/myalgia, sleep, olfactory/autonomic calming) within a pacing-safe multidisciplinary plan",
-        "precautions": "Screen for Post-Exertional Malaise (PEM — keep sessions brief and low-stimulation!), POTS/orthostasis (slow positional transitions!), and cardiopulmonary organ sequelae (unexplained chest pain, exertional hypoxia, new arrhythmia, or venous thromboembolism require immediate medical/cardiology workup!)",
+        "precautions": "Assess for post-exertional malaise (PEM), orthostatic intolerance, and other cardiopulmonary complications; for new suspected cardiac chest pain, severe difficulty breathing, or suspected pulmonary embolism, call 911 immediately; a drop in oxygen saturation after activity or new palpitations needs prompt medical evaluation.",
         "co_management": "Coordinate with primary care / Long COVID clinic / cardiology / pulmonology for organ-damage exclusion, POTS management, and individualized rehabilitation",
         "evidence": "unknown",
         "source": "PMID 36639608 (Nat Rev Microbiol 2023) — Long COVID: major findings, mechanisms and recommendations",
@@ -2939,7 +2939,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "於多專科照護架構中提供低刺激溫和輔助照護（緩解肌痛頭痛、睡眠障礙、壓力與輕度自律神經不適）",
-        "precautions": "必篩檢勞力後崩潰（PEM——採溫和短時低刺激！）、姿勢性心搏過速（起立緩慢！）與心肺器質併發症（胸痛、活動低血氧、新發心律不整或血栓須立即醫療評估！）",
+        "precautions": "應評估勞力後症狀惡化（PEM）、姿勢性不適與其他心肺併發症；新發疑似心因性胸痛、嚴重呼吸困難或疑似肺栓塞時立即撥打 911，活動後血氧下降或新發心悸須儘速接受醫療評估。",
         "co_management": "配合家庭醫學科／長新冠門診／心肺專科完成器官排除與個人化復健",
         "evidence": "unknown",
         "source": "PMID 36639608（Nat Rev Microbiol 2023）——長新冠核心機轉、臨床表現與處置建議",
@@ -3036,9 +3036,9 @@
       "record_id": "cond.acute_pid",
       "field": "acupuncture_scope_en",
       "value": {
-        "can_treat": "ACUTE BACTERIAL INFECTION — NOT AN ACUPUNCTURE-TREATABLE PRIMARY CONDITION! Immediately refer for empiric CDC-guideline broad-spectrum antibiotic therapy (ceftriaxone IM + doxycycline + metronidazole) and pregnancy/ectopic exclusion",
+        "can_treat": "Suspected acute pelvic inflammatory disease needs same-day referral; a qualified medical team performs pregnancy and other necessary testing and starts antibiotics promptly under CDC guidelines. Acupuncture or herbs must not replace this treatment.",
         "precautions": "CRITICAL EMERGENCY EXCLUSIONS: Always obtain immediate pregnancy test (rule out ruptured ectopic pregnancy!) and evaluate for surgical abdomen (appendicitis, ovarian torsion, ruptured tubo-ovarian abscess). NEVER treat acute lower-abdominal pain + fever/cervical motion tenderness/purulent discharge with herbs or acupuncture alone!",
-        "co_management": "Immediate urgent care / OB-GYN / ED referral for pelvic exam, NAAT testing (chlamydia/gonorrhea/HIV/syphilis), empiric antibiotics started immediately without waiting for lab results, partner treatment (past 60 days), and 72-hour clinical reassessment (inpatient IV antibiotics if pregnant, severe fever/vomiting, or suspected tubo-ovarian abscess)",
+        "co_management": "Suspected pelvic inflammatory disease needs same-day referral to OB-GYN or the emergency department, where the medical team evaluates for pregnancy, sexually transmitted infections, and other diagnoses, starts guideline-based antibiotics promptly, and arranges partner evaluation and follow-up within 72 hours; pregnancy, suspected tubo-ovarian abscess, severe systemic symptoms, or inability to tolerate oral treatment needs emergency department evaluation for hospital admission.",
         "evidence": "unknown",
         "source": "PMID 31524362 (Am Fam Physician 2019) — Pelvic Inflammatory Disease: Diagnosis, Management, and Prevention",
         "note": "Every day of delayed empiric antibiotic therapy markedly increases irreversible tubal scarring and infertility risk"
@@ -3060,9 +3060,9 @@
       "record_id": "cond.acute_pid",
       "field": "acupuncture_scope_zh",
       "value": {
-        "can_treat": "急性細菌性上生殖道感染——絕非針灸或中藥主要治療項目！須立即轉診驗孕並啟動 CDC 經驗性廣效抗生素治療，不可延誤！",
+        "can_treat": "疑似急性骨盆腔發炎須當日轉診，由具資格的醫療團隊進行妊娠及其他必要檢查，並依 CDC 指引及時開始抗生素治療，不得以針灸或中藥替代。",
         "precautions": "關鍵急症排除：育齡女性急性下腹痛必先立即驗孕排除子宮外孕破裂，並排除急性闌尾炎、卵巢扭轉與輸卵管卵巢膿瘍破裂；嚴禁單以針灸草藥拖延抗生素時機！",
-        "co_management": "立即轉診婦產科／急診接受骨盆內診、披衣菌／淋病／HIV／梅毒檢測、立即經驗性抗生素、伴侶同步治療及 72 小時追蹤（孕婦、高燒嘔吐或疑膿瘍須住院靜脈給藥）",
+        "co_management": "疑似骨盆腔發炎須當日轉診婦產科或急診，由醫療團隊評估妊娠、性傳染病及其他鑑別診斷，並依指引及時啟動抗生素治療、安排伴侶評估及 72 小時內追蹤；妊娠、疑似輸卵管卵巢膿瘍、嚴重全身症狀或無法耐受口服治療者須急診評估住院需要。",
         "evidence": "unknown",
         "source": "PMID 31524362（Am Fam Physician 2019）——骨盆腔炎診斷、處置與預防指引",
         "note": "延遲抗生素治療將大幅增加不可逆輸卵管沾黏、子宮外孕與不孕風險。"
@@ -4093,7 +4093,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Adjunctive gentle fatigue/comfort care ONLY during medically controlled remission under rheumatology/neurology supervision; NEVER primary care for active myositis",
-        "precautions": "CRITICAL SAFETY: (1) Avoid vigorous deep muscle needling or heavy eccentric exercise during active high-CK rhabdomyolytic/inflammatory flares (can falsely elevate CK and worsen muscle necrosis!). (2) New dysphagia, nasal regurgitation, dyspnea, or orthopnea = urgent medical evaluation for pharyngeal aspiration risk, respiratory muscle weakness, or rapidly progressive ILD! (3) Enforce strict CNT during high-dose steroid/methotrexate/azathioprine/rituximab immunosuppression",
+        "precautions": "CRITICAL SAFETY: (1) Avoid vigorous deep muscle needling or heavy eccentric exercise during active high-CK rhabdomyolytic/inflammatory flares (can falsely elevate CK and worsen muscle necrosis!). (2) New difficulty swallowing, repeated choking, or respiratory muscle weakness needs same-day medical evaluation; if the airway cannot be maintained, or there is severe difficulty breathing or cyanosis, call 911 immediately. For patients on immunosuppressive therapy, follow clean needle technique and infection-control standards.",
         "co_management": "Mandatory rheumatology/neurology management (CK, myositis-specific antibodies, EMG/MRI/muscle biopsy, age-appropriate malignancy screening, pulmonary HRCT/PFTs, corticosteroids + steroid-sparing immunosuppressants, supervised safe PT once CK stabilizes)",
         "evidence": "unknown",
         "source": "PMID 34857798 (Nat Rev Dis Primers 2021) — Idiopathic inflammatory myopathies",
@@ -4117,7 +4117,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "僅於風濕免疫／神經專科免疫治療控制進入緩解期後，提供溫和輔助舒緩；活動期肌炎絕非針灸主要治療項目",
-        "precautions": "關鍵安全：（1）活動期高 CK 發炎階段嚴禁深層強刺肌肉（既傷發炎肌纖維亦會干擾 CK 檢驗判讀！）。（2）出現吞嚥困難嗆咳、氣喘或呼吸無力須立即就醫排除吸入性肺炎、呼吸肌無力或肺間質病變！（3）高劑量類固醇／免疫抑制期間嚴守潔針無菌",
+        "precautions": "關鍵安全：（1）活動期高 CK 發炎階段嚴禁深層強刺肌肉（既傷發炎肌纖維亦會干擾 CK 檢驗判讀！）。（2）出現新發吞嚥困難、反覆嗆咳或呼吸肌無力時，須當日接受醫療評估；若無法維持氣道、嚴重呼吸困難或發紺，立即撥打 911。接受免疫抑制治療者應遵守潔針與感染防護規範。",
         "co_management": "配合風濕免疫／神經專科追蹤肌炎特異抗體、肌電圖／切片、惡性腫瘤篩查、肺功能及免疫抑制治療",
         "evidence": "unknown",
         "source": "PMID 34857798（Nat Rev Dis Primers 2021）——特發性發炎性肌病變綜述",
@@ -4334,7 +4334,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Cautious adjunctive comfort (gentle pain/stress relief on unaffected skin) ONLY under active rheumatology co-management",
-        "precautions": "Combine precautions from SLE, Systemic Sclerosis, and Myositis: NEVER needle ischemic Raynaud digits or taut sclerodactyly skin, avoid aggressive muscle needling during myositis flares, enforce strict CNT on immunosuppressants, and urgently refer any progressive exertional dyspnea/syncope/edema (PAH/ILD red flag!)",
+        "precautions": "Combine precautions from SLE, Systemic Sclerosis, and Myositis: NEVER needle ischemic Raynaud digits or taut sclerodactyly skin, avoid aggressive muscle needling during myositis flares, enforce strict CNT on immunosuppressants, and refer progressive exertional breathlessness or new edema promptly for cardiopulmonary medical evaluation; for syncope, acute chest pain, or severe difficulty breathing, call 911 immediately.",
         "co_management": "Mandatory rheumatology/pulmonology/cardiology surveillance (serial echocardiograms for PAH, PFTs/DLCO & HRCT for ILD, urinalysis/renal checks, CK, anti-U1 RNP/dsDNA follow-up, and organ-directed immunosuppressive/vasodilator therapy)",
         "evidence": "unknown",
         "source": "PMID 38568063 (Rev Med Suisse 2024) — Mixed connective tissue disease and its management",
@@ -4358,7 +4358,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "僅於風濕免疫科穩定追蹤下，針對非病灶皮膚區提供謹慎溫和之疼痛與壓力輔助照護",
-        "precautions": "同時遵守硬皮症與肌炎安全禁忌：嚴禁於缺血雷諾指端或硬化皮膚進針，肌炎活動期禁強刺肌肉，免疫抑制期嚴守潔針無菌；出現進行性勞力氣喘、暈厥或水腫立即轉診排查肺動脈高壓與肺間質病變！",
+        "precautions": "同時遵守硬皮症與肌炎安全禁忌：嚴禁於缺血雷諾指端或硬化皮膚進針，肌炎活動期禁強刺肌肉，免疫抑制期嚴守潔針無菌；進行性勞力呼吸困難或新發水腫須儘速接受心肺醫療評估；若出現暈厥、急性胸痛或嚴重呼吸困難，立即撥打 911。",
         "co_management": "配合風濕免疫／心肺專科定期心臟超音波、肺功能檢查、尿液腎功能與標準藥物治療",
         "evidence": "unknown",
         "source": "PMID 38568063（Rev Med Suisse 2024）——混合性結締組織病及其處置綜述",
@@ -4818,7 +4818,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "DIAGNOSTIC SIGN REQUIRING MEDICAL EVALUATION — NEVER attempt to \"disperse\" uninvestigated swollen lymph nodes with acupuncture, massage, cupping, or herbs!",
-        "precautions": "CRITICAL CANCER & INFECTION RED FLAGS: (1) ANY palpable SUPRACLAVICULAR (especially left Virchow node!), infraclavicular, or epitrochlear node -> HIGH malignancy risk, URGENT medical workup! (2) Hard, rubbery, painless, matted/fixed nodes, duration >4 weeks, generalized lymphadenopathy, or B-symptoms (fever, drenching night sweats, >10% unintentional weight loss) -> URGENT CBC/imaging/excisional biopsy! (3) NEVER needle, squeeze, cup, or vigorously massage directly over enlarged lymph nodes!",
+        "precautions": "Enlarged supraclavicular nodes, abnormal epitrochlear nodes, persistent or gradually enlarging hard, fixed nodes, or enlarged nodes with unintentional weight loss, fever, or drenching night sweats need prompt medical evaluation, and the medical team decides whether imaging, laboratory tests, or biopsy is needed; avoid direct needling or strong stimulation of enlarged lymph nodes of unknown cause.",
         "co_management": "Refer to primary care / hematology / ENT per 2025 Am Fam Physician Lymphadenopathy Guideline for targeted history, CBC w/ peripheral smear, LDH, viral/TB serologies, ultrasound/CT, and excisional biopsy (preferred over FNA for lymphoma architecture!)",
         "evidence": "unknown",
         "source": "PMID 40961306 (Am Fam Physician 2025) — Lymphadenopathy: Evaluation and Differential Diagnosis",
@@ -4842,7 +4842,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "須先釐清病因之重要臨床體徵——嚴禁對未經西醫查明病因之腫大淋巴結以針刺、推拿、拔罐或中藥「散結」拖延診斷！",
-        "precautions": "關鍵癌症與感染紅旗：（1）任何可觸及之「鎖骨上淋巴結（尤以左側 Virchow 結節！）」或滑車上淋巴結具極高惡性風險，須立即就醫！（2）無痛、堅硬或橡皮樣、沾黏固定、持續逾 4 週、全身多處腫大，或合併 B 症狀（發燒、夜間濕透盜汗、體重減輕 >10%）須盡速抽血影像與切片！（3）嚴禁直接針刺、按壓或拔罐腫大淋巴結",
+        "precautions": "鎖骨上淋巴結腫大、異常滑車上淋巴結、持續或逐漸增大的堅硬固定淋巴結，以及伴非預期體重下降、發燒或夜間大量盜汗者，應儘速接受醫療評估，由醫療團隊決定影像、檢驗或切片需要；避免直接針刺或強力刺激原因未明的腫大淋巴結。",
         "co_management": "依 2025 Am Fam Physician 指引轉介家庭醫學科／血液科／耳鼻喉科執行 CBC、LDH、影像與完整切除切片（疑似淋巴瘤須避免切片前誤用類固醇干擾病理！）",
         "evidence": "unknown",
         "source": "PMID 40961306（Am Fam Physician 2025）——淋巴結腫大評估與鑑別診斷指引",

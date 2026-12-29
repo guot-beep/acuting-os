@@ -1912,7 +1912,7 @@
           "points_to": [
             "pattern.blood_heat"
           ],
-          "distinguishing": "血熱妄行——大口咳血（24 小時 >100–200 mL 或任何呼吸窘迫）屬致命窒息急症立即撥打 911！"
+          "distinguishing": "大量、持續或快速增加的咳血，尤其伴呼吸困難、胸痛、心搏過速或意識改變，立即撥打 911；少量血絲亦應儘速就醫評估。"
         }
       ],
       "sources": [
@@ -1970,7 +1970,7 @@
           "points_to": [
             "pattern.blood_heat"
           ],
-          "distinguishing": "Blood Heat — massive hemoptysis is an airway-asphyxiation 911 emergency!"
+          "distinguishing": "Large-volume, persistent, or rapidly increasing hemoptysis, especially with difficulty breathing, chest pain, tachycardia, or altered consciousness: call 911 immediately; even small streaks of blood need prompt medical evaluation."
         }
       ],
       "sources": [
@@ -2836,14 +2836,14 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併一側面部下垂、單側肢體無力、意識改變 → 立即就醫；合併吞嚥困難需評估誤吸風險"
+          "why": "突發言語困難、單側臉部下垂、單側肢體無力或意識改變，應立即撥打 911，即使症狀已消失亦然。合併吞嚥困難需評估誤吸風險"
         },
         {
           "dimension": "誘因",
           "why": "中風病史、糖尿病、高血壓等血管危險因子提示相關風險"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.slurred_speech.inquiry_en",
@@ -2901,14 +2901,14 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "One-sided facial droop, one-sided limb weakness, or altered consciousness → seek care immediately; accompanying swallowing difficulty raises aspiration risk"
+          "why": "Sudden speech difficulty, one-sided facial droop, one-sided limb weakness, or altered consciousness → call 911 immediately, even if the symptoms have gone away; accompanying swallowing difficulty raises aspiration risk"
         },
         {
           "dimension": "Triggers",
           "why": "A history of stroke, diabetes, or hypertension flags vascular risk"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.slurred_speech.differentiation_zh",
@@ -3061,10 +3061,54 @@
     },
     {
       "item_id": "package18.batch2.wheezing.inquiry_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.wheezing",
       "field": "inquiry_zh",
       "value": [
+        {
+          "dimension": "誘因",
+          "why": "首次發作、無法解釋的喘鳴需儘速評估；接觸過敏原或蟲咬後發作提示過敏反應"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變或因呼吸困難而無法說完整句子時，立即撥打 911。靜息時喘鳴、合併流口水、快速惡化提示急症"
+        },
+        {
+          "dimension": "病程",
+          "why": "反覆發作而無明確誘因，需要進一步檢查"
+        },
+        {
+          "dimension": "理學檢查方向",
+          "why": "可在不延誤急救的情況下評估血氧、呼吸速率、呼吸費力程度及說話能力；出現吸氣性喉鳴、明顯呼吸窘迫或疑似異物阻塞時立即撥打 911。"
+        },
+        {
+          "dimension": "檢驗與檢查方向",
+          "why": "急性重度喘鳴或呼吸窘迫立即撥打 911，由急救及急診團隊依病因決定氧療、藥物與相關檢驗。穩定門診喘鳴首選「肺功能檢查含支氣管擴張劑前後反應（Spirometry）」、尖峰呼氣流速（PEF）及必要過敏原評估"
+        }
+      ],
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ],
+      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items.",
+      "expect": [
         {
           "dimension": "誘因",
           "why": "首次發作、無法解釋的喘鳴需儘速評估；接觸過敏原或蟲咬後發作提示過敏反應"
@@ -3076,14 +3120,35 @@
         {
           "dimension": "病程",
           "why": "反覆發作而無明確誘因，需要進一步檢查"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54"
+    },
+    {
+      "item_id": "package18.batch2.wheezing.inquiry_en",
+      "op": "correct",
+      "record_id": "sym.wheezing",
+      "field": "inquiry_en",
+      "value": [
+        {
+          "dimension": "Triggers",
+          "why": "A first-ever or unexplained episode needs prompt evaluation; onset after an insect sting or medication suggests possible anaphylaxis"
         },
         {
-          "dimension": "理學檢查方向",
-          "why": "立即量測血氧飽和度、呼吸速率與輔助呼吸肌使用／能否說完整句子，聽診區分「呼氣期瀰漫哮鳴音（氣喘／COPD／心衰心源性氣喘）」vs「吸氣期高調喘鳴 stridor（上呼吸道阻塞／過敏性喉水腫——立即 911！）」及單側局限哮鳴（異物或腫瘤阻塞！）"
+          "dimension": "Accompanying signs",
+          "why": "For marked difficulty breathing, blue lips, altered consciousness, or being too breathless to finish a sentence, call 911 immediately. Stridor at rest with drooling and rapid worsening suggests an emergency"
         },
         {
-          "dimension": "檢驗與檢查方向",
-          "why": "急性重度喘鳴急診處理氧氣、支氣管擴張劑與類固醇並查胸部 X 光／血氣／BNP（排除心衰竭肺水腫）；穩定門診喘鳴首選「肺功能檢查含支氣管擴張劑前後反應（Spirometry）」、尖峰呼氣流速（PEF）及必要過敏原評估"
+          "dimension": "Course",
+          "why": "Recurrent episodes without a clear trigger warrant further workup"
+        },
+        {
+          "dimension": "Physical exam focus",
+          "why": "Oxygen saturation, respiratory rate, work of breathing, and ability to speak may be assessed as long as this does not delay emergency care; for inspiratory stridor, marked respiratory distress, or suspected foreign-body obstruction, call 911 immediately."
+        },
+        {
+          "dimension": "Diagnostic workup",
+          "why": "For acute severe wheezing or respiratory distress, call 911 immediately; the EMS and emergency department teams decide on oxygen, medication, and tests according to the cause. Stable outpatient wheezing warrants spirometry with bronchodilator response and peak expiratory flow tracking"
         }
       ],
       "sources": [
@@ -3107,14 +3172,8 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items."
-    },
-    {
-      "item_id": "package18.batch2.wheezing.inquiry_en",
-      "op": "deepen",
-      "record_id": "sym.wheezing",
-      "field": "inquiry_en",
-      "value": [
+      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items.",
+      "expect": [
         {
           "dimension": "Triggers",
           "why": "A first-ever or unexplained episode needs prompt evaluation; onset after an insect sting or medication suggests possible anaphylaxis"
@@ -3126,38 +3185,9 @@
         {
           "dimension": "Course",
           "why": "Recurrent episodes without a clear trigger warrant further workup"
-        },
-        {
-          "dimension": "Physical exam focus",
-          "why": "Immediately check SpO2, RR, accessory muscle use, and ability to speak full sentences; auscultate to distinguish diffuse expiratory wheeze (asthma/COPD/CHF) vs inspiratory STRIDOR (upper airway obstruction/anaphylaxis -> 911!) vs focal monophonic wheeze (foreign body/endobronchial lesion!)"
-        },
-        {
-          "dimension": "Diagnostic workup",
-          "why": "Acute severe wheezing requires emergency O2/bronchodilators/steroids, CXR, and BNP (exclude cardiac asthma!); stable outpatient wheezing warrants spirometry with bronchodilator response and peak expiratory flow tracking"
         }
       ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
-          "locator": "Clinical Reasoning, History & Physical Exam",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "textbook",
-          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
-          "locator": "Symptom Differentiation & Pattern Links",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "url",
-          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
-          "locator": "https://medlineplus.gov/symptoms.html",
-          "url": "https://medlineplus.gov/symptoms.html",
-          "verified_at": "2026-12-18"
-        }
-      ],
-      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items."
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch2.wheezing.differentiation_zh",
@@ -3311,13 +3341,13 @@
     },
     {
       "item_id": "package18.batch2.cold_sweating.inquiry_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.cold_sweating",
       "field": "inquiry_zh",
       "value": [
         {
           "dimension": "伴隨症",
-          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；冷汗合併突發或明顯呼吸困難時立即撥打 911。"
         },
         {
           "dimension": "病程",
@@ -3333,7 +3363,7 @@
         },
         {
           "dimension": "檢驗與急診檢查方向",
-          "why": "不明原因突發冷汗淋漓第一步立刻測「指尖血糖（低血糖可於數分鐘內致命但補糖即救命！）」與「12 導程心電圖（心肌梗塞無痛或典型冷汗！）」；急診依表現補測高敏感心肌旋轉蛋白、CBC、乳酸、驗孕（子宮外孕內出血！）"
+          "why": "不明原因突發冷汗淋漓第一步立刻測「指尖血糖（低血糖可於數分鐘內致命但補糖即救命！）」與「12 導程心電圖（心肌梗塞無痛或典型冷汗！）」；急診團隊依臨床表現決定是否進行高敏感度心肌肌鈣蛋白、全血球計數、乳酸、妊娠檢驗及其他必要檢查。"
         }
       ],
       "sources": [
@@ -3357,17 +3387,32 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items."
+      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items.",
+      "expect": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+        },
+        {
+          "dimension": "病程",
+          "why": "突然發作且伴隨其他急症徵象，須視為危急狀況立即處理，不可拖延觀察"
+        },
+        {
+          "dimension": "誘因",
+          "why": "劇痛、極度恐懼、低血糖、失血後發作，各指向不同機轉"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch2.cold_sweating.inquiry_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.cold_sweating",
       "field": "inquiry_en",
       "value": [
         {
           "dimension": "Accompanying signs",
-          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; for cold sweats with sudden or marked difficulty breathing, call 911 immediately."
         },
         {
           "dimension": "Course",
@@ -3383,7 +3428,7 @@
         },
         {
           "dimension": "Diagnostic workup",
-          "why": "Immediate point-of-care FINGERSTICK GLUCOSE (treat hypoglycemia immediately!) and 12-LEAD ECG (acute MI!); ED adds serial troponin, CBC, lactate, and pregnancy test if ectopic hemorrhage possible"
+          "why": "Immediate point-of-care FINGERSTICK GLUCOSE (treat hypoglycemia immediately!) and 12-LEAD ECG (acute MI!); the emergency department team decides, based on the clinical presentation, whether high-sensitivity cardiac troponin, CBC, lactate, pregnancy testing, and other tests are needed."
         }
       ],
       "sources": [
@@ -3407,7 +3452,22 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items."
+      "reason": "Add physical-exam focus and diagnostic-workup/medication-review dimensions while preserving existing inquiry items.",
+      "expect": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+        },
+        {
+          "dimension": "Course",
+          "why": "Sudden onset with other acute warning signs must be treated as an emergency, not observed and waited out"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Onset with severe pain, extreme fear, hypoglycemia, or blood loss each points to a different mechanism"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch2.cold_sweating.differentiation_zh",
@@ -3439,7 +3499,7 @@
           "points_to": [
             "pattern.qi_deficiency"
           ],
-          "distinguishing": "門診暈針（血管迷走神經反射）：立即起針、平臥抬高下肢、鬆衣通風、清醒者予溫糖水並量血壓脈搏；若未迅速恢復或胸痛立即撥 911！"
+          "distinguishing": "門診暈針（血管迷走神經反射）：立即起針、平臥抬高下肢、鬆衣通風、清醒者予溫糖水並量血壓脈搏；冷汗伴胸痛、嚴重呼吸困難、昏厥、意識改變或疑似休克時，立即撥打 911。"
         }
       ],
       "sources": [
@@ -3495,7 +3555,7 @@
           "points_to": [
             "pattern.qi_deficiency"
           ],
-          "distinguishing": "Vasovagal needle fainting: IMMEDIATELY remove all needles, lay flat with legs elevated, check vitals/glucose; call 911 if chest pain or no rapid recovery!"
+          "distinguishing": "Vasovagal needle fainting: IMMEDIATELY remove all needles, lay flat with legs elevated, check vitals/glucose; for cold sweats with chest pain, severe difficulty breathing, fainting, altered consciousness, or suspected shock, call 911 immediately."
         }
       ],
       "sources": [
@@ -3610,14 +3670,14 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併言語謇澀、口眼喎斜、意識改變、視力改變、平衡失調 → 立即就醫"
+          "why": "突發偏癱、言語困難、口眼歪斜、意識改變、視力異常或平衡障礙，須立即撥打 911，以排除急性中風。"
         },
         {
           "dimension": "部位",
           "why": "面、臂、腿受累程度與範圍協助定位病灶"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.hemiplegia.inquiry_en",
@@ -3675,14 +3735,14 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Slurred speech, facial deviation, altered consciousness, vision change, or loss of balance → seek care immediately"
+          "why": "Sudden one-sided paralysis, speech difficulty, facial droop, altered consciousness, vision problems, or loss of balance → call 911 immediately to rule out acute stroke."
         },
         {
           "dimension": "Location",
           "why": "The extent of face/arm/leg involvement helps localise the lesion"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.hemiplegia.differentiation_zh",
@@ -3894,10 +3954,10 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併言語喪失、單側肢體無力、失去平衡、視力改變、劇烈頭痛、頸部僵硬、抽搐、突發記憶喪失或人格改變 → 立即撥打急救電話"
+          "why": "突然出現單側臉部下垂或麻木，即使沒有其他症狀，也須立即撥打 911；若另伴言語困難、肢體無力、平衡或視力異常，更應警覺中風。"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.facial_deviation.inquiry_en",
@@ -3959,10 +4019,10 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Loss of speech, one-sided limb weakness, loss of balance, vision changes, severe headache, neck stiffness, seizures, sudden memory loss or personality change → call emergency services immediately"
+          "why": "Sudden one-sided facial droop or numbness, even without other symptoms, requires an immediate call to 911; speech difficulty, limb weakness, or balance or vision problems raise the concern for stroke further."
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.facial_deviation.differentiation_zh",
@@ -4027,17 +4087,17 @@
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發症狀立即啟動急救，病因釐清後才進行中醫辨證。"
+          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發顏面無力或其他疑似中風症狀時，立即撥打 911；病因釐清且病況穩定後，再評估中醫辨證與輔助照護。"
         },
         {
           "variant": "口眼喎斜，兼肢體無力或言語、視力、平衡異常",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "突發合併神經症狀應立即撥打911或當地急救電話，不論額紋是否保留。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
+          "distinguishing": "突發單側臉部無力或下垂，不論額紋是否保留、是否伴有其他神經症狀，均應立即撥打 911，以排除中風。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.facial_deviation.differentiation_en",
@@ -4102,17 +4162,17 @@
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden symptoms require emergency response; TCM differentiation follows medical evaluation."
+          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden facial weakness or other suspected stroke symptoms -> call 911 immediately; TCM differentiation and adjunctive care are considered only after the cause is clear and the patient is stable."
         },
         {
           "variant": "Facial droop with limb weakness or speech, vision or balance changes",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "Sudden accompanying neurologic symptoms require an immediate call to 911 or the local emergency number, regardless of forehead movement. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
+          "distinguishing": "Sudden one-sided facial weakness or droop requires an immediate call to 911 to rule out stroke, whether or not forehead wrinkling is preserved and whether or not there are other neurologic symptoms. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
         }
       ],
-      "expect_basis": "main@8b110401"
+      "expect_basis": "main@77b1e15a"
     },
     {
       "item_id": "package18.batch2.facial_deviation.sources",
@@ -6587,7 +6647,7 @@
         {
           "variant": "寒戰高熱定時發作、大汗後熱退、伴劇烈頭痛肌痛（旅遊史）",
           "points_to": [],
-          "distinguishing": "傳統「瘧疾」表現對應現代原蟲瘧疾感染，須立即急診血塗片與抗瘧藥物，延誤可致命！"
+          "distinguishing": "反覆寒戰與發燒，尤其具瘧疾流行地區旅遊或暴露史者，須立即接受可進行瘧疾檢驗及治療的醫療機構評估。"
         },
         {
           "variant": "午後微熱與畏寒交替、伴盜汗消瘦、疲倦淋巴結腫大",
@@ -6643,7 +6703,7 @@
         {
           "variant": "Periodic shaking rigors followed by high fever and drenching sweats (especially post-travel)",
           "points_to": [],
-          "distinguishing": "Classical Malaria pattern — IMMEDIATE emergency blood smear & antimalarial therapy!"
+          "distinguishing": "Recurrent chills and fever, especially with travel to or exposure in a malaria-endemic area, needs immediate evaluation at a medical facility that can test for and treat malaria."
         },
         {
           "variant": "Subacute afternoon low fevers/chilliness with night sweats, weight loss, fatigue",

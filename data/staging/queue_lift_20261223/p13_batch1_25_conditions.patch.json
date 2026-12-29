@@ -971,7 +971,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Conservative, reversible pain-modulating adjunct (BMJ 2023 CPG gives a conditional recommendation in favor of acupuncture alongside strong recommendations for CBT, therapist-assisted jaw mobilization, manual trigger-point therapy, and supervised postural/jaw exercises).",
-        "precautions": "Screen carefully for giant cell arteritis (jaw claudication + age >50 + visual changes -> EMERGENCY!), dental abscess, trigeminal neuralgia, and acute closed-lock.",
+        "precautions": "New headache, jaw pain with chewing, or scalp tenderness at age 50 or older needs same-day medical evaluation to rule out giant cell arteritis; with any vision change, arrange emergency ophthalmology or emergency department evaluation immediately. Refer and differentiate other causes of temporomandibular pain according to the clinical presentation.",
         "co_management": "Refer acute closed-lock and other non-emergency findings above to a dental/orofacial pain specialist.",
         "evidence": "unknown",
         "source": "PMID 38101929 (BMJ 2023)"
@@ -991,7 +991,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "屬於保守可逆之輔助止痛選項（BMJ 2023 臨床指引對針灸給予條件式推薦，並強烈推薦認知行為治療、徒手關節鬆動、激痛點治療及指導式下頷姿勢運動）。",
-        "precautions": "務必排查巨細胞動脈炎（>50 歲咀嚼跛行伴視力變化——急診！）、齒源性膿瘍、三叉神經痛及急性閉口鎖死。",
+        "precautions": "50 歲以上患者若新發頭痛、咀嚼時下頷疼痛或頭皮壓痛，須當日接受醫療評估以排除巨細胞動脈炎；若伴視力改變，立即啟動緊急眼科或急診評估。其他顳顎疼痛原因依臨床表現轉診鑑別。",
         "co_management": "急性閉口鎖死及上述非急症情況轉診口腔顎面專科。",
         "evidence": "unknown",
         "source": "PMID 38101929 (BMJ 2023)"
@@ -1492,7 +1492,7 @@
         "Hematemesis (bright red blood or coffee-ground emesis) or melena -> EMERGENCY 911/ED (upper GI bleeding!)",
         "Severe acute abdominal pain with rigidity/guarding, bilious or feculent vomiting, or inability to pass stool/flatus -> EMERGENCY 911/ED (bowel obstruction, perforation, or mesenteric ischemia!)",
         "Thunderclap headache, a new focal neurologic deficit, acute altered consciousness, or severe headache with fever and neck stiffness -> call 911 immediately to rule out emergencies such as intracranial hemorrhage, stroke, or meningitis.",
-        "Chest pain, diaphoresis, jaw/arm radiation, or unexplained dyspnea (especially in women, elderly, or diabetics) -> EMERGENCY 911/ED (acute coronary syndrome!)",
+        "Nausea or vomiting with chest pressure, cold sweats, jaw or arm radiating pain, or sudden unexplained breathlessness: suspect acute coronary syndrome and call 911 immediately.",
         "Inability to keep fluids down >24 hours, signs of severe dehydration/oliguria, or diabetic ketoacidosis signs (polyuria, fruity breath, rapid deep breathing) -> EMERGENCY ED evaluation",
         "Any woman of reproductive age with unexplained nausea/vomiting -> check pregnancy test (rule out pregnancy / hyperemesis gravidarum / ectopic pregnancy!)"
       ],
@@ -1513,7 +1513,7 @@
         "吐鮮血、咖啡渣樣嘔吐物或解黑便——立即撥打 911 或赴急診（上消化道出血！）",
         "劇烈腹痛伴腹肌僵硬、膽汁樣或糞臭味嘔吐、停止排便排氣——立即撥打 911 或赴急診（腸阻塞、穿孔或腸繫膜缺血！）",
         "雷擊樣頭痛、新發局灶性神經缺損、急性意識改變，或劇烈頭痛合併發燒及頸部僵硬，須立即撥打 911，以排除腦出血、中風、腦膜炎等急症。",
-        "伴胸痛、冒冷汗、下頷／手臂放射痛或不明喘促（尤見於女性、高齡、糖尿病）——立即撥打 911（急性冠心症！）",
+        "噁心或嘔吐若伴胸部壓迫感、冷汗、下頷或手臂放射痛、突發不明呼吸困難，須警覺急性冠心症並立即撥打 911。",
         "無法進水超過 24 小時、重度脫水少尿，或疑糖尿病酮酸中毒（多尿、深快呼吸）——立即赴急診評估",
         "所有育齡女性不明原因噁心嘔吐——務必優先驗孕（排除懷孕、妊娠劇吐或子宮外孕！）"
       ],
@@ -2074,11 +2074,11 @@
       "record_id": "cond.cinv",
       "field": "red_flags_en",
       "value": [
-        "ANY single oral temperature ≥38.0°C (100.4°F), rigors, or chills during chemotherapy -> IMMEDIATE oncology/ED emergency evaluation for FEBRILE NEUTROPENIA (do NOT wait 1 hour and do NOT mask with antipyretics first!)",
+        "A single temperature of 38.0°C (100.4°F) or higher during chemotherapy, or chills or other infection warning signs, means contacting oncology immediately and getting emergency medical evaluation; if oncology evaluation is not quickly available, go directly to the emergency department, and do not delay because of self-treating with fever reducers or waiting to see how the temperature changes.",
         "Inability to keep oral fluids or prescribed antiemetics down for >24 hours, minimal urination, dizziness on standing, or confusion -> URGENT/ED IV hydration and electrolyte replacement",
         "Hematemesis (blood or coffee-ground vomit), severe abdominal pain/distension, or inability to pass stool/gas -> EMERGENCY 911/ED (GI bleeding, perforation, or malignant bowel obstruction!)",
         "New severe headache, focal neurologic deficits, or visual changes -> EMERGENCY ED evaluation (rule out CNS metastasis or intracranial bleed in thrombocytopenic patients!)",
-        "Severe chest pain, shortness of breath, or irregular heartbeat (note QTc prolongation risk of 5-HT3 antiemetics + hypokalemia from vomiting!) -> EMERGENCY 911/ED"
+        "Suspected cardiac chest pain, marked difficulty breathing, or palpitations with syncope, near-syncope, or hemodynamic instability: call 911 immediately."
       ],
       "sources": [
         {
@@ -2094,11 +2094,11 @@
       "record_id": "cond.cinv",
       "field": "red_flags_zh",
       "value": [
-        "化療期間「單次口溫 ≥38.0°C（100.4°F）」、寒顫或畏寒——立即聯繫腫瘤科或赴急診排除「嗜中性球低下發燒」（絕不等待 1 小時，亦不先自行吃退燒藥掩蓋！）",
+        "化療期間單次體溫達 38.0°C（100.4°F），或出現寒戰及其他感染警訊，應立即聯繫腫瘤科並接受緊急醫療評估；若無法迅速取得腫瘤科評估，直接前往急診，不應因自行服用退燒藥或等待體溫變化而延誤。",
         "無法進水或吞服處方止吐藥逾 24 小時、尿量極少、起身頭暈或意識模糊——緊急急診靜脈輸液與矯正電解質",
         "吐血／咖啡渣嘔吐物、劇烈腹痛腹脹或停止排便排氣——立即撥打 911 或急診（消化道出血、穿孔或惡性腸阻塞！）",
         "新發劇烈頭痛、神經功能缺損或視力改變——立即急診（排除中樞轉移或血小板低下致顱內出血！）",
-        "胸痛、呼吸困難或心律不整（嘔吐低血鉀合併 5-HT3 止吐藥可致 QT 延長！）——立即撥打 911 或赴急診"
+        "出現疑似心因性胸痛、明顯呼吸困難，或心悸伴暈厥、近暈厥或血流動力學不穩，立即撥打 911。"
       ],
       "sources": [
         {
@@ -2740,7 +2740,7 @@
       "record_id": "cond.food_sensitivity",
       "field": "red_flags_en",
       "value": [
-        "Hives/urticaria, lip/tongue/throat swelling (angioedema), wheezing, hoarseness, sudden dizziness, or throat tightness within minutes to 2 hours of eating -> EMERGENCY 911 + epinephrine (IgE-mediated ANAPHYLAXIS, NOT food intolerance!)",
+        "Throat tightness, tongue or throat swelling, stridor/wheeze, difficulty breathing, or fainting after eating, or acute allergic symptoms in several organ systems at once: suspect a severe allergic reaction, use epinephrine immediately, and call 911; give emergency medication according to the patient's plan and the rescuer's legal qualifications.",
         "Unintentional weight loss, bloody stools, persistent nocturnal diarrhea, iron-deficiency anemia, or growth faltering -> prompt GI evaluation (rule out celiac disease, IBD, eosinophilic GI disease, or malignancy!)",
         "Severe progressive food avoidance leading to malnutrition, micronutrient deficiencies, or disordered eating (ARFID) -> dietitian and medical/behavioral referral",
         "Severe abdominal pain with fever or persistent vomiting after eating -> urgent medical workup"
@@ -2759,7 +2759,7 @@
       "record_id": "cond.food_sensitivity",
       "field": "red_flags_zh",
       "value": [
-        "進食後數分鐘至 2 小時內出現蕁麻疹、嘴唇／舌頭／喉嚨腫脹、喘鳴、聲音沙啞、暈厥或喉頭緊縮——立即撥打 911 並使用腎上腺素（此為 IgE 過敏性休克，絕非食物不耐！）",
+        "進食後若出現喉嚨緊縮、舌咽腫脹、喘鳴、呼吸困難或昏厥，或多個器官系統同時出現急性過敏症狀，須警覺嚴重過敏反應，立即使用腎上腺素並撥打 911，急救用藥依患者計畫及施救者合法資格執行。",
         "非預期體重減輕、血便、夜間腹瀉、缺鐵性貧血或兒童生長遲滯——儘速腸胃科排查（排除乳糜瀉、IBD、嗜酸性腸胃炎或腫瘤！）",
         "過度嚴格避食導致營養不良、微量營養素缺乏或進食障礙——轉診註冊營養師與醫療團隊",
         "餐後劇烈腹痛伴發燒或持續嘔吐——儘速就醫評估"
@@ -3407,7 +3407,7 @@
       "record_id": "cond.diabetic_neuropathy",
       "field": "red_flags_en",
       "value": [
-        "Any new foot ulcer, blister, black/necrotic toe, warmth/redness/swelling, or purulent drainage -> URGENT podiatry/wound-care/ED evaluation (high risk of limb-threatening infection, osteomyelitis, and amputation!)",
+        "A new foot ulcer, blister, or suspected infection in a person with diabetes needs prompt evaluation by a foot-care specialist; rapidly spreading infection, deep infection, necrosis, or signs of systemic infection needs immediate emergency department care.",
         "Hot, red, swollen, deformed foot (often relatively painless!) -> URGENT orthopedic/podiatry evaluation (acute CHARCOT NEUROARTHROPATHY — immediate offloading mandatory!)",
         "Rapidly progressive, asymmetric, predominantly MOTOR weakness or proximal thigh wasting -> URGENT neurology workup (rule out CIDP, Guillain-Barré syndrome, diabetic amyotrophy, or spinal cord compression!)",
         "Severe orthostatic dizziness/syncope, resting tachycardia, or silent chest discomfort/dyspnea -> prompt cardiology/medical evaluation (diabetic autonomic neuropathy / silent myocardial ischemia!)"
@@ -3426,7 +3426,7 @@
       "record_id": "cond.diabetic_neuropathy",
       "field": "red_flags_zh",
       "value": [
-        "足部任何新發潰瘍、水泡、發黑壞死、紅腫發熱或流膿——緊急足科／傷口門診或急診評估（高截肢與骨髓炎風險！）",
+        "糖尿病患者出現新的足部潰瘍、水泡或疑似感染時，須儘速接受足部專業評估；若出現快速擴散的感染、深部感染、壞死或全身感染徵象，立即急診。",
         "單足發熱紅腫變形（卻常相對不痛！）——緊急骨科／足科評估（急性夏科氏神經關節病變 Charcot foot——必須立即免負重！）",
         "快速惡化、不對稱、以「運動無力」為主或近端大腿萎縮——緊急神經科排查（排除 CIDP、格林巴利、糖尿病肌萎縮或脊髓壓迫！）",
         "重度姿勢性暈厥、靜息心搏過速或無痛性胸悶氣促——儘速心臟內科評估（自主神經病變／無痛性心肌缺血！）"
@@ -3785,7 +3785,7 @@
       "value": {
         "can_treat": "Adjunctive pain-modulating option for chronic PHN AFTER skin lesions have fully crusted and healed.",
         "precautions": "NEVER needle through active/unhealed zoster vesicles (infection & viral spread risk!). In severe tactile allodynia (light touch triggers excruciating pain), use distal/contralateral/segmental points outside the hypersensitive zone rather than aggressive local stimulation.",
-        "co_management": "Never delay acute antiviral therapy (<72h) or emergency ophthalmology care during active shingles.",
+        "co_management": "Suspected acute shingles needs early medical care to assess antiviral treatment, which usually works best when started within 72 hours of symptom onset; eye symptoms or suspected eye involvement needs emergency ophthalmology evaluation, without delay even if more than 72 hours have passed.",
         "evidence": "unknown",
         "source": "PMID 38261232 (Curr Pain Headache Rep 2024)"
       },
@@ -3805,7 +3805,7 @@
       "value": {
         "can_treat": "適用於皮疹完全結痂癒合後之慢性 PHN 輔助止痛。",
         "precautions": "嚴禁針刺未癒合之活動性水泡（感染與病毒擴散風險！）。重度觸摸異常痛（輕觸即劇痛）者應避開過敏皮區，改採遠端、對側或節段鄰近取穴。",
-        "co_management": "急性帶狀皰疹期絕不可延誤 72 小時內抗病毒藥或眼科急診。",
+        "co_management": "疑似急性帶狀皰疹應儘早就醫評估抗病毒治療，治療通常以症狀出現後 72 小時內開始最有效；眼部症狀或疑似眼部受累須緊急眼科評估，即使已超過 72 小時也不可延誤。",
         "evidence": "unknown",
         "source": "PMID 38261232 (Curr Pain Headache Rep 2024)"
       },
@@ -4411,7 +4411,7 @@
         "Acute vertigo with double vision, slurred speech, difficulty swallowing, limb ataxia, facial or limb numbness or weakness, new Horner syndrome, or sudden inability to stand or walk unassisted -> call 911 immediately to rule out neurologic emergencies such as posterior circulation stroke.",
         "HINTS applies only to acute continuous vestibular syndrome with nystagmus and must be interpreted by a specially trained clinician. A normal head impulse test, direction-changing gaze-evoked nystagmus, or skew deviation can each point to a central cause, and new one-sided hearing loss should also raise concern for posterior circulation stroke. If stroke is suspected or a central danger sign is present, call 911 immediately; do not wait to complete HINTS.",
         "Sudden severe occipital or neck pain with acute vertigo or a neurologic deficit, especially after neck trauma or neck manipulation -> call 911 immediately to rule out cervical artery dissection and posterior circulation stroke.",
-        "Dizziness/presyncope with chest pain, palpitations, exertional syncope, or abnormal heart rate/hypotension -> EMERGENCY 911/ED (arrhythmia, MI, PE, GI bleed!)",
+        "Dizziness or near-syncope with chest pain, marked palpitations, exertional syncope, or signs of shock: call 911 immediately.",
         "New vertigo with sudden one-sided hearing loss needs immediate emergency department evaluation; if there is acute continuous severe vertigo, sudden inability to walk, or another stroke warning sign, call 911 immediately. The medical team rules out posterior circulation stroke and other causes of sudden sensorineural hearing loss."
       ],
       "sources": [
@@ -4431,7 +4431,7 @@
         "急性眩暈合併複視、構音困難、吞嚥困難、肢體共濟失調、臉部或肢體麻木無力、新發霍納氏徵，或突然無法獨立站立行走，應立即撥打 911，以排除後循環中風等神經急症。",
         "HINTS 僅適用於具有眼震的急性持續性前庭症候群，須由具專門訓練的臨床醫師判讀；正常頭脈衝試驗、隨注視方向改變的眼震或眼球垂直偏斜均可提示中樞病因，新發單側聽力下降亦須提高對後循環中風的警覺。疑似中風或出現中樞危險徵時立即撥打 911，不得等待完成 HINTS。",
         "突發劇烈後枕或頸部疼痛合併急性眩暈或神經缺損，尤其在頸部外傷或頸部手法操作後，應立即撥打 911，以排除頸部動脈剝離及後循環中風。",
-        "頭暈近暈厥伴胸痛、心悸、運動暈厥或低血壓——立即撥打 911（心律不整、心肌梗塞、肺栓塞或內出血！）",
+        "頭暈或近暈厥伴胸痛、明顯心悸、運動中暈厥或有休克徵象時，立即撥打 911。",
         "新發眩暈合併突發單側聽力下降須立即急診評估；若有急性持續性嚴重眩暈、突然無法行走或其他中風警訊，立即撥打 911。由醫療團隊排除後循環中風及其他突發性感音神經性聽力損失病因。"
       ],
       "sources": [
@@ -5155,7 +5155,7 @@
       "value": [
         "Polyuria, polydipsia, unintentional weight loss, nausea/vomiting, abdominal pain, or fruity breath / rapid deep breathing -> EMERGENCY 911/ED (progression to overt diabetes with DKA or hyperosmolar hyperglycemic state — HHS!)",
         "Fasting glucose ≥126 mg/dL or HbA1c ≥6.5% -> prompt medical confirmation for overt Type 2 diabetes mellitus and initiation of comprehensive diabetic risk-reduction care",
-        "Exertional chest pain/pressure, jaw/arm pain, or unexplained dyspnea -> EMERGENCY 911/ED (insulin resistance / metabolic syndrome markedly elevates coronary artery disease risk!)",
+        "New, worsening, or unevaluated exertional chest pressure, jaw or arm pain, or breathlessness suspicious for myocardial ischemia: call 911 immediately; for diagnosed, stable chronic symptoms, follow the cardiology care plan.",
         "Sudden-onset severe acanthosis nigricans (rapidly spreading velvety hyperpigmentation on neck/axillae/palms, especially in older/non-obese adults) -> URGENT medical workup (rule out paraneoplastic gastric/GI malignancy!)",
         "In patients on insulin or sulfonylureas: shakiness, sweating, confusion, or glucose <70 mg/dL -> immediate 15 g fast-acting carbohydrate (911 if unable to swallow/unconscious)"
       ],
@@ -5175,7 +5175,7 @@
       "value": [
         "多尿、劇渴、非預期體重減輕、噁心嘔吐、腹痛或深快呼吸——立即撥打 911／急診（進展為顯性糖尿病併酮酸中毒 DKA 或高滲透壓高血糖狀態 HHS！）",
         "空腹血糖 ≥126 mg/dL 或 HbA1c ≥6.5%——儘速就醫確認是否已達第二型糖尿病診斷並啟動整合防範照護",
-        "勞力性胸痛壓迫、下頷／手臂痛或不明喘促——立即撥打 911（胰島素阻抗／代謝症候群顯著升高冠心病風險！）",
+        "新發、惡化或未經評估的勞力性胸部壓迫感、下頷或手臂疼痛，或疑似心肌缺血的呼吸困難，立即撥打 911；已確診且穩定的慢性症狀依心臟科照護計畫處理。",
         "非肥胖或年長成人「短期快速惡化」之廣泛黑棘皮症（頸腋甚至掌面）——緊急醫療排查（排除副腫瘤性胃腸道惡性腫瘤！）",
         "併用胰島素或磺醯脲類者出現手抖、冷汗、意識混亂或血糖 <70 mg/dL——立即補 15 克速效糖（意識不清撥打 911）"
       ],

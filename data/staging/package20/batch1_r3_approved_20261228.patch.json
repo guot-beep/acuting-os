@@ -1,0 +1,591 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch1_r3",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "a29837b0",
+  "scope": "NCBAHM 2026 BIO Appendix A gap conditions (17 new draft condition cards)",
+  "items": [
+    {
+      "item_id": "package20.batch1.cond.giardiasis",
+      "op": "add_record",
+      "record_id": "cond.giardiasis",
+      "record": {
+        "id": "cond.giardiasis",
+        "entity_type": "biomedical_condition",
+        "name_zh": "梨形鞭毛蟲病",
+        "name_en": "Giardiasis",
+        "category": "gi",
+        "icd_hint": "A07.1",
+        "review_status": "draft",
+        "aliases_zh": [
+          "賈第蟲病",
+          "賈第鞭毛蟲感染",
+          "藍氏賈第鞭毛蟲感染"
+        ],
+        "aliases_en": [
+          "Giardia infection",
+          "Giardia duodenalis infection",
+          "Giardia lamblia infection"
+        ],
+        "summary_zh": "梨形鞭毛蟲病是由腸道原蟲 Giardia duodenalis 引起之小腸寄生蟲感染，為美國最常見之腸道寄生蟲病之一；有症狀或具特定感染控制需求者應由醫療人員評估是否需要抗原蟲藥物，部分無症狀感染者不一定需要藥物治療。",
+        "summary_en": "Giardiasis is a small-intestinal protozoal infection caused by Giardia duodenalis and one of the most common intestinal parasitic infections in the United States; symptomatic patients or those with specific transmission-control concerns should be medically assessed for antiparasitic therapy, whereas some asymptomatic infections may not require medication.",
+        "etiology_zh": "經口攝入耐氯之梨形鞭毛蟲囊體傳播，常見來源包括未經適當過濾煮沸之溪水／湖水（露營健行）、受污染飲水或泳池水、托育機構糞口接觸及國際旅遊。",
+        "etiology_en": "Transmitted via fecal-oral ingestion of chlorine-resistant Giardia cysts from untreated freshwater streams/lakes (camping/hiking), contaminated drinking or recreational water, childcare settings, and international travel.",
+        "western_pathology_zh": "囊體經胃酸刺激於十二指腸與近端空腸脫囊成滋養體，以腹側吸盤附著小腸黏膜刷狀緣但通常不侵犯黏膜下層；造成微絨毛縮短、雙醣酶（含乳糖酶）活性下降、脂肪與碳水化合物吸收不良及滲透性／脂肪瀉。",
+        "western_pathology_en": "Cysts excyst in the duodenum and proximal jejunum into trophozoites that attach to enterocyte brush borders via a ventral sucking disk without deep mucosal invasion, causing microvillous blunting, disaccharidase (including lactase) deficiency, fat/carbohydrate malabsorption, and steatorrhea.",
+        "western_context_zh": "臨床表現：潛伏期約 1–2 週，表現為水樣轉惡臭油膩漂浮便（脂肪瀉，常無血便亦少見高燒）、明顯腹脹、硫磺味噯氣、腹絞痛、噁心、疲倦及吸收不良所致體重減輕。部分病人感染清除後仍可能出現暫時性乳糖不耐受或持續腸胃症狀。\n\n理學檢查與鑑別：腹部輕度彌漫壓痛與腸音亢進、評估脫水與營養狀態；鑑別隱孢子蟲病、阿米巴痢疾、腸躁症、乳糜瀉、乳糖不耐症、小腸細菌過度增生（SIBO）與發炎性腸道疾病。\n\n診斷與治療：梨形鞭毛蟲感染可藉糞便檢驗診斷，包括直接螢光抗體檢查、抗原檢驗、分子檢驗及顯微鏡檢查。CDC 建議在不同日期採集三份糞便檢體，以提高診斷準確性，並將直接螢光抗體顯微鏡檢查列為診斷黃金標準。處方抗原蟲藥物（如 tinidazole、nitazoxanide 或 metronidazole）須由西醫開立並評估孕期用藥安全。",
+        "western_context_en": "Clinical presentation: After a 1–2 week incubation, symptoms include watery progressing to foul-smelling greasy floating stools (steatorrhea, typically non-bloody and afebrile), marked bloating, sulfurous belching, cramping, nausea, fatigue, and weight loss. Some patients may experience transient lactose intolerance or persistent gastrointestinal symptoms after the infection clears.\n\nPhysical exam & differential: Diffuse mild abdominal tenderness, hyperactive bowel sounds, and hydration/nutritional assessment; differentiate from cryptosporidiosis, amebiasis, IBS, celiac disease, primary lactose intolerance, SIBO, and IBD.\n\nWorkup & treatment: Giardia infection can be diagnosed using stool testing, including direct fluorescent antibody testing, antigen testing, molecular assays, and microscopy. CDC recommends collecting three stool specimens on separate days to improve diagnostic accuracy and identifies direct fluorescent antibody microscopy as the diagnostic gold standard. Prescription antiprotozoal therapy (tinidazole, nitazoxanide, or metronidazole) must be prescribed by a physician, with pregnancy-specific regimen selection.",
+        "risk_factors_zh": [
+          {
+            "factor": "飲用未經煮沸或適當微孔過濾之野外淡水或受污染飲水／泳池水",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30020611 (2025)；美國疾管署梨形鞭毛蟲預防"
+          },
+          {
+            "factor": "托育中心密切接觸或衛生條件受限地區旅遊",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 30020611 (2025)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Drinking untreated outdoor freshwater or swallowing contaminated recreational/drinking water",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30020611 (2025); CDC Giardia Prevention"
+          },
+          {
+            "factor": "Childcare close contact or travel to areas with limited sanitation",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 30020611 (2025)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "持續腹瀉、血便、高燒、明顯體重下降或兒童生長不良",
+            "urgency_level": "urgent",
+            "recommended_action": "儘速轉介醫療人員進行糞便檢驗、鑑別侵襲性腸炎並評估抗原蟲治療與營養支持",
+            "rationale": "血便與高燒非典型單純梨形鞭毛蟲病表現，需排除侵襲性細菌感染或發炎性腸病；長期吸收不良影響兒童發育",
+            "source": "美國疾管署梨形鞭毛蟲臨床指引"
+          },
+          {
+            "finding": "嚴重脫水、意識改變、昏厥或循環不穩定",
+            "urgency_level": "emergency",
+            "recommended_action": "立即送急診進行靜脈補液、電解質矯正與急性監測",
+            "rationale": "嚴重脫水與循環不穩定具急性器官灌流不足風險",
+            "source": "美國疾管署梨形鞭毛蟲臨床指引"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Persistent diarrhea, bloody stools, high fever, significant weight loss, or pediatric growth impairment",
+            "urgency_level": "urgent",
+            "recommended_action": "Prompt medical evaluation for stool testing, exclusion of invasive enteritis, antiparasitic assessment, and nutritional support",
+            "rationale": "Bloody stools and high fever are atypical for uncomplicated giardiasis and require excluding invasive bacterial colitis or IBD; chronic malabsorption impairs pediatric growth",
+            "source": "CDC Giardia Clinical Care & Treatment"
+          },
+          {
+            "finding": "Severe dehydration, altered mental status, syncope, or hemodynamic instability",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate ED evaluation for intravenous fluid resuscitation, electrolyte correction, and acute monitoring",
+            "rationale": "Severe dehydration and hemodynamic instability risk acute hypoperfusion",
+            "source": "CDC Giardia Clinical Care"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "針灸僅可在完成適當醫療評估、必要治療及感染控制後，作為殘留症狀的輔助照護。",
+          "precautions": "疑似梨形鞭毛蟲感染應轉介醫療人員進行診斷與治療評估。有症狀者可能需要處方抗原蟲藥物；部分無症狀感染者不一定需要藥物治療。提醒病人飲水煮沸過濾及如廁後肥皂洗手。",
+          "co_management": "由醫療人員主導糞便檢驗與治療評估。症狀持續者應重新接受醫療評估，以鑑別持續感染、再感染或感染後腸道症狀。",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署梨形鞭毛蟲臨床照護；美國疾管署梨形鞭毛蟲治療；美國疾管署梨形鞭毛蟲預防"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Acupuncture may be considered only as supportive care for residual symptoms after appropriate medical evaluation, indicated treatment, and infection control.",
+          "precautions": "Suspected Giardia infection requires referral for medical diagnosis and treatment assessment. Symptomatic patients may require prescription antiprotozoal medications, while some asymptomatic infections do not necessarily require medication. Reinforce safe water practices and hand hygiene.",
+          "co_management": "Medical clinicians lead stool testing and treatment assessment. Persistent symptoms require medical reassessment for ongoing infection, reinfection, or postinfectious gastrointestinal symptoms.",
+          "evidence": "clinical_judgment",
+          "source": "CDC Giardia Clinical Care; CDC Giardia Treatment; CDC Giardia Prevention"
+        },
+        "sign_symptom_ids": [
+          "sym.diarrhea",
+          "sym.abdominal_bloating",
+          "sym.abdominal_pain",
+          "sym.nausea",
+          "sym.weight_loss",
+          "sym.fatigue"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Parasitic infections",
+          "StatPearls — Giardiasis (2025): https://pubmed.ncbi.nlm.nih.gov/30020611/",
+          "CDC — Giardia Clinical Care: https://www.cdc.gov/giardia/hcp/clinical-care/index.html",
+          "CDC — Giardia Diagnosis and Testing: https://www.cdc.gov/giardia/hcp/diagnosis-testing/index.html",
+          "CDC — Giardia Treatment: https://www.cdc.gov/giardia/treatment/index.html",
+          "CDC — Giardia Prevention: https://www.cdc.gov/giardia/prevention/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment"
+          ],
+          "summary_en": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Prevention"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Prevention"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 30020611 (2025)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 30020611 (2025)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Diagnosis",
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Diagnosis",
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Clinical Care"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 30020611 (2025)",
+            "CDC Giardia Clinical Care"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment",
+            "CDC Giardia Prevention"
+          ],
+          "acupuncture_scope_en": [
+            "CDC Giardia Clinical Care",
+            "CDC Giardia Treatment",
+            "CDC Giardia Prevention"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppA",
+          "locator": "BIO Appendix A: Parasitic infections"
+        },
+        {
+          "type": "pubmed",
+          "id": "30020611",
+          "locator": "StatPearls — Giardiasis (2025)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/giardia/hcp/clinical-care/index.html",
+          "locator": "CDC — Giardia Clinical Care"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/giardia/hcp/diagnosis-testing/index.html",
+          "locator": "CDC — Giardia Diagnosis and Testing"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/giardia/treatment/index.html",
+          "locator": "CDC — Giardia Treatment"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/giardia/prevention/",
+          "locator": "CDC — Giardia Prevention"
+        }
+      ],
+      "revision": 4
+    },
+    {
+      "item_id": "package20.batch1.cond.enterobiasis",
+      "op": "add_record",
+      "record_id": "cond.enterobiasis",
+      "record": {
+        "id": "cond.enterobiasis",
+        "entity_type": "biomedical_condition",
+        "name_zh": "蟯蟲病",
+        "name_en": "Enterobiasis (Pinworm Infection)",
+        "category": "gi",
+        "icd_hint": "B80",
+        "review_status": "draft",
+        "aliases_zh": [
+          "蟯蟲感染",
+          "線蟲肛門搔癢",
+          "蠕形住腸線蟲感染"
+        ],
+        "aliases_en": [
+          "Pinworm infection",
+          "Enterobius vermicularis infection",
+          "Oxyuriasis"
+        ],
+        "summary_zh": "蟯蟲病是由 Enterobius vermicularis 引起之常見腸道線蟲感染，以夜間肛周劇癢為典型表現。美國蟯蟲治療包括處方 mebendazole、albendazole，以及非處方 pyrantel pamoate；治療通常需間隔兩週共兩次，感染者、同住家屬及照護者按適用情況同步處理，孕婦與兩歲以下兒童須先由醫療人員評估。",
+        "summary_en": "Enterobiasis (pinworm infection) is a common intestinal nematode infection caused by Enterobius vermicularis, classically presenting with nocturnal perianal pruritus. U.S. treatment options include prescription mebendazole and albendazole, and OTC pyrantel pamoate; treatment generally involves two doses separated by two weeks with coordinated management of infected individuals, household members, and caregivers, while pregnancy and children under two years require medical assessment.",
+        "etiology_zh": "經口攝入或吸入沾附於手指、指甲縫、寢具、衣物或玩具上的感染性蟯蟲卵而傳播；夜間抓癢極易造成反覆自體感染與家庭群聚傳染。",
+        "etiology_en": "Transmitted via fecal-oral ingestion or inhalation of infective Enterobius eggs from contaminated fingers, fingernails, bedding, clothing, or surfaces; nocturnal scratching drives frequent autoinfection and household spread.",
+        "western_pathology_zh": "吞入之蟲卵於小腸孵化，成蟲定殖於盲腸與升結腸；受孕雌蟲於宿主夜間睡眠時移行至肛門皺褶產卵，卵與分泌物引發局部強烈搔癢與抓破繼發細菌感染；罕見情況下成蟲可移行至女性外陰陰道造成陰道炎或尿道刺激。",
+        "western_pathology_en": "Ingested eggs hatch in the small intestine and adult worms mature in the cecum; gravid females migrate to perianal folds during sleep to lay eggs, triggering intense perianal pruritus, excoriations, and occasional secondary bacterial skin infection or vulvovaginitis in females.",
+        "western_context_zh": "臨床表現：蟯蟲感染最典型的症狀為夜間肛門周圍搔癢，可能導致睡眠干擾及抓傷；部分感染者無明顯症狀。女性患者偶可出現外陰或陰道刺激症狀。\n\n理學檢查與診斷：肛周皮膚抓痕或紅斑，偶可見細小白色線狀成蟲；標準診斷為連續 3 個清晨（排便與清洗前）以透明膠帶黏貼肛周皮膚後鏡檢蟲卵（Scotch tape test），常規糞便蟲卵檢查敏感度極低。\n\n鑑別診斷：痔瘡、肛裂、肛周念珠菌感染、接觸性皮膚炎、疥瘡、乾癬與外陰陰道炎。\n\n治療原則：美國蟯蟲治療包括處方 mebendazole、albendazole，以及非處方 pyrantel pamoate；治療通常需間隔兩週共兩次，感染者、同住家屬及照護者按適用情況同步處理。孕婦與兩歲以下兒童須先由醫療人員評估。為降低再感染，感染者、同住家庭成員及照護者應依醫療建議同步接受治療，並在最後一次治療後至少兩週持續勤洗手、晨間沐浴、修剪指甲及清洗衣物與寢具等衛生措施。",
+        "western_context_en": "Clinical presentation: The characteristic symptom of pinworm infection is nocturnal perianal itching, which may cause sleep disturbance and excoriations. Some infected individuals are asymptomatic. Vulvar or vaginal irritation can occasionally occur in female patients.\n\nPhysical exam & diagnosis: Perianal excoriations or erythema; diagnosis is confirmed by the early-morning adhesive cellulose tape test applied to perianal skin on three consecutive mornings before bathing or defecation (routine stool ova/parasite exam has very low sensitivity).\n\nDifferential diagnosis: Hemorrhoids, anal fissure, perianal candidiasis, contact dermatitis, scabies, psoriasis, and vulvovaginitis.\n\nManagement: U.S. treatment options include prescription mebendazole and albendazole, and OTC pyrantel pamoate; treatment generally involves two doses separated by two weeks with coordinated household/caregiver management, and pregnancy or age under two years requires medical assessment. To reduce reinfection, infected individuals, household members, and caregivers should receive simultaneous treatment as medically advised. Handwashing, morning bathing, nail trimming, and laundering of clothing and bedding should continue for at least two weeks after the final treatment.",
+        "risk_factors_zh": [
+          {
+            "factor": "學齡兒童群聚環境、同住者感染或咬指甲／未徹底洗手",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30725659 (2026)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "School-age congregate settings, infected household contacts, nail biting, or suboptimal hand hygiene",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30725659 (2026)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "急性劇烈右下腹痛，尤其合併腹肌防衛、嘔吐或發燒者",
+            "urgency_level": "emergency",
+            "recommended_action": "立即轉急診排除闌尾炎及其他急腹症",
+            "rationale": "劇烈右下腹痛伴腹膜刺激徵象或發燒屬急腹症警訊，須立即外科評估",
+            "source": "NIDDK 闌尾炎指引"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Acute severe right lower quadrant abdominal pain, particularly with guarding, vomiting, or fever",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate ED evaluation to exclude appendicitis or another acute abdominal emergency",
+            "rationale": "Acute severe RLQ pain with peritoneal signs or fever is a surgical emergency until excluded",
+            "source": "NIDDK Appendicitis"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用作為除蟲主治；蟯蟲病須以驅蟲藥物治療（處方或非處方），並按適用情況同步處理同住家屬與照護者",
+          "precautions": "落實診所手部衛生與環境清潔，避免將感染性蟲卵散播於診療床單；不以針灸或未驗證草藥取代驅蟲藥",
+          "co_management": "美國蟯蟲治療包含處方 mebendazole、albendazole 與非處方 pyrantel pamoate（常採間隔兩週共兩次，並依情況同步處理同住家屬與照護者）；孕婦與兩歲以下兒童須先由醫療人員評估。針灸不作為驅蟲治療。",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署蟯蟲臨床概述；美國疾管署蟯蟲預防"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not a primary acupuncture indication; enterobiasis requires anthelmintic medication (prescription or OTC) with coordinated management of household members and caregivers",
+          "precautions": "Maintain strict hand hygiene and linen sanitation to prevent egg transmission in clinic; do not substitute acupuncture for anthelmintic therapy",
+          "co_management": "U.S. treatment includes prescription mebendazole/albendazole and OTC pyrantel pamoate (typically two doses separated by two weeks, with coordinated household/caregiver management); pregnancy and children under two years require medical assessment. Acupuncture does not treat pinworm infection.",
+          "evidence": "clinical_judgment",
+          "source": "CDC Pinworm Clinical Overview; CDC Pinworm Prevention"
+        },
+        "sign_symptom_ids": [
+          "sym.pruritus"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Parasitic infections",
+          "StatPearls — Enterobius Vermicularis (2026): https://pubmed.ncbi.nlm.nih.gov/30725659/",
+          "CDC — Pinworm Clinical Overview: https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+          "CDC — Diagnosing Pinworm: https://www.cdc.gov/pinworm/diagnosing/",
+          "CDC — Pinworm Prevention: https://www.cdc.gov/pinworm/prevention/index.html",
+          "NIDDK — Appendicitis Symptoms and Causes: https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/symptoms-causes"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 30725659 (2026)",
+            "CDC Pinworm Clinical Overview"
+          ],
+          "summary_en": [
+            "StatPearls PMID 30725659 (2026)",
+            "CDC Pinworm Clinical Overview"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 30725659 (2026)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 30725659 (2026)"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 30725659 (2026)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 30725659 (2026)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 30725659 (2026)",
+            "CDC Pinworm Diagnosing",
+            "CDC Pinworm Prevention",
+            "CDC Pinworm Clinical Overview"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 30725659 (2026)",
+            "CDC Pinworm Diagnosing",
+            "CDC Pinworm Prevention",
+            "CDC Pinworm Clinical Overview"
+          ],
+          "red_flags_zh": [
+            "NIDDK Appendicitis"
+          ],
+          "red_flags_en": [
+            "NIDDK Appendicitis"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC Pinworm Clinical Overview",
+            "CDC Pinworm Prevention"
+          ],
+          "acupuncture_scope_en": [
+            "CDC Pinworm Clinical Overview",
+            "CDC Pinworm Prevention"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppA",
+          "locator": "BIO Appendix A: Parasitic infections"
+        },
+        {
+          "type": "pubmed",
+          "id": "30725659",
+          "locator": "StatPearls — Enterobius Vermicularis (2026)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/pinworm/hcp/clinical-overview/index.html",
+          "locator": "CDC — Pinworm Clinical Overview"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/pinworm/diagnosing/",
+          "locator": "CDC — Diagnosing Pinworm"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/pinworm/prevention/index.html",
+          "locator": "CDC — Pinworm Prevention"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/appendicitis/symptoms-causes",
+          "locator": "NIDDK — Appendicitis Symptoms and Causes"
+        }
+      ],
+      "revision": 4
+    },
+    {
+      "item_id": "package20.batch1.cond.melanocytic_nevus",
+      "op": "add_record",
+      "record_id": "cond.melanocytic_nevus",
+      "record": {
+        "id": "cond.melanocytic_nevus",
+        "entity_type": "biomedical_condition",
+        "name_zh": "黑色素細胞痣",
+        "name_en": "Melanocytic Nevus (Mole)",
+        "category": "derm",
+        "icd_hint": "D22",
+        "review_status": "draft",
+        "aliases_zh": [
+          "黑痣",
+          "色素痣",
+          "後天性黑色素細胞痣"
+        ],
+        "aliases_en": [
+          "Mole",
+          "Acquired melanocytic nevus",
+          "Pigmented nevus"
+        ],
+        "summary_zh": "黑色素細胞痣是皮膚黑色素細胞良性增生形成之常見色素病灶；臨床核心為透過 ABCDE 警訊與「醜小鴨徵象」辨識可疑黑色素瘤並及時轉診皮膚科，針灸操作嚴禁直接針刺於痣或任何未確診之可疑皮膚病灶上。",
+        "summary_en": "A melanocytic nevus (mole) is a common benign proliferation of cutaneous melanocytes; the clinical priority is screening for melanoma warning signs using the ABCDE criteria and ugly-duckling sign for prompt dermatology referral, while strictly avoiding needling directly through moles or suspicious skin lesions.",
+        "etiology_zh": "分為先天性（出生或嬰兒期出現）與後天性（兒童至青壯年受遺傳體質與紫外線累積暴露影響形成）；常見組織學亞型含交界痣、複合痣與真皮內痣，以及非典型／發育不良痣。",
+        "etiology_en": "Classified as congenital (present at birth or infancy) or acquired (developing in childhood through young adulthood driven by genetic predisposition and cumulative UV exposure); histologic types include junctional, compound, intradermal, and atypical/dysplastic nevi.",
+        "western_pathology_zh": "良性黑色素細胞（痣細胞，常攜帶 BRAF 或 NRAS 體細胞突變但進入細胞衰老停滯）於表皮真皮交界或真皮層聚集形成邊界清晰、色素均勻之良性巢狀結構；若喪失衰老抑制並累積額外基因突變，可能進展為惡性黑色素瘤。",
+        "western_pathology_en": "Benign nevomelanocytes (often harboring BRAF or NRAS mutations constrained by oncogene-induced senescence) cluster at the dermoepidermal junction or dermis as symmetric, uniformly pigmented nests; loss of senescence checkpoints and additional mutations can drive transformation into malignant melanoma.",
+        "western_context_zh": "臨床表現與理學檢查：良性色素痣通常具有相對對稱、邊界規則、色澤均勻及長期穩定等特徵，但大小並不能單獨區分良惡性。黑色素瘤警訊包括 A：不對稱；B：邊界不規則；C：顏色不均；D：直徑通常超過 6 mm，但較小病灶亦可能為黑色素瘤；E：大小、形狀、顏色或症狀出現變化。與其他痣顯著不同的「醜小鴨徵象」亦應提高警覺。任何可疑病灶應儘速轉介皮膚科，由專科醫師決定皮膚鏡及切片適應症。\n\n鑑別診斷：惡性黑色素瘤、脂漏性角化症（老人斑，貼附感）、色素性基底細胞癌、皮膚纖維瘤、血管瘤／血栓性血管角皮瘤及雀斑。\n\n轉診與針灸安全：任何出現 ABCDE 警訊、近期變化、出血潰瘍或「醜小鴨徵象」的病灶均應儘速轉診皮膚科，由專科醫師決定皮膚鏡及切片適應症；針灸與艾灸嚴禁直接施作於痣、凸起色素病灶或未確診之可疑皮膚病變上，以免造成外傷發炎干擾皮膚鏡與病理判讀或誘發局部出血感染。",
+        "western_context_en": "Clinical presentation & exam: Benign melanocytic nevi are often relatively symmetric, regularly bordered, uniformly pigmented, and stable over time, but lesion size alone does not distinguish benign from malignant lesions. Melanoma warning signs follow ABCDE: A, asymmetry; B, irregular borders; C, variation in color; D, diameter often greater than 6 mm, although melanomas may be smaller; and E, evolution in size, shape, color, or symptoms. An ugly-duckling lesion that differs substantially from other nevi also raises concern. Suspicious lesions require prompt dermatology referral, with dermoscopy and biopsy determined by the specialist as indicated.\n\nDifferential diagnosis: Malignant melanoma, seborrheic keratosis, pigmented basal cell carcinoma, dermatofibroma, thrombosed hemangioma, and solar lentigo.\n\nReferral & acupuncture safety: Any changing mole, ABCDE-positive lesion, bleeding/ulcerating lesion, or ugly-duckling lesion requires prompt dermatology referral, with dermoscopy and biopsy determined by the specialist as indicated. Never needle or apply moxibustion directly into a nevus or suspicious skin lesion, as local trauma can cause bleeding, infection, or inflammatory distortion of dermatologic evaluation.",
+        "risk_factors_zh": [
+          {
+            "factor": "強烈間歇性紫外線日曬、曬傷史或人工日光浴床暴露（註：為黑色素瘤之風險因子，非單純良性痣形成原因）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls 惡性黑色素瘤 PMID 29262210 (2024)"
+          },
+          {
+            "factor": "白皙易曬傷膚質、全身超過 50 顆痣、非典型痣或黑色素瘤個人／家族史（註：為黑色素瘤之風險因子，非單純良性痣形成原因）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls 惡性黑色素瘤 PMID 29262210 (2024)；StatPearls 發育不良痣 PMID 29489189 (2022)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Intense intermittent UV sun exposure, blistering sunburns, or indoor tanning (melanoma risk factor rather than sole cause of benign nevi)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          },
+          {
+            "factor": "Fair sun-sensitive skin, >50 nevi, atypical/dysplastic nevi, or personal/family history of melanoma (melanoma risk factor rather than sole cause of benign nevi)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls Malignant Melanoma PMID 29262210 (2024); StatPearls Dysplastic Nevi PMID 29489189 (2022)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "具 ABCDE 警訊（不對稱、邊緣不規則、顏色不均、直徑超過 6 mm 或小於 6 mm 但新發／持續演變）、「醜小鴨」異樣痣、出血、潰瘍或久不癒合病灶",
+            "urgency_level": "urgent",
+            "recommended_action": "儘速轉介皮膚科進行專業評估與皮膚鏡檢查，必要時由醫師決定切片；切勿於可疑病灶直接針刺或艾灸",
+            "rationale": "早期黑色素瘤經外科切除預後極佳，延誤診斷將大幅提高轉移與死亡率",
+            "source": "美國皮膚科醫學會黑色素瘤 ABCDE；StatPearls 惡性黑色素瘤 PMID 29262210 (2024)"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "ABCDE warning signs (asymmetry, border irregularity, color variation, diameter >6 mm—noting melanomas can also be smaller—or any new/evolving/distinctive lesion), bleeding, ulceration, or non-healing pigmented lesion",
+            "urgency_level": "urgent",
+            "recommended_action": "Promptly refer for dermatologic assessment and dermoscopy, with biopsy when clinically indicated; never needle or apply moxibustion over suspicious lesions",
+            "rationale": "Early excision of thin melanoma carries an excellent prognosis, whereas diagnostic delay markedly increases metastasis and mortality",
+            "source": "AAD ABCDEs of Melanoma; StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——色素痣非針灸治療對象；針灸師在體表取穴時具重要之皮膚警訊篩檢與轉診角色",
+          "precautions": "取穴時若穴位正好位於痣或可疑色素病灶上，嚴禁直接下針或施灸，應微調避開該病灶或改選遠端穴位",
+          "co_management": "發現符合 ABCDE 警訊或近期變化之病灶，記錄部位與外觀並轉診皮膚科或基層醫師評估",
+          "evidence": "clinical_judgment",
+          "source": "美國皮膚科醫學會黑色素瘤 ABCDE；CCAHM 潔針技術手冊（第 7 版）"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — melanocytic nevi are not treated with acupuncture; practitioners serve a key observational screening and referral role during skin inspection",
+          "precautions": "Never needle or apply moxibustion directly into a mole or suspicious pigmented lesion; shift needle placement around benign nevi or select alternative points",
+          "co_management": "Document lesion location/features and refer promptly to dermatology or primary care for any ABCDE-positive or changing lesion",
+          "evidence": "clinical_judgment",
+          "source": "AAD ABCDEs of Melanoma; CCAHM Clean Needle Technique Manual (7th ed.)"
+        },
+        "sign_symptom_ids": [
+          "sym.rash"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Noncontagious skin conditions (moles)",
+          "AAD — ABCDEs of Melanoma: https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma",
+          "StatPearls — Malignant Melanoma (2024): https://pubmed.ncbi.nlm.nih.gov/29262210/",
+          "StatPearls — Dysplastic Nevi (2022): https://pubmed.ncbi.nlm.nih.gov/29489189/",
+          "StatPearls — Congenital Melanocytic Nevi (2024): https://pubmed.ncbi.nlm.nih.gov/33085315/",
+          "Nature (2005) — BRAFE600-associated senescence-like cell cycle arrest of human naevi: https://pubmed.ncbi.nlm.nih.gov/16079850/",
+          "CCAHM — Clean Needle Technique Manual (7th ed.): https://www.ccahm.org/Document.asp?DocID=10950"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "summary_en": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "etiology_zh": [
+            "StatPearls Dysplastic Nevi PMID 29489189 (2022)",
+            "StatPearls PMID 33085315 (2024)"
+          ],
+          "etiology_en": [
+            "StatPearls Dysplastic Nevi PMID 29489189 (2022)",
+            "StatPearls PMID 33085315 (2024)"
+          ],
+          "western_pathology_zh": [
+            "Nature PMID 16079850 (2005)",
+            "StatPearls Dysplastic Nevi PMID 29489189 (2022)",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          ],
+          "western_pathology_en": [
+            "Nature PMID 16079850 (2005)",
+            "StatPearls Dysplastic Nevi PMID 29489189 (2022)",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          ],
+          "western_context_zh": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "western_context_en": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "red_flags_zh": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          ],
+          "red_flags_en": [
+            "AAD ABCDEs of Melanoma",
+            "StatPearls Malignant Melanoma PMID 29262210 (2024)"
+          ],
+          "acupuncture_scope_zh": [
+            "AAD ABCDEs of Melanoma",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "acupuncture_scope_en": [
+            "AAD ABCDEs of Melanoma",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "type": "board_outline",
+          "id": "NCBAHM_BIO_2026_AppA",
+          "locator": "BIO Appendix A: Noncontagious skin conditions (moles)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.aad.org/public/diseases/skin-cancer/abcdes-melanoma",
+          "locator": "AAD — ABCDEs of Melanoma"
+        },
+        {
+          "type": "pubmed",
+          "id": "29262210",
+          "locator": "StatPearls — Malignant Melanoma (2024)"
+        },
+        {
+          "type": "pubmed",
+          "id": "29489189",
+          "locator": "StatPearls — Dysplastic Nevi (2022)"
+        },
+        {
+          "type": "pubmed",
+          "id": "33085315",
+          "locator": "StatPearls — Congenital Melanocytic Nevi (2024)"
+        },
+        {
+          "type": "pubmed",
+          "id": "16079850",
+          "locator": "Nature (2005) — BRAFE600-associated senescence-like cell cycle arrest of human naevi"
+        },
+        {
+          "type": "url",
+          "url": "https://www.ccahm.org/Document.asp?DocID=10950",
+          "locator": "CCAHM — Clean Needle Technique Manual (7th ed.)"
+        }
+      ],
+      "revision": 4
+    }
+  ]
+}

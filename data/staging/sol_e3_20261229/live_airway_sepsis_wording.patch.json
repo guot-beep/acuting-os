@@ -1,0 +1,675 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_e3_live",
+  "batch": "live_airway_sepsis",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "fc0b0d54",
+  "scope": "線上 4 張症狀卡(喘鳴、冷汗、蕁麻疹、寒戰)的急症用字改寫明 911",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_e3_live.wheezing.inquiry_zh",
+      "op": "correct",
+      "record_id": "sym.wheezing",
+      "field": "inquiry_zh",
+      "expect": [
+        {
+          "dimension": "誘因",
+          "why": "首次發作、無法解釋的喘鳴需儘速評估；接觸過敏原或蟲咬後發作提示過敏反應"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變、無法言語或飲水 → 立即就醫；靜息時喘鳴、合併流口水、快速惡化提示急症"
+        },
+        {
+          "dimension": "病程",
+          "why": "反覆發作而無明確誘因，需要進一步檢查"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "誘因",
+          "why": "首次發作、無法解釋的喘鳴需儘速評估；接觸過敏原或蟲咬後發作提示過敏反應"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變或因呼吸困難而無法說完整句子時，立即撥打 911。靜息時喘鳴、合併流口水、快速惡化提示急症"
+        },
+        {
+          "dimension": "病程",
+          "why": "反覆發作而無明確誘因，需要進一步檢查"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.wheezing.inquiry_en",
+      "op": "correct",
+      "record_id": "sym.wheezing",
+      "field": "inquiry_en",
+      "expect": [
+        {
+          "dimension": "Triggers",
+          "why": "A first-ever or unexplained episode needs prompt evaluation; onset after an insect sting or medication suggests possible anaphylaxis"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Significant breathlessness, blue lips/skin, confusion, or inability to speak or drink normally → seek emergency care; stridor at rest with drooling and rapid worsening suggests an emergency"
+        },
+        {
+          "dimension": "Course",
+          "why": "Recurrent episodes without a clear trigger warrant further workup"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "Triggers",
+          "why": "A first-ever or unexplained episode needs prompt evaluation; onset after an insect sting or medication suggests possible anaphylaxis"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "For marked difficulty breathing, blue lips, altered consciousness, or being too breathless to finish a sentence, call 911 immediately. Stridor at rest with drooling and rapid worsening suggests an emergency"
+        },
+        {
+          "dimension": "Course",
+          "why": "Recurrent episodes without a clear trigger warrant further workup"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.cold_sweating.inquiry_zh",
+      "op": "correct",
+      "record_id": "sym.cold_sweating",
+      "field": "inquiry_zh",
+      "expect": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+        },
+        {
+          "dimension": "病程",
+          "why": "突然發作且伴隨其他急症徵象，須視為危急狀況立即處理，不可拖延觀察"
+        },
+        {
+          "dimension": "誘因",
+          "why": "劇痛、極度恐懼、低血糖、失血後發作，各指向不同機轉"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "伴隨症",
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；冷汗合併突發或明顯呼吸困難時立即撥打 911。"
+        },
+        {
+          "dimension": "病程",
+          "why": "突然發作且伴隨其他急症徵象，須視為危急狀況立即處理，不可拖延觀察"
+        },
+        {
+          "dimension": "誘因",
+          "why": "劇痛、極度恐懼、低血糖、失血後發作，各指向不同機轉"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.cold_sweating.inquiry_en",
+      "op": "correct",
+      "record_id": "sym.cold_sweating",
+      "field": "inquiry_en",
+      "expect": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+        },
+        {
+          "dimension": "Course",
+          "why": "Sudden onset with other acute warning signs must be treated as an emergency, not observed and waited out"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Onset with severe pain, extreme fear, hypoglycemia, or blood loss each points to a different mechanism"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "Accompanying signs",
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; for cold sweats with sudden or marked difficulty breathing, call 911 immediately."
+        },
+        {
+          "dimension": "Course",
+          "why": "Sudden onset with other acute warning signs must be treated as an emergency, not observed and waited out"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Onset with severe pain, extreme fear, hypoglycemia, or blood loss each points to a different mechanism"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.urticaria.inquiry_zh",
+      "op": "correct",
+      "record_id": "sym.urticaria",
+      "field": "inquiry_zh",
+      "expect": [
+        {
+          "dimension": "誘因",
+          "why": "藥物、食物、感染、冷熱刺激、摩擦、日曬、情緒或運動,是找出病因與選擇證型最重要的一問"
+        },
+        {
+          "dimension": "風團色澤與性狀",
+          "why": "色紅灼熱屬風熱,色淡遇冷加重屬風寒,反覆日久色淡皮乾屬血虛生風,紅腫成片灼熱刺癢提示濕熱夾雜"
+        },
+        {
+          "dimension": "病程長短",
+          "why": "初發驟起多屬外感風邪(風寒/風熱);反覆發作超過六週、體虛易感者多屬血虛風燥或瘀血內阻"
+        },
+        {
+          "dimension": "部位與誘發情境",
+          "why": "全身泛發或侷限特定部位(受壓處、日曬處、多汗部位、遇冷部位)提示不同誘發型蕁麻疹亞型,影響迴避誘因的建議"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;唇舌腫脹、喉嚨緊縮、呼吸困難為血管性水腫或過敏性休克前兆,需立即轉診"
+        },
+        {
+          "dimension": "緩解與加重因素",
+          "why": "遇熱遇冷加重或緩解、抓搔後範圍擴大、洗熱水澡或運動後發作(提示膽鹼性蕁麻疹),皆有助辨別誘發機轉與證型"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "誘因",
+          "why": "藥物、食物、感染、冷熱刺激、摩擦、日曬、情緒或運動,是找出病因與選擇證型最重要的一問"
+        },
+        {
+          "dimension": "風團色澤與性狀",
+          "why": "色紅灼熱屬風熱,色淡遇冷加重屬風寒,反覆日久色淡皮乾屬血虛生風,紅腫成片灼熱刺癢提示濕熱夾雜"
+        },
+        {
+          "dimension": "病程長短",
+          "why": "初發驟起多屬外感風邪(風寒/風熱);反覆發作超過六週、體虛易感者多屬血虛風燥或瘀血內阻"
+        },
+        {
+          "dimension": "部位與誘發情境",
+          "why": "全身泛發或侷限特定部位(受壓處、日曬處、多汗部位、遇冷部位)提示不同誘發型蕁麻疹亞型,影響迴避誘因的建議"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;突發舌頭或咽喉腫脹、喉嚨緊縮或呼吸困難時，立即撥打 911；疑似嚴重過敏反應者依急救計畫使用腎上腺素。"
+        },
+        {
+          "dimension": "緩解與加重因素",
+          "why": "遇熱遇冷加重或緩解、抓搔後範圍擴大、洗熱水澡或運動後發作(提示膽鹼性蕁麻疹),皆有助辨別誘發機轉與證型"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.urticaria.inquiry_en",
+      "op": "correct",
+      "record_id": "sym.urticaria",
+      "field": "inquiry_en",
+      "expect": [
+        {
+          "dimension": "Trigger",
+          "why": "Drugs, food, infection, heat/cold exposure, friction, sun exposure, emotion or exercise — the single highest-yield question for identifying cause and TCM pattern"
+        },
+        {
+          "dimension": "Wheal color and character",
+          "why": "Red and hot suggests wind-heat; pale and worse with cold suggests wind-cold; pale, dry and long-standing suggests blood deficiency generating wind; extensive red swelling with burning and stinging itch points to intermingled damp-heat"
+        },
+        {
+          "dimension": "Duration of illness",
+          "why": "Sudden new onset usually reflects external wind invasion (wind-cold/wind-heat); recurrence beyond six weeks in a constitutionally deficient patient more often reflects blood deficiency with wind-dryness or blood stasis"
+        },
+        {
+          "dimension": "Location and provoking context",
+          "why": "Generalized versus confined to specific sites (areas of pressure, sun exposure, sweat-prone skin, or cold contact) points to different inducible-urticaria subtypes and shapes trigger-avoidance advice"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; swelling of the lips/tongue, throat tightness or breathing difficulty signal angioedema or impending anaphylaxis and require immediate referral"
+        },
+        {
+          "dimension": "Aggravating and relieving factors",
+          "why": "Worse or better with heat/cold, spreading after scratching, or onset after a hot shower or exercise (suggesting cholinergic urticaria) — all help identify the trigger mechanism and pattern"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "Trigger",
+          "why": "Drugs, food, infection, heat/cold exposure, friction, sun exposure, emotion or exercise — the single highest-yield question for identifying cause and TCM pattern"
+        },
+        {
+          "dimension": "Wheal color and character",
+          "why": "Red and hot suggests wind-heat; pale and worse with cold suggests wind-cold; pale, dry and long-standing suggests blood deficiency generating wind; extensive red swelling with burning and stinging itch points to intermingled damp-heat"
+        },
+        {
+          "dimension": "Duration of illness",
+          "why": "Sudden new onset usually reflects external wind invasion (wind-cold/wind-heat); recurrence beyond six weeks in a constitutionally deficient patient more often reflects blood deficiency with wind-dryness or blood stasis"
+        },
+        {
+          "dimension": "Location and provoking context",
+          "why": "Generalized versus confined to specific sites (areas of pressure, sun exposure, sweat-prone skin, or cold contact) points to different inducible-urticaria subtypes and shapes trigger-avoidance advice"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; for sudden tongue or throat swelling, throat tightness, or difficulty breathing, call 911 immediately; for a suspected severe allergic reaction, use epinephrine according to the emergency plan."
+        },
+        {
+          "dimension": "Aggravating and relieving factors",
+          "why": "Worse or better with heat/cold, spreading after scratching, or onset after a hot shower or exercise (suggesting cholinergic urticaria) — all help identify the trigger mechanism and pattern"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.chills.differentiation_zh",
+      "op": "correct",
+      "record_id": "sym.chills",
+      "field": "differentiation_zh",
+      "expect": [
+        {
+          "variant": "惡寒重，發熱輕，無汗，頭身疼痛",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "惡寒明顯重於發熱，兼無汗、脈浮緊，風寒束表"
+        },
+        {
+          "variant": "惡寒戰慄，四肢厥冷，脈微欲絕",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "寒戰劇烈兼四肢厥冷、脈微，屬危重虛陽外越徵象，需立即就醫"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "variant": "惡寒重，發熱輕，無汗，頭身疼痛",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "惡寒明顯重於發熱，兼無汗、脈浮緊，風寒束表"
+        },
+        {
+          "variant": "惡寒戰慄，四肢厥冷，脈微欲絕",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "劇烈寒戰若伴四肢冰冷、脈搏微弱、意識改變或其他休克徵象，立即撥打 911。"
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://www.cdc.gov/sepsis/about/",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.chills.differentiation_en",
+      "op": "correct",
+      "record_id": "sym.chills",
+      "field": "differentiation_en",
+      "expect": [
+        {
+          "variant": "Marked chills with mild fever, no sweating, headache and body aches",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "Chills clearly outweigh fever, with no sweating and a floating tight pulse — Wind-Cold binding the exterior"
+        },
+        {
+          "variant": "Violent shivering rigors with cold extremities and a barely-perceptible pulse",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "Severe rigors with cold limbs and a faint pulse — a critical sign of Yang collapse; requires immediate medical care"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "variant": "Marked chills with mild fever, no sweating, headache and body aches",
+          "points_to": [
+            "pattern.wind_cold"
+          ],
+          "distinguishing": "Chills clearly outweigh fever, with no sweating and a floating tight pulse — Wind-Cold binding the exterior"
+        },
+        {
+          "variant": "Violent shivering rigors with cold extremities and a barely-perceptible pulse",
+          "points_to": [
+            "pattern.true_cold_false_heat"
+          ],
+          "distinguishing": "For severe chills with cold limbs, weak pulse, altered consciousness, or other signs of shock, call 911 immediately."
+        }
+      ],
+      "reason": "線上句子,SOL E3 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://www.cdc.gov/sepsis/about/",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.wheezing.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.wheezing",
+      "field": "red_flags_zh",
+      "expect": [
+        "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
+        "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
+        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 視為急症",
+        "使用胸／頸部輔助肌呼吸（凹陷）",
+        "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
+        "反覆發作而無明確誘因"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
+        "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
+        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 立即撥打 911",
+        "使用胸／頸部輔助肌呼吸（凹陷）",
+        "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
+        "反覆發作而無明確誘因"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.wheezing.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.wheezing",
+      "field": "red_flags_en",
+      "expect": [
+        "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
+        "Accompanying significant breathlessness, blue lips/skin, or confusion",
+        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → treat as an emergency",
+        "Use of chest/neck accessory muscles to breathe (retractions)",
+        "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
+        "Recurrent wheeze without a clear explanation"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
+        "Accompanying significant breathlessness, blue lips/skin, or confusion",
+        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → call 911 immediately",
+        "Use of chest/neck accessory muscles to breathe (retractions)",
+        "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
+        "Recurrent wheeze without a clear explanation"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.cold_sweating.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.cold_sweating",
+      "field": "red_flags_zh",
+      "expect": [
+        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即就醫",
+        "冷汗合併頭暈或意識喪失（暈厥）",
+        "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
+        "冷汗合併呼吸困難",
+        "冷汗合併癲癇發作",
+        "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即撥打 911",
+        "冷汗合併頭暈或意識喪失（暈厥）",
+        "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
+        "冷汗合併呼吸困難",
+        "冷汗合併癲癇發作",
+        "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.cold_sweating.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.cold_sweating",
+      "field": "red_flags_en",
+      "expect": [
+        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call emergency services",
+        "Cold sweat with dizziness or loss of consciousness (fainting)",
+        "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
+        "Cold sweat with difficulty breathing",
+        "Cold sweat with seizures",
+        "Cold sweat with pale/blotchy cold limbs, rapid breathing, chills, or confusion → rule out sepsis"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call 911 immediately",
+        "Cold sweat with dizziness or loss of consciousness (fainting)",
+        "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
+        "Cold sweat with difficulty breathing",
+        "Cold sweat with seizures",
+        "Cold sweat with pale/blotchy cold limbs, rapid breathing, chills, or confusion → rule out sepsis"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.urticaria.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.urticaria",
+      "field": "red_flags_zh",
+      "expect": [
+        "合併嘴唇、舌頭、咽喉腫脹,聲音改變、吞嚥或呼吸困難 → 血管性水腫侵犯上呼吸道,應視為急症立即轉診",
+        "合併頭暈、意識改變、血壓下降、喘鳴或全身皮膚潮紅 → 疑似過敏性休克,需立即腎上腺素注射與急救處置",
+        "單一風團持續超過24小時不退、伴疼痛灼熱而非單純癢感,消退後留下瘀斑或色素沉著 → 疑似蕁麻疹性血管炎,需皮膚切片與轉診",
+        "慢性蕁麻疹(病程6週以上)合併發燒、關節痛、不明原因體重減輕等全身症狀 → 需排除自體免疫疾病(如紅斑性狼瘡)或潛在感染",
+        "已知對蜂螫、藥物(如抗生素、非類固醇消炎藥)或食物過敏,再次暴露後快速發作 → 過敏性休克高風險,須備妥腎上腺素自動注射器"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "合併嘴唇、舌頭、咽喉腫脹,聲音改變、吞嚥或呼吸困難 → 血管性水腫侵犯上呼吸道,立即撥打 911",
+        "合併頭暈、意識改變、血壓下降、喘鳴或全身皮膚潮紅 → 疑似過敏性休克,立即撥打 911，並依患者既有急救計畫及施救者合法資格使用腎上腺素",
+        "單一風團持續超過24小時不退、伴疼痛灼熱而非單純癢感,消退後留下瘀斑或色素沉著 → 疑似蕁麻疹性血管炎,需皮膚切片與轉診",
+        "慢性蕁麻疹(病程6週以上)合併發燒、關節痛、不明原因體重減輕等全身症狀 → 需排除自體免疫疾病(如紅斑性狼瘡)或潛在感染",
+        "已知對蜂螫、藥物(如抗生素、非類固醇消炎藥)或食物過敏,再次暴露後快速發作 → 過敏性休克高風險,須備妥腎上腺素自動注射器"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.urticaria.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.urticaria",
+      "field": "red_flags_en",
+      "expect": [
+        "Swelling of lips, tongue or throat with voice change, difficulty swallowing or breathing → angioedema involving the upper airway; treat as an emergency and refer immediately",
+        "Accompanied by dizziness, altered consciousness, falling blood pressure, wheeze or generalized flushing → possible anaphylaxis; requires immediate epinephrine and emergency care",
+        "A single wheal persisting beyond 24 hours, painful or burning rather than simply itchy, and leaving bruising or pigmentation as it fades → suspect urticarial vasculitis; needs skin biopsy and referral",
+        "Chronic urticaria (6 weeks or longer) with fever, joint pain, unexplained weight loss or other systemic symptoms → rule out autoimmune disease (e.g. lupus) or an underlying infection",
+        "Known history of reaction to insect stings, drugs (e.g. antibiotics, NSAIDs) or foods, with rapid-onset reaction after re-exposure → high anaphylaxis risk; an epinephrine auto-injector should be available"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Swelling of lips, tongue or throat with voice change, difficulty swallowing or breathing → angioedema involving the upper airway; call 911 immediately",
+        "Accompanied by dizziness, altered consciousness, falling blood pressure, wheeze or generalized flushing → possible anaphylaxis; call 911 immediately and use epinephrine according to the patient's existing emergency plan and the rescuer's legal qualifications",
+        "A single wheal persisting beyond 24 hours, painful or burning rather than simply itchy, and leaving bruising or pigmentation as it fades → suspect urticarial vasculitis; needs skin biopsy and referral",
+        "Chronic urticaria (6 weeks or longer) with fever, joint pain, unexplained weight loss or other systemic symptoms → rule out autoimmune disease (e.g. lupus) or an underlying infection",
+        "Known history of reaction to insect stings, drugs (e.g. antibiotics, NSAIDs) or foods, with rapid-onset reaction after re-exposure → high anaphylaxis risk; an epinephrine auto-injector should be available"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.chills.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.chills",
+      "field": "red_flags_zh",
+      "expect": [
+        "惡寒寒戰合併高燒、意識混亂、頸部僵硬 → 需緊急就醫排除腦膜炎等中樞神經感染",
+        "惡寒寒戰合併呼吸困難、腹痛或小便灼熱頻急 → 需緊急評估肺炎、腹內感染或泌尿道感染引發之敗血症",
+        "惡寒寒戰劇烈、反覆發作，兼四肢冰冷、意識改變 → 需評估菌血症/敗血症，可能危及生命"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "惡寒寒戰合併高燒、意識混亂、頸部僵硬 → 疑似腦膜炎等中樞神經感染或敗血症；有意識改變立即撥打 911，發燒伴頸部僵硬須立即急診",
+        "惡寒寒戰合併呼吸困難、腹痛或小便灼熱頻急 → 需緊急評估肺炎、腹內感染或泌尿道感染引發之敗血症",
+        "惡寒寒戰劇烈、反覆發作，兼四肢冰冷、意識改變 → 需評估菌血症/敗血症，可能危及生命"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://www.cdc.gov/sepsis/about/",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e3_live.ext.chills.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.chills",
+      "field": "red_flags_en",
+      "expect": [
+        "Chills with rigors plus high fever, confusion, or neck stiffness → urgent care to rule out meningitis or other CNS infection",
+        "Chills with rigors plus dyspnea, abdominal pain, or urinary burning/frequency → urgent evaluation for pneumonia, intra-abdominal infection, or urinary sepsis",
+        "Severe, recurrent rigors with cold extremities and altered mental status → evaluate for bacteremia/sepsis, potentially life-threatening"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Chills or rigors with high fever, confusion, or neck stiffness → possible meningitis or other central nervous system infection, or sepsis; for altered consciousness call 911 immediately, and fever with neck stiffness needs immediate emergency department care",
+        "Chills with rigors plus dyspnea, abdominal pain, or urinary burning/frequency → urgent evaluation for pneumonia, intra-abdominal infection, or urinary sepsis",
+        "Severe, recurrent rigors with cold extremities and altered mental status → evaluate for bacteremia/sepsis, potentially life-threatening"
+      ],
+      "reason": "SOL 沒有逐句看過這一句;照 E3-Q1/Q2/Q3 通則(呼吸窘迫、嚴重過敏、疑似急性冠心症、感染伴意識改變一律撥打 911)延伸。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "SOL 裁定 E3 引用:MedlinePlus — Breathing difficulty / When to use the emergency room",
+          "url": "https://www.cdc.gov/sepsis/about/",
+          "locator": "SOL_VERDICT_E3_E5.md E3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

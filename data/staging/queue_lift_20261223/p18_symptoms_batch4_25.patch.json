@@ -228,7 +228,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "新發或惡化端坐呼吸須當日或急診評估 BNP／NT-proBNP、胸部 X 光、12 導程心電圖與心臟超音波；詢問近期是否漏服利尿劑或其他心衰竭藥物，以及是否使用 NSAIDs、噻唑烷二酮類、全身性糖皮質類固醇或可能影響心肌收縮功能的藥物；所有藥物變更由醫師評估。"
+          "why": "新發或惡化的端坐呼吸須當日接受醫療評估；若伴休息時明顯呼吸困難、胸痛、發紺或意識改變，立即撥打 911。詢問近期是否漏服利尿劑或其他心衰竭藥物，以及是否使用 NSAIDs、噻唑烷二酮類、全身性糖皮質類固醇或可能影響心肌收縮功能的藥物；所有藥物變更由醫師評估。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.orthopnea while preserving all existing inquiry entries.",
@@ -295,7 +295,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "New or worsening orthopnea warrants urgent/ED BNP or NT-proBNP, chest X-ray, ECG, and echocardiogram; ask about recently missed diuretics or other heart failure drugs, and use of NSAIDs, thiazolidinediones, systemic glucocorticoids, or drugs that may affect cardiac contractility; all medication changes are evaluated by a physician."
+          "why": "New or worsening orthopnea needs same-day medical evaluation; if it comes with marked breathlessness at rest, chest pain, cyanosis, or altered consciousness, call 911 immediately. Ask about recently missed diuretics or other heart failure drugs, and use of NSAIDs, thiazolidinediones, systemic glucocorticoids, or drugs that may affect cardiac contractility; all medication changes are evaluated by a physician."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.orthopnea.",
@@ -536,7 +536,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "急性紅旗立即急診（胸片、ECG、D-dimer／CTPA、肌鈣蛋白、BNP）；慢性勞力性氣促轉介肺功能（spirometry）、CBC（貧血）、TSH 與心臟超音波；用藥史核對非選擇性 β 阻斷劑（誘發支氣管痙攣）、amiodarone／methotrexate／小柴胡湯＋干擾素（間質性肺炎）及 ACEi。"
+          "why": "呼吸困難若伴胸痛、發紺、意識改變或嚴重呼吸窘迫，立即撥打 911，由急診團隊依臨床風險選擇適當檢驗及影像。慢性勞力性氣促轉介肺功能（spirometry）、CBC（貧血）、TSH 與心臟超音波；用藥史核對非選擇性 β 阻斷劑（誘發支氣管痙攣）、amiodarone／methotrexate／小柴胡湯＋干擾素（間質性肺炎）及 ACEi。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.shortness_of_breath while preserving all existing inquiry entries.",
@@ -611,7 +611,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Acute red flags require immediate ED (CXR, ECG, D-dimer/CTPA, troponin, BNP); chronic exertional dyspnea warrants spirometry, CBC, TSH, and echo; review nonselective beta-blockers (bronchospasm), amiodarone/methotrexate/Sho-saiko-to+interferon (interstitial pneumonitis), and NSAIDs."
+          "why": "For difficulty breathing with chest pain, cyanosis, altered consciousness, or severe respiratory distress, call 911 immediately; the emergency department team selects tests and imaging according to clinical risk. Chronic exertional dyspnea warrants spirometry, CBC, TSH, and echo; review nonselective beta-blockers (bronchospasm), amiodarone/methotrexate/Sho-saiko-to+interferon (interstitial pneumonitis), and NSAIDs."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.shortness_of_breath.",
@@ -1724,7 +1724,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "急性咽癢伴腫脹／喘鳴立即撥打 911 並使用腎上腺素（epinephrine）；慢性反覆可轉介過敏免疫科評估過敏原檢測；用藥史必核對 ACE 抑制劑（常引起喉部發癢乾咳與血管性水腫！）及近期新開始之處方藥／草藥過敏。"
+          "why": "急性咽癢若伴咽喉腫脹、聲音沙啞、喘鳴或呼吸困難，須警覺嚴重過敏反應，立即撥打 911，並依患者過敏急救計畫及施救者合法資格使用腎上腺素。慢性反覆可轉介過敏免疫科評估過敏原檢測；用藥史必核對 ACE 抑制劑（常引起喉部發癢乾咳與血管性水腫！）及近期新開始之處方藥／草藥過敏。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.throat_itching while preserving all existing inquiry entries.",
@@ -1791,7 +1791,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Acute throat itching with swelling/wheeze requires 911 and epinephrine; recurrent allergic itching warrants allergy evaluation; ALWAYS check ACE inhibitors (classic throat-tickle dry cough and angioedema risk!) and newly started drugs/herbs."
+          "why": "Acute throat itching with throat swelling, hoarseness, stridor/wheeze, or difficulty breathing: suspect a severe allergic reaction, call 911 immediately, and use epinephrine according to the patient's allergy emergency plan and the rescuer's legal qualifications. Recurrent allergic itching warrants allergy evaluation; ALWAYS check ACE inhibitors (classic throat-tickle dry cough and angioedema risk!) and newly started drugs/herbs."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.throat_itching.",
@@ -4040,7 +4040,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "深層劇烈眼痛、視力下降、光暈噁心、化學灼傷、眼眶紅腫發燒或鼻尖皰疹立即急診眼科；用藥史必核對散瞳／抗膽鹼藥、topiramate（誘發雙側閉角青光眼）、隱形眼鏡配戴及免疫抑制狀態。"
+          "why": "劇烈眼痛、視力下降、眼痛伴光暈或噁心、眼眶紅腫伴發燒，或疑似眼部帶狀皰疹時，須立即接受急診眼科評估；眼部化學灼傷應立即以大量清水沖洗並啟動緊急醫療處置。用藥史必核對散瞳／抗膽鹼藥、topiramate（誘發雙側閉角青光眼）、隱形眼鏡配戴及免疫抑制狀態。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.eye_pain while preserving all existing inquiry entries.",
@@ -4123,7 +4123,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Deep severe eye pain, vision drop, halos/nausea, chemical burn, orbital swelling/fever, or Hutchinson sign mandates emergency ophthalmology; review anticholinergics/mydriatics, topiramate (bilateral angle-closure), contact lenses, and immunosuppression."
+          "why": "Severe eye pain, vision loss, eye pain with halos or nausea, red swollen eye socket with fever, or suspected shingles of the eye needs immediate emergency eye evaluation; for a chemical eye burn, flush immediately with large amounts of water and activate emergency medical care. Review anticholinergics/mydriatics, topiramate (bilateral angle-closure), contact lenses, and immunosuppression."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.eye_pain.",
@@ -5276,7 +5276,7 @@
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "量測體溫、心率、血壓與體重，檢查甲狀腺腫大與手部細微震顫、全身淋巴結、心肺聽診及雙腳神經病變（糖尿病自主神經出汗異常）；限制：冷汗伴胸痛／氣促／頭暈屬急性心臟或休克警訊，應立即急診而非一般門診檢查。"
+          "why": "量測體溫、心率、血壓與體重，檢查甲狀腺腫大與手部細微震顫、全身淋巴結、心肺聽診及雙腳神經病變（糖尿病自主神經出汗異常）；冷汗伴疑似心因性胸痛、明顯呼吸困難、近暈厥或休克徵象時，立即撥打 911，不得以一般門診檢查取代急救。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
@@ -5359,7 +5359,7 @@
         },
         {
           "dimension": "Physical exam focus & limitations",
-          "why": "Measure temp, HR, BP, weight; check thyroid enlargement and fine tremor, lymph nodes, cardiopulmonary exam, and diabetic neuropathy; limitation: acute cold diaphoresis with chest pain, dyspnea, or dizziness is an immediate cardiac/shock emergency."
+          "why": "Measure temp, HR, BP, weight; check thyroid enlargement and fine tremor, lymph nodes, cardiopulmonary exam, and diabetic neuropathy; for cold sweats with suspected cardiac chest pain, marked difficulty breathing, near-syncope, or signs of shock, call 911 immediately; a routine office examination must not replace emergency care."
         },
         {
           "dimension": "Diagnostic workup & medication review",
@@ -5452,7 +5452,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "疑熱中暑立即撥打 911 並啟動快速降溫；單側臉部無汗伴 Horner 徵象須緊急影像排除肺尖腫瘤／頸動脈剝離；慢性全身無汗查 HbA1c、維生素 B12 與自主神經評估；用藥史必首查抗膽鹼藥（oxybutynin、TCAs、第一代抗組織胺、抗精神病藥）與碳酸酐酶抑制劑（topiramate／zonisamide 致寡汗高熱！）。"
+          "why": "疑似熱射病（高溫暴露後出現意識改變、抽搐或昏迷）立即撥打 911，並在等待救護期間迅速降溫。單側臉部無汗伴 Horner 徵象須緊急影像排除肺尖腫瘤／頸動脈剝離；慢性全身無汗查 HbA1c、維生素 B12 與自主神經評估；用藥史必首查抗膽鹼藥（oxybutynin、TCAs、第一代抗組織胺、抗精神病藥）與碳酸酐酶抑制劑（topiramate／zonisamide 致寡汗高熱！）。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.absence_of_sweating while preserving all existing inquiry entries.",
@@ -5519,7 +5519,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Suspected heat stroke demands 911 and rapid cooling; Horner syndrome requires urgent imaging (Pancoast tumor/carotid dissection); chronic anhidrosis needs HbA1c/B12/neurology; audit anticholinergics (oxybutynin, TCAs, antihistamines, antipsychotics) and carbonic anhydrase inhibitors (topiramate/zonisamide hypohidrosis!)."
+          "why": "For suspected heat stroke (altered consciousness, seizure, or coma after heat exposure), call 911 immediately and cool the person rapidly while waiting for EMS. Horner syndrome requires urgent imaging (Pancoast tumor/carotid dissection); chronic anhidrosis needs HbA1c/B12/neurology; audit anticholinergics (oxybutynin, TCAs, antihistamines, antipsychotics) and carbonic anhydrase inhibitors (topiramate/zonisamide hypohidrosis!)."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.absence_of_sweating.",
