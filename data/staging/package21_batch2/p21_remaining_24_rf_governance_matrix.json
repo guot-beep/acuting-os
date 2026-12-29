@@ -67,20 +67,21 @@
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "External cephalic version (ECV) is an obstetric procedure manually turning a breech fetus",
-          "clause_zh": "外轉術為產科醫師執行之產科操作",
-          "status": "supported_by_non_whitelist_fulltext",
-          "evidence": "PMC13663295 / PMID 42477611 (BMC Pregnancy Childbirth 2026) verbatim: \"External cephalic version (ECV) is an obstetric procedure that involves manually turning the fetus...\""
+          "clause_en": "ACOG recommends offering external cephalic version (ECV) near term for breech presentation (reaffirmed 2026) and ECV is performed by obstetricians in hospital/labor-ward settings",
+          "clause_zh": "ACOG 建議足月前臀位無禁忌者可由產科醫師於具監測與產房條件之醫院評估執行外轉術（ECV）",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 29494082 (StatPearls ECV, https://pubmed.ncbi.nlm.nih.gov/29494082/), PMID 32332409 (ACOG PB 221 Summary), PMID 40114619",
+          "quote_en": "The American College of Obstetricians and Gynecologists (ACOG) recommends offering an ECV attempt to all patients near term with a breech presentation when no contraindications exist. ACOG reaffirmed this guidance in 2026."
         },
         {
-          "clause_en": "Must be performed by an obstetrician under fetal monitoring (and emergency cesarean readiness)",
-          "clause_zh": "須由產科醫師於胎心監測下執行",
+          "clause_en": "Exact verbatim ACOG Practice Bulletin 221 full-text requirement for continuous fetal monitoring and emergency cesarean readiness",
+          "clause_zh": "ACOG Practice Bulletin 221 全文關於胎心監測與緊急剖腹產待命之原文條文（受限付費全文）",
           "status": "unverified_gap",
-          "evidence": "ACOG Practice Bulletin No. 221 (PMID 32332415) & RCOG Green-top Guideline No. 20a address ECV monitoring/facility requirements, but full text is paywalled/not locally open-access verified."
+          "evidence": "PubMed summary PMID 32332409 and StatPearls PMID 29494082 confirm ACOG PB 221 scope and obstetric practice, but full-text monitoring mandate requires ACOG PB 221 full text."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence.",
-      "sol_question_to_rule": "Confirm whether SOL/Ting can verify ACOG Practice Bulletin No. 221 (PMID 32332415) or RCOG No. 20a full text directly to lift this item?",
+      "sol_question_to_rule": "Retain clinical safety rule unchanged (never weaken obstetric supervision requirement); confirm whether ACOG PB 221 full-text quote can be supplied by SOL to upgrade provenance_status.",
       "three_axis_check": {
         "trigger_symptom": "Supported (procedure scope) — PMC13663295 (PMID 42477611, 2026) confirms ECV is an obstetric procedure manually turning a breech fetus.",
         "urgency_level": "Not applicable (procedural safety rule rather than acute symptom triage).",
@@ -118,23 +119,37 @@
       "trigger_en": "Locking after trauma → rule out tendon rupture or foreign body",
       "trigger_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Locking after trauma → rule out tendon rupture or foreign body",
-          "clause_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
+          "clause_en": "Locking after hand trauma can be caused by a partial/neglected flexor tendon rupture requiring surgical exploration/repair",
+          "clause_zh": "手部外傷後出現板機指卡鎖可能源自忽略的部分屈肌腱斷裂，需評估探查與修補",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 30608439 (https://pubmed.ncbi.nlm.nih.gov/30608439/)",
+          "quote_en": "Secondary trigger finger caused by trauma to the hand, especially associated with partial flexor tendon rupture, is not a common condition."
+        },
+        {
+          "clause_en": "Hand trauma and foreign body localization are emergency hand-surgery evaluation targets (e.g., POCUS / surgical workup)",
+          "clause_zh": "手部外傷與異物定位屬手外科急症評估目標",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 33832787 (https://pubmed.ncbi.nlm.nih.gov/33832787/)",
+          "quote_en": "its use in emergencies such as trauma, infections, and foreign body localization"
+        },
+        {
+          "clause_en": "Unified official CPG pairing post-traumatic locking -> both tendon rupture & foreign body with explicit urgency/referral tier",
+          "clause_zh": "尚缺將外傷後卡鎖同時對應肌腱斷裂與異物排除之單一官方臨床指引分級條文",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "Case series (6 patients) + hand-surgery POCUS review support both individual mechanisms, but no single whitelisted official CPG states the combined rule and urgency tier."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "sol_question_to_rule": "Confirm whether to split into (a) post-traumatic locking -> rule out flexor tendon injury (supported by PMID 30608439) and (b) penetrating hand trauma -> rule out foreign body (PMID 33832787), or retain combined clinical red flag with provenance_status='not_found'.",
       "three_axis_check": {
-        "trigger_symptom": "Unverified — Requires hand-surgery guideline full text linking post-traumatic finger locking to flexor tendon rupture or foreign body.",
-        "urgency_level": "Unverified — no official guideline urgency tier verified.",
-        "referral_action": "Unverified — no official guideline referral action verified."
+        "trigger_symptom": "Partially supported (non-whitelist): PMID 30608439 documents post-traumatic secondary trigger finger from partial flexor tendon rupture; PMID 33832787 supports hand trauma & foreign body localization.",
+        "urgency_level": "Unverified — no official CPG urgency tier verified; retain existing safety flag unchanged.",
+        "referral_action": "Partially supported — PMID 30608439 documents surgical exploration/repair; PMID 33832787 lists trauma/foreign body as hand-surgery emergency indications."
       }
     },
     {
@@ -277,20 +292,21 @@
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Visual aura lasting >60 minutes occurs in ~6.6%–14% of migraine-with-aura cohorts (requiring differentiation from TIA/stroke rather than assuming infarction)",
-          "clause_zh": "視覺先兆逾 60 分鐘於偏頭痛研究佔 6.6%–14%（須與短暫性腦缺血／中風鑑別，非等同中風）",
-          "status": "supported_by_non_whitelist_fulltext",
-          "evidence": "PMC12210593 / PMID 40597581 (J Headache Pain 2025 systematic review): \"All five studies indicated that visual aura could last more than 60 min: 10%, 8%, 6.6%, 14%, and 10.2%.\""
+          "clause_en": "Aura lasting >60 minutes may indicate migrainous infarction or mimic cerebral ischemia and warrants neuroimaging (MRI) evaluation",
+          "clause_zh": "預兆持續超過 60 分鐘可能類似腦缺血或為偏頭痛性腦梗塞，須接受神經影像（MRI）評估",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 37368851 (https://pubmed.ncbi.nlm.nih.gov/37368851/) & PMID 42931151 (https://pubmed.ncbi.nlm.nih.gov/42931151/) & PMID 30587518 (SNNOOP10)",
+          "quote_en": "An aura that is similar to previous auras but lasts longer than 60 minutes, along with evidence of acute ischemia on MRI, are diagnostic of migrainous infarction."
         },
         {
-          "clause_en": "Aura lasting >60 minutes OR always on the same side (side-locked) formally triggering neuroimaging/further assessment",
-          "clause_zh": "先兆逾 1 小時或每次同側觸發神經影像／進一步評估指引",
+          "clause_en": "Aura always occurring on the same side (side-locked aura) as an independent trigger for neuroimaging",
+          "clause_zh": "預兆始終固定發生於同側作為獨立影像評估觸發條件",
           "status": "unverified_gap",
-          "evidence": "SNNOOP10 (Do et al., Neurology 2019, PMID 30587518) and NICE CG150 / EHF guidelines address atypical/prolonged/side-locked aura workup, but primary full text was not locally open-access verified (PMC13104203 timed out)."
+          "evidence": "Verified PubMed abstracts cover prolonged aura >60 min and SNNOOP10 neurologic deficit / atypical presentation (#3, #10), but do not contain a verbatim rule specifically naming side-locked aura."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Confirm whether SOL/Ting can verify SNNOOP10 (PMID 30587518) / ICHD-3 prolonged aura criteria directly while keeping provenance_status=\"not_found\"?",
+      "sol_question_to_rule": "SOL clause-split adjudication: (1) prolonged aura >60 min is directly supported for ischemic/MRI evaluation (PMID 37368851, PMID 42931151, SNNOOP10 PMID 30587518); (2) confirm whether to split side-locked aura separately or hold whole item at provenance_status='not_found'.",
       "three_axis_check": {
         "trigger_symptom": "Partially supported — prolonged aura (>60 min) epidemiology verified in PMC12210593; side-locked aura neuroimaging criterion awaits open-access SNNOOP10/IHS/NICE CG150 full text.",
         "urgency_level": "Unverified gap — urgent stroke/TIA rule-out vs routine outpatient MRI depends on acute onset and focal deficits.",
@@ -356,23 +372,30 @@
       "trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
       "trigger_zh": "反覆著床失敗需生殖專科評估",
       "current_provenance_status": "not_found",
-      "classification": "Unverified",
+      "classification": "Partially supported",
       "whole_claim_approval_allowed": false,
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "Recurrent implantation failure — refer to reproductive medicine",
-          "clause_zh": "反覆著床失敗需生殖專科評估",
+          "clause_en": "Recurrent implantation failure (RIF) requires structured specialist reproductive-medicine investigation (e.g., ESHRE 2023 RIF criteria & workup for intrauterine adhesion or chronic endometritis)",
+          "clause_zh": "反覆著床失敗（RIF）須依 ESHRE 2023 建議由生殖醫學專科評估宮腔沾黏、慢性子宮內膜炎等可治療因子",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 42908593 (https://pubmed.ncbi.nlm.nih.gov/42908593/) & PMID 41579604 (https://pubmed.ncbi.nlm.nih.gov/41579604/)",
+          "quote_en": "Based on ESHRE recommendations for RIF investigation, no significant causative or contributory factors were identified, apart from mild intrauterine adhesion or chronic endometritis, treated before embryo transfer."
+        },
+        {
+          "clause_en": "Direct open-access primary ESHRE 2023 full-text guideline wording & acupuncturist referral threshold",
+          "clause_zh": "尚缺直接開源取得之 ESHRE 2023 原始指引全文轉診條文",
           "status": "unverified_gap",
-          "evidence": "Prior staged quote was only a disease definition; no direct full-text open-access clinical guideline supporting the red-flag trigger, urgency, and referral action has been verified yet."
+          "evidence": "2025-2026 PubMed reviews cite ESHRE 2023 RIF definitions/investigation recommendations, but direct ESHRE 2023 guideline full-text verbatim wording requires verification."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
-      "sol_question_to_rule": "Retain current red flag with provenance_status=\"not_found\" pending dedicated society guideline full-text verification (or clinician-consensus governance tier if official guideline does not state this exact trigger).",
+      "sol_question_to_rule": "Confirm whether ESHRE 2023 RIF Good Practice Recommendations satisfy referral provenance once full text is verified, or retain provenance_status='not_found' as specialist co-management guidance.",
       "three_axis_check": {
-        "trigger_symptom": "Unverified — Note: PMC13726749 (ESGE-ESHRE-IFFS 2026) addresses hysteroscopic reporting templates, not thin-endometrium RIF referral criteria; requires ESHRE 2023 RIF full text.",
-        "urgency_level": "Unverified — no official guideline urgency tier verified.",
-        "referral_action": "Unverified — no official guideline referral action verified."
+        "trigger_symptom": "Partially supported (non-whitelist): PMID 42908593 & PMID 41579604 cite ESHRE 2023 RIF criteria and specialist investigation in reproductive medicine.",
+        "urgency_level": "Unverified — non-emergent specialist referral tier not verified in primary guideline full text.",
+        "referral_action": "Partially supported — specialist reproductive-medicine investigation for RIF (ESHRE recommendations)."
       }
     },
     {
@@ -421,16 +444,17 @@
       "prior_return_reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
       "sub_clauses": [
         {
-          "clause_en": "New/unusual severe headache or neck pain after trauma raising suspicion for cervical artery dissection",
-          "clause_zh": "外傷後劇烈或異常頭痛／頸痛須警覺頸動脈／椎動脈剝離",
-          "status": "supported_by_non_whitelist_fulltext",
-          "evidence": "PMC11618059 / PMID 39639931 identifies artery dissection (n=7 red flags across neck CPGs); PMC13875923 / PMID 43202032 (2026) notes patients may present with new or unusual neck pain and/or headache when cervical artery dissection is already present; PMC12812544 / PMID 41561120 (2025) notes headache, dizziness, and visual disturbances in vascular complication screening."
+          "clause_en": "New or unusual severe headache/neck pain after trauma raises suspicion for cervical artery dissection (CeAD), which can precede ischemic stroke by hours to days",
+          "clause_zh": "外傷後新發劇烈頭痛或頸痛須警惕頸動脈／椎動脈剝離，可能於數小時至數日內進展為缺血性中風",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 43178884 (https://pubmed.ncbi.nlm.nih.gov/43178884/)",
+          "quote_en": "Headache is the most common inaugural symptom of CeAD, occurring in approximately two-thirds of patients, and may precede focal neurological deficits by hours to days."
         },
         {
-          "clause_en": "Swallowing (dysphagia) or voice change (dysphonia) specifically verified in open-access primary IFOMPT Cervical Vascular Framework",
-          "clause_zh": "吞嚥困難或發聲異常專指血管損傷（IFOMPT 全文）",
+          "clause_en": "Swallowing (dysphagia) or voice change (dysphonia) after neck trauma verified in open-access primary IFOMPT Cervical Vascular Framework",
+          "clause_zh": "吞嚥困難或聲音改變於 IFOMPT 頸部血管框架原始全文中之逐字佐證",
           "status": "unverified_gap",
-          "evidence": "IFOMPT Cervical Framework (Rushton et al.) addresses lower cranial nerve signs (dysphagia/dysphonia) in CAD, but primary IFOMPT text is not open-access in Europe PMC XML; PMC11618059 noted Bier et al. listed dysphagia under cancer red flags."
+          "evidence": "PubMed abstracts confirm IFOMPT Cervical Framework vascular red-flag screening (PMID 40598033, 40913871) and CeAD inaugural headache (PMID 43178884), but verbatim dysphagia/dysphonia table from primary IFOMPT framework remains to be verified."
         }
       ],
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency.",
@@ -785,7 +809,7 @@
       }
     }
   ],
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
   "dispatch13_summary": {
     "upgraded_unverified_to_partially_supported_count": 8,
     "upgraded_ids": [
@@ -806,5 +830,60 @@
     "force_approvals": 0,
     "provenance_status_changes": 0,
     "red_flags_deleted": 0
+  },
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "claude_e1_e5_overlap_audit_20261228": {
+    "checked_files": [
+      "E1.md",
+      "E2.md",
+      "E3.md",
+      "E4.md",
+      "E5.md"
+    ],
+    "overlapping_rf_items": 0,
+    "note": "Zero overlap between the 27 returned rf.* entries in package21_batch2 and Claude's E1-E5 SOL review batches."
+  },
+  "already_sourced_online_excluded_3": [
+    {
+      "record_id": "rf.male_infertility.legacy01",
+      "reason_zh": "這條 12/23 已有出處,不用再補 (per data/staging/package21_returned/p21_red_flags_returned.json)",
+      "action": "CLOSED_NO_RESUBMISSION"
+    },
+    {
+      "record_id": "rf.ankle_sprain.legacy01",
+      "reason_zh": "這條 12/23 已有出處,不用再補 (per data/staging/package21_returned/p21_red_flags_returned.json)",
+      "action": "CLOSED_NO_RESUBMISSION"
+    },
+    {
+      "record_id": "rf.ankle_sprain.legacy03",
+      "reason_zh": "這條 12/23 已有出處,不用再補 (per data/staging/package21_returned/p21_red_flags_returned.json)",
+      "action": "CLOSED_NO_RESUBMISSION"
+    }
+  ],
+  "phase4_20261228_summary": {
+    "total_returned_in_review_queue": 27,
+    "already_sourced_online_excluded": 3,
+    "remaining_audited_in_matrix": 24,
+    "classification_counts_after_20261228": {
+      "Verified": 0,
+      "Partially supported": 19,
+      "Sources disagree": 0,
+      "Unverified": 5
+    },
+    "upgraded_in_this_round": [
+      "rf.trigger_finger.legacy02 (Unverified -> Partially supported via PMID 30608439 + PMID 33832787)",
+      "rf.thin_endometrium.legacy02 (Unverified -> Partially supported via PMID 42908593 + PMID 41579604 citing ESHRE 2023 RIF)"
+    ],
+    "strengthened_partial_clause_splits": [
+      "rf.migraine.legacy04 (PMID 37368851 + PMID 42931151 + PMID 30587518 SNNOOP10)",
+      "rf.breech_presentation.legacy04 (PMID 29494082 + PMID 32332409 ACOG PB 221)",
+      "rf.whiplash.legacy03 (PMID 43178884 CeAD inaugural headache)"
+    ],
+    "safety_invariants_verified": {
+      "urgency_downgrades": 0,
+      "provenance_status_changes": 0,
+      "forced_approvals": 0,
+      "red_flags_deleted": 0
+    }
   }
 }

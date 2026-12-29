@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-  "base_main_sha": "a29837b0",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
   "created_at": "2026-12-23",
   "cumulative_p21a_progress": {
     "initial_flagged_unverified_conditions": 111,
@@ -423,7 +423,7 @@
       "items": 12
     }
   ],
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
   "track_a_round10_recovery_20261224": {
     "status": "REVIEW_ONLY_STAGING",
     "production_authorization": "NOT_GRANTED",
@@ -522,5 +522,31 @@
     "three_axis_trigger_urgency_referral_verified_on_all_24": true,
     "force_approvals": 0,
     "provenance_status_unchanged": true
+  },
+  "phase4_20261228_recovery": {
+    "total_returned_in_review_queue": 27,
+    "already_sourced_online_excluded": 3,
+    "remaining_audited_in_matrix": 24,
+    "classification_counts_after_20261228": {
+      "Verified": 0,
+      "Partially supported": 19,
+      "Sources disagree": 0,
+      "Unverified": 5
+    },
+    "upgraded_in_this_round": [
+      "rf.trigger_finger.legacy02 (Unverified -> Partially supported via PMID 30608439 + PMID 33832787)",
+      "rf.thin_endometrium.legacy02 (Unverified -> Partially supported via PMID 42908593 + PMID 41579604 citing ESHRE 2023 RIF)"
+    ],
+    "strengthened_partial_clause_splits": [
+      "rf.migraine.legacy04 (PMID 37368851 + PMID 42931151 + PMID 30587518 SNNOOP10)",
+      "rf.breech_presentation.legacy04 (PMID 29494082 + PMID 32332409 ACOG PB 221)",
+      "rf.whiplash.legacy03 (PMID 43178884 CeAD inaugural headache)"
+    ],
+    "safety_invariants_verified": {
+      "urgency_downgrades": 0,
+      "provenance_status_changes": 0,
+      "forced_approvals": 0,
+      "red_flags_deleted": 0
+    }
   }
 }
