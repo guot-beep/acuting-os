@@ -8,7 +8,8 @@
  *   - accuracy 有數字 → 要有來源 + 引句,而且數字本身要出現在引句裡(不准抄錯或自己算)
  *   - if_positive:null 或「有來源」;action_tier 只有在 tier_basis 的引句寫了時效字眼時才准填
  *   - supports_condition_ids 指到存在、沒退役的 cond.*
- *   - curriculum_refs 是 swcs2_lab#1–50,同一項不重複
+ *   - tier 必填(D42):core_exam 固定 50 張、swcs2_lab#1–50 各一張;clinical_extension 的 curriculum_refs 一律空陣列
+ *   - 名稱與別名不准跟別張卡撞名(同一項檢查不建第二張,例:Spurling 就是 exam.cervical_compression)
  *   - _zh 欄位不准出現「確診/診斷為」
  *
  * 用法:node scripts/validate-exam-standard.js [--json] [--self-test]
@@ -21,7 +22,12 @@ const L = require("./lib/sourced-quote-checks.js");
 const REQUIRED = ["name_en", "name_zh", "screens_for_en", "screens_for_zh", "procedure_en", "procedure_zh", "positive_finding_en", "positive_finding_zh", "exam_type", "region"];
 const PAIRS = ["name", "screens_for", "procedure", "positive_finding", "limitations", "cautions"];
 const SOURCED = ["procedure_en", "positive_finding_en"];
+const TIERS = ["core_exam", "clinical_extension"];
+const CORE_TOTAL = 50; // D42:Core 分母固定,延伸卡再多也不變
 const STATUSES = ["draft", "source_checked", "clinically_reviewed"];
+
+// 撞名比對:大小寫、彎引號、標點、空格不算差異
+const nameKey = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
 function validate(file, conds) {
   const errors = [];
@@ -31,7 +37,9 @@ function validate(file, conds) {
   L.checkSourcesTable(sources, "clinical_exams", fail);
   const seen = new Set();
   const labs = new Map();
-  const stats = { cards: 0, if_positive_sourced: 0, if_positive_null: 0, tier_set: 0, accuracy_numeric: 0, supports_cond: 0, curriculum_refs: 0, exam_unsourced_referral: 0 };
+  const names = new Map();
+  for (const t of TIERS) if (!((file.tier_vocabulary || {})[t] || {}).zh || !file.tier_vocabulary[t].en) fail(`tier_vocabulary 缺 ${t} 的中英名稱`);
+  const stats = { cards: 0, core_exam: 0, clinical_extension: 0, if_positive_sourced: 0, if_positive_null: 0, tier_set: 0, accuracy_numeric: 0, supports_cond: 0, curriculum_refs: 0, exam_unsourced_referral: 0 };
   for (const e of file.records || []) {
     stats.cards++;
     const w = e.id || "(沒有 id)";
@@ -53,7 +61,15 @@ function validate(file, conds) {
     for (const k of ["limitations_en", "cautions_en"]) if (String(e[k] || "").trim() && !(fs_[k] || []).length) fail(`${w}: ${k} 有內容但沒有 field_sources`);
     // curriculum
     const cr = Array.isArray(e.curriculum_refs) ? e.curriculum_refs : [];
-    if (!cr.length) fail(`${w}: 缺 curriculum_refs(D38 第 10 點:第一批範圍 = SWCS2 Lab 50 項)`);
+    if (!TIERS.includes(e.tier)) fail(`${w}: tier「${e.tier}」要是 ${TIERS.join(" / ")}`);
+    else stats[e.tier]++;
+    if (e.tier === "clinical_extension") {
+      if (!Array.isArray(e.curriculum_refs) || cr.length) fail(`${w}: clinical_extension 的 curriculum_refs 要是空陣列 —— 寫了課程編號就會被算進 Core`);
+    } else if (cr.length !== 1) fail(`${w}: core_exam 要剛好一個 curriculum_refs(D38 第 10 點:SWCS2 Lab 50 項)`);
+    for (const key of new Set([e.name_en, e.name_zh, ...(Array.isArray(e.aliases) ? e.aliases : [])].map(nameKey).filter(Boolean))) {
+      if (names.has(key)) fail(`${w}: 名稱或別名「${key}」跟 ${names.get(key)} 撞名(同一項檢查不建第二張)`);
+      else names.set(key, w);
+    }
     for (const r of cr) {
       const m = String(r).match(/^swcs2_lab#(\d+)$/);
       if (!m || +m[1] < 1 || +m[1] > 50) fail(`${w}: curriculum_refs「${r}」格式要是 swcs2_lab#1–50`);
@@ -102,6 +118,8 @@ function validate(file, conds) {
     }
     L.scanZh(e, w, fail);
   }
+  if (stats.core_exam !== CORE_TOTAL) fail(`core_exam 有 ${stats.core_exam} 張,D42 固定 ${CORE_TOTAL}`);
+  if (labs.size !== CORE_TOTAL) fail(`swcs2_lab 只對到 ${labs.size}/${CORE_TOTAL} 項`);
   return { errors, stats };
 }
 
@@ -115,7 +133,7 @@ function run() {
     process.exit(errors.length ? 1 : 0);
   }
   for (const e of errors) console.log(`FAIL ${e}`);
-  console.log(`exam.* 卡 ${stats.cards} 張;SWCS2 Lab 覆蓋 ${stats.curriculum_refs}/50;連到 cond ${stats.supports_cond}/${stats.cards};` +
+  console.log(`exam.* 卡 ${stats.cards} 張(Core ${stats.core_exam}/${CORE_TOTAL}、Clinical Extension ${stats.clinical_extension});SWCS2 Lab 覆蓋 ${stats.curriculum_refs}/50;連到 cond ${stats.supports_cond}/${stats.cards};` +
     `if_positive 有來源 ${stats.if_positive_sourced}/${stats.cards}(null ${stats.if_positive_null});有分級 ${stats.tier_set}/${stats.cards};accuracy 有數字 ${stats.accuracy_numeric}/${stats.cards}`);
   console.log(errors.length ? `validate-exam-standard: FAIL (${errors.length})` : "validate-exam-standard: PASS");
   process.exit(errors.length ? 1 : 0);
@@ -124,7 +142,18 @@ function run() {
 function selfTest(file, conds) {
   const clone = () => JSON.parse(JSON.stringify(file));
   const first = (f) => f.records.find((r) => r.if_positive && r.if_positive.action_tier);
+  // 合成的延伸卡(只在記憶體):Core 照樣 50,這種正常情況必須是 0 錯誤
+  const extension = (f, patch) => { f.records.push({ ...JSON.parse(JSON.stringify(f.records[0])), id: "exam.fixture_extension", name_en: "Fixture Extension", name_zh: "合成延伸", aliases: [], tier: "clinical_extension", curriculum_refs: [], ...patch }); };
   const cases = [
+    ["延伸卡帶課程編號", (f) => extension(f, { curriculum_refs: ["swcs2_lab#1"] })],
+    ["延伸卡沒有 curriculum_refs 陣列", (f) => extension(f, { curriculum_refs: undefined })],
+    ["延伸卡冒充 core_exam", (f) => extension(f, { tier: "core_exam" })],
+    ["core_exam 沒有課程編號", (f) => { f.records[0].curriculum_refs = []; }],
+    ["core_exam 降級成延伸(Core 剩 49)", (f) => { f.records[0].tier = "clinical_extension"; f.records[0].curriculum_refs = []; }],
+    ["tier 不在詞彙內", (f) => { f.records[0].tier = "bonus"; }],
+    ["沒寫 tier", (f) => { delete f.records[0].tier; }],
+    ["拿掉 tier_vocabulary", (f) => { delete f.tier_vocabulary; }],
+    ["另建一張 Spurling(別名撞 exam.cervical_compression)", (f) => extension(f, { id: "exam.spurling_test", name_en: "Spurling’s Test" })],
     ["拿掉 procedure 的引句", (f) => { delete f.records[0].field_sources.procedure_en; }],
     ["引句來源不存在", (f) => { f.records[0].field_sources.positive_finding_en[0].source = "nope"; }],
     ["accuracy 數字跟引句不符", (f) => { const r = f.records.find((x) => x.accuracy.sensitivity); r.accuracy.sensitivity = "99%"; }],
@@ -143,6 +172,11 @@ function selfTest(file, conds) {
   const base = validate(clone(), conds);
   let bad = 0;
   if (base.errors.length) { console.log(`SELF-TEST FAIL: 原始資料本身有 ${base.errors.length} 個錯誤`); bad++; }
+  const ok = clone(); extension(ok, {});
+  const okRun = validate(ok, conds);
+  const okPass = !okRun.errors.length && okRun.stats.core_exam === CORE_TOTAL && okRun.stats.clinical_extension === file.records.filter((r) => r.tier === "clinical_extension").length + 1;
+  console.log(`${okPass ? "PASS" : "FAIL"} 正控「加一張延伸卡,Core 仍是 50」${okPass ? "" : " → " + okRun.errors.join(";")}`);
+  if (!okPass) bad++;
   for (const [name, mutate] of cases) {
     const f = clone();
     mutate(f);
@@ -150,9 +184,9 @@ function selfTest(file, conds) {
     console.log(`${n ? "PASS" : "FAIL"} 負控「${name}」→ ${n} 個錯誤`);
     if (!n) bad++;
   }
-  console.log(bad ? `validate-exam-standard --self-test: FAIL (${bad})` : `validate-exam-standard --self-test: PASS (${cases.length} 種破壞全部抓到)`);
+  console.log(bad ? `validate-exam-standard --self-test: FAIL (${bad})` : `validate-exam-standard --self-test: PASS (${cases.length} 種破壞全部抓到,正控 1)`);
   process.exit(bad ? 1 : 0);
 }
 
 if (require.main === module) run();
-module.exports = { validate };
+module.exports = { validate, CORE_TOTAL };
