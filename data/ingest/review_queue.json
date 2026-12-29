@@ -682,11 +682,12 @@
       "scope": "病症卡加深 29 張",
       "record_count": "232",
       "source_verification": "pending",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
+        "第 2 版在 data/staging/p13_batch2_rev2_20261228/(227 條、擋下 0),取代下面 claude_lift 那份(SUPERSEDED)。SOL 覆審:12 張雙項核准、15 張還要改 21 格、1 張只差網址;風險因子整批 REVISE。整理:docs/research_packs/sol_batches_20261228/SUMMARY_R2.md",
         "SOL 2026-12-28 第一輪裁定:28 張全部 REVISE、核准 0,必改 115 格;風險因子 73 列另裁(12 列要移欄、2 列 HOLD)。整理:docs/research_packs/sol_batches_20261228/SUMMARY.md",
         "第一批請核名單:data/staging/p13_first_batch_20261222/approval_request.json(三批共 383 條、80 張卡),等 Ting 核准醫學內容",
         "風險因子的「可不可以介入」中英不同、一列混了兩種:Claude 三批共改判 25 列、拆列 26 列、移除 1 列,還沒有人複核,請 SOL 抽看",
@@ -728,7 +729,7 @@
         "owns": [
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "SOL 12/28 第一輪:28 張全部 REVISE、核准 0。照定稿改第 2 版再送覆審"
+        "next": "SOL 12/28 覆審第 2 版:12 張雙項核准、15 張再改、1 張暫留。改第 3 版;12 張可先請 Ting 核准"
       }
     },
     {
