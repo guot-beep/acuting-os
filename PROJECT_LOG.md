@@ -24,7 +24,7 @@
 - 缺口:P20 入庫 5-HTP、SAMe、育亨賓、瓜拿納後,補充劑卡有旗標,藥卡沒有對應旗標 → 病人同時吃舍曲林與 5-HTP 時,交互檢查不會提血清素症候群。
 - 做法:8 張藥卡加 `serotonin_syndrome_risk`(舍曲林、艾司西酞普蘭、氟西汀、曲唑酮、苯乙肼、環苯扎林、昂丹司瓊、羥考酮),苯乙肼加 `mao_inhibitor`,卡比多巴/左旋多巴加 `contains_carbidopa_levodopa`;聖約翰草既有備註補旗標。警語文字一個字都沒改。
 - 出處:8 張各自引用的 DailyMed 標籤 2026-12-29 重抓核對。苯乙肼標籤沒有用 serotonin syndrome 這個詞,寫的是併用 tryptophan 出現意識混亂、肌陣攣、反射亢進等症候。
-- 守門:`validate-interaction-check.js` 加「藥卡寫了血清素症候群就一定有旗標」;故意拿掉羥考酮旗標會紅。
+- 守門:`validate-interaction-check.js` 加「藥卡寫了血清素症候群就一定有旗標」;故意拿掉苯乙肼旗標會紅(4 條)。
 - 還沒接:lithium、acarbose、miglitol、三環類沒有藥卡;育亨賓 × 降血壓藥只有會影響心律的那幾種會提醒。
 
 ## 2026-12-28 — 結帳讀病例「目前用藥」文字欄(Claude;Ting「結帳也要讀「目前用藥」文字欄」,修 bug)
