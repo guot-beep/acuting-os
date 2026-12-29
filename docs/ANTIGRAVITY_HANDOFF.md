@@ -97,6 +97,26 @@
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
 
+### ✅ 第十八輪:R4、P23、P21、P22、P24 12/29 早上交件(2026-12-29,Claude)
+
+逐字核對過,都還沒入庫,也不等於醫學核准。
+
+| 包 | 分支 @ SHA | 結果 |
+|---|---|---|
+| P08 R4 急迫程度 | p08-patient-education-research-20261216 @ `e8ea777e` | 通過:SOL R1–R5 定稿 20/20 段逐字相同,中英都有 |
+| P23 | p23-personalized-patient-education-20261223 @ `25de1313` | 通過:8 個模板都補回 Ting 核准、「慢行」改「慢性」、食物插圖統一低鉀 |
+| P21 批次 2 引文 | p21-batch2-remaining-red-flags-20261223 @ `8242af1c` | 退回的 3 句都補好,在原文查得到 |
+| P22 引文 | p22-swcs-clinical-integration-20261223 @ `bf4e7bc7` | 退回的 3 句都補好。`pm_bmi_knee2021` 的作者欄寫「BMI knee physical examination accuracy authors」,是佔位字,請填真作者 |
+| P24 三藥題組 | p24-integration-readiness-20261224 @ `4060e8de` | **退回**,見下 |
+
+P24 退回原因(`sol_review_packet_3_contradictory_herbs_20261229.json`):
+1. 桑寄生:「孕婦禁用：桑寄生具有一定的活血作用，可能引起子宮收縮，導致流產」被寫成線上現文,但線上沒有這句。線上是「桑寄生具一定藥性，孕期使用可能影響胎兒發育」。同題的 SOL 提問也引用了「子宮收縮」。
+2. 知母:「知母性寒涼，具有收斂作用，容易影響胎兒的正常發育」跟線上不同。線上是「知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用」。
+3. 浮小麥:寫「4 fabricated cautions」,線上只有 2 條。
+4. 桑寄生、知母的候選稿都把孕婦警語拿掉。沒有可靠來源之前,孕期警語維持較嚴。
+
+三藥題目由 Claude 併入 `docs/research_packs/sol_batches_20261224/S1_20261229.md` 送 SOL,**請不要另送一份**。P24 其餘五份盤點檔只看過檔名與大小,還沒驗收。
+
 ### 🔁 第十七輪:P21、P22 12/28 晚上交件(2026-12-29 凌晨,Claude)
 
 引文拿 PubMed 摘要和 Europe PMC 全文逐字比對。只核引文,醫學內容仍等 SOL。
