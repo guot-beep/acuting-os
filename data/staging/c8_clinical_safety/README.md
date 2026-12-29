@@ -115,7 +115,7 @@ round2 的 3 句:「father and patient both on warfarin」「下個月要開始�
 | 阿司匹林 | aspirin | CN | 只有 Wikidata 標籤 | **沒有官方來源** |
 | 薄血藥 | 兩類都可能,不指定藥物 | HK | 口語 | **沒有官方來源** |
 
-還不認得:ASA、LMWH、DOAC、NOAC、阿士匹靈(香港寫法)。
+2026-12-25 起認得 ASA、DOAC、NOAC、LMWH(來源寫在 `js/avs.js` 每一筆);5-ASA、ASA II/class/PS 不算阿斯匹靈。還不認得:阿士匹靈(香港寫法)。
 
 ### Q5:沒有用藥列時的中藥注意事項(Ting 2026-12-23 裁定 A:照樣印)
 

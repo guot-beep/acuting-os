@@ -27,6 +27,12 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-27 Claude:Ting 12/25 治理裁定已登記 → [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md)
+
+- **唯一正式整合負責人是 Claude Code。** 其他線交分支與 SHA,不自己併 main。
+- P24 已開派工單(只限 staging);理學檢查分 Core 50 與 Extension 10(D42);衛教 Mode B 維持關閉(D41)。
+- 治理授權不是臨床核准。AcuTing Play 不在範圍。
+
 ## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
 
 **步驟 0 已完成:學習中心 2026-12-23 上線(main `bcbc98e0`)。**
