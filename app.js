@@ -1214,6 +1214,8 @@ const caseDraftBanner = document.querySelector("#caseDraftBanner");
 const soapDraftBanner = document.querySelector("#soapDraftBanner");
 const caseSaveError = document.querySelector("#caseSaveError");
 const soapSaveError = document.querySelector("#soapSaveError");
+const soapCarryReview = document.querySelector("#soapCarryReview");
+let soapCarryAck = new Set();   // 這次開表單後,已經按過「看過了」的那幾項(內容變了就要重看)
 const agentExposureDialog = document.querySelector("#agentExposureDialog");
 const agentExposureForm = document.querySelector("#agentExposureForm");
 const environmentalExposureDialog = document.querySelector("#environmentalExposureDialog");
@@ -12866,7 +12868,7 @@ function renderPreviousVisitPanel(note) {
   ).join("")}</div>
   ${hasTreatment ? `<div class="carry-forward">
     <button class="ghost" type="button" id="carryForwardBtn">沿用上次治療 Carry forward treatment</button>
-    <small>只帶用穴／留針／手法／處置／方藥,且只填目前空著的欄位。證型、治則、S/O/A/P、療效與醫囑不會帶過來 —— 那些是今天要重新判斷的。</small>
+    <small>這顆按鈕只帶用穴／留針／手法／處置／方藥,且只填目前空著的欄位。證型、治則、S/O/A/P、療效與醫囑不會帶過來 —— 那些是今天要重新判斷的。</small>
     <p class="carry-forward-result" id="carryForwardResult" hidden></p>
   </div>` : ""}`;
   const btn = container.querySelector("#carryForwardBtn");
@@ -13094,6 +13096,8 @@ function openSoapEditor(note = null) {
   // (new note or edit) passes through.
   delete soapForm.dataset.previsitPatientPerspective;
   if (soapSaveError) { soapSaveError.hidden = true; soapSaveError.textContent = ""; }
+  soapCarryAck = new Set();
+  if (soapCarryReview) { soapCarryReview.hidden = true; soapCarryReview.innerHTML = ""; }
   // FIX A — context is caseId+noteId (or "new") so a draft is only ever
   // offered back for the SAME visit being edited, never a different case or
   // a different SOAP note within the same case.
@@ -13258,6 +13262,64 @@ function pastePrevisitImport() {
   alert(filledLabels.length
     ? `已預填以下欄位，請逐項確認後再按「儲存」：\nThe following fields were prefilled — please review each one before pressing Save:\n\n${filledLabels.join("\n")}`
     : "貼上的資料沒有可預填的內容（六項指標皆為空、且無文字欄位）。Nothing to prefill — every field in the pasted data was empty.");
+}
+
+/* 存檔前的沿用提醒(2026-12-29,Ting 要求):新增一診時有 24 個欄位自動帶入,其中 20 個看不出是上次的。
+ * 列出還跟上次一樣的項目,按一次「看過了,儲存」就照存;病歷內容一個字都不改。
+ * 只管新增的一診;提醒自己出錯就直接存 —— 這是提醒,不是閘門。回傳 true = 先停下來給她看。 */
+function reviewCarriedSoap(nextNote, previousNote) {
+  if (!soapCarryReview) return false;
+  let rows = [];
+  try {
+    rows = AcuTingClinicalSafetySummary.carryReview(nextNote, previousNote, { fields: SOAP_CARRY_FORWARD_FIELDS, marker: SOAP_CARRY_FORWARD_MARKER });
+    if (rows.every((r) => soapCarryAck.has(r.key))) { soapCarryReview.hidden = true; return false; }
+    renderSoapCarryReview(rows, nextNote, previousNote);
+  } catch (e) {
+    console.error("carry review skipped", e);
+    soapCarryReview.hidden = true;
+    return false;
+  }
+  return true;
+}
+
+// 顯示的字:有文字就用文字(拿掉沿用標記);只有連結就念選單上的名稱,不印代號。
+function soapCarryValueText(row, note) {
+  const texts = row.same.map((f) => note[f]).filter((v) => !Array.isArray(v)).map((v) => String(v).split(SOAP_CARRY_FORWARD_MARKER.trim()).join("").trim()).filter(Boolean);
+  if (texts.length) return truncateText(texts.join(" · "), 90);
+  const names = row.same.flatMap((f) => {
+    if (f === "modalitiesPerformed") return note[f].map(resolveModalityName);
+    if (f === "tcmPatternLinks") return row.same.includes("tcmPatternSelections") ? [] : note[f].map(resolvePatternName);
+    if (f === "tcmPatternSelections") return note[f].map((e) => resolvePatternName(e.patternId));
+    const chips = [...(soapForm.elements[f]?.closest("label")?.querySelectorAll(".link-chip") || [])].map((c) => c.firstChild?.textContent || "");
+    return chips.length ? chips : [modeText(`${note[f].length} 項`, `${note[f].length} linked`)];
+  });
+  return truncateText(names.join("、"), 90);
+}
+
+function renderSoapCarryReview(rows, note, previousNote) {
+  const marked = rows.filter((r) => r.marked);
+  const when = previousNote.visitDate || modeText("沒有日期", "no date");
+  soapCarryReview.innerHTML = `<p><strong>${escapeHtml(modeText(`還沒儲存:這 ${rows.length} 項跟上次(${when})一樣`, `Not saved yet: ${rows.length} item(s) are the same as last visit (${when})`))}</strong><br>${escapeHtml(modeText("今天真的一樣就按「看過了,儲存」。要改的點那一行。", "If they are still right today, choose “Reviewed, save”. To change one, select its row."))}</p>
+    <ul>${rows.map((r) => `<li><button type="button" data-carry-jump="${escapeAttribute(r.jump)}"><strong>${escapeHtml(modeText(r.zh, r.en))}</strong><span>${escapeHtml(soapCarryValueText(r, note))}</span>${
+      r.changed.length ? `<em>${escapeHtml(modeText("這一項你改過一部分,上面列的是還沒改的部分", "You changed part of this; the text above is the part that is still from last visit"))}</em>` : ""}</button></li>`).join("")}</ul>
+    ${marked.length ? `<p>${escapeHtml(modeText(`${marked.map((r) => r.zh.slice(0, 1)).join("、")} 的「沿用上次」標記還在,會一起存進病歷。`, `The “carried forward” marker is still in ${marked.map((r) => r.en).join(", ")} and will be saved with the note.`))}</p>` : ""}
+    <button type="button" data-carry-confirm>${escapeHtml(modeText("看過了,儲存", "Reviewed, save"))}</button>`;
+  soapCarryReview.hidden = false;
+  soapCarryReview.querySelector("[data-carry-confirm]").addEventListener("click", () => {
+    soapCarryAck = new Set(rows.map((r) => r.key));
+    soapForm.requestSubmit();
+  });
+  soapCarryReview.querySelectorAll("[data-carry-jump]").forEach((b) => b.addEventListener("click", () => {
+    const field = soapForm.elements[b.dataset.carryJump], el = field instanceof RadioNodeList ? field[0] : field;
+    if (!el) return;
+    for (let p = el.closest("details"); p; p = p.parentElement?.closest("details")) p.open = true;
+    const box = el.closest("label") || el;
+    box.scrollIntoView({ block: "center" });
+    (el.hidden && box.querySelector(".link-picker-input") || el).focus({ preventScroll: true });
+  }));
+  // 焦點放在說明,不放在按鈕:連按兩次 Enter 不會直接略過
+  soapCarryReview.focus({ preventScroll: true });
+  soapCarryReview.scrollIntoView({ block: "start" });
 }
 
 function saveSoapFromForm(event) {
@@ -13437,6 +13499,8 @@ function saveSoapFromForm(event) {
     createdAt: current ? String(current.createdAt || "") : now,
     updatedAt: now
   });
+
+  if (!current && reviewCarriedSoap(nextNote, findPreviousSoapNote(activeCase.soapNotes, null))) return;
 
   // 修正(2026-12-02 Phase A3):表單手打的用穴 / 方藥也自動補連結(只加不刪;選單選的連結原樣保留)。
   // 原本只有「匯入就診交接」會連,表單存的 SOAP 連結覆蓋率會慢慢下降而不自知。模組沒載入就照原樣存。

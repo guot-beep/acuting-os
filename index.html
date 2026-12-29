@@ -1020,7 +1020,7 @@
           <div class="soap-site-focus" id="soapSiteFocus" hidden></div>
           <div id="soapRecentAcupuncture" class="soap-recent-acupuncture"></div>
         <div class="form-grid soap-form-grid">
-          <p class="soap-carry-notice wide">新就診草稿可能沿用上次的 S/O/A/P 與治療計畫，請逐項確認；舌脈、療效、指標不沿用。</p>
+          <p class="soap-carry-notice wide">新就診草稿可能沿用上次的 S/O/A/P 與治療計畫，請逐項確認；舌脈、療效、指標不沿用。儲存時會列出還跟上次一樣的欄位。</p>
           <details class="form-section soap-previous-visit" data-nav-label="上次">
             <summary>上次就診 Previous visit<small>查看上次紀錄與帶入選項</small></summary>
             <div id="previousVisitPanel" class="wide"></div>
@@ -1213,6 +1213,7 @@
             </details>
           </fieldset>
         </div>
+        <section id="soapCarryReview" class="soap-carry-review" role="status" tabindex="-1" hidden></section>
         <div id="soapSaveError" class="save-error-msg" hidden></div>
         <div class="dialog-actions">
           <button id="deleteSoapBtn" class="danger" type="button" data-mode-text data-bilingual="刪除 SOAP" data-english="Delete SOAP">刪除 SOAP</button>
@@ -1433,6 +1434,7 @@
     <script defer src="js/reader-text.js"></script>
     <script defer src="js/herb-dose.js"></script>
     <script defer src="js/search-core.js"></script>
+    <script defer src="js/clinical-safety-summary.js"></script>
     <script defer src="app.js"></script>
     <script defer src="js/router.js"></script>
     <script defer src="js/knowledge-explorer.js"></script>
