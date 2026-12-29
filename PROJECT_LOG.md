@@ -29,6 +29,14 @@
 - 補充劑旗標補 41 個中英名稱;纈草接上「鎮靜類」,跟 lorazepam、zolpidem、oxycodone、alprazolam 一起用時交互檢查會列出。
 - 還沒接:SAMe 跟增加血清素的藥、左旋多巴,交互檢查不會命中(藥卡沒有這兩類旗標);警語在病例頁直接展開。重現:`node scripts/validate-interaction-check.js`。
 
+## 2026-12-29 — 交互檢查補「血清素類」「MAOI 類」「左旋多巴 / carbidopa 類」(Claude 主線)
+
+- 缺口:P20 入庫 5-HTP、SAMe、育亨賓、瓜拿納後,補充劑卡有旗標,藥卡沒有對應旗標 → 病人同時吃舍曲林與 5-HTP 時,交互檢查不會提血清素症候群。
+- 做法:8 張藥卡加 `serotonin_syndrome_risk`(舍曲林、艾司西酞普蘭、氟西汀、曲唑酮、苯乙肼、環苯扎林、昂丹司瓊、羥考酮),苯乙肼加 `mao_inhibitor`,卡比多巴/左旋多巴加 `contains_carbidopa_levodopa`;聖約翰草既有備註補旗標。警語文字一個字都沒改。
+- 出處:8 張各自引用的 DailyMed 標籤 2026-12-29 重抓核對。苯乙肼標籤沒有用 serotonin syndrome 這個詞,寫的是併用 tryptophan 出現意識混亂、肌陣攣、反射亢進等症候。
+- 守門:`validate-interaction-check.js` 加「藥卡寫了血清素症候群就一定有旗標」;故意拿掉苯乙肼旗標會紅(4 條)。
+- 還沒接:lithium、acarbose、miglitol、三環類沒有藥卡;育亨賓 × 降血壓藥只有會影響心律的那幾種會提醒。
+
 ## 2026-12-28 — 結帳讀本次 SOAP「西藥(本次變動)」文字格(Claude;Ting 同意,修 bug)
 
 - 過去結帳只讀那裡勾的藥卡,只打字的抗凝血藥不會提醒。跟「目前用藥」欄用同一套判讀;原文只給醫師看,舊定稿不變。命令列同時生效。

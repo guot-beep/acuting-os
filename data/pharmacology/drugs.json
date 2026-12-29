@@ -5329,7 +5329,8 @@
       ],
       "integrative_clinical_flags": [
         "orthostatic_hypotension",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "contains_carbidopa_levodopa"
       ],
       "tcm_relation_note_zh": "Carbidopa/Levodopa (Sinemet) 為帕金森氏症（中醫顫證、顫振）金標準。Levodopa 補充多巴胺，Carbidopa 抑制外周去羧酶減輕噁心。長期服藥易出現「開關現象」（動靜轉換障礙、藥效波動）與舞蹈樣不自主運動（中醫肝風內動），診察針灸時須記錄服藥時間點與動作開關狀態。",
       "board_priority": "high",
@@ -5389,6 +5390,9 @@
         ],
         "rxnorm_rxcui": [
           "RxNav https://rxnav.nlm.nih.gov/REST/rxcui/103990/properties.json (carbidopa / levodopa, tty=MIN, verified 2026-12-16) — Fixed-dose combination card; bound SPL: CARBIDOPA AND LEVODOPA TABLET [TEVA PHARMACEUTICALS USA, INC.] — matches MIN 103990 (component INs: carbidopa 2019 + levodopa 6375)."
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:4ace5274-b6cf-414c-b9c0-f60e28a9cea5#WARNINGS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a601068.html",
@@ -5519,7 +5523,9 @@
       ],
       "integrative_clinical_flags": [
         "orthostatic_hypotension",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "serotonin_syndrome_risk",
+        "mao_inhibitor"
       ],
       "tcm_relation_note_zh": "Phenelzine 為非選擇性不可逆 MAOI 抗憂鬱藥。具經典「乳酪效應」（Tyramine 飲食反應引致致命高血壓危機，中醫肝陽暴亢、中風厥逆）。飲食禁忌：陳年乳酪、紅酒、醃肉、發酵豆製品。換用中藥或西藥抗憂鬱劑前須嚴格遵守 14 天洗脫期。",
       "board_priority": "high",
@@ -5573,6 +5579,9 @@
         ],
         "physiologic_effect_en": [
           "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#CLINICAL_PHARMACOLOGY"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:fa041652-fdde-4794-a8d2-279dd309e075#WARNINGS"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a682089.html",
@@ -7934,7 +7943,8 @@
       "integrative_clinical_flags": [
         "bleeding_risk",
         "sedation_dizziness",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "serotonin_syndrome_risk"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑或近期手術患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據,不自行設定門檻。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫,不宜以證型延誤處置。",
@@ -8140,7 +8150,8 @@
       "integrative_clinical_flags": [
         "bleeding_risk",
         "sedation_dizziness",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "serotonin_syndrome_risk"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與 NSAID、阿斯匹靈、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義:併用抗凝血劑患者應評估出血風險後再行侵入性治療;標籤未針對針刺本身給出數據。",
       "tcm_relation_note_zh": "SSRI 治療之憂鬱/焦慮症狀與中醫「肝鬱」「心脾兩虛」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群、自殺意念惡化等安全訊號應立即轉介西醫。",
@@ -8321,7 +8332,8 @@
       "integrative_clinical_flags": [
         "bleeding_risk",
         "sedation_dizziness",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "serotonin_syndrome_risk"
       ],
       "acupuncture_note_zh": "標籤明確將出血風險與阿斯匹靈、NSAID、抗血小板藥及抗凝血劑並列,對侵入性針刺/放血/拔罐等操作有實務意義;姿勢性低血壓/暈厥風險亦提示治療後起身應緩慢,尤其合併電針放鬆反應時。標籤未針對針刺本身給出數據。",
       "tcm_relation_note_zh": "低劑量曲唑酮助眠(仿單外)與中醫「安神」相關證型調理目的有交集,但機轉與適應症基礎不同;姿勢性低血壓與陰莖異常勃起等安全訊號應轉介西醫,不宜以證型解釋延誤處置。",
@@ -8356,6 +8368,9 @@
         ],
         "overdose_en": [
           "dailymed:1f74b23d-f2eb-4c18-a583-d608b7713694#OVERDOSAGE"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:1f74b23d-f2eb-4c18-a583-d608b7713694#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "overdose_en": "Fatal overdoses involving trazodone and other CNS depressants, including alcohol, have been reported. Severe manifestations of trazodone overdose alone include priapism, respiratory arrest, seizures, QT prolongation, and SIADH. No specific antidote is available. Suspected overdose requires immediate medical assessment, including consideration of other ingested substances.",
@@ -9018,7 +9033,8 @@
       "pregnancy_lactation_en": "Older Pregnancy Category B classification: reproduction studies in rats, mice, and rabbits at doses up to 20x human dose revealed no evidence of impaired fertility or fetal harm; however, no adequate/well-controlled studies in pregnant women — use during pregnancy only if clearly needed.",
       "pregnancy_lactation_zh": "採用較舊之妊娠分類 B:大鼠、小鼠及兔之生殖試驗於人體劑量 20 倍以下未顯示生育能力受損或胎兒傷害證據;然而尚無孕婦之充分對照試驗——僅於確有需要時於孕期使用。",
       "integrative_clinical_flags": [
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "serotonin_syndrome_risk"
       ],
       "acupuncture_note_zh": "環苯扎林具中樞鎮靜效應,理論上與電針/放鬆反應之鎮靜效應可能疊加;標籤未針對針刺給出具體交互作用數據,不自行設定門檻。",
       "tcm_relation_note_zh": "環苯扎林治療急性肌肉痙攣與中醫「筋脈拘急」「風寒濕痹」等證型有部分症狀重疊,但不構成一對一等同;血清素症候群與 MAOI 交互作用屬西醫明確安全議題,應主動詢問患者是否服用抗憂鬱藥。",
@@ -9066,6 +9082,9 @@
         ],
         "hepatic_considerations_en": [
           "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#PRECAUTIONS"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:b09ca979-ab6b-441b-a66f-41ca32eae6cb#WARNINGS"
         ]
       },
       "overdose_en": "Most common effects: drowsiness and tachycardia. Less frequent: tremor, agitation, coma, ataxia, hypertension, slurred speech, confusion, dizziness, nausea, vomiting, hallucinations. Rare but critical: cardiac arrest, chest pain, cardiac dysrhythmias, severe hypotension, seizures, neuroleptic malignant syndrome. QRS widening on ECG is a clinically significant toxicity indicator; contact poison control center for management.",
@@ -9693,7 +9712,9 @@
       ],
       "pregnancy_lactation_en": "Published epidemiological studies on the association between ondansetron use and major birth defects have reported inconsistent findings with important methodological limitations that preclude conclusions about safety in pregnancy. Available postmarketing data have not identified a drug-associated risk of miscarriage or adverse maternal outcomes. Reproductive studies in rats/rabbits did not show fetal harm at high multiples of the maximum recommended human dose.",
       "pregnancy_lactation_zh": "已發表關於昂丹司瓊使用與重大出生缺陷關聯性之流行病學研究結果不一致,且有重要方法學侷限,無法對孕期安全性下定論。現有上市後資料未顯示與流產或不良母體結局有藥物相關風險。大鼠/兔生殖試驗於人體建議最高劑量之高倍數下未顯示胎兒傷害。",
-      "integrative_clinical_flags": [],
+      "integrative_clinical_flags": [
+        "serotonin_syndrome_risk"
+      ],
       "acupuncture_note_zh": "止吐效果與中醫「和胃降逆」治法(如內關穴)目的有交集,臨床上常合併使用;標籤未討論針灸,兩者機轉獨立,合併使用無已知禁忌,但仍應個別評估病因(如是否為需優先處理之腸阻塞等器質性問題)。",
       "tcm_relation_note_zh": "昂丹司瓊止吐與中醫「和胃降逆」證型治法目的有交集,但不構成一對一等同;QT 延長與血清素症候群為西醫明確安全議題,應留意患者是否合併服用其他延長 QT 或血清素相關藥物。",
       "board_priority": "high",
@@ -9729,6 +9750,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.ondansetron",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2a30d534-4607-4882-865e-56d2364acaad.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:2a30d534-4607-4882-865e-56d2364acaad#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "drug_interactions_en": [
@@ -9971,7 +9995,8 @@
       "monitoring_note_en": "Monitor for respiratory depression and excessive sedation throughout treatment, especially after starting or increasing the dose (boxed warning). Also address constipation prevention and orthostatic hypotension.",
       "integrative_clinical_flags": [
         "sedation_dizziness",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "serotonin_syndrome_risk"
       ]
     },
     {
@@ -10709,7 +10734,8 @@
       "integrative_clinical_flags": [
         "bleeding_risk",
         "glucose_effects",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "serotonin_syndrome_risk"
       ]
     },
     {
