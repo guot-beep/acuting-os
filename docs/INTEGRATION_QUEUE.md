@@ -4,7 +4,7 @@
 > 對照 main `1d2c103b`,更新 2026-12-27。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 47 包:待整合 26、等交件 1、已入庫 4、已取代 8、研究文件 8。待核准 3790 條、閘門擋下 2 條、退件 55 條、可直接入庫 0 條。
+共 47 包:待整合 26、等交件 1、已入庫 4、已取代 8、研究文件 8。待核准 3792 條、閘門擋下 0 條、退件 55 條、可直接入庫 0 條。
 
 ## 合併順序
 
@@ -26,7 +26,7 @@
 | 44 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | pending / pending / partial | — | `data/symptoms/symptoms.json` | 94 | 等 SOL(題組 E1–E5)與 Ting |
 | 45 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | pending / pending / partial | — | `data/symptoms/symptoms.json` | 98 | 等 SOL(題組 E1–E5)與 Ting |
 | 50 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `a9dfc8b4` | pending / pending / partial | — | `data/pathology/condition_canon_shortlist.json` | 326 | 等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定 |
-| 51 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 227 | 先修 2 條被擋的 sources,再等 SOL 與 Ting |
+| 51 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 229 | 等 SOL 與 Ting |
 | 52 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `07de4f5f` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 224 | 等 SOL 與 Ting |
 | 55 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | pending / pending / pending | `package13`、`package13_batch2`、`package13_batch3`、`needling_direction_20261222` | `data/acupoints/361.json`、`data/pathology/condition_canon_shortlist.json` | 73 | 等 SOL、臨床安全與 Ting;退件 10 條等 Antigravity |
 | 56 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `9f206897` | pending / pending / pending | `package21` | `data/pathology/condition_canon_shortlist.json`、`data/pathology/red_flag_registry.json` | 177 | 等 SOL、臨床安全與 Ting;登記檔退件 27 條照留「查無官方出處」 |
@@ -46,7 +46,7 @@
 ## 欄位衝突
 
 - **package13 × package13_batch2 × package22**:6 張病症卡的 sign_symptom_ids 兩包都寫(2 張一樣、4 張不同)。P13 用 fill,只收空欄位 → 先 P13 後 P22。反過來 P13 會被擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過
-- **package13_batch2 × main**:攝護腺肥大、勃起功能障礙的 sources 會洗掉 12/24 上線的兩筆針灸出處 → 閘門已擋;改成保留原有兩筆再加新的一筆
+- **package13_batch2 × main**:攝護腺肥大、勃起功能障礙的 sources 原稿會洗掉 12/24 上線的兩筆針灸出處 → 2026-12-28 已改:保留線上原有的,再加新指引一筆;閘門擋下 0
 - **package13(三批) × codex/condition-safety-b1**:12/23 量到 198 條兩份稿;分支落後 main 1,786 個 commit,正式資料檔有衝突 → 不整包併。逐欄選一份,選之前兩邊都不套
 - **package12_atomic**:藥卡單獨檢查會擋 111 張(分類 id 還不存在);先套分類就是 0 擋下 → 固定順序:分類 → 藥卡
 - **其他待審稿**:33 份 patch、3,780 個不同欄位兩兩比對,同一格被兩包改的只有上面 6 格;另有 21 張卡被兩包改到,但欄位不同 → 照上表順序,一包套完重跑下一包的 check

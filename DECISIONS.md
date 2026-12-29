@@ -1413,6 +1413,9 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
 **2026-12-25 Ting 裁定:Mode B 維持關閉。** R4、P23 不因同日的治理授權取得上線權限;`patient_education` 的正式建置與畫面接線保持隔離,
 直到內容雙審、`SAFETY_COLLECTIONS` 註冊(已完成)與 Ting 上線授權三項都齊。
 
+**2026-12-28 Ting 授權上線**(原話:「做進正式網站」):結帳視窗可以選衛教並列印,只含核准紀錄對得上的主題。
+其中三個主題(下背痛、頭痛、經痛)依 Ting 2026-12-25「不審 直接過」沒有 SOL 審,核准紀錄有寫明。同時核准可以自己挑主題、回答先不存進病例。Mode B 仍然關閉。
+
 ## D42 — 理學檢查分兩層:Core Exam 50 固定,Clinical Extension 另外算 · ACCEPTED(Antigravity 提案 2026-12-24;Ting 2026-12-25 核准:「SWCS Two-Tier Architecture — APPROVED」)
 
 Context: D38 §10 只收 SWCS2 Lab 50 項。P22 送來 10 張課件以外、臨床常用的檢查,當時因為超出範圍全退。提案原文在分支

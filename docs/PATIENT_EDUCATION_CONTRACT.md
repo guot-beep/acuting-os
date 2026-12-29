@@ -3,7 +3,7 @@
 > **狀態:架構裁定(Claude,2026-12-22,SOL-ANTI-20261221-R4 與 Rev 2 的 C-R4-01~05)。REVIEW_ONLY,Production Authorization = NOT_GRANTED。**
 > 醫學內容由 SOL 與 Ting 核准;架構通過不等於內容核准。DECISIONS D41 已由 Ting 核准(2026-12-24,只含架構)。
 > 內容已核准 4 個(中英文)。運動後痠痛:SOL、臨床安全、Ting 都核准,紀錄 `data/ingest/approvals/package08_r4_education__3_20261225.json`。下背痛、頭痛與偏頭痛、經痛:Ting 直接核准,**SOL 與臨床安全沒有審過**;紀錄 `data/ingest/approvals/package08_r4_education__1_20261224.json`。這是單次決定,其餘照 §1 第 2 點。
-> 可執行版:`scripts/patient-education-contract.js`(純函式,沒有接到任何畫面);測試 `scripts/test-patient-education-contract.js`。
+> 可執行版:`js/patient-education-contract.js`(判定,結帳畫面載入)與 `scripts/patient-education-contract.js`(模組檢查、核准檢查、外部 AI,正式站不載入);測試 `scripts/test-patient-education-contract.js`。
 > 不另建病例系統:病人資料只掛在現有病例 / SOAP / AVS v3 上。
 
 ## 1. 資料放哪裡
@@ -124,10 +124,11 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 
 提醒:Mode B 會讓外部公司看到「這個主題的衛教」。內容沒有病人資料,但貼在哪個帳號、對話裡還有什麼,app 管不到。
 
-## 7. Codex 交接:畫面與資料介面
+## 7. 畫面與資料介面
 
-**現在可以做**:在自己的分支用虛構資料做畫面原型。**不可以做**:併 main、接真實病例、改 `js/avs.js` 定稿規則、寫第二套判定。
-原型需要的判定全部呼叫 `scripts/patient-education-contract.js`;上線時由 Claude 搬成 `js/` 模組,邏輯不變。
+**2026-12-28 上線**(Ting「做進正式網站」):結帳視窗第 7 段,`js/patient-education-checkout.js`。同時核准:病歷沒連診斷時醫師可以自己挑主題(§5 的候選照舊,自己挑的不寫進病歷);步驟 1、2 的回答先不存進病例。過了 `review_due_at` 就不新發(`isCurrent()`),舊定稿照 `contentHash()` 重印。插圖(步驟 7)與口袋卡沒有上線。
+
+**不可以做**:改 `js/avs.js` 定稿規則、寫第二套判定。
 
 | 步驟 | 畫面 | 呼叫 | 規則 |
 |---|---|---|---|
@@ -138,9 +139,7 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 | 5 語言 | 單語或雙語 | `localeDeliverable()` | 語言看 `handoutPreference`,跟畫面語言無關;沒審過的語言顯示原因,不替換 |
 | 6 輸出 | 手機、A4、大字、口袋卡 | 同一份內容 | 雙語:手機上下、A4 左右、大字上下且每頁最多 2 條、口袋卡建議單語。安全句不可截斷或縮小 |
 | 7 插圖 | Mode A 按鈕;Mode B 預設不出現 | §6 兩個函式 | — |
-| 8 定稿 | 存 `soap.avsSnapshots[]` | 既有 AVS v3 流程 | 另存 `education: { moduleId, moduleHash, actionIds, locales, overrides[] }`;這些代碼只存不印。定稿後不可變 |
-
-第 8 步的 `education` 欄位要先由 Claude 接好存檔與往返測試,Codex 才能寫入。
+| 8 定稿 | 存 `soap.avsSnapshots[]` | 既有 AVS v3 流程 | 另存 `education: { moduleId, moduleHash, actionIds, locales, layout, overrides[] }`(`moduleHash` = `contentHash()`,中英文任一改過就不能重印);這些代碼只存不印。定稿後不可變 |
 
 ## 8. 跟 P09、P10、P11 的關係
 
@@ -155,7 +154,6 @@ P08 Rev 7 的「急症缺 id 仍算急症、不捏造 id、擋生活衛教、要
 | 誰 | 做 | 不做 |
 |---|---|---|
 | Antigravity | P08 Rev 8(§3 四個洞);R4 15 個主題照 §2 重交;`check` 要 PASS | 不改 `data/**` 正式檔、`js/**`、`scripts/**`;不自填核准 |
-| Codex | §7 的原型(虛構資料、自己的分支) | 不併 main;不寫第二套規則 |
 | Claude | 病例欄位的資料層、集合登記、落庫 | 不核准醫學內容 |
 | SOL | P0 七條安全內容、每個模組的醫學審核 | — |
-| Ting | 正式開放、Mode B 開關(D41 架構已於 2026-12-24 核准) | — |
+| Ting | 每個主題的核准、Mode B 開關(D41 架構 2026-12-24 核准;結帳畫面 2026-12-28 上線) | — |

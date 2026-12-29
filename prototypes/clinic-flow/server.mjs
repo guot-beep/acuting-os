@@ -1,6 +1,6 @@
 /* 門診流程練習站(C11 T5)。只給本機看:四位虛構病人、病例庫在記憶體裡,關掉就沒了。
  *   node prototypes/clinic-flow/server.mjs [port]      預設 8735
- *   http://localhost:8735/#ws/preshift     頁面就是正式的 index.html,加一條「練習站」橫條
+ *   http://localhost:8735/#ws/preshift     頁面就是正式的 index.html,只多一條「練習站」橫條
  * 病例 API 用正式那一支 handler(src/clinical-handler.mjs),底下換成記憶體;不連 D1、不連外網。
  * 正式站的 index.html 沒有載入這個資料夾的任何檔案。 */
 import http from "node:http";
