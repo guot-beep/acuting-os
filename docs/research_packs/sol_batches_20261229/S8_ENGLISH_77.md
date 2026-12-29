@@ -1,6 +1,6 @@
 # S8-F 附件｜77 欄安全句的英文對譯
 
-中文是線上原句，英文目前空白（英文畫面看不到這些警告）。英文由 Antigravity 草擬、Claude 已逐條讀過，要的是臨床安全覆核。
+中文是線上原句，英文目前空白（病症卡在英文畫面印的是標明「Original text: Chinese」的中文原句）。英文由 Antigravity 草擬、Claude 已逐條讀過，要的是臨床安全覆核。
 請只回有問題的編號：編號｜問題｜英文定稿。沒提到的視為「英文忠於中文、可用」。中文本身太輕的，另列。
 
 ### 1. 急性支氣管炎（cond.acute_bronchitis｜referral_red_flags_en）
@@ -17,7 +17,7 @@
 
 ### 3. 注意力不足過動症（cond.adhd｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 兒童或青少年若注意／行為問題造成 severe impairment，應直接轉 secondary/specialist ADHD service；成人疑似 ADHD 亦需 specialist diagnostic assessment。
    EN: Children or adolescents with attention or behavioral problems causing severe impairment should be referred directly to a secondary or specialist ADHD service; adults with suspected ADHD also require specialist diagnostic assessment.
 
@@ -53,7 +53,7 @@
 
 ### 7. 焦慮症（廣泛性焦慮症）（cond.anxiety｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 非常顯著功能受損、自我忽視、高自傷風險、重大共病或對既有 step-3 治療反應不足，應轉 specialist mental-health / crisis-level assessment，而不是提高針灸強度。
    EN: Marked functional impairment, self-neglect, high risk of self-harm, major comorbidity, or inadequate response to step-3 interventions warrants referral for specialist mental-health or crisis-level assessment rather than escalating acupuncture intensity.
 
@@ -69,7 +69,7 @@
 
 ### 9. 慢性疲勞症候群（文件情境）（cond.chronic_fatigue｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 新出現或進展中的症狀若不符合既有 ME/CFS pattern，或基礎檢查提示貧血／鐵缺乏、甲狀腺、腎肝、代謝等可逆或其他疾病，應先回醫療團隊完成鑑別。
    EN: New or progressive symptoms that do not fit the established ME/CFS pattern, or baseline labs suggesting anemia/iron deficiency or reversible thyroid, renal, hepatic, or metabolic conditions, should be referred back to the medical team for differential evaluation first.
 
@@ -121,7 +121,7 @@
 
 ### 18. 飲食失調症（cond.eating_disorder｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) severe electrolyte imbalance、severe dehydration、severe malnutrition、incipient organ failure、需要主動監測的 marked bradycardia（NICE例 <40 bpm）或 prolonged QT：急性醫療／住院層級評估。
    EN: Severe electrolyte imbalance, severe dehydration, severe malnutrition, incipient organ failure, or marked bradycardia (e.g., NICE <40 bpm) or prolonged QT requiring active monitoring: acute medical or inpatient-level evaluation.
 3) 疑似 eating disorder 應及早轉 specialist eating-disorder service；不要等到極低 BMI 才轉介。
@@ -209,7 +209,7 @@
 
 ### 35. 恐慌症（文件情境）（cond.panic_disorder｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 新發胸痛、呼吸困難、暈厥、血流動力學異常、明顯不規則心律或其他可能急性心肺／代謝疾病的表現，先做急症醫療評估，再談恐慌症。
    EN: New-onset chest pain, dyspnea, syncope, hemodynamic instability, markedly irregular heart rhythm, or other manifestations of possible acute cardiopulmonary or metabolic disease require emergency medical evaluation before considering panic disorder.
 
@@ -243,7 +243,7 @@
 
 ### 42. 記憶力減退（文件情境）（cond.poor_memory｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 記憶／認知改變若持續數週、進展，或已影響帳務、時間定向、對話、日常功能，應轉做正式 cognitive assessment 與 medical work-up，而不是只以針灸追蹤。
    EN: Memory or cognitive changes persisting for weeks, progressing, or impairing finances, time orientation, conversation, or daily functioning warrant referral for formal cognitive assessment and medical work-up rather than monitoring with acupuncture alone.
 3) 急性 confusion/delirium、突然神經缺損或近期頭傷後認知變化屬醫療評估優先。
@@ -277,7 +277,7 @@
 
 ### 47. 創傷後壓力症（cond.ptsd｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 
 ### 48. 不寧腿症候群（cond.restless_legs｜condition_specific_cautions_en）
 1) 所有 clinically significant RLS 應規律檢查 ferritin 與 transferrin saturation；AASM consensus 對成人提出 ferritin ≤75 ng/mL 或 TSat <20% 的 iron-treatment consideration，75–100 ng/mL 時若補鐵則偏向 IV iron。這是醫療處置門檻，不是針灸適應證。
@@ -291,7 +291,7 @@
 
 ### 49. 不寧腿症候群（cond.restless_legs｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 低 ferritin／低 transferrin saturation、CKD/ESRD、疑似 untreated OSA、妊娠或疑似 medication-induced/augmentation RLS，需回睡眠醫學／神經科或相關主治團隊評估，不應只做針灸。
    EN: Low ferritin or low transferrin saturation, CKD/ESRD, suspected untreated obstructive sleep apnea, pregnancy, or suspected medication-induced or augmented RLS requires evaluation by sleep medicine, neurology, or the relevant treating specialist rather than acupuncture alone.
 
@@ -329,7 +329,7 @@
 
 ### 55. 身體症狀障礙（文件情境）（cond.somatic_symptom｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 2) 出現新的客觀神經缺損、生命徵象異常、進行性體重下降、出血、發燒或其他可能重大器質疾病線索時，仍需按症狀重新醫療評估；SSD 標籤不能封住 diagnostic work-up。
    EN: New objective neurologic deficits, abnormal vital signs, progressive weight loss, bleeding, fever, or other clues of potentially serious organic disease still require symptom-driven medical re-evaluation; an SSD label must never block diagnostic work-up.
 
@@ -339,7 +339,7 @@
 
 ### 57. 壓力與過勞（cond.stress_burnout｜referral_red_flags_en）
 1) 若揭露近期自傷／自殺意念、已有自傷，或 suicidal intent 正在增加：先確認即時身體與心理安全；若安全無法維持或有急性醫療危險，優先轉急性／危機精神醫療；其餘安排優先精神健康評估並共同建立 safety plan（警訊、因應、支持者、緊急聯絡、限制可致命手段）。
-   EN: If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
+   EN: If recent self-harm or suicidal ideation, any self-harm that has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).
 
 ### 58. 中風後復健（cond.stroke_rehab｜condition_specific_cautions_en）
 1) 抗血小板／抗凝治療不得因針灸自行停藥；需核對出血風險、針刺位置與深度，並以局部壓迫等常規方式處理小量出血。
