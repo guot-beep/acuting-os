@@ -2836,7 +2836,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併一側面部下垂、單側肢體無力、意識改變 → 立即就醫；合併吞嚥困難需評估誤吸風險"
+          "why": "突發言語困難、單側臉部下垂、單側肢體無力或意識改變，應立即撥打 911，即使症狀已消失亦然。合併吞嚥困難需評估誤吸風險"
         },
         {
           "dimension": "誘因",
@@ -2901,7 +2901,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "One-sided facial droop, one-sided limb weakness, or altered consciousness → seek care immediately; accompanying swallowing difficulty raises aspiration risk"
+          "why": "Sudden speech difficulty, one-sided facial droop, one-sided limb weakness, or altered consciousness → call 911 immediately, even if the symptoms have gone away; accompanying swallowing difficulty raises aspiration risk"
         },
         {
           "dimension": "Triggers",
@@ -3610,7 +3610,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併言語謇澀、口眼喎斜、意識改變、視力改變、平衡失調 → 立即就醫"
+          "why": "突發偏癱、言語困難、口眼歪斜、意識改變、視力異常或平衡障礙，須立即撥打 911，以排除急性中風。"
         },
         {
           "dimension": "部位",
@@ -3675,7 +3675,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Slurred speech, facial deviation, altered consciousness, vision change, or loss of balance → seek care immediately"
+          "why": "Sudden one-sided paralysis, speech difficulty, facial droop, altered consciousness, vision problems, or loss of balance → call 911 immediately to rule out acute stroke."
         },
         {
           "dimension": "Location",
@@ -3894,7 +3894,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "合併言語喪失、單側肢體無力、失去平衡、視力改變、劇烈頭痛、頸部僵硬、抽搐、突發記憶喪失或人格改變 → 立即撥打急救電話"
+          "why": "突然出現單側臉部下垂或麻木，即使沒有其他症狀，也須立即撥打 911；若另伴言語困難、肢體無力、平衡或視力異常，更應警覺中風。"
         }
       ],
       "expect_basis": "main@8b110401"
@@ -3959,7 +3959,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Loss of speech, one-sided limb weakness, loss of balance, vision changes, severe headache, neck stiffness, seizures, sudden memory loss or personality change → call emergency services immediately"
+          "why": "Sudden one-sided facial droop or numbness, even without other symptoms, requires an immediate call to 911; speech difficulty, limb weakness, or balance or vision problems raise the concern for stroke further."
         }
       ],
       "expect_basis": "main@8b110401"
@@ -4027,14 +4027,14 @@
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發症狀立即啟動急救，病因釐清後才進行中醫辨證。"
+          "distinguishing": "傳統中醫可考慮風邪中絡，但此類表現亦可出現在中風。突發顏面無力或其他疑似中風症狀時，立即撥打 911；病因釐清且病況穩定後，再評估中醫辨證與輔助照護。"
         },
         {
           "variant": "口眼喎斜，兼肢體無力或言語、視力、平衡異常",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "突發合併神經症狀應立即撥打911或當地急救電話，不論額紋是否保留。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
+          "distinguishing": "突發單側臉部無力或下垂，不論額紋是否保留、是否伴有其他神經症狀，均應立即撥打 911，以排除中風。中醫風證僅為急症處置後的學習辨證方向，不可據此確診中風。"
         }
       ],
       "expect_basis": "main@8b110401"
@@ -4102,14 +4102,14 @@
           "points_to": [
             "pattern.wind_external"
           ],
-          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden symptoms require emergency response; TCM differentiation follows medical evaluation."
+          "distinguishing": "External wind obstructing the channels is a traditional TCM consideration, but this appearance may also occur in stroke. Sudden facial weakness or other suspected stroke symptoms -> call 911 immediately; TCM differentiation and adjunctive care are considered only after the cause is clear and the patient is stable."
         },
         {
           "variant": "Facial droop with limb weakness or speech, vision or balance changes",
           "points_to": [
             "pattern.liver_wind"
           ],
-          "distinguishing": "Sudden accompanying neurologic symptoms require an immediate call to 911 or the local emergency number, regardless of forehead movement. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
+          "distinguishing": "Sudden one-sided facial weakness or droop requires an immediate call to 911 to rule out stroke, whether or not forehead wrinkling is preserved and whether or not there are other neurologic symptoms. TCM wind-pattern reasoning is for learning after emergency care, not a diagnosis of stroke."
         }
       ],
       "expect_basis": "main@8b110401"
