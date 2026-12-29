@@ -1,0 +1,56 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch2_r3",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-28",
+  "reviewed_version": "claude/p20-r4-edits-20261228 @ 613087a9",
+  "basis": {
+    "ting": "Ting 2026-12-24 原話:「SOL 審完了，把核准的卡整合上線」;2026-12-28「P20 你改」",
+    "sol_and_clinical_safety": "SOL 2026-12-28 第三輪總表,A(內容)與 B(臨床安全)兩欄都是 APPROVE、必改 0:supp.collagen、supp.nux_vomica_homeopathic、supp.wild_yam、supp.vitamin_c、supp.choline、supp.saw_palmetto、supp.valerian、supp.same。原話:第一批「六張 A、B 雙項 APPROVE 卡片正式登記為 SOL_R3_APPROVED」(collagen、nux_vomica_homeopathic、wild_yam);第二批「可進入既有入庫程序：5 張」(vitamin_c、choline、saw_palmetto、valerian、same)。全文 data/staging/package20/sol_verdict_r3_batch1_20261228.md、sol_verdict_r3_batch2_20261228.md",
+    "architecture": "沿用既有欄位格式,不新增欄位;先在分支入庫跑正式驗證器再落地"
+  },
+  "scope_limit": "只核准這幾張。同批其餘卡、cond.labor_preparation 不在內;Mode B 不在內",
+  "approvals": {
+    "package20.batch2.supp.vitamin_c": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.choline": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.collagen": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.saw_palmetto": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.valerian": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.nux_vomica_homeopathic": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.wild_yam": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.same": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

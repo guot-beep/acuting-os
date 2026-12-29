@@ -52,7 +52,7 @@
 | `package18_batch5` | `antigravity/p18-symptom-differential-chains-batch5-20261221` @ `50a1b412` | 待核准 94(Ting 68 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `package18_batch6` | `antigravity/p18-symptom-differential-chains-batch6-20261221` @ `1f87bcab` | 待核准 98(Ting 72 · SOL/安全 28) · **修正稿在 main** | not_ready |
 | `cross_package_quality_audit` | `antigravity/a4-cross-package-quality-audit-20261221` @ `0ebedfab` | 研究文件 | on_hold |
-| `package20` | `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`;SOL 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086` | **3 張已入庫**(鉀、左旋麩醯胺酸、左旋離胺酸);31 張的改法已登記(80 處),**等 Antigravity 照單改**;`cond.labor_preparation` 等產科審核者 | partial(見下方「Package 20 SOL 複審」) |
+| `package20` | `claude/p20-r4-edits-20261228` @ `613087a9`(SOL 第三輪審的版本) | **14 張已入庫**(12/25 三張、12/28 第三輪雙項核准 11 張);20 張還有 36 項必改,**由 Claude 改**(Ting 2026-12-28「P20 你改」),Antigravity 不用動;`cond.labor_preparation` 等產科審核者 | partial(原文 `data/staging/package20/sol_verdict_r3_batch1_20261228.md`、`sol_verdict_r3_batch2_20261228.md`) |
 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `09c54297` | 待核准 73(Ting 70 · SOL/安全 73) · **退件 10**(穴位 ST26–ST29、CV14、GV1) · 不採用 54(線上已有) · 修正稿見第十輪 | not_ready |
 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `9f206897` | 待核准 177(Ting 164 · SOL/安全 177) · **退件 27**(都是登記檔 `rf.*`) · 修正稿見第十、十二、十三輪 | not_ready |
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `65f8f540` | 待核准 27(只差架構) · **退件 11**(其中 10 張新檢查改列 Clinical Extension,修好就能送 SOL,見 D42) · 修正稿見第十輪 | not_ready |
@@ -279,7 +279,9 @@
 
 **Package 12 中文安全欄**:95 條對讀完。67 條留,28 條退(12/24 再核標籤,多退 15 條):中文忠實,錯在現行英文(例如 rivaroxaban 的 VTE 腎功能閾值寫 30,XARELTO 標籤是 15;warfarin 漏了機械瓣膜孕婦的例外)。逐條理由在 `data/staging/package12_main_safety_zh_c9/p12_main_safety_zh_returned_28.json`。先改英文,再交中文。原本的 3 個 P12 中文檔被這份取代,不要再審。
 
-### 🔁 Package 20 SOL 複審(2026-12-24)— 3 張入庫,31 張照單改,**可以開工**
+### 🔁 Package 20 SOL 複審(2026-12-24)— 歷史,80 處已由 Claude 改完,**Antigravity 不要開工**
+
+第三輪(2026-12-28)31 張:雙項核准 11 張已入庫,其餘 20 張 36 項必改(第一批 14 張 25 項、第二批 6 張 11 項)由 Claude 接著改,再送 SOL 局部覆核。
 
 複審的是 `claude/p20-r3-fixes-20261224` @ `4e20c086`(Antigravity 的 `b719c5b3` 加 Claude 補修)。改法 12/25 登記完,共 **80 處**,每處都有現成的中英替換句:
 - 第一批 20 張 56 處:[`sol_verdict_r2_batch1_20261224.md`](../data/staging/package20/sol_verdict_r2_batch1_20261224.md)

@@ -56,7 +56,7 @@
       "matched": 0,
       "unmatched": 14,
       "examples": 35,
-      "examples_matched": 21
+      "examples_matched": 28
     }
   },
   "topic_map": {
@@ -486,10 +486,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "choline"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -507,10 +504,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Bone/Joint health (e.g., glucosamine, collagen)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "collagen"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -540,11 +534,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Herbal supplements (e.g., saw palmetto, valerian, turmeric)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "saw palmetto",
-        "valerian"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -552,8 +542,7 @@
       "entry": "Homeopathic remedies (e.g., arnica, nux vomica)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "arnica",
-        "nux vomica"
+        "arnica"
       ]
     },
     {
@@ -562,7 +551,6 @@
       "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "wild yam",
         "DHEA"
       ]
     },
@@ -578,7 +566,6 @@
       "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "SAMe",
         "5-HTP"
       ]
     },
@@ -8981,6 +8968,32 @@
       ]
     },
     {
+      "id": "supp.choline",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
+          "basis": "appendix_listed",
+          "example_of": "choline",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.collagen",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Bone/Joint health (e.g., glucosamine, collagen)",
+          "basis": "appendix_listed",
+          "example_of": "collagen",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.coq10",
       "tags": [
         {
@@ -9099,6 +9112,19 @@
       ]
     },
     {
+      "id": "supp.nux_vomica_homeopathic",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Homeopathic remedies (e.g., arnica, nux vomica)",
+          "basis": "appendix_listed",
+          "example_of": "nux vomica",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.omega_3",
       "tags": [
         {
@@ -9139,6 +9165,32 @@
       ]
     },
     {
+      "id": "supp.same",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
+          "basis": "appendix_listed",
+          "example_of": "SAMe",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.saw_palmetto",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Herbal supplements (e.g., saw palmetto, valerian, turmeric)",
+          "basis": "appendix_listed",
+          "example_of": "saw palmetto",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.selenium",
       "tags": [
         {
@@ -9160,6 +9212,19 @@
           "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
           "basis": "appendix_listed",
           "example_of": "St. John's Wort",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.valerian",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Herbal supplements (e.g., saw palmetto, valerian, turmeric)",
+          "basis": "appendix_listed",
+          "example_of": "valerian",
           "match": "name"
         }
       ]
@@ -9217,6 +9282,19 @@
           "example_of": "K",
           "match": "alias",
           "alias_basis": "Vitamins 之例"
+        }
+      ]
+    },
+    {
+      "id": "supp.wild_yam",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
+          "basis": "appendix_listed",
+          "example_of": "wild yam",
+          "match": "name"
         }
       ]
     },

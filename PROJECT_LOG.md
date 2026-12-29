@@ -1,3 +1,10 @@
+## 2026-12-28 — Package 20 第三輪:11 張新卡入庫(Claude;Ting「SOL 審完了，把核准的卡整合上線」「P20 你改」)
+
+- SOL 第三輪 31 張:雙項核准 11 張入庫——病症 3(梨形鞭毛蟲、蟯蟲、黑色素細胞痣)、補充劑 8(膠原蛋白、順勢馬錢子、野山藥、維生素 C、膽鹼、鋸棕櫚、纈草、SAMe)。P20 累計入庫 14 張。
+- 其餘 20 張 36 項必改,原文存 `data/staging/package20/sol_verdict_r3_batch1_20261228.md`、`sol_verdict_r3_batch2_20261228.md`,由 Claude 改完再送。
+- 補充劑旗標補 41 個中英名稱;纈草接上「鎮靜類」,跟 lorazepam、zolpidem、oxycodone、alprazolam 一起用時交互檢查會列出。
+- 還沒接:SAMe 跟增加血清素的藥、左旋多巴,交互檢查不會命中(藥卡沒有這兩類旗標);警語在病例頁直接展開。重現:`node scripts/validate-interaction-check.js`。
+
 ## 2026-12-28 — 結帳讀本次 SOAP「西藥(本次變動)」文字格(Claude;Ting 同意,修 bug)
 
 - 過去結帳只讀那裡勾的藥卡,只打字的抗凝血藥不會提醒。跟「目前用藥」欄用同一套判讀;原文只給醫師看,舊定稿不變。命令列同時生效。
