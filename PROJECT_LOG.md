@@ -15,6 +15,12 @@
 - 同一個藥用藥帳已列在用 → 只提醒一次;用藥帳寫已停 → 改成「確認」;更早就診的也只列「確認」。
 - 診前卡「目前用藥」多印上次 SOAP 寫的西藥,並標明不是完整清單。病例、藥卡沒動。重現:`node scripts/test-c8-rc-integration.js`。
 
+## 2026-12-28 中風警訊改寫明 911:口眼歪斜、口齒不清、半身不遂(Ting「同意」)
+
+- 線上 3 張症狀卡 7 句(中英 12 條)由「立即就醫/急救電話」改成「立即撥打 911」。5 句是 SOL E2-Q1-17、19、30、36、37 定稿;2 句紅旗 SOL 沒逐句看過,照 E2-Q1 通則延伸(item_id 帶 `.ext.`)。英文是 Claude 對譯。
+- 核准檔 `data/ingest/approvals/sol_e1_e2_live__live_stroke.json`,裁定原文 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_E1_E2.md`。
+- E1–E2 其餘 94 句的修正稿在 `claude/sol-e1-e2-fix-20261228`,還沒核准。P18 第 2 批這三張卡的 `expect` 要重抓才能套。
+
 ## 2026-12-28 — 英文模式的穴位標籤改印拼音加代號(Claude;Ting「改成拼音，直接上線」,修 bug)
 
 - 病症卡「Recorded treatment content」的穴位標籤,英文模式從「Original text: Chinese · 膻中 CV17」改成「Danzhong CV17」,49 張、353 個。雙語模式照舊,卡片資料沒動。
