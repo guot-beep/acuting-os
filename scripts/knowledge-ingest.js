@@ -38,6 +38,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { parsePath } = require("./apply-field-ledger.js");
 const K = require("./lib/knowledge-collections.js");
+const Education = require("./patient-education-contract.js");
 
 const REPO = path.resolve(__dirname, "..");
 const PATCH_CONTRACT = "acuting-knowledge-patch-v1";
@@ -288,6 +289,8 @@ function checkSources(item, risk, reasons) {
   }
 }
 
+/** 只送外部 AI 畫圖的英文句(衛教契約 §6),設計上沒有中文側,也不印給病人。 */
+const EN_ONLY = new Set(["illustration_scene_en", "food_objects_en"]);
 function bilingualProblems(field, value, siblingValue, current) {
   const out = [];
   // 正式卡原本就有、一字沒改的那幾行不重判(例:灸法說明引的課本英文原句);新寫的、改過的照判
@@ -296,7 +299,7 @@ function bilingualProblems(field, value, siblingValue, current) {
     out.push(`zh_has_english_sentence: ${field}`);
   }
   if ((/_en$/.test(field) || BARE_ZH_SIDE[field]) && strings(value).some((s) => CJK_RE.test(s))) out.push(`en_has_cjk: ${field}`);
-  if (/_(en|zh)$/.test(field) || BARE_ZH_SIDE[field]) {
+  if ((/_(en|zh)$/.test(field) && !EN_ONLY.has(field)) || BARE_ZH_SIDE[field]) {
     if (!isEmpty(value) && isEmpty(siblingValue)) out.push(`bilingual_pair_missing: ${field} 有值,對側沒有`);
     if (Array.isArray(value) && Array.isArray(siblingValue) && value.length !== siblingValue.length) {
       out.push(`bilingual_length_mismatch: ${field} ${value.length} vs ${siblingValue.length}`);
@@ -390,7 +393,7 @@ function checkTaxonomyIds(store, value, reasons) {
 
 function checkRefs(store, value, reasons, selfId) {
   for (const s of strings(value)) {
-    if (!K.looksLikeId(s) || s === selfId) continue;
+    if (!K.looksLikeId(s) || s === selfId || s.startsWith(`${selfId}.`)) continue; // 自己底下的子 id(edu.x.<action>)不是關聯
     const hit = store.index().get(s);
     if (!hit) reasons.push(`unknown_id_reference: ${s}`);
     else if (hit.deprecated) {
@@ -401,6 +404,12 @@ function checkRefs(store, value, reasons, selfId) {
 }
 
 const proseList = (v) => strings(v).join("。");
+
+/** 衛教模組另有契約(冷熱敷要先問溫覺、紅旗至少一條急症…):改完的整個模組要過 checkModule。 */
+function checkEducation(store, module, reasons) {
+  const known = { has: (id) => { const hit = store.index().get(id); return Boolean(hit) && !hit.deprecated; } };
+  for (const e of [...Education.unknownFields(module), ...Education.checkModule({ ...module, review_status: "draft" }, { known })]) reasons.push(`education_contract: ${e}`);
+}
 
 /** 一條 item 的完整判定。pending = 同一包裡排在它前面的條目寫入後的狀態(用來判雙語對側)。 */
 function judge(store, patch, item, approvals, pendingByRecord, templates) {
@@ -468,6 +477,7 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         delete refsOnly.taxonomy_ids;
       }
       checkRefs(store, refsOnly, reasons, rec.id);
+      if (collection === "patient_education") checkEducation(store, rec, reasons);
       const fresh = Object.keys(rec).filter((k) => !store.knownField(collection, k));
       if (fresh.length) r.warnings = [`new_field: ${fresh.join(", ")} 在 ${collection} 沒人用過也沒登記,畫面不會印`];
       before = null; after = rec;
@@ -521,6 +531,11 @@ function judge(store, patch, item, approvals, pendingByRecord, templates) {
         checkRefs(store, item.value, reasons, item.record_id);
       }
       if (steps.length === 1 && !isEmpty(after)) checkShape(store, collection, steps[0].key, after, reasons);
+      if (collection === "patient_education" && !isEmpty(after)) {
+        const edited = JSON.parse(JSON.stringify(existing));
+        setAt(edited, steps, after);
+        checkEducation(store, edited, reasons);
+      }
       if (/^(cautions|danger|contraindications)/.test(steps[0].key)) {
         // 只跟卡上中文針法比;針法本身要改就在同一包一起改
         const card = K.needleDepths(proseList(pend.needling !== undefined ? pend.needling : existing.needling));

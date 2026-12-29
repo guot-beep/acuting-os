@@ -1,0 +1,344 @@
+{
+ "schema": "acuting-r4-education-proposal-v1",
+ "status": "PROPOSED — 未核准,不可交給病人",
+ "base": {
+  "ref": "origin/antigravity/p08-patient-education-research-20261216",
+  "sha": "1cf9e82f050a8cd4b179b500655df5b564d5fa02",
+  "file": "data/staging/package08/r4/r4_modules_15.json"
+ },
+ "modules": [
+  {
+   "id": "edu.low_back_pain",
+   "title_en": "Low Back Pain Self-Care",
+   "title_zh": "下背痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person walking comfortably outdoors on a flat path with relaxed upright posture",
+   "trigger_refs": [
+    "cond.chronic_low_back_pain",
+    "cond.acute_lumbar_sprain",
+    "sym.low_back_pain"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.low_back_pain.stay_active_walk",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "bp"
+     ],
+     "requires": [
+      "functional.fallRisk"
+     ],
+     "instruction_en": "Keep up your usual activities as much as you can, and take short, easy walks on flat ground. Do not stay in bed for long periods.",
+     "instruction_zh": "盡量維持平常的活動，並在平地輕鬆短程散步。不要長時間臥床。"
+    },
+    {
+     "action_id": "edu.low_back_pain.superficial_heat",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "modern_clinical_guideline",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "acp",
+      "bp",
+      "dys"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "lumbar_paraspinal_region",
+     "instruction_en": "If the skin on your lower back feels heat normally, place a warm pack wrapped in a towel on it for 15 to 20 minutes. Do not fall asleep with it on.",
+     "instruction_zh": "下背皮膚對冷熱的感覺正常時，把溫熱敷袋用毛巾包好，敷在下背十五到二十分鐘。不要敷著睡著。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Call 911 or go to the emergency room now if you have back pain and any of these: trouble passing urine, or loss of control of your bladder or bowels; loss of feeling around your genitals or anus; pain, tingling, weakness or numbness in both legs; chest pain; or the pain started after a serious accident.",
+     "text_zh": "下背痛合併以下任何一項，請立刻打 911 或去急診：解不出尿，或大小便失禁；生殖器或肛門周圍失去感覺；雙腿疼痛、刺麻、無力或麻木；胸痛；或疼痛是在嚴重意外之後開始的。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Get medical care the same day if you have back pain and any of these: fever or chills; new weakness or numbness in one leg; severe pain that started suddenly or is quickly getting worse; pain after a hard blow or fall; blood in your urine or burning when you urinate; or you have had cancer.",
+     "text_zh": "下背痛合併以下任何一項，請當天就醫：發燒或發冷；單側腿新出現無力或麻木；突然開始的劇痛，或疼痛很快加重；受到重擊或跌倒後疼痛；血尿或解尿灼熱；或曾經得過癌症。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Make an appointment if the pain lasts longer than 4 weeks, limits your daily activities, is worse at night, or you are losing weight without trying. Also make one if you take steroids or inject drugs.",
+     "text_zh": "若疼痛超過四週、影響日常活動、夜間更痛，或體重不明原因下降，請安排就診。有使用類固醇或注射藥物者也請就診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not use heat on numb skin, on open wounds, or where you cannot feel hot and cold normally.",
+     "text_zh": "皮膚麻木、有傷口，或對冷熱感覺不正常的部位，不要熱敷。"
+    },
+    {
+     "text_en": "Avoid heavy lifting and twisting your back for the first 6 weeks after the pain began.",
+     "text_zh": "疼痛開始後的前六週，避免搬重物和扭轉腰部。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop and get medical care the same day if pain starts to travel below your knee or one leg becomes weak or numb. If both legs are affected, go to the emergency room.",
+     "text_zh": "若疼痛開始往下延伸到膝蓋以下，或單側腿變得無力、麻木，請停止活動並當天就醫。若雙腿都有症狀，請去急診。"
+    }
+   ],
+   "teach_back_en": "What emergency warning signs with low back pain mean you must go to the emergency room right away?",
+   "teach_back_zh": "下背痛出現哪些緊急警訊時必須立刻前往急診？",
+   "sources": [
+    {
+     "id": "bp",
+     "type": "url",
+     "locator": "NHS — Back pain — https://www.nhs.uk/conditions/back-pain/"
+    },
+    {
+     "id": "acp",
+     "type": "pubmed",
+     "locator": "ACP guideline 2017 (abstract) — https://pubmed.ncbi.nlm.nih.gov/28192789/"
+    },
+    {
+     "id": "dys",
+     "type": "url",
+     "locator": "MedlinePlus — Painful menstrual periods — https://medlineplus.gov/ency/article/003150.htm"
+    },
+    {
+     "id": "bp2",
+     "type": "url",
+     "locator": "MedlinePlus — Low back pain, acute — https://medlineplus.gov/ency/article/007425.htm"
+    }
+   ],
+   "translations": {}
+  },
+  {
+   "id": "edu.headache_migraine",
+   "title_en": "Headache and Migraine Self-Care",
+   "title_zh": "頭痛與偏頭痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Calm dimly lit bedroom with a glass of water and a folded cool cloth on a bedside table",
+   "trigger_refs": [
+    "cond.migraine",
+    "cond.tension_headache",
+    "sym.headache"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.headache_migraine.trigger_diary",
+     "domain": "practical_daily_tips",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "seeds",
+      "ha2"
+     ],
+     "requires": [],
+     "instruction_en": "Keep a headache diary. Write down when each headache starts, how you slept, what you ate and drank, and every day you take headache medicine. Bring it to your next visit.",
+     "instruction_zh": "寫頭痛日誌：記下每次頭痛開始的時間、睡眠、吃喝了什麼，以及每一個吃止痛藥的日子。下次就診時帶來。"
+    },
+    {
+     "action_id": "edu.headache_migraine.cool_compress",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "ha2",
+      "ha3"
+     ],
+     "requires": [
+      "functional.thermalSensation"
+     ],
+     "target_site": "forehead_and_temples",
+     "instruction_en": "Rest in a quiet, dark room with a cool cloth on your forehead.",
+     "instruction_zh": "在安靜、昏暗的房間休息，額頭敷一條涼毛巾。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Call 911 or go to the emergency room now if you have a headache and any of these: it started suddenly and is extremely painful, or it is the worst headache you have ever had; trouble speaking, walking, keeping your balance or remembering things; weakness or numbness in your face or body; confusion or drowsiness; a seizure; loss of vision; a high fever or stiff neck; a head injury in the last 3 months; or severe pain in one eye with redness.",
+     "text_zh": "頭痛合併以下任何一項，請立刻打 911 或去急診：突然發生而且極度疼痛，或是這輩子最嚴重的頭痛；說話、走路、平衡或記憶出現困難；臉或身體無力、麻木；意識混亂或嗜睡；癲癇發作；看不見；高燒或脖子僵硬；最近三個月內頭部受過傷；或單眼劇痛而且發紅。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Get medical care the same day if you have a headache and any of these: jaw pain when you eat, or a sore or tender scalp; you are pregnant or gave birth in the last few weeks; it has been getting worse over 24 hours; you have had cancer or have a weak immune system; or you just started getting headaches and are older than 50.",
+     "text_zh": "頭痛合併以下任何一項，請當天就醫：吃東西時下顎痛，或頭皮一碰就痛；懷孕中，或最近幾週內生產；二十四小時內持續加重；曾經得過癌症或免疫力低下；或年過五十、最近才開始頭痛。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Make an appointment if your headaches become more frequent, or if you take pain medicine for headaches 3 or more days a week.",
+     "text_zh": "若頭痛越來越頻繁，或每週有三天或更多天需要吃止痛藥，請安排就診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not put ice directly on your skin.",
+     "text_zh": "不要把冰塊直接放在皮膚上。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop home care if the headache quickly gets worse. If you have any of the emergency signs above, call 911 or go to the emergency room now.",
+     "text_zh": "若頭痛很快加重，請停止居家處理。出現上面任何一項急診警訊時，立刻打 911 或去急診。"
+    }
+   ],
+   "teach_back_en": "Can you name two headache warning signs that mean you should go to emergency care right away?",
+   "teach_back_zh": "請問您可以說出兩種需要立刻去急診的頭痛警訊嗎？",
+   "sources": [
+    {
+     "id": "seeds",
+     "type": "pubmed",
+     "locator": "SEEDS narrative review 2026 (abstract) — https://pubmed.ncbi.nlm.nih.gov/43158636/"
+    },
+    {
+     "id": "ha2",
+     "type": "url",
+     "locator": "MedlinePlus — Headache — https://medlineplus.gov/ency/article/003024.htm"
+    },
+    {
+     "id": "ha3",
+     "type": "url",
+     "locator": "MedlinePlus — Managing migraines at home — https://medlineplus.gov/ency/patientinstructions/000420.htm"
+    },
+    {
+     "id": "ha",
+     "type": "url",
+     "locator": "NHS — Headaches — https://www.nhs.uk/symptoms/headaches/"
+    },
+    {
+     "id": "mig",
+     "type": "url",
+     "locator": "NHS — Migraine — https://www.nhs.uk/conditions/migraine/"
+    },
+    {
+     "id": "pre",
+     "type": "url",
+     "locator": "NHS — Pre-eclampsia — https://www.nhs.uk/conditions/pre-eclampsia/"
+    }
+   ],
+   "translations": {}
+  },
+  {
+   "id": "edu.dysmenorrhea",
+   "title_en": "Menstrual Cramp Self-Care",
+   "title_zh": "經痛居家照護",
+   "review_status": "draft",
+   "auto_selectable": false,
+   "mode_b_enabled": false,
+   "external_image": "allowed",
+   "illustration_scene_en": "Person resting comfortably on a sofa with a cloth-wrapped warm pack and a mug of warm herbal tea",
+   "trigger_refs": [
+    "cond.primary_dysmenorrhea",
+    "cond.secondary_dysmenorrhea",
+    "sym.dysmenorrhea"
+   ],
+   "actions": [
+    {
+     "action_id": "edu.dysmenorrhea.lower_abdomen_heat",
+     "domain": "thermal_therapy_hot_cold",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "pp",
+      "dys",
+      "heat"
+     ],
+     "requires": [
+      "functional.thermalSensation",
+      "safety.pregnancy"
+     ],
+     "target_site": "lower_abdomen",
+     "instruction_en": "If the skin on your lower belly feels heat normally, place a heating pad or hot water bottle wrapped in a towel below your belly button for 15 to 20 minutes. Never fall asleep with it on.",
+     "instruction_zh": "下腹皮膚對冷熱的感覺正常時，把熱敷墊或熱水袋用毛巾包好，敷在肚臍下方十五到二十分鐘。絕對不要敷著睡著。"
+    },
+    {
+     "action_id": "edu.dysmenorrhea.gentle_exercise",
+     "domain": "exercise_and_mobility",
+     "evidence_layer": "evidence_informed",
+     "evidence_status": "source_verified",
+     "source_ids": [
+      "coch",
+      "pp"
+     ],
+     "requires": [],
+     "instruction_en": "Exercise regularly all month, for example walking, stretching or yoga. In studies, about 45 to 60 minutes, three times a week or more, eased period pain. If you are not used to exercise, start with less.",
+     "instruction_zh": "整個月都規律運動，例如散步、伸展或瑜伽。研究中，每次約四十五到六十分鐘、每週三次以上可以減輕經痛。平常沒有運動的人先從少量開始。"
+    }
+   ],
+   "defined_red_flags": [
+    {
+     "tier": "emergency",
+     "text_en": "Call 911 or go to the emergency room now if you have pain in your lower belly and any of these: the pain is sharp, sudden and intense; you feel faint or very dizzy; you are or might be pregnant; you have pain in the tip of your shoulder; you soak through a pad or tampon every hour for 2 to 3 hours in a row; or you have a very high fever.",
+     "text_zh": "下腹痛合併以下任何一項，請立刻打 911 或去急診：尖銳、突然而且劇烈的疼痛；覺得快昏倒或非常頭暈；懷孕或可能懷孕；肩膀尖端疼痛；連續二到三小時、每小時都濕透一片衛生棉或一個棉條；或發高燒。"
+    },
+    {
+     "tier": "same_day",
+     "text_en": "Get medical care the same day if your period pain is severe or worse than usual and painkillers have not helped, or if you have pelvic pain with a fever or foul-smelling discharge.",
+     "text_zh": "若經痛劇烈或比平常更痛，而且止痛藥沒有效，或骨盆疼痛合併發燒或有異味的分泌物，請當天就醫。"
+    },
+    {
+     "tier": "routine_follow_up",
+     "text_en": "Make an appointment if your periods become more painful, heavier or irregular; the pain stops you doing your usual activities; you have pain during sex or bleeding between periods; you have pain outside your period; or treatment has not helped after 3 months.",
+     "text_zh": "若月經越來越痛、量變多或不規則；疼痛影響平常活動；性行為時疼痛或非經期出血；非經期也會痛；或治療三個月仍沒有改善，請安排就診。"
+    }
+   ],
+   "contraindications": [
+    {
+     "text_en": "Do not put heat directly on bare skin, or anywhere you cannot feel hot and cold normally. If you might be pregnant, do not use heat for the pain. Get medical care first.",
+     "text_zh": "不要把熱敷直接貼在皮膚上，也不要敷在對冷熱感覺不正常的部位。若可能懷孕，不要用熱敷處理疼痛，請先就醫。"
+    }
+   ],
+   "stop_conditions": [
+    {
+     "text_en": "Stop home care and go to the emergency room if the pain suddenly becomes severe or you soak through a pad or tampon every hour for 2 to 3 hours in a row.",
+     "text_zh": "若疼痛突然變得劇烈，或連續二到三小時、每小時都濕透一片衛生棉或一個棉條，請停止居家照護並去急診。"
+    }
+   ],
+   "teach_back_en": "Which pelvic pain warning signs mean you should seek emergency care instead of using home heat?",
+   "teach_back_zh": "出現哪些骨盆疼痛警訊時應該立刻急診，而不要繼續在家熱敷？",
+   "sources": [
+    {
+     "id": "pp",
+     "type": "url",
+     "locator": "NHS — Period pain — https://www.nhs.uk/symptoms/period-pain/"
+    },
+    {
+     "id": "dys",
+     "type": "url",
+     "locator": "MedlinePlus — Painful menstrual periods — https://medlineplus.gov/ency/article/003150.htm"
+    },
+    {
+     "id": "heat",
+     "type": "pubmed",
+     "locator": "Armour 2019 systematic review (full text) — https://pmc.ncbi.nlm.nih.gov/articles/PMC6337810/"
+    },
+    {
+     "id": "coch",
+     "type": "pubmed",
+     "locator": "Cochrane 2019 (abstract) — https://pubmed.ncbi.nlm.nih.gov/31538328/"
+    },
+    {
+     "id": "pid",
+     "type": "url",
+     "locator": "NHS — Pelvic inflammatory disease — https://www.nhs.uk/conditions/pelvic-inflammatory-disease-pid/"
+    },
+    {
+     "id": "ect",
+     "type": "url",
+     "locator": "NHS — Ectopic pregnancy — https://www.nhs.uk/conditions/ectopic-pregnancy/"
+    },
+    {
+     "id": "aub",
+     "type": "url",
+     "locator": "MedlinePlus — Abnormal uterine bleeding — https://medlineplus.gov/ency/article/000903.htm"
+    }
+   ],
+   "translations": {}
+  }
+ ]
+}

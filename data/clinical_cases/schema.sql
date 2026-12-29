@@ -130,6 +130,13 @@ CREATE TABLE IF NOT EXISTS cases (
   -- 2026-11-02 病例標題標準(❤️ / ★ / 🌙,取代 attention_tier 與 ICPC-2 的畫面角色;舊欄位保留)。
   -- display_code 是給人看的族群字母+名姓縮寫,不唯一;病人的永久鍵仍是 patients.id。NULL = 未設定。
   display_code TEXT,
+  -- 病人衛教契約 §4(2026-12-22,additive)。NULL = 沒問過;'unknown' = 問了不知道;兩者不合併(D4)。
+  mobility_support TEXT,         -- independent | assisted | seated_only | unknown
+  vision_format TEXT,            -- standard | large_print | unknown
+  hand_dexterity TEXT,           -- intact | limited | unknown
+  fall_risk TEXT,                -- present | absent | unknown
+  handout_language TEXT,         -- en | zh-Hant | bilingual | BCP-47
+  interpreter_needed TEXT,       -- yes | no | unknown
   category_primary TEXT CHECK (category_primary IS NULL OR category_primary IN ('derm_wellness','womens_health','cardiovascular','musculoskeletal','gi_metabolic','respiratory_immune','urinary_renal','neuro_ent','mental_sleep','complex')),
   case_highlight TEXT CHECK (case_highlight IS NULL OR case_highlight IN ('important','notable','routine')),
   treatment_stage TEXT CHECK (treatment_stage IS NULL OR treatment_stage IN ('new','active','followup','closed')),
@@ -863,5 +870,39 @@ CREATE TABLE IF NOT EXISTS case_exposure_events (
   effective_approx TEXT,         -- D4 coarse date the change took effect, if known
   note TEXT,
   created_at TEXT,
+  FOREIGN KEY (case_id) REFERENCES cases(id)
+);
+
+-- 病人衛教契約 §4(docs/PATIENT_EDUCATION_CONTRACT.md,2026-12-22)。append-only 帳本:一列一次記錄,
+-- 用 seq 保留原順序。state 不設 CHECK:不認得的值要留著讓人看到,判讀時一律算「不知道」。
+CREATE TABLE IF NOT EXISTS case_clinical_states (
+  case_id TEXT NOT NULL,
+  seq INTEGER NOT NULL,
+  state_key TEXT NOT NULL,
+  state TEXT,
+  as_of TEXT,
+  visit_id TEXT,
+  source TEXT,
+  confirmed_by TEXT,
+  reason TEXT,
+  PRIMARY KEY (case_id, seq),
+  FOREIGN KEY (case_id) REFERENCES cases(id)
+);
+
+CREATE TABLE IF NOT EXISTS case_thermal_sensation (
+  case_id TEXT NOT NULL,
+  seq INTEGER NOT NULL,
+  site TEXT NOT NULL,
+  state TEXT,                    -- intact | impaired | unknown;NULL = 沒填
+  as_of TEXT,
+  PRIMARY KEY (case_id, seq),
+  FOREIGN KEY (case_id) REFERENCES cases(id)
+);
+
+CREATE TABLE IF NOT EXISTS case_food_preferences (
+  case_id TEXT NOT NULL,
+  kind TEXT NOT NULL,            -- 'rule' | 'cuisine'
+  value TEXT NOT NULL,
+  PRIMARY KEY (case_id, kind, value),
   FOREIGN KEY (case_id) REFERENCES cases(id)
 );

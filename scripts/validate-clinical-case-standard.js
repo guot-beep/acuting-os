@@ -77,6 +77,8 @@ const DATE_FIELDS = new Set([
   // decidedAt = 轉診決定存檔那天(D38 第 1 期 referralDecision,app 存檔時蓋 localDateISO(),本地日期)。
   // 2026-12-01 fixture 第一次帶值時被 K4 讀成出生日期 —— 是決定日,不是生日。
   'decidedAt',
+  // asOf = 這次確認臨床狀態/溫覺的日期(衛教契約 §4),不是生日。
+  'asOf',
 ]);
 
 /* Matched against the FIELD the string sits in, never the whole path. Matching

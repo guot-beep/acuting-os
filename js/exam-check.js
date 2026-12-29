@@ -27,8 +27,8 @@
   const TEXT = {
     referralUnverified: "轉診條件未查證:這張檢查卡的來源沒有寫陽性之後怎麼做",
     tierNotStated: "分級:來源沒有寫轉介時效,不代填",
-    unknownExam: "⃠ 知識庫找不到這個檢查",
-    unknownSource: "⃠ 來源表找不到",
+    unknownExam: "⊘ 知識庫找不到這個檢查",
+    unknownSource: "⊘ 來源表找不到",
     viaText: "文字提到",
     viaLink: "症狀卡",
     notDiagnosis: "陽性不是診斷;下面只列來源寫的下一步。",

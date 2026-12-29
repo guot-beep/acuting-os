@@ -1,0 +1,31 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package08",
+  "batch": "r4_education_3",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-25",
+  "basis": {
+    "ting": "Ting 2026-12-25 原話:「同意，入庫上線」。回答的問題:「試印讀過後，你確認內容可以，並同意我把運動後痠痛衛教入庫上線嗎？」",
+    "sol_and_clinical_safety": "SOL 2026-12-25 覆審原文:「SHORT|內容:APPROVE|臨床安全:APPROVE|與第二版相比，未刪除任何警訊、急重程度分級、就醫門檻、CK檢測注意事項或statin安全指示；04逐字保留。待確認短句版三種語言列印完整性及合格臨床人員最終簽核後，方可申請正式發布授權。」全文 docs/research_packs/sol_batches_20261224/sol_verdict_edu_soreness_v2_20261225.md。SOL 註明是 AI 輔助審核,要合格臨床人員最後確認;確認依據是上面 Ting 的回答",
+    "architecture": "D41(Ting 2026-12-24「核准 D41」)"
+  },
+  "content_sha256": {
+    "edu.post_exercise_soreness": "0683edcfabdee0c8b791c59e2f7b74a1739bd3add67179c2bccb351ccf4202b0"
+  },
+  "review_due_at": "2027-12-25(一年,比照前三個主題;Ting 沒有指定日期)",
+  "scope_limit": "只有這個主題的中英文。其他衛教主題、其他語言、Mode B 都不在內",
+  "approvals": {
+    "edu.post_exercise_soreness": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package08.r4_education_3.edu.post_exercise_soreness": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

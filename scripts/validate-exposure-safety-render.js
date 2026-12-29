@@ -45,6 +45,9 @@ const CONTRA_A = "活動性出血";
 const CONTRA_B = "懷孕（除機械瓣膜外）";
 const NOTE_FLAGGED = "High-dose omega-3 can increase bleeding-time laboratory effects; anticoagulant users need review.";
 const NOTE_PLAIN = "No characteristic thyroid-drug interaction.";
+const NOTE_BI_ZH = "腎功能不全者不得自行補鉀。";
+const NOTE_BI_EN = "Patients with impaired renal function should not self-supplement.";
+const NOTE_UNNAMED = "Fixture note whose only flag has no registered name.";
 // 逐字取自 data/medications/western_medications.json 的 med.low_dose_aspirin
 const MED_HERB_WATCH = "Flag blood-moving herbs/formulas and bleeding risk for review.";
 const MED_ACU_CAUTION = "Document bruising, bleeding, anticoagulant/antiplatelet use, procedure timing, and prescribing instructions.";
@@ -72,6 +75,16 @@ const KNOWLEDGE = {
           { note_en: NOTE_PLAIN, interaction_flags: [], source: { name: "NIH ODS" } },
         ],
       },
+      /* 2026-12-25 supp.potassium 等三張是第一批有中文備註、也是第一批帶新旗標的卡。
+       * 當時畫面印出 ace_inhibitors · ckd_hyperkalemia 這種代號,英文模式印中文備註。 */
+      {
+        id: "supp.fixture_bilingual", name_zh: "測試鉀",
+        key_safety_notes: [{ note_zh: NOTE_BI_ZH, note_en: NOTE_BI_EN, interaction_flags: ["ace_inhibitors", "made_up_flag"], source: { name: "NIH ODS" } }],
+      },
+      {
+        id: "supp.fixture_unnamed_flag", name_zh: "測試補充劑乙",
+        key_safety_notes: [{ note_en: NOTE_UNNAMED, interaction_flags: ["made_up_flag"], source: { name: "NIH ODS" } }],
+      },
     ],
   },
   /* 第三種欄位形狀。data/medications/western_medications.json 的 12 張卡既沒有
@@ -95,9 +108,14 @@ const KNOWLEDGE = {
   },
 };
 
+// 旗標名稱用真的對照表與真的查表函式,不在測試裡另抄一份
+KNOWLEDGE.integrativeFlagCrosswalk = JSON.parse(fs.readFileSync(path.join(ROOT, "data/config/integrative_flag_crosswalk.json"), "utf8"));
+
 const sandbox = {
   console,
   globalThis: null,
+  contentMode: "bilingual",
+  AcuTingInteractionCheck: require("../js/interaction-check.js"),
   ACUTING_KNOWLEDGE: KNOWLEDGE,
   escapeHtml: (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),
 };
@@ -108,6 +126,9 @@ let render;
 try {
   vm.createContext(sandbox);
   vm.runInContext([
+    grabFunction("modeText"),
+    grabFunction("modeSpan"),
+    grabFunction("escapeAttribute"),
     grabFunction("lookupAgentSafetyCard"),
     grabFunction("safetyFieldList"),
     grabFunction("supplementSafetyNotes"),
@@ -134,6 +155,14 @@ const suppHtml = render("supp.fixture");
 const flaggedSuppHtml = render("supp.fixture_flagged");
 const medHtml = render("med.fixture_aspirin");
 const medCleanHtml = render("med.fixture_clean");
+const biHtml = render("supp.fixture_bilingual");
+const unnamedHtml = render("supp.fixture_unnamed_flag");
+sandbox.contentMode = "english";
+const biHtmlEn = render("supp.fixture_bilingual");
+const flaggedSuppHtmlEn = render("supp.fixture_flagged");
+sandbox.contentMode = "bilingual";
+// 只留畫面上的字(屬性裡同時存著中英兩份,不能拿整段 HTML 判斷印了哪一種)
+const onScreen = (html) => html.replace(/<[^>]*>/g, " ");
 
 const checks = [
   ["黑框警告的文字有出現", () => boxedHtml.includes(BOXED_ZH)],
@@ -153,7 +182,19 @@ const checks = [
   // 以下四條守補充劑那個不同的欄位形狀(key_safety_notes)
   ["補充劑的 key_safety_notes 有被讀到", () => flaggedSuppHtml.includes(NOTE_FLAGGED)],
   ["有交互作用標記的備註不用點開就看得到", () => visibleWithoutClicking(flaggedSuppHtml).includes(NOTE_FLAGGED)],
-  ["交互作用標記本身要顯示(anticoagulant)", () => flaggedSuppHtml.includes("anticoagulant")],
+  ["交互作用標記印名稱(抗凝相關),不印代號", () => {
+    const flag = (flaggedSuppHtml.match(/<span class="agent-safety-flag">([\s\S]*?)<\/span><\/span>/) || ["", ""])[1];
+    return onScreen(flag + "</span>").trim() === "抗凝相關";
+  }],
+  ["有登記名稱的旗標印名稱,代號完全不進 HTML", () => onScreen(biHtml).includes("ACE 抑制劑") && !/ace_inhibitors|made_up_flag/.test(biHtml)],
+  ["旗標沒有登記名稱時,備註照樣不用點開就看得到,也不印代號", () =>
+    onScreen(visibleWithoutClicking(unnamedHtml)).includes(NOTE_UNNAMED) && !unnamedHtml.includes("made_up_flag")],
+  ["雙語模式印中文備註", () => onScreen(biHtml).includes(NOTE_BI_ZH)],
+  ["英文模式印英文備註與英文標籤,不印中文備註", () => {
+    const t = onScreen(biHtmlEn);
+    return t.includes(NOTE_BI_EN) && t.includes("ACE inhibitors") && !t.includes(NOTE_BI_ZH);
+  }],
+  ["只有英文備註的舊卡,兩種模式都印得出來", () => onScreen(flaggedSuppHtml).includes(NOTE_FLAGGED) && onScreen(flaggedSuppHtmlEn).includes(NOTE_FLAGGED)],
   /* 來源必須貼在**那一條**備註上,不能只是「整頁某處有出現 NIH ODS」。
    * 第一版寫成後者,於是把可行動那條的來源整個拿掉仍然 PASS ——
    * 收合區裡另一條備註的來源就把它蓋過去了。斷言範圍要縮到區塊內。 */

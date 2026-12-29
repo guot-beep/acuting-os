@@ -56,7 +56,7 @@
       "matched": 0,
       "unmatched": 14,
       "examples": 35,
-      "examples_matched": 18
+      "examples_matched": 21
     }
   },
   "topic_map": {
@@ -488,8 +488,6 @@
       "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "L-glutamine",
-        "L-lysine",
         "choline"
       ]
     },
@@ -572,10 +570,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "potassium"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -9052,6 +9047,32 @@
       ]
     },
     {
+      "id": "supp.l_glutamine",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
+          "basis": "appendix_listed",
+          "example_of": "L-glutamine",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.l_lysine",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Amino acids (e.g., L-glutamine, L-lysine, choline)",
+          "basis": "appendix_listed",
+          "example_of": "L-lysine",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.magnesium",
       "tags": [
         {
@@ -9088,6 +9109,19 @@
           "example_of": "fish oils",
           "match": "alias",
           "alias_basis": "魚油 = EPA/DHA 來源"
+        }
+      ]
+    },
+    {
+      "id": "supp.potassium",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Minerals (e.g., calcium, magnesium, potassium, iron)",
+          "basis": "appendix_listed",
+          "example_of": "potassium",
+          "match": "name"
         }
       ]
     },

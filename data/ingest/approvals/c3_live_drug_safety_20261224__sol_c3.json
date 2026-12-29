@@ -1,0 +1,524 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "c3_live_drug_safety_20261224",
+  "batch": "sol_c3",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-25",
+  "basis": {
+    "ting": "西藥修正上線，排程繼續(Ting 2026-12-25,主線視窗;回答「SOL 確認完那 16 條之後,寫下核准並把 45 張西藥卡的安全修正推上 main」)",
+    "sol_and_clinical_safety": "SOL 2026-12-24 逐條裁定,原文 data/staging/c3_live_drug_safety_20261224/SOL_VERDICT_C3.md",
+    "architecture": "monitoring_note_en 是既有中文欄的英文對側,已登記;其餘都是既有欄位"
+  },
+  "approvals": {
+    "c3_live_drug_safety_20261224.q1_1.phenelzine.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_1.phenelzine.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_1.phenelzine.field_sources.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_2.phenelzine.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_2.phenelzine.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_2.phenelzine.field_sources.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_3.disulfiram.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_3.disulfiram.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_3.disulfiram.field_sources.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_4.ticagrelor.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_4.ticagrelor.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_5.warfarin.pregnancy_lactation_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q1_5.warfarin.pregnancy_lactation_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_1.rivaroxaban.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_1.rivaroxaban.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_1.rivaroxaban.field_sources.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_2.dabigatran.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_2.dabigatran.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_3.lisinopril.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_3.lisinopril.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_4.carbamazepine.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_4.carbamazepine.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_4.carbamazepine.field_sources.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_5.disulfiram.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_5.disulfiram.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_5.disulfiram.field_sources.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_6.oxycodone.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_6.oxycodone.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_7.clonidine.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q2_7.clonidine.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_1.carbamazepine.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_1.carbamazepine.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_1.carbamazepine.field_sources.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_2.prazosin.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_2.prazosin.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_2.prazosin.field_sources.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_3.prazosin.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_3.prazosin.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_4.albuterol.renal_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_4.albuterol.renal_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_5.gabapentin.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_5.gabapentin.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_6.metoprolol.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_6.metoprolol.monitoring_requirements_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_7.metoprolol.hepatic_considerations_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_7.metoprolol.hepatic_considerations_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_8.cyclobenzaprine.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_8.cyclobenzaprine.monitoring_requirements_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_8.cyclobenzaprine.field_sources.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_9.acetaminophen.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_9.acetaminophen.monitoring_requirements_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_10.simvastatin.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q3_10.simvastatin.monitoring_requirements_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_1.lisinopril.pregnancy_lactation_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_1.lisinopril.pregnancy_lactation_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_2.metoprolol.pregnancy_lactation_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_2.metoprolol.pregnancy_lactation_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_3.aspirin.monitoring_requirements_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q5_3.aspirin.monitoring_requirements_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q6_1.phenelzine.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q6_1.phenelzine.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_1.heparin.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_1.heparin.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_2.carvedilol.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_2.carvedilol.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_3.phenytoin.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_3.phenytoin.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_4.carbamazepine.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_4.carbamazepine.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_5.propranolol.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_5.propranolol.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_6.diltiazem.contraindications_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_6.diltiazem.contraindications_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_5.propranolol.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_5.propranolol.warnings_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_6.diltiazem.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.q7_6.diltiazem.warnings_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f4.phenytoin.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f4.phenytoin.warnings_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f4.phenytoin.field_sources.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f4.diltiazem.field_sources.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f3.phenelzine.warnings_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f3.phenelzine.warnings_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f6.rivaroxaban.pharmacokinetics": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "c3_live_drug_safety_20261224.f6.rivaroxaban.field_sources.pharmacokinetics": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}
