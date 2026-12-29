@@ -159,6 +159,11 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("西藥欄/診前卡「目前用藥」印得出來,不再說沒有記錄", () => { const h = briefCard(last({ westernMeds: "Synthetic med 5 mg" })); return (h.includes("Synthetic med 5 mg") && h.includes("不是完整清單") && !h.includes("沒有記錄")) || h; });
   check("西藥欄/什麼都沒寫,照舊說沒有記錄", () => briefCard(last({})).includes("沒有記錄,今天要問"));
   check("西藥欄/英文模式的來源也是英文", () => { const got = ["上次 SOAP 西藥(藥卡旗標)", "上次 SOAP 西藥(藥名比對,沒有藥卡旗標,請核對)", "上次西藥文字提到,沒有正式旗標", "2026-12-01 西藥文字提到,沒有正式旗標", "病歷「2026-12-01 醫囑」"].map((s) => pb.AcuTingClinicalBriefUI.cueEn(s)); return got.every((s) => s && !/[\u4e00-\u9fff]/.test(s)) || JSON.stringify(got); });
+  // 香港寫法與混寫(Ting 2026-12-28)
+  for (const t of ["阿士匹靈", "亞士匹靈", "亚士匹灵", "阿士匹林", "阿斯匹林", "阿司匹靈"])
+    check(`香港寫法/${t}`, () => { const h = A.findDrugMentions("服用" + t + " 100 mg"); return (h.length === 1 && h[0].drugIds.join() === "drug.aspirin" && h[0].classes.join() === "antiplatelet" && typed(t) === 1 && inText(t) >= 1 && blood(last({ westernMeds: t })) === "mention/上次西藥" && flags("服用" + t) === "safety.antiplatelet/present" && offered(mk({ agentExposures: [row({ nameText: t })] }))) || JSON.stringify([h, typed(t), inText(t), flags("服用" + t)]); });
+  check("香港寫法/過敏不算在用", () => flags("對阿士匹靈過敏") === "safety.antiplatelet/allergy" || flags("對阿士匹靈過敏"));
+  check("香港寫法/標準寫法照舊只認一次", () => (hit("阿斯匹靈") === "阿斯匹靈" && hit("阿司匹林") === "阿司匹林") || [hit("阿斯匹靈"), hit("阿司匹林")].join());
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));

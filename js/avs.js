@@ -66,6 +66,8 @@
     // 「可保栓通」是另一個藥(複方)。不另外列,就會被當成保栓通,漏掉 aspirin
     { term: "可保栓通", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.clopidogrel", "drug.aspirin"], region: "TW", checked: true, source: "臺北市立聯合醫院仿單:可保栓通膜衣錠 CoPlavix,clopidogrel 75 mg + ASA 100 mg" },
     { term: "阿司匹林", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.aspirin"], region: "CN", checked: false, source: "Wikidata Q18216 zh-cn 標籤(zh-tw 是阿斯匹靈、zh-hk 是阿士匹靈);未找到官方來源" },
+    // 香港寫法(Ting 2026-12-28)。同一個譯名的混寫(亞士匹靈、阿斯匹林…)一起收;台灣、大陸的標準寫法在上面,重疊時照上面那筆
+    { term: "阿士匹靈", re: "[阿亞亚][斯士司]匹[靈林]", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.aspirin"], region: "HK", checked: true, source: "香港醫院管理局新聞稿 122385e 寫「亞士匹靈」(aspirin,Cartia 100 mg);「阿士匹靈」是 Wikidata Q18216 zh-hk 標籤" },
     /* 縮寫(Ting 2026-12-25)。前後不能接英文字母(ASAP、NSAID 不算)。
      * ASA 同形字:5-ASA 是 mesalamine;ASA II / class / PS 是麻醉分級。只排除寫明是那兩種的,單寫「ASA」一律提醒。 */
     { term: "ASA", re: "(?<![a-z0-9])(?<!5\\s?[-\u2010-\u2015\u2212]\\s?)ASA(?![a-z])(?!\\s*[:：(]?\\s*(?:physical status|PS(?![a-z])|class(?:ification)?(?![a-z])|grade|score|I{2,3}(?![a-z])|分級|分级|麻醉))", kind: "drug", classes: ["antiplatelet"], drugIds: ["drug.aspirin"], region: "US/CA", checked: true, source: "MedlinePlus a682878 Aspirin 的 Other names 列 ASA;5-ASA 是 mesalamine(MedlinePlus a688021)" },
