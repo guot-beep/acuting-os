@@ -19,6 +19,7 @@
 - 過去結帳只讀那裡勾的藥卡,只打字的抗凝血藥不會提醒。跟「目前用藥」欄用同一套判讀;原文只給醫師看,舊定稿不變。命令列同時生效。
 - 重現:`node scripts/test-c8-rc-integration.js`。
 
+<<<<<<< HEAD
 ## 2026-12-29 — 交互檢查補「血清素類」「MAOI 類」「左旋多巴 / carbidopa 類」(Claude 主線)
 
 - 缺口:P20 入庫 5-HTP、SAMe、育亨賓、瓜拿納後,補充劑卡有旗標,藥卡沒有對應旗標 → 病人同時吃舍曲林與 5-HTP 時,交互檢查不會提血清素症候群。
@@ -26,6 +27,13 @@
 - 出處:8 張各自引用的 DailyMed 標籤 2026-12-29 重抓核對。苯乙肼標籤沒有用 serotonin syndrome 這個詞,寫的是併用 tryptophan 出現意識混亂、肌陣攣、反射亢進等症候。
 - 守門:`validate-interaction-check.js` 加「藥卡寫了血清素症候群就一定有旗標」;故意拿掉苯乙肼旗標會紅(4 條)。
 - 還沒接:lithium、acarbose、miglitol、三環類沒有藥卡;育亨賓 × 降血壓藥只有會影響心律的那幾種會提醒。
+=======
+## 2026-12-29 — 小腸經 19 穴拼音改連寫(Claude;Ting「改成連寫，直接上線」)
+
+- SI1–SI19 的拼音原本分開寫(Shao Ze),其他 342 穴都連寫;改成 Shaoze。同卡 11 張考試重點句、經絡表 11 句裡的穴名一起改。
+- 只動空格與大小寫,醫學內容沒動。SI4 腕骨與 GB12 完骨同音(Wangu),只打拼音分不出來,要寫代號。
+- 重現:`node -e "console.log(require('./data/acupoints/361.json').filter(p=>/ /.test(p.pinyin)).length)"` → 0。
+>>>>>>> origin/main
 
 ## 2026-12-28 — 結帳讀病例「目前用藥」文字欄(Claude;Ting「結帳也要讀「目前用藥」文字欄」,修 bug)
 
