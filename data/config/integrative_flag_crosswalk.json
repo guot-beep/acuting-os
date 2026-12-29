@@ -27,9 +27,12 @@
     "bone_health": { "name_zh": "骨骼健康", "name_en": "Bone health" },
     "serotonin_syndrome_risk": { "name_zh": "血清素症候群風險", "name_en": "Serotonin syndrome risk" },
     "mao_inhibitor": { "name_zh": "單胺氧化酶抑制劑(MAOI)", "name_en": "MAO inhibitor" },
-    "contains_carbidopa_levodopa": { "name_zh": "含 carbidopa / 左旋多巴", "name_en": "Contains carbidopa / levodopa" }
+    "contains_carbidopa_levodopa": { "name_zh": "含 carbidopa / 左旋多巴", "name_en": "Contains carbidopa / levodopa" },
+    "thyroid_hormone_therapy": { "name_zh": "甲狀腺素藥物", "name_en": "Thyroid hormone therapy" }
   },
   "supplement_flag_labels": {
+    "thyroid_medication_review": { "name_zh": "甲狀腺用藥:須評估", "name_en": "Thyroid medication: review needed" },
+    "blood_sugar_medication_review": { "name_zh": "血糖用藥:須評估", "name_en": "Blood sugar medication: review needed" },
     "serotonergic_combination_review": { "name_zh": "血清素類併用:須評估", "name_en": "Serotonergic combination: review needed" },
     "anticoagulant": { "name_zh": "抗凝相關", "name_en": "Anticoagulant-related" },
     "thyroid": { "name_zh": "甲狀腺相關", "name_en": "Thyroid-related" },
@@ -130,6 +133,14 @@
   },
   "risk_classes": [
     {
+      "id": "thyroid_therapy",
+      "name_zh": "甲狀腺用藥類",
+      "name_en": "Thyroid medication",
+      "drug_flags": ["thyroid_hormone_therapy"],
+      "herb_flags": [],
+      "supplement_flags": ["thyroid_medication_review"]
+    },
+    {
       "id": "serotonin",
       "name_zh": "血清素類",
       "name_en": "Serotonin",
@@ -175,7 +186,7 @@
       "name_en": "Blood glucose",
       "drug_flags": ["glucose_effects", "masking_hypoglycemia"],
       "herb_flags": ["blood_sugar_review"],
-      "supplement_flags": []
+      "supplement_flags": ["blood_sugar_medication_review", "diabetes_lipids_cv_mood_review"]
     },
     {
       "id": "low_blood_pressure",
