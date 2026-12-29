@@ -4,6 +4,12 @@
 - 同一個藥用藥帳已列在用 → 只提醒一次;用藥帳寫已停 → 改成「確認」;更早就診的也只列「確認」。
 - 診前卡「目前用藥」多印上次 SOAP 寫的西藥,並標明不是完整清單。病例、藥卡沒動。重現:`node scripts/test-c8-rc-integration.js`。
 
+## 2026-12-27 — 33 張中藥卡補風險旗標(Claude;SOL 裁定,等 Ting 核准才併入 main)
+
+- 33 張原本沒有旗標的中藥卡加 62 個;每一個都先在出處裡找到原句,逐條列在 `data/staging/herb_safety_flags_20261227/ledger.json`。
+- 文字只改 4 張卡,都是收緊或改正:川牛膝、薑黃、鱉甲的孕期矛盾統一成較嚴的一邊;赤石脂的「反官桂」改成十九畏的說法。薑黃與赤石脂在 `safety_info` 還有一份會蓋掉正式欄位的副本,一起改了(開卡片才看得到)。
+- 沒套用的(含 8 張放寬孕期/哺乳警語)與理由在同資料夾 `HELD.md`。
+- `safety_flag_vocabulary.json` 補「低血壓」「心律」兩個旗標的中英文名稱。
 # 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
 
 - **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
