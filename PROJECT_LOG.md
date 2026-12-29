@@ -1,3 +1,11 @@
+# 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
+
+- 稿子:`data/staging/needling_sol_20261227/hold_22_points.patch.json`,98 條,引擎擋下 0。17 個十四經穴(BL1、ST1、BL22、BL23、BL52、ST30、SP11、BL31–34、GB12、GB30、TE16、GV6–8)、5 個經外奇穴(EX-B2、B3、HN5、HN7、LE8)。
+- 主針法換成 SOL N1–N6 定稿;教材數字移到標明「未核准為臨床安全範圍」的註記行,課件頁碼逐穴核對過。原文都在 expect。
+- 與 `n4_12_points`(12 穴,76 條)一起在副本模擬入庫,9 支檢查全過。正式資料 0 筆變動。
+- 入庫後,P17 有 17 條要換成新的現值(12 穴稿另有 9 條);C7-T/P17 的 GV6–8 `needling` 與本稿重複,以本稿為準。
+
+
 # 2026-12-27 — 針刺深度守門補漏(修 bug,凍結例外)、SOL 裁定 N1–N6 與 E1–E5 存檔(Claude;醫學資料 0 筆變動)
 
 - **守門漏洞**:中文針法欄裡的「【eLotus/AD 對照】」跟英文同源,守門拿它替英文作證,所以 TE15、GB24、KI27、BL13 這些胸背穴照印較深的英文數字。改成只跟本穴自己的針法行比;督脈棘突間、近肺尖、腎肝脾臟器也算危險區。
@@ -14,13 +22,6 @@
 - 新發現:P13 第 2 批有 2 條會洗掉 12/24 上線的針灸出處(閘門擋住);P13 要排在 P22 前面,反過來會被擋。
 - 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
 
-
-## 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
-
-- 稿子:`data/staging/needling_sol_20261227/hold_22_points.patch.json`,98 條,引擎擋下 0。17 個十四經穴(BL1、ST1、BL22、BL23、BL52、ST30、SP11、BL31–34、GB12、GB30、TE16、GV6–8)、5 個經外奇穴(EX-B2、B3、HN5、HN7、LE8)。
-- 主針法換成 SOL N1–N6 定稿;教材數字移到標明「未核准為臨床安全範圍」的註記行,課件頁碼逐穴核對過。原文都在 expect。
-- 與 `n4_12_points`(12 穴,76 條)一起在副本模擬入庫,9 支檢查全過。正式資料 0 筆變動。
-- 入庫後,P17 有 17 條要換成新的現值(12 穴稿另有 9 條);C7-T/P17 的 GV6–8 `needling` 與本稿重複,以本稿為準。
 
 ## 2026-12-25 — 認得 ASA、DOAC、NOAC、LMWH 縮寫(Claude;Ting「補上 ASA、DOAC 縮寫辨識」,修 bug)
 
