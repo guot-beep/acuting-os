@@ -1158,11 +1158,11 @@
     },
     {
       "item_id": "package17.batch6.GB12.cautions",
-      "op": "correct",
+      "op": "deepen",
       "record_id": "GB12",
       "field": "cautions",
-      "expect": "胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。",
-      "value": "【技術限制】深部鄰近枕動脈、耳後靜脈、副神經及顱底枕骨大孔方向（Peuker & Cummings 2003 PMID:12924840）；僅向內下方淺斜刺，嚴禁向上內方朝延髓／椎動脈方向深刺！【相對禁忌】抗凝或頸椎血管病變慎用；【臨床轉診紅旗】針後突發眩暈、構音障礙或神經缺損立即撥打 911。",
+      "expect": "限經專業評估的淺表操作，不列直刺為一般針法。",
+      "value": "限經專業評估的淺表操作，不列直刺為一般針法。\n【技術限制】深部鄰近枕動脈、耳後靜脈、副神經及顱底枕骨大孔方向（Peuker & Cummings 2003 PMID:12924840）；僅向內下方淺斜刺，嚴禁向上內方朝延髓／椎動脈方向深刺！【相對禁忌】抗凝或頸椎血管病變慎用；【臨床轉診紅旗】針後突發眩暈、構音障礙或神經缺損立即撥打 911。",
       "reason": "Replace anatomically corrupted chest/back viscera boilerplate (\"胸背部穴位斜刺 0.5-0.8 寸，嚴禁直刺過深以免傷及內臟。\") wrongly pasted onto GB12 (耳後) with verified region-specific anatomical cautions. 2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。",
       "sources": [
         {
@@ -1188,7 +1188,8 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-4 to GB-18) — Needling Depth & Cranial Cautions"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch6.GB12.danger",
@@ -1226,11 +1227,11 @@
     },
     {
       "item_id": "package17.batch6.GB12.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "GB12",
       "field": "cautions_zh",
       "value": [
-        "乳突後下方凹陷，斜刺或直刺。",
+        "限經專業評估的淺表操作，不列直刺為一般針法。",
         "【技術限制】深部鄰近枕動脈、耳後靜脈、副神經及顱底枕骨大孔方向（Peuker & Cummings 2003 PMID:12924840）；僅向內下方淺斜刺，嚴禁向上內方朝延髓／椎動脈方向深刺！【相對禁忌】抗凝或頸椎血管病變慎用；【臨床轉診紅旗】針後突發眩暈、構音障礙或神經缺損立即撥打 911。"
       ],
       "sources": [
@@ -1258,7 +1259,11 @@
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-4 to GB-18) — Needling Depth & Cranial Cautions"
         }
       ],
-      "reason": "2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。 2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。"
+      "reason": "2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。 2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。",
+      "expect": [
+        "限經專業評估的淺表操作，不列直刺為一般針法。"
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch6.GB12.cautions_en",
@@ -1266,10 +1271,10 @@
       "record_id": "GB12",
       "field": "cautions_en",
       "expect": [
-        "Posterior-inferior to mastoid; perpendicular/oblique 0.5-0.8 cun."
+        "Restrict to professionally assessed superficial needling; perpendicular insertion is not listed as routine."
       ],
       "value": [
-        "Posterior-inferior to mastoid; perpendicular/oblique 0.5-0.8 cun.",
+        "Restrict to professionally assessed superficial needling; perpendicular insertion is not listed as routine.",
         "[Technical Limit] Lies posterior-inferior to mastoid adjacent to occipital artery, accessory nerve, and skull base (Peuker & Cummings 2003 PMID:12924840); needle shallowly and obliquely downward/medially ONLY — strictly avoid deep superior-medial advancement toward vertebral artery or brainstem. [Relative Contraindication] Caution on anticoagulants. [Clinical Referral Red Flag] Acute vertigo, dysarthria, or neuro deficit mandates 911/ED."
       ],
       "reason": "Bilingual English pair adding verified region-specific anatomical safety cautions for GB12 while preserving existing location/depth text. 2026-12-24 Claude:拿掉比卡上針法與課件都深的寸數;深度只印在針法欄。",
@@ -1297,7 +1302,8 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Gallbladder Channel (GB-4 to GB-18) — Needling Depth & Cranial Cautions"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch6.GB13.cautions",
@@ -4100,146 +4106,6 @@
       "record_id": "ex.le8",
       "field": "anatomyEn",
       "value": "Located directly over the prominence of the medial malleolus where extremely thin skin overlies tibial periosteum; anteriorly adjacent to the great saphenous vein and saphenous nerve, and posteriorly adjacent to the posterior tibial artery and tibial nerve.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch6.ex_le8.cautions",
-      "op": "correct",
-      "record_id": "ex.le8",
-      "field": "cautions",
-      "expect": "小腿針刺注意腓總神經。",
-      "value": "內踝尖皮薄直貼脛骨骨膜，傳統多以艾灸或淺點刺為主，嚴禁垂直深刺骨面（防骨膜炎）；前方避開大隱靜脈與隱神經，後方避開脛後血管神經。糖尿病足神經病變感覺遲鈍或周邊動脈疾病（PAD）患者施灸極易起泡潰瘍，須高度防燙傷！",
-      "reason": "Correct anatomical error: legacy caution warned of the \"common peroneal nerve\" (which courses on the lateral knee/fibula, NOT the medial malleolus); replace with accurate medial malleolar periosteum, great saphenous vein/nerve, posterior tibial neurovascular, and diabetic-foot moxa burn warnings.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch6.ex_le8.cautionsEn",
-      "op": "correct",
-      "record_id": "ex.le8",
-      "field": "cautionsEn",
-      "expect": [
-        "Mind common peroneal nerve."
-      ],
-      "value": [
-        "Skin directly over the medial malleolus is paper-thin against tibial periosteum (traditionally moxaed or superficially pricked; never needle deeply perpendicular into bone/periosteum). Avoid the anterior great saphenous vein/saphenous nerve and posterior tibial vessels/nerve. In diabetic neuropathy or PAD, exercise extreme burn precautions with moxibustion to prevent non-healing ulcers."
-      ],
-      "reason": "Bilingual English correction replacing erroneous \"common peroneal nerve\" caution on medial malleolus with verified medial malleolar anatomy and diabetic-foot moxa safety.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch6.ex_le8.needling",
-      "op": "correct",
-      "record_id": "ex.le8",
-      "field": "needling",
-      "expect": "直刺 0.5-1.0 寸，可灸。",
-      "value": "灸 3–5 壯，或以三稜針淺點刺出血；內踝尖皮薄近骨膜，避免垂直深刺。",
-      "reason": "Align needling field with canonical techniqueNotes (moxibustion 3-5 cones or superficial prick to bleed) and medial malleolar periosteal safety caution.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) & NCBAHM 2026 ACPL Appendix A — nomenclature & surface anatomical location ONLY"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Extra Point Neurovascular, Bloodletting, Moxibustion & Diabetic Foot Safety"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction. 3: Upper & lower extremity. Acupunct Med. 2003 Dec;21(4):122-132."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), Extra Points Lower Extremity (EX-LE3 Baichongwo, EX-LE8 Neihuaijian, EX-LE10 Bafeng)"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch6.ex_le8.needlingEn",
-      "op": "correct",
-      "record_id": "ex.le8",
-      "field": "needlingEn",
-      "expect": "Perpendicular insertion 0.5-1.0 cun; moxibustion applicable.",
-      "value": "Moxibustion 3–5 cones, or superficial prick to bleed; avoid deep perpendicular needling over the thin skin and tibial periosteum of the medial malleolus.",
-      "reason": "Bilingual EN companion aligning needlingEn with canonical techniqueNotes and medial malleolar periosteal safety caution.",
       "sources": [
         {
           "type": "who",

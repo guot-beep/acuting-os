@@ -7,52 +7,6 @@
   "scope": "Deepen P17 Batch 5 (30 high-risk thoracic spine, lung-apex, sternal-foramen, abdominal-organ, forbidden-landmark, cervical & neurovascular standard acupoints, strictly disjoint from B1-B4 115 points), including 4 direct needling-depth safety contradiction corrections (GV6, GV7, GV8, SI15) and 2 missing cautions_en fills (BL25, BL39).",
   "items": [
     {
-      "item_id": "package17.batch5.GV6.needling",
-      "op": "correct",
-      "record_id": "GV6",
-      "field": "needling",
-      "expect": "直刺0.5～1寸",
-      "value": "向上斜刺0.5～1.0寸（嚴禁向椎管方向垂直深刺，以防傷及胸段脊髓與硬膜囊；Deadman 2nd ed. / CCAHM CNT 7th ed.）。",
-      "reason": "Resolve direct safety contradiction: legacy needling listed perpendicular 0.5-1 cun over T11-T12 interspinous space directly above the spinal canal while cautions warned against spinal canal injury.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008), GV6-GV13 — surface anatomical location ONLY (not sole evidence for depth or contraindications)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Needling Safety: Spine & Central Nervous System"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "11829156",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
-          "locator": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108."
-        },
-        {
-          "type": "pubmed",
-          "id": "28377250",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
-          "locator": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., Journal of Chinese Medicine Publications, 2007), Ch. Governing Vessel (DU-6 to DU-13) — Oblique Upward Insertion & Spinal Cord Cautions"
-        }
-      ]
-    },
-    {
       "item_id": "package17.batch5.GV6.danger",
       "op": "fill",
       "record_id": "GV6",
@@ -206,52 +160,6 @@
       ]
     },
     {
-      "item_id": "package17.batch5.GV7.needling",
-      "op": "correct",
-      "record_id": "GV7",
-      "field": "needling",
-      "expect": "直刺0.5～1寸",
-      "value": "向上斜刺0.5～1.0寸（嚴禁向椎管方向垂直深刺，以防傷及胸段脊髓與蛛網膜下腔；Deadman 2nd ed. / CCAHM CNT 7th ed.）。",
-      "reason": "Resolve direct safety contradiction: legacy needling listed perpendicular 0.5-1 cun over T10-T11 interspinous space overlying the thoracic spinal cord.",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008), GV6-GV13 — surface anatomical location ONLY (not sole evidence for depth or contraindications)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Needling Safety: Spine & Central Nervous System"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "11829156",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
-          "locator": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108."
-        },
-        {
-          "type": "pubmed",
-          "id": "28377250",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
-          "locator": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., Journal of Chinese Medicine Publications, 2007), Ch. Governing Vessel (DU-6 to DU-13) — Oblique Upward Insertion & Spinal Cord Cautions"
-        }
-      ]
-    },
-    {
       "item_id": "package17.batch5.GV7.danger",
       "op": "fill",
       "record_id": "GV7",
@@ -365,52 +273,6 @@
         "Spinal cord safety: Located at T10-T11 directly over the thoracic spinal canal; insert obliquely upward 0.5-1.0 cun only — avoid perpendicular deep insertion, especially in slender adults or anticoagulated patients (epidural hematoma risk)."
       ],
       "reason": "Bilingual English pair restoring 1:1 parity and deepening GV7 anatomical safety & CNT red-flag precautions while preserving existing items. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "url": "https://iris.who.int/handle/10665/353407",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008), GV6-GV13 — surface anatomical location ONLY (not sole evidence for depth or contraindications)"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "url": "https://www.ccahm.org/",
-          "locator": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Needling Safety: Spine & Central Nervous System"
-        },
-        {
-          "type": "pubmed",
-          "id": "14620301",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/",
-          "locator": "Peuker E, Cummings M. Anatomy for the acupuncturist--facts & fiction 2: The chest, abdomen, and back. Acupunct Med. 2003 Sep;21(3):72-79."
-        },
-        {
-          "type": "pubmed",
-          "id": "11829156",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/",
-          "locator": "Peuker E, Gronemeyer D. Rare but serious complications of acupuncture: traumatic lesions. Acupunct Med. 2001 Dec;19(2):103-108."
-        },
-        {
-          "type": "pubmed",
-          "id": "28377250",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/28377250/",
-          "locator": "Domenicucci M, et al. Acute Spinal Epidural Hematoma After Acupuncture: Personal Case and Literature Review. World Neurosurg. 2017 Jun;102:695.e11-695.e14."
-        },
-        {
-          "type": "textbook",
-          "id": "Deadman-2e",
-          "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., Journal of Chinese Medicine Publications, 2007), Ch. Governing Vessel (DU-6 to DU-13) — Oblique Upward Insertion & Spinal Cord Cautions"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch5.GV8.needling",
-      "op": "correct",
-      "record_id": "GV8",
-      "field": "needling",
-      "expect": "直刺0.5～1寸",
-      "value": "向上斜刺0.5～1.0寸（嚴禁向椎管方向垂直深刺，以防傷及胸段脊髓；Deadman 2nd ed. / CCAHM CNT 7th ed.）。",
-      "reason": "Resolve direct safety contradiction: legacy needling listed perpendicular 0.5-1 cun over T9-T10 interspinous space directly above thoracic spinal cord.",
       "sources": [
         {
           "type": "who",
@@ -4057,11 +3919,11 @@
       "record_id": "TE16",
       "field": "cautions_en",
       "expect": [
-        "Posterior-inferior to mastoid process; perpendicular 0.5-0.8 cun.",
+        "Posterior-inferior to mastoid process; shallow perpendicular 0.3-0.5 cun; many vessels and nerves here, control the depth.",
         "AP Point Book (course text, PDF p. 256): \"traditionally not recommended to moxa\"; TE channel handout (PDF p. 3): \"Moxibustion Applicable\"."
       ],
       "value": [
-        "Posterior-inferior to mastoid process; perpendicular 0.5-0.8 cun.",
+        "Posterior-inferior to mastoid process; shallow perpendicular 0.3-0.5 cun; many vessels and nerves here, control the depth.",
         "AP Point Book (course text, PDF p. 256): \"traditionally not recommended to moxa\"; TE channel handout (PDF p. 3): \"Moxibustion Applicable\".",
         "[Technical Limit] Posterior SCM border adjacent to internal jugular vein, carotid/vertebral arteries, and spinal accessory nerve (Peuker & Cummings 2003 PMID:12924840): restrict depth to 0.3-0.5 cun, avoid deep anteromedial advancement, and apply firm hemostasis. [Relative Contraindication] Caution on anticoagulants/carotid disease. [Clinical Referral Red Flag] Expanding neck hematoma, hoarseness, or neurologic deficit requires immediate ED."
       ],
@@ -4090,7 +3952,8 @@
           "id": "Deadman-2e",
           "locator": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed., 2007), REN-23 & SJ-16 — Cervical Vessel, Nerve & Airway Cautions"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch5.ST42.danger",

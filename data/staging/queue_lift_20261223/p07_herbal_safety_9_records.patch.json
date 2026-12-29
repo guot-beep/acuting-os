@@ -641,39 +641,6 @@
       ]
     },
     {
-      "item_id": "package07.native_safety.herb.tao_ren.safety_flags",
-      "op": "fill",
-      "record_id": "herb.tao_ren",
-      "field": "safety_flags",
-      "value": [
-        "pregnancy_review",
-        "toxicity_review",
-        "bleeding_review",
-        "anticoagulant_review",
-        "dose_preparation_review"
-      ],
-      "reason": "Fill missing safety_flags array on herb.tao_ren aligned to pregnancy, amygdalin toxicity, bleeding/anticoagulant, and crushed/boiled preparation checks.",
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "7222669",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/7222669/",
-          "locator": "West J Med 1981 — oral amygdalin enzymatic hydrolysis to cyanide & human toxicity warning"
-        },
-        {
-          "type": "pubmed",
-          "id": "31610669",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/31610669/",
-          "locator": "Klin Onkol 2019 — amygdalin cyanide toxicity & lack of clinical anticancer efficacy"
-        },
-        {
-          "type": "pharmacopoeia",
-          "id": "ChP-2020-Persicae-Semen",
-          "locator": "Chinese Pharmacopoeia 2020 — Persicae Semen 5–10 g crushed/boiled; pregnancy CI"
-        }
-      ]
-    },
-    {
       "item_id": "package07.native_safety.herb.tao_ren.modern_functions_zh",
       "op": "correct",
       "record_id": "herb.tao_ren",

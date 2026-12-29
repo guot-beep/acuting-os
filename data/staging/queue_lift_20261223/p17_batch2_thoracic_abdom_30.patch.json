@@ -4338,17 +4338,19 @@
     },
     {
       "item_id": "package17.batch2.ST30.cautions_en",
-      "op": "correct",
+      "op": "deepen",
       "record_id": "ST30",
       "field": "cautions_en",
       "value": [
-        "Superior border of pubic symphysis, 2 cun lateral; perpendicular 0.5-1.0 cun. ⚠️ Contraindicated in pregnancy.",
-        "The femoral artery runs through the groin: avoid deep needling that could injure it.",
+        "⚠️ Contraindicated in pregnancy.",
+        "The femoral artery lies in the groin; avoid deep needling that could injure the vessel.",
         "Avoid the spermatic cord and femoral vessels.",
         "Palpate femoral pulse carefully and keep insertion superficial/conservative; contraindicated in pregnancy; avoid deep insertion in inguinal hernia, femoral aneurysm, or anticoagulation."
       ],
       "expect": [
-        "Superior border of pubic symphysis, 2 cun lateral; perpendicular 0.5-1.0 cun."
+        "⚠️ Contraindicated in pregnancy.",
+        "The femoral artery lies in the groin; avoid deep needling that could injure the vessel.",
+        "Avoid the spermatic cord and femoral vessels."
       ],
       "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
       "sources": [
@@ -4376,7 +4378,8 @@
           "locator": "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/26362792/"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch2.ST30.cautions_zh",

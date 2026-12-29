@@ -3318,10 +3318,10 @@
       "record_id": "ST1",
       "field": "cautions_en",
       "value": [
-        "Between eyeball & infraorbital margin; perpendicular 0.3-0.7 cun. ⚠️ Avoid deep orbital insertion.",
-        "Not recommended to moxa (listed in the course text).",
-        "Press after withdrawing the needle to prevent bruising around the eye.",
-        "⚠️ Never needle deeply into the orbit: risk of injuring the eyeball or optic nerve.",
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured.",
         "SPECIALIST-ONLY ADVANCED POINT: Patient gazes upward (or eyes closed), gently push eyeball slightly upward and slide fine needle slowly along the inferior bony orbital rim — ZERO lifting/thrusting/twirling, NO electroacupuncture, NO moxibustion; press firmly with sterile cotton upon withdrawal; AVOID in anticoagulated/antiplatelet patients, glaucoma, high myopia, or non-specialist hands (prefer safer distal/extra-orbital points).",
         "RED FLAGS & EMERGENCY ACTION: Acute eye pain, proptosis/rapid orbital swelling, vision loss/blurring, or diplopia -> IMMEDIATE 911 / EMERGENCY OPHTHALMOLOGY."
       ],
@@ -3358,9 +3358,13 @@
         }
       ],
       "expect": [
-        "Between eyeball & infraorbital margin; perpendicular 0.3-0.7 cun. ⚠️ Avoid deep orbital insertion."
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured."
       ],
-      "reason": "Deepen ST1.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen ST1.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch1_native.ST1.sources",
@@ -4264,7 +4268,7 @@
       "field": "danger",
       "value": [
         "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM Exam Standard): Classically classified as a \"forbidden point\" in pregnancy (strongly moves Qi/Blood; reserved only for trained labor induction). Evidence-tier note: modern systematic reviews (Park 2014; Carr 2015; Clarkson 2015) found no statistically elevated miscarriage rate in trials including LI4, YET standard clinical governance, informed consent, and US board/CNT rules STILL prohibit routine LI4 needling in pregnancy.",
-        "RADIAL ARTERY (deep branch diving between 1st and 2nd metacarpals to form deep palmar arch) and superficial radial nerve branches -> deep wrist-angled or 2–3 cun through-needling risks deep palmar hematoma (especially on anticoagulants!)."
+        "RADIAL ARTERY (deep branch diving between 1st and 2nd metacarpals to form deep palmar arch) and superficial radial nerve branches -> deep wrist-angled or through-needling risks deep palmar hematoma (especially on anticoagulants!)."
       ],
       "sources": [
         {
@@ -4586,9 +4590,9 @@
       "record_id": "SP6",
       "field": "cautions_en",
       "value": [
-        "3 cun above medial malleolus; perpendicular 0.8-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
-        "⚠️ Strictly contraindicated in pregnancy: needling can trigger uterine contractions and miscarriage.",
-        "Strictly contraindicated in pregnancy: the three foot Yin channels meet here, and needling can trigger strong contractions, miscarriage or preterm labor.",
+        "Needling and moxa are contraindicated in pregnancy.",
+        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
+        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth.",
         "Avoid during routine pregnancy care; palpate and avoid visible saphenous varicosities; insert just posterior to the medial border of the tibia without deep aggressive posterior probing into the posterior tibial neurovascular bundle; caution in lower-extremity DVT, severe peripheral arterial disease (PAD), or lymphedema.",
         "RED FLAGS & EMERGENCY ACTION: Unilateral calf swelling/warmth/erythema (rule out DVT — never needle or massage!), radiating electric shock into sole of foot (tibial nerve -> withdraw immediately), or obstetric warning signs in pregnancy."
       ],
@@ -4631,9 +4635,12 @@
         }
       ],
       "expect": [
-        "3 cun above medial malleolus; perpendicular 0.8-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+        "Needling and moxa are contraindicated in pregnancy.",
+        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
+        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth."
       ],
-      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch1_native.SP6.sources",

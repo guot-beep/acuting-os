@@ -3115,14 +3115,14 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "明顯呼吸困難、嘴唇發紺、意識改變、無法言語或飲水 → 立即就醫；靜息時喘鳴、合併流口水、快速惡化提示急症"
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變或因呼吸困難而無法說完整句子時，立即撥打 911。靜息時喘鳴、合併流口水、快速惡化提示急症"
         },
         {
           "dimension": "病程",
           "why": "反覆發作而無明確誘因，需要進一步檢查"
         }
       ],
-      "expect_basis": "main@fc0b0d54"
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package18.batch2.wheezing.inquiry_en",
@@ -3180,14 +3180,14 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Significant breathlessness, blue lips/skin, confusion, or inability to speak or drink normally → seek emergency care; stridor at rest with drooling and rapid worsening suggests an emergency"
+          "why": "For marked difficulty breathing, blue lips, altered consciousness, or being too breathless to finish a sentence, call 911 immediately. Stridor at rest with drooling and rapid worsening suggests an emergency"
         },
         {
           "dimension": "Course",
           "why": "Recurrent episodes without a clear trigger warrant further workup"
         }
       ],
-      "expect_basis": "main@fc0b0d54"
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package18.batch2.wheezing.differentiation_zh",
@@ -3391,7 +3391,7 @@
       "expect": [
         {
           "dimension": "伴隨症",
-          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；冷汗合併突發或明顯呼吸困難時立即撥打 911。"
         },
         {
           "dimension": "病程",
@@ -3402,7 +3402,7 @@
           "why": "劇痛、極度恐懼、低血糖、失血後發作，各指向不同機轉"
         }
       ],
-      "expect_basis": "main@fc0b0d54"
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package18.batch2.cold_sweating.inquiry_en",
@@ -3456,7 +3456,7 @@
       "expect": [
         {
           "dimension": "Accompanying signs",
-          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; for cold sweats with sudden or marked difficulty breathing, call 911 immediately."
         },
         {
           "dimension": "Course",
@@ -3467,7 +3467,7 @@
           "why": "Onset with severe pain, extreme fear, hypoglycemia, or blood loss each points to a different mechanism"
         }
       ],
-      "expect_basis": "main@fc0b0d54"
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package18.batch2.cold_sweating.differentiation_zh",
