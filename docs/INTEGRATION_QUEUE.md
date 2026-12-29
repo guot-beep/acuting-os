@@ -4,14 +4,15 @@
 > 對照 main `6e5ce453`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 51 包:待整合 26、等交件 0、已入庫 7、已取代 9、研究文件 9。待核准 4198 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
+共 52 包:待整合 27、等交件 0、已入庫 7、已取代 9、研究文件 9。待核准 4320 條、閘門擋下 8 條、退件 38 條、可直接入庫 0 條。
 
 ## 合併順序
 
 | 順序 | package | 分支 @ SHA | SOL / 臨床安全 / 架構 | 相依 | 會寫的正式檔 | 待核准 | 現在卡在 |
 |---|---|---|---|---|---|---|---|
-| 10 | `needling_sol_20261229` | `claude/integration-controller-20261229` `data/staging/needling_sol_20261229/` | partial / partial / approved | — | `data/acupoints/361.json` | 456 | 等 Ting 核准。期門、缺盆、肩中俞、天髎中文仍寫直刺,最優先 |
+| 10 | `needling_sol_20261229` | `claude/integration-controller-20261229` `data/staging/needling_sol_20261229/` | partial / partial / approved | — | `data/acupoints/361.json` | 481 | 等 Ting 核准。期門、缺盆、肩中俞、天髎中文仍寫直刺,最優先 |
 | 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
+| 11 | `sol_redflags_20261229` | `claude/integration-controller-20261229` | partial / partial / pending | — | `data/pathology/red_flag_registry.json`、`data/pathology/condition_canon_shortlist.json`、`data/pathology/tdis_registry.json` | 88 | 等 Ting 核准 |
 | 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
 | 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 107 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
 | 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
@@ -29,12 +30,12 @@
 | 51 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 229 | 等 SOL 與 Ting |
 | 52 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `07de4f5f` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 224 | 等 SOL 與 Ting |
 | 55 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `b87b260e` | partial / pending / pending | `package13`、`package13_batch2`、`package13_batch3`、`needling_sol_20261229` | `data/acupoints/361.json`、`data/pathology/condition_canon_shortlist.json` | 73 | 等 SOL(GV1 題包、紅旗來源)、臨床安全與 Ting |
-| 56 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `2c46f9d0` | pending / pending / pending | `package21` | `data/pathology/condition_canon_shortlist.json`、`data/pathology/red_flag_registry.json` | 177 | 等 SOL(P0 8 條先審);第十七輪退 3 條引文等 Antigravity |
+| 56 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `2c46f9d0` | partial / pending / pending | `package21` | `data/pathology/condition_canon_shortlist.json`、`data/pathology/red_flag_registry.json` | 177 | 24 條等 Ting(見 sol_redflags_20261229);其餘等 SOL |
 | 60 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `133e2db7` | partial / pending / approved | — | `data/pharmacology/drug_classes.json`、`data/pharmacology/drug_systems.json`、`data/pharmacology/drug_targets.json`、`data/pharmacology/drugs.json` | 307 | 等 SOL 與臨床安全。分類 146 筆先套,藥卡 152 張後套;另要補 152 張的兩份標籤登記 |
 | 65 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | pending / pending / partial | — | `data/pathology/pattern_library.json` | 671 | 等 SOL(配穴理由)與 Ting |
 | 66 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | pending / pending / partial | `package14` | `data/pathology/pattern_library.json` | 299 | 等 SOL(配穴理由)與 Ting |
 | 70 | `package20` | `claude/p20-r5-edits-20261229` @ `2cc29d28` | partial / partial / partial | — | `data/acupoints/extra_points.json`、`data/pathology/condition_canon_shortlist.json`、`data/supplements/supplements.json` | 1 | 只剩產前分娩準備等產科審核者 |
-| 80 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b` | pending / pending / partial | `package13`、`package13_batch2` | `data/exams/clinical_exams.json`、`data/pathology/condition_canon_shortlist.json` | 27 | 27 條連結等架構核准,排在 P13 後面;9 張延伸卡補 3 條引文後送 SOL |
+| 80 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b` | partial / pending / partial | `package13`、`package13_batch2` | `data/exams/clinical_exams.json`、`data/pathology/condition_canon_shortlist.json` | 36 | 27 條連結排在 P13 後面;9 張延伸卡等 Ting |
 | 90 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `1cf9e82f` | in_review / pending / partial | `package08_r4_cards` | `data/patient_education/modules.json` | — | Mode B 關閉。等 Antigravity 帶入 SOL 五題定稿與 P23 兩處小修,再做內容雙審 |
 
 ## 等交件

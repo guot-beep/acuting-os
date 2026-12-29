@@ -16,17 +16,17 @@
   "updated_at": "2026-12-29",
   "main_sha": "6e5ce453",
   "totals": {
-    "packages": 51,
-    "with_contract_patch": 48,
+    "packages": 52,
+    "with_contract_patch": 49,
     "superseded": 9,
     "legacy_or_research": 12,
     "ready": 0,
-    "needs_approval": 4198,
-    "blocked": 0,
+    "needs_approval": 4320,
+    "blocked": 8,
     "awaiting": {
-      "ting": 1720,
-      "sol": 2083,
-      "clinical_safety": 2083
+      "ting": 1833,
+      "sol": 2195,
+      "clinical_safety": 2195
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 142,
@@ -1940,7 +1940,7 @@
       "scope": "臨床安全證據續:其餘病症紅旗來源、登記檔 40 條 rf.* 引文",
       "record_count": "200",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "integration_readiness": "not_ready",
       "integration_commits": [],
@@ -1955,7 +1955,8 @@
         "第十二輪重交 21 條全收:PMID、PMC 編號與引句對過;文獻沒寫到的部分已標「established biomedical knowledge」。病症紅旗來源的退件清完",
         "第十五輪(2026-12-25):24 條登記檔紅旗的依據表已核對,引文都在全文裡;沒有整句有依據的,「查無官方出處」照留",
         "第十七輪(2026-12-29):`2c46f9d0` 24 條登記檔紅旗拆成 53 個子句(23 條部分有依據、1 條沒有依據 HOLD:rf.lateral_epicondylitis.legacy03);3 條線上已有來源,關閉不重做",
-        "第十七輪退 3 條引文:rf.female_infertility.legacy03 C2、rf.whiplash.legacy03 C2、rf.de_quervain.legacy02 C1(對得上 17/20)"
+        "第十七輪退 3 條引文:rf.female_infertility.legacy03 C2、rf.whiplash.legacy03 C2、rf.de_quervain.legacy02 C1(對得上 17/20)",
+        "24 條登記檔紅旗 SOL 已裁(S4、S5:B 24、HOLD 0),成稿在 sol_redflags_20261229;本包裡同一條的舊候選句不要再套"
       ],
       "staging_dir": "data/staging/package21_batch2",
       "merges_clean_with_main": true,
@@ -2000,7 +2001,7 @@
           "data/pathology/condition_canon_shortlist.json",
           "data/pathology/red_flag_registry.json"
         ],
-        "next": "等 SOL(P0 8 條先審);第十七輪退 3 條引文等 Antigravity",
+        "next": "24 條等 Ting(見 sol_redflags_20261229);其餘等 SOL",
         "source": "`antigravity/p21-batch2-remaining-red-flags-20261223` @ `2c46f9d0`"
       }
     },
@@ -2012,7 +2013,7 @@
       "scope": "SWCS 理學檢查連結 28、臨床延伸檢查 9、7 域症狀樹",
       "record_count": "37",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "integration_readiness": "not_ready",
       "integration_commits": [],
@@ -2024,7 +2025,7 @@
         "雙層架構(D42):Core Exam 固定 50;臨床延伸 9 張獨立計數。欄位 tier、驗證器、搜尋與測試已做好,9 張沒有進正式資料",
         "頸椎壓迫(Spurling)不另立新卡:併入既有 exam.cervical_compression(SOL 2026-12-28 去重),候選由 10 變 9",
         "第十七輪退 3 條引文:exam.lachman_test、exam.thessaly_test、exam.monofilament_10g(對得上 42/45)",
-        "9 張的 SOL 內容、臨床安全與 Ting 未核准;入庫時要一起登記 13 個新來源"
+        "9 張 SOL 已裁(S6):內容 B 9;臨床安全 A 1、B 8。33 欄照定稿改好,操作步驟都換成講怎麼做的引句,在 data/staging/package22_sol_s6_20261229;入庫時一起登記 16 個新來源。Ting 還沒核准"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
@@ -2034,13 +2035,13 @@
           "batch2_new_swcs_exams.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 27,
+        "needs_approval": 36,
         "blocked": 0,
         "awaiting": {
-          "architecture": 27,
+          "architecture": 36,
           "ting": 0,
-          "sol": 0,
-          "clinical_safety": 0
+          "sol": 9,
+          "clinical_safety": 9
         },
         "no_sol_or_ting_gate": 27,
         "returned_by_review": 4,
@@ -2051,7 +2052,7 @@
       "extension_candidates": {
         "tier": "clinical_extension",
         "count": 9,
-        "status": "awaiting_sol_after_3_citation_repairs",
+        "status": "sol_ruled_revised_awaiting_ting",
         "decision": "D42",
         "core_exam_denominator": 50,
         "in_canon": 0,
@@ -2071,7 +2072,7 @@
           "data/exams/clinical_exams.json",
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "27 條連結等架構核准,排在 P13 後面;9 張延伸卡補 3 條引文後送 SOL",
+        "next": "27 條連結排在 P13 後面;9 張延伸卡等 Ting",
         "source": "`antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b`"
       }
     },
@@ -2361,8 +2362,8 @@
       "package_id": "needling_sol_20261229",
       "branch": "claude/integration-controller-20261229",
       "base_main_sha": "658d6727",
-      "scope": "SOL N1–N6 已裁、還沒成稿的穴:高風險 53 穴、一般 18 穴、孕期句 13 穴",
-      "record_count": "456 條、84 穴",
+      "scope": "SOL N1–N6、S3、S1-G11-b 已裁:高風險 49 穴、一般 18 穴、孕期句 13 穴、舊深度四穴、已入庫 9 穴的對照行",
+      "record_count": "481 條、93 穴",
       "source_verification": "partial",
       "sol_review": "partial",
       "clinical_safety": "partial",
@@ -2370,7 +2371,8 @@
       "architecture_review_note": "逐字套 SOL 2026-12-27 定稿;HOLD 的 13 穴只留警告,課件數字標明未核准。英文注意事項跟中文一句對一句,只翻卡上已有的句子。",
       "integration_readiness": "not_ready",
       "blockers": [
-        "Ting 還沒核准這 456 條",
+        "Ting 還沒核准這 481 條",
+        "b3_four_points(BL21、BL45、ST12、SP12)要整份一起入庫,拆開舊深度會重新印出來",
         "SOL 核准的是定稿句;為了中英一句對一句,Claude 補翻的英文注意事項沒有送過 SOL",
         "課件頁碼與原句由 Claude 核過;SOL 自己列的外部網址沒有逐一打開"
       ],
@@ -2381,16 +2383,18 @@
         "patch_files": [
           "b3_high_risk.patch.json",
           "b3_ordinary.patch.json",
-          "b3_pregnancy.patch.json"
+          "b3_pregnancy.patch.json",
+          "b3_four_points.patch.json",
+          "live_compare_lines.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 456,
+        "needs_approval": 481,
         "blocked": 0,
         "awaiting": {
-          "architecture": 456,
-          "ting": 439,
-          "sol": 398,
-          "clinical_safety": 398
+          "architecture": 481,
+          "ting": 464,
+          "sol": 413,
+          "clinical_safety": 413
         },
         "measured_on": "6e5ce453"
       },
@@ -2403,6 +2407,56 @@
         ],
         "next": "等 Ting 核准。期門、缺盆、肩中俞、天髎中文仍寫直刺,最優先",
         "source": "`claude/integration-controller-20261229` `data/staging/needling_sol_20261229/`"
+      }
+    },
+    {
+      "package_id": "sol_redflags_20261229",
+      "branch": "claude/integration-controller-20261229",
+      "base_main_sha": "6e5ce453",
+      "scope": "24 條查無官方出處的紅旗換成 SOL S4、S5 定稿,連同病症卡與病名卡上的副本",
+      "record_count": "96 條、24 條紅旗",
+      "source_verification": "partial",
+      "sol_review": "partial",
+      "clinical_safety": "partial",
+      "architecture_review": "pending",
+      "integration_readiness": "not_ready",
+      "blockers": [
+        "Ting 還沒核准",
+        "tdis_copies 8 條引擎會擋:線上原本的來源字串含內部檔名,渲染端要認它,不能改",
+        "入庫同一個 commit 要套 landing_validators.diff,否則兩支凍結檢查會紅",
+        "cond.breech_presentation 跟主線的 sol_s1_live_20261229 同一格,後入庫的要換 expect",
+        "SOL 標示已核對的網址,Claude 沒有逐頁打開;provenance_status 不變"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/sol_redflags_20261229",
+      "declared_status": "REVIEW_ONLY",
+      "gate": {
+        "patch_files": [
+          "legacy24.patch.json",
+          "tdis_copies.patch.json"
+        ],
+        "ready": 0,
+        "needs_approval": 88,
+        "blocked": 8,
+        "awaiting": {
+          "architecture": 88,
+          "ting": 88,
+          "sol": 88,
+          "clinical_safety": 88
+        },
+        "measured_on": "6e5ce453"
+      },
+      "integration": {
+        "state": "BLOCKED",
+        "order": 11,
+        "depends_on": [],
+        "owns": [
+          "data/pathology/red_flag_registry.json",
+          "data/pathology/condition_canon_shortlist.json",
+          "data/pathology/tdis_registry.json"
+        ],
+        "next": "等 Ting 核准",
+        "source": "`claude/integration-controller-20261229`"
       }
     }
   ],
