@@ -5,8 +5,8 @@
   "point_name_zh": "長強",
   "point_name_en": "Changqiang (DU-1 / GV-1)",
   "branch": "antigravity/p21-clinical-safety-evidence-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
-  "updated_at": "2026-12-28",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
   "status": "HOLD_AWAITING_SOL_VERDICT",
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
@@ -14,12 +14,20 @@
   "canonical_online_361_state": {
     "code": "GV1",
     "needling_zh": "直刺0.5～1寸",
+    "acumethod_zh": "直刺0.5～1寸\n【eLotus/AD 對照】尾骨端與肛門連線中點，直刺 0.5-1.0 寸。",
+    "danger_en": [
+      "Rectum lies anterior — needle parallel to the sacrum, never perpendicular."
+    ],
     "cautions_zh": "進針方向錯誤可能刺傷直腸，須嚴格控制角度\n局部感染時避開。",
     "contraindications_zh": [
       "進針方向錯誤可能刺傷直腸，須嚴格控制角度",
       "局部感染時避開。"
     ],
-    "cautions_en_and_contraindications_en": "Returned in p21_points_returned.json because prior draft printed source-comparison meta-prose on the card."
+    "cautions_en_online": [
+      "Midway between coccyx tip and anus; perpendicular 0.5-1.0 cun."
+    ],
+    "contraindications_en_online": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
+    "internal_online_contradiction_note": "On live origin/main (361.json), danger[] explicitly states \"Rectum lies anterior — needle parallel to the sacrum, never perpendicular.\" while needling (\"直刺0.5～1寸\"), acumethod_zh, and cautions_en state perpendicular 0.5-1.0 cun. This direct internal angle contradiction is why the live card has hidden GV1 operational needling since 2026-12-23 pending SOL adjudication."
   },
   "verified_course_sources_verbatim": [
     {
@@ -41,9 +49,10 @@
   "textbook_and_anatomical_safety_contrast": {
     "anatomical_hazard": "GV1 lies on the posterior midline in the perineal region midway between the tip of the coccyx and the anus (anococcygeal ligament / retrorectal plane). The rectum lies directly anterior to this point. Deep or incorrectly angled (especially perpendicular/anteriorly directed) needling carries a direct risk of rectal wall perforation and perianal/pelvic infection.",
     "textbook_discrepancy": {
-      "bastyr_course_texts": "Perpendicular 0.5–1.0 cun / inch (AP Point Book p.343; 14 DU CHANNEL p.1).",
-      "deadman_and_anatomical_safety_convention": "Deadman (A Manual of Acupuncture) and anatomical-safety acupuncture texts instruct oblique upward insertion directed superiorly along the anterior aspect of the coccyx (typically 0.5–1.0 cun; exact print page of Deadman edition to be verified by SOL/Ting — no page number guessed here) and explicitly caution against deep perpendicular insertion due to rectal perforation risk.",
-      "conflict_summary": "Direct angle conflict (perpendicular in both Bastyr course sources vs oblique upward along coccyx in anatomical-safety standard). Mirrors SOL N1–N3 needling-direction conflicts (e.g., N3-Q3 CV14), but GV1 was NOT yet included in N1.md–N6.md."
+      "bastyr_course_texts": "Perpendicular 0.5–1.0 cun / inch (verified verbatim: AP Point Book p.343; 14 DU CHANNEL p.1).",
+      "live_361_json_danger_sentence": "Verified verbatim in data/acupoints/361.json danger[0]: \"Rectum lies anterior — needle parallel to the sacrum, never perpendicular.\" (source of the existing card-level hide-needling lock since 2026-12-23).",
+      "deadman_verification_status": "UNVERIFIED_NOT_CITED_AS_FORMAL_SOURCE — No local Deadman print/PDF text or verified page number is available in this repository; Deadman is explicitly excluded as a formal source unless SOL/Ting supplies a verified page excerpt.",
+      "conflict_summary": "Verified primary conflict is between Bastyr course texts (perpendicular 0.5–1.0 cun/inch) and live 361.json danger[] (\"needle parallel to the sacrum, never perpendicular\") plus anterior rectal anatomical proximity. Mirrors SOL N1–N3 needling-direction conflicts, but GV1 is not yet in N1.md–N6.md."
     },
     "pubmed_literature_check": {
       "checked_date": "2026-12-28",
@@ -65,5 +74,12 @@
       "candidate_en_for_sol_review": "Anatomical hazard: the rectum lies directly anterior between the tip of the coccyx and the anus; improper angle or deep insertion risks rectal injury. Avoid needling in the presence of local perianal infection, fissure, or inflamed lesions. (Operational angle/depth pending SOL GV1-Q1 ruling.)",
       "candidate_zh_for_sol_review": "進針方向錯誤或過深可能刺傷前方直腸，須嚴格控制角度與深度；局部肛周感染或病灶時避開。（正式進針角度與深度待 SOL GV1-Q1 裁定。）"
     }
-  ]
+  ],
+  "round17_review_supplements_20261229": {
+    "review_ref": "cfc20c8c (Claude Round-17 audit)",
+    "supplements_applied": [
+      "Added verbatim live 361.json danger[0] (\"Rectum lies anterior — needle parallel to the sacrum, never perpendicular.\") and explained that this direct internal contradiction with needling=\"直刺0.5～1寸\" is why the live app hides GV1 needling since 2026-12-23.",
+      "Explicitly marked Deadman as UNVERIFIED_NOT_CITED_AS_FORMAL_SOURCE (no local text or page number) so only locally verified sources are cited."
+    ]
+  }
 }

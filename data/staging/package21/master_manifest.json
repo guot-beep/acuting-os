@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-clinical-safety-evidence-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "created_at": "2026-12-23",
   "ui_or_code_modified": false,
   "deliverables": [
@@ -37,7 +37,7 @@
     "25 shown chest/back points deeper than AP Point Book and 9 English-perpendicular/Chinese-non-perpendicular points require SOL conservative depth ruling.",
     "4 moxa Source Disagreement points (SP1, BL36, BL37, BL43) and 3 tag-contradiction points (SP11, SP12, ST12) await SOL ruling."
   ],
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "phase4_20261228_triage": {
     "file": "data/staging/package21/p21_10_returned_points_triage_20261228.json",
     "returned_items_triaged": "10/10",
@@ -54,6 +54,10 @@
       "curriculum/acupoints/14 DU CHANNEL (GOVERNING VESSEL).pdf#p1"
     ],
     "self_ruling_on_depth_or_direction": false,
-    "production_authorization": "NOT_GRANTED"
+    "production_authorization": "NOT_GRANTED",
+    "round17_supplements_20261229": [
+      "Added verbatim live 361.json danger[0] (\"Rectum lies anterior — needle parallel to the sacrum, never perpendicular.\") and explained that this direct internal contradiction with needling=\"直刺0.5～1寸\" is why the live app hides GV1 needling since 2026-12-23.",
+      "Explicitly marked Deadman as UNVERIFIED_NOT_CITED_AS_FORMAL_SOURCE (no local text or page number) so only locally verified sources are cited."
+    ]
   }
 }
