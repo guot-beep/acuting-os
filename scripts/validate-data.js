@@ -40,7 +40,8 @@ const ROOT = path.join(__dirname, "..");
 // + AT/SC/CO/HX/AH/TF/TG/LO) + 22 scalp/MS + 277 Tung = 947.
 // These are shrink guards. Raise one only against a counted census like this;
 // lowering one to make a red run pass would delete the guard's whole purpose.
-const EXPECTED_TOTAL = 947;
+// 2026-12-29: + EX-UE18 肩前 (Package 20, SOL double APPROVE, learning card only) = 73 EX, 948 total.
+const EXPECTED_TOTAL = 948;
 const EXPECTED_STANDARD = 361;
 const EXPECTED_TUNG = 277;
 const EXPECTED_GB93_INDEX = 13;

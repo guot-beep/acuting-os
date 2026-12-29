@@ -2378,6 +2378,30 @@
     };
     const contraList = safetyList("contraindications");
     const cautionList = safetyList("cautions");
+    /* 2026-12-28 修 bug:safety_info 有值時,記錄頂層的同名清單整份不顯示 —— 38 張卡因此
+       少印禁忌/慎用(川芎的「出血性疾病患者禁用」、車前子的「孕婦慎用」)。
+       兩份說法可能不同(延胡索一份寫慎用、一份寫禁用),所以不混進主清單、不替讀者選邊,
+       另列一段並標明。已經印過的句子不重複印。 */
+    const shadowedSafety = (rec, field, shownTexts) => {
+      const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+      const norm = (x) => x.replace(/[\s，。；、：:,.;（）()]/g, "");
+      const info = rec.safety_info || {};
+      const shown = shownTexts.map((x) => norm(String(x || "")));
+      const out = [];
+      for (const key of [field + "_zh", field + "_en"]) {
+        if (!list(info[key]).length) continue; // 沒被蓋掉,主清單已經印了
+        for (const item of list(rec[key])) {
+          const parts = item.split(/[；;。]/).map(norm).filter(Boolean);
+          if (!parts.every((p) => shown.some((s) => s.includes(p)))) out.push(item);
+        }
+      }
+      return out;
+    };
+    const safetyShown = [...contraList, ...cautionList, safety.toxicity_zh, safety.toxicity_en];
+    const shadowedBlock = (field) => {
+      const items = shadowedSafety(record, field, safetyShown);
+      return items.length ? `<p class="k-dose-note" style="margin:8px 0 2px;"><strong>${modeText("本卡另一份記載(與上列可能重複或不同,尚未統一)","Also recorded on this card (may overlap or differ; not yet reconciled)")}</strong></p><ul class="k-detail-list">${items.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : "";
+    };
 
     return [
       { 
@@ -2503,8 +2527,8 @@
         label: "毒性安全與來源 Safety & Sources", 
         content: `
           ${safety.toxicity_zh ? detailSection("毒性說明 (Toxicity)", "Toxicity review", `<p style="color:#b91c1c;font-weight:bold;">${esc(safety.toxicity_zh)}</p><p style="color:#7f1d1d;font-size:0.9em;">${esc(safety.toxicity_en || "")}</p>`) : ""}
-          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
-          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("contraindications")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("cautions")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
           ${detailSection("權威來源引用與圖像連結 (Sources & References)", "Referenced sources & external visual links", sourceLinks(record))}
         `
       },
@@ -3975,7 +3999,7 @@
      * 「疑似GCA屬於轉診」都漏掉,照樣印在「針灸可作為」底下(中文 108 張、英文 131 張)。
      * 比的是先後,不是有沒有否定字:「可作為輔助照護,不可取代藥物」先講用途,標題不變;
      * 「無進行性缺損者,可作為…」的「無」是條件,所以不認單獨的「無、非、未」。 */
-    const SCOPE_LIMIT = /不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
+    const SCOPE_LIMIT = /嚴禁|不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
     const SCOPE_ROLE = /(?:^|[^不])可(?!能傷及|逆|疑)|輔助|支持|偶用於|改善眼位|\badjunct|\bsupport|\b(?:may|can|could) (?!not\b|injure|puncture)|\bhelp(?:s|ing)?\b|\b(?:commonly|occasionally|often) used\b|\breport some\b/i;
     const opensWithLimit = (t) => {
       const limit = t.search(SCOPE_LIMIT), role = t.search(SCOPE_ROLE);

@@ -195,20 +195,41 @@
     return (s > 0 ? "…" : "") + text.slice(s, e).replace(/\s+/g, " ").trim() + (e < text.length ? "…" : "");
   }
 
+  /* SOAP「西藥」有兩格:自由文字 westernMeds、藥卡 medicationLinks(2026-12-28 修 bug:兩格過去都沒讀)。
+   * 上次勾的藥卡 = 當時在用,跟用藥帳同一條路提醒;用藥帳已列同一個藥 → 以用藥帳為準。
+   * 用藥帳寫已停 → 兩邊對不上,不說在用,只列「確認」。更早就診的藥卡也只列「確認」。 */
+  const SOAP_MED = "soap_last_";
+  function visitMedCards(item, note) {
+    const legacy = (global.AcuTingDrugAlias || {}).LEGACY_DRUG_IDS || {}, canon = (id) => legacy[str(id)] || str(id);
+    const rows = arr(item.agentExposures).filter((e) => e && str(e.agentId));
+    return [...new Map(arr(note && note.medicationLinks).map((x) => str(x).trim()).filter(Boolean).map((id) => [canon(id), id])).entries()].map(([key, id]) => {
+      const same = rows.filter((e) => canon(e.agentId) === key).map((e) => e.status);
+      return { id, ledger: same.some((x) => x === "current" || x === "prn") ? "listed" : same.includes("stopped") ? "stopped" : "" };
+    });
+  }
+  const lastMedExposures = (item, last) => visitMedCards(item, last).filter((m) => !m.ledger).map((m) => ({ id: SOAP_MED + m.id, agentId: m.id, agentType: "drug", status: "current" }));
+  /** 「西藥」這一格給文字比對的內容:原文 + 要請她確認的藥卡(只有抗凝血 / 抗血小板藥) */
+  function visitMedText(item, note, isLast) {
+    const A = global.AcuTingDrugAlias;
+    const cards = !A ? [] : visitMedCards(item, note).filter((m) => (isLast ? m.ledger === "stopped" : !m.ledger))
+      .map((m) => { const h = A.drugById(m.id); return h ? h.term + (m.ledger ? "(已停 stopped)" : "") : ""; }).filter(Boolean);
+    return [str(note.westernMeds).trim(), ...cards].filter(Boolean).join("; ");
+  }
+
   function textSources(item, last) {
     const out = [
       ["病名", item.caseTitle], ["主訴", item.chiefComplaint], ["既往史", item.pastHistory],
       ["現病史", item.historyPresent], ["用藥", item.currentMeds], ["婦科史", item.menstrualObHistory],
       ["西醫診斷", arr(item.westernConditions).join("、")],
     ];
-    if (last) out.push(["上次 S", last.subjective], ["上次 A", last.assessment], ["上次 P", last.plan], ["上次醫囑", last.advice]);
+    if (last) out.push(["上次 S", last.subjective], ["上次 A", last.assessment], ["上次 P", last.plan], ["上次醫囑", last.advice], ["上次西藥", visitMedText(item, last, true)]);
     return out.filter(([, t]) => str(t).trim());
   }
   const questionOf = (n) => splitSupervisorField(n && n.referralOrSupervisorQuestion).question;
   function olderSources(item, last) {
     return arr(item.soapNotes).filter((n) => n && typeof n === "object" && n !== last)
       .sort((a, b) => str(b.visitDate).localeCompare(str(a.visitDate)))
-      .flatMap((n) => { const w = str(n.visitDate) || "較早一診"; return [[w + " S", n.subjective], [w + " A", n.assessment], [w + " P", n.plan], [w + " 醫囑", n.advice], [w + " 問 preceptor", questionOf(n)]]; })
+      .flatMap((n) => { const w = str(n.visitDate) || "較早一診"; return [[w + " S", n.subjective], [w + " A", n.assessment], [w + " P", n.plan], [w + " 醫囑", n.advice], [w + " 西藥", visitMedText(item, n, false)], [w + " 問 preceptor", questionOf(n)]]; })
       .filter(([, t]) => str(t).trim());
   }
   /** 在這些來源裡找一條規則:確定是病人的優先;只找到否定句或家人的 → 標「?」 */
@@ -252,14 +273,14 @@
     // 不合併成同一句 —— 一個是她記在用藥清單裡的事實,一個是自動在文字裡找到、要她核對的線索。
     for (const d of arr(ic && ic.drugs)) {
       if (!arr(d.flags).some((x) => x && x.id === "bleeding_risk")) continue;
-      out.push({ level: "flag", code: "anticoagulant", structured: true, label: `用藥有出血風險:${str(d.name)}`, source: "結構化用藥(藥卡旗標)" });
+      out.push({ level: "flag", code: "anticoagulant", structured: true, label: `用藥有出血風險:${str(d.name)}`, source: str(d.exposureId).startsWith(SOAP_MED) ? "上次 SOAP 西藥(藥卡旗標)" : "結構化用藥(藥卡旗標)" });
     }
     // 用藥帳只打藥名、沒選藥卡(或藥卡沒帶旗標):用共用對照認。藥名比對不是藥卡旗標,來源要寫清楚讓她核對。
     const A = global.AcuTingDrugAlias, carded = new Set(arr(ic && ic.drugs).filter((d) => arr(d.flags).some((x) => x && x.id === "bleeding_risk")).map((d) => str(d.exposureId)).filter(Boolean));
-    for (const e of A ? arr(item.agentExposures) : []) {
+    for (const e of A ? [...arr(item.agentExposures), ...lastMedExposures(item, last)] : []) {
       if (!e || (e.status !== "current" && e.status !== "prn") || carded.has(str(e.id))) continue;
       const name = str(e.nameText).trim(), byId = A.drugById(str(e.agentId)), hit = byId || A.findDrugMentions(name)[0];
-      if (hit) out.push({ level: "flag", code: "anticoagulant", structured: true, label: `用藥有出血風險:${name || hit.term}`, source: "用藥帳(藥名比對,沒有藥卡旗標,請核對)" });
+      if (hit) out.push({ level: "flag", code: "anticoagulant", structured: true, label: `用藥有出血風險:${name || hit.term}`, source: str(e.id).startsWith(SOAP_MED) ? "上次 SOAP 西藥(藥名比對,沒有藥卡旗標,請核對)" : "用藥帳(藥名比對,沒有藥卡旗標,請核對)" });
     }
     return out;
   }
@@ -529,12 +550,14 @@
     const lastVisit = last ? str(last.visitDate) : "";
     // D38:opts.interactionCheck(item, last) → js/interaction-check.js 的結果。沒給(舊呼叫端 / 模組沒載入)→ null,
     // 畫面照舊只有文字比對 —— 不會假裝比對過。
-    const ic = typeof o.interactionCheck === "function" ? o.interactionCheck(item, last) : null;
+    // 上次 SOAP 勾的西藥跟用藥帳一起比(跟 SOAP 表單上的即時檢查同一個算法);病例本身不改
+    const withMeds = Object.assign({}, item, { agentExposures: [...arr(item.agentExposures), ...lastMedExposures(item, last)] });
+    const ic = typeof o.interactionCheck === "function" ? o.interactionCheck(withMeds, last) : null;
     const attention = attentionItems(item, last, ic);
     // 交互檢查只看上次那一診;「要不要問用藥」看最近 180 天開過的全部(顆粒藥常一次吃好幾週,上次沒開不代表沒在吃)
     const recent = recentRxLinks(item, o.today);
     const icRecent = typeof o.interactionCheck === "function" && (recent.formulaLinks.length || recent.herbLinks.length)
-      ? o.interactionCheck(item, { formulaLinks: recent.formulaLinks, herbLinks: recent.herbLinks }) : null;
+      ? o.interactionCheck(withMeds, { formulaLinks: recent.formulaLinks, herbLinks: recent.herbLinks }) : null;
     const drafts = buildDrafts(item, last, attention, Object.assign({}, o, { ic, icRecent, rxDates: recent.dates }));
     return {
       caseId: str(item.id),
@@ -574,6 +597,8 @@
       drafts,
       quick: buildQuick(item, last, attention, drafts, o, { icRecent }),
       interaction: ic,
+      // 上次 SOAP「西藥」兩格(病歷原文);診前卡的「目前用藥」一起印
+      lastMeds: last ? { date: lastVisit, text: str(last.westernMeds).trim(), cards: visitMedCards(item, last).map((m) => ({ ...m, name: str((arr(ic && ic.drugs).find((d) => str(d.agentId) === m.id) || {}).name) || m.id })) } : null,
     };
   }
 
