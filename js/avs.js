@@ -450,7 +450,12 @@
   /** 草稿缺什麼(只提示,不擋)。勾了中藥注意事項、卻沒有用藥列:可能是用藥漏填。 */
   function draftWarnings(draft) {
     const d = draft || {}, texts = [...(d.renderedAdvice || []).filter((a) => a.selected !== false), ...(d.clinicianAddedAdvice || [])].filter((a) => a.category === "herb_caution" && String(a.text_zh || "").trim()).map((a) => String(a.text_zh).trim());
-    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `這份摘要沒有任何用藥列,這 ${texts.length} 句「中藥注意事項」會單獨印給病人。如果是用藥漏填,請先補。`, message_en: `This summary has no medicine rows, so ${texts.length === 1 ? "this herb caution" : `these ${texts.length} herb cautions`} will print on the patient sheet alone. If a medicine was left out, add it first.`, texts }] : [];
+    const out = texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `這份摘要沒有任何用藥列,這 ${texts.length} 句「中藥注意事項」會單獨印給病人。如果是用藥漏填,請先補。`, message_en: `This summary has no medicine rows, so ${texts.length === 1 ? "this herb caution" : `these ${texts.length} herb cautions`} will print on the patient sheet alone. If a medicine was left out, add it first.`, texts }] : [];
+    if (langOf(d) === "en") {   // 英文摘要裡還有中文:用藥帳打的用量、自己加的句子、回診安排不會自動翻
+      const han = [...(d.todayCare || []), ...(d.renderedAdvice || []).filter((a) => a.selected !== false).map((a) => a.text_zh), ...(d.medicationInstructionsSnapshot || []).flatMap((r) => [r.name, r.dose, r.freq]), ...(d.clinicianAddedAdvice || []).map((a) => a.text_zh), d.followUpSnapshot].map((t) => String(t || "").trim()).filter((t) => HAN.test(t));
+      if (han.length) out.push({ code: "chinese_in_english_summary", message_zh: `這份是英文摘要,但有 ${han.length} 處還是中文,會照原樣印給病人。藥名、用量、頻率請回用藥帳改,再重新產生;其他直接在這裡改。`, message_en: `This summary is in English, but ${han.length === 1 ? "1 item is" : `${han.length} items are`} still in Chinese and will print as is. Change names, doses and frequencies in the medication ledger, then regenerate. Change other text here.`, texts: han });
+    }
+    return out;
   }
 
   /* ---- 療法來源解析(§7)------------------------------------------------
@@ -573,8 +578,54 @@
     return `avs.${Date.now().toString(36)}.${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  /* ---- 摘要語言(Ting 2026-12-29:病人的診後摘要也要有英文版)-------------
+   * 一份摘要一種語言。language 沒寫 = 中文(以前每一份都是),"en" = 英文。
+   * text_zh、todayCare、clinic_name_zh 這些欄位放的是「這一份會印的字」,英文版放英文:定稿、更正、重印、
+   * 歷史比對與開著舊版網頁的分頁都讀同一格,印出來的內容不會因為版本不同而少一段。
+   * 草稿另帶 otherLanguage(另一種語言的字),換語言時對調,改過的字不會不見;定稿時拿掉。 */
+  /** 英文摘要上的藥名。方劑印「拼音 (英文名)」:藥瓶上寫的是拼音,只印意譯病人對不起來。 */
+  function englishMedName(rec) {
+    const en = String(rec.name_en || rec.generic_name_en || "").trim(), py = String(rec.pinyin || rec.name_pinyin || "").trim();
+    return py && en && py.toLowerCase() !== en.toLowerCase() ? `${py} (${en})` : py || en;
+  }
+  const langOf = (s) => (s && s.language === "en" ? "en" : "zh");
+  const HAN = /[\u3400-\u9fff]/;
+  const PRINT = {
+    zh: { html: "zh-Hant", title: "診後照護指示", date: "日期:", version: (v) => `(更正版 v${v})`, today: "今天做了什麼", list: "、", stop: "。", home: "居家照護計畫", meds: "調理品怎麼吃", cols: ["名稱", "用量", "頻率"], special: "特別注意",
+      urgent: "什麼情況請盡快與我們聯絡或就醫", urgentItems: ["症狀明顯加重、或出現新的劇烈疼痛", "發燒、持續頭暈、異常出血或瘀腫擴大", "服用調理品後噁心、皮疹或任何過敏反應"],
+      next: "下次回診", plan: "回診安排:", practitioner: "醫師:", phone: "預約電話:", footer: "本文件為衛教與照護指示,非診斷證明,不適用於保險申報。如有疑問請聯絡診所。", dot: "　·　", gap: "　", head: (t) => `【${t}】`, bullet: "・", note: "　※ " },
+    en: { html: "en", title: "After-Visit Care Instructions", date: "Date: ", version: (v) => `(corrected version v${v})`, today: "What we did today", list: ", ", stop: "", home: "Care at home", meds: "How to take your herbs and supplements", cols: ["Name", "Dose", "How often"], special: "Special precautions",
+      urgent: "When to contact us or get medical care as soon as possible", urgentItems: ["Your symptoms clearly get worse, or you have new severe pain", "Fever, ongoing dizziness, unusual bleeding, or bruising or swelling that spreads", "Nausea, a rash or any allergic reaction after taking herbs or supplements"],
+      next: "Next visit", plan: "Follow-up plan: ", practitioner: "Practitioner: ", phone: "Appointments: ", footer: "This sheet gives health education and care instructions. It is not proof of a diagnosis and cannot be used for insurance claims. If you have questions, please contact the clinic.", dot: " · ", gap: " | ", head: (t) => t.toUpperCase(), bullet: "- ", note: "  Note: " }
+  };
+  // 英文版的診所資料:還沒填的(待填、中文)不印,不拿中文佔位字頂替。
+  function clinicEn(c) {
+    const v = (x) => { const t = String(x || "").trim(); return HAN.test(t) || /^\(.*\)$/.test(t) ? "" : t; };
+    return { clinic_name_zh: v(c.clinic_name_en), practitioner_zh: v(c.practitioner_en), phone: v(c.phone), website: v(c.website), address: v(c.address), booking_note_zh: v(c.booking_note_en) };
+  }
+  /** 換草稿的語言。回傳新草稿,改過的字兩邊都留著。沒有另一種語言的字(更正版、舊草稿)就丟例外,請重新產生。 */
+  function setDraftLanguage(draft, language) {
+    const want = language === "en" ? "en" : "zh";
+    if (draft.status !== "draft") throw new Error("setDraftLanguage: only a draft can change language");
+    if (langOf(draft) === want) return draft;
+    const o = draft.otherLanguage;
+    if (!o || o.language !== want) throw new Error("setDraftLanguage: this draft has no text in the other language; regenerate it first");
+    const { language: _drop, otherLanguage: _other, ...rest } = draft, rows = draft.renderedAdvice || [], meds = draft.medicationInstructionsSnapshot || [];
+    return { ...rest, ...(want === "en" ? { language: "en" } : {}),
+      renderedAdvice: rows.map((a) => ({ ...a, text_zh: o.advice[a.ruleId] ?? a.text_zh })), todayCare: o.todayCare,
+      medicationInstructionsSnapshot: meds.map((r, i) => ({ ...r, name: o.medNames[i] || r.name })), clinicProfileSnapshot: o.clinic,
+      otherLanguage: { language: langOf(draft), advice: Object.fromEntries(rows.map((a) => [a.ruleId, a.text_zh])), todayCare: draft.todayCare, medNames: meds.map((r) => r.name), clinic: draft.clinicProfileSnapshot } };
+  }
+  /** 這位病人的摘要預設語言:衛教語言偏好寫英文,或上一份定稿是英文 → 英文;其餘中文。 */
+  function defaultLanguage(kase) {
+    const asked = String((kase && kase.handoutPreference && kase.handoutPreference.language) || "").trim();
+    if (asked) return /^en/i.test(asked) ? "en" : "zh";
+    const done = ((kase && kase.soapNotes) || []).flatMap((n) => n.avsSnapshots || []).filter((s) => s.finalizedAt).sort((a, b) => String(b.finalizedAt).localeCompare(String(a.finalizedAt)));
+    return langOf(done[0]);
+  }
+
   /* ---- Draft 生成(§4 Step 3-4)----------------------------------------- */
-  function buildDraftSnapshot({ kase, note, library, clinic, modalityVocabulary, outcomeMetricDefs, nameOfAgent, now, version, drugs }) {
+  function buildDraftSnapshot({ kase, note, library, clinic, modalityVocabulary, outcomeMetricDefs, nameOfAgent, nameOfAgentEn, language, now, version, drugs }) {
     const ctx = buildMatchContext(kase, note, { drugs });
     const nameByModality = new Map((modalityVocabulary || []).map((r) => [r.id, r.name_zh]));
     const candidates = matchAdvice(library, ctx, { includeUnconfirmed: true });
@@ -584,11 +635,12 @@
      * 是渲染層生出來的,病歷側同一筆顯示的卻是誠實的「—」。病人拿到的文件
      * 因此比病歷多說了一句話,而且看起來像醫師交代過。缺就缺,由 checkout
      * 提醒醫師回用藥帳補。 */
-    const medRows = ctx.activeMeds.map((e) => ({
+    const medRowsAll = ctx.activeMeds.map((e) => ({
+      nameEn: (typeof nameOfAgentEn === "function" && nameOfAgentEn(e.agentId)) || e.nameText || nameOfAgent(e.agentId) || "",
       name: nameOfAgent(e.agentId) || e.nameText || "",
       dose: e.doseText || "",
       freq: e.frequencyText || ""
-    })).filter((r) => r.name);   // 認不出名字的不印給病人(不印 internal id);checkout 會明說被丟了幾筆
+    })).filter((r) => r.name), medRows = medRowsAll.map(({ nameEn, ...r }) => r);   // 認不出名字的不印給病人(不印 internal id);checkout 會明說被丟了幾筆
     // 自我觀察題面:此 case 追蹤中的 metric 的病人語言 prompt(≤4,承 v1)。
     const tracked = new Set();
     for (const n of kase.soapNotes || []) for (const m of n.outcomeMetrics || []) tracked.add(m.metricId);
@@ -596,7 +648,8 @@
       .map((id) => (outcomeMetricDefs || []).find((r) => r.id === id))
       .map((def) => def && def.patient_prompt_zh ? def.patient_prompt_zh : null)
       .filter(Boolean).slice(0, 4);
-    return {
+    const enByModality = new Map((modalityVocabulary || []).map((r) => [r.id, r.name_en]));
+    const draft = {
       id: makeId(),
       visitId: note.id,
       version: version || 1,
@@ -646,8 +699,16 @@
         address: (clinic && clinic.address) || "",
         booking_note_zh: (clinic && clinic.booking_note_zh) || ""
       },
-      generatorVersion: GENERATOR_VERSION
+      generatorVersion: GENERATOR_VERSION,
+      otherLanguage: {
+        language: "en",
+        advice: Object.fromEntries(candidates.map((c) => [c.rule.id, c.rule.advice_en || c.rule.advice_zh || ""])),
+        todayCare: [...ctx.modalityIds].map((id) => enByModality.get(id) || nameByModality.get(id) || null).filter(Boolean),
+        medNames: medRowsAll.map((r) => r.nameEn),
+        clinic: clinicEn(clinic || {})
+      }
     };
+    return language === "en" ? setDraftLanguage(draft, "en") : draft;
   }
 
   /* ---- Snapshot 集合查詢/變更(全部回傳新值,絕不就地改)---------------- */
@@ -687,6 +748,7 @@
       renderedAdvice: kept.map((a) => ({ ruleId: a.ruleId || "", category: a.category || "lifestyle", text_zh: String(a.text_zh).trim() })),
       clinicianAddedAdvice: custom.map((a) => ({ category: a.category || "lifestyle", text_zh: String(a.text_zh).trim() }))
     };
+    delete finalized.otherLanguage;   // 沒印的那一種語言不留在歷史文件裡
     return list.map((s) => {
       if (s.id === draftId) return finalized;
       if (s.status === "finalized") return { ...s, status: "superseded" };
@@ -748,7 +810,7 @@ ul{margin:4px 0;padding-left:20px}
 }`;
 
   function renderPatientHtml(snapshot, opts) {
-    const clinic = snapshot.clinicProfileSnapshot || {};
+    const clinic = snapshot.clinicProfileSnapshot || {}, P = PRINT[langOf(snapshot)];
     const visitDate = (opts && opts.visitDate) || "";
     const advice = [...(snapshot.renderedAdvice || []).filter((a) => a.selected !== false), ...(snapshot.clinicianAddedAdvice || [])];
     const byCat = (...cats) => advice.filter((a) => cats.includes(a.category)).map((a) => a.text_zh).filter((t) => String(t || "").trim());
@@ -757,7 +819,7 @@ ul{margin:4px 0;padding-left:20px}
     const meds = snapshot.medicationInstructionsSnapshot || [];
     const medTable = meds.length
       // 沒記錄的劑量/頻率印「—」,不補任何指示語(見 buildDraftSnapshot 註解)
-      ? `<table><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${meds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.dose) || "—"}</td><td>${esc(r.freq) || "—"}</td></tr>`).join("")}${byCat("herb_caution").map((t) => `<tr><td colspan="3" class="note">${esc(t)}</td></tr>`).join("")}</table>`
+      ? `<table><tr>${P.cols.map((c) => `<th>${c}</th>`).join("")}</tr>${meds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.dose) || "—"}</td><td>${esc(r.freq) || "—"}</td></tr>`).join("")}${byCat("herb_caution").map((t) => `<tr><td colspan="3" class="note">${esc(t)}</td></tr>`).join("")}</table>`
       : printsHerbCautionAlone(snapshot) ? ul(byCat("herb_caution")) : "";
     /* 紅旗與自我觀察是兩件事,不能合成一份清單。
      * patientObservationPromptsSnapshot 來自 outcome_metrics 的 patient_prompt_zh
@@ -768,31 +830,27 @@ ul{margin:4px 0;padding-left:20px}
      * 「這個不用填入,因為那個有洩漏病人太多細節」)。追蹤提示題面只留在
      * 結帳畫面(app.js §6「自我觀察 What to watch」)給醫師參考,
      * 不再出現在病人帶走的文件裡——拿掉,不搬去別的段落。 */
-    const urgent = [
-      "症狀明顯加重、或出現新的劇烈疼痛",
-      "發燒、持續頭暈、異常出血或瘀腫擴大",
-      "服用調理品後噁心、皮疹或任何過敏反應"
-    ];
+    const urgent = P.urgentItems;
     // 頁首聯絡列:地址/電話有值才印(誠實顯示「(待填」佔位,不特判隱藏——
     // 診所自己決定何時填真實值)。舊 snapshot 沒有 address 鍵時視為空字串。
-    const headerContact = [clinic.address, clinic.phone].filter((v) => String(v || "").trim()).map(esc).join("　·　");
+    const headerContact = [clinic.address, clinic.phone].filter((v) => String(v || "").trim()).map(esc).join(P.dot);
     const bookingNote = String(clinic.booking_note_zh || "").trim();
-    return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>診後照護指示</title><style>${SHEET_CSS}</style></head><body><div class="sheet">
+    return `<!doctype html><html lang="${P.html}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${P.title}</title><style>${SHEET_CSS}</style></head><body><div class="sheet">
 <div class="clinic-header">
 <div class="clinic-name">${esc(clinic.clinic_name_zh)}</div>
 ${headerContact ? `<div class="clinic-contact">${headerContact}</div>` : ""}
 </div>
-<h1>診後照護指示</h1>
-<div class="date">日期:${esc(visitDate)}${Number(snapshot.version) > 1 ? `　<span class="version">(更正版 v${esc(snapshot.version)})</span>` : ""}</div>
-${sec("今天做了什麼", (snapshot.todayCare || []).length ? `<p>${snapshot.todayCare.map(esc).join("、")}。</p>` : "")}
-${sec("居家照護計畫", ul(byCat("aftercare", "lifestyle", "diet", "exercise")))}
-${sec("調理品怎麼吃", medTable)}
-${sec("特別注意", ul(byCat("special")))}
-${sec("什麼情況請盡快與我們聯絡或就醫", ul(urgent))}
-${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapshot.followUpSnapshot)}</p>` : "")}
-<div style="margin-top:18px;display:flex;justify-content:space-between;font-size:.9em;align-items:flex-end"><div>醫師:${esc(clinic.practitioner_zh)}＿＿＿＿＿＿</div><div style="text-align:right;color:#786c5c">預約電話:${esc(clinic.phone)}<br>${esc(clinic.website)}</div></div>
-<div class="footer">本文件為衛教與照護指示,非診斷證明,不適用於保險申報。如有疑問請聯絡診所。${bookingNote ? `<div class="booking-note">${esc(bookingNote)}</div>` : ""}</div>
+<h1>${P.title}</h1>
+<div class="date">${P.date}${esc(visitDate)}${Number(snapshot.version) > 1 ? `　<span class="version">${P.version(esc(snapshot.version))}</span>` : ""}</div>
+${sec(P.today, (snapshot.todayCare || []).length ? `<p>${snapshot.todayCare.map(esc).join(P.list)}${P.stop}</p>` : "")}
+${sec(P.home, ul(byCat("aftercare", "lifestyle", "diet", "exercise")))}
+${sec(P.meds, medTable)}
+${sec(P.special, ul(byCat("special")))}
+${sec(P.urgent, ul(urgent))}
+${sec(P.next, snapshot.followUpSnapshot ? `<p>${P.plan}${esc(snapshot.followUpSnapshot)}</p>` : "")}
+<div style="margin-top:18px;display:flex;justify-content:space-between;font-size:.9em;align-items:flex-end"><div>${P.practitioner}${esc(clinic.practitioner_zh)}＿＿＿＿＿＿</div><div style="text-align:right;color:#786c5c">${langOf(snapshot) === "en" && !clinic.phone ? "" : `${P.phone}${esc(clinic.phone)}`}<br>${esc(clinic.website)}</div></div>
+<div class="footer">${P.footer}${bookingNote ? `<div class="booking-note">${esc(bookingNote)}</div>` : ""}</div>
 </div></body></html>`;
   }
 
@@ -803,69 +861,65 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
    * (純文字沒有 HTML 注入面,不經瀏覽器解析)。checkPatientOutputSafety
    * 對純文字一樣有效 —— findBannedTokens 只是字串掃描,不依賴有沒有 tag。 */
   function renderPatientText(snapshot, opts) {
-    const clinic = snapshot.clinicProfileSnapshot || {};
+    const clinic = snapshot.clinicProfileSnapshot || {}, P = PRINT[langOf(snapshot)];
     const visitDate = (opts && opts.visitDate) || "";
     const advice = [...(snapshot.renderedAdvice || []).filter((a) => a.selected !== false), ...(snapshot.clinicianAddedAdvice || [])];
     const byCat = (...cats) => advice.filter((a) => cats.includes(a.category)).map((a) => a.text_zh).filter((t) => String(t || "").trim());
     const meds = snapshot.medicationInstructionsSnapshot || [];
     // 2026-08-25:同 renderPatientHtml 的理由,自我觀察追蹤提示不併入緊急
     // 就醫清單,見上面 renderPatientHtml 裡的完整說明。
-    const watch = [
-      "症狀明顯加重、或出現新的劇烈疼痛",
-      "發燒、持續頭暈、異常出血或瘀腫擴大",
-      "服用調理品後噁心、皮疹或任何過敏反應"
-    ];
-    const headerContact = [clinic.address, clinic.phone].filter((v) => String(v || "").trim()).join("　·　");
+    const watch = P.urgentItems;
+    const headerContact = [clinic.address, clinic.phone].filter((v) => String(v || "").trim()).join(P.dot);
     const bookingNote = String(clinic.booking_note_zh || "").trim();
 
     const lines = [];
     const push = (s) => lines.push(s === undefined ? "" : s);
     const section = (title, items) => {
       if (!items || !items.length) return;
-      push(`【${title}】`);
-      items.forEach((it) => push(`・${it}`));
+      push(P.head(title));
+      items.forEach((it) => push(`${P.bullet}${it}`));
       push();
     };
 
     if (String(clinic.clinic_name_zh || "").trim()) push(clinic.clinic_name_zh);
     if (headerContact) push(headerContact);
     push();
-    push("診後照護指示");
-    push(`日期:${visitDate}${Number(snapshot.version) > 1 ? `(更正版 v${snapshot.version})` : ""}`);
+    push(P.title);
+    push(`${P.date}${visitDate}${Number(snapshot.version) > 1 ? P.version(snapshot.version) : ""}`);
     push();
 
     if ((snapshot.todayCare || []).length) {
-      push("【今天做了什麼】");
-      push(`${snapshot.todayCare.join("、")}。`);
+      push(P.head(P.today));
+      push(`${snapshot.todayCare.join(P.list)}${P.stop}`);
       push();
     }
 
-    section("居家照護計畫", byCat("aftercare", "lifestyle", "diet", "exercise"));
+    section(P.home, byCat("aftercare", "lifestyle", "diet", "exercise"));
 
     if (meds.length) {
-      push("【調理品怎麼吃】");
+      push(P.head(P.meds));
       // 與 HTML 版同一個規則:沒記錄的劑量/頻率印「—」。
       // 少了這個 fallback,純文字版印出來是兩個全形空白,病人看到的是「名稱　　頻率」——
       // 分不出「沒交代劑量」與「這裡本來有字」。同一份 snapshot 的兩個出口不該說不同的話。
-      meds.forEach((r) => push(`・${r.name}　${r.dose || "—"}　${r.freq || "—"}`));
-      byCat("herb_caution").forEach((t) => push(`　※ ${t}`));
+      meds.forEach((r) => push(`${P.bullet}${[r.name, r.dose || "—", r.freq || "—"].join(P.gap)}`));
+      byCat("herb_caution").forEach((t) => push(`${P.note}${t}`));
       push();
-    } else if (printsHerbCautionAlone(snapshot)) section("調理品怎麼吃", byCat("herb_caution"));
+    } else if (printsHerbCautionAlone(snapshot)) section(P.meds, byCat("herb_caution"));
 
-    section("特別注意", byCat("special"));
-    section("什麼情況請盡快與我們聯絡或就醫", watch);
+    section(P.special, byCat("special"));
+    section(P.urgent, watch);
 
     if (String(snapshot.followUpSnapshot || "").trim()) {
-      push("【下次回診】");
-      push(`回診安排:${snapshot.followUpSnapshot}`);
+      push(P.head(P.next));
+      push(`${P.plan}${snapshot.followUpSnapshot}`);
       push();
     }
 
-    push(`醫師:${clinic.practitioner_zh || ""}`);
-    if (String(clinic.phone || "").trim()) push(`預約電話:${clinic.phone}`);
+    push(`${P.practitioner}${clinic.practitioner_zh || ""}`);
+    if (String(clinic.phone || "").trim()) push(`${P.phone}${clinic.phone}`);
     if (String(clinic.website || "").trim()) push(clinic.website);
     push();
-    push("本文件為衛教與照護指示,非診斷證明,不適用於保險申報。如有疑問請聯絡診所。");
+    push(P.footer);
     if (bookingNote) push(bookingNote);
 
     // 尾端不留多餘空行堆疊:trim 掉開頭/結尾的空字串,中段保留(段落間距)。
@@ -1057,6 +1111,10 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
     matchAdvice,
     buildMatchContext,
     buildDraftSnapshot,
+    languageOf: langOf,
+    englishMedName,
+    setDraftLanguage,
+    defaultLanguage,
     currentDraft,
     latestFinalized,
     upsertDraft,
