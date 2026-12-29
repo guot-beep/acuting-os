@@ -1304,7 +1304,8 @@ document.querySelector("#modeBilingualBtn")?.addEventListener("click", () => set
 document.querySelector("#modeEnglishBtn")?.addEventListener("click", () => setContentMode("english"));
 document.querySelector("#homeSearchBtn").addEventListener("click", runHomeSearch);
 homeSearch.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") runHomeSearch();
+  // 要擋預設動作:補充劑、檢查卡一打開焦點就在「返回」鈕上,同一下 Enter 會接著按掉它(2026-12-29 瀏覽器實測抓到)
+  if (event.key === "Enter") { event.preventDefault(); runHomeSearch(); }
   if (event.key === "Escape") clearGlobalResults();
 });
 

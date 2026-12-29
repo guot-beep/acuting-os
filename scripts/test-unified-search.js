@@ -256,6 +256,7 @@ for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
     if (/undefined|null|\[object/.test(html)) fail(r.id, "印出殘骸");
     if (r.typical_dose_range_en && html.includes(r.typical_dose_range_en)) fail(r.id, "印出未審核的劑量");
   }
+  if (!/event\.key === "Enter"\) \{ event\.preventDefault\(\); runHomeSearch\(\); \}/.test(appSrc)) fail("Enter", "沒擋預設動作,同一下 Enter 會把剛開的卡按掉");
   for (const [k, needle] of [["exam", "openExam"], ["supplement", "AcuTingSupplementCard"]]) if (!new RegExp(`kind === "${k}"\\) \\{[^}]*${needle}`).test(appSrc)) fail(k, "openSearchTarget 沒有接上這一類");
 }
 
