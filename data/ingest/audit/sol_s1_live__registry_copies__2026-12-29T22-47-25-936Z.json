@@ -1,0 +1,93 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s1_live",
+  "batch": "registry_copies",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "6e5ce453",
+  "applied_at": "2026-12-29T22:47:25.937Z",
+  "files": [
+    "data/pathology/red_flag_registry.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "path": "trigger_zh",
+      "before": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）需即時評估",
+      "before_absent": false,
+      "after": "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。"
+    },
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "path": "trigger_en",
+      "before": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea) — evaluate promptly",
+      "before_absent": false,
+      "after": "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain."
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "path": "trigger_zh",
+      "before": "大量出血合併貧血症狀需即時處理",
+      "before_absent": false,
+      "after": "大量子宮出血合併貧血症狀須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。"
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "path": "trigger_en",
+      "before": "Heavy bleeding with anemia symptoms — treat promptly",
+      "before_absent": false,
+      "after": "Heavy uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain."
+    },
+    {
+      "item_id": "sol_s1_live.rf.menopause_syndrome.legacy04.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.menopause_syndrome.legacy04",
+      "path": "trigger_zh",
+      "before": "新發胸痛、嚴重頭痛或神經症狀不可歸因於更年期，需即時評估",
+      "before_absent": false,
+      "after": "新發不明原因胸痛、突發劇烈頭痛或中風徵象不得歸因於更年期，立即撥打 911；其他新發嚴重頭痛亦須立即急診評估。"
+    },
+    {
+      "item_id": "sol_s1_live.rf.menopause_syndrome.legacy04.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.menopause_syndrome.legacy04",
+      "path": "trigger_en",
+      "before": "New chest pain, severe headache, or neurologic symptoms must not be attributed to menopause — evaluate promptly",
+      "before_absent": false,
+      "after": "New unexplained chest pain, sudden severe headache, or signs of stroke must not be attributed to menopause. Call 911 immediately. Other new severe headaches also require immediate emergency department evaluation."
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.breech_presentation.legacy03",
+      "path": "trigger_zh",
+      "before": "胎動明顯減少需即時評估",
+      "before_absent": false,
+      "after": "胎動較平常明顯減少、停止或出現異常變化時，立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。"
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.breech_presentation.legacy03",
+      "path": "trigger_en",
+      "before": "Marked decrease in fetal movement — evaluate promptly",
+      "before_absent": false,
+      "after": "If fetal movements decrease noticeably, stop, or change abnormally, contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day."
+    }
+  ]
+}

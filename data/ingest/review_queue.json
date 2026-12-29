@@ -2423,8 +2423,8 @@
       "blockers": [
         "Ting 還沒核准",
         "tdis_copies 8 條引擎會擋:線上原本的來源字串含內部檔名,渲染端要認它,不能改",
-        "入庫同一個 commit 要套 landing_validators.diff,否則兩支凍結檢查會紅",
-        "cond.breech_presentation 跟主線的 sol_s1_live_20261229 同一格,後入庫的要換 expect",
+        "入庫同一個 commit 要把 24 條併進 approved-red-flag-rewords.js,否則兩支凍結檢查會紅",
+        "cond.breech_presentation 已對齊 main 7266d96d,S1 的胎動句保留",
         "SOL 標示已核對的網址,Claude 沒有逐頁打開;provenance_status 不變"
       ],
       "integration_commits": [],

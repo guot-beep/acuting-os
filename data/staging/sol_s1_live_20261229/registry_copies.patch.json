@@ -1,0 +1,177 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s1_live",
+  "batch": "registry_copies",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "6e5ce453",
+  "scope": "四張病症卡紅旗在登記檔的同句副本",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.trigger_zh",
+      "op": "correct",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "field": "trigger_zh",
+      "expect": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）需即時評估",
+      "expect_basis": "main@6e5ce453",
+      "value": "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "reason": "與已核准的 cond.uterine_fibroids.red_flags_zh[0] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.trigger_en",
+      "op": "correct",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "field": "trigger_en",
+      "expect": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea) — evaluate promptly",
+      "expect_basis": "main@6e5ce453",
+      "value": "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+      "reason": "與已核准的 cond.uterine_fibroids.red_flags_en[0] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.trigger_zh",
+      "op": "correct",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "field": "trigger_zh",
+      "expect": "大量出血合併貧血症狀需即時處理",
+      "expect_basis": "main@6e5ce453",
+      "value": "大量子宮出血合併貧血症狀須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "reason": "與已核准的 cond.irregular_menstruation.red_flags_zh[1] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.trigger_en",
+      "op": "correct",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "field": "trigger_en",
+      "expect": "Heavy bleeding with anemia symptoms — treat promptly",
+      "expect_basis": "main@6e5ce453",
+      "value": "Heavy uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+      "reason": "與已核准的 cond.irregular_menstruation.red_flags_en[1] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.menopause_syndrome.legacy04.trigger_zh",
+      "op": "correct",
+      "record_id": "rf.menopause_syndrome.legacy04",
+      "field": "trigger_zh",
+      "expect": "新發胸痛、嚴重頭痛或神經症狀不可歸因於更年期，需即時評估",
+      "expect_basis": "main@6e5ce453",
+      "value": "新發不明原因胸痛、突發劇烈頭痛或中風徵象不得歸因於更年期，立即撥打 911；其他新發嚴重頭痛亦須立即急診評估。",
+      "reason": "與已核准的 cond.menopause_syndrome.red_flags_zh[3] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "cdc.gov（SOL S1 裁定引用）",
+          "url": "https://www.cdc.gov/stroke/about/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://www.medlineplus.gov/ency/patientinstructions/000424.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.menopause_syndrome.legacy04.trigger_en",
+      "op": "correct",
+      "record_id": "rf.menopause_syndrome.legacy04",
+      "field": "trigger_en",
+      "expect": "New chest pain, severe headache, or neurologic symptoms must not be attributed to menopause — evaluate promptly",
+      "expect_basis": "main@6e5ce453",
+      "value": "New unexplained chest pain, sudden severe headache, or signs of stroke must not be attributed to menopause. Call 911 immediately. Other new severe headaches also require immediate emergency department evaluation.",
+      "reason": "與已核准的 cond.menopause_syndrome.red_flags_en[3] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "cdc.gov（SOL S1 裁定引用）",
+          "url": "https://www.cdc.gov/stroke/about/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://www.medlineplus.gov/ency/patientinstructions/000424.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.trigger_zh",
+      "op": "correct",
+      "record_id": "rf.breech_presentation.legacy03",
+      "field": "trigger_zh",
+      "expect": "胎動明顯減少需即時評估",
+      "expect_basis": "main@6e5ce453",
+      "value": "胎動較平常明顯減少、停止或出現異常變化時，立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
+      "reason": "與已核准的 cond.breech_presentation.red_flags_zh[2] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.trigger_en",
+      "op": "correct",
+      "record_id": "rf.breech_presentation.legacy03",
+      "field": "trigger_en",
+      "expect": "Marked decrease in fetal movement — evaluate promptly",
+      "expect_basis": "main@6e5ce453",
+      "value": "If fetal movements decrease noticeably, stop, or change abnormally, contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
+      "reason": "與已核准的 cond.breech_presentation.red_flags_en[2] 同一句;登記檔與卡片必須一致(CW-RF5)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

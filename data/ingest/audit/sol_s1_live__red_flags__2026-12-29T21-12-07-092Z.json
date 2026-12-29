@@ -1,0 +1,1953 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s1_live",
+  "batch": "red_flags",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "6e5ce453",
+  "applied_at": "2026-12-29T21:12:07.094Z",
+  "files": [
+    "data/symptoms/symptoms.json",
+    "data/pathology/condition_canon_shortlist.json",
+    "data/exams/clinical_exams.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s1_live.sym.wheezing.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.wheezing",
+      "path": "red_flags_zh",
+      "before": [
+        "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
+        "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
+        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 立即撥打 911",
+        "使用胸／頸部輔助肌呼吸（凹陷）",
+        "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
+        "反覆發作而無明確誘因"
+      ],
+      "before_absent": false,
+      "after": [
+        "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
+        "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
+        "靜息時出現吸氣性喉鳴（stridor）、呼吸症狀迅速惡化，或合併流涎、無法正常說話或吞嚥，立即撥打 911。",
+        "使用胸／頸部輔助肌呼吸（凹陷）",
+        "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
+        "反覆發作而無明確誘因"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.wheezing.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.wheezing",
+      "path": "red_flags_en",
+      "before": [
+        "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
+        "Accompanying significant breathlessness, blue lips/skin, or confusion",
+        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → call 911 immediately",
+        "Use of chest/neck accessory muscles to breathe (retractions)",
+        "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
+        "Recurrent wheeze without a clear explanation"
+      ],
+      "before_absent": false,
+      "after": [
+        "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
+        "Accompanying significant breathlessness, blue lips/skin, or confusion",
+        "Stridor at rest, rapidly worsening respiratory symptoms, drooling, or inability to speak or swallow normally requires an immediate call to 911.",
+        "Use of chest/neck accessory muscles to breathe (retractions)",
+        "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
+        "Recurrent wheeze without a clear explanation"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.cold_sweating.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.cold_sweating",
+      "path": "red_flags_zh",
+      "before": [
+        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即撥打 911",
+        "冷汗合併頭暈或意識喪失（暈厥）",
+        "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
+        "冷汗合併呼吸困難",
+        "冷汗合併癲癇發作",
+        "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
+      ],
+      "before_absent": false,
+      "after": [
+        "冷汗合併胸痛、胸悶或心悸，須警覺心肌梗塞、嚴重心律不整等心臟急症，立即撥打 911。",
+        "冷汗合併頭暈或意識喪失（暈厥）",
+        "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
+        "冷汗合併呼吸困難",
+        "冷汗合併癲癇發作",
+        "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.cold_sweating.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.cold_sweating",
+      "path": "red_flags_en",
+      "before": [
+        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call 911 immediately",
+        "Cold sweat with dizziness or loss of consciousness (fainting)",
+        "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
+        "Cold sweat with difficulty breathing",
+        "Cold sweat with seizures",
+        "Cold sweat with pale/blotchy cold limbs, rapid breathing, chills, or confusion → rule out sepsis"
+      ],
+      "before_absent": false,
+      "after": [
+        "Cold sweating accompanied by chest pain, chest pressure, or palpitations may indicate a cardiac emergency, including a heart attack or serious arrhythmia. Call 911 immediately.",
+        "Cold sweat with dizziness or loss of consciousness (fainting)",
+        "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
+        "Cold sweat with difficulty breathing",
+        "Cold sweat with seizures",
+        "Cold sweat with pale/blotchy cold limbs, rapid breathing, chills, or confusion → rule out sepsis"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.urticaria.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.urticaria",
+      "path": "red_flags_en",
+      "before": [
+        "Swelling of lips, tongue or throat with voice change, difficulty swallowing or breathing → angioedema involving the upper airway; call 911 immediately",
+        "Accompanied by dizziness, altered consciousness, falling blood pressure, wheeze or generalized flushing → possible anaphylaxis; call 911 immediately and use epinephrine according to the patient's existing emergency plan and the rescuer's legal qualifications",
+        "A single wheal persisting beyond 24 hours, painful or burning rather than simply itchy, and leaving bruising or pigmentation as it fades → suspect urticarial vasculitis; needs skin biopsy and referral",
+        "Chronic urticaria (6 weeks or longer) with fever, joint pain, unexplained weight loss or other systemic symptoms → rule out autoimmune disease (e.g. lupus) or an underlying infection",
+        "Known history of reaction to insect stings, drugs (e.g. antibiotics, NSAIDs) or foods, with rapid-onset reaction after re-exposure → high anaphylaxis risk; an epinephrine auto-injector should be available"
+      ],
+      "before_absent": false,
+      "after": [
+        "Hives accompanied by sudden swelling of the lips, tongue, or throat, voice changes, difficulty swallowing, or difficulty breathing may indicate angioedema or anaphylaxis. Call 911 immediately.",
+        "Hives with difficulty breathing, wheezing, significant dizziness, altered consciousness, or falling blood pressure may indicate anaphylaxis. Administer epinephrine immediately according to the existing emergency plan and authorized scope of practice, and call 911 without delaying epinephrine.",
+        "A single wheal persisting beyond 24 hours, painful or burning rather than simply itchy, and leaving bruising or pigmentation as it fades → suspect urticarial vasculitis; needs skin biopsy and referral",
+        "Chronic urticaria (6 weeks or longer) with fever, joint pain, unexplained weight loss or other systemic symptoms → rule out autoimmune disease (e.g. lupus) or an underlying infection",
+        "Known history of reaction to insect stings, drugs (e.g. antibiotics, NSAIDs) or foods, with rapid-onset reaction after re-exposure → high anaphylaxis risk; an epinephrine auto-injector should be available"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.urticaria.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.urticaria",
+      "path": "red_flags_zh",
+      "before": [
+        "合併嘴唇、舌頭、咽喉腫脹,聲音改變、吞嚥或呼吸困難 → 血管性水腫侵犯上呼吸道,立即撥打 911",
+        "合併頭暈、意識改變、血壓下降、喘鳴或全身皮膚潮紅 → 疑似過敏性休克,立即撥打 911，並依患者既有急救計畫及施救者合法資格使用腎上腺素",
+        "單一風團持續超過24小時不退、伴疼痛灼熱而非單純癢感,消退後留下瘀斑或色素沉著 → 疑似蕁麻疹性血管炎,需皮膚切片與轉診",
+        "慢性蕁麻疹(病程6週以上)合併發燒、關節痛、不明原因體重減輕等全身症狀 → 需排除自體免疫疾病(如紅斑性狼瘡)或潛在感染",
+        "已知對蜂螫、藥物(如抗生素、非類固醇消炎藥)或食物過敏,再次暴露後快速發作 → 過敏性休克高風險,須備妥腎上腺素自動注射器"
+      ],
+      "before_absent": false,
+      "after": [
+        "蕁麻疹合併突然出現的嘴唇、舌頭或咽喉腫脹，或聲音改變、吞嚥困難或呼吸困難，須警覺血管性水腫或全身性嚴重過敏反應，立即撥打 911。",
+        "蕁麻疹合併呼吸困難、喘鳴、明顯頭暈、意識改變或血壓下降，疑似全身性嚴重過敏反應（anaphylaxis）；立即依既有急救計畫及施救資格使用腎上腺素，並立即撥打 911，不得延遲腎上腺素急救。",
+        "單一風團持續超過24小時不退、伴疼痛灼熱而非單純癢感,消退後留下瘀斑或色素沉著 → 疑似蕁麻疹性血管炎,需皮膚切片與轉診",
+        "慢性蕁麻疹(病程6週以上)合併發燒、關節痛、不明原因體重減輕等全身症狀 → 需排除自體免疫疾病(如紅斑性狼瘡)或潛在感染",
+        "已知對蜂螫、藥物(如抗生素、非類固醇消炎藥)或食物過敏,再次暴露後快速發作 → 過敏性休克高風險,須備妥腎上腺素自動注射器"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.chills.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.chills",
+      "path": "red_flags_zh",
+      "before": [
+        "惡寒寒戰合併高燒、意識混亂、頸部僵硬 → 疑似腦膜炎等中樞神經感染或敗血症；有意識改變立即撥打 911，發燒伴頸部僵硬須立即急診",
+        "惡寒寒戰合併呼吸困難、腹痛或小便灼熱頻急 → 需緊急評估肺炎、腹內感染或泌尿道感染引發之敗血症",
+        "惡寒寒戰劇烈、反覆發作，兼四肢冰冷、意識改變 → 需評估菌血症/敗血症，可能危及生命"
+      ],
+      "before_absent": false,
+      "after": [
+        "寒戰或發燒合併新發意識混亂或意識下降，須立即撥打 911；發燒合併頸部僵硬或劇烈頭痛，疑似腦膜炎，須立即急診。",
+        "惡寒寒戰合併呼吸困難、腹痛或小便灼熱頻急 → 需緊急評估肺炎、腹內感染或泌尿道感染引發之敗血症",
+        "惡寒寒戰劇烈、反覆發作，兼四肢冰冷、意識改變 → 需評估菌血症/敗血症，可能危及生命"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.chills.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.chills",
+      "path": "red_flags_en",
+      "before": [
+        "Chills or rigors with high fever, confusion, or neck stiffness → possible meningitis or other central nervous system infection, or sepsis; for altered consciousness call 911 immediately, and fever with neck stiffness needs immediate emergency department care",
+        "Chills with rigors plus dyspnea, abdominal pain, or urinary burning/frequency → urgent evaluation for pneumonia, intra-abdominal infection, or urinary sepsis",
+        "Severe, recurrent rigors with cold extremities and altered mental status → evaluate for bacteremia/sepsis, potentially life-threatening"
+      ],
+      "before_absent": false,
+      "after": [
+        "Chills or fever accompanied by new confusion or reduced consciousness requires an immediate call to 911. Fever with neck stiffness or severe headache may indicate meningitis and requires immediate emergency department evaluation.",
+        "Chills with rigors plus dyspnea, abdominal pain, or urinary burning/frequency → urgent evaluation for pneumonia, intra-abdominal infection, or urinary sepsis",
+        "Severe, recurrent rigors with cold extremities and altered mental status → evaluate for bacteremia/sepsis, potentially life-threatening"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.fever.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.fever",
+      "path": "red_flags_zh",
+      "before": [
+        "發熱合併頸項僵硬、畏光、劇烈頭痛 → 排除腦膜炎／腦炎（急症）",
+        "發熱合併意識改變、譫妄或抽搐 → 立即送急診",
+        "發熱合併皮膚瘀點、瘀斑或紫斑 → 排除腦膜炎雙球菌敗血症（急症）",
+        "免疫低下、化療後、脾臟切除或長期類固醇使用者發熱 → 一律視為急症",
+        "發熱合併血壓下降、心跳過速、呼吸急促、尿量減少 → 疑敗血症，立即撥打 911",
+        "發熱持續逾三週原因不明，或反覆發熱伴體重減輕、盜汗 → 排除結核、淋巴瘤、感染性心內膜炎",
+        "三個月以下嬰兒發熱 → 不做針灸處置，立即轉診"
+      ],
+      "before_absent": false,
+      "after": [
+        "發熱合併頸項僵硬、畏光、劇烈頭痛 → 排除腦膜炎／腦炎（急症）",
+        "發熱合併意識改變、譫妄或抽搐 → 立即送急診",
+        "發熱合併皮膚瘀點、瘀斑或紫斑 → 排除腦膜炎雙球菌敗血症（急症）",
+        "免疫低下、化療後、脾臟切除或長期類固醇使用者發熱 → 一律視為急症",
+        "發燒合併血壓下降、意識改變、明顯呼吸急促，或其他疑似敗血症的急重症徵象，立即撥打 911；持續心跳過速或尿量明顯減少亦須立即醫療評估。",
+        "發熱持續逾三週原因不明，或反覆發熱伴體重減輕、盜汗 → 排除結核、淋巴瘤、感染性心內膜炎",
+        "三個月以下嬰兒發熱 → 不做針灸處置，立即轉診"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.fever.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.fever",
+      "path": "red_flags_en",
+      "before": [
+        "Fever with neck stiffness, photophobia and severe headache → rule out meningitis/encephalitis (emergency)",
+        "Fever with altered consciousness, delirium or seizure → send to emergency immediately",
+        "Fever with petechiae, purpura or ecchymoses → rule out meningococcal sepsis (emergency)",
+        "Fever in anyone immunosuppressed, post-chemotherapy, asplenic or on long-term steroids → treat as an emergency without exception",
+        "Fever with falling blood pressure, tachycardia, tachypnoea or reduced urine output → suspected sepsis, call 911 immediately",
+        "Unexplained fever lasting more than three weeks, or recurrent fever with weight loss and night sweats → rule out tuberculosis, lymphoma, infective endocarditis",
+        "Fever in an infant under three months → no acupuncture treatment, refer immediately"
+      ],
+      "before_absent": false,
+      "after": [
+        "Fever with neck stiffness, photophobia and severe headache → rule out meningitis/encephalitis (emergency)",
+        "Fever with altered consciousness, delirium or seizure → send to emergency immediately",
+        "Fever with petechiae, purpura or ecchymoses → rule out meningococcal sepsis (emergency)",
+        "Fever in anyone immunosuppressed, post-chemotherapy, asplenic or on long-term steroids → treat as an emergency without exception",
+        "Fever with falling blood pressure, altered consciousness, marked rapid breathing, or other signs of critical illness suggesting sepsis requires an immediate call to 911. Persistent tachycardia or markedly reduced urine output also requires immediate medical evaluation.",
+        "Unexplained fever lasting more than three weeks, or recurrent fever with weight loss and night sweats → rule out tuberculosis, lymphoma, infective endocarditis",
+        "Fever in an infant under three months → no acupuncture treatment, refer immediately"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.chest_pain.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.chest_pain",
+      "path": "red_flags_zh",
+      "before": [
+        "新發、不明原因的胸痛或胸口壓迫感 → 立即就醫，需優先排除心肌梗塞",
+        "已知心絞痛病患，胸痛在休息 5 分鐘後仍未緩解，或使用硝酸甘油後未緩解 → 立即撥打 911",
+        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 疑主動脈剝離，立即撥打 911",
+        "胸痛合併呼吸急促、單側下肢腫脹或近期長途久坐/久站史 → 疑肺栓塞，立即撥打 911",
+        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即撥打 911，不可延遲"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發、不明原因的胸痛或胸口壓迫感 → 立即就醫，需優先排除心肌梗塞",
+        "已知心絞痛患者出現新的、較平時嚴重、靜息時發作或持續未緩解的胸痛，立即撥打 911；不得為等待硝酸甘油藥效而延誤求救。",
+        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 疑主動脈剝離，立即撥打 911",
+        "新發胸痛合併呼吸困難或單側下肢腫脹，尤其近期曾長途旅行、長時間不動、臥床或接受手術，須警覺肺栓塞，立即撥打 911。",
+        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即撥打 911，不可延遲"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.chest_pain.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.chest_pain",
+      "path": "red_flags_en",
+      "before": [
+        "New, unexplained chest pain or chest pressure → seek care immediately; myocardial infarction must be ruled out first",
+        "In a known angina patient, chest pain not relieved after 5 minutes of rest or after nitroglycerin → call 911 immediately",
+        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → possible aortic dissection, call 911 immediately",
+        "Chest pain with acute shortness of breath, unilateral leg swelling, or recent prolonged sitting/standing → possible pulmonary embolism, call 911 immediately",
+        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → call 911 immediately, do not delay"
+      ],
+      "before_absent": false,
+      "after": [
+        "New, unexplained chest pain or chest pressure → seek care immediately; myocardial infarction must be ruled out first",
+        "Patients with known angina who develop new, worsening, resting, or persistent chest pain should call 911 immediately. Do not delay emergency assistance while waiting for nitroglycerin to take effect.",
+        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → possible aortic dissection, call 911 immediately",
+        "New chest pain with shortness of breath or unilateral leg swelling, particularly after prolonged travel, immobility, bed rest, or surgery, may indicate pulmonary embolism. Call 911 immediately.",
+        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → call 911 immediately, do not delay"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.syncope.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.syncope",
+      "path": "red_flags_zh",
+      "before": [
+        "暈厥發生於運動中或運動後 → 立即撥打 911，以排除致命性心律不整或結構性心臟病",
+        "暈厥合併胸痛、心悸、氣促 → 疑心因性暈厥，立即撥打 911",
+        "暈厥毫無預兆突然倒下（尤其合併外傷）或反覆發作 → 需醫療評估",
+        "暈厥合併家族年輕猝死病史 → 需心臟科評估",
+        "暈厥合併抽搐、舌咬傷、大小便失禁或發作後意識混亂延長 → 需神經科評估排除癲癇"
+      ],
+      "before_absent": false,
+      "after": [
+        "運動中或運動結束後立即發生暈厥，須警覺嚴重心律不整或結構性心臟疾病，立即撥打 911。",
+        "暈厥合併胸痛、心悸或呼吸困難，疑似心因性暈厥或其他心肺急症，立即撥打 911。",
+        "暈厥毫無預兆突然倒下（尤其合併外傷）或反覆發作 → 需醫療評估",
+        "暈厥合併家族年輕猝死病史 → 需心臟科評估",
+        "暈厥合併抽搐、舌咬傷、大小便失禁或發作後意識混亂延長 → 需神經科評估排除癲癇"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.syncope.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.syncope",
+      "path": "red_flags_en",
+      "before": [
+        "Syncope occurring during or immediately after exercise → call 911 immediately to rule out life-threatening arrhythmia or structural heart disease",
+        "Syncope with chest pain, palpitations, breathlessness → possible cardiac syncope, call 911 immediately",
+        "Syncope with no warning at all (especially with injury from the fall) or recurrent episodes → medical evaluation needed",
+        "Syncope with a family history of sudden death at a young age → cardiology evaluation",
+        "Syncope with convulsions, tongue biting, incontinence, or prolonged post-episode confusion → neurology evaluation to rule out seizure"
+      ],
+      "before_absent": false,
+      "after": [
+        "Syncope during or immediately after exercise requires an immediate call to 911 because serious arrhythmias or structural cardiac disease must be considered.",
+        "Syncope accompanied by chest pain, palpitations, or difficulty breathing may indicate cardiac syncope or another cardiopulmonary emergency. Call 911 immediately.",
+        "Syncope with no warning at all (especially with injury from the fall) or recurrent episodes → medical evaluation needed",
+        "Syncope with a family history of sudden death at a young age → cardiology evaluation",
+        "Syncope with convulsions, tongue biting, incontinence, or prolonged post-episode confusion → neurology evaluation to rule out seizure"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hemoptysis.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hemoptysis",
+      "path": "red_flags_zh",
+      "before": [
+        "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
+        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，立即撥打 911",
+        "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
+        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 疑肺栓塞，立即撥打 911"
+      ],
+      "before_absent": false,
+      "after": [
+        "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
+        "咳血量大、持續出血不止，或伴呼吸困難，屬呼吸道急症，立即撥打 911。",
+        "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
+        "咳血合併胸痛、急性呼吸困難、明顯心跳過速或單側下肢腫脹，須警覺肺栓塞，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hemoptysis.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hemoptysis",
+      "path": "red_flags_en",
+      "before": [
+        "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
+        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency, call 911 immediately",
+        "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
+        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → possible pulmonary embolism, call 911 immediately"
+      ],
+      "before_absent": false,
+      "after": [
+        "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
+        "Large-volume or ongoing uncontrolled hemoptysis, or hemoptysis with difficulty breathing, is a respiratory emergency. Call 911 immediately.",
+        "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
+        "Hemoptysis accompanied by chest pain, acute dyspnea, marked tachycardia, or unilateral leg swelling may indicate pulmonary embolism. Call 911 immediately."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.throat_itching.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.throat_itching",
+      "path": "red_flags_zh",
+      "before": [
+        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴 → 需視為過敏性休克前兆，立即撥打 911",
+        "合併新發發熱、明顯腫脹或皮疹",
+        "曾有嚴重（過敏性休克）過敏反應病史者，本次咽癢須提高警覺",
+        "持續超過一週未緩解或逐漸加重，儘管已嘗試居家緩解措施"
+      ],
+      "before_absent": false,
+      "after": [
+        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴，須視為疑似全身性嚴重過敏反應，立即撥打 911，並依既有急救計畫及施救資格立即使用腎上腺素。",
+        "合併新發發熱、明顯腫脹或皮疹",
+        "曾有嚴重（過敏性休克）過敏反應病史者，本次咽癢須提高警覺",
+        "持續超過一週未緩解或逐漸加重，儘管已嘗試居家緩解措施"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.throat_itching.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.throat_itching",
+      "path": "red_flags_en",
+      "before": [
+        "Itching progresses to throat tightness, difficulty swallowing, or wheezing → treat as possible anaphylaxis and call 911 immediately",
+        "New fever, significant swelling, or a rash accompanies the itch",
+        "History of a serious (anaphylactic) allergic reaction — treat a new throat itch with heightened caution",
+        "Persists beyond one week or worsens despite self-care"
+      ],
+      "before_absent": false,
+      "after": [
+        "Throat itching progressing to throat tightness, difficulty swallowing, or wheezing may indicate anaphylaxis. Call 911 immediately and administer epinephrine without delay according to the existing emergency plan and authorized scope of practice.",
+        "New fever, significant swelling, or a rash accompanies the itch",
+        "History of a serious (anaphylactic) allergic reaction — treat a new throat itch with heightened caution",
+        "Persists beyond one week or worsens despite self-care"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.altered_consciousness.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.altered_consciousness",
+      "path": "red_flags_zh",
+      "before": [
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即撥打 911（排除中風）",
+        "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
+        "意識改變合併抽搐、胸痛或呼吸困難",
+        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 立即撥打 911，需緊急呼吸道處置",
+        "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
+        "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
+      ],
+      "before_absent": false,
+      "after": [
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即撥打 911（排除中風）",
+        "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
+        "意識改變合併抽搐、胸痛或呼吸困難",
+        "無法喚醒、無法維持呼吸道通暢或呼吸異常，立即撥打 911，並遵從急救調度人員指示。",
+        "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
+        "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.altered_consciousness.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.altered_consciousness",
+      "path": "red_flags_en",
+      "before": [
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → call 911 immediately (rule out stroke)",
+        "Altered mental status with high fever and stiff neck (rule out meningitis)",
+        "Altered mental status with seizures, chest pain, or trouble breathing",
+        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → call 911 immediately; emergency airway management needed",
+        "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
+        "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
+      ],
+      "before_absent": false,
+      "after": [
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → call 911 immediately (rule out stroke)",
+        "Altered mental status with high fever and stiff neck (rule out meningitis)",
+        "Altered mental status with seizures, chest pain, or trouble breathing",
+        "Inability to awaken the patient, maintain an open airway, or breathe normally requires an immediate call to 911. Follow emergency dispatcher instructions.",
+        "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
+        "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.excessive_sweating.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.excessive_sweating",
+      "path": "red_flags_zh",
+      "before": [
+        "大量出汗合併胸悶、胸痛、冒冷汗、噁心或呼吸困難 → 立即排除急性冠心症候群(心肌梗塞)",
+        "夜間盜汗合併不明原因體重下降、持續發燒、淋巴結腫大 → 排除肺結核、淋巴瘤等慢性感染或惡性腫瘤",
+        "大量出汗合併心悸、手抖、心跳過速、體重減輕、怕熱 → 排除甲狀腺機能亢進",
+        "大量出汗合併飢餓感、心悸、手抖、意識混亂或頭暈，尤其糖尿病患者使用降血糖藥物時 → 立即測血糖，排除低血糖症",
+        "大量出汗合併發燒、心跳過速、意識改變、血壓下降或皮膚濕冷蒼白 → 排除敗血症或休克，立即撥打 911",
+        "突發單側身體多汗或無汗(不對稱) → 提示自主神經病變、Horner氏症候群或中樞神經病灶，需神經科評估",
+        "近期新增藥物(如抗憂鬱藥、退燒藥、荷爾蒙製劑或部分降血糖藥)後出現明顯多汗 → 考慮藥物性多汗，評估是否需調整用藥"
+      ],
+      "before_absent": false,
+      "after": [
+        "大量出汗合併胸悶、胸痛、冒冷汗、噁心或呼吸困難 → 立即排除急性冠心症候群(心肌梗塞)",
+        "夜間盜汗合併不明原因體重下降、持續發燒、淋巴結腫大 → 排除肺結核、淋巴瘤等慢性感染或惡性腫瘤",
+        "大量出汗合併心悸、手抖、心跳過速、體重減輕、怕熱 → 排除甲狀腺機能亢進",
+        "大量出汗合併飢餓感、心悸、手抖、意識混亂或頭暈，尤其糖尿病患者使用降血糖藥物時 → 立即測血糖，排除低血糖症",
+        "大量出汗合併意識改變、血壓下降、濕冷蒼白或呼吸困難，須警覺休克或其他急重症，立即撥打 911；伴發燒及持續心跳過速者須立即醫療評估。",
+        "突發單側身體多汗或無汗(不對稱) → 提示自主神經病變、Horner氏症候群或中樞神經病灶，需神經科評估",
+        "近期新增藥物(如抗憂鬱藥、退燒藥、荷爾蒙製劑或部分降血糖藥)後出現明顯多汗 → 考慮藥物性多汗，評估是否需調整用藥"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.excessive_sweating.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.excessive_sweating",
+      "path": "red_flags_en",
+      "before": [
+        "Profuse sweating with chest tightness, chest pain, cold sweat, nausea or shortness of breath → rule out acute coronary syndrome (myocardial infarction) immediately",
+        "Night sweats with unexplained weight loss, persistent fever, or swollen lymph nodes → rule out tuberculosis, lymphoma or other chronic infection or malignancy",
+        "Profuse sweating with palpitations, hand tremor, tachycardia, weight loss, heat intolerance → rule out hyperthyroidism",
+        "Profuse sweating with hunger, palpitations, tremor, confusion or dizziness, especially in a diabetic patient on glucose-lowering medication → check blood glucose immediately, rule out hypoglycemia",
+        "Profuse sweating with fever, tachycardia, altered consciousness, low blood pressure or cold clammy pale skin → rule out sepsis or shock, call 911 immediately",
+        "Sudden-onset asymmetric sweating or absent sweating on one side of the body → suggests autonomic neuropathy, Horner syndrome or a central nervous system lesion, needs neurological evaluation",
+        "Marked new-onset excessive sweating after starting a new medication (e.g. antidepressants, antipyretics, hormonal agents, some glucose-lowering drugs) → consider drug-induced sweating, assess whether the medication needs adjusting"
+      ],
+      "before_absent": false,
+      "after": [
+        "Profuse sweating with chest tightness, chest pain, cold sweat, nausea or shortness of breath → rule out acute coronary syndrome (myocardial infarction) immediately",
+        "Night sweats with unexplained weight loss, persistent fever, or swollen lymph nodes → rule out tuberculosis, lymphoma or other chronic infection or malignancy",
+        "Profuse sweating with palpitations, hand tremor, tachycardia, weight loss, heat intolerance → rule out hyperthyroidism",
+        "Profuse sweating with hunger, palpitations, tremor, confusion or dizziness, especially in a diabetic patient on glucose-lowering medication → check blood glucose immediately, rule out hypoglycemia",
+        "Profuse sweating with altered consciousness, low blood pressure, cold clammy pale skin, or difficulty breathing may indicate shock or another critical illness. Call 911 immediately. Associated fever and persistent tachycardia require immediate medical evaluation.",
+        "Sudden-onset asymmetric sweating or absent sweating on one side of the body → suggests autonomic neuropathy, Horner syndrome or a central nervous system lesion, needs neurological evaluation",
+        "Marked new-onset excessive sweating after starting a new medication (e.g. antidepressants, antipyretics, hormonal agents, some glucose-lowering drugs) → consider drug-induced sweating, assess whether the medication needs adjusting"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.unsteady_gait.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.unsteady_gait",
+      "path": "red_flags_zh",
+      "before": [
+        "突然出現步態不穩、平衡或協調喪失，尤其合併臉部下垂、單側手臂無力、言語不清或視覺改變 → 依 BE-FAST 原則視為中風，立即撥打 911",
+        "步態不穩合併眩暈、噁心嘔吐、複視或嚴重頭痛，且為突然發作 → 小腦掌管平衡與協調，此組合提示小腦或後循環中風，立即撥打 911",
+        "老年人新發或惡化的步態不穩，或有跌倒史／跌倒風險徵象 → 建議依跌倒風險準則(如 NICE NG249)進行多面向跌倒風險評估",
+        "步態不穩合併尿失禁與認知功能減退(步態異常常是三主徵中最早、最主要的表現) → 提示常壓性腦積水，屬潛在可逆病因，惟即使符合完整三主徵，分流手術後也並非人人能完全恢復，建議神經影像評估"
+      ],
+      "before_absent": false,
+      "after": [
+        "突然出現步態不穩、平衡喪失或協調障礙，尤其伴臉部下垂、單側手臂無力、言語不清或視覺改變，須視為疑似中風，立即撥打 911。",
+        "突然出現步態不穩並伴眩暈、噁心嘔吐、複視或劇烈頭痛，須警覺小腦或其他後循環中風，立即撥打 911。",
+        "老年人新發或惡化的步態不穩，或有跌倒史／跌倒風險徵象 → 建議依跌倒風險準則(如 NICE NG249)進行多面向跌倒風險評估",
+        "步態不穩合併尿失禁與認知功能減退(步態異常常是三主徵中最早、最主要的表現) → 提示常壓性腦積水，屬潛在可逆病因，惟即使符合完整三主徵，分流手術後也並非人人能完全恢復，建議神經影像評估"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.unsteady_gait.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.unsteady_gait",
+      "path": "red_flags_en",
+      "before": [
+        "Sudden onset of unsteady gait with loss of balance or coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision change → treat as stroke per the BE-FAST protocol, call 911 immediately",
+        "Unsteady gait with vertigo, nausea/vomiting, double vision, or severe headache, especially with sudden onset → the cerebellum governs balance and coordination, so this combination suggests cerebellar or posterior-circulation stroke; call 911 immediately",
+        "New or worsening unsteady gait in an older adult, or a history of falls / fall-risk signs → recommend a multifactorial falls-risk assessment per falls guidance such as NICE NG249",
+        "Unsteady gait with urinary incontinence and cognitive decline (gait disturbance is usually the earliest and most dominant of the three) → suggests normal pressure hydrocephalus, a potentially reversible cause — even among patients with the full triad, shunting does not fully resolve symptoms in everyone — recommend neuroimaging evaluation"
+      ],
+      "before_absent": false,
+      "after": [
+        "Sudden unsteady gait, loss of balance, or impaired coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision changes, should be treated as a possible stroke. Call 911 immediately.",
+        "Sudden unsteady gait accompanied by vertigo, nausea or vomiting, double vision, or severe headache may indicate a cerebellar or other posterior-circulation stroke. Call 911 immediately.",
+        "New or worsening unsteady gait in an older adult, or a history of falls / fall-risk signs → recommend a multifactorial falls-risk assessment per falls guidance such as NICE NG249",
+        "Unsteady gait with urinary incontinence and cognitive decline (gait disturbance is usually the earliest and most dominant of the three) → suggests normal pressure hydrocephalus, a potentially reversible cause — even among patients with the full triad, shunting does not fully resolve symptoms in everyone — recommend neuroimaging evaluation"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hematemesis.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hematemesis",
+      "path": "red_flags_zh",
+      "before": [
+        "吐血合併心跳加快、血壓下降、冒冷汗、意識改變 → 低血容量性休克徵象，立即撥打 911",
+        "鮮紅色血液、量大且持續不止 → 提示活動性大出血，死亡率高，立即撥打 911",
+        "已知肝硬化病史者發生吐血 → 高度懷疑食道或胃靜脈曲張破裂出血，屬內科急症",
+        "吐血合併解黑便（柏油便） → 確認上消化道出血，需評估出血總量與是否持續",
+        "服用抗凝血劑、抗血小板藥物，或近期大量使用非類固醇消炎止痛藥（NSAID）者發生吐血 → 出血風險高，需立即醫療評估",
+        "劇烈嘔吐或乾嘔之後才出現吐血（尤其大量飲酒後） → 需考慮 Mallory-Weiss 撕裂傷",
+        "高齡、合併心血管疾病或腎功能不全者發生吐血 → 死亡風險顯著提高，應優先評估轉診"
+      ],
+      "before_absent": false,
+      "after": [
+        "吐血合併心跳加快、血壓下降、冷汗或意識改變，可能提示低血容量性休克，立即撥打 911。",
+        "大量吐血或持續吐血不止，不論血液呈鮮紅色或其他顏色，均可能提示活動性上消化道大出血，立即撥打 911。",
+        "已知肝硬化病史者發生吐血 → 高度懷疑食道或胃靜脈曲張破裂出血，屬內科急症",
+        "吐血合併解黑便（柏油便） → 確認上消化道出血，需評估出血總量與是否持續",
+        "服用抗凝血劑、抗血小板藥物，或近期大量使用非類固醇消炎止痛藥（NSAID）者發生吐血 → 出血風險高，需立即醫療評估",
+        "劇烈嘔吐或乾嘔之後才出現吐血（尤其大量飲酒後） → 需考慮 Mallory-Weiss 撕裂傷",
+        "高齡、合併心血管疾病或腎功能不全者發生吐血 → 死亡風險顯著提高，應優先評估轉診"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hematemesis.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hematemesis",
+      "path": "red_flags_en",
+      "before": [
+        "Hematemesis with tachycardia, hypotension, cold sweating, or altered consciousness → signs of hypovolemic shock; call 911 immediately",
+        "Bright red blood, large volume, and ongoing bleeding → suggests active major hemorrhage with high mortality; call 911 immediately",
+        "Hematemesis in a patient with known cirrhosis → high suspicion for ruptured esophageal or gastric varices, a medical emergency",
+        "Hematemesis followed by melena (black, tarry stool) → confirms upper GI bleeding; assess total blood loss and whether bleeding is ongoing",
+        "Hematemesis in someone on anticoagulants, antiplatelet agents, or recent heavy NSAID use → high bleeding risk, requires immediate medical evaluation",
+        "Hematemesis appearing only after forceful vomiting or retching (especially after heavy alcohol use) → consider a Mallory-Weiss tear",
+        "Hematemesis in an elderly patient or one with cardiovascular disease or renal impairment → significantly higher mortality risk; prioritize evaluation and referral"
+      ],
+      "before_absent": false,
+      "after": [
+        "Hematemesis accompanied by tachycardia, hypotension, cold sweating, or altered consciousness may indicate hypovolemic shock. Call 911 immediately.",
+        "Large-volume or ongoing hematemesis, regardless of blood color, may indicate active major upper gastrointestinal bleeding. Call 911 immediately.",
+        "Hematemesis in a patient with known cirrhosis → high suspicion for ruptured esophageal or gastric varices, a medical emergency",
+        "Hematemesis followed by melena (black, tarry stool) → confirms upper GI bleeding; assess total blood loss and whether bleeding is ongoing",
+        "Hematemesis in someone on anticoagulants, antiplatelet agents, or recent heavy NSAID use → high bleeding risk, requires immediate medical evaluation",
+        "Hematemesis appearing only after forceful vomiting or retching (especially after heavy alcohol use) → consider a Mallory-Weiss tear",
+        "Hematemesis in an elderly patient or one with cardiovascular disease or renal impairment → significantly higher mortality risk; prioritize evaluation and referral"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hoarseness.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hoarseness",
+      "path": "red_flags_en",
+      "before": [
+        "Hoarseness persisting or failing to improve beyond 4 weeks → laryngoscopic visualization of the vocal folds is recommended, especially in smokers and heavy drinkers (if a serious underlying cause such as malignancy is suspected, evaluate immediately regardless of duration)",
+        "Hoarseness with breathing difficulty or stridor → an airway emergency; call 911 immediately",
+        "Hoarseness with dysphagia, odynophagia, a palpable neck mass, or unexplained weight loss → rule out laryngeal or esophageal malignancy",
+        "Hoarseness with hemoptysis → needs ENT evaluation",
+        "New hoarseness after recent neck/chest surgery, intubation, or anesthesia → rule out recurrent laryngeal nerve injury or vocal fold paralysis",
+        "In children, acute hoarseness with stridor, inspiratory distress, or drooling → raises concern for croup or epiglottitis; call 911 immediately"
+      ],
+      "before_absent": false,
+      "after": [
+        "Hoarseness persisting or failing to improve beyond 4 weeks → laryngoscopic visualization of the vocal folds is recommended, especially in smokers and heavy drinkers (if a serious underlying cause such as malignancy is suspected, evaluate immediately regardless of duration)",
+        "Hoarseness with difficulty breathing or stridor may indicate an airway emergency. Call 911 immediately.",
+        "Hoarseness with dysphagia, odynophagia, a palpable neck mass, or unexplained weight loss → rule out laryngeal or esophageal malignancy",
+        "Hoarseness with hemoptysis → needs ENT evaluation",
+        "New hoarseness after recent neck/chest surgery, intubation, or anesthesia → rule out recurrent laryngeal nerve injury or vocal fold paralysis",
+        "Acute hoarseness in a child accompanied by stridor at rest, inspiratory respiratory distress, or abnormal drooling may indicate severe croup, epiglottitis, or another airway emergency. Call 911 immediately."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hoarseness.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hoarseness",
+      "path": "red_flags_zh",
+      "before": [
+        "聲音嘶啞持續或未改善超過4週 → 建議喉鏡直接評估聲帶,尤其吸菸、飲酒者(若懷疑惡性腫瘤等嚴重病因,不論病程長短皆應立即評估,不受此時限限制)",
+        "聲嘶合併呼吸困難、喘鳴(stridor) → 屬呼吸道急症,立即撥打 911",
+        "聲嘶合併吞嚥困難、吞嚥疼痛、頸部可觸及腫塊或不明原因體重減輕 → 排除喉部或食道惡性腫瘤",
+        "聲嘶合併咯血 → 需耳鼻喉科評估",
+        "近期頸部/胸部手術、氣管插管或麻醉史後新發聲嘶 → 排除喉返神經損傷或聲帶麻痺",
+        "兒童急性聲嘶合併喘鳴、吸氣性呼吸困難、流涎 → 需警覺哮吼(croup)或會厭炎等急症,立即撥打 911"
+      ],
+      "before_absent": false,
+      "after": [
+        "聲音嘶啞持續或未改善超過4週 → 建議喉鏡直接評估聲帶,尤其吸菸、飲酒者(若懷疑惡性腫瘤等嚴重病因,不論病程長短皆應立即評估,不受此時限限制)",
+        "聲嘶合併呼吸困難或吸氣性喉鳴（stridor），屬疑似呼吸道急症，立即撥打 911。",
+        "聲嘶合併吞嚥困難、吞嚥疼痛、頸部可觸及腫塊或不明原因體重減輕 → 排除喉部或食道惡性腫瘤",
+        "聲嘶合併咯血 → 需耳鼻喉科評估",
+        "近期頸部/胸部手術、氣管插管或麻醉史後新發聲嘶 → 排除喉返神經損傷或聲帶麻痺",
+        "兒童急性聲嘶合併靜息時喉鳴、吸氣性呼吸困難或異常流涎，須警覺嚴重哮吼、會厭炎等呼吸道急症，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.sighing.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.sighing",
+      "path": "red_flags_zh",
+      "before": [
+        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 疑心肺急症，立即撥打 911，不可歸為單純情緒性嘆氣",
+        "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
+      ],
+      "before_absent": false,
+      "after": [
+        "頻繁嘆氣合併新發胸痛、呼吸困難、昏厥或其他疑似心肺急症徵象，如突然出現的不明原因冷汗與噁心，立即撥打 911；不得單純歸因於情緒因素。",
+        "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.sighing.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.sighing",
+      "path": "red_flags_en",
+      "before": [
+        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → possible cardiopulmonary emergency, call 911 immediately; must not be dismissed as purely emotional sighing",
+        "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
+      ],
+      "before_absent": false,
+      "after": [
+        "Frequent sighing accompanied by new chest pain, difficulty breathing, fainting, or other signs of a possible cardiopulmonary emergency, such as sudden unexplained cold sweating with nausea, requires an immediate call to 911. Do not attribute these symptoms solely to emotional factors.",
+        "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.sore_throat.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.sore_throat",
+      "path": "red_flags_zh",
+      "before": [
+        "合併呼吸困難 → 立即撥打 911",
+        "流口水、無法吞嚥口水、聲音悶濁（含物聲）→ 提示扁桃體周膿瘍",
+        "張口困難、單側劇痛、懸雍垂偏移 → 提示扁桃體周膿瘍",
+        "喘鳴聲、身體前傾（三腳架姿勢）、嚴重吞嚥困難但扁桃體未見明顯腫大 → 需視為會厭炎立即處理",
+        "頸部僵硬腫脹，或體溫超過 39°C",
+        "咽痛超過數日未緩解或反覆發作，合併頸部淋巴結腫大或皮疹"
+      ],
+      "before_absent": false,
+      "after": [
+        "合併呼吸困難 → 立即撥打 911",
+        "流口水、無法吞嚥口水、聲音悶濁（含物聲）→ 提示扁桃體周膿瘍",
+        "張口困難、單側劇痛、懸雍垂偏移 → 提示扁桃體周膿瘍",
+        "喉鳴、三腳架姿勢或嚴重吞嚥困難提示可能的上呼吸道阻塞或會厭炎，立即撥打 911；不要自行檢查或刺激咽喉。",
+        "頸部僵硬腫脹，或體溫超過 39°C",
+        "咽痛超過數日未緩解或反覆發作，合併頸部淋巴結腫大或皮疹"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.sore_throat.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.sore_throat",
+      "path": "red_flags_en",
+      "before": [
+        "Trouble breathing accompanying the sore throat → call 911 immediately",
+        "Drooling, inability to swallow secretions, or a muffled \"hot potato\" voice → suggests peritonsillar abscess",
+        "Trismus (difficulty opening the jaw), severe unilateral throat pain, or uvula deviation → suggests peritonsillar abscess",
+        "Stridor, tripod positioning, severe dysphagia without obvious tonsillar swelling → treat as epiglottitis until proven otherwise",
+        "Neck stiffness or swelling, or fever above 39°C/102°F",
+        "Sore throat persisting beyond several days or recurring, with swollen neck lymph nodes or a rash"
+      ],
+      "before_absent": false,
+      "after": [
+        "Trouble breathing accompanying the sore throat → call 911 immediately",
+        "Drooling, inability to swallow secretions, or a muffled \"hot potato\" voice → suggests peritonsillar abscess",
+        "Trismus (difficulty opening the jaw), severe unilateral throat pain, or uvula deviation → suggests peritonsillar abscess",
+        "Stridor, tripod positioning, or severe swallowing difficulty may indicate upper airway obstruction or epiglottitis. Call 911 immediately. Do not attempt to examine or manipulate the throat.",
+        "Neck stiffness or swelling, or fever above 39°C/102°F",
+        "Sore throat persisting beyond several days or recurring, with swollen neck lymph nodes or a rash"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.uterine_fibroids.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.uterine_fibroids",
+      "path": "red_flags_zh",
+      "before": [
+        "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）需即時評估",
+        "急性劇痛提示肌瘤變性或帶蒂肌瘤扭轉",
+        "快速長大或停經後仍長大需排除惡性（子宮肉瘤）",
+        "壓迫症狀導致排尿或排便困難"
+      ],
+      "before_absent": false,
+      "after": [
+        "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+        "急性劇痛提示肌瘤變性或帶蒂肌瘤扭轉",
+        "快速長大或停經後仍長大需排除惡性（子宮肉瘤）",
+        "壓迫症狀導致排尿或排便困難"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.uterine_fibroids.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.uterine_fibroids",
+      "path": "red_flags_en",
+      "before": [
+        "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea) — evaluate promptly",
+        "Acute severe pain suggests fibroid degeneration or torsion of a pedunculated fibroid",
+        "Rapid growth or growth after menopause — rule out malignancy (uterine sarcoma)",
+        "Mass effect causing urinary or bowel obstruction"
+      ],
+      "before_absent": false,
+      "after": [
+        "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+        "Acute severe pain suggests fibroid degeneration or torsion of a pedunculated fibroid",
+        "Rapid growth or growth after menopause — rule out malignancy (uterine sarcoma)",
+        "Mass effect causing urinary or bowel obstruction"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.irregular_menstruation.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.irregular_menstruation",
+      "path": "red_flags_zh",
+      "before": [
+        "任何停經後出血需評估子宮內膜",
+        "大量出血合併貧血症狀需即時處理",
+        "疑似懷孕",
+        "合併泌乳、視野缺損或頭痛需排除腦下垂體病變"
+      ],
+      "before_absent": false,
+      "after": [
+        "任何停經後出血需評估子宮內膜",
+        "大量子宮出血合併貧血症狀須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+        "疑似懷孕",
+        "合併泌乳、視野缺損或頭痛需排除腦下垂體病變"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.irregular_menstruation.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.irregular_menstruation",
+      "path": "red_flags_en",
+      "before": [
+        "Any postmenopausal bleeding — evaluate the endometrium",
+        "Heavy bleeding with anemia symptoms — treat promptly",
+        "Possible pregnancy",
+        "Galactorrhea, visual-field loss, or headache — rule out pituitary pathology"
+      ],
+      "before_absent": false,
+      "after": [
+        "Any postmenopausal bleeding — evaluate the endometrium",
+        "Heavy uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+        "Possible pregnancy",
+        "Galactorrhea, visual-field loss, or headache — rule out pituitary pathology"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.menopause_syndrome.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.menopause_syndrome",
+      "path": "red_flags_zh",
+      "before": [
+        "任何停經後陰道出血需評估子宮內膜以排除惡性",
+        "40 歲前即出現更年期症狀需評估卵巢早衰",
+        "嚴重情緒低落或自殺意念需即時心理支持",
+        "新發胸痛、嚴重頭痛或神經症狀不可歸因於更年期，需即時評估"
+      ],
+      "before_absent": false,
+      "after": [
+        "任何停經後陰道出血需評估子宮內膜以排除惡性",
+        "40 歲前即出現更年期症狀需評估卵巢早衰",
+        "嚴重情緒低落或自殺意念需即時心理支持",
+        "新發不明原因胸痛、突發劇烈頭痛或中風徵象不得歸因於更年期，立即撥打 911；其他新發嚴重頭痛亦須立即急診評估。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.menopause_syndrome.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.menopause_syndrome",
+      "path": "red_flags_en",
+      "before": [
+        "Any postmenopausal vaginal bleeding — evaluate the endometrium to exclude malignancy",
+        "Menopausal symptoms before 40 — evaluate for premature ovarian insufficiency",
+        "Severe low mood or suicidal ideation — urgent mental-health support",
+        "New chest pain, severe headache, or neurologic symptoms must not be attributed to menopause — evaluate promptly"
+      ],
+      "before_absent": false,
+      "after": [
+        "Any postmenopausal vaginal bleeding — evaluate the endometrium to exclude malignancy",
+        "Menopausal symptoms before 40 — evaluate for premature ovarian insufficiency",
+        "Severe low mood or suicidal ideation — urgent mental-health support",
+        "New unexplained chest pain, sudden severe headache, or signs of stroke must not be attributed to menopause. Call 911 immediately. Other new severe headaches also require immediate emergency department evaluation."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.breech_presentation.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.breech_presentation",
+      "path": "red_flags_zh",
+      "before": [
+        "破水合併臍帶脫垂徵象屬產科急症，需立即就醫",
+        "規則宮縮或陰道出血提示早產或產兆",
+        "胎動明顯減少需即時評估",
+        "任何外轉術均應由產科醫師於監測下執行"
+      ],
+      "before_absent": false,
+      "after": [
+        "破水合併臍帶脫垂徵象屬產科急症，需立即就醫",
+        "規則宮縮或陰道出血提示早產或產兆",
+        "胎動較平常明顯減少、停止或出現異常變化時，立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
+        "任何外轉術均應由產科醫師於監測下執行"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.breech_presentation.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.breech_presentation",
+      "path": "red_flags_en",
+      "before": [
+        "Ruptured membranes with signs of cord prolapse is an obstetric emergency — seek immediate care",
+        "Regular contractions or vaginal bleeding suggests preterm labor or onset of labor",
+        "Marked decrease in fetal movement — evaluate promptly",
+        "Any external cephalic version must be performed by an obstetrician under monitoring"
+      ],
+      "before_absent": false,
+      "after": [
+        "Ruptured membranes with signs of cord prolapse is an obstetric emergency — seek immediate care",
+        "Regular contractions or vaginal bleeding suggests preterm labor or onset of labor",
+        "If fetal movements decrease noticeably, stop, or change abnormally, contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
+        "Any external cephalic version must be performed by an obstetrician under monitoring"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.sleep_terror_disorder.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.sleep_terror_disorder",
+      "path": "red_flags_zh",
+      "before": [
+        "成人首次出現睡驚症發作較為罕見,可能提示潛在神經系統疾病,需轉介神經科進一步檢查",
+        "發作中出現自傷或傷及同床者之肢體動作,或曾因發作跌落、撞傷,需優先處理環境安全並考慮睡眠多項生理檢查排除其他異睡症",
+        "成人反覆睡驚發作合併明顯創傷後壓力症候群、廣泛性焦慮或人格疾患等精神共病表現,需精神科評估"
+      ],
+      "before_absent": false,
+      "after": [
+        "成人首次出現睡驚症發作較為罕見,可能提示潛在神經系統疾病,需轉介神經科進一步檢查",
+        "發作造成自傷、傷及同床者或跌落撞傷時，立即採取環境安全措施，並儘速轉介睡眠醫學評估；如有嚴重外傷或意識異常，立即撥打 911。",
+        "成人反覆睡驚發作合併明顯創傷後壓力症候群、廣泛性焦慮或人格疾患等精神共病表現,需精神科評估"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.sleep_terror_disorder.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.sleep_terror_disorder",
+      "path": "red_flags_en",
+      "before": [
+        "New-onset sleep terrors in an adult are uncommon and may indicate an underlying neurological disorder requiring neurology referral for further workup",
+        "Episodes involving self-injury, injury to a bed partner, or falls/impact injury during the episode require immediate environmental safety measures and consideration of polysomnography to exclude other parasomnias",
+        "Recurrent adult sleep terrors accompanied by prominent PTSD, generalized anxiety, or personality-disorder features warrant psychiatric evaluation"
+      ],
+      "before_absent": false,
+      "after": [
+        "New-onset sleep terrors in an adult are uncommon and may indicate an underlying neurological disorder requiring neurology referral for further workup",
+        "Episodes causing self-injury, injury to a bed partner, or falls require immediate environmental safety measures and prompt sleep specialist assessment. Call 911 immediately if serious injury or altered consciousness occurs.",
+        "Recurrent adult sleep terrors accompanied by prominent PTSD, generalized anxiety, or personality-disorder features warrant psychiatric evaluation"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.prolonged_grief_disorder.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.prolonged_grief_disorder",
+      "path": "red_flags_zh",
+      "before": [
+        "出現自殺意念、計畫或既往自殺企圖史,需優先進行自殺風險評估——喪親後之延長哀傷與自殺風險上升有關",
+        "合併明顯精神病症狀(如聽到/看到逝者的幻覺並影響現實判斷,而非文化認可的短暫感應經驗)需轉介精神科排除其他重大精神疾病",
+        "哀傷反應中出現對自身安全的嚴重忽略(如無法進食飲水、自我照顧全面退化)需評估是否需緊急醫療介入"
+      ],
+      "before_absent": false,
+      "after": [
+        "出現目前自殺意念須立即進行專業自殺風險評估；如有自殺意圖、具體計畫、近期自殺行為或無法確保當下安全，立即安排緊急精神科評估，有立即生命危險時撥打 911。既往自殺企圖史亦須納入風險評估。",
+        "合併明顯精神病症狀(如聽到/看到逝者的幻覺並影響現實判斷,而非文化認可的短暫感應經驗)需轉介精神科排除其他重大精神疾病",
+        "哀傷反應中出現對自身安全的嚴重忽略(如無法進食飲水、自我照顧全面退化)需評估是否需緊急醫療介入"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.prolonged_grief_disorder.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.prolonged_grief_disorder",
+      "path": "red_flags_en",
+      "before": [
+        "Any suicidal ideation, plan, or prior suicide attempt requires immediate suicide risk assessment — prolonged grief is associated with elevated suicide risk",
+        "Prominent psychotic features (e.g., hallucinations of the deceased that disrupt reality testing, beyond culturally normative brief sensing experiences) warrant psychiatric referral to exclude another major psychiatric disorder",
+        "Severe self-neglect during grief (e.g., inability to eat or drink, global collapse of self-care) should prompt evaluation for urgent medical intervention"
+      ],
+      "before_absent": false,
+      "after": [
+        "Current suicidal thoughts require immediate professional suicide risk assessment. Suicidal intent, a specific plan, recent suicidal behavior, or inability to maintain safety requires emergency psychiatric evaluation. Call 911 if there is immediate danger to life. A history of suicide attempts must also be included in risk assessment.",
+        "Prominent psychotic features (e.g., hallucinations of the deceased that disrupt reality testing, beyond culturally normative brief sensing experiences) warrant psychiatric referral to exclude another major psychiatric disorder",
+        "Severe self-neglect during grief (e.g., inability to eat or drink, global collapse of self-care) should prompt evaluation for urgent medical intervention"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_stress_disorder.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_stress_disorder",
+      "path": "red_flags_zh",
+      "before": [
+        "出現自傷或自殺意念/計畫,需立即轉介精神科或心理危機處遇,不可僅以一般壓力反應處理",
+        "明顯解離症狀(如失憶、現實感喪失)影響安全自我照顧能力(如過馬路、操作機械),需評估當下安全",
+        "症狀嚴重影響日常功能且持續超過一個月未緩解,需重新評估是否已進展為創傷後壓力症候群(PTSD)",
+        "合併物質使用增加或出現高風險行為,需一併評估並轉介適當專科"
+      ],
+      "before_absent": false,
+      "after": [
+        "出現自傷或自殺意念/計畫,需立即轉介精神科或心理危機處遇,不可僅以一般壓力反應處理",
+        "明顯解離症狀影響安全、自我照顧或判斷能力時，立即評估當下安全並安排當日醫療或心理健康評估；若無法維持安全或出現急性意識異常，立即撥打 911。",
+        "症狀嚴重影響日常功能且持續超過一個月未緩解,需重新評估是否已進展為創傷後壓力症候群(PTSD)",
+        "合併物質使用增加或出現高風險行為,需一併評估並轉介適當專科"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_stress_disorder.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_stress_disorder",
+      "path": "red_flags_en",
+      "before": [
+        "Suicidal ideation, plan, or self-harm behavior requires immediate referral to psychiatry or crisis services and should not be managed as a routine stress reaction",
+        "Prominent dissociative symptoms (amnesia, derealization) that impair safe self-care (e.g., crossing streets, operating machinery) require an immediate safety assessment",
+        "Symptoms causing significant functional impairment that persist beyond one month warrant reassessment for progression to posttraumatic stress disorder (PTSD)",
+        "Increasing substance use or new high-risk behavior should be assessed and referred to appropriate specialty care"
+      ],
+      "before_absent": false,
+      "after": [
+        "Suicidal ideation, plan, or self-harm behavior requires immediate referral to psychiatry or crisis services and should not be managed as a routine stress reaction",
+        "Prominent dissociative symptoms that impair safety, self-care, or judgment require immediate safety assessment and same-day medical or mental health evaluation. Call 911 if safety cannot be maintained or acute altered consciousness occurs.",
+        "Symptoms causing significant functional impairment that persist beyond one month warrant reassessment for progression to posttraumatic stress disorder (PTSD)",
+        "Increasing substance use or new high-risk behavior should be assessed and referred to appropriate specialty care"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.reactive_attachment_disorder.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.reactive_attachment_disorder",
+      "path": "red_flags_zh",
+      "before": [
+        "兒童目前仍處於忽視、虐待或不穩定照顧環境中,持續暴露於病理性照顧來源,須依法通報兒童保護單位並優先確保安全",
+        "與照顧者互動時出現無法解釋之強烈恐懼、明顯自傷行為或發展全面性嚴重退化,需排除急性創傷事件或合併其他嚴重身心疾患",
+        "難以鑑別是否合併自閉症類群障礙(如固著興趣、感覺處理異常、儀式化行為屬自閉症特有表現),需轉介兒童發展專科完整評估"
+      ],
+      "before_absent": false,
+      "after": [
+        "若有合理理由懷疑兒童遭受虐待或忽視，須立即評估安全，並依適用法律履行通報義務；兒童面臨立即危險時撥打 911。",
+        "與照顧者互動時出現無法解釋之強烈恐懼、明顯自傷行為或發展全面性嚴重退化,需排除急性創傷事件或合併其他嚴重身心疾患",
+        "難以鑑別是否合併自閉症類群障礙(如固著興趣、感覺處理異常、儀式化行為屬自閉症特有表現),需轉介兒童發展專科完整評估"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.reactive_attachment_disorder.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.reactive_attachment_disorder",
+      "path": "red_flags_en",
+      "before": [
+        "A child still living in an ongoing neglectful, abusive, or unstable caregiving environment must be reported to child protective services under mandatory reporting, with safety prioritized immediately",
+        "Unexplained intense fear toward caregivers, marked self-injurious behavior, or global developmental regression should prompt evaluation for an acute traumatic event or another serious co-occurring condition",
+        "Difficulty distinguishing from autism spectrum disorder (restricted interests, sensory processing differences, and rigid rituals are ASD-specific features) warrants referral for comprehensive child-development evaluation"
+      ],
+      "before_absent": false,
+      "after": [
+        "When there is reasonable suspicion of child abuse or neglect, assess safety immediately and fulfill reporting obligations under applicable law. Call 911 if the child is in immediate danger.",
+        "Unexplained intense fear toward caregivers, marked self-injurious behavior, or global developmental regression should prompt evaluation for an acute traumatic event or another serious co-occurring condition",
+        "Difficulty distinguishing from autism spectrum disorder (restricted interests, sensory processing differences, and rigid rituals are ASD-specific features) warrants referral for comprehensive child-development evaluation"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.als.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.als",
+      "path": "red_flags_zh",
+      "before": [
+        "延髓型症狀(構音不清、吞嚥困難、嗆咳)持續惡化時應緊急安排吞嚥評估,避免吸入性肺炎風險。",
+        "出現呼吸肌無力徵兆(端坐呼吸、晨間頭痛、咳嗽無力、夜間血氧下降)需立即轉介胸腔/呼吸科評估,可能已接近呼吸衰竭。",
+        "短期內快速惡化的體重下降合併吞嚥困難,屬營養急症,需評估是否需緊急胃造口灌食介入。",
+        "已知或疑似 ALS 病人突然無法有效清除呼吸道分泌物或出現嗆咳窒息徵象,應視為呼吸道保護能力喪失的急症,立即就醫。"
+      ],
+      "before_absent": false,
+      "after": [
+        "延髓型症狀(構音不清、吞嚥困難、嗆咳)持續惡化時應緊急安排吞嚥評估,避免吸入性肺炎風險。",
+        "新出現或惡化的端坐呼吸、晨間頭痛、咳嗽無力或夜間血氧下降，提示可能呼吸肌無力，須於當日聯絡 ALS 醫療團隊及呼吸專科；若有嚴重呼吸困難、發紺或意識下降，立即撥打 911。",
+        "短期內快速惡化的體重下降合併吞嚥困難,屬營養急症,需評估是否需緊急胃造口灌食介入。",
+        "已知或疑似 ALS 病人突然無法有效清除呼吸道分泌物或出現嗆咳窒息徵象,應視為呼吸道保護能力喪失的急症,立即就醫。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.als.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.als",
+      "path": "red_flags_en",
+      "before": [
+        "Progressively worsening bulbar symptoms (slurred speech, dysphagia, choking) warrant urgent swallowing evaluation to reduce aspiration pneumonia risk.",
+        "Signs of respiratory muscle weakness (orthopnea, morning headaches, weak cough, nocturnal desaturation) need prompt pulmonology/respiratory referral — these may signal impending respiratory failure.",
+        "Rapid unexplained weight loss combined with worsening dysphagia is a nutritional emergency and should prompt urgent evaluation for feeding-tube placement.",
+        "A known or suspected ALS patient who suddenly cannot clear airway secretions or shows choking/aspiration signs should be treated as an acute loss of airway protection and referred for immediate medical care."
+      ],
+      "before_absent": false,
+      "after": [
+        "Progressively worsening bulbar symptoms (slurred speech, dysphagia, choking) warrant urgent swallowing evaluation to reduce aspiration pneumonia risk.",
+        "New or worsening orthopnea, morning headaches, weak cough, or nocturnal oxygen desaturation may indicate respiratory muscle weakness. Contact the ALS care team and respiratory specialist the same day. Call 911 immediately for severe breathing difficulty, cyanosis, or reduced consciousness.",
+        "Rapid unexplained weight loss combined with worsening dysphagia is a nutritional emergency and should prompt urgent evaluation for feeding-tube placement.",
+        "A known or suspected ALS patient who suddenly cannot clear airway secretions or shows choking/aspiration signs should be treated as an acute loss of airway protection and referred for immediate medical care."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.dysautonomia.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.dysautonomia",
+      "path": "red_flags_zh",
+      "before": [
+        "昏厥發作合併外傷,或伴隨胸痛、心悸等心臟症狀,須優先安排心臟科評估排除心律不整或結構性心臟病,不可逕自歸因於自律神經失調。",
+        "數天至數週內快速惡化、廣泛且嚴重失能的自律神經症狀(如大小便功能障礙、無汗症、瞳孔異常),須考慮自體免疫性自律神經節病變或副腫瘤症候群等急症,應緊急轉介神經科。",
+        "姿位性低血壓合併反覆昏厥跌倒,有跌倒外傷風險,須立即評估跌倒防護與潛在急症因素。",
+        "新發嚴重腸胃道蠕動障礙、無法耐受經口進食,屬需緊急醫療評估之狀況。"
+      ],
+      "before_absent": false,
+      "after": [
+        "昏厥發作合併外傷,或伴隨胸痛、心悸等心臟症狀,須優先安排心臟科評估排除心律不整或結構性心臟病,不可逕自歸因於自律神經失調。",
+        "數天至數週內快速惡化、廣泛且嚴重失能的自律神經症狀(如大小便功能障礙、無汗症、瞳孔異常),須考慮自體免疫性自律神經節病變或副腫瘤症候群等急症,應緊急轉介神經科。",
+        "姿位性低血壓合併反覆暈厥或跌倒，須於當日進行醫療與跌倒風險評估；若目前出現暈厥伴胸痛、呼吸困難、嚴重外傷或未恢復正常意識，立即撥打 911。",
+        "新發嚴重腸胃道蠕動障礙、無法耐受經口進食,屬需緊急醫療評估之狀況。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.dysautonomia.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.dysautonomia",
+      "path": "red_flags_en",
+      "before": [
+        "Syncope with injury, or accompanied by chest pain or palpitations, warrants priority cardiology evaluation to exclude arrhythmia or structural heart disease rather than being attributed to dysautonomia alone.",
+        "Rapidly progressive, widespread, and severely disabling autonomic symptoms over days to weeks (e.g., bowel/bladder dysfunction, anhidrosis, pupillary abnormalities) raise concern for autoimmune autonomic ganglionopathy or a paraneoplastic process and warrant urgent neurology referral.",
+        "Orthostatic hypotension with recurrent syncope and falls carries injury risk and requires prompt evaluation for fall precautions and underlying acute causes.",
+        "New severe gastrointestinal dysmotility with inability to tolerate oral intake requires urgent medical evaluation."
+      ],
+      "before_absent": false,
+      "after": [
+        "Syncope with injury, or accompanied by chest pain or palpitations, warrants priority cardiology evaluation to exclude arrhythmia or structural heart disease rather than being attributed to dysautonomia alone.",
+        "Rapidly progressive, widespread, and severely disabling autonomic symptoms over days to weeks (e.g., bowel/bladder dysfunction, anhidrosis, pupillary abnormalities) raise concern for autoimmune autonomic ganglionopathy or a paraneoplastic process and warrant urgent neurology referral.",
+        "Orthostatic hypotension with recurrent syncope or falls requires same-day medical and fall-risk assessment. Call 911 immediately if current syncope is accompanied by chest pain, difficulty breathing, serious injury, or failure to regain normal consciousness.",
+        "New severe gastrointestinal dysmotility with inability to tolerate oral intake requires urgent medical evaluation."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.tinea_pedis.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.tinea_pedis",
+      "path": "red_flags_zh",
+      "before": [
+        "糖尿病或周邊血管疾病患者足部病灶合併紅腫熱痛擴散,需警覺蜂窩性組織炎甚至骨髓炎並儘速轉診",
+        "趾間病灶出現裂隙合併化膿或異味,提示續發性細菌感染,是免疫低下或糖尿病足部感染的常見入口,需及早處理",
+        "病灶快速蔓延合併發燒或淋巴管條紋(紅線延伸),需視為急症儘速轉診"
+      ],
+      "before_absent": false,
+      "after": [
+        "糖尿病或周邊血管疾病患者足部病灶合併紅腫熱痛擴散,需警覺蜂窩性組織炎甚至骨髓炎並儘速轉診",
+        "趾間病灶出現裂隙合併化膿或異味,提示續發性細菌感染,是免疫低下或糖尿病足部感染的常見入口,需及早處理",
+        "病灶快速蔓延並伴發燒或紅色淋巴管條紋，提示可能蜂窩組織炎或擴散性感染，須立即急診；如伴意識改變、血壓下降或嚴重呼吸困難，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.tinea_pedis.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.tinea_pedis",
+      "path": "red_flags_en",
+      "before": [
+        "In patients with diabetes or peripheral vascular disease, foot lesions with spreading redness, warmth, and pain should raise concern for cellulitis or even osteomyelitis and warrant urgent referral",
+        "Interdigital fissures with purulence or odor suggest secondary bacterial infection, a common entry point for foot infection in diabetic or immunocompromised patients, and need prompt treatment",
+        "Rapidly spreading lesions with fever or a red streak (lymphangitic spread) should be treated as an emergency and referred immediately"
+      ],
+      "before_absent": false,
+      "after": [
+        "In patients with diabetes or peripheral vascular disease, foot lesions with spreading redness, warmth, and pain should raise concern for cellulitis or even osteomyelitis and warrant urgent referral",
+        "Interdigital fissures with purulence or odor suggest secondary bacterial infection, a common entry point for foot infection in diabetic or immunocompromised patients, and need prompt treatment",
+        "Rapidly spreading lesions with fever or red lymphangitic streaking may indicate cellulitis or spreading infection and require immediate emergency department evaluation. Call 911 immediately if altered consciousness, falling blood pressure, or severe breathing difficulty occurs."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.diabetes_insipidus.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.diabetes_insipidus",
+      "path": "red_flags_zh",
+      "before": [
+        "口渴機制異常（如年長、意識障礙）或無法自由取水的患者，須警覺可能快速惡化為嚴重高血鈉性腦病，出現嗜睡、意識混亂、抽搐甚至昏迷，屬急症",
+        "急性中樞型尿崩症合併劇烈頭痛、視野缺損或其他神經症狀，須警覺垂體或下視丘急性病變（如腦下垂體卒中、術後併發症），需立即神經外科／內分泌科評估",
+        "接受去氨加壓素治療期間出現水中毒症狀（頭痛、噁心、意識改變），提示可能低血鈉，須立即回診調整劑量",
+        "術後（尤其顱腦或垂體手術後）新發多尿，須警覺急性中樞型尿崩症，需密切監測輸出入量與血鈉"
+      ],
+      "before_absent": false,
+      "after": [
+        "口渴機制異常（如年長、意識障礙）或無法自由取水的患者，須警覺可能快速惡化為嚴重高血鈉性腦病，出現嗜睡、意識混亂、抽搐甚至昏迷，屬急症",
+        "急性中樞型尿崩症合併劇烈頭痛、視野缺損或其他神經症狀，須警覺垂體或下視丘急性病變（如腦下垂體卒中、術後併發症），需立即神經外科／內分泌科評估",
+        "去氨加壓素治療期間出現新發頭痛、噁心或其他疑似水中毒症狀，須立即接受醫療評估及血鈉檢查；若有明顯症狀須立即急診，出現意識改變或癲癇發作則立即撥打 911。藥物調整須由醫療團隊決定。",
+        "術後（尤其顱腦或垂體手術後）新發多尿，須警覺急性中樞型尿崩症，需密切監測輸出入量與血鈉"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.diabetes_insipidus.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.diabetes_insipidus",
+      "path": "red_flags_en",
+      "before": [
+        "Patients with impaired thirst sensation (advanced age, altered consciousness) or restricted access to water are at risk of rapidly worsening to severe hypernatremic encephalopathy — lethargy, confusion, seizures, or coma — an emergency",
+        "Acute-onset central diabetes insipidus with severe headache, visual field loss, or other neurologic symptoms should raise concern for acute pituitary/hypothalamic pathology (e.g., pituitary apoplexy, postoperative complication) and requires urgent neurosurgical/endocrine evaluation",
+        "Water-intoxication symptoms (headache, nausea, altered mental status) during desmopressin therapy suggest possible hyponatremia and require prompt reassessment of dosing",
+        "New-onset polyuria after neurosurgery, especially pituitary surgery, should raise suspicion for acute central diabetes insipidus and requires close monitoring of fluid balance and serum sodium"
+      ],
+      "before_absent": false,
+      "after": [
+        "Patients with impaired thirst sensation (advanced age, altered consciousness) or restricted access to water are at risk of rapidly worsening to severe hypernatremic encephalopathy — lethargy, confusion, seizures, or coma — an emergency",
+        "Acute-onset central diabetes insipidus with severe headache, visual field loss, or other neurologic symptoms should raise concern for acute pituitary/hypothalamic pathology (e.g., pituitary apoplexy, postoperative complication) and requires urgent neurosurgical/endocrine evaluation",
+        "New headache, nausea, or other possible symptoms of water intoxication during desmopressin treatment require immediate medical assessment and serum sodium testing. Significant symptoms require immediate emergency department evaluation; altered consciousness or seizures require an immediate call to 911. Medication changes must be directed by the medical team.",
+        "New-onset polyuria after neurosurgery, especially pituitary surgery, should raise suspicion for acute central diabetes insipidus and requires close monitoring of fluid balance and serum sodium"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acromegaly.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acromegaly",
+      "path": "red_flags_zh",
+      "before": [
+        "合併明顯心衰竭症狀（呼吸困難、下肢水腫、無法平躺）須立即轉介心臟科並安排心電圖與心臟超音波",
+        "嚴重打鼾、日間嗜睡合併呼吸中止懷疑，須轉介安排睡眠檢查以評估阻塞性睡眠呼吸中止症",
+        "視野缺損、視力模糊或突發劇烈頭痛合併意識改變，須警覺垂體卒中（pituitary apoplexy），為內分泌急症，須立即轉診",
+        "有大腸息肉或大腸癌家族史者，須依醫囑安排較常規更早期的大腸鏡篩檢"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發或明顯惡化的呼吸困難、下肢水腫及無法平躺，須警覺急性心衰竭並立即急診；嚴重靜息呼吸困難、胸痛、昏厥或意識改變時，立即撥打 911。",
+        "嚴重打鼾、日間嗜睡合併呼吸中止懷疑，須轉介安排睡眠檢查以評估阻塞性睡眠呼吸中止症",
+        "視野缺損、視力模糊或突發劇烈頭痛合併意識改變，須警覺垂體卒中（pituitary apoplexy），為內分泌急症，須立即轉診",
+        "有大腸息肉或大腸癌家族史者，須依醫囑安排較常規更早期的大腸鏡篩檢"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acromegaly.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acromegaly",
+      "path": "red_flags_en",
+      "before": [
+        "Overt heart failure symptoms (dyspnea, lower-extremity edema, orthopnea) require prompt cardiology referral with ECG and echocardiogram",
+        "Loud snoring, daytime somnolence, or witnessed apneas warrant referral for a sleep study to evaluate obstructive sleep apnea",
+        "Visual field loss, blurred vision, or sudden severe headache with altered consciousness should raise concern for pituitary apoplexy — an endocrine emergency requiring immediate referral",
+        "Patients with a family history of colon polyps or colorectal cancer should have colonoscopy screening scheduled earlier than routine guidelines per their physician"
+      ],
+      "before_absent": false,
+      "after": [
+        "New or markedly worsening dyspnea, lower-extremity edema, and orthopnea may indicate acute heart failure and require immediate emergency department evaluation. Call 911 immediately for severe breathlessness at rest, chest pain, fainting, or altered consciousness.",
+        "Loud snoring, daytime somnolence, or witnessed apneas warrant referral for a sleep study to evaluate obstructive sleep apnea",
+        "Visual field loss, blurred vision, or sudden severe headache with altered consciousness should raise concern for pituitary apoplexy — an endocrine emergency requiring immediate referral",
+        "Patients with a family history of colon polyps or colorectal cancer should have colonoscopy screening scheduled earlier than routine guidelines per their physician"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.sick_sinus_syndrome.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.sick_sinus_syndrome",
+      "path": "red_flags_zh",
+      "before": [
+        "昏厥發作需立即就醫評估，可能提示嚴重竇性停止或危險性心律不整",
+        "新發或不明原因胸痛，需比照急性冠心症流程立即處置",
+        "心跳過慢合併脈搏低於每分鐘40下且有症狀，屬需評估緊急心臟節律器置放之情況",
+        "快慢症候群患者使用乙型阻斷劑等藥物後出現嚴重頭暈或昏厥，需評估是否誘發竇性停止"
+      ],
+      "before_absent": false,
+      "after": [
+        "昏厥發作需立即就醫評估，可能提示嚴重竇性停止或危險性心律不整",
+        "新發或不明原因胸痛須視為可能的急性心臟事件，立即撥打 911。",
+        "心跳過慢合併脈搏低於每分鐘40下且有症狀，屬需評估緊急心臟節律器置放之情況",
+        "快慢症候群患者使用乙型阻斷劑等藥物後出現嚴重頭暈或昏厥，需評估是否誘發竇性停止"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.sick_sinus_syndrome.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.sick_sinus_syndrome",
+      "path": "red_flags_en",
+      "before": [
+        "A syncopal episode requires immediate medical evaluation, as it may indicate a dangerous sinus pause or arrhythmia",
+        "New or unexplained chest pain should be managed as an acute coronary syndrome until proven otherwise",
+        "Symptomatic bradycardia with a pulse below 40 beats per minute warrants evaluation for urgent pacemaker placement",
+        "Severe dizziness or syncope after starting a beta-blocker or similar agent in tachy-brady syndrome should prompt evaluation for a drug-provoked sinus pause"
+      ],
+      "before_absent": false,
+      "after": [
+        "A syncopal episode requires immediate medical evaluation, as it may indicate a dangerous sinus pause or arrhythmia",
+        "New or unexplained chest pain may indicate an acute cardiac event. Call 911 immediately.",
+        "Symptomatic bradycardia with a pulse below 40 beats per minute warrants evaluation for urgent pacemaker placement",
+        "Severe dizziness or syncope after starting a beta-blocker or similar agent in tachy-brady syndrome should prompt evaluation for a drug-provoked sinus pause"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.myocarditis.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.myocarditis",
+      "path": "red_flags_zh",
+      "before": [
+        "不明原因胸痛或呼吸困難合併近期病毒感染史，需立即排除急性心肌炎併發心臟衰竭",
+        "反覆昏厥或嚴重頭暈可能提示致命性心律不整，需立即送急診",
+        "運動中昏倒或心悸合併意識喪失，屬心因性猝死前兆，需緊急處置",
+        "胸痛持續數分鐘以上未緩解，需比照急性冠心症流程立即就醫"
+      ],
+      "before_absent": false,
+      "after": [
+        "不明原因胸痛或呼吸困難合併近期病毒感染史，需立即排除急性心肌炎併發心臟衰竭",
+        "反覆昏厥或嚴重頭暈可能提示致命性心律不整，需立即送急診",
+        "運動中昏倒或心悸合併意識喪失，屬心因性猝死前兆，需緊急處置",
+        "心肌炎患者出現新發、持續或惡化的胸痛，須視為可能的急性心臟事件並立即撥打 911，不得等待症狀自行緩解。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.myocarditis.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.myocarditis",
+      "path": "red_flags_en",
+      "before": [
+        "Unexplained chest pain or dyspnea after a recent viral illness must urgently rule out acute myocarditis with evolving heart failure",
+        "Recurrent syncope or severe dizziness may signal a life-threatening arrhythmia — seek emergency care immediately",
+        "Exertional collapse or palpitations with loss of consciousness suggest impending sudden cardiac death and require emergency management",
+        "Chest pain persisting beyond a few minutes without relief should be managed as an acute coronary syndrome until proven otherwise"
+      ],
+      "before_absent": false,
+      "after": [
+        "Unexplained chest pain or dyspnea after a recent viral illness must urgently rule out acute myocarditis with evolving heart failure",
+        "Recurrent syncope or severe dizziness may signal a life-threatening arrhythmia — seek emergency care immediately",
+        "Exertional collapse or palpitations with loss of consciousness suggest impending sudden cardiac death and require emergency management",
+        "New, persistent, or worsening chest pain in a patient with myocarditis may indicate an acute cardiac event. Call 911 immediately without waiting for spontaneous improvement."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_kidney_injury.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_kidney_injury",
+      "path": "red_flags_zh",
+      "before": [
+        "尿量顯著減少或無尿,合併意識改變、呼吸急促,提示嚴重代謝紊亂或體液過荷需立即就醫",
+        "合併高血鉀心電圖變化或嚴重代謝性酸中毒,為急需透析之警訊",
+        "出現紫斑、皮膚網狀青斑或蝶形紅斑等自體免疫/血管炎徵象,需儘速轉診腎臟科排除急進性腎絲球腎炎",
+        "合併發燒、腰痛與膿尿,需排除急性腎盂腎炎或尿路阻塞併感染之急症"
+      ],
+      "before_absent": false,
+      "after": [
+        "尿量顯著減少或無尿,合併意識改變、呼吸急促,提示嚴重代謝紊亂或體液過荷需立即就醫",
+        "合併高血鉀心電圖變化或嚴重代謝性酸中毒,為急需透析之警訊",
+        "出現紫斑、皮膚網狀青斑或蝶形紅斑等自體免疫/血管炎徵象,需儘速轉診腎臟科排除急進性腎絲球腎炎",
+        "急性腎損傷合併發燒、側腰痛及膿尿，須立即急診排除急性腎盂腎炎或尿路阻塞合併感染；如有敗血症急重症徵象，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_kidney_injury.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_kidney_injury",
+      "path": "red_flags_en",
+      "before": [
+        "Markedly decreased or absent urine output with altered mental status or tachypnea suggests severe metabolic derangement or fluid overload requiring immediate medical attention",
+        "ECG changes of hyperkalemia or severe metabolic acidosis are warning signs of impending need for dialysis",
+        "Purpura, livedo reticularis, or a butterfly rash suggesting autoimmune disease/vasculitis warrants prompt nephrology referral to exclude rapidly progressive glomerulonephritis",
+        "Fever, flank pain, and pyuria should raise concern for acute pyelonephritis or obstructed, infected urinary tract requiring emergency care"
+      ],
+      "before_absent": false,
+      "after": [
+        "Markedly decreased or absent urine output with altered mental status or tachypnea suggests severe metabolic derangement or fluid overload requiring immediate medical attention",
+        "ECG changes of hyperkalemia or severe metabolic acidosis are warning signs of impending need for dialysis",
+        "Purpura, livedo reticularis, or a butterfly rash suggesting autoimmune disease/vasculitis warrants prompt nephrology referral to exclude rapidly progressive glomerulonephritis",
+        "Acute kidney injury with fever, flank pain, and pyuria requires immediate emergency department evaluation for acute pyelonephritis or infected urinary tract obstruction. Call 911 if signs of critical illness suggesting sepsis occur."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.spermatocele.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.spermatocele",
+      "path": "red_flags_zh",
+      "before": [
+        "觸診發現實質性（非透光）腫塊需立即轉診排除睪丸腫瘤",
+        "陰囊腫塊合併突發劇痛需排除睪丸扭轉等急症",
+        "腫塊快速增大或合併發燒、紅腫熱痛需排除感染或膿瘍",
+        "反覆或雙側發生合併不孕困擾，需評估是否影響精管通暢並轉診生殖泌尿科"
+      ],
+      "before_absent": false,
+      "after": [
+        "發現實質性睪丸腫塊或無法確定性質的陰囊腫塊，須儘速安排泌尿科評估及陰囊超音波，以排除睪丸腫瘤。",
+        "陰囊腫塊合併突發劇痛需排除睪丸扭轉等急症",
+        "腫塊快速增大或合併發燒、紅腫熱痛需排除感染或膿瘍",
+        "反覆或雙側發生合併不孕困擾，需評估是否影響精管通暢並轉診生殖泌尿科"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.spermatocele.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.spermatocele",
+      "path": "red_flags_en",
+      "before": [
+        "A solid (non-transilluminating) mass on palpation requires prompt referral to exclude testicular tumor",
+        "A scrotal mass with sudden severe pain requires evaluation to exclude testicular torsion or another surgical emergency",
+        "Rapid enlargement of the mass, or accompanying fever, redness, and warmth, requires evaluation for infection or abscess",
+        "Recurrent or bilateral spermatoceles with fertility concerns warrant evaluation of ductal patency and referral to reproductive urology"
+      ],
+      "before_absent": false,
+      "after": [
+        "A solid testicular mass or scrotal mass of uncertain nature requires prompt urologic assessment and scrotal ultrasonography to exclude a testicular tumor.",
+        "A scrotal mass with sudden severe pain requires evaluation to exclude testicular torsion or another surgical emergency",
+        "Rapid enlargement of the mass, or accompanying fever, redness, and warmth, requires evaluation for infection or abscess",
+        "Recurrent or bilateral spermatoceles with fertility concerns warrant evaluation of ductal patency and referral to reproductive urology"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.laryngeal_cancer.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.laryngeal_cancer",
+      "path": "red_flags_zh",
+      "before": [
+        "聲音沙啞持續超過二至三週未改善,尤其合併吸菸史,須立即轉診耳鼻喉科排除喉部惡性腫瘤",
+        "頸部出現不痛的腫塊持續超過二週,在成人應假定為惡性直到排除為止",
+        "合併吞嚥困難、單側持續耳痛(轉移痛)、不明原因體重減輕或呼吸困難,為疾病進展警訊,需優先轉診"
+      ],
+      "before_absent": false,
+      "after": [
+        "聲音沙啞持續二至三週未改善，尤其有吸菸史或其他喉癌危險因子者，須儘速轉介耳鼻喉科進行喉部檢查；如有呼吸困難或喉鳴，立即撥打 911。",
+        "頸部出現不痛的腫塊持續超過二週,在成人應假定為惡性直到排除為止",
+        "合併吞嚥困難、單側持續耳痛(轉移痛)、不明原因體重減輕或呼吸困難,為疾病進展警訊,需優先轉診"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.laryngeal_cancer.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.laryngeal_cancer",
+      "path": "red_flags_en",
+      "before": [
+        "Hoarseness persisting more than 2-3 weeks without improvement, especially with a smoking history, warrants prompt ENT referral to exclude laryngeal malignancy",
+        "A painless neck mass persisting more than 2 weeks in an adult should be presumed malignant until proven otherwise",
+        "Dysphagia, persistent unilateral ear pain (referred pain), unexplained weight loss, or breathing difficulty are warning signs of disease progression and warrant urgent referral"
+      ],
+      "before_absent": false,
+      "after": [
+        "Hoarseness persisting for two to three weeks without improvement, particularly in patients with a smoking history or other risk factors for laryngeal cancer, warrants prompt ENT referral for laryngeal examination. Call 911 immediately if breathing difficulty or stridor occurs.",
+        "A painless neck mass persisting more than 2 weeks in an adult should be presumed malignant until proven otherwise",
+        "Dysphagia, persistent unilateral ear pain (referred pain), unexplained weight loss, or breathing difficulty are warning signs of disease progression and warrant urgent referral"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.hereditary_angioedema.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.hereditary_angioedema",
+      "path": "red_flags_zh",
+      "before": [
+        "聲音改變、吞嚥困難、喘鳴或呼吸困難,提示喉部水腫可能致命,需視為急症立即送醫並準備緊急氣道處置",
+        "腹部劇痛合併噁心嘔吐,可能為腸胃道黏膜水腫發作,易被誤診為急腹症",
+        "臉部或舌頭快速腫脹並持續惡化,需儘速就醫評估呼吸道風險",
+        "已知病史者於手術、拔牙或感染等誘發因子後出現新發或加劇腫脹,需提高警覺並儘早使用備用藥物"
+      ],
+      "before_absent": false,
+      "after": [
+        "聲音改變、吞嚥困難、喘鳴或呼吸困難,提示喉部水腫可能致命,需視為急症立即送醫並準備緊急氣道處置",
+        "腹部劇痛合併噁心嘔吐,可能為腸胃道黏膜水腫發作,易被誤診為急腹症",
+        "遺傳性血管性水腫患者出現快速進展的臉部、舌頭或咽喉腫脹，須警覺呼吸道阻塞，立即撥打 911，並依既有 HAE 急救計畫使用處方急救藥物，不得延誤緊急送醫。",
+        "已知病史者於手術、拔牙或感染等誘發因子後出現新發或加劇腫脹,需提高警覺並儘早使用備用藥物"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.hereditary_angioedema.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.hereditary_angioedema",
+      "path": "red_flags_en",
+      "before": [
+        "Voice change, difficulty swallowing, stridor, or shortness of breath suggests laryngeal edema, which can be fatal, and should be treated as an emergency with immediate preparation for airway management",
+        "Severe abdominal pain with nausea and vomiting may represent a gastrointestinal mucosal edema attack and is easily mistaken for an acute abdomen",
+        "Rapidly progressive facial or tongue swelling warrants urgent evaluation for airway compromise",
+        "New or worsening swelling after known triggers such as surgery, dental procedures, or infection in a patient with known HAE warrants heightened vigilance and prompt use of on-demand medication"
+      ],
+      "before_absent": false,
+      "after": [
+        "Voice change, difficulty swallowing, stridor, or shortness of breath suggests laryngeal edema, which can be fatal, and should be treated as an emergency with immediate preparation for airway management",
+        "Severe abdominal pain with nausea and vomiting may represent a gastrointestinal mucosal edema attack and is easily mistaken for an acute abdomen",
+        "Rapidly progressing facial, tongue, or throat swelling in hereditary angioedema may threaten the airway. Call 911 immediately and use prescribed rescue medication according to the established HAE emergency plan without delaying emergency transport.",
+        "New or worsening swelling after known triggers such as surgery, dental procedures, or infection in a patient with known HAE warrants heightened vigilance and prompt use of on-demand medication"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.furuncle_carbuncle.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.furuncle_carbuncle",
+      "path": "red_flags_zh",
+      "before": [
+        "發燒、心跳加快、意識改變等全身性感染徵象，需警覺敗血症並儘速就醫",
+        "病灶位於鼻、上唇周圍「危險三角區」，有經由靜脈逆流引發海綿竇栓塞的罕見但嚴重風險",
+        "病灶周圍疼痛程度與外觀不成比例、快速擴大的紅腫或皮膚變色，需排除壞死性筋膜炎等更危急感染",
+        "反覆發作的癤或癰，需評估糖尿病、免疫功能低下或MRSA帶菌狀態等潛在因子"
+      ],
+      "before_absent": false,
+      "after": [
+        "癤或癰合併發燒、持續心跳過速或全身性感染徵象，須立即接受急診評估；出現意識改變、血壓下降或嚴重呼吸困難時，立即撥打 911。",
+        "病灶位於鼻、上唇周圍「危險三角區」，有經由靜脈逆流引發海綿竇栓塞的罕見但嚴重風險",
+        "病灶周圍疼痛程度與外觀不成比例、快速擴大的紅腫或皮膚變色，需排除壞死性筋膜炎等更危急感染",
+        "反覆發作的癤或癰，需評估糖尿病、免疫功能低下或MRSA帶菌狀態等潛在因子"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.furuncle_carbuncle.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.furuncle_carbuncle",
+      "path": "red_flags_en",
+      "before": [
+        "Systemic signs of infection—fever, tachycardia, altered mental status—raise concern for sepsis and warrant urgent medical evaluation",
+        "A lesion located in the nasal/upper-lip \"danger triangle\" carries a rare but serious risk of retrograde venous spread to cavernous sinus thrombosis",
+        "Pain disproportionate to appearance, or rapidly spreading erythema/skin discoloration—warrants excluding necrotizing fasciitis or other more dangerous infection",
+        "Recurrent furuncles or carbuncles—warrants evaluation for diabetes, immunosuppression, or MRSA colonization"
+      ],
+      "before_absent": false,
+      "after": [
+        "Furuncles or carbuncles accompanied by fever, persistent tachycardia, or signs of systemic infection require immediate emergency department evaluation. Call 911 if altered consciousness, falling blood pressure, or severe breathing difficulty occurs.",
+        "A lesion located in the nasal/upper-lip \"danger triangle\" carries a rare but serious risk of retrograde venous spread to cavernous sinus thrombosis",
+        "Pain disproportionate to appearance, or rapidly spreading erythema/skin discoloration—warrants excluding necrotizing fasciitis or other more dangerous infection",
+        "Recurrent furuncles or carbuncles—warrants evaluation for diabetes, immunosuppression, or MRSA colonization"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_pharyngitis.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_pharyngitis",
+      "path": "red_flags_zh",
+      "before": [
+        "合併嚴重呼吸困難、吞嚥困難或流口水，需排除會厭炎或扁桃腺周圍膿瘍等急症",
+        "頸部單側腫脹合併高燒及張口困難，提示可能扁桃腺周圍膿瘍，需盡速轉診",
+        "症狀超過一週未改善或反覆發作，需排除傳染性單核球增多症或其他病因",
+        "咽痛合併皮疹、關節痛，需考慮鏈球菌感染後併發症（風濕熱、腎絲球腎炎）之可能性"
+      ],
+      "before_absent": false,
+      "after": [
+        "急性咽炎伴嚴重呼吸困難、無法吞嚥唾液或異常流涎，須警覺會厭炎或深部咽喉感染造成的呼吸道阻塞，立即撥打 911。",
+        "頸部單側腫脹合併高燒及張口困難，提示可能扁桃腺周圍膿瘍，需盡速轉診",
+        "症狀超過一週未改善或反覆發作，需排除傳染性單核球增多症或其他病因",
+        "咽痛合併皮疹、關節痛，需考慮鏈球菌感染後併發症（風濕熱、腎絲球腎炎）之可能性"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.acute_pharyngitis.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.acute_pharyngitis",
+      "path": "red_flags_en",
+      "before": [
+        "Severe difficulty breathing, dysphagia, or drooling requires ruling out epiglottitis or peritonsillar abscess",
+        "Unilateral neck swelling with high fever and trismus (difficulty opening the mouth) suggests possible peritonsillar abscess — refer promptly",
+        "Symptoms persisting beyond a week without improvement, or recurrent episodes, warrant evaluation for infectious mononucleosis or other causes",
+        "Sore throat with rash or joint pain should raise concern for post-streptococcal complications (rheumatic fever, glomerulonephritis)"
+      ],
+      "before_absent": false,
+      "after": [
+        "Acute pharyngitis with severe breathing difficulty, inability to swallow saliva, or abnormal drooling may indicate airway obstruction due to epiglottitis or deep throat infection. Call 911 immediately.",
+        "Unilateral neck swelling with high fever and trismus (difficulty opening the mouth) suggests possible peritonsillar abscess — refer promptly",
+        "Symptoms persisting beyond a week without improvement, or recurrent episodes, warrant evaluation for infectious mononucleosis or other causes",
+        "Sore throat with rash or joint pain should raise concern for post-streptococcal complications (rheumatic fever, glomerulonephritis)"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.occipital_neuralgia.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.occipital_neuralgia",
+      "path": "red_flags_zh",
+      "before": [
+        "枕部疼痛合併發燒、頸部僵硬或意識改變,需排除腦膜炎或顱內感染等急症",
+        "疼痛型態由陣發性轉為持續性、合併局部無力或其他神經學缺損,需排除頸椎腫瘤、動脈剝離或其他結構性病灶,而非逕自診斷為原發性枕神經痛",
+        "近期頭頸部外傷後新發劇烈枕部疼痛,需排除椎動脈剝離等血管性急症"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發或劇烈枕部疼痛合併發燒或頸部僵硬，須立即急診排除腦膜炎或顱內感染；伴意識改變時，立即撥打 911。",
+        "疼痛型態由陣發性轉為持續性、合併局部無力或其他神經學缺損,需排除頸椎腫瘤、動脈剝離或其他結構性病灶,而非逕自診斷為原發性枕神經痛",
+        "頭頸部外傷後新發劇烈枕部疼痛，須立即急診排除頸部動脈剝離及其他嚴重外傷；如伴突發神經症狀、昏厥或意識改變，立即撥打 911。評估前不得進行頸部手法治療。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.occipital_neuralgia.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.occipital_neuralgia",
+      "path": "red_flags_en",
+      "before": [
+        "Occipital pain with fever, neck stiffness, or altered consciousness needs evaluation for meningitis or intracranial infection",
+        "A shift from paroxysmal to constant pain, or new focal weakness or other neurologic deficit, should prompt evaluation for a cervical spine tumor, arterial dissection, or other structural lesion rather than a default diagnosis of primary occipital neuralgia",
+        "New severe occipital pain after recent head/neck trauma should raise concern for vertebral artery dissection"
+      ],
+      "before_absent": false,
+      "after": [
+        "New or severe occipital pain accompanied by fever or neck stiffness requires immediate emergency department evaluation for meningitis or intracranial infection. Call 911 immediately if altered consciousness occurs.",
+        "A shift from paroxysmal to constant pain, or new focal weakness or other neurologic deficit, should prompt evaluation for a cervical spine tumor, arterial dissection, or other structural lesion rather than a default diagnosis of primary occipital neuralgia",
+        "New severe occipital pain following head or neck trauma requires immediate emergency department evaluation for cervical artery dissection and other serious injuries. Call 911 if sudden neurological symptoms, fainting, or altered consciousness occur. Do not perform cervical manual therapy before evaluation."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.pleurisy.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.pleurisy",
+      "path": "red_flags_zh",
+      "before": [
+        "胸痛合併呼吸困難、心搏過速、單側下肢腫脹,需排除肺栓塞",
+        "胸痛合併發燒、膿痰或呼吸急促,提示肺炎或膿胸可能,需儘速轉診",
+        "突發劇烈胸痛合併呼吸音消失,需排除氣胸",
+        "胸痛合併低血壓或意識改變,屬急症徵象需立即轉急診"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發胸痛合併呼吸困難、明顯心跳過速或單側下肢腫脹，須警覺肺栓塞等心肺急症，立即撥打 911。",
+        "胸痛合併發燒、膿痰或呼吸急促,提示肺炎或膿胸可能,需儘速轉診",
+        "突發劇烈胸痛合併呼吸音消失,需排除氣胸",
+        "胸痛合併低血壓或意識改變,屬急症徵象需立即轉急診"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.pleurisy.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.pleurisy",
+      "path": "red_flags_en",
+      "before": [
+        "Chest pain with dyspnea, tachycardia, and unilateral leg swelling warrants urgent evaluation to exclude pulmonary embolism",
+        "Chest pain with fever, purulent sputum, or tachypnea suggests possible pneumonia or empyema and requires prompt referral",
+        "Sudden severe chest pain with absent breath sounds should raise suspicion for pneumothorax",
+        "Chest pain with hypotension or altered mental status is an emergency sign requiring immediate referral"
+      ],
+      "before_absent": false,
+      "after": [
+        "New chest pain accompanied by difficulty breathing, marked tachycardia, or unilateral leg swelling may indicate pulmonary embolism or another cardiopulmonary emergency. Call 911 immediately.",
+        "Chest pain with fever, purulent sputum, or tachypnea suggests possible pneumonia or empyema and requires prompt referral",
+        "Sudden severe chest pain with absent breath sounds should raise suspicion for pneumothorax",
+        "Chest pain with hypotension or altered mental status is an emergency sign requiring immediate referral"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.preterm_labor.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.preterm_labor",
+      "path": "red_flags_zh",
+      "before": [
+        "規律宮縮每小時六次以上合併陰道出血或大量透明液體流出(疑似破水),需立即就醫",
+        "劇烈持續性腹痛不隨休息緩解,需排除胎盤早期剝離等急症",
+        "胎動明顯減少或消失,為胎兒窘迫警訊需緊急評估",
+        "發燒合併宮縮或分泌物異味,提示可能絨毛膜羊膜炎需緊急處理"
+      ],
+      "before_absent": false,
+      "after": [
+        "規律宮縮每小時六次以上合併陰道出血或大量透明液體流出(疑似破水),需立即就醫",
+        "孕期出現劇烈、持續且未緩解的腹痛，須警覺胎盤早期剝離等產科急症，立即撥打 911 並接受緊急產科評估。",
+        "胎動明顯減少或消失,為胎兒窘迫警訊需緊急評估",
+        "發燒合併宮縮或分泌物異味,提示可能絨毛膜羊膜炎需緊急處理"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.preterm_labor.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.preterm_labor",
+      "path": "red_flags_en",
+      "before": [
+        "Regular contractions occurring six or more times per hour with vaginal bleeding or a gush of clear fluid (suspected rupture of membranes) require immediate evaluation",
+        "Severe, constant abdominal pain that does not ease with rest should raise concern for placental abruption",
+        "Markedly decreased or absent fetal movement is a warning sign of fetal distress requiring urgent assessment",
+        "Fever with contractions or foul-smelling discharge suggests possible chorioamnionitis and needs urgent management"
+      ],
+      "before_absent": false,
+      "after": [
+        "Regular contractions occurring six or more times per hour with vaginal bleeding or a gush of clear fluid (suspected rupture of membranes) require immediate evaluation",
+        "Severe, persistent, unrelieved abdominal pain during pregnancy may indicate placental abruption or another obstetric emergency. Call 911 immediately for emergency obstetric assessment.",
+        "Markedly decreased or absent fetal movement is a warning sign of fetal distress requiring urgent assessment",
+        "Fever with contractions or foul-smelling discharge suggests possible chorioamnionitis and needs urgent management"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.vasculitis_unspecified.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.vasculitis_unspecified",
+      "path": "red_flags_zh",
+      "before": [
+        "突發劇烈頭痛、視力喪失或下顎跛行(尤其50歲以上)需立即排除巨細胞動脈炎,延誤治療可能導致永久失明",
+        "咳血合併肉眼血尿需優先排除肺腎症候群(如ANCA相關血管炎引起的肺泡出血合併急速進行性腎絲球腎炎),屬急重症",
+        "新發足下垂或單一肢體突發無力麻木需評估周邊神經缺血(多發性單神經炎)",
+        "突發劇烈腹痛需排除腸繫膜血管缺血",
+        "胸痛或呼吸困難需立即就醫評估心臟或肺血管受累"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發劇烈頭痛、視力喪失或下顎跛行(尤其50歲以上)需立即排除巨細胞動脈炎,延誤治療可能導致永久失明",
+        "咳血合併肉眼血尿，須立即急診排除肺腎症候群，包括 ANCA 相關血管炎引起的肺泡出血及急速進行性腎絲球腎炎；如伴大量咳血、呼吸困難或循環不穩定，立即撥打 911。",
+        "新發足下垂或單一肢體突發無力麻木需評估周邊神經缺血(多發性單神經炎)",
+        "突發劇烈腹痛需排除腸繫膜血管缺血",
+        "胸痛或呼吸困難需立即就醫評估心臟或肺血管受累"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.vasculitis_unspecified.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.vasculitis_unspecified",
+      "path": "red_flags_en",
+      "before": [
+        "Sudden severe headache, vision loss, or jaw claudication (especially in someone over 50) should prompt immediate evaluation for giant cell arteritis, as delayed treatment can cause permanent blindness",
+        "Coughing up blood with visible blood in the urine should raise urgent concern for a pulmonary-renal syndrome (e.g., alveolar hemorrhage with rapidly progressive glomerulonephritis in ANCA-associated vasculitis) — a critical emergency",
+        "New foot drop or sudden weakness/numbness in a single limb should be evaluated for peripheral nerve ischemia (mononeuritis multiplex)",
+        "Sudden severe abdominal pain should be evaluated for mesenteric vascular ischemia",
+        "Chest pain or shortness of breath needs immediate medical evaluation for cardiac or pulmonary vascular involvement"
+      ],
+      "before_absent": false,
+      "after": [
+        "Sudden severe headache, vision loss, or jaw claudication (especially in someone over 50) should prompt immediate evaluation for giant cell arteritis, as delayed treatment can cause permanent blindness",
+        "Hemoptysis with visible hematuria requires immediate emergency department evaluation for pulmonary-renal syndrome, including alveolar hemorrhage and rapidly progressive glomerulonephritis associated with ANCA-associated vasculitis. Call 911 for major hemoptysis, respiratory distress, or circulatory instability.",
+        "New foot drop or sudden weakness/numbness in a single limb should be evaluated for peripheral nerve ischemia (mononeuritis multiplex)",
+        "Sudden severe abdominal pain should be evaluated for mesenteric vascular ischemia",
+        "Chest pain or shortness of breath needs immediate medical evaluation for cardiac or pulmonary vascular involvement"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.ovarian_torsion.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.ovarian_torsion",
+      "path": "red_flags_zh",
+      "before": [
+        "突發劇烈單側骨盆腔痛合併噁心嘔吐本身即為紅旗症狀,即使影像血流正常亦不能排除扭轉,需立即外科評估",
+        "延遲手術介入會顯著增加卵巢壞死與喪失的可能性,懷疑扭轉應儘速安排腹腔鏡探查",
+        "懷孕期間新發劇烈單側腹痛需列入卵巢扭轉之鑑別診斷,避免僅歸因於一般妊娠不適",
+        "反覆間歇性劇痛可能為間歇性扭轉(自發性復位後再發),仍需緊急影像與婦科評估以防真正扭轉發生"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發劇烈單側骨盆腔痛合併噁心嘔吐本身即為紅旗症狀,即使影像血流正常亦不能排除扭轉,需立即外科評估",
+        "疑似卵巢扭轉須立即急診並接受緊急婦科手術評估；延誤處置可能造成卵巢缺血、組織壞死及卵巢功能喪失。不得以針灸或其他非手術治療延誤評估。",
+        "懷孕期間新發劇烈單側腹痛需列入卵巢扭轉之鑑別診斷,避免僅歸因於一般妊娠不適",
+        "反覆間歇性劇痛可能為間歇性扭轉(自發性復位後再發),仍需緊急影像與婦科評估以防真正扭轉發生"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.ovarian_torsion.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.ovarian_torsion",
+      "path": "red_flags_en",
+      "before": [
+        "Sudden, severe unilateral pelvic pain with nausea and vomiting is itself the red flag; normal Doppler flow on imaging does not exclude torsion and warrants immediate surgical evaluation",
+        "Delayed surgical intervention significantly increases the likelihood of ovarian necrosis and loss, so suspected torsion should prompt urgent laparoscopic exploration",
+        "New severe unilateral abdominal pain during pregnancy should be included in the differential for ovarian torsion rather than attributed only to routine pregnancy discomfort",
+        "Recurrent intermittent severe pain may represent intermittent torsion (spontaneous detorsion with recurrence) and still requires emergency imaging and gynecologic evaluation to prevent a completed torsion"
+      ],
+      "before_absent": false,
+      "after": [
+        "Sudden, severe unilateral pelvic pain with nausea and vomiting is itself the red flag; normal Doppler flow on imaging does not exclude torsion and warrants immediate surgical evaluation",
+        "Suspected ovarian torsion requires immediate emergency department evaluation and emergency gynecologic surgical assessment. Delayed treatment may result in ovarian ischemia, tissue necrosis, and loss of ovarian function. Acupuncture or other nonsurgical treatments must not delay evaluation.",
+        "New severe unilateral abdominal pain during pregnancy should be included in the differential for ovarian torsion rather than attributed only to routine pregnancy discomfort",
+        "Recurrent intermittent severe pain may represent intermittent torsion (spontaneous detorsion with recurrence) and still requires emergency imaging and gynecologic evaluation to prevent a completed torsion"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hypochondriac_pain.red_flags_zh",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hypochondriac_pain",
+      "path": "red_flags_zh",
+      "before": [
+        "合併黑便、吐血 → 排除消化道出血",
+        "合併高燒 → 排除膽囊炎／膽管炎",
+        "合併皮膚鞏膜黃染 → 排除膽道阻塞",
+        "合併頭暈、意識模糊或暈厥 → 排除脾臟破裂等內出血急症",
+        "合併呼吸困難或胸悶 → 需排除心因性放射痛",
+        "劇痛合併腹部膨脹，或用力活動後加劇 → 需立即就醫"
+      ],
+      "before_absent": false,
+      "after": [
+        "合併黑便、吐血 → 排除消化道出血",
+        "合併高燒 → 排除膽囊炎／膽管炎",
+        "合併皮膚鞏膜黃染 → 排除膽道阻塞",
+        "脅肋部疼痛合併明顯頭暈、意識模糊、近乎暈厥或暈厥，須警覺脾臟破裂等內出血急症，立即撥打 911。",
+        "合併呼吸困難或胸悶 → 需排除心因性放射痛",
+        "劇痛合併腹部膨脹，或用力活動後加劇 → 需立即就醫"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.sym.hypochondriac_pain.red_flags_en",
+      "op": "correct",
+      "file": "data/symptoms/symptoms.json",
+      "record_id": "sym.hypochondriac_pain",
+      "path": "red_flags_en",
+      "before": [
+        "Blood in stool or vomit accompanying the pain → rule out gastrointestinal bleeding",
+        "High fever with the pain → rule out cholecystitis/cholangitis",
+        "Jaundice (yellowing of skin/eyes) accompanying the pain → rule out biliary obstruction",
+        "Dizziness, confusion or fainting with the pain → rule out internal bleeding such as splenic rupture",
+        "Trouble breathing or chest tightness with the pain → rule out a cardiac source of referred pain",
+        "Severe pain with visible abdominal swelling, or pain that worsens with exertion → seek care immediately"
+      ],
+      "before_absent": false,
+      "after": [
+        "Blood in stool or vomit accompanying the pain → rule out gastrointestinal bleeding",
+        "High fever with the pain → rule out cholecystitis/cholangitis",
+        "Jaundice (yellowing of skin/eyes) accompanying the pain → rule out biliary obstruction",
+        "Hypochondriac pain accompanied by significant dizziness, confusion, near-fainting, or fainting may indicate internal bleeding, including splenic rupture. Call 911 immediately.",
+        "Trouble breathing or chest tightness with the pain → rule out a cardiac source of referred pain",
+        "Severe pain with visible abdominal swelling, or pain that worsens with exertion → seek care immediately"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.dacryocystitis.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.dacryocystitis",
+      "path": "red_flags_zh",
+      "before": [
+        "急性紅腫合併發燒、眼球運動受限或視力改變,需排除蜂窩性組織炎向眼眶擴散",
+        "淚囊區出現血性分泌物、質地堅硬固定的腫塊,或抗生素治療無效、術後反覆復發,需警覺淚囊腫瘤可能",
+        "嬰幼兒合併全身發燒、活動力下降需優先排除敗血症或眶隔前蜂窩組織炎"
+      ],
+      "before_absent": false,
+      "after": [
+        "急性紅腫合併發燒、眼球運動受限或視力改變,需排除蜂窩性組織炎向眼眶擴散",
+        "淚囊區出現血性分泌物、質地堅硬固定的腫塊,或抗生素治療無效、術後反覆復發,需警覺淚囊腫瘤可能",
+        "嬰幼兒淚囊炎合併發燒及明顯活動力下降，須立即急診排除嚴重感染、敗血症或眼眶周圍感染；若難以喚醒、呼吸困難或出現循環不穩定徵象，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.dacryocystitis.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.dacryocystitis",
+      "path": "red_flags_en",
+      "before": [
+        "Acute swelling with fever, restricted eye movement, or vision change raises concern for spread to orbital cellulitis and warrants urgent evaluation",
+        "Bloody discharge, a firm fixed mass over the lacrimal sac, or failure to respond to antibiotics/recurrence after prior dacryocystorhinostomy should raise suspicion for lacrimal sac malignancy",
+        "In infants, associated fever and lethargy should prompt urgent evaluation to exclude sepsis or preseptal cellulitis"
+      ],
+      "before_absent": false,
+      "after": [
+        "Acute swelling with fever, restricted eye movement, or vision change raises concern for spread to orbital cellulitis and warrants urgent evaluation",
+        "Bloody discharge, a firm fixed mass over the lacrimal sac, or failure to respond to antibiotics/recurrence after prior dacryocystorhinostomy should raise suspicion for lacrimal sac malignancy",
+        "Dacryocystitis in infants or young children accompanied by fever and markedly reduced activity requires immediate emergency department evaluation for serious infection, sepsis, or periorbital infection. Call 911 if the child is difficult to awaken, has difficulty breathing, or shows signs of circulatory instability."
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.cipn.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.cipn",
+      "path": "red_flags_zh",
+      "before": [
+        {
+          "finding": "新出現吞嚥、呼吸困難或快速惡化無力",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診並通知腫瘤團隊",
+          "rationale": "可能有嚴重運動神經受累或其他急症",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        },
+        {
+          "finding": "神經症狀影響走路、跌倒、精細動作或日常安全",
+          "urgency_level": "same_day",
+          "recommended_action": "在下一次化療前立即通知腫瘤團隊",
+          "rationale": "可能需要調整抗癌治療以限制永久神經損傷",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        }
+      ],
+      "before_absent": false,
+      "after": [
+        {
+          "finding": "新出現吞嚥、呼吸困難或快速惡化無力",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診並通知腫瘤團隊",
+          "rationale": "可能有嚴重運動神經受累或其他急症",
+          "source": "NCI 美國國家癌症研究所:周邊神經病變與癌症治療"
+        },
+        {
+          "finding": "化療相關神經症狀影響步行、精細動作、日常安全或造成跌倒",
+          "urgency_level": "same_day",
+          "recommended_action": "當日通知腫瘤醫療團隊,不得延遲至下一次化療開始後;是否調整治療由腫瘤團隊決定",
+          "rationale": "可能需要調整抗癌治療以限制永久神經損傷",
+          "source": "NCI 美國國家癌症研究所:周邊神經病變與癌症治療"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.cond.cipn.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.cipn",
+      "path": "red_flags_en",
+      "before": [
+        {
+          "finding": "New swallowing/breathing difficulty or rapidly worsening weakness",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek emergency care and notify oncology immediately",
+          "rationale": "May indicate severe motor-nerve involvement or another emergency",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        },
+        {
+          "finding": "Neuropathy affecting walking, falls, fine motor tasks, or daily safety",
+          "urgency_level": "same_day",
+          "recommended_action": "Notify oncology promptly before the next chemotherapy dose",
+          "rationale": "Cancer treatment may need adjustment to limit permanent nerve injury",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        }
+      ],
+      "before_absent": false,
+      "after": [
+        {
+          "finding": "New swallowing/breathing difficulty or rapidly worsening weakness",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek emergency care and notify oncology immediately",
+          "rationale": "May indicate severe motor-nerve involvement or another emergency",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        },
+        {
+          "finding": "Chemotherapy-related neuropathy affecting walking, fine motor tasks, daily safety, or causing falls",
+          "urgency_level": "same_day",
+          "recommended_action": "Same-day notification of the oncology team, before the next chemotherapy administration. Treatment changes must be directed by the oncology team",
+          "rationale": "Cancer treatment may need adjustment to limit permanent nerve injury",
+          "source": "NCI — Nerve Problems (Peripheral Neuropathy) and Cancer Treatment"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.exam.cn5_trigeminal.if_positive",
+      "op": "correct",
+      "file": "data/exams/clinical_exams.json",
+      "record_id": "exam.cn5_trigeminal",
+      "path": "if_positive",
+      "before": {
+        "action_tier": "urgent_referral",
+        "context_zh": "發現新發三叉神經感覺缺損、咀嚼肌無力或合併其他腦神經異常時",
+        "context_en": "New trigeminal sensory deficit, masticatory weakness, or accompanying cranial nerve signs",
+        "text_zh": "新發顏面感覺缺損或腦神經異常可能提示腦幹或顱底病變，須儘速轉介神經科評估；若伴突發中風徵象則立即急診轉介。",
+        "text_en": "New trigeminal deficit or cranial nerve abnormality may indicate brainstem or skull-base pathology requiring prompt medical evaluation; call 911 immediately if acute stroke signs are present.",
+        "tier_basis": {
+          "source": "sp_cn_testing",
+          "quote_en": "Abnormalities discovered during the examination can be valuable harbingers of neurologic pathologies such as mass lesions or disease progression requiring urgent intervention (ie, enlarging intracranial aneurysm)."
+        },
+        "sources": [
+          "sp_cn5",
+          "sp_cn_testing"
+        ]
+      },
+      "before_absent": false,
+      "after": {
+        "action_tier": "urgent_referral",
+        "context_zh": "發現新發三叉神經感覺缺損、咀嚼肌無力或合併其他腦神經異常時",
+        "context_en": "New trigeminal sensory deficit, masticatory weakness, or accompanying cranial nerve signs",
+        "text_zh": "新發顏面感覺缺損或腦神經異常可能提示腦幹或顱底病變，須儘速轉介神經科評估；若伴突發中風徵象，立即撥打 911，即使症狀自行改善亦不得延誤。",
+        "text_en": "New trigeminal deficit or cranial nerve abnormality may indicate brainstem or skull-base pathology requiring prompt medical evaluation; if sudden signs of stroke occur, call 911 immediately, even if symptoms improve spontaneously.",
+        "tier_basis": {
+          "source": "sp_cn_testing",
+          "quote_en": "Abnormalities discovered during the examination can be valuable harbingers of neurologic pathologies such as mass lesions or disease progression requiring urgent intervention (ie, enlarging intracranial aneurysm)."
+        },
+        "sources": [
+          "sp_cn5",
+          "sp_cn_testing"
+        ]
+      }
+    }
+  ]
+}
