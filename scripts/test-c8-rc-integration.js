@@ -164,6 +164,16 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
     check(`香港寫法/${t}`, () => { const h = A.findDrugMentions("服用" + t + " 100 mg"); return (h.length === 1 && h[0].drugIds.join() === "drug.aspirin" && h[0].classes.join() === "antiplatelet" && typed(t) === 1 && inText(t) >= 1 && blood(last({ westernMeds: t })) === "mention/上次西藥" && flags("服用" + t) === "safety.antiplatelet/present" && offered(mk({ agentExposures: [row({ nameText: t })] }))) || JSON.stringify([h, typed(t), inText(t), flags("服用" + t)]); });
   check("香港寫法/過敏不算在用", () => flags("對阿士匹靈過敏") === "safety.antiplatelet/allergy" || flags("對阿士匹靈過敏"));
   check("香港寫法/標準寫法照舊只認一次", () => (hit("阿斯匹靈") === "阿斯匹靈" && hit("阿司匹林") === "阿司匹林") || [hit("阿斯匹靈"), hit("阿司匹林")].join());
+  // 結帳讀病例「目前用藥」文字欄(Ting 2026-12-28)
+  const read1 = (x) => { const a = NEW.AVS.assessSafety({ kase: x, note: {} }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).join()].join("/"); };
+  const AC1 = "anticoagulant", AP1 = "antiplatelet";
+  for (const [t, want] of [["Warfarin 5 mg daily\nMetformin 500 mg", AC1 + "/active"], ["Eliquis", AC1 + "/review"], ["每天服用可邁丁", AC1 + "/active"], ["亞士匹靈 100mg", AP1 + "/review"], ["ASA 81 mg", AP1 + "/review"], ["Metformin, Plavix, fish oil", AP1 + "/review"], ["stopped Plavix last week", AP1 + "/review"],
+    ["no warfarin", "/cleared"], ["aspirin allergy", "/allergy"], ["5-ASA 800 mg", "/"], ["Metformin\nLisinopril", "/"], ["none", "/"], ["", "/"], ["norethindrone for heavy bleeding", "/"], ["birth control to prevent pregnancy", "/"]])
+    check(`目前用藥欄/${JSON.stringify(t)}`, () => read1({ currentMeds: t }) === want || read1({ currentMeds: t }));
+  check("目前用藥欄/用藥帳已停、文字還在用 → 列矛盾", () => read1({ currentMeds: "warfarin 5 mg daily", ...MED("stopped") }) === AC1 + "/conflict" || read1({ currentMeds: "warfarin 5 mg daily", ...MED("stopped") }));
+  check("目前用藥欄/旗標寫沒有、文字寫在用 → 列矛盾", () => read1({ currentMeds: "Eliquis 5 mg BID", safetyFlags: ["no anticoagulants"] }) === AC1 + "/conflict" || read1({ currentMeds: "Eliquis 5 mg BID", safetyFlags: ["no anticoagulants"] }));
+  check("目前用藥欄/用藥帳也有同一個藥 → 只列一次", () => read1({ currentMeds: "warfarin", ...MED("current") }) === AC1 + "/active" || read1({ currentMeds: "warfarin", ...MED("current") }));
+  check("目前用藥欄/提醒預設勾選,原文不印給病人、不進定稿", () => { const k = plain(mk({ currentMeds: "Eliquis 5 mg SECRETWORD" })), d = NEW.box.buildAvsDraftFor(k, noteOf(k)), s = NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")[0]; return (d.renderedAdvice.some((a) => a.selected && /抗凝血/.test(a.text_zh)) && !JSON.stringify(s).includes("SECRETWORD") && !NEW.AVS.renderPatientHtml(s, {}).includes("SECRETWORD") && s.medicationInstructionsSnapshot.length === 0) || JSON.stringify(s).slice(0, 300); });
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));

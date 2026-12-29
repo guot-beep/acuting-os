@@ -234,7 +234,7 @@
   const TOKEN_ALIASES = { "safety.anticoagulant_use": ["safety.anticoagulant", "present"], "safety.possible_pregnancy": ["safety.pregnancy", "suspected"] };
   /* 契約 §4 收下、但還沒有建議規則的 token。認得它們,才不會被文字比對誤接到別的項目(active_heavy_bleeding ≠ bleeding_tendency)。 */
   const CONTRACT_TOKENS = ["safety.active_heavy_bleeding", "safety.post_exertional_malaise", "safety.hormone_sensitive_malignancy", "safety.potassium_restriction_ordered"];
-  const PRESENT_BUT_REVIEW = new Set(["mention_only", "class_unconfirmed", "symptom_not_tendency", "status_vs_stop_date"]);
+  const PRESENT_BUT_REVIEW = new Set(["mention_only", "class_unconfirmed", "symptom_not_tendency", "status_vs_stop_date", "listed_as_current"]);
   function levelOf(r) {
     if (r.state === "absent" || r.state === "allergy" || r.state === "unrelated") return "L0";
     if (r.state === "other_person") return r.reason === "about_someone_else" ? "L0" : "L2";
@@ -302,6 +302,16 @@
     return rows;
   }
 
+  /* 病例「目前用藥」文字欄(Ting 2026-12-28:結帳也要讀)。一行一條,跟旗標同一套判讀(否定、過敏、已停、別人的)。
+   * 只收用藥與治療類:這欄常寫用藥原因(for heavy bleeding、避孕),拿去判懷孕或出血傾向會誤報。
+   * 只有藥名、沒寫每天或服用中的 → 列「確認」:欄名是目前用藥,但文字沒有日期。沒認出來的行不列「沒有規則」,不然每種藥都會出現。 */
+  const MED_TEXT_TOKENS = new Set([...DRUG_TOKENS, ...ONCOLOGY, "safety.immunosuppressed"]);
+  function currentMedsRows(kase) {
+    const lines = String(kase.currentMeds || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+    return explainSafetyFlags(lines).filter((r) => MED_TEXT_TOKENS.has(r.token))
+      .map((r) => (r.reason === "mention_only" ? { ...r, reason: "listed_as_current" } : r));
+  }
+
   /* 契約 §4 第 3 點:懷孕、大量出血的「沒有」只在當次就診有效。病例層的旗標沒有日期,所以病例層寫的「not pregnant」
    * 不能一直算數;這次就診(note)也寫了沒有,才算沒有。 */
   const PER_VISIT_TOKENS = new Set(["safety.pregnancy", "safety.active_heavy_bleeding"]);
@@ -317,7 +327,7 @@
     const absentNow = new Set(visit.filter((r) => r.state === "absent").map((r) => r.token));
     for (const r of base) if (r.state === "absent" && PER_VISIT_TOKENS.has(r.token) && !absentNow.has(r.token)) Object.assign(r, { state: "unknown", reason: "absence_expired", level: "L2" });
     const allergyRows = tag(explainSafetyFlags(String(kase.allergies || "").split(/[;；\n]/)), "allergies").filter((r) => r.drugId || r.kind);
-    const all = [...visit, ...base, ...medicationRows(kase, note, drugs)];
+    const all = [...visit, ...base, ...medicationRows(kase, note, drugs), ...tag(currentMedsRows(kase), "current_meds")];
 
     // 過敏:獨立一條線。過敏欄裡的藥名就算沒寫「過敏」兩個字也算;看得懂的「沒有」才不算
     const allergies = new Map();
@@ -372,10 +382,10 @@
   /* ---- 醫師端文字(只在結帳畫面,不進 snapshot、不進病人文件)--------------
    * 只說「病歷寫了什麼、要確認什麼」。不寫停藥、改藥、劑量或能不能治療。 */
   const TOKEN_ZH = { "safety.anticoagulant": "抗凝血藥", "safety.antiplatelet": "抗血小板藥", "safety.active_chemotherapy": "化療", "safety.active_radiation": "放療", "safety.immunosuppressed": "免疫抑制", "safety.pregnancy": "懷孕", "safety.bleeding_tendency": "出血傾向", "safety.pacemaker": "心律調節器", "safety.diabetes": "糖尿病", "safety.active_heavy_bleeding": "大量出血", "safety.post_exertional_malaise": "活動後不適", "safety.hormone_sensitive_malignancy": "荷爾蒙敏感腫瘤", "safety.potassium_restriction_ordered": "限鉀醫囑" };
-  const SOURCE_ZH = { visit_flag: "本次安全旗標", case_flag: "病例安全旗標", ledger: "用藥帳", visit_medication: "本次 SOAP 西藥", allergies: "過敏欄" };
+  const SOURCE_ZH = { visit_flag: "本次安全旗標", case_flag: "病例安全旗標", ledger: "用藥帳", visit_medication: "本次 SOAP 西藥", current_meds: "目前用藥欄", allergies: "過敏欄" };
   const REASON_ZH = {
     stated: "寫明有", not_stopped: "寫明沒有停", canonical_token: "標準旗標", legacy_token: "標準旗標(舊寫法)", ledger_current: "使用中", ledger_prn: "需要時才用", visit_medication: "這次有勾選",
-    mention_only: "只有名稱,沒寫是不是正在用", class_unconfirmed: "只寫總稱,不知道是哪一類、哪個藥", symptom_not_tendency: "寫的是出血,不是出血傾向", status_vs_stop_date: "狀態寫使用中,卻有停用日期",
+    mention_only: "只有名稱,沒寫是不是正在用", listed_as_current: "列在目前用藥,沒有日期", class_unconfirmed: "只寫總稱,不知道是哪一類、哪個藥", symptom_not_tendency: "寫的是出血,不是出血傾向", status_vs_stop_date: "狀態寫使用中,卻有停用日期",
     stated_uncertain: "寫法不確定", positive_test: "驗孕寫陽性", stated_unknown: "寫明不清楚", not_assessed: "還沒問或還沒查", absence_expired: "病例層寫沒有,但沒有日期;這次還沒確認",
     stated_past: "過去有", stated_resolved: "已停或已結束", stated_recently_stopped: "最近才停", ledger_stopped: "已停用", ledger_status_unknown: "狀態沒填或不明", temporarily_held: "暫停中", not_started: "還沒開始",
     id_name_mismatch: "連結的藥和名稱對不上", family_history: "家人的病史", subject_unclear: "不確定說的是病人還是別人", about_someone_else: "是別人的,不是病人",
