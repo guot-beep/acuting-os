@@ -41132,6 +41132,9 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/TaoRen.html"
         ]
       },
       "card_grade": "partial",
@@ -41185,7 +41188,10 @@
         "Laxative effect, lubricating the intestines to promote bowel movement",
         "Anti-hepatic fibrosis effect"
       ],
-      "part_used_en": "Dried ripe seed kernel"
+      "part_used_en": "Dried ripe seed kernel",
+      "safety_flags": [
+        "anticoagulant_review"
+      ]
     },
     {
       "id": "herb.hong_hua",
@@ -75772,7 +75778,7 @@
         "活血通經；祛風利濕；引血下行"
       ],
       "cautions_zh": [
-        "孕婦慎用"
+        "孕婦禁用"
       ],
       "study_tags": [
         "單味中藥",
@@ -75941,6 +75947,9 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/ChuanNiuXi.html"
         ]
       },
       "card_grade": "partial",
@@ -75951,7 +75960,7 @@
         "Directs Blood and Fire downward"
       ],
       "cautions_en": [
-        "Use cautiously in pregnancy."
+        "Contraindicated in pregnancy."
       ],
       "contraindications_zh": [
         "孕婦禁用；月經過多者忌服。"
@@ -75987,7 +75996,11 @@
         "Anticoagulant effects and improved lower-limb circulation",
         "Uterine contraction effect"
       ],
-      "part_used_en": "Dried root"
+      "part_used_en": "Dried root",
+      "safety_flags": [
+        "bleeding_review",
+        "pregnancy_caution"
+      ]
     },
     {
       "id": "herb.dan_zhu_ye",
@@ -76052,6 +76065,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row30"
+        ],
+        "safety_flags": [
+          "https://www.yantai.gov.cn/col/col93842/art/2026/art_090b11edfcd64950916b9e5c28308fb2.html"
         ]
       },
       "card_grade": "partial",
@@ -76089,7 +76105,10 @@
       "contraindications_en": [
         "Use with caution in pregnancy and in Yin deficiency with effulgent Fire."
       ],
-      "part_used_en": "Leaf and stem"
+      "part_used_en": "Leaf and stem",
+      "safety_flags": [
+        "pregnancy_review"
+      ]
     },
     {
       "id": "herb.fu_shen",
@@ -77036,6 +77055,9 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://herbaltcm.sn.polyu.edu.hk/tc/herbal/ricepaperplant-pith"
         ]
       },
       "card_grade": "partial",
@@ -77072,7 +77094,10 @@
         "Promotes lactation",
         "Regulates lipids and has anti-inflammatory effects"
       ],
-      "part_used_en": "Stem pith"
+      "part_used_en": "Stem pith",
+      "safety_flags": [
+        "pregnancy_review"
+      ]
     },
     {
       "id": "herb.sha_shen",
@@ -77229,6 +77254,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row110"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/BaiWei.html"
         ]
       },
       "card_grade": "partial",
@@ -77254,7 +77282,10 @@
       "contraindications_en": [
         "Use with caution in patients with Spleen-Stomach deficiency-cold, reduced appetite, and loose stools."
       ],
-      "part_used_en": "Root"
+      "part_used_en": "Root",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.zi_su_zi",
@@ -77889,6 +77920,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/臺灣中藥典第四版英文版.md#p303"
+        ],
+        "safety_flags": [
+          "https://www.dayi.org.cn/cmedical/300236"
         ]
       },
       "card_grade": "partial",
@@ -77930,7 +77964,10 @@
       "contraindications_en": [
         "Use with caution in patients with Spleen-Stomach deficiency-cold who are not bleeding."
       ],
-      "part_used_en": "Aerial part or root"
+      "part_used_en": "Aerial part or root",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.xiao_ji",
@@ -77995,6 +78032,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row304"
+        ],
+        "safety_flags": [
+          "https://m.dayi.org.cn/qa/228399"
         ]
       },
       "card_grade": "partial",
@@ -78036,7 +78076,10 @@
       "contraindications_en": [
         "Use with caution in patients with Spleen-Stomach Cold deficiency who have no bleeding."
       ],
-      "part_used_en": "Aerial part and rhizome"
+      "part_used_en": "Aerial part and rhizome",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.she_gan",
@@ -78096,6 +78139,10 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row45"
+        ],
+        "safety_flags": [
+          "https://herbaltcm.sn.polyu.edu.hk/tc/herbal/blackberrylily-rhizome",
+          "https://www.dayi.org.cn/cmedical/303416.html"
         ]
       },
       "card_grade": "partial",
@@ -78137,7 +78184,11 @@
       "contraindications_en": [
         "Use with caution in Spleen deficiency with loose stools and in pregnancy."
       ],
-      "part_used_en": "Rhizome"
+      "part_used_en": "Rhizome",
+      "safety_flags": [
+        "pregnancy_review",
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.sang_bai_pi",
@@ -78405,6 +78456,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/臺灣中藥典第四版英文版.md#p582"
+        ],
+        "safety_flags": [
+          "https://s.dayi.org.cn/mip/s/cmedical/301310.html"
         ]
       },
       "card_grade": "partial",
@@ -78448,7 +78502,10 @@
       "contraindications_en": [
         "Use with caution in Spleen-Stomach deficiency cold."
       ],
-      "part_used_en": "Flower"
+      "part_used_en": "Flower",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.bai_bian_dou",
@@ -78610,6 +78667,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/臺灣中藥典第四版英文版.md#p408"
+        ],
+        "safety_flags": [
+          "https://m.dayi.org.cn/qa/228269"
         ]
       },
       "card_grade": "partial",
@@ -78654,7 +78714,10 @@
       "contraindications_en": [
         "Use with caution in Spleen-Stomach deficiency cold and in those with frequent urination."
       ],
-      "part_used_en": "Rhizome"
+      "part_used_en": "Rhizome",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.bai_fu_zi",
@@ -78881,7 +78944,11 @@
         "exam_pearl": [
           "curriculum/board/NCBAHM_CH_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf"
         ],
-        "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/ZhiBaiFuZi.html"
+        "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/ZhiBaiFuZi.html",
+        "safety_flags": [
+          "https://www.cmro.gov.hk/html/b5/useful_information/public_health/pamphlet/General_Knowledge_of_Toxic_Chinese_Herbal_Medicines.html",
+          "https://herbaltcm.sn.polyu.edu.hk/herbal/giant-typhonium-rhizome"
+        ]
       },
       "key_pairs": [],
       "related_formulas": [
@@ -78952,6 +79019,10 @@
       "pao_zhi_notes_en": [
         "Processed Bai Fu Zi (Zhi Bai Fu Zi), after processing to reduce its toxicity, is used for internal administration.",
         "Raw Bai Fu Zi has stronger toxicity and irritant properties and is used for external application only."
+      ],
+      "safety_flags": [
+        "toxicity_review",
+        "dose_preparation_review"
       ]
     },
     {
@@ -79233,6 +79304,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; American Dragon (americandragon.com); Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row3"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/ShiJueMing.html"
         ]
       },
       "card_grade": "partial",
@@ -79274,7 +79348,10 @@
       "contraindications_en": [
         "Use with caution in Spleen-Stomach deficiency cold and in the absence of excess Fire; decoct first."
       ],
-      "part_used_en": "Shell"
+      "part_used_en": "Shell",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.ling_yang_jiao",
@@ -79335,7 +79412,10 @@
         ],
         "modern_functions_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
-        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; American Dragon (americandragon.com); Taiwan Herbal Pharmacopoeia 4th ed."
+        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; American Dragon (americandragon.com); Taiwan Herbal Pharmacopoeia 4th ed.",
+        "safety_flags": [
+          "https://yjj.beijing.gov.cn/yjj/resource/cms/article/435858/435995/2017110815415432289.pdf"
+        ]
       },
       "card_grade": "partial",
       "cautions_en": [
@@ -79370,6 +79450,9 @@
       ],
       "contraindications_en": [
         "Use with caution in Spleen-Stomach deficiency cold; use with caution during pregnancy."
+      ],
+      "safety_flags": [
+        "cold_digestive_weakness"
       ]
     },
     {
@@ -79525,6 +79608,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/臺灣中藥典第四版英文版.md#p465"
+        ],
+        "safety_flags": [
+          "https://s.dayi.org.cn/mip/s/cmedical/301178.html"
         ]
       },
       "card_grade": "partial",
@@ -79562,7 +79648,10 @@
       "contraindications_en": [
         "Use with caution in Spleen-Stomach Yang deficiency Cold."
       ],
-      "part_used_en": "Leaf"
+      "part_used_en": "Leaf",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.bian_xu",
@@ -80055,6 +80144,9 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/WuLingZhi.html"
         ]
       },
       "card_grade": "partial",
@@ -80105,7 +80197,10 @@
         "Dilates coronary vessels and increases blood flow",
         "Bidirectional regulation of blood coagulation — both anticoagulant and hemostatic"
       ],
-      "part_used_en": "Dried feces"
+      "part_used_en": "Dried feces",
+      "safety_flags": [
+        "incompatibility_review"
+      ]
     },
     {
       "id": "herb.bie_jia",
@@ -80168,6 +80263,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row86"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/BieJia.html"
         ]
       },
       "card_grade": "partial",
@@ -80186,7 +80284,7 @@
         "Nourishes Yin and subdues Yang; softens hardness and dissipates nodules"
       ],
       "contraindications_zh": [
-        "脾胃虛寒、食少便溏及孕婦慎用。"
+        "孕婦禁用；脾胃虛寒、食少便溏者慎用。"
       ],
       "modern_functions_zh": [
         "抗腫瘤",
@@ -80212,9 +80310,13 @@
         "Kidney"
       ],
       "contraindications_en": [
-        "Use with caution in Spleen-Stomach deficiency cold, poor appetite with loose stools, and in pregnancy."
+        "Contraindicated in pregnancy; use with caution in Spleen-Stomach deficiency cold and poor appetite with loose stools."
       ],
-      "part_used_en": "Shell"
+      "part_used_en": "Shell",
+      "safety_flags": [
+        "pregnancy_caution",
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.wu_mei",
@@ -80915,6 +81017,10 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/臺灣中藥典第四版英文版.md#p389"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/BaiGuo.html",
+          "https://pubmed.ncbi.nlm.nih.gov/11240603/"
         ]
       },
       "card_grade": "partial",
@@ -80945,7 +81051,12 @@
       "contraindications_en": [
         "Slightly toxic; eating it raw or in excessive amounts readily causes poisoning; use with caution in children and pregnant women."
       ],
-      "part_used_en": "Ripe seed"
+      "part_used_en": "Ripe seed",
+      "safety_flags": [
+        "pregnancy_review",
+        "toxicity_review",
+        "pediatric_review"
+      ]
     },
     {
       "id": "herb.yi_tang",
@@ -81193,6 +81304,9 @@
         ],
         "contraindications_en": [
           "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p20"
+        ],
+        "safety_flags": [
+          "https://www.cmro.gov.hk/html/b5/useful_information/public_health/publication/Interesting_Chinese_Herbs_2.html"
         ]
       },
       "card_grade": "partial",
@@ -81216,6 +81330,9 @@
       "channels_en": [
         "Heart",
         "Spleen"
+      ],
+      "safety_flags": [
+        "pregnancy_caution"
       ]
     },
     {
@@ -81277,6 +81394,9 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row44"
+        ],
+        "safety_flags": [
+          "https://www.bjzhongyi.com/gzb_kpyd_detail/17118.html"
         ]
       },
       "card_grade": "partial",
@@ -81316,7 +81436,10 @@
       "contraindications_en": [
         "Contraindicated in Spleen deficiency with loose stools."
       ],
-      "part_used_en": "Seed"
+      "part_used_en": "Seed",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.gao_ben",
@@ -82003,6 +82126,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row207"
+        ],
+        "safety_flags": [
+          "https://herbaltcm.sn.polyu.edu.hk/tc/herbal/arnebia-root"
         ]
       },
       "card_grade": "partial",
@@ -82035,7 +82161,10 @@
       "contraindications_en": [
         "Contraindicated in Spleen-Stomach deficiency with loose stools."
       ],
-      "part_used_en": "Root"
+      "part_used_en": "Root",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.chuan_xin_lian",
@@ -82095,6 +82224,10 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row15"
+        ],
+        "safety_flags": [
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/andrographis",
+          "https://kmweb.moa.gov.tw/subject/subject.php?id=37271&print=Y"
         ]
       },
       "card_grade": "partial",
@@ -82143,7 +82276,12 @@
       "contraindications_en": [
         "Contraindicated in Spleen-Stomach deficiency cold; not to be taken long-term in large doses (slightly toxic)."
       ],
-      "part_used_en": "Aerial part"
+      "part_used_en": "Aerial part",
+      "safety_flags": [
+        "hypotension",
+        "allergy_review",
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.shan_dou_gen",
@@ -82203,6 +82341,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row61"
+        ],
+        "safety_flags": [
+          "https://www.cmro.gov.hk/html/b5/useful_information/public_health/publication/AdverseEvents3.html"
         ]
       },
       "card_grade": "partial",
@@ -82247,7 +82388,12 @@
       "contraindications_en": [
         "Contraindicated in patients with Spleen-Stomach Cold deficiency; toxic in excess — adult daily dose should not exceed 6g."
       ],
-      "part_used_en": "Root"
+      "part_used_en": "Root",
+      "safety_flags": [
+        "cold_digestive_weakness",
+        "toxicity_review",
+        "dose_preparation_review"
+      ]
     },
     {
       "id": "herb.ma_chi_xian",
@@ -82305,6 +82451,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row269"
+        ],
+        "safety_flags": [
+          "https://herbaltcm.sn.polyu.edu.hk/herbal/purslane-herb"
         ]
       },
       "card_grade": "partial",
@@ -82341,7 +82490,10 @@
       "contraindications_en": [
         "Contraindicated in patients with Spleen deficiency and loose stools."
       ],
-      "part_used_en": "Aerial part"
+      "part_used_en": "Aerial part",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.chui_pen_cao",
@@ -82397,7 +82549,10 @@
         ],
         "modern_functions_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
-        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed."
+        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
+        "safety_flags": [
+          "https://www.dayi.org.cn/cmedical/300195"
+        ]
       },
       "card_grade": "partial",
       "cautions_en": [
@@ -82431,6 +82586,9 @@
       ],
       "contraindications_en": [
         "Use with caution in those with Spleen-Stomach deficiency cold."
+      ],
+      "safety_flags": [
+        "cold_digestive_weakness"
       ]
     },
     {
@@ -82490,6 +82648,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row243"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/BaiJiangCao.html"
         ]
       },
       "card_grade": "partial",
@@ -82527,7 +82688,10 @@
       "contraindications_en": [
         "Use with caution in Spleen-Stomach Cold deficiency; use with caution in pregnancy."
       ],
-      "part_used_en": "Stem, leaf"
+      "part_used_en": "Stem, leaf",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.fan_xie_ye",
@@ -82585,6 +82749,10 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row291"
+        ],
+        "safety_flags": [
+          "https://www.ema.europa.eu/system/files/documents/herbal-monograph/sennae_folium_-_mo_en.pdf",
+          "https://m.dayi.org.cn/dietGuidelines/1007733"
         ]
       },
       "card_grade": "partial",
@@ -82616,7 +82784,14 @@
       "contraindications_en": [
         "Contraindicated during pregnancy, menstruation, and lactation, and in patients with Spleen-Stomach deficiency-cold; not suitable for long-term use."
       ],
-      "part_used_en": "Leaf"
+      "part_used_en": "Leaf",
+      "safety_flags": [
+        "dehydration_electrolyte_review",
+        "arrhythmia_risk",
+        "pregnancy_caution",
+        "lactation_review",
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.lu_hui",
@@ -82673,6 +82848,10 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row124"
+        ],
+        "safety_flags": [
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-aloe-barbadensis-mill-and-aloe-various-species-mainly-aloe-ferox-mill-and-its-hybrids-folii-succus-siccatus_en.pdf",
+          "https://www.americandragon.com/Individualherbsupdate/LuHui.html"
         ]
       },
       "card_grade": "partial",
@@ -82698,7 +82877,13 @@
       "contraindications_en": [
         "Contraindicated in pregnancy, during menstruation, and in patients with Spleen-Stomach deficiency cold with loose stools."
       ],
-      "part_used_en": "Concentration of aloe leaf"
+      "part_used_en": "Concentration of aloe leaf",
+      "safety_flags": [
+        "dehydration_electrolyte_review",
+        "arrhythmia_risk",
+        "pregnancy_caution",
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.cao_dou_kou",
@@ -83115,7 +83300,7 @@
         "肩臂風濕痹痛、跌打損傷腫痛（代表方：蠲痹湯）。"
       ],
       "cautions_zh": [
-        "孕婦慎用"
+        "孕期應避免藥用"
       ],
       "study_tags": [
         "單味中藥",
@@ -83181,15 +83366,15 @@
         "抗腫瘤作用 (Anti-tumor Effect)"
       ],
       "safety_info": {
-        "toxicity_zh": "無毒。破血行氣力強，血虛無瘀及孕婦慎用。",
+        "toxicity_zh": "無毒。破血行氣力強，孕婦禁用；血虛無瘀者慎用。",
         "contraindications_zh": [
           "血虛無瘀者慎用",
-          "孕婦慎用"
+          "孕婦禁用"
         ],
         "cautions_zh": [
           "Bastyr 講義重點：薑黃性溫辛散，能外達肌表、上行肩臂，為專治「上半身風濕肩臂痛 (Bi Zheng of upper limbs)」之要藥。"
         ],
-        "toxicity_en": "Non-toxic. Strongly breaks Blood and moves Qi; use with caution in Blood deficiency without stasis and in pregnant women."
+        "toxicity_en": "Non-toxic. Strongly breaks Blood and moves Qi; contraindicated in pregnancy; use with caution in Blood deficiency without stasis."
       },
       "key_pairs": [
         {
@@ -83288,6 +83473,11 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://www.medsafe.govt.nz/safety/ews/2018/Turmeric.asp",
+          "https://pubmed.ncbi.nlm.nih.gov/37471428/",
+          "https://www.fda.gov.tw/TC/newsContent.aspx?cid=5049&id=22050"
         ]
       },
       "card_grade": "partial",
@@ -83299,7 +83489,7 @@
         "Traumatic injury with swelling and pain"
       ],
       "cautions_en": [
-        "Use cautiously in pregnancy."
+        "Avoid medicinal use in pregnancy."
       ],
       "contraindications_zh": [
         "孕婦禁用；血虛無瘀者慎用。"
@@ -83341,7 +83531,13 @@
         "Cardiovascular protection and antithrombotic effects",
         "Anti-tumor effects"
       ],
-      "part_used_en": "Dried rhizome"
+      "part_used_en": "Dried rhizome",
+      "safety_flags": [
+        "bleeding_review",
+        "anticoagulant_review",
+        "blood_sugar_review",
+        "pregnancy_caution"
+      ]
     },
     {
       "id": "herb.pang_da_hai",
@@ -83399,6 +83595,9 @@
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row48"
+        ],
+        "safety_flags": [
+          "https://m.dayi.org.cn/qa/169993"
         ]
       },
       "card_grade": "partial",
@@ -83435,7 +83634,10 @@
       "contraindications_en": [
         "Contraindicated in Spleen-Stomach deficiency cold with loose stools and in Wind-Cold common cold with cough; not suitable for long-term use as a tea."
       ],
-      "part_used_en": "Seed"
+      "part_used_en": "Seed",
+      "safety_flags": [
+        "cold_digestive_weakness"
+      ]
     },
     {
       "id": "herb.ci_shi",
@@ -83499,7 +83701,10 @@
           "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p19"
         ],
         "modern_functions_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
-        "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md"
+        "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+        "safety_flags": [
+          "curriculum/herbs/Herbs_that_Calm_the_Spirit.md"
+        ]
       },
       "card_grade": "partial",
       "cautions_en": [
@@ -83533,6 +83738,9 @@
         "Liver",
         "Heart",
         "Kidney"
+      ],
+      "safety_flags": [
+        "dose_preparation_review"
       ]
     },
     {
@@ -84526,7 +84734,8 @@
         "toxicity_zh": "無毒。孕婦慎用！不可與其他西藥同時服用（吸附作用影響藥物吸收）。",
         "contraindications_zh": [
           "孕婦慎用",
-          "急性濕熱瀉痢忌用"
+          "急性濕熱瀉痢忌用",
+          "傳統配伍不宜與官桂（肉桂）同用（十九畏）"
         ],
         "cautions_zh": [
           "Bastyr 藥理與考點提示：赤石脂為『最強腸道收斂藥 (Strongest intestinal binder)』！在消化道內具有強吸附作用，服用時需與其他西藥間隔 2 小時以上，防止吸附影響藥效。"
@@ -84599,6 +84808,9 @@
         ],
         "toxicity_en": [
           "2026-09-10 譯自本筆 safety_info.toxicity_zh(Claude 譯 + 對抗式覆核);未新增 zh 沒有的主張"
+        ],
+        "safety_flags": [
+          "https://www.americandragon.com/Individualherbsupdate/ChiShiZhi.html"
         ]
       },
       "card_grade": "partial",
@@ -84610,7 +84822,7 @@
         "Non-healing sores and ulcers"
       ],
       "contraindications_zh": [
-        "急瀉痢疾、積滯未清者忌服；反官桂（肉桂）。"
+        "急瀉痢疾、積滯未清者忌服；傳統配伍不宜與官桂（肉桂）同用（十九畏）。"
       ],
       "modern_functions_zh": [
         "收斂止血",
@@ -84640,12 +84852,15 @@
         "Non-healing sores and welling-abscesses with chronic ulceration, and weeping eczema (applied topically as a powder)."
       ],
       "contraindications_en": [
-        "Contraindicated in acute diarrhea and dysentery with unresolved accumulation and stagnation; incompatible with Guan Gui (Rou Gui / Cinnamon Bark)."
+        "Contraindicated in acute diarrhea and dysentery with unresolved accumulation and stagnation; traditionally not combined with Guan Gui (Rou Gui / Cinnamon Bark), per the Nineteen Incompatibilities (Shi Jiu Wei)."
       ],
       "pao_zhi_notes_en": [
         "Raw Chi Shi Zhi is stronger at absorbing dampness and astringing sores; calcined Chi Shi Zhi (calcined, quenched, and water-levigated) enhances its astringing and binding action to stop diarrhea and bleeding."
       ],
-      "part_used_en": "Natural hydrated aluminum silicate mineral"
+      "part_used_en": "Natural hydrated aluminum silicate mineral",
+      "safety_flags": [
+        "incompatibility_review"
+      ]
     },
     {
       "id": "herb.bai_ji_li",
@@ -108795,7 +109010,12 @@
         "cautions_en": "curriculum/herbs/臺灣中藥典第四版英文版.md",
         "modern_functions_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
-        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)"
+        "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.; American Dragon (americandragon.com)",
+        "safety_flags": [
+          "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-camellia-sinensis-l-kuntze-non-fermentatum-folium_en.pdf",
+          "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+          "https://www.dayi.org.cn/cmedical/1113915"
+        ]
       },
       "actions_en": [
         "Clears the head and eyes",
@@ -108834,6 +109054,11 @@
       "related_formulas": [],
       "contraindications_en": [
         "Use with caution in patients with insomnia and peptic ulcer disease."
+      ],
+      "safety_flags": [
+        "arrhythmia_risk",
+        "insomnia_review",
+        "cold_digestive_weakness"
       ]
     },
     {
@@ -108908,7 +109133,12 @@
         "modern_functions_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "contraindications_zh": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed.",
-        "related_formulas": "data/herbs/formulas.json (reverse composition lookup)"
+        "related_formulas": "data/herbs/formulas.json (reverse composition lookup)",
+        "safety_flags": [
+          "https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/alcohol-medication-interactions-potentially-dangerous-mixes",
+          "https://www.niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/medical-complications-common-alcohol-related-concerns",
+          "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/treatment"
+        ]
       },
       "modern_functions_zh": [
         "活血通絡",
@@ -108929,6 +109159,16 @@
       ],
       "contraindications_en": [
         "Contraindicated in Yin deficiency with effulgent Fire, Damp-Heat constitution, and liver disease."
+      ],
+      "safety_flags": [
+        "bleeding_review",
+        "anticoagulant_review",
+        "sedative_medication_review",
+        "hypotension",
+        "arrhythmia_risk",
+        "blood_sugar_review",
+        "pregnancy_caution",
+        "liver_disease_review"
       ]
     },
     {
