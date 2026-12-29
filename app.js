@@ -4932,7 +4932,7 @@ function renderCards(filtered) {
         </div>
         <span class="code-pill">${point.code}</span>
       </div>
-      <p>${escapeHtml(contentMode === "english" ? (point.locationEn || `English location unavailable · ${point.location || "—"}`) : point.location)}</p>
+      <p>${escapeHtml(contentMode === "english" ? pointLocationEnglish(point) : point.location)}</p>
       <div class="tag-row">${cardTags(point).map(tag).join("")}</div>
       <div class="card-action-row">
         <span>${contentMode === "english" ? "Open point page" : "開啟單穴頁"}</span>
@@ -5113,10 +5113,10 @@ function renderDetail(point) {
           </div>
           <div class="hero-fact-grid">
             ${isAuricularPoint(point) ? `
-              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
             ` : `
               ${heroFact(contentMode === "english" ? "Channel" : "所屬經絡", contentMode === "english" ? shortMeridianEn(point) : shortMeridian(point), point.code)}
-              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
               ${heroFact(contentMode === "english" ? "Needling" : "針刺/手法", shortTechnique(point), contentMode === "english" ? "Verify with professional sources and clinical training" : "依專業來源與臨床訓練判斷")}
               ${moxaHeroFact(point)}
             `}
@@ -5996,10 +5996,17 @@ function pointIntro(point) {
   return introParts.join("\n\n");
 }
 
+function pointLocationEnglish(point) {
+  const en=String(point.locationEn || "").trim();
+  if (!en) return point.location ? `English location unavailable · Original text: Chinese · ${point.location}` : "Location unavailable";
+  // Only unwrap an English zone already supplied in the auricular location field.
+  const value=isAuricularPoint(point) ? en.replace(/^In the [一-鿿]+ \(([a-zA-Z ,'.\/-]+)\) area of the auricle/, "In the $1 area of the auricle") : en;
+  return /[一-鿿]/.test(value) ? "Includes Chinese source text · " + value : value;
+}
 function pointLocationArticle(point) {
   if (contentMode === "english") {
     return [
-      `LOCATION:\n${point.locationEn || point.location || "Located along corresponding Master Tung zone & anatomical landmarks."}`,
+      `LOCATION:\n${pointLocationEnglish(point)}`,
       point.notesEn ? `NOTES:\n${point.notesEn}` : "",
       `Code and Region:\n${formatStandardMeta(point)}`,
       point.anatomyEn ? `Anatomy & Reaction Areas:\n${point.anatomyEn}` : `Anatomy Terms:\n${formatAnatomy(point.anatomy, "english")}`

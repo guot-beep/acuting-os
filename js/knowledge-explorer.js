@@ -152,12 +152,20 @@
     const pair = (z,e) => {
       const line = v => arr(v).length ? v.join(" · ") : typeof v==="string" ? v : "";
       const zh=line(z), en=line(e);
-      if (!zh && !en) return '<span class="kv-gap">—</span>';
+      if (!zh && !en) return `<span class="kv-gap">${esc(tr("無資料","Not recorded"))}</span>`;
       return (hasChinese(zh) && english() && !en ? '<strong class="kv-gap">Original text: Chinese</strong> ' : "") +
         (zh && (!english()||!en) ? `<span lang="zh-Hant">${esc(zh)}</span>` : "") +
         (en && (english() || zh!==en) ? `<span lang="en">${english() && hasChinese(en) ? '<strong class="kv-gap">Includes Chinese source text</strong> ' : ""}${esc(en)}</span>` : "");
     };
-    const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
+    const both = (r,k) => {
+      const z=r[k+"_zh"],e=r[k+"_en"];
+      const mismatch=Array.isArray(z)&&Array.isArray(e)&&z.length!==e.length;
+      if(["cautions","red_flags","limitations","text"].includes(k) && (!String(z||"").trim()||!String(e||"").trim()||mismatch)){
+        return `<strong class="k-translation-alert">${esc(tr("安全資料或譯文不完整，請核對原文。","Safety information or translation incomplete. Check the source."))}</strong>`
+          + pair(z,mismatch?"":e)+(mismatch&&e.length?pair("",e):"");
+      }
+      return pair(z,e);
+    };
     return {tr,name,pair,both};
   }
   function referenceDialog(type,r,K,esc,english) {
@@ -377,7 +385,11 @@
       page.innerHTML=`<label class="kv-find">${esc(tr("搜尋","Search"))} · ${esc(tr(...types[entry]))}<input type="search" data-kv-find value="${esc(find)}" autocomplete="off"></label>
         <div data-kv-results>${hits?(hits.length?list(hits):`<p role="status">${esc(tr("找不到符合的卡片","No matches"))}</p>`):[...all].map(([k,g])=>button("bucket",k,(bucket===k?"− ":"+ ")+g.label+" · "+g.ids.length,`class="kv-layer" aria-expanded="${bucket===k}"`)+(bucket===k?list(g.ids):"")).join("")}</div>`;
     }
-    const lines=(r,k)=>{const z=arr(r[k+"_zh"]),e=arr(r[k+"_en"]);return `<ul>${(english()&&e.length?e:z.length?z:e).map((_,i)=>`<li>${english()&&e.length?pair("",e[i]):pair(z[i]||"",e.length===z.length||!z.length?e[i]||"":"")}</li>`).join("")}</ul>`;};
+    const lines=(r,k)=>{
+      const z=arr(r[k+"_zh"]),e=arr(r[k+"_en"]);
+      if(!z.length || z.length!==e.length)return both(r,k);
+      return `<ul>${z.map((v,i)=>`<li>${pair(v,e[i])}</li>`).join("")}</ul>`;
+    };
     function availability(id){
       const {nodes,edges,gaps}=graphData(), refs=[...(gaps.get(id)||[])];
       if(refs.length){
