@@ -687,6 +687,7 @@
       "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
+        "SOL 2026-12-28 第一輪裁定:28 張全部 REVISE、核准 0,必改 115 格;風險因子 73 列另裁(12 列要移欄、2 列 HOLD)。整理:docs/research_packs/sol_batches_20261228/SUMMARY.md",
         "第一批請核名單:data/staging/p13_first_batch_20261222/approval_request.json(三批共 383 條、80 張卡),等 Ting 核准醫學內容",
         "風險因子的「可不可以介入」中英不同、一列混了兩種:Claude 三批共改判 25 列、拆列 26 列、移除 1 列,還沒有人複核,請 SOL 抽看",
         "來源曾印成「PMID:undefined」,Claude 已從英文側補回真的 PMID;54 條研究包自評的證據等級移到 author_note,不印在卡上",
@@ -727,7 +728,7 @@
         "owns": [
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "等 SOL 與 Ting"
+        "next": "SOL 12/28 第一輪:28 張全部 REVISE、核准 0。照定稿改第 2 版再送覆審"
       }
     },
     {
