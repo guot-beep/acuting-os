@@ -2,195 +2,27 @@
 /**
  * patient-education-contract.js — 病人衛教(P08 / R4)介面契約的可執行版。說明:docs/PATIENT_EDUCATION_CONTRACT.md
  *
- * 沒有任何畫面載入這支。knowledge-ingest 對 edu.* 會呼叫 checkModule();Antigravity 交件前用 CLI 自檢;
- * Codex 之後接畫面時照抄這裡的判定,不另寫一套。純函式,不讀寫病例。
+ * 判定(臨床狀態、觸發、紅旗、語言、指紋)在 js/patient-education-contract.js,結帳畫面載入的就是那一份;這裡加上模組檢查、核准檢查與外部 AI。
+ * 正式站不載入這支。knowledge-ingest 對 edu.* 會呼叫 checkModule();Antigravity 交件前用 CLI 自檢。純函式,不讀寫病例。
  *
  *   node scripts/patient-education-contract.js check <modules.json>
  *   (接受 { modules: [...] }、[...] 或 knowledge-patch 信封 { items: [{ record }] })
  *   node scripts/patient-education-contract.js landed      正式集合:每一筆 approved 都要有對得上內容的核准紀錄
  */
 
-const CONTRACT = "acuting-patient-education-v1";
+const Core = require("../js/patient-education-contract.js");
+const { CONTRACT, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS, TIERS, TRIGGER_ID, CJK, INTERNAL_ID, EXTRA_LOCALES, isObj, text, isDate, patientStrings, sourceHash, contentHash, localeDeliverable } = Core;
 
 const DOMAINS = ["diet", "exercise_and_mobility", "sleep", "posture_and_ergonomics", "home_self_care",
   "self_acupressure", "thermal_therapy_hot_cold", "practical_daily_tips"];
 const EVIDENCE_LAYERS = ["modern_clinical_guideline", "evidence_informed", "traditional_tcm_lifestyle", "general_wellness", "clinical_safety"];
-const TIERS = ["emergency", "same_day", "routine_follow_up"];
-/** red_flag_registry.json 的 tier → 衛教 tier。沒有 tier 的 legacy 紅旗 = 未分級,不猜。 */
-const REGISTRY_TIER = { emergency_referral: "emergency", urgent_referral: "same_day", routine_referral: "routine_follow_up" };
-
-/** 臨床狀態帳認得的安全 key。疾病一律用既有 cond.*,不另造 safety.*。 */
-const NEW_SAFETY_KEYS = ["safety.active_heavy_bleeding", "safety.post_exertional_malaise",
-  "safety.hormone_sensitive_malignancy", "safety.potassium_restriction_ordered"];
-const EXISTING_SAFETY_KEYS = ["safety.anticoagulant", "safety.antiplatelet", "safety.active_chemotherapy", "safety.active_radiation",
-  "safety.immunosuppressed", "safety.pregnancy", "safety.bleeding_tendency", "safety.pacemaker", "safety.diabetes"];
-/** blueprint 提過、但裁定不收的 token → 改用什麼。 */
-const REJECTED_SAFETY_KEYS = {
-  "safety.peripheral_neuropathy": "cond.peripheral_neuropathy / cond.diabetic_neuropathy / cond.cipn + functional.thermalSensation",
-  "safety.peripheral_arterial_disease": "cond.peripheral_arterial_disease",
-  "safety.eating_disorder_history": "cond.eating_disorder(state: history 也算)",
-  "safety.fall_risk": "functional.fallRisk",
-  "safety.ckd_potassium_restriction": "safety.potassium_restriction_ordered(有醫囑才算,不從 CKD 推)",
-};
 const FUNCTIONAL_KEYS = ["functional.mobilitySupport", "functional.visionFormat", "functional.handDexterity",
   "functional.fallRisk", "functional.thermalSensation"];
-/** 「沒有」只在當次就診有效的 key:下次沒再問,就回到 unknown。 */
-const PER_VISIT_KEYS = new Set(["safety.pregnancy", "safety.active_heavy_bleeding"]);
-const STATES = ["known_present", "known_absent", "history", "not_applicable", "unknown"];
-
-const isObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
-const text = (v) => (typeof v === "string" ? v.trim() : "");
-function isDate(v) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(text(v))) return false;
-  const d = new Date(`${text(v)}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === text(v);
-}
-
-// ---------------------------------------------------------------------------
-// 臨床狀態(契約 §4)
-/**
- * 一個 key 在這次就診的有效狀態。
- * 不對稱是刻意的:過期只會削弱「沒有」,不會削弱「有」。
- */
-function resolveClinicalState(entries, key, { visitId, evaluationDate } = {}) {
-  const out = (state, reason) => ({ key, state, blocks: state === "known_present" || state === "history" || state === "unknown", reason });
-  if (!isDate(evaluationDate)) return out("unknown", "evaluation_date_invalid");
-  const mine = (Array.isArray(entries) ? entries : []).filter((e) => isObj(e) && e.key === key && e.source === "recorded");
-  if (!mine.length) return out("unknown", "never_recorded");
-  const bad = mine.some((e) => !isDate(e.asOf) || !STATES.includes(e.state));
-  const dated = mine.filter((e) => isDate(e.asOf) && STATES.includes(e.state) && e.asOf <= evaluationDate)
-    .sort((a, b) => (a.asOf < b.asOf ? -1 : a.asOf > b.asOf ? 1 : 0));
-  if (bad || !dated.length) return out(dated.some((e) => e.state === "known_present") ? "known_present" : "unknown", "malformed_entry");
-
-  // 依日期重放。解除「有」一定要有確認人與理由,否則「有」繼續有效。
-  let current = null;
-  for (const asOf of [...new Set(dated.map((e) => e.asOf))]) {
-    const day = dated.filter((e) => e.asOf === asOf);
-    if (new Set(day.map((e) => e.state)).size > 1) {
-      current = { state: day.some((e) => e.state === "known_present") ? "known_present" : "unknown", why: "same_day_conflict" };
-      continue;
-    }
-    const e = day[day.length - 1];
-    const releasing = current && current.state === "known_present" && e.state !== "known_present";
-    if (releasing && !(text(e.confirmedBy) && text(e.reason))) { current = { ...current, why: "release_without_confirmation" }; continue; }
-    current = { state: e.state, visitId: e.visitId, why: releasing ? "released" : "latest_recorded" };
-  }
-  if (current.state === "known_absent" && PER_VISIT_KEYS.has(key) && (!visitId || current.visitId !== visitId)) {
-    return out("unknown", "absent_not_reconfirmed_this_visit");
-  }
-  return out(current.state, current.why);
-}
-
-/** 溫覺看「要敷的那個部位」;沒問過那個部位就是 unknown。 */
-function resolveThermalSensation(profile, site) {
-  const rows = isObj(profile) && Array.isArray(profile.thermalSensation) ? profile.thermalSensation.filter((r) => isObj(r) && r.site === site) : [];
-  if (rows.some((r) => r.state === "impaired")) return "impaired";
-  return rows.length && rows.every((r) => r.state === "intact") ? "intact" : "unknown";
-}
-
-/** 功能狀態只有「確認沒問題」才放行:沒問、問了不知道、有限制,都擋住需要它的那一條。 */
-const FUNCTIONAL_CLEAR = { mobilitySupport: "independent", visionFormat: "standard", handDexterity: "intact", fallRisk: "absent" };
-/**
- * action.requires 裡的一個 key 現在擋不擋。畫面只問這一支,不自己分辨 safety / cond / functional。
- * ctx = { clinicalStates, functionalStatus, visitId, evaluationDate, targetSite }
- */
-function resolveRequirement(key, ctx = {}) {
-  if (/^(safety|cond)\./.test(String(key))) return resolveClinicalState(ctx.clinicalStates, key, ctx);
-  const field = String(key).replace(/^functional\./, "");
-  if (key === "functional.thermalSensation") {
-    const state = resolveThermalSensation(ctx.functionalStatus, ctx.targetSite);
-    return { key, state, blocks: state !== "intact", reason: state === "unknown" ? "site_not_asked" : "recorded" };
-  }
-  if (!Object.prototype.hasOwnProperty.call(FUNCTIONAL_CLEAR, field)) return { key, state: "unknown", blocks: true, reason: "requirement_unknown" };
-  const state = text(isObj(ctx.functionalStatus) ? ctx.functionalStatus[field] : "") || "unknown";
-  return { key, state, blocks: state !== FUNCTIONAL_CLEAR[field], reason: state === "unknown" ? "never_recorded" : "recorded" };
-}
-
-// ---------------------------------------------------------------------------
-// 觸發(契約 §5;D39)
-const TRIGGER_FIELDS = ["tcmPatternSelections", "westernConditionLinks", "easternDiseaseLinks", "symptomLinks"];
-const TRIGGER_ID = /^(cond|sym|pattern|tdis)\.[a-z0-9_]+$/;
-/** 只讀 SOAP 的結構化連結欄。學習層、自由文字、帶非 recorded 來源的項目一律不看;候選永遠要醫師勾選。 */
-function collectTriggers(note) {
-  const ids = new Set();
-  for (const f of TRIGGER_FIELDS) {
-    for (const v of (isObj(note) && Array.isArray(note[f]) ? note[f] : [])) {
-      if (isObj(v) && v.source && v.source !== "recorded") continue;
-      const id = isObj(v) ? v.patternId || v.id : v;
-      if (typeof id === "string" && TRIGGER_ID.test(id)) ids.add(id);
-    }
-  }
-  return { candidateIds: [...ids], requiresClinicianConfirmation: true };
-}
-
-// ---------------------------------------------------------------------------
-// 紅旗(契約 §3;DEC_05)
-/** screen = { status: "done" | "not_done", flags: [...] }。「沒問」與「問了沒有」是兩件事。 */
-function assessRedFlags(screen) {
-  const r = { tier: "none", lifestyleAllowed: false, manualConfirmationRequired: false, faults: [] };
-  const fault = (code) => { if (!r.faults.includes(code)) r.faults.push(code); r.manualConfirmationRequired = true; };
-  if (!isObj(screen)) { fault("RED_FLAG_SCREEN_MISSING"); return r; }
-  if (screen.status !== "done") fault("RED_FLAG_SCREEN_NOT_DONE");
-  const flags = Array.isArray(screen.flags) ? screen.flags : null;
-  if (!flags) fault("RED_FLAG_LIST_MALFORMED");
-  // 單一物件誤傳成非陣列時,裡面的急症等級仍要讀到。
-  const seen = new Map();
-  for (const f of flags || (isObj(screen.flags) ? [screen.flags] : [])) {
-    if (!isObj(f)) { fault("RED_FLAG_ENTRY_MALFORMED"); if (r.tier === "none") r.tier = "unclassified"; continue; }
-    const level = text(f.escalation_level).toLowerCase();
-    const id = text(f.red_flag_id);
-    if (!id) fault("RED_FLAG_ID_MISSING");
-    if (!TIERS.includes(level)) { fault("RED_FLAG_LEVEL_UNKNOWN"); if (r.tier === "none" || r.tier === "routine_follow_up") r.tier = "unclassified"; continue; }
-    if (id && seen.has(id) && seen.get(id) !== level) fault("RED_FLAG_LEVEL_CONFLICT");
-    if (id) seen.set(id, level);
-    if (level === "emergency") r.tier = "emergency";
-    else if (level === "same_day" && r.tier !== "emergency") r.tier = "same_day";
-    else if (r.tier === "none") r.tier = "routine_follow_up";
-  }
-  r.lifestyleAllowed = !r.manualConfirmationRequired && (r.tier === "none" || r.tier === "routine_follow_up");
-  return r;
-}
-
 // ---------------------------------------------------------------------------
 // 模組檢查(契約 §2)
-const CJK = /[㐀-鿿]/;
-/** 8 個語言。en、zh-Hant 是模組本文(_en / _zh);其餘 6 個放 translations,沒經合格譯者審過就不能給病人。 */
-const BASE_LOCALES = { en: "en", "zh-Hant": "zh" };
-const EXTRA_LOCALES = ["zh-Hans", "ko", "ru", "ja", "es", "vi"];
 const TRANSLATION_STATUS = ["ai_draft_requires_qualified_clinical_language_review", "clinically_reviewed"];
 const EVIDENCE_STATUS = ["source_verified", "source_pending"];
-const INTERNAL_ID = /\b(pattern|cond|tdis|safety|modality|metric|avs|herb|formula|point|pair|note|case|sym|drug|rf|edu|functional)\.[a-z0-9_]/i;
 const NAMED_SOURCES = require("./lib/knowledge-collections.js").NAMED_SOURCE_TYPES;
-
-/** 病人看得到的全部文字,攤平成 { key: text }。翻譯要逐 key 對齊,少一條就不能交付。 */
-function patientStrings(m, lang) {
-  const out = { title: m["title_" + lang], teach_back: m["teach_back_" + lang] };
-  (Array.isArray(m.actions) ? m.actions : []).forEach((a) => { if (isObj(a)) out["action:" + a.action_id] = a["instruction_" + lang]; });
-  for (const k of ["defined_red_flags", "contraindications", "stop_conditions"]) {
-    (Array.isArray(m[k]) ? m[k] : []).forEach((c, i) => { if (isObj(c)) out[k + ":" + i] = c["text_" + lang]; });
-  }
-  return out;
-}
-/** 英文本文的指紋。英文改過,舊翻譯就自動失效。 */
-function sourceHash(m) {
-  return require("crypto").createHash("sha256").update(JSON.stringify(patientStrings(m, "en"))).digest("hex").slice(0, 16);
-}
-/** 這個模組能不能用這個語言交給病人。不行就說原因,絕不默默改印英文。 */
-function localeDeliverable(m, locale) {
-  const no = (reason) => ({ ok: false, reason });
-  if (!isObj(m) || m.review_status !== "approved") return no("MODULE_NOT_APPROVED");
-  if (Object.prototype.hasOwnProperty.call(BASE_LOCALES, locale)) {
-    return Object.values(patientStrings(m, BASE_LOCALES[locale])).every(text) ? { ok: true, strings: patientStrings(m, BASE_LOCALES[locale]) } : no("TEXT_MISSING");
-  }
-  if (!EXTRA_LOCALES.includes(locale)) return no("LOCALE_UNKNOWN");
-  const t = isObj(m.translations) ? m.translations[locale] : null;
-  if (!isObj(t)) return no("TRANSLATION_MISSING");
-  if (t.status !== "clinically_reviewed" || !text(t.reviewed_by) || !isDate(t.reviewed_at)) return no("TRANSLATION_NOT_REVIEWED");
-  if (t.source_hash !== sourceHash(m)) return no("TRANSLATION_OUTDATED");
-  const strings = isObj(t.strings) ? t.strings : {};
-  if (!Object.keys(patientStrings(m, "en")).every((k) => text(strings[k]))) return no("TRANSLATION_INCOMPLETE");
-  return { ok: true, strings };
-}
 
 function checkPair(errs, at, en, zh) {
   if (!text(en) || !text(zh)) { errs.push(`${at}: 中英要成對`); return; }
@@ -279,12 +111,6 @@ function checkModule(m, { known } = {}) {
   return errs;
 }
 
-/** 核准綁的是內容:除了審核狀態與翻譯,改一個字就要重新核准。欄位順序不算。 */
-function contentHash(m) {
-  const { review_status, review_due_at, translations, ...content } = m;
-  const stable = (x) => (Array.isArray(x) ? x.map(stable) : isObj(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, stable(x[k])])) : x);
-  return require("crypto").createHash("sha256").update(JSON.stringify(stable(content))).digest("hex");
-}
 /**
  * 正式集合裡的一筆。approvals = data/ingest/approvals/*.json 的內容(陣列)。
  * 一般要 SOL 與臨床安全都核准;Ting 決定不送審的,核准紀錄要在 owner_waived_review 逐筆點名。兩種都要 Ting 核准,而且內容指紋對得上。
@@ -367,9 +193,8 @@ function buildPosterDraftPrompt(input) {
   return { ok: true, draftOnly: true, requiresHumanReview: true, prompt: `Health-education handout, ${PRESETS[input.preset]}. Render the text below exactly as written. Do not add, remove, shorten or translate anything. Keep every line starting with "!" fully visible.\n\n${body}` };
 }
 
-module.exports = { CONTRACT, DOMAINS, EVIDENCE_LAYERS, TIERS, REGISTRY_TIER, NEW_SAFETY_KEYS, EXISTING_SAFETY_KEYS, REJECTED_SAFETY_KEYS,
-  FUNCTIONAL_KEYS, PER_VISIT_KEYS, STATES, TRIGGER_FIELDS, resolveClinicalState, resolveThermalSensation, resolveRequirement, collectTriggers, assessRedFlags,
-  BASE_LOCALES, EXTRA_LOCALES, sourceHash, contentHash, localeDeliverable, unknownFields, checkModule, checkLanded, readLanded, buildIllustrationPrompt, buildPosterDraftPrompt };
+module.exports = { ...Core, DOMAINS, EVIDENCE_LAYERS, FUNCTIONAL_KEYS,
+  unknownFields, checkModule, checkLanded, readLanded, buildIllustrationPrompt, buildPosterDraftPrompt };
 
 // ---------------------------------------------------------------------------
 /** 讀正式庫:現行的觸發 id、正式集合的模組、核准紀錄。只在 Node 用。 */
