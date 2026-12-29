@@ -6257,7 +6257,7 @@ function classicalRefsSection(point) {
 function needlingDepthConflict(point) {
   const ranges = (s) => {
     const out = [];
-    const re = /(\d+(?:\.\d+)?)\s*[–\-~至]\s*(\d+(?:\.\d+)?)\s*(?:cun|寸|吋)/gi;
+    const re = /(\d+(?:\.\d+)?)\s*[–\-~～─—至]\s*(\d+(?:\.\d+)?)\s*(?:cun|寸|吋)/gi;
     let m; while ((m = re.exec(s))) out.push(parseFloat(m[2]));
     if (!out.length) { const one = /(\d+(?:\.\d+)?)\s*(?:cun|寸|吋)/gi; let s1; while ((s1 = one.exec(s))) out.push(parseFloat(s1[1])); }
     return out;
@@ -6270,15 +6270,20 @@ function needlingDepthConflict(point) {
   const zhText = dropScoped([point.techniqueNotes, point.acumethodZh, point.cautions].filter(Boolean).join(" "));
   const enText = String(point.acumethodEn || "");
   if (!zhText || !enText) return null;
-  const zhMax = Math.max(...ranges(zhText), -Infinity);
+  // 修 bug(2026-12-27,安全):中文針法欄裡的「【eLotus/AD 對照】」那行跟英文是同一個來源。拿英文跟它比,等於自己跟自己比,
+  // TE15、GB24、KI27、ST18 這些有氣胸風險的穴因此判成「沒有衝突」,英文照印較深的數字(有的還寫直刺)。
+  // 注意事項裡的「旁開1.5寸」是定位,也不是針刺深度。所以只拿本穴自己的針法行來比;那行沒有數字時才退回全部文字。
+  const zhPrimary = dropScoped([point.techniqueNotes, point.acumethodZh].filter(Boolean).join("\n").split("\n").filter((l) => !/【eLotus\/AD 對照】/.test(l)).join("\n"));
+  const zhRanges = ranges(zhPrimary);
+  const zhMax = Math.max(...(zhRanges.length ? zhRanges : ranges(zhText)), -Infinity);
   const enMax = Math.max(...ranges(enText), -Infinity);
   // 中文卡自己打自己:針法欄寫「直刺 0.3-0.5 寸」,禁忌欄寫「嚴禁直刺」(LR14 期門)。
   // 這與語言無關,兩邊讀者看到的都是自相矛盾的卡,也不必比對英文就能判定。
   // 危險區判定用「這一穴的文字自己講了什麼器官」,不用穴位代碼名單 —— 名單是我
   // 手寫的,會漏;文字是有來源的。足通谷差 0.2 寸在腳趾上,與膏肓差 0.3 寸在肺上,
   // 不是同一件事:前者藏起數字只損失可用性,後者藏起數字才是安全的一邊。
-  const hazard = /氣胸|傷及肺|肺臟|內臟|心臟|肝脾|大血管|動脈|眼球|眶|延髓|脊髓|胸腔|腹腔/.test(zhText)
-    || /pneumothorax|lung|pleura|artery|eyeball|orbit|spinal cord|medulla|cardiac|heart|viscera/i.test(enText);
+  const hazard = /氣胸|傷及肺|肺臟|肺尖|近肺|內臟|心臟|肝脾|大血管|動脈|眼球|眶|延髓|脊髓|胸腔|腹腔|腎臟|肝臟|脾臟|臟器|傷及膀胱|刺傷膀胱/.test(zhText)
+    || /pneumothorax|lung|pleura|artery|eyeball|orbit|spinal cord|medulla|cardiac|heart|viscera|renal|puncturing the kidney|peritone/i.test(enText);
   const mark = (t) => (hazard ? t : t + "-soft");
   const zhForbidsPerp = /嚴禁直刺|不可直刺|禁直刺|不宜直刺|僅可斜刺|只可斜刺/.test(zhText);
   if (zhForbidsPerp && /直刺\s*\d/.test(zhOwn)) return mark("self");
@@ -6289,8 +6294,9 @@ function needlingDepthConflict(point) {
   if (zhForbidsPerp && /perpendicular/i.test(enInstruction)) return mark("angle");
   // 修 bug(2026-12-23,SOL C7-2):中文沒寫「嚴禁」兩個字,但針法只給斜刺/橫刺,英文卻指示直刺 —— 同一種矛盾。
   // SI14、GB22、GB23、CV16(胸壁、胸骨、肺尖)原本因此照印「Perpendicular … 0.5–0.8 cun」。只在危險區攔,四肢穴不動。
-  const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨/.test(zhText) || /intercostal|sternum/i.test(enText);
-  if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhOwn) && !/直刺/.test(zhOwn)) return "angle";
+  // 2026-12-27(SOL N2-Q2):督脈胸椎段(GV9、GV11–GV14)中文只給向上斜刺、英文寫直刺,深部是椎管 —— 棘突間的穴也算。
+  const wall = hazard || /肺尖|近肺|胸壁|肋間|胸骨|棘突/.test(zhText) || /intercostal|sternum|spinous process/i.test(enText);
+  if (wall && /perpendicular/i.test(enInstruction) && /斜刺|橫刺|平刺|沿皮/.test(zhPrimary) && !/直刺/.test(zhPrimary)) return "angle";
   // 修 bug(2026-12-23,安全):逐穴危險句(danger)明寫禁直刺,針法卻寫直刺(GV1「never perpendicular」對「直刺0.5～1寸」)。
   // 只認「整個方向被禁」;「no perpendicular deep insertion」「no deep perpendicular」只禁深刺,不算。危險句本身就是危險區的證據,不降級成 -soft。
   const dangerText = [].concat(point.dangerLines || []).join("\n");
