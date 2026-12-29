@@ -122,7 +122,7 @@
     {
       "id": "P20-GAP-03",
       "target": "ex.ue18 Jianqian (anatomy/cautions depth consensus & eLotus URL)",
-      "detail": "Bastyr AP Point Book (1).md does not include Jianqian/Jianneiling; Bastyr Therapeutics Notes (p.35, p.140) list combinations without needling depths; eLotus URL jianqian-m-ue-48 returned HTTP 404; American Dragon M-UE-48 (HTTP 200 verified) leaves Contraindications blank and lists 3 separate depth variants (0.8-1.2 cun, 1.0-1.5 cun, 2.0-3.0 cun oblique). Layer-by-layer anatomical safety limits remain pending Deadman textbook verification."
+      "detail": "ex.ue18 traditional functions, action tags, disease tags and point combinations are intentionally empty or generic pending verification against qualified acupuncture textbooks (傳統功效待合格針灸教材原文核實). Location was checked by SOL against the 1987 Journal of Chinese Medicine shoulder chapter; that link needs a login, so it is not on the card. Bastyr Therapeutics Notes pp. 35 and 140 stay here as an internal lead only. No needling depth, angle or sensation value may be added without a qualified source."
     },
     {
       "id": "P20-ENG-01",
@@ -133,6 +133,11 @@
       "id": "P20-REL-01",
       "target": "Cross-condition links requested in dispatch (breast_lump -> breast_cancer/mastitis; labor_preparation -> preterm_labor/breech_presentation)",
       "detail": "condition_canon_shortlist.json has no canonical related_conditions field (only related_eastern_diseases, related_patterns, sign_symptom_ids). Cross-condition differentiation is documented in prose without internal IDs; cond.measles links to tdis.ma_zhen via related_eastern_diseases."
+    },
+    {
+      "id": "P20-GAP-04",
+      "target": "burns, peritonitis, breast_lump, suicidal_ideation, opioid_use_disorder, pediculosis",
+      "detail": "Statements not found in the source full texts opened in round 3 and left for SOL to judge: burn differential SJS/SSSS; peritonitis third-space wording; breast Cooper-ligament/dimpling mechanism; suicidal-ideation PTSD, no-harm-contract and sudden-calm wording; opioid incarceration wording (removed); pediculosis subspecies/ecotype and maculae ceruleae."
     }
   ],
   "source_policy_compliance": {
@@ -188,7 +193,7 @@
       "PMC13299824"
     ]
   },
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
   "c9_remediation_20261224": {
     "summary": "All 14 C9-returned cards repaired with live-verified primary sources (HTTP 200 / PubMed XML / DailyMed SPL) and all 4 Ting-approved supplement categories filled per 2026-12-24 ruling.",
     "categories_filled_4": {
@@ -511,5 +516,291 @@
         "remaining_gap": "Awaiting SOL re-review"
       }
     ]
+  },
+  "sol_round3_edits_20261228": {
+    "by": "Claude (Ting 2026-12-28 「P20 你改」)",
+    "basis": [
+      "sol_verdict_r2_batch1_20261224.md",
+      "sol_verdict_r2_batch2_20261224.md"
+    ],
+    "mode": "REVIEW_ONLY_STAGING",
+    "production_authorization": "NOT_GRANTED",
+    "required_edits": 80,
+    "cards": [
+      {
+        "id": "cond.burns",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": [
+          "red_flags[1].finding 補共病、創傷、疼痛控制不佳;PMID 33022054(轉診研究,不是指引)換成 ABA 正式頁"
+        ]
+      },
+      {
+        "id": "cond.post_bariatric_surgery",
+        "required": 3,
+        "made": 3,
+        "revision": 4,
+        "also": [
+          "western_context「藥物與中藥注意」緩釋劑型/中藥湯劑舊句一起換;etiology 的 75–80% 與飢餓素在已開全文找不到,改成來源的「沿胃大彎切除大部分胃」;早期傾食 15–30 分鐘改成來源的「1 小時內」"
+        ]
+      },
+      {
+        "id": "cond.peritonitis",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "cond.foodborne_illness",
+        "required": 3,
+        "made": 3,
+        "revision": 4,
+        "also": [
+          "red_flags[0].finding 同步成 SOL 的門檻;移除未核對的 MedlinePlus"
+        ]
+      },
+      {
+        "id": "cond.giardiasis",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": [
+          "red_flags[0] 的「抗原/PCR」改「糞便檢驗」;risk_factors[1] 的 IgA 缺乏在已開全文找不到,移除;SOL 一段四句依意思分放 can_treat/precautions/co_management,四句都在"
+        ]
+      },
+      {
+        "id": "cond.enterobiasis",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "cond.chlamydia",
+        "required": 3,
+        "made": 3,
+        "revision": 4,
+        "also": [
+          "70%/50% 無症狀比例與已開全文不符,改成 CDC 的「男女皆常無症狀」;移除未核對的 MedlinePlus"
+        ]
+      },
+      {
+        "id": "cond.gonorrhea",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": [
+          "西文段落的 ** 記號移除(會原樣印在畫面);移除未核對的 MedlinePlus"
+        ]
+      },
+      {
+        "id": "cond.suicidal_ideation",
+        "required": 3,
+        "made": 3,
+        "revision": 4,
+        "also": [
+          "** 記號移除;風險因子改掛 CDC 風險因子頁與 NIMH 警訊頁;移除未核對的 MedlinePlus"
+        ]
+      },
+      {
+        "id": "cond.opioid_use_disorder",
+        "required": 3,
+        "made": 3,
+        "revision": 4,
+        "also": [
+          "risk_factors[0] 的「出獄」在已開全文找不到,移除;PMID 33912273 與 MedlinePlus 移除"
+        ]
+      },
+      {
+        "id": "cond.pediculosis",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": [
+          "英文段落重複的 STI/伴侶句併入 SOL 句;** 記號移除"
+        ]
+      },
+      {
+        "id": "cond.melanocytic_nevus",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": [
+          "「轉診…行皮膚鏡檢查與切片」改成由專科決定;** 記號移除;PMID 29262023 換掉(全文不含卡上主張)"
+        ]
+      },
+      {
+        "id": "cond.measles",
+        "required": 4,
+        "made": 4,
+        "revision": 4,
+        "also": [
+          "StatPearls 28846330、MMWR 23760231、MedlinePlus 從全卡來源移除"
+        ]
+      },
+      {
+        "id": "cond.mrsa_infection",
+        "required": 4,
+        "made": 4,
+        "revision": 4,
+        "also": [
+          "red_flags[1].rationale「需引流與抗藥菌治療」與 SOL 新句矛盾,同步改;mecA 從 etiology 搬到 western_pathology 保留"
+        ]
+      },
+      {
+        "id": "cond.breast_lump",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": [
+          "SOL 給的 ACR 直連網址會轉到錯誤頁,改掛同一份指引的 PubMed(37236740);** 記號移除"
+        ]
+      },
+      {
+        "id": "cond.implanted_devices",
+        "required": 6,
+        "made": 6,
+        "revision": 4,
+        "also": [
+          "risk_factors[1] 因 modifiable 只能是布林值,照 SOL 指示拆成兩列;FDA 填充物來源由消費者文章換成 SOL 指定的器材頁;field_sources 的 page pending 改成已核頁碼;PMID 43047139 只掛在 field_sources、不在來源清單,移除"
+        ]
+      },
+      {
+        "id": "supp.vitamin_c",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.choline",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "supp.collagen",
+        "required": 4,
+        "made": 4,
+        "revision": 3,
+        "also": [
+          "PMID 37854210 SOL 未核對,移除"
+        ]
+      },
+      {
+        "id": "supp.digestive_enzymes",
+        "required": 4,
+        "made": 4,
+        "revision": 3,
+        "also": [
+          "CREON 標籤改用 SOL 指定的 setid"
+        ]
+      },
+      {
+        "id": "supp.guarana",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.saw_palmetto",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.valerian",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": [
+          "SOL 中文「應避免飲酒及使用纈草」會讀成禁用纈草,依其英文改為「使用纈草期間應避免飲酒」"
+        ]
+      },
+      {
+        "id": "supp.arnica_homeopathic",
+        "required": 3,
+        "made": 3,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.nux_vomica_homeopathic",
+        "required": 4,
+        "made": 4,
+        "revision": 3,
+        "also": [
+          "interaction_focus.source 同樣只掛 PMID 29083795,一併換成 FDA"
+        ]
+      },
+      {
+        "id": "supp.wild_yam",
+        "required": 3,
+        "made": 3,
+        "revision": 3,
+        "also": [
+          "劑量與交互作用來源由小型試驗改掛 MedlinePlus;PMID 19222119 只在交件來源、未核對,移除"
+        ]
+      },
+      {
+        "id": "supp.dhea",
+        "required": 5,
+        "made": 5,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.same",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.five_htp",
+        "required": 1,
+        "made": 1,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "supp.yohimbine",
+        "required": 2,
+        "made": 2,
+        "revision": 3,
+        "also": []
+      },
+      {
+        "id": "ex.ue18",
+        "required": 5,
+        "made": 5,
+        "revision": 3,
+        "also": [
+          "功效、功效清單、action/disease 標籤清空,「待核實」字樣不印上卡,改記在 manifest;acuTags 的「肩痛」一併移除;沒有另加中風說明(SOL 列為選用)"
+        ]
+      }
+    ],
+    "chinese_for_english_only_fields": {
+      "supp.collagen": {
+        "interaction_focus.focus_note_en": "目前所核對資料不足以確立膠原蛋白與抗凝血藥、免疫抑制劑或甲狀腺藥物的特定交互作用，亦不能據此排除交互作用。複方產品須另行評估所有成分。"
+      },
+      "supp.nux_vomica_homeopathic": {
+        "interaction_focus.classes.anticoagulant.note_en": "高度稀釋的順勢製品可能不含可測量的原始成分，但不能僅依標示確定不含具毒性風險的生物鹼。相關藥物交互作用資料不足；含有士的寧等毒性成分的製品可能造成嚴重中毒，不應作為一般膳食補充劑自行使用。",
+        "interaction_focus.focus_note_en": "應區分順勢製品與含毒性生物鹼的馬錢子原植物製劑。產品標示、聲稱的稀釋倍數及來源資訊均不能單獨證明安全性；不得因此推薦患者自行使用。"
+      },
+      "supp.wild_yam": {
+        "interaction_focus.focus_note_en": "應評估荷爾蒙敏感性疾病病史、雌激素或黃體素治療，並核對外用乳霜是否列有另外添加的荷爾蒙。僅憑成分標示不能排除未申報的成分。"
+      },
+      "supp.dhea": {
+        "interaction_focus.classes.immunosuppressant.note_en": "目前所核對來源不足以確立 DHEA 與免疫抑制劑的特定臨床交互作用。器官移植或其他接受免疫抑制治療的患者，不應在專科醫師未評估前自行補充 DHEA。",
+        "interaction_focus.classes.thyroid.note_en": "目前資料不足以確立 DHEA 與甲狀腺藥物的特定臨床交互作用；接受甲狀腺疾病治療者應先由開藥醫師評估，不得自行變更甲狀腺用藥。",
+        "interaction_focus.focus_note_en": "應優先審核抗凝血藥、抗血小板藥、tamoxifen、fulvestrant、芳香環酶抑制劑、雌激素、睪固酮、抗憂鬱藥、triazolam 及可能受 CYP3A4 影響的藥物。亦應核對其他補充劑及可能增加出血風險的草藥。交互作用的重要性取決於特定藥物與個人狀況，不能將潛在交互作用全部視為已確認的臨床藥物交互作用。"
+      }
+    }
   }
 }

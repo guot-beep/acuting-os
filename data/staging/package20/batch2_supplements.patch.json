@@ -92,10 +92,10 @@
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Essential water-soluble antioxidant and cofactor for collagen synthesis; established for preventing and treating scurvy. Routine supplementation does not prevent common colds in the general population (modest duration reduction only), and disease-prevention claims for cardiovascular disease or cancer are unproven.",
-        "evidence_snapshot_zh": "人體必需水溶性抗氧化維生素及膠原合成輔因子，確效用於預防與治療壞血病。一般族群常規補充無法預防普通感冒（僅略微縮短病程），對心血管疾病或癌症預防之療效尚未證實。",
+        "evidence_snapshot_en": "An essential water-soluble antioxidant and cofactor for collagen synthesis, established for preventing and treating scurvy. Routine supplementation generally does not reduce common cold incidence in the general population but may modestly shorten illness duration or reduce symptom severity. Benefits for cardiovascular disease or cancer prevention remain unproven.",
+        "evidence_snapshot_zh": "人體必需的水溶性抗氧化維生素及膠原蛋白合成輔因子，可有效預防與治療壞血病。一般族群常規補充通常不能降低感冒發生率，但可能略微縮短病程或減輕症狀；其預防心血管疾病或癌症的療效尚未證實。",
         "evidence_source": {
-          "name": "NIH ODS",
+          "name": "NIH ODS — Vitamin C",
           "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/"
         },
         "related_herb_id": null,
@@ -134,9 +134,29 @@
           "type": "url",
           "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
           "locator": "NIH ODS — Vitamin C Health Professional Fact Sheet"
+        },
+        {
+          "type": "pubmed",
+          "id": "26463139",
+          "locator": "Am J Kidney Dis (2016) — Vitamin C Intake and Kidney Stones"
+        },
+        {
+          "type": "pubmed",
+          "id": "25127026",
+          "locator": "J Burn Care Res (2015) — IV Vitamin C and POC Glucose Monitoring"
+        },
+        {
+          "type": "pubmed",
+          "id": "30661388",
+          "locator": "J Diabetes Sci Technol (2019) — Ascorbic Acid Interference with Glucose Meters"
+        },
+        {
+          "type": "pubmed",
+          "id": "23592361",
+          "locator": "Am J Health Syst Pharm (2013) — Possible Warfarin Resistance Case Report"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.potassium",
@@ -525,14 +545,14 @@
         "category": "amino_acids_performance",
         "maturity": "skeleton",
         "common_forms_en": [
-          "choline bitartrate (distinct choline-containing compound; calculate intake by actual elemental choline content)",
-          "phosphatidylcholine / lecithin (distinct compound, not chemically identical to free choline)",
+          "Choline bitartrate (a choline-containing compound; calculate nutritional intake using its actual choline content)",
+          "Phosphatidylcholine and phosphatidylcholine-rich lecithin preparations (neither should be treated as chemically identical to free choline or as providing an equivalent weight of choline)",
           "citicoline / CDP-choline (distinct choline-containing compound, not a chemical synonym)",
           "alpha-GPC (distinct choline-containing compound, not a chemical synonym)"
         ],
         "common_forms_zh": [
-          "酒石酸膽鹼（不同含膽鹼化合物，營養攝取量應按實際膽鹼含量計算）",
-          "磷脂醯膽鹼／卵磷脂（與游離膽鹼非化學同義物質）",
+          "酒石酸膽鹼（含膽鹼化合物，營養攝取量須按實際膽鹼含量計算）",
+          "磷脂醯膽鹼及富含磷脂醯膽鹼的卵磷脂製劑（均不能直接視為游離膽鹼或相同重量的膽鹼）",
           "胞磷膽鹼（citicoline，不同含膽鹼化合物，非化學同義物質）",
           "α-GPC（不同含膽鹼化合物，非化學同義物質）"
         ],
@@ -624,9 +644,14 @@
           "type": "url",
           "url": "https://ods.od.nih.gov/factsheets/Choline-HealthProfessional/",
           "locator": "NIH ODS — Choline Health Professional Fact Sheet"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10025538/",
+          "locator": "PMC (2023) — Choline, TMA, and Hepatic TMAO Metabolism Review"
         }
       ],
-      "revision": 3
+      "revision": 4
     },
     {
       "item_id": "package20.batch2.supp.collagen",
@@ -654,35 +679,35 @@
           "非變性二型膠原蛋白膠囊",
           "液態膠原蛋白"
         ],
-        "typical_dose_range_en": "The cited knee osteoarthritis studies used different hydrolyzed collagen formulations, including approximately 2, 8, or 10 g/day; several UC-II (undenatured type II collagen) studies used 40 mg/day of specific formulations. These are study doses, NOT a universal recommended clinical regimen.",
-        "typical_dose_range_zh": "引用的膝退化性關節炎研究使用不同水解膠原蛋白製劑，包含每日約 2、8 或 10 克；多項非變性二型膠原蛋白（UC-II）研究使用每日 40 毫克特定製劑。這些為研究劑量，不是所有產品通用的臨床建議劑量。",
+        "typical_dose_range_en": "Knee osteoarthritis studies evaluated hydrolyzed collagen formulations at approximately 2, 8, or 10 g/day. Some undenatured type II collagen studies evaluated specific formulations at 40 mg/day. These are formulation-specific research doses rather than universally recommended clinical doses.",
+        "typical_dose_range_zh": "膝退化性關節炎研究使用的水解膠原蛋白製劑包括每日約 2、8 或 10 克；部分非變性二型膠原蛋白研究使用每日 40 毫克的特定製劑。上述為不同研究及產品的研究劑量，不是通用臨床建議劑量。",
         "dose_source": {
-          "name": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
+          "name": "J Orthop Surg Res (2023) — collagen peptide meta-analysis (UC-II doses: PMID 40253594)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10505327/"
         },
         "key_safety_notes": [
           {
-            "note_en": "Allergen risk depends on animal source (fish/shellfish marine collagen, bovine, poultry/egg); mild GI fullness, bloating, or unpleasant taste may occur, and product purity/heavy-metal testing varies among commercial brands.",
-            "note_zh": "過敏風險取決於動物來源（魚類／甲殼類海洋來源、牛或禽蛋來源）；偶見輕度腹脹或口感不適，市售品牌純度與重金屬檢驗品質不一。",
+            "note_en": "Allergy risk from collagen products depends on their actual animal source and other ingredients. Fish and crustaceans represent distinct allergen categories; a marine-collagen label alone does not establish safety. Individuals with relevant food allergies should verify the complete ingredient list and avoid products containing known allergens. Gastrointestinal discomfort may occur.",
+            "note_zh": "膠原蛋白產品的過敏風險取決於實際動物來源及其他添加成分。魚類與甲殼類屬不同過敏原類別，不可僅依「海洋膠原蛋白」標示判斷安全性。具有相關食物過敏者應核對完整成分，避免使用含已知過敏原的產品。部分使用者可能出現胃腸道不適。",
             "interaction_flags": [
               "marine_bovine_allergen",
               "product_quality_variance"
             ],
             "source": {
-              "name": "PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
+              "name": "Fish collagen allergy report / PubMed",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33178560/"
             }
           },
           {
-            "note_en": "Because collagen lacks essential tryptophan (PDCAAS = 0), relying on it as a primary protein source risks protein inadequacy; high supplemental protein intakes require caution in advanced chronic kidney disease.",
-            "note_zh": "因缺乏必需胺基酸色胺酸而不屬完整蛋白，不應作為主要蛋白質來源；重度慢性腎臟病病人額外攝取高量蛋白補充品須先諮詢醫師。",
+            "note_en": "Collagen lacks tryptophan and is an incomplete protein; it should not serve as the primary or only protein source. Patients with chronic kidney disease should obtain individualized assessment before adding protein supplements, considering CKD stage, nutritional status, and dialysis status.",
+            "note_zh": "膠原蛋白缺乏色胺酸，屬不完整蛋白質，不應作為主要或唯一蛋白質來源。慢性腎臟病患者使用額外蛋白質補充品前，應由其醫療團隊依腎病分期、營養狀況及是否接受透析個別評估。",
             "interaction_flags": [
               "incomplete_protein",
               "advanced_ckd_protein_limit"
             ],
             "source": {
-              "name": "KDIGO 2024 CKD Guideline / PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+              "name": "KDIGO 2024 CKD Guideline",
+              "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
             }
           }
         ],
@@ -704,7 +729,7 @@
               "note_en": null
             }
           },
-          "focus_note_en": "No defining pharmacokinetic interactions identified across anticoagulant, immunosuppressant, or thyroid classes; verify multi-ingredient blends for added botanicals or vitamins.",
+          "focus_note_en": "The reviewed evidence is insufficient to establish specific interactions between collagen and anticoagulants, immunosuppressants, or thyroid medications and does not exclude possible interactions. All ingredients in combination products require separate review.",
           "source": {
             "name": "PubMed",
             "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
@@ -725,12 +750,24 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/37717022/"
           },
           {
-            "name": "Am J Transl Res (2023) — Undenatured Collagen in Knee OA Review",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37854210/"
-          },
-          {
             "name": "KDIGO (2024, Kidney Int) — Clinical Practice Guideline for Evaluation and Management of Chronic Kidney Disease",
             "url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+          },
+          {
+            "name": "Undenatured type II collagen in knee osteoarthritis (PMID 40253594)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40253594/"
+          },
+          {
+            "name": "Fish collagen allergy report (PMID 33178560)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/33178560/"
+          },
+          {
+            "name": "Collagen peptides and protein quality (PMC7399875)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7399875/"
+          },
+          {
+            "name": "KDIGO 2024 CKD Guideline (full PDF)",
+            "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf"
           }
         ],
         "review_status": "draft"
@@ -744,15 +781,35 @@
         {
           "type": "pubmed",
           "id": "37717022",
-          "locator": "J Orthop Surg Res (2023) — Collagen Peptide Knee OA Meta-Analysis"
+          "locator": "J Orthop Surg Res (2023) — Collagen Peptide in Knee OA Meta-Analysis"
         },
         {
           "type": "pubmed",
-          "id": "37854210",
-          "locator": "Am J Transl Res (2023) — Undenatured Collagen Review"
+          "id": "38490803",
+          "locator": "KDIGO (2024, Kidney Int) — Clinical Practice Guideline for Evaluation and Management of Chronic Kidney Disease"
+        },
+        {
+          "type": "pubmed",
+          "id": "40253594",
+          "locator": "Undenatured type II collagen in knee osteoarthritis (PMID 40253594)"
+        },
+        {
+          "type": "pubmed",
+          "id": "33178560",
+          "locator": "Fish collagen allergy report (PMID 33178560)"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7399875/",
+          "locator": "Collagen peptides and protein quality (PMC7399875)"
+        },
+        {
+          "type": "url",
+          "url": "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf",
+          "locator": "KDIGO 2024 CKD Guideline (full PDF)"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.digestive_enzymes",
@@ -784,32 +841,32 @@
         "typical_dose_range_en": "No standardized dose exists for OTC multi-enzyme blends (enzyme activity units vary widely across brands). Prescription pancrelipase dosing (e.g., CREON, DailyMed SPL) is product-specific and adjusted according to USP lipase activity units, meals, indication, and medical assessment; prescription pancrelipase products must NOT be interchanged without clinical review, and OTC enzymes must NEVER substitute for prescription pancrelipase in EPI.",
         "typical_dose_range_zh": "市售複方消化酵素無統一標準劑量（各廠牌酵素活性單位差異極大）。處方胰酶（如 CREON，DailyMed 仿單）劑量須依核准產品、脂肪酶活性單位、餐次、適應症及醫師評估調整，不可任意互換製劑；市售消化酵素絕不可替代處方胰酶治療胰外分泌功能不全。",
         "dose_source": {
-          "name": "DailyMed (CREON SPL)",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
+          "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
         },
         "key_safety_notes": [
           {
-            "note_en": "Strictly distinguish FDA-regulated prescription pancrelipase (standardized enteric-coated potency for EPI/cystic fibrosis/chronic pancreatitis; excessive doses carry fibrosing colonopathy risk; porcine-derived allergen/dietary considerations; DailyMed CREON SPL) from unregulated OTC multi-enzyme blends.",
-            "note_zh": "必須嚴格區分處方胰酶（具核准效價與腸溶保護，用於胰外分泌不全，過高劑量有纖維化結腸病變風險且具豬源成分考量；DailyMed CREON 仿單）與市售未受藥品效價管制的複方消化酵素補充品。",
+            "note_en": "FDA-approved prescription pancrelipase products and OTC dietary supplements are subject to different regulatory and quality requirements. Prescription pancrelipase is indicated for exocrine pancreatic insufficiency, and excessive doses may cause fibrosing colonopathy. Consider porcine-protein hypersensitivity, restrictions against crushing or chewing delayed-release formulations, and individual risks in patients with hyperuricemia, gout, or renal impairment. Unusual or persistent severe gastrointestinal symptoms require prompt prescriber contact. OTC digestive enzymes must not replace prescription pancrelipase.",
+            "note_zh": "FDA 核准的處方胰酶製劑與市售膳食補充劑適用不同監管及品質要求。處方胰酶適用於胰外分泌功能不全，過高劑量可能造成纖維化結腸病變。應注意豬源成分過敏、腸溶製劑不得任意壓碎或咀嚼，以及高尿酸血症、痛風或腎功能異常患者的個別風險。出現異常或持續嚴重胃腸道症狀時應聯繫開藥醫師。OTC 消化酵素不得替代處方胰酶。",
             "interaction_flags": [
               "prescription_pancrelipase_distinction",
               "fibrosing_colonopathy_high_dose",
               "porcine_allergen_dietary"
             ],
             "source": {
-              "name": "DailyMed (CREON SPL)",
-              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
+              "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+              "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
             }
           },
           {
-            "note_en": "Acarbose and miglitol FDA labeling warns that digestive-enzyme preparations containing carbohydrate-splitting enzymes (such as amylase or pancreatin) may reduce their effects and should not be taken concomitantly; other enzymes require ingredient-specific pharmacist review. Bromelain-containing products may present a potential bleeding interaction (limited clinical evidence; MSKCC)—patients taking anticoagulants or antiplatelets should obtain pharmacist review; an equivalent interaction for papain has not been established by the reviewed sources.",
-            "note_zh": "Acarbose 與 miglitol 藥品仿單指出，含分解碳水化合物酵素的消化酵素製劑（例如 amylase 或 pancreatin）可能降低降糖藥效，不宜同時使用；其他酵素應依實際成分由藥師確認。含 bromelain 製品存在潛在出血交互作用疑慮但臨床證據有限（MSKCC），使用抗凝血或抗血小板藥者應由藥師審核；papain 之同等交互作用強度尚未由檢視來源確立。",
+            "note_en": "Preparations containing carbohydrate-splitting enzymes such as amylase or pancreatin may reduce the effects of acarbose or miglitol and should not be used concomitantly according to their prescribing information. Bromelain may increase bleeding risk with anticoagulants or antiplatelets, although clinical evidence is limited; hypersensitivity and other ingredient-specific interactions must also be considered. Identical interaction conclusions should not be extrapolated to papain. Pharmacists should review combination products according to their actual ingredients and concurrent medications.",
+            "note_zh": "含澱粉酶或 pancreatin 等分解碳水化合物酵素的製劑，可能降低 acarbose 或 miglitol 的藥效，依兩者仿單不宜同時使用。Bromelain 可能增加抗凝血或抗血小板藥物相關出血風險，但臨床證據有限；亦須注意相關過敏及其他成分特異性交互作用。Papain 不應直接套用相同的交互作用結論。所有複方應由藥師依實際成分及用藥評估。",
             "interaction_flags": [
               "alpha_glucosidase_inhibitors_amylase_pancreatin",
               "anticoagulants_bromelain_review"
             ],
             "source": {
-              "name": "DailyMed (Acarbose/Miglitol) / MSKCC Bromelain",
+              "name": "DailyMed Acarbose (miglitol and MSKCC bromelain listed in sources)",
               "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
             }
           }
@@ -827,20 +884,20 @@
               "note_en": null
             },
             "thyroid": {
-              "status": "no_specific_flag_in_source",
-              "staged_label": "no_specific_flag_in_primary_source",
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
               "note_en": null
             }
           },
           "focus_note_en": "Component-specific review required: carbohydrate-splitting enzymes (amylase, pancreatin) may reduce acarbose/miglitol efficacy (FDA labeling); bromelain carries limited bleeding-interaction concern (MSKCC); never interchange prescription pancrelipase brands or substitute OTC blends.",
           "source": {
-            "name": "DailyMed / MSKCC",
+            "name": "DailyMed Acarbose (miglitol and MSKCC bromelain listed in sources)",
             "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "Prescription pancrelipase is established first-line therapy for documented exocrine pancreatic insufficiency; specific OTC single enzymes (lactase for lactose intolerance, alpha-galactosidase for legume-related gas) have targeted supportive utility, whereas broad OTC multi-enzyme blends lack robust evidence for nonspecific dyspepsia or IBS.",
-        "evidence_snapshot_zh": "處方胰酶為確診胰外分泌功能不全之標準一線治療；單一市售酵素（乳糖酶對應乳糖不耐、α-半乳糖苷酶對應豆類產氣）具特定支持價值，但廣譜市售複方酵素用於一般消化不良或腸躁症缺乏高品質實證。",
+        "evidence_snapshot_en": "Prescription pancreatic enzyme replacement is standard treatment for confirmed exocrine pancreatic insufficiency. Lactase may help some patients with lactose intolerance digest lactose. Evidence for other single enzymes and combination digestive-enzyme products must be evaluated separately by ingredient and indication. The efficacy of prescription pancrelipase cannot be extrapolated to OTC blends for dyspepsia or irritable bowel syndrome.",
+        "evidence_snapshot_zh": "處方胰酶為確診胰外分泌功能不全的標準治療。乳糖酶可幫助部分乳糖不耐症患者消化乳糖。其他單一酵素及複方消化酵素的療效須依成分、適應症與研究證據分別評估；不可由處方胰酶的療效推論一般 OTC 複方對消化不良或腸躁症有效。",
         "evidence_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
@@ -848,10 +905,6 @@
         "related_herb_id": null,
         "related_drugclass_review_flags": [],
         "sources": [
-          {
-            "name": "DailyMed (FDA SPL) — CREON (Pancrelipase) Delayed-Release Capsules",
-            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c29a4461-377f-402f-9f86-7b03f1be2aa4"
-          },
           {
             "name": "DailyMed (FDA SPL) — Acarbose Tablets (Digestive Enzyme Interaction)",
             "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
@@ -867,6 +920,18 @@
           {
             "name": "StatPearls — Pancrelipase Therapy (pancrelipase scope only)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+          },
+          {
+            "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
+          },
+          {
+            "name": "FDA — Questions and Answers on Dietary Supplements",
+            "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements"
+          },
+          {
+            "name": "NIDDK — Treatment for Lactose Intolerance",
+            "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/treatment"
           }
         ],
         "review_status": "draft"
@@ -878,12 +943,42 @@
           "locator": "BIO Appendix C: Digestive support (enzymes)"
         },
         {
+          "type": "url",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba",
+          "locator": "DailyMed (FDA SPL) — Acarbose Tablets (Digestive Enzyme Interaction)"
+        },
+        {
+          "type": "url",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f16ecb50-e54e-43e1-8789-eaf5bc94f332",
+          "locator": "DailyMed (FDA SPL) — Miglitol Tablets (Digestive Enzyme Interaction)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/bromelain",
+          "locator": "MSKCC — Bromelain Herb Monograph"
+        },
+        {
           "type": "pubmed",
           "id": "30521237",
-          "locator": "StatPearls — Pancrelipase Therapy (2025)"
+          "locator": "StatPearls — Pancrelipase Therapy (pancrelipase scope only)"
+        },
+        {
+          "type": "url",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d",
+          "locator": "DailyMed (FDA SPL) — CREON (Pancrelipase)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
+          "locator": "FDA — Questions and Answers on Dietary Supplements"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/treatment",
+          "locator": "NIDDK — Treatment for Lactose Intolerance"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.guarana",
@@ -931,8 +1026,8 @@
             }
           },
           {
-            "note_en": "Avoid or strictly limit in pregnancy (<200 mg/day total caffeine per ACOG), breastfeeding, uncontrolled hypertension, cardiac arrhythmias, panic/anxiety disorders, and peptic ulcer/GERD. Caffeine can interact with MAOIs, clozapine, lithium, and adenosine: patients taking lithium should avoid abrupt major changes in caffeine intake, and patients undergoing adenosine cardiac stress testing should follow the testing facility's caffeine restrictions.",
-            "note_zh": "孕期（依美國婦產科學會建議每日總咖啡因低於 200 毫克）、哺乳期、未控高血壓、心律不整、恐慌焦慮症及消化性潰瘍者應避免或嚴格限量。咖啡因可與單胺氧化酶抑制劑（MAOI）、clozapine、lithium、adenosine 等藥物產生交互作用：接受 lithium 治療者不應突然大幅改變咖啡因攝取，接受 adenosine 心臟壓力測試者須遵照檢查機構的咖啡因停用指示。",
+            "note_en": "During pregnancy, total caffeine intake should remain below 200 mg/day. Breastfeeding patients should limit total caffeine exposure and monitor the infant for sleep disturbances or irritability. Patients with uncontrolled hypertension, cardiac arrhythmias, panic or severe anxiety, or a seizure history should not self-administer high-caffeine guarana products. Reduce or avoid caffeine if it triggers gastroesophageal reflux or other gastrointestinal symptoms. Caffeine may interact with MAOIs, clozapine, lithium, and adenosine. Patients taking lithium should not independently make major changes in caffeine intake; patients undergoing adenosine cardiac stress testing must follow the testing facility's caffeine restrictions.",
+            "note_zh": "孕期每日總咖啡因攝取應低於 200 毫克；哺乳期應控制總量並留意嬰兒是否出現睡眠問題或躁動。未控制高血壓、心律不整、恐慌或嚴重焦慮、癲癇發作病史者，不宜自行使用高咖啡因瓜拿納製劑。若咖啡因引發胃食道逆流或胃腸症狀，應減少或避免攝取。咖啡因可與單胺氧化酶抑制劑、clozapine、lithium、adenosine 等藥物產生交互作用；使用 lithium 者不得自行大幅改變咖啡因攝取量，接受 adenosine 心臟壓力測試者須遵守檢查機構的咖啡因停用指示。",
             "interaction_flags": [
               "pregnancy_limit",
               "maois",
@@ -994,6 +1089,14 @@
           {
             "name": "Food Addit Contam (2026) — Caffeine Labeling in Guarana Products",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42329224/"
+          },
+          {
+            "name": "NIDDK — Eating, Diet, & Nutrition for GER & GERD",
+            "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"
+          },
+          {
+            "name": "NIDDK — Eating, Diet, & Nutrition for Peptic Ulcers",
+            "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/eating-diet-nutrition"
           }
         ],
         "review_status": "draft"
@@ -1007,15 +1110,35 @@
         {
           "type": "url",
           "url": "https://medlineplus.gov/druginfo/natural/935.html",
-          "locator": "MedlinePlus — Guarana"
+          "locator": "MedlinePlus — Guarana Natural Medicines Monograph"
+        },
+        {
+          "type": "pubmed",
+          "id": "20664420",
+          "locator": "ACOG Committee Opinion No. 462 (2010) — Moderate Caffeine Consumption During Pregnancy (<200 mg/day)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+          "locator": "FDA Consumer Update — Spilling the Beans: How Much Caffeine is Too Much?"
         },
         {
           "type": "pubmed",
           "id": "42329224",
-          "locator": "Food Addit Contam (2026) — Guarana Caffeine Labeling"
+          "locator": "Food Addit Contam (2026) — Caffeine Labeling in Guarana Products"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition",
+          "locator": "NIDDK — Eating, Diet, & Nutrition for GER & GERD"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/eating-diet-nutrition",
+          "locator": "NIDDK — Eating, Diet, & Nutrition for Peptic Ulcers"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.saw_palmetto",
@@ -1061,15 +1184,15 @@
             }
           },
           {
-            "note_en": "Postoperative hematoma has been reported in a patient using saw palmetto (PMC10324748 / PMID 37426613), but causality is unestablished, and a 2022 dietary-supplement bleeding review (PMID 36304597) did NOT identify a clear association between saw palmetto and bleeding; patients receiving anticoagulants/antiplatelets or undergoing surgery should still disclose supplement use. Acute inability to urinate or severe lower abdominal pain requires immediate medical attention; hematuria or fever with urinary symptoms requires prompt assessment—saw palmetto must never delay diagnosis (NIDDK).",
-            "note_zh": "曾有鋸棕櫚使用與術後血腫同時出現的病例報告（PMC10324748／PMID 37426613），但因果關係未確立；2022 年補充劑出血文獻回顧（PMID 36304597）並未發現鋸棕櫚與出血具有明確關聯。使用抗凝血或抗血小板藥物及接受手術者，仍應告知醫療團隊所有補充劑使用情況。突然完全無法排尿或嚴重下腹疼痛須立即就醫；血尿或發燒合併泌尿症狀需及時評估，不得依賴鋸棕櫚延誤診斷（NIDDK）。",
+            "note_en": "Postoperative hematoma has been reported in a patient using saw palmetto (PMC10324748 / PMID 37426613), but causality is unestablished, and a 2022 dietary-supplement bleeding review (PMID 36304597) did NOT identify a clear association between saw palmetto and bleeding; patients receiving anticoagulants/antiplatelets or undergoing surgery should still disclose supplement use. Acute inability to urinate or severe lower abdominal or urinary tract pain requires immediate emergency assessment. Blood in the urine or urinary symptoms accompanied by fever or chills requires immediate medical evaluation. Saw palmetto must not delay diagnosis or conventional treatment.",
+            "note_zh": "曾有鋸棕櫚使用與術後血腫同時出現的病例報告（PMC10324748／PMID 37426613），但因果關係未確立；2022 年補充劑出血文獻回顧（PMID 36304597）並未發現鋸棕櫚與出血具有明確關聯。使用抗凝血或抗血小板藥物及接受手術者，仍應告知醫療團隊所有補充劑使用情況。突然完全無法排尿、嚴重下腹或泌尿道疼痛者須立即接受緊急醫療評估。出現血尿或排尿症狀合併發燒、寒顫者，須立即尋求醫療評估，不得使用鋸棕櫚延誤診斷或正規治療。",
             "interaction_flags": [
               "perioperative_disclosure",
               "acute_urinary_retention_red_flag"
             ],
             "source": {
-              "name": "PubMed / NIDDK",
-              "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"
+              "name": "NIDDK — Enlarged Prostate (Benign Prostatic Hyperplasia)",
+              "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia"
             }
           }
         ],
@@ -1091,7 +1214,7 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Theoretical 5-alpha-reductase overlap (clinical interaction unestablished); bleeding evidence does not show clear association (PMID 36304597) despite isolated case report (PMC10324748)—still disclose perioperatively; immediate care for acute urinary retention or hematuria/fever.",
+          "focus_note_en": "Theoretical 5-alpha-reductase overlap (clinical interaction unestablished); bleeding evidence does not show clear association (PMID 36304597) despite isolated case report (PMC10324748)—still disclose perioperatively. Acute inability to urinate or severe lower abdominal or urinary tract pain requires immediate emergency assessment. Blood in the urine or urinary symptoms accompanied by fever or chills requires immediate medical evaluation. Saw palmetto must not delay diagnosis or conventional treatment.",
           "source": {
             "name": "NCCIH / PubMed",
             "url": "https://pubmed.ncbi.nlm.nih.gov/36304597/"
@@ -1126,6 +1249,14 @@
           {
             "name": "NIDDK — Urinary Retention Symptoms and Causes",
             "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes"
+          },
+          {
+            "name": "NIDDK — Enlarged Prostate (Benign Prostatic Hyperplasia)",
+            "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia"
+          },
+          {
+            "name": "NIDDK — Prostatitis: Inflammation of the Prostate",
+            "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/prostatitis-inflammation-prostate"
           }
         ],
         "review_status": "draft"
@@ -1144,10 +1275,35 @@
         {
           "type": "pubmed",
           "id": "37345871",
-          "locator": "Cochrane (2023) — Serenoa repens for LUTS/BPH"
+          "locator": "Cochrane Database Syst Rev (2023) — Serenoa repens for BPH"
+        },
+        {
+          "type": "pubmed",
+          "id": "36304597",
+          "locator": "Dietary Supplements and Bleeding Review (2022; concludes saw palmetto NOT associated with bleeding)"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10324748/",
+          "locator": "Postoperative Retroperitoneal Hematoma Case Report (PMC10324748; causality unestablished)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/urinary-retention/symptoms-causes",
+          "locator": "NIDDK — Urinary Retention Symptoms and Causes"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/enlarged-prostate-benign-prostatic-hyperplasia",
+          "locator": "NIDDK — Enlarged Prostate (Benign Prostatic Hyperplasia)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.niddk.nih.gov/health-information/urologic-diseases/prostate-problems/prostatitis-inflammation-prostate",
+          "locator": "NIDDK — Prostatitis: Inflammation of the Prostate"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.valerian",
@@ -1181,8 +1337,8 @@
         },
         "key_safety_notes": [
           {
-            "note_en": "Valerian may have additive sedating effects with alcohol and sedative drugs; avoid unsupervised combinations with benzodiazepines, hypnotics, opioids, or other CNS depressants, and avoid driving/operating machinery if sedated. Difficulty awakening, slowed breathing, or altered consciousness requires immediate emergency assessment.",
-            "note_zh": "纈草可能與酒精及鎮靜藥產生鎮靜疊加，避免自行併用苯二氮平類、安眠藥、鴉片類及其他中樞抑制劑；服後若有嗜睡應避免駕駛操作機械。若出現難以喚醒、呼吸變慢或意識異常，須立即尋求急救。",
+            "note_en": "Valerian may have sedating effects, and combining it with alcohol or sedative medications may increase central nervous system depression. Avoid alcohol while using valerian, and do not combine valerian with benzodiazepines, hypnotics, opioids, or other CNS depressants without assessment by the prescribing clinician. Do not drive or operate machinery when drowsy. Difficulty awakening, slowed breathing, or altered consciousness requires immediate emergency care.",
+            "note_zh": "纈草可能具有鎮靜作用，與酒精及鎮靜藥物併用可能增加中樞神經抑制風險。使用纈草期間應避免飲酒，未經處方醫師評估不得與苯二氮平類、安眠藥、鴉片類或其他中樞神經抑制劑併用。出現嗜睡時不得駕車或操作機械。若出現難以喚醒、呼吸減慢或意識異常，須立即啟動緊急醫療處置。",
             "interaction_flags": [
               "sedatives_benzodiazepines",
               "alcohol",
@@ -1284,12 +1440,22 @@
           "locator": "NCCIH — Valerian"
         },
         {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK548255/",
+          "locator": "LiverTox (NCBI Bookshelf) — Valerian (NBK548255)"
+        },
+        {
           "type": "pubmed",
-          "id": "31643579",
-          "locator": "LiverTox (NCBI Bookshelf) — Valerian"
+          "id": "27998379",
+          "locator": "AASM (2017) — Clinical Practice Guideline for Pharmacologic Treatment of Chronic Insomnia in Adults"
+        },
+        {
+          "type": "pubmed",
+          "id": "33086877",
+          "locator": "J Evid Based Integr Med (2020) — Valerian Root Systematic Review and Meta-Analysis"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.arnica_homeopathic",
@@ -1307,12 +1473,12 @@
         "category": "homeopathic",
         "maturity": "skeleton",
         "common_forms_en": [
-          "oral homeopathic pellets/tablets (e.g., 6C, 30C ultra-dilutions)",
+          "Oral homeopathic pellets or tablets labeled with different serial dilutions, such as 6C or 30C. The labeled dilution does not guarantee the actual concentration of active constituents, safety, or purity.",
           "topical diluted arnica gel/cream/ointment for intact skin only",
           "raw/undiluted Arnica montana herb (TOXIC orally — NOT for internal use)"
         ],
         "common_forms_zh": [
-          "口服順勢療法高度稀釋糖球／錠劑（如 6C、30C）",
+          "口服順勢療法糖球或錠劑，具有不同連續稀釋標示（如 6C、30C）。標示不能保證產品的實際活性成分濃度、安全性或純度。",
           "限用於完整皮膚之外用稀釋山金車凝膠／藥膏",
           "未稀釋山金車原植物（口服具劇毒，嚴禁內服）"
         ],
@@ -1324,8 +1490,8 @@
         },
         "key_safety_notes": [
           {
-            "note_en": "Non-homeopathic or undiluted Arnica montana taken by mouth is TOXIC (contains helenalin sesquiterpene lactones, active plant constituents—not alkaloids), causing severe gastroenteritis, tachycardia, hypertension, organ damage, coma, or death; FDA considers non-homeopathic arnica unsafe for oral use.",
-            "note_zh": "非順勢稀釋或未稀釋之山金車口服具高度毒性（含倍半萜內酯 helenalin 等活性植物成分），可引起嚴重腸胃炎、心搏過速、高血壓、器官損傷、昏迷甚至致死。",
+            "note_en": "Non-homeopathic or insufficiently diluted botanical arnica preparations may cause serious oral toxicity, including vomiting, bleeding, cardiac or other organ injury, coma, and death. Potentially toxic botanical preparations must not be self-administered orally. Suspected ingestion requires immediate poison-control consultation or urgent medical assessment without waiting for symptoms. Severe symptoms require immediate EMS activation.",
+            "note_zh": "非順勢稀釋或未充分稀釋的山金車植物製劑可能具有嚴重口服毒性，可造成嘔吐、出血、心臟或其他器官損傷、昏迷及死亡。不得自行內服具毒性風險的植物製劑。疑似攝入有毒製劑者應立即聯繫毒物控制中心或接受緊急醫療評估，不得等待症狀出現；嚴重症狀應立即啟動緊急醫療服務。",
             "interaction_flags": [
               "undiluted_oral_toxicity",
               "broken_skin_contraindicated"
@@ -1375,8 +1541,8 @@
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "NCCIH states there is little scientific evidence supporting homeopathy as effective for any specific medical condition; systematic reviews of homeopathic arnica for postoperative bruising/swelling show inconsistent or null effects compared with placebo, while topical botanical arnica gel has modest, low-certainty evidence for short-term osteoarthritis pain.",
-        "evidence_snapshot_zh": "美國國家補充與整合健康中心指出目前缺乏科學實證支持順勢療法對特定疾病具確切療效；順勢山金車用於術後瘀青腫脹之系統性回顧結果不一致或與安慰劑無異，植物外用凝膠對短期關節炎疼痛僅具低確定性輕度證據。",
+        "evidence_snapshot_en": "NCCIH reports that there is little scientific evidence supporting homeopathy as effective for specific health conditions. Studies of arnica for postoperative symptoms involve different oral and topical preparations and have inconsistent results. Findings from specific topical botanical gels must not be generalized to all arnica products or oral homeopathic preparations.",
+        "evidence_snapshot_zh": "NCCIH 指出，支持順勢療法對特定疾病具有效性的科學證據極為有限。山金車用於術後症狀的研究涉及不同口服及外用製劑，結果不一致。特定植物性外用凝膠的研究結果不可推廣至所有山金車產品或口服順勢製劑。",
         "evidence_source": {
           "name": "NCCIH",
           "url": "https://www.nccih.nih.gov/health/homeopathy"
@@ -1395,6 +1561,10 @@
           {
             "name": "Cureus (2026) — Arnica montana Postoperative Systematic Review",
             "url": "https://pubmed.ncbi.nlm.nih.gov/42698408/"
+          },
+          {
+            "name": "FDA — Homeopathic Products",
+            "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
           }
         ],
         "review_status": "draft"
@@ -1414,9 +1584,19 @@
           "type": "url",
           "url": "https://medlineplus.gov/druginfo/natural/721.html",
           "locator": "MedlinePlus — Arnica"
+        },
+        {
+          "type": "pubmed",
+          "id": "42698408",
+          "locator": "Cureus (2026) — Arnica montana Postoperative Systematic Review"
+        },
+        {
+          "type": "url",
+          "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products",
+          "locator": "FDA — Homeopathic Products"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.nux_vomica_homeopathic",
@@ -1443,8 +1623,8 @@
         "typical_dose_range_en": "No medically established or safe self-administration dose exists. Properly ultra-diluted homeopathic preparations may contain negligible starting material, but low-dilution or poorly manufactured homeopathic products may retain toxic alkaloids; homeopathic labeling (such as 6C or 30C) does NOT guarantee safety (FDA; NCCIH; CDC).",
         "typical_dose_range_zh": "無醫學確立或可自行內服之安全劑量。低倍稀釋或製程不良之順勢產品仍可能保留有毒生物鹼，切勿將 6C、30C 等順勢標示解讀為安全保證，亦絕無原植物自行內服安全劑量（FDA；NCCIH；CDC）。",
         "dose_source": {
-          "name": "StatPearls / PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/29083795/"
+          "name": "FDA — Homeopathic Products (CDC strychnine facts listed in sources)",
+          "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
         },
         "key_safety_notes": [
           {
@@ -1460,15 +1640,15 @@
             }
           },
           {
-            "note_en": "No patient should self-administer raw, unstandardized, or potentially toxic alkaloid-containing nux vomica preparations; low-dilution or poorly manufactured homeopathic products may retain toxic constituents, and homeopathic labeling does not establish safety (FDA). Suspected ingestion of a potentially toxic nux vomica preparation requires immediate poison-control consultation or emergency medical assessment WITHOUT waiting for symptoms; muscle rigidity, severe spasms, respiratory difficulty, or altered consciousness requires immediate EMS (911) activation. Do NOT induce vomiting.",
-            "note_zh": "所有人均不應自行使用含馬錢子原植物、未標準化或可能含具毒性濃度生物鹼之製品；低倍稀釋及製程不良的順勢產品可能保留有毒成分，不能因標示為順勢療法而視為安全（FDA）。疑似攝入具毒性風險的馬錢子製品，即應立即聯繫毒物控制中心或接受緊急醫療評估，不得等待症狀出現；出現肌肉僵硬、劇烈痙攣、呼吸困難或意識異常時立即啟動 EMS（911），不可自行催吐。",
+            "note_en": "No patient should self-administer raw, unstandardized, or potentially toxic alkaloid-containing nux vomica preparations. Known or suspected ingestion of strychnine or a clearly potentially toxic nux vomica preparation requires immediate EMS activation without waiting for symptoms. If the product composition or exposure is uncertain, contact poison control immediately for professional guidance without delaying indicated emergency transfer. Do not induce vomiting or force oral fluids.",
+            "note_zh": "所有人均不應自行使用含原植物馬錢子、未標準化或可能具有毒性濃度生物鹼的製品。若已知或疑似攝入士的寧或具有明確毒性風險的馬錢子製品，應立即啟動緊急醫療服務，不得等待症狀出現。若產品成分或暴露狀況不明，應立即聯繫毒物控制中心以取得專業處置指示，不可延誤必要的急診轉送。不得自行催吐或強行給予液體。",
             "interaction_flags": [
               "universal_avoid_raw_low_dilution",
               "poison_control_immediate_do_not_induce_vomiting"
             ],
             "source": {
-              "name": "FDA / CDC",
-              "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
+              "name": "CDC — Strychnine (FDA homeopathic warning listed in sources)",
+              "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html"
             }
           }
         ],
@@ -1477,7 +1657,7 @@
             "anticoagulant": {
               "status": "insufficient_data",
               "staged_label": "homeopathic_dilution_vs_raw_alkaloid",
-              "note_en": "Ultra-diluted homeopathic remedies lack measurable active alkaloids; raw Strychnos nux-vomica is a lethal neurotoxin with absolute safety contraindication rather than a standard dietary supplement."
+              "note_en": "Highly diluted homeopathic preparations may contain no measurable starting material, but labeling alone cannot establish the absence of potentially toxic alkaloids. Drug-interaction data are insufficient. Products containing toxic constituents such as strychnine can cause serious poisoning and must not be self-administered as ordinary dietary supplements."
             },
             "immunosuppressant": {
               "status": "insufficient_data",
@@ -1490,10 +1670,10 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Critical safety boundary: differentiate ultra-diluted homeopathic nux vomica from raw Strychnos nux-vomica (strychnine toxicity); verify label potency and source.",
+          "focus_note_en": "Distinguish homeopathic preparations from botanical nux vomica products containing toxic alkaloids. Product labeling, claimed dilution, and source information alone do not establish safety and must not be used to recommend self-administration.",
           "source": {
-            "name": "StatPearls / PubMed",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/29083795/"
+            "name": "FDA — Homeopathic Products",
+            "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
@@ -1515,12 +1695,12 @@
             "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html"
           },
           {
-            "name": "LiverTox (NCBI Bookshelf) — Nux Vomica",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/37011123/"
-          },
-          {
             "name": "NCCIH — Homeopathy",
             "url": "https://www.nccih.nih.gov/health/homeopathy"
+          },
+          {
+            "name": "LiverTox (NCBI Bookshelf) — Nux Vomica",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK589896/"
           }
         ],
         "review_status": "draft"
@@ -1533,16 +1713,26 @@
         },
         {
           "type": "url",
+          "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products",
+          "locator": "FDA — Homeopathic Products Safety Information"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html",
+          "locator": "CDC — Strychnine Chemical Fact Sheet"
+        },
+        {
+          "type": "url",
           "url": "https://www.nccih.nih.gov/health/homeopathy",
           "locator": "NCCIH — Homeopathy"
         },
         {
-          "type": "pubmed",
-          "id": "29083795",
-          "locator": "StatPearls — Strychnine Toxicity (2026)"
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589896/",
+          "locator": "LiverTox (NCBI Bookshelf) — Nux Vomica"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.wild_yam",
@@ -1567,11 +1757,11 @@
           "口服野山藥根膠囊／萃取物",
           "外用野山藥乳霜（須仔細核對成分是否另添合成或生物同源黃體素）"
         ],
-        "typical_dose_range_en": "No established clinical dose. Note that wild yam (Dioscorea villosa) is a distinct species from Chinese yam (Shan Yao, Dioscorea opposita/polystachya) and humans CANNOT biochemically convert its diosgenin into progesterone in vivo (PMID 11428178).",
-        "typical_dose_range_zh": "無醫學確立劑量。野山藥（北美絨毛薯蕷）與中藥山藥為不同物種，且**人體無法在體內將其薯蕷皂苷元轉化為黃體素**（臨床試驗文獻）。",
+        "typical_dose_range_en": "No established universal clinical dose exists for wild yam, which is botanically distinct from Chinese yam. Diosgenin can serve as a starting material for laboratory steroid synthesis, but available evidence does not establish that oral or topical wild yam produces clinically meaningful conversion to progesterone in humans. Wild yam must not be regarded as progesterone replacement therapy.",
+        "typical_dose_range_zh": "野山藥尚無醫學確立的通用臨床劑量。野山藥與中藥山藥為不同物種。薯蕷皂苷元可作為實驗室合成類固醇的原料，但目前沒有證據支持人體可藉攝取或外用野山藥將其轉化為具臨床替代效果的黃體素，因此野山藥不得視為黃體素替代治療。",
         "dose_source": {
-          "name": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
+          "name": "MedlinePlus — Wild Yam",
+          "url": "https://medlineplus.gov/druginfo/natural/970.html"
         },
         "key_safety_notes": [
           {
@@ -1618,15 +1808,15 @@
               "note_en": null
             }
           },
-          "focus_note_en": "Review hormone-sensitive malignancy history, estrogen/progestin therapies, and inspect topical creams for undeclared or added progesterone.",
+          "focus_note_en": "Review hormone-sensitive disease history and estrogen or progestogen treatment, and check topical cream labels for added hormones. Ingredient labels alone cannot exclude undeclared constituents.",
           "source": {
-            "name": "PubMed",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
+            "name": "MedlinePlus — Wild Yam",
+            "url": "https://medlineplus.gov/druginfo/natural/970.html"
           },
           "staging_ref": "package20_board_gap_cards/batch2"
         },
-        "evidence_snapshot_en": "A small 2001 randomized crossover trial (PMID 11428178) found no significant differences in menopausal symptoms or measured sex-hormone concentrations between topical wild yam cream and placebo. Diosgenin can serve as a starting material for laboratory steroid synthesis, but wild yam should NOT be treated as human progesterone supplementation (and is botanically distinct from TCM Shan Yao, Dioscorea opposita).",
-        "evidence_snapshot_zh": "2001 年一項小型隨機交叉試驗（PMID 11428178）發現，外用野山藥乳霜與安慰劑相比，未顯示更年期症狀或測量之性荷爾蒙濃度的顯著差異。薯蕷皂苷（diosgenin）可在實驗室用作合成類固醇荷爾蒙的原料，但不能因此將野山藥當作人體黃體素補充品（且與中藥山藥為不同物種）。",
+        "evidence_snapshot_en": "A small 2001 randomized crossover trial (PMID 11428178) found no significant differences in menopausal symptoms or measured sex-hormone concentrations between topical wild yam cream and placebo. Diosgenin, a steroidal sapogenin, can serve as a starting material for laboratory steroid synthesis, but wild yam should NOT be treated as human progesterone supplementation (and is botanically distinct from TCM Shan Yao, Dioscorea opposita).",
+        "evidence_snapshot_zh": "2001 年一項小型隨機交叉試驗（PMID 11428178）發現，外用野山藥乳霜與安慰劑相比，未顯示更年期症狀或測量之性荷爾蒙濃度的顯著差異。薯蕷皂苷元（diosgenin）可在實驗室用作合成類固醇荷爾蒙的原料，但不能因此將野山藥當作人體黃體素補充品（且與中藥山藥為不同物種）。",
         "evidence_source": {
           "name": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
@@ -1639,8 +1829,12 @@
             "url": "https://medlineplus.gov/druginfo/natural/970.html"
           },
           {
-            "name": "Climacteric (2001) — Wild Yam Cream Randomized Crossover Trial",
+            "name": "Climacteric (2001) — Wild Yam Cream Randomized Crossover Trial (abstract reviewed; full text not checked)",
             "url": "https://pubmed.ncbi.nlm.nih.gov/11428178/"
+          },
+          {
+            "name": "MSKCC — Wild Yam",
+            "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/wild-yam"
           }
         ],
         "review_status": "draft"
@@ -1652,17 +1846,22 @@
           "locator": "BIO Appendix C: Hormonal support (wild yam)"
         },
         {
-          "type": "pubmed",
-          "id": "11428178",
-          "locator": "Climacteric (2001) — Wild Yam Extract RCT"
+          "type": "url",
+          "url": "https://medlineplus.gov/druginfo/natural/970.html",
+          "locator": "MedlinePlus — Wild Yam Natural Medicines Monograph"
         },
         {
           "type": "pubmed",
-          "id": "19222119",
-          "locator": "Am J Chin Med (2009) — Wild Yam Estrogenic Activity"
+          "id": "11428178",
+          "locator": "Climacteric (2001) — Wild Yam Cream Randomized Crossover Trial (abstract reviewed; full text not checked)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/wild-yam",
+          "locator": "MSKCC — Wild Yam"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.dhea",
@@ -1686,8 +1885,8 @@
           "非處方口服 DHEA 膠囊／錠劑（不可與處方陰道 prasterone 互相替代）",
           "處方陰道 prasterone 栓劑（INTRAROSA，另案核准用於更年期性交疼痛；未經診斷異常生殖道出血禁用）"
         ],
-        "typical_dose_range_en": "No established safe OTC oral dose for routine supplementation (clinical studies commonly evaluated 25–50 mg/day under medical supervision). Prescription vaginal prasterone is NOT interchangeable with oral DHEA supplements; per U.S. prescribing information (DailyMed INTRAROSA), undiagnosed abnormal genital bleeding is a contraindication and current or previous breast cancer carries an explicit labeling warning.",
-        "typical_dose_range_zh": "常規口服補充無確立安全劑量（臨床研究多在醫師監測下使用每日 25 至 50 毫克）。處方陰道 prasterone 與口服 DHEA 補充劑不可互相替代；依美國處方標籤（DailyMed INTRAROSA），未經診斷之異常生殖道出血為陰道 prasterone 禁忌，現有或既往乳癌病史須特別考慮其標籤警告。",
+        "typical_dose_range_en": "No established universally safe oral DHEA dose exists for routine supplementation, and research doses must not be interpreted as self-treatment recommendations. Prescription vaginal prasterone is not interchangeable with oral DHEA supplements. The U.S. label indicates vaginal prasterone for moderate-to-severe dyspareunia due to postmenopausal vulvar and vaginal atrophy. Undiagnosed abnormal genital bleeding is a contraindication, and current or previous breast cancer carries a labeling warning; the product has not been studied in women with a history of breast cancer.",
+        "typical_dose_range_zh": "常規口服 DHEA 補充尚無確立的通用安全劑量，研究劑量不可視為自用建議。處方陰道 prasterone 與口服 DHEA 補充劑不可互換。依美國核准標籤，陰道 prasterone 用於更年期外陰陰道萎縮所致中度至重度性交疼痛；未經診斷的異常生殖道出血為禁忌，現有或既往乳癌患者另有標籤警告，且未在具有乳癌病史的患者中完成相應研究。",
         "dose_source": {
           "name": "MedlinePlus",
           "url": "https://medlineplus.gov/druginfo/natural/331.html"
@@ -1708,8 +1907,8 @@
             }
           },
           {
-            "note_en": "Avoid self-directed use during pregnancy, lactation, PCOS, or liver disease. Patients with diabetes, dyslipidemia, cardiovascular disease, or mood disorders require medical review because DHEA may affect glucose control, lipids (HDL reduction), androgenic symptoms, and mood stability (MedlinePlus). Prohibited anabolic/hormonal substance on the WADA Prohibited List (NCAA current list requires separate verification).",
-            "note_zh": "孕期、哺乳期、多囊性卵巢症候群（PCOS）或肝病患者應避免自行使用。糖尿病、高血脂、心血管疾病及情緒障礙患者須先接受醫療評估，因 DHEA 可能影響血糖控制、血脂（高密度脂蛋白下降）、雄激素相關症狀及情緒穩定性（美國國家醫學圖書館）。列於世界反運動禁藥機構（WADA）禁用清單（NCAA 現行規定須另案核對）。",
+            "note_en": "Oral DHEA supplementation should be avoided during pregnancy and lactation and in patients with PCOS or liver disease. Patients with diabetes, dyslipidemia, cardiovascular disease, or mood disorders require prior medical assessment. DHEA may affect blood glucose, HDL cholesterol, androgenic symptoms, and mood stability; marked irritability, impulsivity, or abnormal mood elevation warrants medical contact. DHEA/prasterone is included on the WADA Prohibited List; NCAA rules require separate verification.",
+            "note_zh": "孕期、哺乳期、多囊性卵巢症候群或肝病患者應避免口服 DHEA 補充。糖尿病、高血脂、心血管疾病及情緒障礙患者應先接受醫療評估。DHEA 可能影響血糖、HDL 膽固醇、雄激素相關症狀及情緒穩定性；出現明顯煩躁、衝動或異常情緒高昂者應聯繫醫療人員。DHEA／prasterone 列入 WADA 禁用清單；NCAA 規定須另行核對。",
             "interaction_flags": [
               "pregnancy_lactation_pcos_liver_avoid",
               "diabetes_lipids_cv_mood_review",
@@ -1729,17 +1928,17 @@
               "note_en": "DHEA may increase bruising and bleeding risk when combined with anticoagulant or antiplatelet medications (MedlinePlus 331). Pharmacist or prescriber review is required."
             },
             "immunosuppressant": {
-              "status": "possible_concern",
-              "staged_label": "immunomodulatory_steroid_precursor",
-              "note_en": "Endogenous steroid precursor with immunomodulatory signals; review with transplant or rheumatology specialists if on immunosuppressants."
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": "The reviewed evidence is insufficient to establish a specific clinical interaction between DHEA and immunosuppressants. Transplant recipients and other patients receiving immunosuppressive therapy should not self-administer DHEA without specialist review."
             },
             "thyroid": {
-              "status": "no_specific_flag_in_source",
-              "staged_label": "no_specific_flag_in_primary_source",
-              "note_en": null
+              "status": "insufficient_data",
+              "staged_label": "insufficient_data",
+              "note_en": "Available evidence is insufficient to establish a specific clinical interaction between DHEA and thyroid medications. Patients receiving treatment for thyroid disease should obtain prescriber review before supplementation and must not independently alter their thyroid medication."
             }
           },
-          "focus_note_en": "Prioritize review of anticoagulants, antiplatelets, tamoxifen, fulvestrant, aromatase inhibitors, estrogen, testosterone, antidepressants, triazolam, and potentially affected CYP3A4 substrates (MedlinePlus 331). Interaction significance depends on the specific medication and patient context.",
+          "focus_note_en": "Prioritize review of anticoagulants, antiplatelets, tamoxifen, fulvestrant, aromatase inhibitors, estrogen, testosterone, antidepressants, triazolam, and potentially affected CYP3A4 substrates. Review other supplements and herbs that may increase bleeding risk. Interaction significance depends on the specific medication and patient circumstances; potential interactions must not all be classified as confirmed clinical drug interactions.",
           "source": {
             "name": "MedlinePlus",
             "url": "https://medlineplus.gov/druginfo/natural/331.html"
@@ -1779,10 +1978,20 @@
         {
           "type": "url",
           "url": "https://medlineplus.gov/druginfo/natural/331.html",
-          "locator": "MedlinePlus — DHEA"
+          "locator": "MedlinePlus — DHEA Natural Medicines Monograph (anticoagulants/antiplatelets, hormone therapies, triazolam, CYP3A4)"
+        },
+        {
+          "type": "url",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ada639d4-bac0-2ad0-e053-2a95a90afce7",
+          "locator": "DailyMed (FDA SPL) — INTRAROSA (Prasterone) Vaginal Insert"
+        },
+        {
+          "type": "url",
+          "url": "https://www.wada-ama.org/en/prohibited-list",
+          "locator": "WADA — World Anti-Doping Agency Prohibited List (DHEA / Prasterone)"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.same",
@@ -1800,11 +2009,11 @@
         "category": "amino_acids_performance",
         "maturity": "skeleton",
         "common_forms_en": [
-          "enteric-coated tablets (tosylate disulfate or butanedisulfonate salts)",
+          "Enteric-coated tablets; SAMe may be supplied as S-adenosyl-L-methionine disulfate tosylate or S-adenosylmethionine 1,4-butanedisulfonate",
           "blister-packed oral tablets (moisture-sensitive)"
         ],
         "common_forms_zh": [
-          "腸溶膜衣錠（對甲苯磺酸鹽或丁二磺酸鹽）",
+          "腸溶膜衣錠；SAMe 可使用二硫酸對甲苯磺酸鹽（S-adenosyl-L-methionine disulfate tosylate）或 1,4-丁二磺酸鹽等原料形式",
           "防潮鋁箔泡殼包裝口服錠"
         ],
         "typical_dose_range_en": "Depression studies have investigated varying oral and parenteral SAMe regimens, with some oral literature describing 800–1,600 mg/day (PMC4994794; Cochrane PMID 27727432). These are research-context doses, NOT an established OTC treatment regimen; osteoarthritis efficacy and safety require separate evaluation (Cochrane PMID 19821403).",
@@ -1892,6 +2101,14 @@
           {
             "name": "MedlinePlus — Serotonin Syndrome",
             "url": "https://medlineplus.gov/ency/article/007272.htm"
+          },
+          {
+            "name": "Health Canada — Natural Health Products Ingredients Database: SAMe",
+            "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/singredReq?id=960"
+          },
+          {
+            "name": "PMC7734772 — SAMe salt forms",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7734772/"
           }
         ],
         "review_status": "draft"
@@ -1903,12 +2120,42 @@
           "locator": "BIO Appendix C: Mood support (SAMe)"
         },
         {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth",
+          "locator": "NCCIH — S-Adenosyl-L-Methionine (SAMe): In Depth"
+        },
+        {
           "type": "pubmed",
           "id": "27727432",
-          "locator": "Cochrane (2016) — SAMe for Depression in Adults"
+          "locator": "Cochrane Database Syst Rev (2016) — SAMe for Depression in Adults"
+        },
+        {
+          "type": "pubmed",
+          "id": "19821403",
+          "locator": "Cochrane Database Syst Rev (2009) — SAMe for Osteoarthritis of the Knee or Hip"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4994794/",
+          "locator": "PMC (2016) — Oral SAMe Depression Literature Context"
+        },
+        {
+          "type": "url",
+          "url": "https://medlineplus.gov/ency/article/007272.htm",
+          "locator": "MedlinePlus — Serotonin Syndrome"
+        },
+        {
+          "type": "url",
+          "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/singredReq?id=960",
+          "locator": "Health Canada — Natural Health Products Ingredients Database: SAMe"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7734772/",
+          "locator": "PMC7734772 — SAMe salt forms"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.five_htp",
@@ -2021,7 +2268,7 @@
             "url": "https://medlineplus.gov/ency/article/007272.htm"
           },
           {
-            "name": "PMC (2017) — Serotonin Syndrome Clinical Overview",
+            "name": "2017 case report — Dietary supplement–drug interaction associated with serotonin syndrome progressing to acute compartment syndrome",
             "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580516/"
           }
         ],
@@ -2036,10 +2283,20 @@
         {
           "type": "url",
           "url": "https://medlineplus.gov/druginfo/natural/794.html",
-          "locator": "MedlinePlus — 5-HTP"
+          "locator": "MedlinePlus — 5-HTP Natural Medicines Monograph"
+        },
+        {
+          "type": "url",
+          "url": "https://medlineplus.gov/ency/article/007272.htm",
+          "locator": "MedlinePlus — Serotonin Syndrome"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580516/",
+          "locator": "2017 case report — Dietary supplement–drug interaction associated with serotonin syndrome progressing to acute compartment syndrome"
         }
       ],
-      "revision": 2
+      "revision": 3
     },
     {
       "item_id": "package20.batch2.supp.yohimbine",
@@ -2086,16 +2343,16 @@
             }
           },
           {
-            "note_en": "Avoid unsupervised combinations with MAOIs, tricyclic antidepressants, or blood pressure medications, and avoid use during pregnancy and lactation. Many countries restrict or ban yohimbe supplements due to serious adverse effects and inaccurate labeling (Cohen et al., PMID 26391406).",
-            "note_zh": "不得自行與單胺氧化酶抑制劑（MAOI）、三環抗憂鬱藥或血壓藥物併用；懷孕及哺乳期間亦應避免。因嚴重不良反應與標示不實（Cohen 等，PMID 26391406），多國已限制或禁用育亨賓補充品。",
+            "note_en": "Patients taking monoamine oxidase inhibitors (MAOIs) or tricyclic antidepressants (TCAs) should not use yohimbe supplements. Patients taking antihypertensive or other cardiovascular medications require assessment by the prescribing clinician and should not self-combine these products. Avoid use during pregnancy and breastfeeding. Unsupervised use of OTC yohimbe supplements is not recommended because of serious adverse effects and unreliable product labeling. Many countries restrict or ban yohimbe supplements due to serious adverse effects and inaccurate labeling (Cohen et al., PMID 26391406).",
+            "note_zh": "正在使用單胺氧化酶抑制劑（MAOI）或三環抗憂鬱藥（TCA）者不得使用育亨賓補充品。使用降血壓藥或其他影響心血管功能的藥物者，應由處方醫師評估，不得自行併用。懷孕及哺乳期間應避免使用。由於嚴重不良反應及產品標示不可靠，不建議自行使用市售育亨賓補充品。因嚴重不良反應與標示不實（Cohen 等，PMID 26391406），多國已限制或禁用育亨賓補充品。",
             "interaction_flags": [
               "maois_tcas_avoid",
               "blood_pressure_medications_review",
               "pregnancy_lactation_avoid"
             ],
             "source": {
-              "name": "NCCIH / PubMed",
-              "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
+              "name": "NCCIH — Yohimbe",
+              "url": "https://www.nccih.nih.gov/health/yohimbe"
             }
           }
         ],
@@ -2117,7 +2374,7 @@
               "note_en": null
             }
           },
-          "focus_note_en": "High-risk botanical (NCCIH; PMID 26391406): arrhythmias, blood pressure problems, MI, seizures, anxiety, poison-control medical care, MAOI/TCA cautions, and mislabeling (23%-147% among the 11/49 brands stating a quantity). No direct anticoagulant interaction established.",
+          "focus_note_en": "High-risk botanical (NCCIH; PMID 26391406): arrhythmias, blood pressure problems, MI, seizures, anxiety, poison-control medical care, not for use with MAOIs or TCAs, and mislabeling (23%-147% among the 11/49 brands stating a quantity). No direct anticoagulant interaction established.",
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/yohimbe"
@@ -2142,7 +2399,7 @@
             "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
           },
           {
-            "name": "J Med Toxicol (2010) — California Poison Control System Yohimbe Exposure Surveillance",
+            "name": "Ann Pharmacother (2010) — Retrospective review of adverse drug events associated with yohimbine-containing products reported to the California Poison Control System",
             "url": "https://pubmed.ncbi.nlm.nih.gov/20442348/"
           }
         ],
@@ -2158,9 +2415,19 @@
           "type": "url",
           "url": "https://www.nccih.nih.gov/health/yohimbe",
           "locator": "NCCIH — Yohimbe"
+        },
+        {
+          "type": "pubmed",
+          "id": "26391406",
+          "locator": "Drug Test Anal (2016) — Cohen et al., Yohimbine Content in 49 U.S. Dietary Supplements"
+        },
+        {
+          "type": "pubmed",
+          "id": "20442348",
+          "locator": "Ann Pharmacother (2010) — Retrospective review of adverse drug events associated with yohimbine-containing products reported to the California Poison Control System"
         }
       ],
-      "revision": 2
+      "revision": 3
     }
   ]
 }
