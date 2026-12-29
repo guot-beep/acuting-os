@@ -1,0 +1,2331 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "bilingual_77_20261229",
+  "branch": "claude/integration-controller-20261229",
+  "base_main_sha": "d42fa91b",
+  "status": "REVIEW_ONLY",
+  "batch": "english_gaps",
+  "scope": "77 欄安全句補英文(59 病症、18 中藥),內容出自 Antigravity P24 7ec7abbd。SOL 與 Ting 都還沒核准。",
+  "items": [
+    {
+      "item_id": "bilingual_77_20261229.cond.acute_bronchitis.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.acute_bronchitis",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Rapid or labored breathing, chest pain, hypoxemia, persistent high fever, altered mental status, or marked systemic deterioration warrants evaluation for pneumonia or other serious lower respiratory tract disease.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/respiratory-viruses/about/index.html",
+          "locator": "US CDC. About Respiratory Illnesses: Emergency Warning Signs. 2025."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.adhd.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.adhd",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Child/adolescent and adult ADHD must be evaluated separately: NICE requires a full clinical, developmental, and psychiatric assessment by a specialist with expertise in diagnosing ADHD; a new adult diagnosis requires confirming that symptoms began in childhood and cause at least moderate functional impairment.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Children and adolescents should be involved in treatment planning and decision-making in a manner appropriate to their developmental stage; this card does not establish a cross-jurisdictional age threshold for consent.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Do not advise self-tapering or discontinuing ADHD medication based on acupuncture evidence; per NICE, medication review or discontinuation should be managed by a clinician with expertise in ADHD care.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+          "locator": "NICE. Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.adhd.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.adhd",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "Children or adolescents with attention or behavioral problems causing severe impairment should be referred directly to a secondary or specialist ADHD service; adults with suspected ADHD also require specialist diagnostic assessment.",
+          "source_ids": [
+            "S4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng87/chapter/recommendations",
+          "locator": "NICE. Attention deficit hyperactivity disorder: diagnosis and management. NICE guideline NG87."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.alcohol_use.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.alcohol_use",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Acute alcohol withdrawal must not be managed independently in an acupuncture clinic. ASAM classifies CIWA-Ar <10 as mild, 10–18 as moderate, and >=19 as severe; seizures, delirium/confusion, or new-onset hallucinations represent complicated withdrawal. Because CIWA-Ar relies on patient self-report, it must not be used as the sole assessment tool once delirium is present.",
+          "source_ids": [
+            "A1"
+          ]
+        },
+        {
+          "text": "Patients with CIWA-Ar >=19, prior withdrawal seizures or delirium, active seizures or delirium, marked autonomic instability, severe comorbidities, or lack of safe support require medically supervised withdrawal treatment or inpatient/emergency-level evaluation; benzodiazepines are a standard first-line pharmacotherapy for preventing and treating severe or complicated withdrawal.",
+          "source_ids": [
+            "A1"
+          ]
+        },
+        {
+          "text": "Wernicke encephalopathy is a medical emergency. High-risk groups include patients with malnutrition/malabsorption, severe withdrawal, or decompensated liver disease; suspected confusion, ataxia, oculomotor abnormalities, or other compatible signs require immediate medical evaluation and parenteral thiamine without waiting for a response to acupuncture.",
+          "source_ids": [
+            "A1",
+            "A2",
+            "A6"
+          ]
+        },
+        {
+          "text": "Liver disease, jaundice/ascites/hepatic encephalopathy, suspected gastrointestinal bleeding (e.g., hematemesis or melena), pancreatitis, severe malnutrition, falls/head injury, or other acute trauma require medical management first; acupuncture must not relabel these complications as routine withdrawal discomfort.",
+          "source_ids": [
+            "A6",
+            "A7"
+          ]
+        },
+        {
+          "text": "Evidence-based treatment for alcohol use disorder (AUD) includes behavioral health treatment, FDA-approved medications (naltrexone, acamprosate, disulfiram), and appropriate mutual-support programs; withdrawal management alone does not constitute complete AUD treatment.",
+          "source_ids": [
+            "A1",
+            "A5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A1]",
+          "locator": "A1"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A2]",
+          "locator": "A2"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A6]",
+          "locator": "A6"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A7]",
+          "locator": "A7"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A5]",
+          "locator": "A5"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.alcohol_use.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.alcohol_use",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Current or recent alcohol withdrawal with seizures, delirium/confusion, new-onset hallucinations, CIWA-Ar >=19, or inability to participate reliably in assessment: refer immediately for emergency or medically supervised withdrawal management; do not rely on CIWA-Ar as the sole decision tool when delirium is present.",
+          "source_ids": [
+            "A1"
+          ]
+        },
+        {
+          "text": "History of withdrawal seizures or delirium tremens, severe autonomic instability (such as marked blood pressure or heart rate abnormalities), serious medical, surgical, or psychiatric comorbidities, or lack of safe caregiving support: high-risk withdrawal requiring an inpatient or medically supervised pathway first.",
+          "source_ids": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "text": "Suspected Wernicke encephalopathy (especially confusion, ataxia, or oculomotor abnormalities in the setting of malnutrition or severe withdrawal) or high-risk nutritional deficiency: immediate medical care and thiamine treatment pathway.",
+          "source_ids": [
+            "A2",
+            "A6"
+          ]
+        },
+        {
+          "text": "Hematemesis or melena, blood loss or hemodynamic instability, jaundice with ascites or encephalopathy, severe abdominal pain raising suspicion for pancreatitis, or neurologic symptoms after a fall or head injury: emergency or medical evaluation first.",
+          "source_ids": [
+            "A6",
+            "A7"
+          ]
+        },
+        {
+          "text": "If self-harm or suicidal ideation, inability to maintain safety, or severe mental status change is present, refer for mental health crisis or emergency evaluation; do not attribute these symptoms solely to AUD, withdrawal, or a \"detox reaction.\"",
+          "source_ids": [
+            "A2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A1]",
+          "locator": "A1"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A2]",
+          "locator": "A2"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A6]",
+          "locator": "A6"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[A7]",
+          "locator": "A7"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.anxiety.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.anxiety",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "New-onset or atypical anxiety accompanied by organic clues such as chest pain, syncope, irregular palpitations, suspected hypoglycemia, or hyperthyroidism warrants medical evaluation first; emergency differential diagnosis of anxiety includes myocardial infarction, arrhythmia, hyperthyroidism, pheochromocytoma, and hypoglycemia.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "Comprehensive evaluation of generalized anxiety disorder (GAD) must also consider comorbid depression or other anxiety disorders, substance use, and comorbid medical conditions; acupuncture must not delay these evaluations.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096212/",
+          "locator": "Clinical Practice Guidelines for Assessment and Management of Anxiety and Panic Disorders in Emergency Setting. Indian J Psychiatry. 2023."
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/cg113/chapter/recommendations",
+          "locator": "NICE. Generalised anxiety disorder and panic disorder in adults: management. Clinical guideline CG113."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.anxiety.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.anxiety",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "Marked functional impairment, self-neglect, high risk of self-harm, major comorbidity, or inadequate response to step-3 interventions warrants referral for specialist mental-health or crisis-level assessment rather than escalating acupuncture intensity.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/cg113/chapter/recommendations",
+          "locator": "NICE. Generalised anxiety disorder and panic disorder in adults: management. Clinical guideline CG113."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.chronic_fatigue.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.chronic_fatigue",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Post-exertional malaise (PEM) is a core feature of ME/CFS that can cause delayed symptom worsening 12–48 hours after minimal activity and last for days or longer; treatment and activity planning must avoid pushing the patient beyond their energy limit.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Do not recommend fixed-increment graded exercise therapy, and do not substitute \"going to the gym\" or general exercise advice for specialist-tailored energy management, as this may worsen symptoms.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Suspected ME/CFS still requires excluding alternative diagnoses; baseline investigations listed by NICE include CBC, electrolytes, liver function tests (LFT), thyroid function, CRP/ESR, HbA1c, ferritin, celiac screen, and creatine kinase (CK), with vitamin B12/folate or other tests as clinically indicated.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Patients with severe or very severe ME/CFS may be markedly sensitive to sensory stimulation and pressure of touch; any needling plan must defer to the patient's current tolerance rather than rigidly following study frequencies.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng206/chapter/recommendations",
+          "locator": "NICE. Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management. NICE guideline NG206."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.chronic_fatigue.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.chronic_fatigue",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "New or progressive symptoms that do not fit the established ME/CFS pattern, or baseline labs suggesting anemia/iron deficiency or reversible thyroid, renal, hepatic, or metabolic conditions, should be referred back to the medical team for differential evaluation first.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng206/chapter/recommendations",
+          "locator": "NICE. Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management. NICE guideline NG206."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.chronic_sinusitis.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.chronic_sinusitis",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Periorbital pain or swelling, sudden diplopia or vision changes, severe or worsening headache, altered mental status, neurologic deficits, or seizures require urgent evaluation for orbital or intracranial complications.",
+          "source_ids": [
+            "S2",
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nhs.uk/symptoms/double-vision/",
+          "locator": "NHS. Double vision. Reviewed 2025."
+        },
+        {
+          "type": "url",
+          "url": "https://www.nhs.uk/conditions/brain-abscess/",
+          "locator": "NHS. Brain abscess. Reviewed 2024."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.cinv.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.cinv",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "In patients with neutropenia, febrile neutropenia, severe thrombocytopenia, or anticoagulation/bleeding risk, infection and bleeding risks must be evaluated by the oncology team prior to acupuncture.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq",
+          "locator": "National Cancer Institute. Nausea and Vomiting Related to Cancer Treatment (PDQ), Health Professional Version. Updated 2025."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.cinv.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.cinv",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Persistent or severe vomiting, inability to keep fluids or medications down, oliguria, dizziness or altered mental status, marked dehydration, suspected electrolyte abnormalities, or fever with neutropenia requires immediate contact with the oncology team or emergency department.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq",
+          "locator": "National Cancer Institute. Nausea and Vomiting Related to Cancer Treatment (PDQ), Health Professional Version. Updated 2025."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.common_cold.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.common_cold",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Difficulty breathing or rapid breathing, dehydration, fever lasting more than 4 days, symptoms lasting more than 10 days without improvement, or symptoms that improve and then worsen again warrant medical evaluation.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/common-cold/treatment/index.html",
+          "locator": "US Centers for Disease Control and Prevention. Manage Common Cold. Updated 2026."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.diabetic_neuropathy.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Primary management of diabetes and diabetic peripheral neuropathy (DPN) remains glycemic/diabetes management, etiologic review of DPN, and foot-care surveillance; acupuncture does not replace these measures.",
+          "source_ids": [
+            "DPN3"
+          ]
+        },
+        {
+          "text": "Any open ulcer, unexplained swelling, erythema, or increased skin temperature requires urgent referral to a foot-care specialist or interprofessional team; symptoms of peripheral artery disease (PAD) or absent pulses require vascular assessment.",
+          "source_ids": [
+            "DPN3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[DPN3]",
+          "locator": "DPN3"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.diabetic_neuropathy.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Foot open ulcer, suspected infection, redness/swelling/warmth, suspected Charcot foot, PAD/ischemia, or non-healing wound: obtain urgent podiatry, vascular, or diabetes-team evaluation first; do not perform routine needling on the affected foot.",
+          "source_ids": [
+            "DPN3"
+          ]
+        },
+        {
+          "text": "Acute or subacute onset, asymmetric, non-length-dependent, or predominantly motor weakness presentations are atypical for DPN and warrant evaluation for alternative neuropathy etiologies and neurology referral.",
+          "source_ids": [
+            "DPN3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[DPN3]",
+          "locator": "DPN3"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.diabetic_neuropathy.acupoint_protocol_evidence.sensory_loss_safety_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "acupoint_protocol_evidence.sensory_loss_safety_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Feet with loss of protective sensation may fail to detect minor trauma; inspect foot skin and wounds at every relevant visit, with closer surveillance for high-risk feet.",
+          "source_ids": [
+            "DPN3"
+          ]
+        },
+        {
+          "text": "Diabetic nerve damage can allow burns to occur without the patient noticing; NIDDK explicitly advises avoiding direct heating of the feet with heating pads, hot-water bottles, heaters, or open fires. Based on the same thermal-injury mechanism, AcuTing must not treat moxibustion or warm needling on insensate feet as a routine safe procedure.",
+          "source_ids": [
+            "DPN4"
+          ]
+        },
+        {
+          "text": "Although the ACUDPN trial permitted a heat source for cold feet, that study did not establish the safety of thermal therapy on feet with loss of protective sensation; it must not override current diabetic-foot heat-safety guidance.",
+          "source_ids": [
+            "DPN1",
+            "DPN4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[DPN3]",
+          "locator": "DPN3"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[DPN4]",
+          "locator": "DPN4"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[DPN1]",
+          "locator": "DPN1"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.eating_disorder.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.eating_disorder",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Medical instability takes priority over any complementary care: severe electrolyte imbalance, severe malnutrition, severe dehydration, or incipient organ failure requires acute medical care or emergency admission.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Assess ECG risk factors, including rapid weight loss, severe purging, bradycardia, hypotension, electrolyte imbalance, and prior abnormal cardiac rhythm; NICE cites bradycardia <40 bpm or prolonged QT as examples that may require active inpatient monitoring.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Hospitalization decisions must not rely on a single BMI or weight threshold alone; evaluate rate of weight loss, medical risk, blood tests, vital observations, ECG, and overall clinical stability.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Patients needing medical stabilization or refeeding that cannot be completed safely as outpatients should be admitted to a medical inpatient or day service; refeeding must follow protocol under a team capable of eating-disorder medical monitoring, as acupuncture does not address refeeding-syndrome risk.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng69/chapter/recommendations",
+          "locator": "NICE. Eating disorders: recognition and treatment. NICE guideline NG69."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.eating_disorder.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.eating_disorder",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "Severe electrolyte imbalance, severe dehydration, severe malnutrition, incipient organ failure, or marked bradycardia (e.g., NICE <40 bpm) or prolonged QT requiring active monitoring: acute medical or inpatient-level evaluation.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Suspected eating disorder warrants early referral to a specialist eating-disorder service; do not wait until BMI becomes severely low before referring.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng69/chapter/recommendations",
+          "locator": "NICE. Eating disorders: recognition and treatment. NICE guideline NG69."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.essential_tremor.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.essential_tremor",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Established standard pharmacologic options for essential tremor (ET) continue to include medications such as propranolol and primidone; acupuncture data do not authorize self-tapering or discontinuing prescribed medication.",
+          "source_ids": [
+            "ET2"
+          ]
+        },
+        {
+          "text": "The classic core feature of ET is action tremor; sudden onset, marked unilaterality, or accompanying weakness, ataxia, rigidity, or bradykinesia should not be assumed to be typical ET and requires neurological evaluation.",
+          "source_ids": [
+            "ET2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[ET2]",
+          "locator": "ET2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.essential_tremor.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.essential_tremor",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Sudden-onset tremor, progressive unilateral tremor, or tremor with other focal or new neurologic signs: refer to neurology to evaluate for secondary tremor, parkinsonism, stroke, or structural causes rather than initiating an ET acupuncture protocol first.",
+          "source_ids": [
+            "ET2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[ET2]",
+          "locator": "ET2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.food_sensitivity.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.food_sensitivity",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Patients with suspected celiac disease should complete appropriate serologic testing and necessary specialist diagnostic evaluation before starting a gluten-free diet, as premature gluten avoidance can cause false-negative results.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "Patients with confirmed IgE-mediated food allergy must not stop allergen avoidance or discontinue carrying/using an epinephrine auto-injector because of any complementary therapy.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36602836/",
+          "locator": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease. Am J Gastroenterol. 2023."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38108678/",
+          "locator": "Shaker MS, et al. Anaphylaxis: A 2023 practice parameter update. Ann Allergy Asthma Immunol. 2023."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.food_sensitivity.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.food_sensitivity",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Difficulty breathing, throat or tongue swelling, wheezing, syncope/hypotension, or acute multi-system symptoms after eating should be treated as possible anaphylaxis: administer epinephrine immediately and call emergency medical services.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38108678/",
+          "locator": "Shaker MS, et al. Anaphylaxis: A 2023 practice parameter update. Ann Allergy Asthma Immunol. 2023."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.gallbladder_dysfunction.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.gallbladder_dysfunction",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Persistent right upper quadrant abdominal pain with fever, jaundice, vomiting, or peritoneal signs requires urgent evaluation for acute cholecystitis, cholangitis, or pancreatitis; never use acupuncture to delay care for a suspected acute abdomen.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29032610/",
+          "locator": "Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis and cholecystitis. J Hepatobiliary Pancreat Sci. 2018."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.ibd.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.ibd",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Patients taking corticosteroids, immunomodulators, or biologics may have increased infection risk; assess immunosuppression, local skin infection, and blood counts prior to needling.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://gastro.org/clinical-guidance/",
+          "locator": "AGA Clinical Practice Guidelines and patient resources for inflammatory bowel disease."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.ibd.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.ibd",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Severe abdominal distension or tenderness, persistent severe pain, inability to pass gas or stool, persistent vomiting, heavy or ongoing bleeding, fever with tachycardia, or systemic toxicity requires urgent evaluation for toxic megacolon, obstruction, perforation, or severe hemorrhage.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://gastro.org/clinical-guidance/",
+          "locator": "AGA Clinical Practice Guidelines and patient resources for inflammatory bowel disease."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.influenza.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.influenza",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "High-risk individuals developing respiratory symptoms should contact a clinician promptly; antiviral therapy for influenza is most beneficial when started within the first few days of symptom onset.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/respiratory-viruses/risk-factors/index.html",
+          "locator": "US CDC. People at Increased Risk for Severe Respiratory Illnesses. 2025."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.influenza.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.influenza",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Difficulty breathing, persistent chest or abdominal pain/pressure, persistent dizziness or confusion, seizures, lack of urination, severe weakness, or fever/cough that improves and then worsens again requires immediate medical care.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.cdc.gov/respiratory-viruses/about/index.html",
+          "locator": "US CDC. About Respiratory Illnesses: Emergency Warning Signs. 2025."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.menieres.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.menieres",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Diagnosis of Ménière disease requires characteristic episodic vertigo, documented low-to-mid-frequency sensorineural hearing loss, and fluctuating aural symptoms; evidence from BPPV, vestibular migraine, or vestibular neuritis cannot be substituted.",
+          "source_ids": [
+            "MD2"
+          ]
+        },
+        {
+          "text": "Standard medical management often includes lifestyle/dietary modification and medical or surgical options; low-certainty acupuncture evidence should not lead patients to discontinue established care.",
+          "source_ids": [
+            "MD2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[MD2]",
+          "locator": "MD2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.menieres.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.menieres",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Do not treat sudden new-onset sensorineural hearing loss as routine Ménière fluctuation and delay care for acupuncture. AAO-HNS recommends prompt audiometry (within 14 days) and consideration of corticosteroids within 2 weeks of onset, with an intratympanic steroid salvage window at 2–6 weeks for incomplete recovery.",
+          "source_ids": [
+            "MD3"
+          ]
+        },
+        {
+          "text": "Sudden hearing loss accompanied by focal neurologic findings, bilateral or recurrent sudden loss, or concern for retrocochlear pathology requires ENT, audiology, and neurologic work-up; the SSNHL guideline recommends MRI or auditory brainstem response (ABR) to evaluate for retrocochlear pathology.",
+          "source_ids": [
+            "MD3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[MD3]",
+          "locator": "MD3"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.multiple_sclerosis.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.multiple_sclerosis",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "MS-related fatigue can be triggered by heat; NICE explicitly notes that heat can precipitate or worsen fatigue. In patients with known heat-sensitive or Uhthoff-like symptoms, avoid defaulting to moxibustion, warm needling, or other heat-based therapies (a safety precaution derived from heat sensitivity rather than a NICE acupuncture-specific contraindication).",
+          "source_ids": [
+            "MS2"
+          ]
+        },
+        {
+          "text": "Fatigue must not be attributed automatically to MS; evaluate for sleep disorders, pain, spasticity, bladder dysfunction, medication effects, infection, anemia, thyroid dysfunction, and anxiety or depression.",
+          "source_ids": [
+            "MS2"
+          ]
+        },
+        {
+          "text": "Do not self-reduce or discontinue disease-modifying therapy (DMT) based on response to acupuncture; DMT and relapse management must remain under the MS specialist pathway.",
+          "source_ids": [
+            "MS2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[MS2]",
+          "locator": "MS2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.multiple_sclerosis.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.multiple_sclerosis",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "New neurological symptoms or worsening of existing symptoms lasting >24 hours after at least 1 month of prior stability and without infection or another cause warrants evaluation for an MS relapse; relapses affecting usual activities should be assessed and managed by a specialist team as early as possible and within 14 days of onset.",
+          "source_ids": [
+            "MS2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[MS2]",
+          "locator": "MS2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.nafld.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.nafld",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Improvement in ALT/AST does not equate to reversal of liver fibrosis; fibrosis risk must be evaluated using validated methods.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36727674/",
+          "locator": "AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. Hepatology. 2023."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.nafld.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.nafld",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Suspected advanced fibrosis or cirrhosis, jaundice, ascites, gastrointestinal bleeding, altered mental status, or hepatic decompensation requires specialist or emergency evaluation.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36727674/",
+          "locator": "AASLD Practice Guidance on the clinical assessment and management of nonalcoholic fatty liver disease. Hepatology. 2023."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.panic_disorder.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.panic_disorder",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "A first-time panic-like attack or atypical presentation should not be assumed to be psychiatric panic; NICE requires completing appropriate minimum emergency investigations to exclude acute physical problems.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Emergency differential diagnosis must consider acute myocardial infarction or arrhythmia, hyperthyroidism, pheochromocytoma, and hypoglycemia, which can mimic panic attacks.",
+          "source_ids": [
+            "S4"
+          ]
+        },
+        {
+          "text": "If pulmonary embolism is clinically suspected, follow a validated acute-PE evaluation pathway; never attribute symptoms to panic disorder simply because anxiety or panic is present.",
+          "source_ids": [
+            "S5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/cg113/chapter/recommendations",
+          "locator": "NICE. Generalised anxiety disorder and panic disorder in adults: management. Clinical guideline CG113."
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096212/",
+          "locator": "Clinical Practice Guidelines for Assessment and Management of Anxiety and Panic Disorders in Emergency Setting. Indian J Psychiatry. 2023."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41712677/",
+          "locator": "Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation. 2026;153(12):e977-e1051."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.panic_disorder.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.panic_disorder",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "New-onset chest pain, dyspnea, syncope, hemodynamic instability, markedly irregular heart rhythm, or other manifestations of possible acute cardiopulmonary or metabolic disease require emergency medical evaluation before considering panic disorder.",
+          "source_ids": [
+            "S3",
+            "S4",
+            "S5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/cg113/chapter/recommendations",
+          "locator": "NICE. Generalised anxiety disorder and panic disorder in adults: management. Clinical guideline CG113."
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096212/",
+          "locator": "Clinical Practice Guidelines for Assessment and Management of Anxiety and Panic Disorders in Emergency Setting. Indian J Psychiatry. 2023."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41712677/",
+          "locator": "Creager MA, Barnes GD, Giri J, et al. 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for the Evaluation and Management of Acute Pulmonary Embolism in Adults. Circulation. 2026;153(12):e977-e1051."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.parkinsons.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.parkinsons",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Never self-discontinue or reduce levodopa or other antiparkinsonian medications; NICE explicitly warns that abrupt withdrawal can precipitate acute akinesia or neuroleptic malignant syndrome, and any dose adjustment must be discussed with a Parkinson's disease specialist.",
+          "source_ids": [
+            "PD2"
+          ]
+        },
+        {
+          "text": "Orthostatic hypotension is an important cause of falls and injury in Parkinson's disease; if dizziness, near-syncope, or falls increase, review potential contributors including dopaminergic, antihypertensive, anticholinergic, and antidepressant medications.",
+          "source_ids": [
+            "PD2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PD2]",
+          "locator": "PD2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.parkinsons.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.parkinsons",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Recurrent syncope, severe orthostatic hypotension, frequent falls or injuries, new severe hallucinations or delusions, or acute motor deterioration requires urgent Parkinson's or medical review rather than increasing acupuncture intensity.",
+          "source_ids": [
+            "PD2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PD2]",
+          "locator": "PD2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.peripheral_neuropathy.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.peripheral_neuropathy",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "An umbrella diagnosis of peripheral neuropathy requires confirming the underlying cause first; diabetic, vitamin B12/nutritional, alcohol/toxic, medication-induced, compressive, immune/inflammatory, infectious, and hereditary etiologies must not be bypassed by a single generic point protocol.",
+          "source_ids": [
+            "PN1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PN1]",
+          "locator": "PN1"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.peripheral_neuropathy.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.peripheral_neuropathy",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Acute or subacute rapidly progressive symmetric weakness or ascending paralysis, especially with cranial nerve, respiratory, or autonomic dysfunction, requires urgent neurological/emergency evaluation for Guillain-Barré syndrome.",
+          "source_ids": [
+            "PN2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PN2]",
+          "locator": "PN2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.peripheral_neuropathy.acupoint_protocol_evidence.sensory_loss_safety_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.peripheral_neuropathy",
+      "field": "acupoint_protocol_evidence.sensory_loss_safety_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If the underlying cause on this umbrella card is diabetes with loss of protective sensation, foot thermal therapy and wound-risk precautions must follow the diabetic-neuropathy/diabetic-foot safety pathway; this specific pathway cannot be generalized blindly to all neuropathy etiologies.",
+          "source_ids": [
+            "PN3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PN3]",
+          "locator": "PN3"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.poor_memory.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.poor_memory",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "\"Poor memory\" is not a single diagnosis. Reversible or alternative causes include thyroid, kidney, or liver disorders, medication side effects, depression/anxiety, alcohol/substance use, sleep problems, vitamin B12/nutritional deficiency, head injury, and brain lesions or infection; clarify the underlying etiology first.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "The cited study evidence pertains to subjective cognitive decline (SCD), not mild cognitive impairment (MCI) or dementia; do not extrapolate this point protocol into dementia treatment or Alzheimer's prevention.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nia.nih.gov/health/alzheimers-symptoms-and-diagnosis/do-memory-problems-always-mean-alzheimers-disease",
+          "locator": "National Institute on Aging. Memory Problems, Forgetfulness, and Aging."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38521736/",
+          "locator": "Wang X, Zhou H, Yan CQ, et al. Cognitive and Hippocampal Changes in Older Adults With Subjective Cognitive Decline After Acupuncture Intervention. Am J Geriatr Psychiatry. 2024;32(8):1014-1027."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.poor_memory.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.poor_memory",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "Memory or cognitive changes persisting for weeks, progressing, or impairing finances, time orientation, conversation, or daily functioning warrant referral for formal cognitive assessment and medical work-up rather than monitoring with acupuncture alone.",
+          "source_ids": [
+            "S3",
+            "S4"
+          ]
+        },
+        {
+          "text": "Acute confusion/delirium, sudden neurologic deficits, or cognitive changes following a recent head injury require priority medical evaluation.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nia.nih.gov/health/alzheimers-symptoms-and-diagnosis/do-memory-problems-always-mean-alzheimers-disease",
+          "locator": "National Institute on Aging. Memory Problems, Forgetfulness, and Aging."
+        },
+        {
+          "type": "url",
+          "url": "https://www.nia.nih.gov/health/health-care-professionals-information/assessing-cognitive-impairment-older-patients",
+          "locator": "National Institute on Aging. Assessing Cognitive Impairment in Older Patients."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.post_op_ileus.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.post_op_ileus",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Severe or progressively worsening abdominal pain, peritoneal signs, persistent vomiting, inability to pass gas or stool, fever/tachycardia, marked focal tenderness, or imaging suggestive of obstruction requires immediate surgical-team evaluation to exclude mechanical bowel obstruction, ischemia, anastomotic leak, or perforation.",
+          "source_ids": [
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560780/",
+          "locator": "StatPearls. Postoperative Ileus. Updated 2025. NCBI Bookshelf."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.postherpetic_neuralgia.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.postherpetic_neuralgia",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Postherpetic neuralgia (PHN) is defined as pain persisting more than 90 days after rash onset; patients with active vesicles remain on the acute herpes zoster pathway and must not be placed directly on a PHN trial regimen.",
+          "source_ids": [
+            "PHN2"
+          ]
+        },
+        {
+          "text": "Active herpes zoster lesions remain contagious until dry and crusted; keep lesions covered and avoid contact with vesicular fluid. PHN RCTs have not established the safety of needling over or adjacent to active blisters.",
+          "source_ids": [
+            "PHN2"
+          ]
+        },
+        {
+          "text": "Immunocompromised patients are at higher risk of severe, generalized, or disseminated zoster; maintain a lower threshold for medical escalation rather than managing as routine PHN.",
+          "source_ids": [
+            "PHN2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PHN2]",
+          "locator": "PHN2"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.postherpetic_neuralgia.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.postherpetic_neuralgia",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Herpes zoster ophthalmicus (ophthalmic division of the trigeminal nerve), eye pain, or vision changes require urgent medical/ophthalmic evaluation; the CDC emphasizes early antiviral therapy, particularly to prevent corneal involvement and vision loss.",
+          "source_ids": [
+            "PHN2",
+            "PHN3"
+          ]
+        },
+        {
+          "text": "Immunocompromised patients with widespread rash, multi-dermatomal involvement, or neurologic, pulmonary, or hepatic symptoms require evaluation for disseminated zoster.",
+          "source_ids": [
+            "PHN2"
+          ]
+        },
+        {
+          "text": "Acute shingles should receive early antiviral medical treatment; the CDC notes therapy is most effective when started within 72 hours of symptom onset.",
+          "source_ids": [
+            "PHN3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PHN2]",
+          "locator": "PHN2"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[PHN3]",
+          "locator": "PHN3"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.ptsd.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.ptsd",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Acupuncture is not a first-line intervention in the VA/DoD PTSD Clinical Practice Guideline; if used, it may only serve alongside established evidence-based PTSD care and must never be presented as a substitute for trauma-focused psychotherapy.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "In that RCT, participants were routinely screened for suicidal/homicidal ideation and anger/irritability, with at-risk participants evaluated by a qualified clinician, underscoring that psychiatric risk monitoring was integral to the intervention.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.ptsd.va.gov/professional/treat/txessentials/complementary_alternative_for_ptsd.asp",
+          "locator": "U.S. Department of Veterans Affairs, National Center for PTSD. Complementary and Integrative Health (CIH) for PTSD; summarizes the 2023 VA/DoD PTSD Clinical Practice Guideline."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38381417/",
+          "locator": "Hollifield M, Hsiao AF, Smith T, et al. Acupuncture for Combat-Related Posttraumatic Stress Disorder: A Randomized Clinical Trial. JAMA Psychiatry. 2024;81(6):545-554."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.ptsd.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.ptsd",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.restless_legs.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.restless_legs",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "All clinically significant restless legs syndrome (RLS) warrants regular testing of ferritin and transferrin saturation (TSat); the AASM guideline recommends considering iron therapy in adults when ferritin <=75 ng/mL or TSat <20%, favoring IV iron if supplementing at 75–100 ng/mL. These are medical treatment thresholds, not acupuncture indications.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "First address exacerbating factors in RLS: alcohol, caffeine, antihistaminergic, serotonergic, and antidopaminergic medications, and untreated obstructive sleep apnea. Never advise stopping antidepressants or other prescribed medications independently; coordinate with the prescribing clinician.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Augmentation risk from long-term dopamine agonists or levodopa requires evaluation by a sleep medicine or neurology team; the 2025 AASM guideline recommends against standard use of several dopamine agonists and specifically highlights augmentation.",
+          "source_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Pregnancy is a common special population for RLS, and any intervention requires separate pregnancy-specific safety assessment; chronic kidney disease (CKD) and end-stage renal disease (ESRD) likewise follow dedicated management pathways.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39324694/",
+          "locator": "Winkelman JW, Berkowski JA, DelRosso LM, et al. Treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med. 2025;21(1):137-152."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.restless_legs.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.restless_legs",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "Low ferritin or low transferrin saturation, CKD/ESRD, suspected untreated obstructive sleep apnea, pregnancy, or suspected medication-induced or augmented RLS requires evaluation by sleep medicine, neurology, or the relevant treating specialist rather than acupuncture alone.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39324694/",
+          "locator": "Winkelman JW, Berkowski JA, DelRosso LM, et al. Treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med. 2025;21(1):137-152."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.sleep_apnea.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.sleep_apnea",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "The apnea-hypopnea index (AHI) must be interpreted through formal sleep testing; daytime sleepiness increases the risk of motor-vehicle and machinery accidents.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nhlbi.nih.gov/health/sleep-apnea",
+          "locator": "National Heart, Lung, and Blood Institute. Sleep Apnea: Diagnosis and Treatment."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.sleep_apnea.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.sleep_apnea",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Suspected obstructive sleep apnea (witnessed apneas, waking gasping/choking, or marked daytime sleepiness) warrants referral for sleep medicine evaluation; never drive while drowsy.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.nhlbi.nih.gov/health/sleep-apnea",
+          "locator": "National Heart, Lung, and Blood Institute. Sleep Apnea: Diagnosis and Treatment."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.smoking_cessation.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.smoking_cessation",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Smoking cessation reverses tobacco-smoke induction of CYP1A2; in patients taking clozapine, olanzapine, theophylline, or other clinically significant CYP1A2 substrates, reducing or stopping smoking can raise drug concentrations—notify the prescriber to monitor for toxicity and adjust doses as needed. Because this effect is driven by smoke constituents rather than nicotine itself, nicotine replacement therapy (NRT) does not preserve prior enzyme induction.",
+          "source_ids": [
+            "S5",
+            "S6"
+          ]
+        },
+        {
+          "text": "Non-pregnant adults should prioritize established behavioral counseling and FDA-approved pharmacotherapy; acupuncture must not delay or replace NRT, bupropion, varenicline, or behavioral interventions.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Smoking cessation in pregnancy relies on behavioral interventions through obstetric or primary care; the USPSTF currently judges evidence insufficient on the balance of benefits and harms of cessation pharmacotherapy in pregnancy, and acupuncture data cannot be used to fill that pharmacologic evidence gap.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "Patients taking varenicline or bupropion, or undergoing smoking cessation, who develop new or worsening depression, agitation, behavioral changes, or suicidal ideation should contact a clinician immediately; this is a safety-monitoring precaution and does not imply that large trials have established an increased risk of serious neuropsychiatric events from these medications.",
+          "source_ids": [
+            "S7",
+            "S3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40111454/",
+          "locator": "Zanni S, Del Prete J, Capogrossi A, et al. Influence of cigarette smoking on drugs' metabolism and effects: a systematic review. Eur J Clin Pharmacol. 2025;81(5):667-695."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32869278/",
+          "locator": "Wagner E, McMahon L, Falkai P, Hasan A, Siskind D. Impact of smoking behavior on clozapine blood levels: a systematic review and meta-analysis. Acta Psychiatr Scand. 2020;142(6):456-466."
+        },
+        {
+          "type": "url",
+          "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions",
+          "locator": "U.S. Preventive Services Task Force. Tobacco Smoking Cessation in Adults, Including Pregnant Persons: Interventions. 2021."
+        },
+        {
+          "type": "url",
+          "url": "https://www.fda.gov/consumers/womens-health-topics/smoking-medicines-help-you-quit",
+          "locator": "U.S. Food and Drug Administration. Smoking – Medicines to Help You Quit / cessation product safety information. Updated 2025-2026."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.smoking_cessation.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.smoking_cessation",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Suicidal ideation or behavior, new-onset severe psychiatric symptoms, mania, dangerous impulsivity, or inability to maintain personal safety during smoking cessation: prioritize mental health or emergency evaluation rather than increasing acupuncture frequency.",
+          "source_ids": [
+            "S7"
+          ]
+        },
+        {
+          "text": "Pregnant or possibly pregnant patients seeking smoking cessation should be connected to an obstetric or primary-care pregnancy-specific cessation pathway; do not apply non-pregnant adult medication or acupuncture study regimens independently.",
+          "source_ids": [
+            "S3"
+          ]
+        },
+        {
+          "text": "When a patient taking smoking-affected medications such as clozapine, olanzapine, or theophylline plans to markedly reduce or stop smoking, notify the prescribing medical team early in cessation to arrange monitoring.",
+          "source_ids": [
+            "S5",
+            "S6"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.fda.gov/consumers/womens-health-topics/smoking-medicines-help-you-quit",
+          "locator": "U.S. Food and Drug Administration. Smoking – Medicines to Help You Quit / cessation product safety information. Updated 2025-2026."
+        },
+        {
+          "type": "url",
+          "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions",
+          "locator": "U.S. Preventive Services Task Force. Tobacco Smoking Cessation in Adults, Including Pregnant Persons: Interventions. 2021."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40111454/",
+          "locator": "Zanni S, Del Prete J, Capogrossi A, et al. Influence of cigarette smoking on drugs' metabolism and effects: a systematic review. Eur J Clin Pharmacol. 2025;81(5):667-695."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32869278/",
+          "locator": "Wagner E, McMahon L, Falkai P, Hasan A, Siskind D. Impact of smoking behavior on clozapine blood levels: a systematic review and meta-analysis. Acta Psychiatr Scand. 2020;142(6):456-466."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.somatic_symptom.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.somatic_symptom",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Somatic symptom disorder (SSD) can coexist with genuine diagnosed medical illness; SSD must not be diagnosed solely because no cause is found, nor may an existing SSD diagnosis be used to withhold necessary evaluation for new red flags or objective clinical worsening.",
+          "source_ids": [
+            "S2"
+          ]
+        },
+        {
+          "text": "Most acupuncture evidence in this batch is as an add-on to SSRI/SNRI therapy; do not present acupuncture as a substitute for psychiatric medication, psychotherapy, or ongoing medical follow-up.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.psychiatry.org/patients-families/somatic-symptom-disorder/what-is-somatic-symptom-disorder",
+          "locator": "American Psychiatric Association. What is Somatic Symptom Disorder? DSM-5-TR-based official patient/professional information."
+        },
+        {
+          "type": "url",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41103694/",
+          "locator": "Zhao F, Wang W, Feng X, et al. Effect of acupuncture on somatic symptom disorder: a systematic review and meta-analysis. Front Med (Lausanne). 2025;12:1625230."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.somatic_symptom.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.somatic_symptom",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        },
+        {
+          "text": "New objective neurologic deficits, abnormal vital signs, progressive weight loss, bleeding, fever, or other clues of potentially serious organic disease still require symptom-driven medical re-evaluation; an SSD label must never block diagnostic work-up.",
+          "source_ids": [
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        },
+        {
+          "type": "url",
+          "url": "https://www.psychiatry.org/patients-families/somatic-symptom-disorder/what-is-somatic-symptom-disorder",
+          "locator": "American Psychiatric Association. What is Somatic Symptom Disorder? DSM-5-TR-based official patient/professional information."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.stress_burnout.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.stress_burnout",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Under ICD-11, burnout applies specifically to chronic workplace stress in an occupational context; if depressed mood, loss of interest, or cognitive, sleep, or functional impairments extend broadly outside work, do not attribute them solely to burnout—evaluate for other medical or mental health diagnoses.",
+          "source_ids": [
+            "S1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon",
+          "locator": "World Health Organization. Burn-out an occupational phenomenon (ICD-11 classification information)."
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.stress_burnout.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.stress_burnout",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "If recent self-harm or suicidal ideation, self-harm has already occurred, or increasing suicidal intent is disclosed: first ensure immediate physical and psychological safety; if safety cannot be maintained or there is acute medical danger, prioritize transfer to acute or crisis psychiatric care; otherwise arrange urgent mental health assessment and collaboratively develop a safety plan (warning signs, coping strategies, support contacts, emergency contacts, and limiting access to lethal means).",
+          "source_ids": [
+            "S_SH"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[S_SH]",
+          "locator": "S_SH"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.stroke_rehab.acupoint_protocol_evidence.condition_specific_cautions_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.stroke_rehab",
+      "field": "acupoint_protocol_evidence.condition_specific_cautions_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Do not advise stopping antiplatelet or anticoagulant therapy for acupuncture; verify bleeding risk, needling site, and insertion depth, and manage minor bleeding with standard measures such as local pressure.",
+          "source_ids": [
+            "ST5"
+          ]
+        },
+        {
+          "text": "Any new FAST sign or focal neurologic deficit represents possible acute stroke rather than \"rehabilitation fluctuation\" and requires immediate EMS/acute stroke evaluation.",
+          "source_ids": [
+            "ST4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[ST5]",
+          "locator": "ST5"
+        },
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[ST4]",
+          "locator": "ST4"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.cond.stroke_rehab.acupoint_protocol_evidence.referral_red_flags_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "conditions",
+      "record_id": "cond.stroke_rehab",
+      "field": "acupoint_protocol_evidence.referral_red_flags_en",
+      "expect": null,
+      "value": [
+        {
+          "text": "Any new-onset facial droop, unilateral weakness or numbness, speech disturbance, or sudden visual or balance change suggestive of acute stroke: activate the acute stroke emergency pathway immediately and do not needle first.",
+          "source_ids": [
+            "ST4"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "See condition acupoint_protocol_evidence.sources[ST4]",
+          "locator": "ST4"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.chi_shi_zhi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.chi_shi_zhi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Use with caution in pregnancy.",
+        "Contraindicated in acute damp-heat diarrhea and dysentery.",
+        "Traditionally incompatible with Guan Gui (Rou Gui / Cinnamon Bark) per the Nineteen Incompatibilities (Shi Jiu Wei)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.chuan_niu_xi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.chuan_niu_xi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in heavy menstrual bleeding (menorrhagia)."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.chuan_xiong.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.chuan_xiong",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Use with caution in Yin deficiency with Fire exuberance and in heavy menstrual bleeding.",
+        "Use with caution in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": [
+            "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p14"
+          ],
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.e_zhu.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (may stimulate uterine contractions and cause miscarriage).",
+        "Contraindicated in constitutional deficiency/debility and heavy menstrual bleeding."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.he_zi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.he_zi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in unresolved exterior patterns from external contraction (risk of trapping the pathogen).",
+        "Contraindicated in excess Heat with accumulation and stagnation."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.hong_hua.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.hong_hua",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (may stimulate uterine contractions and cause miscarriage).",
+        "Contraindicated in bleeding disorders."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.hu_zhang.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.hu_zhang",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (invigorates Blood and promotes menstruation).",
+        "Use with caution in Spleen-Stomach deficiency-cold with diarrhea."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": [
+            "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+          ],
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.jiang_huang.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.jiang_huang",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Use with caution in Blood deficiency without Blood stasis.",
+        "Contraindicated in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.niu_xi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.niu_xi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (conducts Blood downward and may cause miscarriage).",
+        "Contraindicated in heavy menstrual bleeding and sinking of Middle Qi."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.ru_xiang.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.ru_xiang",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Use with caution in patients with weak Stomach prone to vomiting.",
+        "Contraindicated in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.san_leng.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.san_leng",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in heavy menstrual bleeding and constitutional deficiency."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": [
+            "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+          ],
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.tao_ren.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.tao_ren",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (strong Blood-invigorating and abortifacient/emmenagogue action).",
+        "Use with caution in loose stools."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": [
+            "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+          ],
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.wu_ling_zhi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.wu_ling_zhi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Antagonizes Ren Shen (Ginseng) per the Nineteen Incompatibilities (Shi Jiu Wei).",
+        "Contraindicated in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.wu_mei.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.wu_mei",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in acute common cold with exterior pattern.",
+        "Contraindicated in acute gastroenteritis or excess-Heat diarrhea/dysentery."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.wu_wei_zi.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.wu_wei_zi",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in early-stage exterior patterns (risk of trapping the pathogen).",
+        "Contraindicated in Liver Fire exuberance and excess Heat with accumulation and stagnation."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": [
+            "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p36"
+          ],
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.yi_mu_cao.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.yi_mu_cao",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Contraindicated in pregnancy (strongly stimulates uterine contractions and may cause miscarriage).",
+        "Use with caution in Blood deficiency without Blood stasis."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.yu_jin.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.yu_jin",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Incompatible with Ding Xiang (Clove) per the Nineteen Incompatibilities (Shi Jiu Wei).",
+        "Use with caution in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    },
+    {
+      "item_id": "bilingual_77_20261229.herb.ze_lan.safety_info.contraindications_en",
+      "revision": 1,
+      "op": "fill",
+      "collection": "herbs",
+      "record_id": "herb.ze_lan",
+      "field": "safety_info.contraindications_en",
+      "expect": null,
+      "value": [
+        "Use with caution in the absence of Blood stasis.",
+        "Use with caution in pregnancy."
+      ],
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+          "locator": "herb_field_sources"
+        }
+      ]
+    }
+  ]
+}
