@@ -83,7 +83,28 @@ const SEEDS = [
   { q: "Ma Zi Ren", want: { key: "herbs" }, never: "formula.ma_zi_ren_wan" },
   // 證型(2026-09-09):placeholder 承諾的「血虛」要開證型卡,不是內文含它的方
   { q: "血虛", want: { key: "patterns", id: "pattern.blood_deficiency" }, never: "formula.run_chang_wan" },
-  { q: "Blood Deficiency", want: { key: "patterns", id: "pattern.blood_deficiency" } }
+  { q: "Blood Deficiency", want: { key: "patterns", id: "pattern.blood_deficiency" } },
+  // 2026-12-29 SOL 派工 CLAUDE-ARCH-NEXT-01 的搜尋缺口:連字號、舊經絡前綴、補充劑、檢查卡、藥物分類、縮寫
+  ...Object.entries({ "LI-4": "LI4", "ST-36": "ST36", "SP-6": "SP6", "GB-21": "GB21", "GV-1": "GV1", "EXUE12": "EX-UE12", "EX UE 12": "EX-UE12",
+    "DU1": "GV1", "UB40": "BL40", "Ren 12": "CV12", "Liv 3": "LR3", "liv-3": "LR3", "P6": "PC6", "SJ5": "TE5", "KD 3": "KI3", "LI–4": "LI4", "22.05": "T22.05" })
+    .map(([q, id]) => ({ q, want: { key: "points", id } })),
+  { q: "LBP", want: { key: "symptoms", id: "sym.low_back_pain" } },
+  { q: "HTN", want: { key: "conditions", id: "cond.hypertension" } },
+  { q: "CTS", want: { key: "conditions", id: "cond.carpal_tunnel" } },
+  { q: "URI", want: { key: "conditions", id: "cond.common_cold" } },
+  { q: "MAOI", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
+  { q: "MAO inhibitor", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
+  { q: "SSRI", want: { key: "pharmDrugs" } },
+  { q: "heparin", want: { key: "pharmDrugs", id: "drug.heparin" } },   // 分類也叫 Heparins:藥名本身要贏
+  { q: "beta blocker", want: { key: "pharmDrugs" } },
+  { q: "ACE inhibitor", want: { key: "pharmDrugs" } },
+  { q: "魚油", want: null },   // 卡上沒有這個中文名,別名要由資料補,不在搜尋程式裡代填
+  { q: "fish oil", want: { key: "supplements" } },
+  { q: "5-HTP", want: { key: "supplements" } },
+  { q: "melatonin", want: { key: "supplements" } },
+  { q: "Spurling", want: { key: "exams", id: "exam.cervical_compression" } },
+  { q: "SLR", want: { key: "exams", id: "exam.straight_leg_raise" } },
+  { q: "直腿抬高", want: { key: "exams", id: "exam.straight_leg_raise" } }
 ];
 const idOf = (key, rec) => (key === "points" ? rec.code : rec.id);
 const rows = [];
@@ -192,6 +213,50 @@ for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
       if (why) { bad++; rows.push({ q: `[畫面] ${seed.q}`, got: "", totals: {}, problems: [why] }); }
     }
   }
+}
+
+/* 契約 6:寫法正規化不准配錯(2026-12-29) */
+{
+  const fail = (label, why) => { bad++; rows.push({ q: `[正規化] ${label}`, got: "", totals: {}, problems: [why] }); };
+  const STD_PREFIX = ["LU", "LI", "ST", "SP", "HT", "SI", "BL", "KI", "PC", "TE", "GB", "LR", "GV", "CV"];
+  // 跟自動連結說同一件事:它認的舊前綴這裡都要認,而且指到同一條經
+  const autoSrc = (fs.readFileSync(path.join(root, "js/auto-link.js"), "utf8").match(/const PREFIX = \{([^}]*)\}/) || [])[1] || "";
+  const auto = [...autoSrc.matchAll(/(\w+): "(\w+)"/g)];
+  if (auto.length < 5) fail("auto-link PREFIX", `只抽到 ${auto.length} 個`);
+  for (const [, from, to] of auto) if (S.POINT_PREFIX[from] !== to) fail(from, `auto-link 說是 ${to},搜尋說是 ${S.POINT_PREFIX[from]}`);
+  // 361 個經穴 × 每一種寫法,Enter 都要開到那一個
+  let forms = 0;
+  for (const p of std) {
+    const [, pre, num] = /^([A-Z]+)(\d+)$/.exec(p.code) || [];
+    if (!STD_PREFIX.includes(pre)) { fail(p.code, "不認得的經脈前綴"); continue; }
+    const pres = [pre, ...Object.keys(S.POINT_PREFIX).filter((k) => S.POINT_PREFIX[k] === pre)];
+    for (const x of pres) for (const w of [x + num, `${x}-${num}`, `${x} ${num}`]) { forms++; if (S.pointCode(w) !== p.code) fail(w, `應為 ${p.code},得到 ${S.pointCode(w)}`); }
+    const d = ctx.homeSearchDestination(`${pres[pres.length - 1]}-${num}`);
+    if (!(d.kind === "open" && d.key === "points" && d.rec.code === p.code)) fail(p.code, "Enter 沒有開到這個穴");
+  }
+  if (forms < 1500) fail("分母", `只比了 ${forms} 種寫法`);
+  // 不該被當成穴位的:維生素、不存在的號碼、夾在句子裡的、血型
+  for (const q of ["K1", "H1", "B12", "D3", "LI-99x", "LI4 LV3", "take LI-4", "A1", "T4", "PC", "-4", "LI--"]) if (S.pointCode(q)) fail(q, `不該當成 ${S.pointCode(q)}`);
+  if (ctx.homeSearchDestination("LI-99").kind !== "empty") fail("LI-99", "不存在的號碼開了東西");
+  // 縮寫指到的卡、分類通稱掛的分類都要存在而且沒退役
+  const live = new Set([...K.conditionCanon.records, ...K.symptoms.records].filter((r) => r.review_status !== "deprecated").map((r) => r.id));
+  for (const [a, m] of Object.entries(S.ABBREVIATIONS)) for (const id of Object.keys(m)) if (!live.has(id)) fail(a, `指到不存在的 ${id}`);
+  const classes = new Set(K.pharmDrugClasses.records.map((c) => c.id));
+  for (const id of Object.keys(S.CLASS_TERMS)) if (!classes.has(id)) fail(id, "分類不存在");
+  // 「不是這一類」的不准混進來
+  const drugs = (q) => S.search(q, { points: [], cases: [], records: (k) => k === "pharmDrugs" ? { ...K.pharmDrugs }.records.map((d) => ({ id: d.id, drugclass_id: d.drugclass_id })) : ctx.knowledgeRecords(k) }).pharmDrugs.items.map((d) => d.id);
+  if (drugs("nsaid").includes("drug.acetaminophen") || !drugs("nsaid").length) fail("NSAID", drugs("nsaid").join());
+  if (drugs("benzodiazepine").includes("drug.zolpidem") || !drugs("benzodiazepine").length) fail("benzodiazepine", drugs("benzodiazepine").join());
+  if (drugs("doac").sort().join() !== "drug.apixaban,drug.dabigatran,drug.rivaroxaban") fail("DOAC", drugs("doac").join());
+  // 新分組開得了:補充劑小卡每一張都畫得出來,安全提醒全印、有出處,不印劑量
+  const card = require("../js/supplement-card.js"), zh = (z) => z, en = (z, e) => e;
+  for (const r of K.supplementRecords.records) for (const [t, isEn] of [[zh, false], [en, true]]) {
+    const html = card.render(r, t, isEn);
+    if ((html.match(/<li>/g) || []).length !== r.key_safety_notes.length || (html.match(/<a href=/g) || []).length !== r.key_safety_notes.length) fail(r.id, "安全提醒或出處沒有全部印出來");
+    if (/undefined|null|\[object/.test(html)) fail(r.id, "印出殘骸");
+    if (r.typical_dose_range_en && html.includes(r.typical_dose_range_en)) fail(r.id, "印出未審核的劑量");
+  }
+  for (const [k, needle] of [["exam", "openExam"], ["supplement", "AcuTingSupplementCard"]]) if (!new RegExp(`kind === "${k}"\\) \\{[^}]*${needle}`).test(appSrc)) fail(k, "openSearchTarget 沒有接上這一類");
 }
 
 /* 替身分母:少於 900 表示某個穴位來源沒載到 */

@@ -15,6 +15,13 @@
 - 核准檔 `data/ingest/approvals/sol_s1_live__*.json`,裁定原文 `SOL_VERDICT_S1.md`。TE14 由針刺第三批處理。
 - 還沒處理:浮小麥「抗腫瘤」段列的是麥角菌成分;ST28 考試重點的下胎盤／死胎說法(SOL HOLD)。
 
+## 2026-12-29 — 搜尋缺口:代碼寫法、補充劑、檢查卡、藥物分類(Claude;Ting「開始做 SOL 派工單的搜尋缺口」,凍結例外)
+
+- LI-4、DU1、UB40、Ren 12、Liv 3、EXUE12 這些寫法都開到對的穴;P6 以前開三陰交,現在開內關。
+- 新增兩組:補充劑 53 筆、理學檢查 50 筆。補充劑新做一張唯讀小卡,只印有出處的安全提醒,不印劑量(未審核)。
+- 藥物分類(MAOI、SSRI、DOAC、beta blocker…)與縮寫(LBP、HTN、CTS、URI…)可查;分類只比開頭,Non-NSAID 不會混進 NSAID。
+- 重現:`node scripts/test-unified-search.js`。單獨打 K1、H7 刻意不認(K1 也是維生素);「魚油」缺中文別名,要補資料。
+
 ## 2026-12-29 — 交互檢查補「MAOI × 麻黃、人參」(Claude;Ting「補麻黃」)
 
 - 缺口:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」,但沒有旗標,苯乙肼配這兩味(或含它們的方)不會提醒。
