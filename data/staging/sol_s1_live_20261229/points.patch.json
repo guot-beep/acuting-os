@@ -4,7 +4,7 @@
   "batch": "points",
   "branch": "claude/sol-e3-fix-20261229",
   "base_main_sha": "6e5ce453",
-  "scope": "長強針法與 51 穴孕期警告",
+  "scope": "長強針法與 50 穴孕期警告(TE14 由針刺第三批處理)",
   "created_at": "2026-12-29",
   "items": [
     {
@@ -4245,85 +4245,6 @@
       ]
     },
     {
-      "item_id": "sol_s1_live.TE14.cautions",
-      "op": "correct",
-      "record_id": "TE14",
-      "field": "cautions",
-      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
-      "expect_basis": "main@6e5ce453",
-      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
-      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
-      "sources": [
-        {
-          "type": "url",
-          "title": "CCAHM — CNT Manual",
-          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        },
-        {
-          "type": "pubmed",
-          "id": "24554789",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        }
-      ]
-    },
-    {
-      "item_id": "sol_s1_live.TE14.cautions_zh",
-      "op": "fill",
-      "record_id": "TE14",
-      "field": "cautions_zh",
-      "value": [
-        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
-      ],
-      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
-      "sources": [
-        {
-          "type": "url",
-          "title": "CCAHM — CNT Manual",
-          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        },
-        {
-          "type": "pubmed",
-          "id": "24554789",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        }
-      ]
-    },
-    {
-      "item_id": "sol_s1_live.TE14.cautions_en",
-      "op": "correct",
-      "record_id": "TE14",
-      "field": "cautions_en",
-      "expect": [
-        "Posterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun."
-      ],
-      "expect_basis": "main@6e5ce453",
-      "value": [
-        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
-      ],
-      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
-      "sources": [
-        {
-          "type": "url",
-          "title": "CCAHM — CNT Manual",
-          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        },
-        {
-          "type": "pubmed",
-          "id": "24554789",
-          "locator": "SOL_VERDICT_S1.md",
-          "verified_at": "2026-12-29"
-        }
-      ]
-    },
-    {
       "item_id": "sol_s1_live.TE19.cautions",
       "op": "correct",
       "record_id": "TE19",
@@ -4567,7 +4488,7 @@
       "field": "needling",
       "expect": "直刺0.5～1寸",
       "expect_basis": "main@6e5ce453",
-      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。",
+      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。\n\n教材註記：課件（AP Point Book p.343）記載直刺 0.5–1.0 寸；直刺可能傷及直腸，未核准為臨床安全範圍。",
       "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
       "sources": [
         {
@@ -4593,7 +4514,7 @@
       "field": "acumethod_zh",
       "expect": "直刺0.5～1寸\n【eLotus/AD 對照】尾骨端與肛門連線中點，直刺 0.5-1.0 寸。",
       "expect_basis": "main@6e5ce453",
-      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。",
+      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。\n\n教材註記：課件（AP Point Book p.343）記載直刺 0.5–1.0 寸；直刺可能傷及直腸，未核准為臨床安全範圍。",
       "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
       "sources": [
         {
@@ -4619,7 +4540,7 @@
       "field": "acumethod_en",
       "expect": "Perpendicular or slightly upward insertion 0.5–1.0 cun midway between tip of coccyx and anus. Luo-Connecting of Du Mai. Primary point for hemorrhoids & prolapse (Changqiang).",
       "expect_basis": "main@6e5ce453",
-      "value": "This point is adjacent to the rectum. Do not direct the needle toward the rectum. Specific insertion angles, directions, and depths must be verified against professional acupuncture safety references before publication. Luo-Connecting of Du Mai. Primary point for hemorrhoids & prolapse (Changqiang).",
+      "value": "This point is adjacent to the rectum. Do not direct the needle toward the rectum. Specific insertion angles, directions, and depths must be verified against professional acupuncture safety references before publication. Luo-Connecting of Du Mai. Primary point for hemorrhoids & prolapse (Changqiang).\n\nTeaching note: course material (AP Point Book p.343) records perpendicular insertion 0.5–1.0 cun; perpendicular insertion may injure the rectum, and this range is not approved as clinically safe.",
       "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
       "sources": [
         {
@@ -4648,7 +4569,7 @@
       ],
       "expect_basis": "main@6e5ce453",
       "value": [
-        "Do not direct the needle toward the rectum, which is adjacent to this point."
+        "Rectum is adjacent — do not direct the needle toward the rectum, never perpendicular."
       ],
       "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
       "sources": [
@@ -4771,32 +4692,6 @@
         "Incorrect needle direction or excessive depth may injure the adjacent rectum.",
         "Do not needle directly into locally infected, inflamed, ulcerated, or broken skin."
       ],
-      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
-      "sources": [
-        {
-          "type": "url",
-          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
-          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
-          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
-          "verified_at": "2026-12-29"
-        },
-        {
-          "type": "url",
-          "title": "CCAHM — CNT White Paper, 2025",
-          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
-          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
-          "verified_at": "2026-12-29"
-        }
-      ]
-    },
-    {
-      "item_id": "sol_s1_live.GV1.contraindications_en",
-      "op": "correct",
-      "record_id": "GV1",
-      "field": "contraindications_en",
-      "expect": "Clinical Cautions: Standard hygienic practice; strictly control insertion depth according to patient body constitution and anatomical landmarks.",
-      "expect_basis": "main@6e5ce453",
-      "value": "Incorrect needle direction or excessive depth may injure the adjacent rectum. Do not needle directly into locally infected, inflamed, ulcerated, or broken skin.",
       "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
       "sources": [
         {
