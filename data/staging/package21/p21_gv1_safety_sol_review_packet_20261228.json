@@ -1,0 +1,69 @@
+{
+  "packet_id": "p21_gv1_safety_sol_review_packet_20261228",
+  "package_id": "package21",
+  "record_id": "GV1",
+  "point_name_zh": "長強",
+  "point_name_en": "Changqiang (DU-1 / GV-1)",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "updated_at": "2026-12-28",
+  "status": "HOLD_AWAITING_SOL_VERDICT",
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "self_ruling_forbidden": "Antigravity does NOT adjudicate insertion angle or depth. Operational needling parameters remain HOLD pending SOL ruling.",
+  "canonical_online_361_state": {
+    "code": "GV1",
+    "needling_zh": "直刺0.5～1寸",
+    "cautions_zh": "進針方向錯誤可能刺傷直腸，須嚴格控制角度\n局部感染時避開。",
+    "contraindications_zh": [
+      "進針方向錯誤可能刺傷直腸，須嚴格控制角度",
+      "局部感染時避開。"
+    ],
+    "cautions_en_and_contraindications_en": "Returned in p21_points_returned.json because prior draft printed source-comparison meta-prose on the card."
+  },
+  "verified_course_sources_verbatim": [
+    {
+      "source_id": "bastyr_ap_point_book_p343",
+      "file_ref": "curriculum/acupoints/AP Point Book (1).pdf#p343",
+      "verified_verbatim": true,
+      "verbatim_excerpt": "DU 1 \"Long Strength\" Changqiang\nLuo point: Du Channel\nLOCATION: Midway between the tip of the coccyx and the anus, locating the point in the prone position.\nNEEDLING: Perpendicularly 0.5 - 1.0 cun\nOTHER: Stiffness in the spine because it's the Luo point and beginning of Luo vessel. Main point for constipation, hemorrhoids",
+      "safety_note": "p.343 lists 'Perpendicularly 0.5 - 1.0 cun' with NO explicit rectal-perforation caution printed on p.343. On p.344 (DU 2 Yaoshu), INDICATIONS notes 'hemorrhoids (instead of DU 1)'."
+    },
+    {
+      "source_id": "bastyr_14_du_channel_p1",
+      "file_ref": "curriculum/acupoints/14 DU CHANNEL (GOVERNING VESSEL).pdf#p1",
+      "author": "Kimberly Chenoweth",
+      "verified_verbatim": true,
+      "verbatim_excerpt": "DU-1* Chang Qiang 長強 Long Strong | Association/Precautions: Luo Connecting Point, Intersection Point (REN, KD, GB), Moxibustion Applicable | Location: Midway between the tip of the coccyx and the anus, locating the point in prone position | Needling Method: Perpendicular 0.5-1.0 inch",
+      "safety_note": "Handout p.1 likewise lists 'Perpendicular 0.5-1.0 inch' without explicit rectal-perforation warning; DU-2 notes 'May be used instead of DU 1 for anal issues.'"
+    }
+  ],
+  "textbook_and_anatomical_safety_contrast": {
+    "anatomical_hazard": "GV1 lies on the posterior midline in the perineal region midway between the tip of the coccyx and the anus (anococcygeal ligament / retrorectal plane). The rectum lies directly anterior to this point. Deep or incorrectly angled (especially perpendicular/anteriorly directed) needling carries a direct risk of rectal wall perforation and perianal/pelvic infection.",
+    "textbook_discrepancy": {
+      "bastyr_course_texts": "Perpendicular 0.5–1.0 cun / inch (AP Point Book p.343; 14 DU CHANNEL p.1).",
+      "deadman_and_anatomical_safety_convention": "Deadman (A Manual of Acupuncture) and anatomical-safety acupuncture texts instruct oblique upward insertion directed superiorly along the anterior aspect of the coccyx (typically 0.5–1.0 cun; exact print page of Deadman edition to be verified by SOL/Ting — no page number guessed here) and explicitly caution against deep perpendicular insertion due to rectal perforation risk.",
+      "conflict_summary": "Direct angle conflict (perpendicular in both Bastyr course sources vs oblique upward along coccyx in anatomical-safety standard). Mirrors SOL N1–N3 needling-direction conflicts (e.g., N3-Q3 CV14), but GV1 was NOT yet included in N1.md–N6.md."
+    },
+    "pubmed_literature_check": {
+      "checked_date": "2026-12-28",
+      "finding": "PubMed search for human GV1/Changqiang rectal-perforation case reports returned clinical efficacy studies (e.g., PMID 29231455 post-PPH hemorrhoid care, PMID 36075591 AS, PMID 37933076 anorectal pain) and veterinary studies, with no open-access English RCT establishing safe perpendicular depth thresholds in humans. Absence of case reports does NOT negate the direct anatomical proximity of the rectum."
+    }
+  },
+  "sol_ruling_questions": [
+    {
+      "question_id": "GV1-Q1",
+      "topic": "Authoritative needling direction & depth wording (HOLD vs Oblique upward)",
+      "options": [
+        "Option A (Anatomical safety override, analogous to N1–N3): Replace 'perpendicular' with oblique superior insertion close to the anterior surface of the coccyx (0.5–1.0 cun) and explicitly forbid perpendicular/deep anterior insertion toward the rectum.",
+        "Option B (HOLD-depth safety lock, analogous to hold_22_points.patch.json): Withhold operational insertion angle/depth numbers until physical Deadman/CNT page verification, and display ONLY anatomical location, rectal-perforation warning, and local-infection contraindication."
+      ]
+    },
+    {
+      "question_id": "GV1-Q2",
+      "topic": "Clean English cautions/contraindications wording (no source-comparison meta-text)",
+      "candidate_en_for_sol_review": "Anatomical hazard: the rectum lies directly anterior between the tip of the coccyx and the anus; improper angle or deep insertion risks rectal injury. Avoid needling in the presence of local perianal infection, fissure, or inflamed lesions. (Operational angle/depth pending SOL GV1-Q1 ruling.)",
+      "candidate_zh_for_sol_review": "進針方向錯誤或過深可能刺傷前方直腸，須嚴格控制角度與深度；局部肛周感染或病灶時避開。（正式進針角度與深度待 SOL GV1-Q1 裁定。）"
+    }
+  ]
+}
