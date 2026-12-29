@@ -74,6 +74,8 @@
   // 標籤列 evidence 的顯示字;查不到的值顯示「證據等級未標」,不印生 enum。
   const EVIDENCE_LABELS = {
     documented_clinical: "標籤記載",
+    pharmacokinetic: "可能影響血中濃度",
+    pharmacodynamic: "可能影響藥效",
     unknown: "標籤未分級",
   };
   const evidenceLabel = (v) => EVIDENCE_LABELS[str(v)] || "證據等級未標";
@@ -109,7 +111,7 @@
         if (!kind) return;
         out.push({
           id: `label:${d.id}#${i}`,
-          origin: "label",
+          origin: arr(row.sources).every((x) => /^dailymed:/.test(str(x))) ? "label" : "reference",
           direction: "caution",
           drugId: d.id,
           otherId: other,

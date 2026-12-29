@@ -95,7 +95,8 @@
         ],
         "integrative_clinical_flags": [
           "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#PRECAUTIONS",
-          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#ADVERSE_REACTIONS"
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#ADVERSE_REACTIONS",
+          "dailymed:7cdcd001-ab4b-4210-a455-2e17a7bc4972#INDICATIONS_AND_USAGE"
         ]
       },
       "review_status": "draft",
@@ -114,7 +115,8 @@
         "electrolyte_hypokalemia",
         "glucose_effects",
         "orthostatic_hypotension",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -183,7 +185,8 @@
         ],
         "integrative_clinical_flags": [
           "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#PRECAUTIONS",
-          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#ADVERSE_REACTIONS"
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#ADVERSE_REACTIONS",
+          "dailymed:31a3d1cb-0f52-4818-965d-7584374bb23e#INDICATIONS_AND_USAGE"
         ]
       },
       "gap_note_zh": "課件在禁忌/黑框/交互作用/孕期四類為 0。禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入 —— 原 setid b7c9e05f… 的 SPL XML 端點回應 404,已換為同一藥廠 (REMEDYREPACK) 的現行標籤,見 dailymed_api_responses.json 的 supersedes_setid。該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -245,7 +248,9 @@
         "electrolyte_hypokalemia",
         "glucose_effects",
         "orthostatic_hypotension",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "blood_pressure_medication",
+        "hypercalcemia_risk"
       ]
     },
     {
@@ -302,7 +307,8 @@
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b119ed8a-289a-46c5-9778-6b07e4c061c4.xml"
         ],
         "integrative_clinical_flags": [
-          "dailymed:b119ed8a-289a-46c5-9778-6b07e4c061c4#WARNINGS_AND_PRECAUTIONS"
+          "dailymed:b119ed8a-289a-46c5-9778-6b07e4c061c4#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:b119ed8a-289a-46c5-9778-6b07e4c061c4#INDICATIONS_AND_USAGE"
         ]
       },
       "gap_note_zh": "本藥在 W5-diuretics 課件出現 0 次,考試層內容全部來自 Pharmacology Summary。適應症、禁忌、不良反應、作用部位與生理效應已於 2026-08-11 自 DailyMed 標籤補入;該標籤無黑框警語區段。交互作用與孕期仍待補。",
@@ -367,7 +373,8 @@
       "integrative_clinical_flags": [
         "electrolyte_hyperkalemia",
         "glucose_effects",
-        "electrolyte_hyponatremia"
+        "electrolyte_hyponatremia",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -2761,7 +2768,8 @@
         "integrative_clinical_flags": [
           "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#WARNINGS_AND_PRECAUTIONS",
           "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#ADVERSE_REACTIONS",
-          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#DRUG_INTERACTIONS"
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#DRUG_INTERACTIONS",
+          "dailymed:9501dfaa-c8cf-46d6-8bec-936c4fd8fe03#INDICATIONS_AND_USAGE"
         ]
       },
       "medlineplus_url": "https://medlineplus.gov/druginfo/meds/a695008.html",
@@ -2789,7 +2797,8 @@
       ],
       "integrative_clinical_flags": [
         "electrolyte_hyperkalemia",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -2867,7 +2876,8 @@
       "integrative_clinical_flags": [
         "cough_side_effect",
         "electrolyte_hyperkalemia",
-        "angioedema_risk"
+        "angioedema_risk",
+        "blood_pressure_medication"
       ],
       "tcm_relation_note_zh": "ACE 抑制劑常引致慢性無痰乾咳（緩激肽積聚所致），針灸或中藥診治肺陰虛乾咳時應先確認患者是否服用 -pril 類降壓藥，避免將藥物副作用誤診為內傷咳嗽。",
       "board_priority": "high",
@@ -3027,7 +3037,8 @@
       "integrative_clinical_flags": [
         "bradycardia",
         "orthostatic_hypotension",
-        "masking_hypoglycemia"
+        "masking_hypoglycemia",
+        "blood_pressure_medication"
       ],
       "tcm_relation_note_zh": "患者如出現脈遲（心率過緩）、手足厥冷或極度倦怠，應考量美托洛爾之 beta-1 阻斷效應，避免單純歸結為陽虛或宗氣不足。",
       "board_priority": "high",
@@ -3173,6 +3184,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.amlodipine",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5467eee5-1519-7859-e063-6294a90afed1.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:5467eee5-1519-7859-e063-6294a90afed1#INDICATIONS_AND_USAGE"
         ]
       },
       "review_status": "draft",
@@ -3202,7 +3216,10 @@
       "physiologic_effect_zh": "藉由血管擴張降低臥姿與站姿血壓,長期使用時心率與血漿兒茶酚胺濃度不會明顯改變;每日一次給藥,降壓效果可維持至少 24 小時",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 5467eee5-1519-7859-e063-6294a90afed1)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 5467eee5-1519-7859-e063-6294a90afed1), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 5467eee5-1519-7859-e063-6294a90afed1), no boxed-warning section (LOINC 34066-1) is coded.",
+      "integrative_clinical_flags": [
+        "blood_pressure_medication"
+      ]
     },
     {
       "id": "drug.atorvastatin",
@@ -3296,7 +3313,20 @@
       "physiologic_effect_zh": "抑制膽固醇合成並增加肝臟低密度脂蛋白受體數目,促進低密度脂蛋白的攝取與分解,使血漿膽固醇與脂蛋白濃度下降;同時減少低密度脂蛋白的生成量與顆粒數",
       "updated_at": "2026-08-11",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid b687ba81-cb24-bbdf-5dd9-ab0e53dd480b)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b687ba81-cb24-bbdf-5dd9-ab0e53dd480b), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid b687ba81-cb24-bbdf-5dd9-ab0e53dd480b), no boxed-warning section (LOINC 34066-1) is coded.",
+      "herb_drug_interactions_graded": [
+        {
+          "with": "supp.green_tea_extract",
+          "with_label_en": "Green tea extract",
+          "with_label_zh": "綠茶萃取物",
+          "effect_en": "Green tea extract can reduce blood levels of atorvastatin",
+          "effect_zh": "綠茶萃取物可能降低阿托伐他汀的血中濃度",
+          "evidence": "pharmacokinetic",
+          "sources": [
+            "nccih:https://www.nccih.nih.gov/health/green-tea"
+          ]
+        }
+      ]
     },
     {
       "id": "drug.digoxin",
@@ -3851,7 +3881,8 @@
       ],
       "integrative_clinical_flags": [
         "orthostatic_hypotension",
-        "sedation_dizziness"
+        "sedation_dizziness",
+        "blood_pressure_medication"
       ],
       "tcm_relation_note_zh": "Prazosin 具強烈降壓與首劑暈厥效應。針灸治療高血壓、失眠或 PTSD 時，患者起立移步須特別注意姿勢性低血壓（中醫頭暈目眩、清陽不升），防範起立暈倒跌傷。",
       "board_priority": "high",
@@ -4045,7 +4076,8 @@
       "integrative_clinical_flags": [
         "bradycardia",
         "orthostatic_hypotension",
-        "masking_hypoglycemia"
+        "masking_hypoglycemia",
+        "blood_pressure_medication"
       ],
       "tcm_relation_note_zh": "Propranolol 為非選擇性 beta 阻斷劑。氣喘患者絕對禁用（Beta-2 阻斷引發致命喘息）。針灸治療偏頭痛或原發性顫抖時，須注意其鎮靜、心跳過緩與四肢冰冷（中醫陽氣不達四末、手足厥冷）副作用。",
       "board_priority": "high",
@@ -4228,7 +4260,8 @@
       "integrative_clinical_flags": [
         "bradycardia",
         "sedation_dizziness",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "blood_pressure_medication"
       ],
       "tcm_relation_note_zh": "Clonidine 具強烈中樞交感抑制作用（口乾、鎮靜、心跳過緩）。患者若欲停用 clonidine，必須告知其不可突發停藥，否則會引發中樞交感暴衝之「反彈性高血壓危機」（中醫肝陽暴亢、風陽上擾），具腦卒中風險。",
       "board_priority": "high",
@@ -6323,7 +6356,8 @@
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 196fc367-330e-4d15-b1d6-084ad3f97ae7)未標記黑框警語區段(LOINC 34066-1)。",
       "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 196fc367-330e-4d15-b1d6-084ad3f97ae7), no boxed-warning section (LOINC 34066-1) is coded.",
       "integrative_clinical_flags": [
-        "bradycardia"
+        "bradycardia",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -6435,7 +6469,8 @@
         ],
         "integrative_clinical_flags": [
           "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#ADVERSE_REACTIONS",
-          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#WARNINGS"
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#WARNINGS",
+          "dailymed:4ca8dd77-cdac-41fe-a742-b1b32551203b#INDICATIONS_AND_USAGE"
         ]
       },
       "review_status": "draft",
@@ -6459,7 +6494,8 @@
       "integrative_clinical_flags": [
         "bradycardia",
         "masking_hypoglycemia",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -6576,7 +6612,8 @@
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/32098c09-7580-4975-a3e1-31b619c04c69.xml"
         ],
         "integrative_clinical_flags": [
-          "dailymed:32098c09-7580-4975-a3e1-31b619c04c69#WARNINGS_AND_PRECAUTIONS"
+          "dailymed:32098c09-7580-4975-a3e1-31b619c04c69#WARNINGS_AND_PRECAUTIONS",
+          "dailymed:32098c09-7580-4975-a3e1-31b619c04c69#INDICATIONS_AND_USAGE"
         ]
       },
       "review_status": "draft",
@@ -6601,7 +6638,8 @@
         "bradycardia",
         "masking_hypoglycemia",
         "orthostatic_hypotension",
-        "glucose_effects"
+        "glucose_effects",
+        "blood_pressure_medication"
       ]
     },
     {
@@ -6733,7 +6771,20 @@
       "physiologic_effect_en": "Significantly lowers serum estrone, estradiol, and estrone sulfate; does not significantly affect adrenal corticosteroid, aldosterone, or thyroid hormone synthesis",
       "physiologic_effect_zh": "顯著降低血清雌酮、雌二醇及硫酸雌酮;對腎上腺皮質類固醇、醛固酮或甲狀腺素合成無顯著影響",
       "boxed_warning_checked_note_zh": "依 DailyMed SPL(查證日 2026-08-11,setid 63e54b62-a30d-4a56-9215-75e7a0b0bf02)未標記黑框警語區段(LOINC 34066-1)。",
-      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 63e54b62-a30d-4a56-9215-75e7a0b0bf02), no boxed-warning section (LOINC 34066-1) is coded."
+      "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid 63e54b62-a30d-4a56-9215-75e7a0b0bf02), no boxed-warning section (LOINC 34066-1) is coded.",
+      "herb_drug_interactions_graded": [
+        {
+          "with": "supp.dhea",
+          "with_label_en": "DHEA",
+          "with_label_zh": "DHEA(脫氫表雄酮)",
+          "effect_en": "The body converts DHEA to estrogen, so DHEA might decrease the effects of aromatase inhibitors (letrozole is one); the DHEA card advises avoiding the combination",
+          "effect_zh": "DHEA 在體內會轉成雌激素,可能減弱芳香環酶抑制劑(萊翠唑屬於這類)的作用;DHEA 卡寫應避免併用",
+          "evidence": "pharmacodynamic",
+          "sources": [
+            "official-database:https://medlineplus.gov/druginfo/natural/331.html"
+          ]
+        }
+      ]
     },
     {
       "id": "drug.clomiphene",
@@ -6962,7 +7013,8 @@
       "pregnancy_lactation_en": "Pregnancy: limited data insufficient to determine drug-associated risk for major birth defects or miscarriage; published studies have not reported a clear association. Risks to mother/fetus are associated with poorly-controlled diabetes itself. Lactation: metformin is present in human milk (infant dose ~0.11%-1% of maternal weight-adjusted dose); insufficient data on breastfed-infant effects — weigh developmental/health benefits of breastfeeding against maternal need.",
       "pregnancy_lactation_zh": "孕期:現有資料有限,不足以判定重大出生缺陷或流產之藥物相關風險;已發表研究未見明確關聯。孕期糖尿病控制不良本身即對母胎有風險。哺乳:metformin 會分泌至人乳(嬰兒劑量約為母體體重校正劑量之 0.11%-1%);對哺乳嬰兒影響資料不足——應權衡哺乳之發展/健康益處與母親用藥需求。",
       "integrative_clinical_flags": [
-        "glucose_effects"
+        "glucose_effects",
+        "vitamin_b12_lowering"
       ],
       "tcm_relation_note_zh": "Metformin 用於 PCOS 之胰島素阻抗調理,與中醫「脾虛痰濕」「腎虛」等證型有部分機轉重疊(改善代謝),但不構成中西醫病名一對一等同;合併使用時應留意腹瀉等腸胃道不良反應是否與中藥方劑之瀉下/滑腸成分疊加。",
       "board_priority": "high",
@@ -6996,6 +7048,9 @@
         ],
         "overdose_en": [
           "dailymed:1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa#OVERDOSAGE"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:1e8136e0-cc98-41e4-ad4b-a8fc27fb4daa#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "overdose_en": "Metformin overdose may cause life-threatening lactic acidosis; hypoglycemia has also been reported. The cited label describes historical overdose reports, including ingestion exceeding 50 g, with lactic acidosis reported in approximately 32% and hypoglycemia in approximately 10% of overdose cases; a causal relationship with hypoglycemia was not established. These reports do not establish a safe overdose threshold. Any suspected overdose requires urgent medical evaluation. If metformin-associated lactic acidosis is diagnosed or strongly suspected, discontinue metformin, provide hospital-based supportive care, and initiate prompt hemodialysis. Metformin can be removed by hemodialysis, with clearance reaching 170 mL/min under favorable hemodynamic conditions.",
@@ -9459,7 +9514,9 @@
       ],
       "pregnancy_lactation_en": "No adequate/well-controlled studies in pregnant women; available epidemiologic data fail to demonstrate increased risk of major congenital malformations or other adverse pregnancy outcomes with first-trimester omeprazole use. Reproduction studies in rats/rabbits showed dose-dependent embryo-lethality at high multiples of human dose.",
       "pregnancy_lactation_zh": "尚無孕婦之充分對照試驗;現有流行病學資料未顯示第一孕期使用奧美拉唑會增加重大先天畸形或其他不良妊娠結果之風險。大鼠/兔生殖試驗於人體劑量高倍數下顯示劑量相關性胚胎致死性。",
-      "integrative_clinical_flags": [],
+      "integrative_clinical_flags": [
+        "vitamin_b12_lowering"
+      ],
       "tcm_relation_note_zh": "PPI 抑酸治療與中醫「胃火」「肝胃不和」等證型有部分症狀重疊,但不構成一對一等同;標籤明確指名聖約翰草交互作用,合併服用含聖約翰草成分之產品(西方複方,非傳統中藥)應留意療效降低。",
       "board_priority": "high",
       "prototype_drug": true,
@@ -9494,6 +9551,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.omeprazole",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ded0df8b-1813-4595-ac2b-5499704bfd48.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:ded0df8b-1813-4595-ac2b-5499704bfd48#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "drug_interactions_en": [
@@ -9622,7 +9682,9 @@
       ],
       "pregnancy_lactation_en": "Available data from published observational studies did not demonstrate an association of major malformations or other adverse pregnancy outcomes with pantoprazole. Animal reproduction studies (rats, rabbits) showed no evidence of adverse developmental outcomes at high oral doses.",
       "pregnancy_lactation_zh": "已發表觀察性研究資料未顯示泮托拉唑與重大畸形或其他不良妊娠結果有關聯。動物生殖試驗(大鼠、兔)於高口服劑量下未顯示不良發育結果證據。",
-      "integrative_clinical_flags": [],
+      "integrative_clinical_flags": [
+        "vitamin_b12_lowering"
+      ],
       "tcm_relation_note_zh": "同 omeprazole,PPI 抑酸治療與中醫「胃火」「肝胃不和」等證型有部分症狀重疊,但不構成一對一等同。",
       "board_priority": "medium",
       "prototype_drug": false,
@@ -9653,6 +9715,9 @@
         "boxed_warning_checked_note_en": [
           "data/pharmacology/dailymed_api_responses.json#drug.pantoprazole",
           "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/76e1839b-7462-4344-b319-001a5f57d67a.xml"
+        ],
+        "integrative_clinical_flags": [
+          "dailymed:76e1839b-7462-4344-b319-001a5f57d67a#WARNINGS_AND_PRECAUTIONS"
         ]
       },
       "herb_drug_interaction_note_zh": "本批未逐字擷取本標籤 DRUG INTERACTIONS 段落細節與 omeprazole 逐一比對是否完全相同;PPI 類別已知之聖約翰草交互作用見 drug.omeprazole 卡片,pantoprazole 是否列出同樣文字未個別查證,不推論已排除。",
@@ -10332,7 +10397,8 @@
         ],
         "integrative_clinical_flags": [
           "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#WARNINGS_AND_PRECAUTIONS",
-          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS"
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#ADVERSE_REACTIONS",
+          "dailymed:5ddba454-f3e6-43c2-a7a6-58365d297213#INDICATIONS_AND_USAGE"
         ]
       },
       "drug_interactions_graded": [
@@ -10390,7 +10456,8 @@
       "monitoring_requirements_zh": "起始與調量後監測血壓、腎功能（血清肌酐／eGFR）及血清鉀；具懷孕可能者須確認懷孕狀態（胎兒毒性黑框警語——發現懷孕立即停藥）。",
       "integrative_clinical_flags": [
         "electrolyte_hyperkalemia",
-        "orthostatic_hypotension"
+        "orthostatic_hypotension",
+        "blood_pressure_medication"
       ]
     },
     {

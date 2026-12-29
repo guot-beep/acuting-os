@@ -279,7 +279,7 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   check("病例頁 A 層:一條都沒有 → 說沒有比對,不說「已比對 0 條」", hZero.includes(IC.noHitText(0)) && !/已比對 0 條/.test(hZero) && /沒有比對/.test(IC.noHitText(0)));
   // 6. 範圍句:比了哪幾類
   check("病例頁 B 層:寫明比了哪幾類、哪一側", /比對了:中藥 × 華法林\(出血類\)、二甲雙胍[^<]*\(血糖類\)/.test(hTwo), hTwo.slice(-900));
-  const kNoSuppGlu = mut((k) => { k.integrativeFlagCrosswalk.risk_classes.find((r) => r.id === "glucose").supplement_flags = []; });
+  const kNoSuppGlu = mut((k) => { k.integrativeFlagCrosswalk.risk_classes.filter((r) => ["glucose", "vitamin_b12"].includes(r.id)).forEach((r) => { r.supplement_flags = []; }); });
   const both = IC.scopeText(IC.check(kNoSuppGlu, { exposures: [ex("drug.warfarin"), ex("drug.metformin"), ex("supp.omega_3")], herbLinks: [GAN] }).scopeB);
   check("範圍句:中藥、補充劑兩側分開寫(把血糖類的補充劑旗標拿掉 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
   // 7. C 層
@@ -419,6 +419,15 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   check("負控:備註只寫「資料不足」的 NAD+、NR、NMN、穀胱甘肽不掛甲狀腺用藥類", ["supp.nad_plus", "supp.nr", "supp.nmn", "supp.glutathione"].every((s) => !hit(K, LT, s, "thyroid_therapy")));
   check("鎮靜類:唑吡坦、勞拉西泮 × 褪黑激素、南非醉茄提醒", ["drug.zolpidem", "drug.lorazepam"].every((d) => ["supp.melatonin", "supp.ashwagandha"].every((s) => hit(K, d, s, "sedation"))));
   check("血糖類:二甲雙胍、甘精胰島素 × 人參、南非醉茄、輔酶 Q10、DHEA 提醒", ["drug.metformin", "drug.insulin_glargine"].every((d) => ["supp.asian_ginseng", "supp.ashwagandha", "supp.coq10", "supp.dhea"].every((s) => hit(K, d, s, "glucose"))));
+  const BP = ["furosemide", "hydrochlorothiazide", "spironolactone", "losartan", "lisinopril", "metoprolol", "amlodipine", "prazosin", "propranolol", "clonidine", "diltiazem", "atenolol", "carvedilol", "valsartan"].map((x) => "drug." + x);
+  for (const s of ["supp.yohimbine", "supp.ashwagandha"]) { const miss = BP.filter((x) => !hit(K, x, s, "blood_pressure_therapy")); check(`降血壓藥 14 種 × ${s}:每一種都提醒`, miss.length === 0, miss); }
+  // 藥卡適應症寫高血壓,就一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
+  const htn = recs("pharmDrugs").filter((x) => /hypertension/i.test(JSON.stringify(x.indications_en || "")) && !(x.integrative_clinical_flags || []).includes("blood_pressure_medication")).map((x) => x.id);
+  check("藥卡適應症寫了高血壓就一定有降血壓藥旗標", htn.length === 0, htn);
+  check("氫氯噻嗪 × 維生素 D:高血鈣類提醒", hit(K, "drug.hydrochlorothiazide", "supp.vitamin_d3", "high_calcium"));
+  check("二甲雙胍、奧美拉唑、泮托拉唑 × B12:維生素 B12 類提醒", ["metformin", "omeprazole", "pantoprazole"].every((x) => hit(K, "drug." + x, "supp.b12", "vitamin_b12")));
+  check("阿托伐他汀 × 綠茶萃取、萊翠唑 × DHEA:A 層一條,帶具名來源,不冒充標籤記載", [["drug.atorvastatin", "supp.green_tea_extract", /^nccih:/], ["drug.letrozole", "supp.dhea", /^official-database:https:\/\/medlineplus/]].every(([x, s, src]) => { const a = both(x, s).tierA; return a.length === 1 && src.test(a[0].sources[0] || "") && !/標籤/.test(a[0].evidenceLabel); }));
+  check("負控:瑞舒伐他汀 × 綠茶萃取、呋塞米 × 維生素 D、阿托伐他汀 × B12 不提醒", [["rosuvastatin", "green_tea_extract"], ["furosemide", "vitamin_d3"], ["atorvastatin", "b12"]].every(([x, s]) => { const r = both("drug." + x, "supp." + s); return !r.tierA.length && !r.tierB.length; }));
   // 中藥 × MAOI:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」(2026-12-29 Ting「補麻黃」)
   const herbHit = (drug, r) => r.tierB.filter((b) => b.riskClassId === "mao_inhibitor" && b.drugId === drug).map((b) => b.otherId);
   check("苯乙肼 × 麻黃、人參:MAOI 類提醒", ["herb.ma_huang", "herb.ren_shen"].every((h) => herbHit("drug.phenelzine", IC.check(K, { exposures: [ex("drug.phenelzine"), ex(h)] })).includes(h)));

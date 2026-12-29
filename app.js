@@ -7784,7 +7784,9 @@ function renderInteractionCheckCard(item, opts = {}) {
     const m = /^dailymed:([0-9a-f-]{36})/i.exec(s);
     return m
       ? `<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${escapeHtml(m[1])}" target="_blank" rel="noopener">DailyMed 標籤</a>`
-      : escapeHtml(s);
+      : /^(nccih|official-database):https:\/\/(www\.nccih\.nih\.gov|medlineplus\.gov)\//.test(s)
+        ? `<a href="${escapeHtml(s.slice(s.indexOf(":") + 1))}" target="_blank" rel="noopener">${/^nccih/.test(s) ? "NCCIH" : "MedlinePlus"}</a>`
+        : escapeHtml(s);
   }).join(" · ");
   const parts = [];
   // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
