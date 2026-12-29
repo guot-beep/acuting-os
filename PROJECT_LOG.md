@@ -1,9 +1,16 @@
+# 2026-12-28 — P13 第 2 批兩條被擋的出處改好(Claude;Ting「修 P13 第 2 批那 2 條被擋的出處」;正式醫學資料 0 筆變動)
+
+- 攝護腺肥大、勃起功能障礙的 `sources`:保留線上原有兩筆(含 PMID 28376120、42364146),新指引(PMID 34384237、29746858)加在後面。四個 PMID 的標題都對過 PubMed。
+- 第 2 批:擋下 2 → 0,待核准 227 → 229。全佇列:擋下 0、待核准 3,792、可直接入庫 0。這是修稿,不是醫學核准。
+- 重現:`node scripts/knowledge-ingest.js check data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json`。
+
 ## 2026-12-27 — 33 張中藥卡補風險旗標(Claude;SOL 裁定,等 Ting 核准才併入 main)
 
 - 33 張原本沒有旗標的中藥卡加 62 個;每一個都先在出處裡找到原句,逐條列在 `data/staging/herb_safety_flags_20261227/ledger.json`。
 - 文字只改 4 張卡,都是收緊或改正:川牛膝、薑黃、鱉甲的孕期矛盾統一成較嚴的一邊;赤石脂的「反官桂」改成十九畏的說法。薑黃與赤石脂在 `safety_info` 還有一份會蓋掉正式欄位的副本,一起改了(開卡片才看得到)。
 - 沒套用的(含 8 張放寬孕期/哺乳警語)與理由在同資料夾 `HELD.md`。
 - `safety_flag_vocabulary.json` 補「低血壓」「心律」兩個旗標的中英文名稱。
+
 # 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
 
 - **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
