@@ -1,4 +1,4 @@
-/* 病人衛教樣式:原型頁與練習站結帳共用,所以每一條都限在 .pe-* 裡面。顏色沿用 styles.css 的 Ocean Flow;上線時併進 styles.css。 */
+/* 病人衛教樣式:結帳視窗、講義列印與原型頁共用。每一條都限在 .pe-* 或 .avs-co-edu 裡;講義列印時由 js/patient-education-checkout.js 把這份抄進列印頁。 */
 .pe-page, .pe-app, .pe-proto { --ink: #183b4b; --muted: #4f6875; --line: #dce9ee; --line-strong: #b9d2dc; --paper: #f6fafc; --panel: #fff; --surface-2: #edf5f7;
   --accent: #286b7e; --accent-dark: #234c60; --warn: #b3412b; --ask: #8a5a12; color-scheme: light; }
 .pe-page, .pe-page *, .pe-app, .pe-app * { box-sizing: border-box; }
@@ -103,3 +103,18 @@
   .pe-tier:has(li:only-child) { break-inside: avoid; } /* 只有一條的框不拆,標題才不會留在前一頁 */
   .pe-newpage { break-before: page; }
 }
+
+/* ---- 結帳視窗裡的衛教那一段 ---- */
+.avs-co-edu > details > summary { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; min-height: 44px; cursor: pointer; }
+.avs-co-edu > details > summary::before { content: "▸"; }
+.avs-co-edu > details[open] > summary::before { content: "▾"; }
+.avs-co-edu [data-edu-status] { margin-left: auto; font-size: .92rem; }
+.avs-co-edu .edu-manual { margin: .5rem 0; font-size: .95rem; }
+.avs-co-edu .edu-manual select { width: 100%; min-height: 44px; margin-top: .25rem; font-size: 1rem; }
+.avs-co-edu .pe-app { max-width: none; padding: 0; background: none; }
+.avs-co-edu .pe-step { margin-top: .75rem; padding: .75rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.avs-co-edu .pe-step h2 { font-size: 1rem; }
+.avs-co-edu .pe-req { grid-template-columns: 1fr auto; }
+.avs-co-edu .pe-req > .pe-row { grid-column: 1 / -1; }
+.avs-co-edu label { font-weight: 400; }
+.avs-co-edu .edu-manual { padding-top: .75rem; }

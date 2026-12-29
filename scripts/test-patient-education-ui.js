@@ -7,14 +7,13 @@ const ROOT = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const C = require("./patient-education-contract.js");
 const UI = require("../js/patient-education-ui.js");
-const Loader = require("../prototypes/patient-education/contract-loader.js");
 const drafts = JSON.parse(read("prototypes/patient-education/modules.json")).modules;
 const { cases, keyNames } = JSON.parse(read("prototypes/patient-education/cases.json"));
 const approved = drafts.map((m) => ({ ...m, review_status: "approved", review_due_at: "2099-12-31" }));
 let pass = 0;
 const fails = [];
 const ok = (name, cond) => { cond ? pass++ : fails.push(name); };
-const start = (caseId, modules = approved, uiLang = "bi") => { const m = UI.createModel({ contract: C, modules, cases, keyNames, uiLang }); m.dispatch("case", { value: caseId }); return m; };
+const start = (caseId, modules = approved, uiLang = "bi") => { const m = UI.createModel({ contract: C, illustrate: C.buildIllustrationPrompt, modules, cases, keyNames, uiLang }); m.dispatch("case", { value: caseId }); return m; };
 const html = (m) => UI.render(m.view(), keyNames);
 const pickAll = (m) => m.view().actions.forEach((a) => m.dispatch("select", { value: a.id }));
 
@@ -23,10 +22,18 @@ ok("fixture 有 17 個模組、5 個病例", drafts.length === 17 && cases.lengt
 const landed = JSON.parse(read("data/patient_education/modules.json")).records.filter((m) => m.review_status === "approved");
 ok("fixture 裡已核准的就是正式集合那幾個,內容相同", landed.length > 0 && JSON.stringify(drafts.filter((m) => m.review_status !== "draft")) === JSON.stringify(landed));
 
-// 瀏覽器載入器跑的是同一份契約
-for (const t of ["", "abc", "頸肩痛 ".repeat(40), "x".repeat(55), "x".repeat(56), "x".repeat(64)]) ok(`sha256 長度 ${t.length}`, Loader.sha256Hex(t) === crypto.createHash("sha256").update(t).digest("hex"));
-const B = Loader.build(read("scripts/patient-education-contract.js"), read("scripts/lib/knowledge-collections.js"));
-ok("載入器:17 個模組指紋與 Node 相同", drafts.every((m) => B.sourceHash(m) === C.sourceHash(m)));
+// 瀏覽器載入的判定檔:用沒有 require、沒有 module 的環境跑,結果跟 Node 相同
+const box = require("vm").createContext({ TextEncoder }); box.window = box;
+require("vm").runInContext(read("js/patient-education-contract.js"), box);
+const Core = box.AcuTingEducationContract;
+for (const t of ["", "abc", "頸肩痛 ".repeat(40), "x".repeat(55), "x".repeat(56), "x".repeat(64)]) ok(`sha256 長度 ${t.length}`, Core.sha256Hex(t) === crypto.createHash("sha256").update(t).digest("hex"));
+const nodeHash = (x) => crypto.createHash("sha256").update(x).digest("hex");
+ok("17 個模組指紋與 Node 的 crypto 相同", drafts.every((m) => Core.sourceHash(m) === nodeHash(JSON.stringify(C.patientStrings(m, "en"))).slice(0, 16)));
+ok("Node 那支用的就是同一份判定", ["resolveRequirement", "collectTriggers", "assessRedFlags", "localeDeliverable", "contentHash", "isCurrent"].every((k) => C[k] === require("../js/patient-education-contract.js")[k]));
+{
+  const m = landed[0], due = m.review_due_at;
+  ok("複審日當天還能發,隔天起不行", C.isCurrent(m, due) && !C.isCurrent(m, "2099-01-01") && !C.isCurrent({ ...m, review_due_at: "" }, due) && !C.isCurrent({ ...m, review_status: "draft" }, "2026-12-28") && !C.isCurrent(m, "") && !C.isCurrent(m));
+}
 
 // 急症與未確認:整塊不出現
 const closed = /data-act="(module|select|answer|primary|secondary|layout|copy|print|food)"|pe-prompt|data-handout/;
@@ -128,7 +135,17 @@ const ui = read("js/patient-education-ui.js");
 ok("畫面沒有接 Mode B", !/buildPosterDraftPrompt|Mode B/.test(ui));
 ok("畫面不存檔、不連網", !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|AcuTingCaseWrite/.test(ui));
 ok("畫面沒有核准能力", !/review_status\s*[:=]\s*["']approved/.test(ui));
-ok("正式站沒有載入", !/patient-education/.test(read("index.html")));
+{
+  // 正式站:載入的是判定、畫面、結帳三支;外部 AI 的函式不在任何一支裡;內容是核准紀錄對得上的那幾個
+  const page = read("index.html"), live = [...page.matchAll(/src="(js\/patient-education-[^"]+)"/g)].map((x) => x[1]);
+  ok("正式站載入三支,順序對,在 app.js 後面", live.join() === "js/patient-education-contract.js,js/patient-education-ui.js,js/patient-education-checkout.js" && page.indexOf('src="app.js"') < page.indexOf(live[0]));
+  ok("正式站的衛教檔沒有外部 AI", live.length === 3 && live.every((f) => !/buildPosterDraftPrompt|buildIllustrationPrompt/.test(read(f))));
+  ok("結帳那支不存檔、不連網", !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|AcuTingCaseWrite/.test(read("js/patient-education-checkout.js")));
+  const data = {}; new Function("globalThis", read("data/generated/patient_education.js"))(data);
+  const src = C.readLanded();
+  ok("正式站的內容 = 核准紀錄對得上的那幾個", data.ACUTING_PATIENT_EDUCATION.modules.length === landed.length && data.ACUTING_PATIENT_EDUCATION.modules.every((m) => m.review_status === "approved" && !C.checkLanded(m, src).length));
+  ok("沒給插圖函式就沒有插圖指令", (() => { const x = UI.createModel({ contract: C, modules: approved, cases, keyNames }); x.dispatch("case", { value: "demo-back" }); x.dispatch("module", { value: "edu.low_back_pain" }); return x.view().module && !x.view().image.ok; })());
+}
 
 // 英文介面
 for (const c of cases) {

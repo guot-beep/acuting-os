@@ -1,9 +1,8 @@
 /**
- * patient-education-ui.js — 病人衛教畫面(P08 / R4)原型。規格:docs/PATIENT_EDUCATION_CONTRACT.md §7。
+ * patient-education-ui.js — 病人衛教畫面(P08 / R4)。規格:docs/PATIENT_EDUCATION_CONTRACT.md §7。
  *
- * REVIEW_ONLY:index.html 沒有載入這支。D41 只核准架構;內容核准、接進結帳之前不接真實病例。
- * 這支只管畫面。能不能給、擋不擋、哪個語言可用,全部問 scripts/patient-education-contract.js;
- * 這裡沒有第二套判定,也沒有任何存檔、連網或「核准」的能力。
+ * 結帳視窗(js/patient-education-checkout.js)與原型頁共用。這支只管畫面;能不能給、擋不擋、哪個語言可用,全部問 js/patient-education-contract.js;
+ * 插圖指令只有原型頁會傳進來(illustrate),正式站沒有。這裡沒有第二套判定,也沒有任何存檔、連網或「核准」的能力。
  *
  *   const ui = AcuTingPatientEducation.mount(root, { contract, modules, cases, keyNames, notice });
  */
@@ -45,7 +44,8 @@
   const STATE_WHY = {
     absent_not_reconfirmed_this_visit: ["上次說沒有,這次還沒問", "Answered No last time; not asked this visit"],
     release_without_confirmation: ["之前記錄為「有」。要改成沒有,請寫確認人和理由", "Recorded as Yes before. To change it, enter who confirmed it and why"],
-    same_day_conflict: ["同一天的紀錄互相矛盾", "Conflicting records on the same day"], malformed_entry: ["舊紀錄格式有問題,請重新確認", "Old record is unreadable; please confirm again"]
+    same_day_conflict: ["同一天的紀錄互相矛盾", "Conflicting records on the same day"], malformed_entry: ["舊紀錄格式有問題,請重新確認", "Old record is unreadable; please confirm again"],
+    unrecognized_key_present: ["病例裡有一筆看不懂的安全紀錄,先當成不知道", "The case has a safety record that cannot be read, so this stays unknown"]
   };
   const ANSWERS = {
     clinical: ["known_present", "known_absent", "history"], "functional.thermalSensation": ["intact", "impaired"], "functional.fallRisk": ["absent", "present"],
@@ -74,7 +74,7 @@
 
   // -------------------------------------------------------------------------
   // 狀態與推導。view() 每次從頭算,不快取:答案一改,被擋的項目當場從講義消失。
-  function createModel({ contract: C, modules = [], cases = [], keyNames = {}, notice = null, uiLang = "bi", layout = "mobile" }) {
+  function createModel({ contract: C, modules = [], cases = [], keyNames = {}, notice = null, uiLang = "bi", layout = "mobile", illustrate = null }) {
     const fresh = (caseId) => ({ caseId, moduleId: "", selected: [], overrides: {}, edits: {}, answers: {}, screen: null, primary: null, secondary: "",
       layout, foods: [], imageUrl: "", imageChecked: false, promptChecked: false });
     let s = fresh(cases[0] && cases[0].id);
@@ -148,7 +148,7 @@
       const chosen = [v.primary, v.secondary].filter(Boolean).map(byId);
       v.chosen = chosen;
       v.ready = Boolean(v.selected.length && chosen.length && chosen.every((l) => l && l.ok));
-      v.image = C.buildIllustrationPrompt({ module: m, preset: LAYOUTS[s.layout][2], foodObjects: s.foods, evaluationDate: c.visitDate, redFlags });
+      v.image = illustrate ? illustrate({ module: m, preset: LAYOUTS[s.layout][2], foodObjects: s.foods, evaluationDate: c.visitDate, redFlags }) : { ok: false, reasons: [] };
       v.topics = TOPICS.map(([id, zh, en]) => ({ id, zh, en,
         count: id === "urgent" ? m.defined_red_flags.length : v.actions.filter((x) => x.topic === id).length,
         draftOnly: id === "about" && Boolean(clean(m.patient_summary_zh)) }));

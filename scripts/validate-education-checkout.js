@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 練習站:結帳時選衛教並列印。頁面是正式的 index.html 加 prototypes/clinic-flow/edu-checkout.js;虛構病例,在記憶體裡。
+/* 結帳時選衛教並列印。頁面是正式的 index.html,用練習站開;虛構病例,在記憶體裡。
  * 用法:PLAYWRIGHT_DIR=... CHROMIUM_EXE=... node scripts/validate-education-checkout.js [截圖資料夾]
  * 需要瀏覽器,不在 validate.yml 裡;不碰雲端與真實病例。 */
 "use strict";
@@ -35,7 +35,7 @@ async function desk(browser, S, width, mode, run, name) {
   };
   try {
     await page.goto(`http://localhost:${server.address().port}/#ws/preshift`, { waitUntil: "domcontentloaded", timeout: 90000 });
-    await page.waitForFunction(() => document.documentElement.dataset.eduReady && typeof clinicalCases !== "undefined" && clinicalCases.length === 4 && document.querySelector("[data-ps-entry]"), null, { timeout: 90000 });
+    await page.waitForFunction(() => window.AcuTingPatientEducation && typeof clinicalCases !== "undefined" && clinicalCases.length === 4 && document.querySelector("[data-ps-entry]"), null, { timeout: 90000 });
     await run(t);
     ok("沒有程式錯誤", !errors.length);
     if (errors.length) console.log(name, errors);
@@ -120,11 +120,21 @@ async function manual(t) {
   ok("自己挑的不寫進病歷診斷", links === "[[],[]]");
   await page.locator("#avsSaveDraftBtn").click();
   await page.waitForTimeout(600); await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 });
-  await page.waitForFunction(() => document.documentElement.dataset.eduReady && clinicalCases.length === 4, null, { timeout: 90000 });
+  await page.waitForFunction(() => window.AcuTingPatientEducation && clinicalCases.length === 4, null, { timeout: 90000 });
   await t.open("demo-insomnia");
   ok("重新整理後要重新確認,不會靜靜地印", !(await t.draft()) && /請重新確認/.test(await page.textContent(E)));
   const doc = await t.print();
   ok("沒再選就只印診後摘要", /診後照護指示/.test(doc) && !/data-handout/.test(doc));
+}
+async function guards(t) {
+  const { page, ok } = t;
+  await page.evaluate(() => { window.ACUTING_PATIENT_EDUCATION.modules.find((m) => m.id === "edu.headache_migraine").review_due_at = "2026-01-01"; });
+  await t.open("demo-headache");
+  ok("過了複審日:不列、不能挑,而且說明", !(await page.locator(act("screenNone")).count()) && !(await page.locator('[data-edu-pick] option[value="edu.headache_migraine"]').count()) && await page.locator("[data-edu-pick] option").count() >= 3 && /過了複審日/.test(await page.textContent(E)));
+  await page.evaluate(() => { document.querySelector("#avsCheckoutDialog").close(); window.ACUTING_KNOWLEDGE.redFlagRegistry.records = []; selectedCaseId = "demo-new"; openAvsCheckout(clinicalCases.find((x) => x.id === "demo-new").soapNotes[0].id); });
+  ok("警訊清單沒載到就不開衛教", /警訊清單沒有載入/.test(await page.textContent(E)) && !(await page.locator(`${E} button, ${E} select`).count()) && !(await t.draft()));
+  const doc = await t.print();
+  ok("這時診後摘要照印", /診後照護指示/.test(doc) && !/data-handout/.test(doc));
 }
 async function english(t) {
   const { page, ok } = t;
@@ -142,7 +152,7 @@ async function english(t) {
   const browser = await chromium.launch(process.env.CHROMIUM_EXE ? { executablePath: process.env.CHROMIUM_EXE } : {});
   try {
     const only = (process.env.ONLY || "").split(",").filter(Boolean);   // 電腦忙的時候可以分批
-    const flows = [[1280, "bilingual", headache, "headache"], [390, "bilingual", back, "back-phone"], [1280, "bilingual", manual, "manual"], [390, "english", english, "english-phone"]].filter((x) => !only.length || only.includes(x[3]));
+    const flows = [[1280, "bilingual", headache, "headache"], [390, "bilingual", back, "back-phone"], [1280, "bilingual", manual, "manual"], [390, "english", english, "english-phone"], [1280, "bilingual", guards, "guards"]].filter((x) => !only.length || only.includes(x[3]));
     await Promise.all([0, 1].map(async () => { while (flows.length) { const [w, m, run, n] = flows.shift(); await desk(browser, S, w, m, run, n); } }));
   } finally { await browser.close(); }
   const bad = results.filter((r) => !r[1]);

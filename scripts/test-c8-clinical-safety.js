@@ -27,7 +27,7 @@ function loadTarget(name) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "c8-"));
   try {
     const put = (f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
-    if (name === "worktree") for (const f of [AVS_F, EDU_F, LIB_F]) put(f, read(f));
+    if (name === "worktree") for (const f of [AVS_F, EDU_F, LIB_F, "js/patient-education-contract.js"]) put(f, read(f));   // 判定 2026-12-28 搬到 js/
     else {
       const [avsSha, eduSha, patched] = TARGETS[name] || die("不認得的 target:" + name);
       put(AVS_F, show(avsSha, AVS_F)); for (const f of [EDU_F, LIB_F, EDU_T]) put(f, show(eduSha, f));
