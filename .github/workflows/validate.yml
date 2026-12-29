@@ -782,6 +782,9 @@ jobs:
       # R3 兩條渲染路徑都讀 finding。負控 4/4 已驗(含「函式改名時 gate 要出聲」)。
       - name: red flag shapes (renderer must handle both string and object)
         run: node scripts/validate-red-flag-shapes.js
+      # 同一列紅旗的中文和英文急迫程度要一樣;已知 20 列等 SOL 裁定,新的不准進來
+      - name: red flag triage tier parity (zh/en urgency must match)
+        run: node scripts/validate-triage-tier-parity.js
       # 2026-12-23:中醫病名卡 160 張裡 159 張有急症紅旗,診斷頁一條都沒印 —— renderTdis 沒接 redFlagRows。
       # 上面那支只看 redFlagRows 認不認得兩種形狀,看不到「有沒有人呼叫它」;這支跑真的渲染讀畫面。
       - name: TCM disease cards print their own red flags (real renderer, both languages, negative controls included)
