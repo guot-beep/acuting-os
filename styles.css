@@ -10219,7 +10219,8 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 #studyBody .cee-tiers strong { font-size:1.06rem; }
 #studyBody .cee-tiers strong [lang="en"] { display:block; margin:0; color:inherit; }
 .cee-tiers progress { width:100%; height:.55rem; accent-color:#16756b; }
-.cee-tiers small { font-size:.86rem; }
+#studyBody .cee-tiers small { text-align:left; font-size:.86rem; }
+#studyBody .cee-tiers b { white-space:nowrap; }
 @media (max-width:650px) {
   .cee-tiers { grid-template-columns:1fr; gap:.5rem; }
   #studyBody .cee-tiers button { padding:.7rem; gap:.25rem; }

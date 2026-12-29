@@ -33,7 +33,7 @@
     const slots = new Set(), ids = new Set();
     exams = (K.clinicalExams?.records || []).filter(r => {
       const ref=lab(r);
-      if(!ref || !r.id || r.review_status==="deprecated" || r.status==="retired" || slots.has(ref) || ids.has(r.id))return false;
+      if(!ref || !r.id || (r.tier && r.tier!=="core_exam") || r.review_status==="deprecated" || r.status==="retired" || slots.has(ref) || ids.has(r.id))return false;
       slots.add(ref); ids.add(r.id);
       return true;
     }).sort((a,b) => number(a)-number(b));
@@ -376,19 +376,19 @@
   function quiz() {
     const q = round.questions[round.index];
     const total = round.questions.length;
-    if (!q) return `<div class="study-quiz"><h3>${text("本輪答對","Correct this round")}　${round.score} / ${total}</h3>
-      <button data-go="start">${text("下一輪","Next round")}</button></div>`;
+    if (!q) return `<div class="study-quiz"><h3>${pair("本輪答對","Correct this round")}　${round.score} / ${total}</h3>
+      <button data-go="start">${pair("下一輪","Next round")}</button></div>`;
     const {row, options, answer} = q;
     return `<div class="study-quiz">
-      <p>${round.index+1} / ${total}　·　${text("哪張檢查卡記載了這項陽性發現？","Which test card lists this positive finding?")}</p>
+      <p>${round.index+1} / ${total}　·　${pair("哪張檢查卡記載了這項陽性發現？","Which test card lists this positive finding?")}</p>
       <h3>${pair(row.positive_finding_zh,row.positive_finding_en)}</h3>
       ${answer ? `<div role="status" tabindex="-1">
-        ${answer === row.id ? "" : `<p>${text("你的選擇","Your choice")} · ${name(options.find(r => r.id === answer))}</p>`}
-        <strong>${answer === row.id ? text("答對","Correct") : text("原卡答案","Card answer")} · ${name(row)}</strong>
+        ${answer === row.id ? "" : `<p>${pair("你的選擇","Your choice")} · ${name(options.find(r => r.id === answer))}</p>`}
+        <strong>${answer === row.id ? pair("答對","Correct") : pair("原卡答案","Card answer")} · ${name(row)}</strong>
         ${row.cautions_zh || row.cautions_en ? `<p class="kv-alert">${pair(row.cautions_zh,row.cautions_en)}</p>` : ""}
         <p>${pair(row.limitations_zh,row.limitations_en)}</p></div>
-        <button data-exam="${esc(row.id)}">${text("檢查原卡與來源","Card & sources")}</button>
-        <button data-go="next">${round.index+1===total ? text("看結果","Results") : text("下一題","Next")}</button>` :
+        <button data-exam="${esc(row.id)}">${pair("檢查原卡與來源","Card & sources")}</button>
+        <button data-go="next">${round.index+1===total ? pair("看結果","Results") : pair("下一題","Next")}</button>` :
         `<div class="study-options">${options.map(r =>
           `<button data-answer="${esc(r.id)}">${name(r)}</button>`).join("")}</div>`}
     </div>`;
