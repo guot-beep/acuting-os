@@ -1,0 +1,184 @@
+{
+  "spec_id": "p3_patient_education_codex_ui_data_spec_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "SOL / Ting Sprint 02 (2026-12-29) — P3: Patient Education Specialization (Codex UI & Data Requirements)",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "aligned_staging_refs": {
+    "p08_r4_branch": "antigravity/p08-patient-education-research-20261216 @ e8ea777e",
+    "p23_branch": "antigravity/p23-personalized-patient-education-20261223 @ 25de1313",
+    "contract_file": "docs/PATIENT_EDUCATION_CONTRACT.md + scripts/patient-education-contract.js"
+  },
+  "updated_at": "2026-12-29",
+  "mode": "SPEC_ONLY / CODEX_HANDOFF",
+  "production_authorization": "NOT_GRANTED",
+  "mode_b_status": "DISABLED",
+  "hard_invariants": [
+    "ZERO real patient PHI in module data, URLs, logs, or external illustration prompts.",
+    "Render ONLY modules passing scripts/patient-education-contract.js landed (verified content hash in data/ingest/approvals/ + review_status===\"approved\" + evaluationDate <= review_due_at).",
+    "NEVER auto-generate unreviewed medical advice; clinician may select only pre-approved actions[] with evidence_status===\"source_verified\".",
+    "Mode B (AI-rendered poster text) MUST remain DISABLED and hidden/locked in UI unless Ting issues separate formal authorization.",
+    "Unapproved extended languages (ko, ja, ru, zh-Hans, es, vi) MUST block delivery with explicit TRANSLATION_MISSING state and NEVER silently fall back to English."
+  ],
+  "currently_landed_approved_modules_on_5ef76f1e": [
+    {
+      "id": "edu.low_back_pain",
+      "title_en": "Low Back Pain Self-Care",
+      "title_zh": "下背痛居家照護",
+      "review_due_at": "2027-12-24",
+      "external_image": "allowed",
+      "trigger_refs": [
+        "cond.chronic_low_back_pain",
+        "cond.acute_lumbar_sprain",
+        "sym.low_back_pain"
+      ],
+      "action_ids": [
+        "edu.low_back_pain.stay_active_walk",
+        "edu.low_back_pain.superficial_heat"
+      ],
+      "required_safety_gates": [
+        "functional.fallRisk",
+        "functional.thermalSensation"
+      ]
+    },
+    {
+      "id": "edu.headache_migraine",
+      "title_en": "Headache and Migraine Self-Care",
+      "title_zh": "頭痛與偏頭痛居家照護",
+      "review_due_at": "2027-12-24",
+      "external_image": "allowed",
+      "trigger_refs": [
+        "cond.migraine",
+        "cond.tension_headache",
+        "sym.headache"
+      ],
+      "action_ids": [
+        "edu.headache_migraine.trigger_diary",
+        "edu.headache_migraine.cool_compress"
+      ],
+      "required_safety_gates": [
+        "functional.thermalSensation"
+      ]
+    },
+    {
+      "id": "edu.dysmenorrhea",
+      "title_en": "Menstrual Cramp Self-Care",
+      "title_zh": "經痛居家照護",
+      "review_due_at": "2027-12-24",
+      "external_image": "allowed",
+      "trigger_refs": [
+        "cond.primary_dysmenorrhea",
+        "cond.secondary_dysmenorrhea",
+        "sym.dysmenorrhea"
+      ],
+      "action_ids": [
+        "edu.dysmenorrhea.lower_abdomen_heat",
+        "edu.dysmenorrhea.gentle_exercise"
+      ],
+      "required_safety_gates": [
+        "functional.thermalSensation",
+        "safety.pregnancy"
+      ]
+    },
+    {
+      "id": "edu.post_exercise_soreness",
+      "title_en": "Post-Exercise Muscle Soreness Recovery",
+      "title_zh": "運動後肌肉痠痛恢復照護",
+      "review_due_at": "2027-12-25",
+      "external_image": "allowed",
+      "trigger_refs": [
+        "sym.myalgia"
+      ],
+      "action_ids": [
+        "edu.post_exercise_soreness.active_recovery",
+        "edu.post_exercise_soreness.hydration",
+        "edu.post_exercise_soreness.what_to_expect"
+      ],
+      "required_safety_gates": [
+        "functional.fallRisk"
+      ]
+    }
+  ],
+  "codex_ui_sections_9_required": [
+    {
+      "section_id": "sec_1_chief_complaint",
+      "name_zh": "病人本次主要問題",
+      "name_en": "Primary Visit Focus / Chief Complaint",
+      "data_binding": "module.title_en / module.title_zh + matched module.trigger_refs (resolved to canonical sym.*/cond.* display names only)",
+      "ui_behavior": "Header card showing selected approved module title and non-PHI focus tag (e.g., \"Low Back Pain Self-Care / 下背痛居家照護\"). Never display patient full name, DOB, MRN, or raw SOAP notes inside printable/shareable education export unless clinician uses local offline clinic header separate from external APIs."
+    },
+    {
+      "section_id": "sec_2_approved_lifestyle_advice",
+      "name_zh": "已核准生活建議",
+      "name_en": "Approved Lifestyle Recommendations",
+      "data_binding": "module.actions[] filtered by evidence_status===\"source_verified\" AND clinical-state gate pass (scripts/patient-education-contract.js evaluateActionRequires) AND redFlags.lifestyleAllowed===true",
+      "ui_behavior": "Clinician selects 1–3 pre-approved actions (no free-text AI generation). If redFlags.lifestyleAllowed !== true (active emergency or red-flag screen not completed), ENTIRE lifestyle section is closed/hidden and replaced by red-flag escalation banner."
+    },
+    {
+      "section_id": "sec_3_home_care",
+      "name_zh": "居家照護與回述確認",
+      "name_en": "Home Care Instructions & Teach-Back",
+      "data_binding": "Selected actions[].instruction_en / instruction_zh + actions[].target_site + module.teach_back_en / teach_back_zh",
+      "ui_behavior": "Numbered plain-language cards (<=3 actions) with explicit target body area and bottom \"Teach-Back Check / 回述確認\" prompt box for clinic checkout verification."
+    },
+    {
+      "section_id": "sec_4_activity_and_rest_precautions",
+      "name_zh": "活動及休息注意",
+      "name_en": "Activity, Rest & Clinical-State Precautions",
+      "data_binding": "module.contraindications[] + module.stop_conditions[] + blocked actions[] gate reasons (e.g., functional.fallRisk, functional.thermalSensation, safety.pregnancy, safety.anticoagulant)",
+      "ui_behavior": "Amber warning panel always rendered alongside home care. When any required gate is known_present or unknown (D41 Rule 3: unknown blocks conservatively), UI explicitly blocks that action and displays clinician-facing reason badge; clinician cannot silently bypass without documented confirmation where contract permits."
+    },
+    {
+      "section_id": "sec_5_when_to_return",
+      "name_zh": "需要回診的情形",
+      "name_en": "When to Seek Same-Day Care or Follow Up",
+      "data_binding": "module.defined_red_flags[] filtered by tier===\"same_day\" and tier===\"routine_follow_up\"",
+      "ui_behavior": "Two distinct tiered cards: (1) Same-Day Medical Evaluation (orange badge) and (2) Routine Follow-Up (neutral blue/slate badge). Wording is read verbatim from approved module JSON (immutable)."
+    },
+    {
+      "section_id": "sec_6_emergency_red_flags",
+      "name_zh": "緊急紅旗警訊（Emergency Red Flags）",
+      "name_en": "Emergency Red Flags (Call 911 / ER Immediately)",
+      "data_binding": "module.defined_red_flags[] filtered by tier===\"emergency\"",
+      "ui_behavior": "High-contrast crimson alert banner PINNED at top of mobile/print layout (and repeated or visually anchored). NEVER collapsible, NEVER removable by clinician toggle, NEVER truncated in print/9:16 export. 911/988 digits rendered prominently."
+    },
+    {
+      "section_id": "sec_7_visual_illustration_prompts",
+      "name_zh": "圖像化衛教指令（Mode A 無字白名單）",
+      "name_en": "Visual Illustration Prompt Builder (Mode A Allowlist Only)",
+      "data_binding": "scripts/patient-education-contract.js buildIllustrationPrompt({ module, preset, foodObjects, evaluationDate, redFlags })",
+      "ui_behavior": "Enabled ONLY when module.external_image===\"allowed\", module.review_status===\"approved\", evaluationDate<=review_due_at, and redFlags.lifestyleAllowed===true. Shows copyable Mode A no-text prompt (uniform low-K decorative props only; zero PHI inputs; rejects UNEXPECTED_INPUT). Mode B poster-text button is NOT rendered (hard-disabled: mode_b_enabled===false). For external_image===\"never\" modules (e.g., edu.stress_anxiety, edu.heavy_menstrual_bleeding), hide illustration builder and display policy lock badge."
+    },
+    {
+      "section_id": "sec_8_en_zh_bilingual_rendering",
+      "name_zh": "英文／中文／雙語版面切換",
+      "name_en": "English / Traditional Chinese / Bilingual Rendering",
+      "data_binding": "Base locales \"en\" and \"zh-Hant\" rendered strictly inside AcuTing OS DOM/CSS over Mode A no-text illustration (no AI-drawn text)",
+      "ui_behavior": "Three layout presets (mobile_9x16, a4_print, pocket_card_4x6) x three language modes (EN, ZH-Hant, Bilingual side-by-side/stacked). Bilingual mode pairs every action, stop condition, and red flag row-for-row so EN and ZH stay visually synchronized."
+    },
+    {
+      "section_id": "sec_9_ko_ja_ru_extension_spec",
+      "name_zh": "韓文／日文／俄文擴充規格（未核准僅列審核需求）",
+      "name_en": "Korean (ko), Japanese (ja), Russian (ru) Localization Extension Spec",
+      "data_binding": "module.translations[locale] schema: { status, source_hash, reviewed_by, reviewed_at, title, actions, defined_red_flags, contraindications, stop_conditions, teach_back }",
+      "current_status": {
+        "ko": "UNAPPROVED_EMPTY (TRANSLATION_MISSING)",
+        "ja": "UNAPPROVED_EMPTY (TRANSLATION_MISSING)",
+        "ru": "UNAPPROVED_EMPTY (TRANSLATION_MISSING)"
+      },
+      "ui_behavior": "Language selector shows ko / ja / ru as DISABLED (\"Translation Pending Clinical Review / 待臨床翻譯審核\") whenever localeDeliverable(module, locale).ok === false. Strictly blocks print/export and forbids silent fallback to English.",
+      "mandatory_clinical_review_requirements_before_enabling": [
+        "1. Qualified bilingual medical translator translates exact approved en/zh-Hant base module (zero added or omitted clinical instructions).",
+        "2. Compute deterministic source_hash over base en+zh-Hant fields; any 1-character base edit automatically invalidates the translation until re-reviewed.",
+        "3. Independent clinical/safety back-translation verification of Emergency Red Flags (local emergency number note if applicable, never dropping 911 in US clinic context), contraindications, and stop conditions.",
+        "4. Set status=\"clinically_reviewed\", reviewed_by, reviewed_at and record formal SOL + Clinical Safety + Ting approval in data/ingest/approvals/.",
+        "5. CSS/typography validation for Hangul (ko), Kana/Kanji (ja), and Cyrillic (ru) line wrapping in mobile_9x16 and a4_print layouts without clipping emergency banners."
+      ]
+    }
+  ],
+  "codex_implementation_boundaries": {
+    "owner": "Codex (UI) + Claude (contract/data integration)",
+    "no_canonical_changes_by_antigravity": true,
+    "synthetic_qa_fixtures_only": "Test all 9 UI sections with synthetic fixtures (anticoagulant, unknown pregnancy, impaired thermal sensation, fall risk, active emergency red flag, unapproved ko/ja/ru locale); zero real patient cases."
+  }
+}

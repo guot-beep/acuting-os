@@ -1,0 +1,1721 @@
+{
+  "artifact_id": "p2_5topics_connectivity_remediation_candidates_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "SOL / Ting Sprint 02 (2026-12-29) — P2: Five Clinical Knowledge Chains Concrete Remediation Candidates (10 Nodes x 5 Topics)",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "updated_at": "2026-12-29",
+  "mode": "REVIEW_ONLY / REMEDIATION_CANDIDATES",
+  "production_authorization": "NOT_GRANTED",
+  "governance_invariants": {
+    "forced_inappropriate_links_added": 0,
+    "duplicate_cards_created": 0,
+    "patient_prescriptions_generated": 0,
+    "five_evidence_classes_used": [
+      "已有實證的關聯",
+      "教科書關聯",
+      "傳統中醫理論",
+      "個人臨床經驗",
+      "未證實候選"
+    ]
+  },
+  "summary": {
+    "topics_covered": 5,
+    "structured_nodes_total": 50,
+    "concrete_sign_symptom_link_candidates_total": 13,
+    "already_staged_in_p22_links_checked": 6,
+    "net_new_sign_symptom_link_candidates_for_review": 7,
+    "inappropriate_links_flagged_for_cleanup": [
+      "cond.frozen_shoulder.herb_formulas legacy CloudTCM non-orthopedic formulas (麻黃湯, 瓜蔞薤白半夏湯, 理中湯)",
+      "cond.tension_headache linked to sym.shoulder_pain (secondary co-symptom only; do not treat as primary shoulder condition)",
+      "Verified already-cleaned knee exam errors (Lachman->meniscus/OA & Thessaly->OA remain removed)"
+    ]
+  },
+  "topics": [
+    {
+      "topic_key": "shoulder_pain",
+      "name_en": "Shoulder Pain",
+      "name_zh": "肩痛",
+      "ten_node_chain": [
+        {
+          "node_order": 1,
+          "node": "Chief Complaint",
+          "existing_canonical_ids": [
+            "sym.shoulder_pain"
+          ],
+          "existing_links": [
+            "sym.shoulder_pain (肩痛 / Shoulder pain)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Canonical symptom entry in data/symptoms/symptoms.json."
+          },
+          "suggested_action": "Retain immutable canonical sym.* anchor; use as single entry point for all 9 downstream hops."
+        },
+        {
+          "node_order": 2,
+          "node": "Red Flags",
+          "existing_canonical_ids": [
+            "rf.frozen_shoulder.legacy01",
+            "rf.frozen_shoulder.legacy02",
+            "rf.frozen_shoulder.legacy03",
+            "rf.rotator_cuff.legacy01",
+            "rf.rotator_cuff.legacy02",
+            "rf.rotator_cuff.legacy03",
+            "rf.tension_headache.legacy01",
+            "rf.tension_headache.legacy02",
+            "rf.tension_headache.legacy03"
+          ],
+          "existing_links": [
+            "Symptom red_flags present=true",
+            "9 linked redFlagRegistry entries"
+          ],
+          "missing_links": [
+            "rf.frozen_shoulder.legacy02 (provenance_status='not_found')"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "1 legacy rf.* entries remain not_found (already covered by Claude S4/S5 sol_redflags_20261229 @ 7563771d awaiting Ting; do not duplicate)."
+          },
+          "suggested_action": "Await Ting approval of Claude S4/S5 sol_redflags_20261229 (7563771d) — do NOT submit competing rf.* patch."
+        },
+        {
+          "node_order": 3,
+          "node": "Differential Diagnosis",
+          "existing_canonical_ids": [
+            "cond.frozen_shoulder",
+            "cond.rotator_cuff",
+            "cond.tension_headache",
+            "cond.shoulder_labral_tear"
+          ],
+          "existing_links": [
+            "Symptom differentiation present=true",
+            "4 Western conditions linked"
+          ],
+          "missing_links": [
+            "cond.subacromial_impingement missing sym.shoulder_pain link",
+            "cond.shoulder_instability missing sym.shoulder_pain link"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "cond.tension_headache",
+              "note": "Currently linked to sym.shoulder_pain via co-occurring pericranial/shoulder-girdle tension; clinically secondary rather than primary shoulder pathology — keep as secondary differential only, do not promote to primary shoulder condition."
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Clinical practice guidelines & textbook differential trees (NICE/ACOG/ICHD-3/JOSPT/Bates)."
+          },
+          "suggested_action": "Apply the non-duplicated sign_symptom_ids link candidates listed in Node 5 so clinicians see full primary differentials from Chief Complaint."
+        },
+        {
+          "node_order": 4,
+          "node": "Physical Examination",
+          "existing_canonical_ids": [
+            "exam.apley_scratch",
+            "exam.painful_arc",
+            "exam.drop_arm",
+            "exam.obrien_test",
+            "exam.speed_test",
+            "exam.yergason_test"
+          ],
+          "existing_links": [
+            "exam.apley_scratch -> [cond.frozen_shoulder, cond.rotator_cuff]",
+            "exam.painful_arc -> [cond.rotator_cuff]",
+            "exam.drop_arm -> [cond.rotator_cuff]",
+            "exam.obrien_test -> [cond.shoulder_labral_tear]",
+            "exam.speed_test -> [cond.shoulder_labral_tear, cond.rotator_cuff]",
+            "exam.yergason_test -> [cond.shoulder_labral_tear]"
+          ],
+          "missing_links": [
+            "D42 Clinical Extension (Claude S6 7563771d) stages 3 shoulder tests: exam.neer_impingement, exam.hawkins_kennedy, exam.empty_can_jobe (pending P1 audit fixes & Ting)."
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Core 50 (SWCS 2) + staged D42 Clinical Extension (Claude S6 7563771d, pending P1 audit fixes)."
+          },
+          "suggested_action": "Fix P1 audit defects on Claude S6 Neer/Hawkins-Kennedy/Jobe before landing D42 extension."
+        },
+        {
+          "node_order": 5,
+          "node": "Relevant Biomedical Conditions",
+          "existing_canonical_ids": [
+            "cond.frozen_shoulder",
+            "cond.rotator_cuff",
+            "cond.tension_headache",
+            "cond.shoulder_labral_tear"
+          ],
+          "existing_links": [
+            "cond.frozen_shoulder (Frozen Shoulder (Adhesive Capsulitis))",
+            "cond.rotator_cuff (Rotator Cuff Tendinopathy)",
+            "cond.tension_headache (Tension-Type Headache)",
+            "cond.shoulder_labral_tear (Shoulder Labral Tear)"
+          ],
+          "missing_links": [
+            "cond.subacromial_impingement (教科書關聯)",
+            "cond.shoulder_instability (教科書關聯)"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "cond.tension_headache",
+              "note": "Currently linked to sym.shoulder_pain via co-occurring pericranial/shoulder-girdle tension; clinically secondary rather than primary shoulder pathology — keep as secondary differential only, do not promote to primary shoulder condition."
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Every candidate target already exists as a canonical cond.* record on 5ef76f1e; zero new duplicate cards proposed."
+          },
+          "suggested_action": "Review 2 exact sign_symptom_ids link candidate(s) (see remediation_candidates[] below)."
+        },
+        {
+          "node_order": 6,
+          "node": "TCM Pattern Differentiation",
+          "existing_canonical_ids": [
+            "pattern.wind_damp_bi",
+            "pattern.qi_blood_deficiency",
+            "pattern.blood_stasis",
+            "pattern.qi_stagnation_blood_stasis",
+            "pattern.kidney_yang_deficiency",
+            "pattern.damp_heat",
+            "pattern.liver_kidney_yin_deficiency",
+            "pattern.wind_damp_exterior",
+            "pattern.liver_qi_stagnation",
+            "pattern.liver_yang_rising",
+            "pattern.spleen_qi_deficiency",
+            "pattern.blood_deficiency",
+            "pattern.kidney_qi_deficiency",
+            "pattern.qi_deficiency",
+            "pattern.phlegm_damp",
+            "pattern.wind_heat",
+            "pattern.wind_cold"
+          ],
+          "existing_links": [
+            "pattern.wind_damp_bi (風寒濕痺)",
+            "pattern.qi_blood_deficiency (氣血兩虛)",
+            "pattern.blood_stasis (瘀血內阻)",
+            "pattern.qi_stagnation_blood_stasis (氣滯血瘀)",
+            "pattern.kidney_yang_deficiency (腎陽虛)",
+            "pattern.damp_heat (濕熱)",
+            "pattern.liver_kidney_yin_deficiency (肝腎陰虛)",
+            "pattern.wind_damp_exterior (風濕襲表證)",
+            "pattern.liver_qi_stagnation (肝氣鬱結)",
+            "pattern.liver_yang_rising (肝陽上亢)",
+            "pattern.spleen_qi_deficiency (脾氣虛)",
+            "pattern.blood_deficiency (血虛)",
+            "pattern.kidney_qi_deficiency (腎氣虛)",
+            "pattern.qi_deficiency (氣虛)",
+            "pattern.phlegm_damp (痰濕內蘊)",
+            "pattern.wind_heat (風熱)",
+            "pattern.wind_cold (風寒)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Canonical related_patterns IDs in pattern_library.json (note: legacy pre-ID inline cond.tcm_patterns objects remain as D25 migration debt)."
+          },
+          "suggested_action": "Use related_patterns canonical IDs exclusively for new views; retire pre-ID inline cond.tcm_patterns objects progressively per D25."
+        },
+        {
+          "node_order": 7,
+          "node": "Existing Acupoints and Formula References",
+          "existing_canonical_ids": [
+            "KI3",
+            "LI16",
+            "SI9",
+            "TE13",
+            "TE14",
+            "HT1",
+            "LI15",
+            "LU2",
+            "SP6",
+            "SP9",
+            "LR3",
+            "SP10",
+            "KI10",
+            "LI10",
+            "TE5",
+            "formula.si_wu_tang",
+            "formula.ma_huang_tang",
+            "formula.gua_lou_xie_bai_ban_xia_tang",
+            "formula.gui_zhi_shao_yao_zhi_mu_tang",
+            "formula.xiao_chai_hu_tang",
+            "formula.shao_yao_gan_cao_tang",
+            "formula.tao_he_cheng_qi_tang",
+            "formula.gui_zhi_fu_ling_wan",
+            "formula.xiao_yao_san",
+            "formula.dang_gui_si_ni_tang",
+            "formula.ge_gen_tang",
+            "formula.suan_zao_ren_tang",
+            "formula.gui_pi_tang",
+            "formula.xiao_xian_xiong_tang",
+            "formula.zhi_shi_xie_bai_gui_zhi_tang"
+          ],
+          "existing_links": [
+            "58 resolved canonical points",
+            "48 resolved canonical formulas (from pattern.typical_formulas & cond.herb_formulas)"
+          ],
+          "missing_links": [
+            "40 raw Chinese formula strings in cond.herb_formulas not yet mapped to formula.* IDs (D25 pre-ID debt)"
+          ],
+          "inappropriate_links": [
+            {
+              "condition_id": "cond.frozen_shoulder",
+              "formula_str": "理中湯",
+              "reason": "Legacy CloudTCM scraped formula unrelated to primary orthopedic frozen shoulder presentation (e.g., Ma Huang Tang / Gua Lou Xie Bai Ban Xia Tang / Li Zhong Tang)."
+            },
+            {
+              "condition_id": "cond.frozen_shoulder",
+              "formula_str": "麻黃湯",
+              "reason": "Legacy CloudTCM scraped formula unrelated to primary orthopedic frozen shoulder presentation (e.g., Ma Huang Tang / Gua Lou Xie Bai Ban Xia Tang / Li Zhong Tang)."
+            },
+            {
+              "condition_id": "cond.frozen_shoulder",
+              "formula_str": "瓜蔞薤白半夏湯",
+              "reason": "Legacy CloudTCM scraped formula unrelated to primary orthopedic frozen shoulder presentation (e.g., Ma Huang Tang / Gua Lou Xie Bai Ban Xia Tang / Li Zhong Tang)."
+            }
+          ],
+          "evidence": {
+            "class": "個人臨床經驗",
+            "detail": "Pattern typical_points/formulas reflect traditional TCM theory, but legacy CloudTCM-scraped cond.herb_formulas contains non-orthopedic/mismatched formulas (e.g. Ma Huang Tang on frozen shoulder) that require SOL cleanup."
+          },
+          "suggested_action": "Escalate legacy CloudTCM cond.herb_formulas cleanup (remove clinically unrelated formulas from cond.frozen_shoulder) and migrate valid formula names to canonical formula.* IDs."
+        },
+        {
+          "node_order": 8,
+          "node": "Medication and Herb Safety",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "Anticoagulants/antiplatelets (deep shoulder/scapular needling bruising)",
+            "NSAIDs/steroid injection timing",
+            "Upper thoracic/supraclavicular pneumothorax zone points (GB21, LI16, SI14, SI15)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Grounded in live safety engine (5ef76f1e: MAOI/serotonin/thyroid/anticoagulant checks), Claude S1/S3 needling safety patches, and P0 bilingual safety candidates."
+          },
+          "suggested_action": "Keep drug-herb-supplement interaction engine and acupoint anatomical depth/pregnancy locks wired into every clinical topic card."
+        },
+        {
+          "node_order": 9,
+          "node": "Approved Patient Education",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "NONE landed approved on main"
+          ],
+          "missing_links": [
+            "Staged P08 drafts awaiting SOL+Clinical Safety+Ting: edu.neck_shoulder_pain, edu.frozen_shoulder, edu.rotator_cuff"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "Strict separation between landed approved edu.* modules and unapproved P08/R4 drafts; Mode B = DISABLED."
+          },
+          "suggested_action": "Complete SOL + Clinical Safety + Ting review of staged P08 modules before wiring."
+        },
+        {
+          "node_order": 10,
+          "node": "Related Learning Topics",
+          "existing_canonical_ids": [
+            "cee.physical_exam (6 shoulder Core exams)",
+            "cee.location_needling (GB21/SI14/SI15/LI16 pneumothorax safety)",
+            "NCBAHM BIO I.B (Orthopedic shoulder exam)",
+            "NCBAHM ACPL III.B (Shoulder meridian & extra point ex.ue18 Jianqian)"
+          ],
+          "existing_links": [
+            "cee.physical_exam (6 shoulder Core exams)",
+            "cee.location_needling (GB21/SI14/SI15/LI16 pneumothorax safety)",
+            "NCBAHM BIO I.B (Orthopedic shoulder exam)",
+            "NCBAHM ACPL III.B (Shoulder meridian & extra point ex.ue18 Jianqian)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Bound to school_exam_scope.json (SWCS/CEE) & board_tags.json (NCBAHM) via canonical IDs — zero duplicate learning copies."
+          },
+          "suggested_action": "Render Study Hub / CEE / Board Exam views strictly by querying canonical IDs and tags (single source of truth)."
+        }
+      ],
+      "concrete_remediation_candidates": [
+        {
+          "candidate_id": "p2_link.shoulder_pain.cond.subacromial_impingement",
+          "op": "append_unique",
+          "record_id": "cond.subacromial_impingement",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.shoulder_pain",
+          "current_value": [],
+          "evidence_class": "教科書關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Subacromial impingement syndrome is a primary biomedical cause of shoulder pain (Bates / Magee / StatPearls); already exists canonically with 0 link to sym.shoulder_pain.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        },
+        {
+          "candidate_id": "p2_link.shoulder_pain.cond.shoulder_instability",
+          "op": "append_unique",
+          "record_id": "cond.shoulder_instability",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.shoulder_pain",
+          "current_value": [],
+          "evidence_class": "教科書關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Glenohumeral instability directly presents with shoulder pain/apprehension; already exists canonically with 0 link to sym.shoulder_pain.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        }
+      ]
+    },
+    {
+      "topic_key": "low_back_pain",
+      "name_en": "Low Back Pain",
+      "name_zh": "腰痛／下背痛",
+      "ten_node_chain": [
+        {
+          "node_order": 1,
+          "node": "Chief Complaint",
+          "existing_canonical_ids": [
+            "sym.low_back_pain"
+          ],
+          "existing_links": [
+            "sym.low_back_pain (下背痛 / Low back pain)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Canonical symptom entry in data/symptoms/symptoms.json."
+          },
+          "suggested_action": "Retain immutable canonical sym.* anchor; use as single entry point for all 9 downstream hops."
+        },
+        {
+          "node_order": 2,
+          "node": "Red Flags",
+          "existing_canonical_ids": [
+            "rf.chronic_low_back_pain.legacy01",
+            "rf.chronic_low_back_pain.legacy02",
+            "rf.chronic_low_back_pain.legacy03",
+            "rf.chronic_low_back_pain.legacy04",
+            "rf.acute_lumbar_sprain.legacy01",
+            "rf.acute_lumbar_sprain.legacy02",
+            "rf.acute_lumbar_sprain.legacy03",
+            "rf.lumbar_disc_herniation.legacy01",
+            "rf.lumbar_disc_herniation.legacy02",
+            "rf.lumbar_disc_herniation.legacy03"
+          ],
+          "existing_links": [
+            "Symptom red_flags present=true",
+            "10 linked redFlagRegistry entries"
+          ],
+          "missing_links": [
+            "rf.acute_lumbar_sprain.legacy03 (provenance_status='not_found')"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "1 legacy rf.* entries remain not_found (already covered by Claude S4/S5 sol_redflags_20261229 @ 7563771d awaiting Ting; do not duplicate)."
+          },
+          "suggested_action": "Await Ting approval of Claude S4/S5 sol_redflags_20261229 (7563771d) — do NOT submit competing rf.* patch."
+        },
+        {
+          "node_order": 3,
+          "node": "Differential Diagnosis",
+          "existing_canonical_ids": [
+            "cond.chronic_low_back_pain",
+            "cond.acute_lumbar_sprain",
+            "cond.lumbar_disc_herniation",
+            "cond.osteoporosis",
+            "cond.nephrolithiasis",
+            "cond.pyelonephritis",
+            "cond.cauda_equina_syndrome",
+            "cond.lumbar_spinal_stenosis"
+          ],
+          "existing_links": [
+            "Symptom differentiation present=true",
+            "8 Western conditions linked"
+          ],
+          "missing_links": [
+            "cond.sciatica missing sym.low_back_pain link",
+            "cond.piriformis_syndrome missing sym.low_back_pain link",
+            "cond.spondylolisthesis missing sym.low_back_pain link"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Clinical practice guidelines & textbook differential trees (NICE/ACOG/ICHD-3/JOSPT/Bates)."
+          },
+          "suggested_action": "Apply the non-duplicated sign_symptom_ids link candidates listed in Node 5 so clinicians see full primary differentials from Chief Complaint."
+        },
+        {
+          "node_order": 4,
+          "node": "Physical Examination",
+          "existing_canonical_ids": [
+            "exam.straight_leg_raise",
+            "exam.deep_tendon_reflexes",
+            "exam.gait_assessment",
+            "exam.slump_test",
+            "exam.minors_sign",
+            "exam.yeoman_test"
+          ],
+          "existing_links": [
+            "exam.straight_leg_raise -> [cond.lumbar_disc_herniation, cond.radiculopathy, cond.sciatica]",
+            "exam.deep_tendon_reflexes -> [cond.lumbar_disc_herniation, cond.cervical_spondylosis, cond.guillain_barre_syndrome, cond.peripheral_neuropathy, cond.multiple_sclerosis, cond.cauda_equina_syndrome]",
+            "exam.gait_assessment -> [cond.parkinsons, cond.peripheral_neuropathy, cond.lumbar_spinal_stenosis, cond.hip_osteoarthritis, cond.acute_ischemic_stroke]",
+            "exam.slump_test -> [cond.lumbar_disc_herniation, cond.sciatica]",
+            "exam.minors_sign -> [cond.sciatica, cond.lumbar_disc_herniation]",
+            "exam.yeoman_test -> [cond.chronic_low_back_pain]"
+          ],
+          "missing_links": [
+            "Core 50 already includes 6 lumbar/nerve-root exams (SLR, Crossed SLR, Kemp, Braggard, Yeoman, Milgram); no D42 extension needed."
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Core 50 (SWCS 2) + staged D42 Clinical Extension (Claude S6 7563771d, pending P1 audit fixes)."
+          },
+          "suggested_action": "Retain existing Core-50 links without forced additions."
+        },
+        {
+          "node_order": 5,
+          "node": "Relevant Biomedical Conditions",
+          "existing_canonical_ids": [
+            "cond.chronic_low_back_pain",
+            "cond.acute_lumbar_sprain",
+            "cond.lumbar_disc_herniation",
+            "cond.osteoporosis",
+            "cond.nephrolithiasis",
+            "cond.pyelonephritis",
+            "cond.cauda_equina_syndrome",
+            "cond.lumbar_spinal_stenosis"
+          ],
+          "existing_links": [
+            "cond.chronic_low_back_pain (Chronic Low Back Pain)",
+            "cond.acute_lumbar_sprain (Acute Lumbar Sprain)",
+            "cond.lumbar_disc_herniation (Lumbar Disc Herniation)",
+            "cond.osteoporosis (Osteoporosis)",
+            "cond.nephrolithiasis (Kidney Stones (Nephrolithiasis))",
+            "cond.pyelonephritis (Pyelonephritis (Kidney Infection))",
+            "cond.cauda_equina_syndrome (Cauda Equina Syndrome (CES))",
+            "cond.lumbar_spinal_stenosis (Lumbar Spinal Stenosis)"
+          ],
+          "missing_links": [
+            "cond.sciatica (已有實證的關聯)",
+            "cond.piriformis_syndrome (教科書關聯)",
+            "cond.spondylolisthesis (教科書關聯)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Every candidate target already exists as a canonical cond.* record on 5ef76f1e; zero new duplicate cards proposed."
+          },
+          "suggested_action": "Review 3 exact sign_symptom_ids link candidate(s) (see remediation_candidates[] below)."
+        },
+        {
+          "node_order": 6,
+          "node": "TCM Pattern Differentiation",
+          "existing_canonical_ids": [
+            "pattern.kidney_yang_deficiency",
+            "pattern.kidney_yin_deficiency",
+            "pattern.wind_damp_bi",
+            "pattern.blood_stasis",
+            "pattern.qi_stagnation_blood_stasis",
+            "pattern.damp_heat_lower_burner",
+            "pattern.kidney_qi_deficiency",
+            "pattern.wind_cold",
+            "pattern.wind_damp_exterior",
+            "pattern.spleen_stomach_yang_deficiency",
+            "pattern.water_fluid_retention",
+            "pattern.liver_kidney_yin_deficiency",
+            "pattern.phlegm_stasis_binding",
+            "pattern.kidney_essence_deficiency",
+            "pattern.spleen_qi_deficiency",
+            "pattern.kidney_deficiency"
+          ],
+          "existing_links": [
+            "pattern.kidney_yang_deficiency (腎陽虛)",
+            "pattern.kidney_yin_deficiency (腎陰虛)",
+            "pattern.wind_damp_bi (風寒濕痺)",
+            "pattern.blood_stasis (瘀血內阻)",
+            "pattern.qi_stagnation_blood_stasis (氣滯血瘀)",
+            "pattern.damp_heat_lower_burner (下焦濕熱)",
+            "pattern.kidney_qi_deficiency (腎氣虛)",
+            "pattern.wind_cold (風寒)",
+            "pattern.wind_damp_exterior (風濕襲表證)",
+            "pattern.spleen_stomach_yang_deficiency (脾胃陽虛)",
+            "pattern.water_fluid_retention (水飲內停)",
+            "pattern.liver_kidney_yin_deficiency (肝腎陰虛)",
+            "pattern.phlegm_stasis_binding (痰瘀互結)",
+            "pattern.kidney_essence_deficiency (腎精不足)",
+            "pattern.spleen_qi_deficiency (脾氣虛)",
+            "pattern.kidney_deficiency (腎虛)"
+          ],
+          "missing_links": [
+            "cond.nephrolithiasis has empty related_patterns",
+            "cond.pyelonephritis has empty related_patterns",
+            "cond.cauda_equina_syndrome has empty related_patterns"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Canonical related_patterns IDs in pattern_library.json (note: legacy pre-ID inline cond.tcm_patterns objects remain as D25 migration debt)."
+          },
+          "suggested_action": "Use related_patterns canonical IDs exclusively for new views; retire pre-ID inline cond.tcm_patterns objects progressively per D25."
+        },
+        {
+          "node_order": 7,
+          "node": "Existing Acupoints and Formula References",
+          "existing_canonical_ids": [
+            "GV26",
+            "SI3",
+            "BL40",
+            "TE5",
+            "EX-UE7",
+            "TE8",
+            "ST25",
+            "ST31",
+            "LU5",
+            "LR3",
+            "KI2",
+            "KI4",
+            "BL20",
+            "LR4",
+            "TE3",
+            "formula.ma_huang_tang",
+            "formula.wu_mei_wan",
+            "formula.da_chai_hu_tang",
+            "formula.ma_xing_shi_gan_tang",
+            "formula.ge_gen_tang",
+            "formula.da_qing_long_tang",
+            "formula.xiao_qing_long_tang",
+            "formula.da_cheng_qi_tang",
+            "formula.xiao_chai_hu_tang",
+            "formula.wu_ling_san",
+            "formula.si_ni_san",
+            "formula.gui_zhi_shao_yao_zhi_mu_tang",
+            "formula.zhen_wu_tang",
+            "formula.dang_gui_si_ni_tang",
+            "formula.er_miao_san"
+          ],
+          "existing_links": [
+            "31 resolved canonical points",
+            "28 resolved canonical formulas (from pattern.typical_formulas & cond.herb_formulas)"
+          ],
+          "missing_links": [
+            "22 raw Chinese formula strings in cond.herb_formulas not yet mapped to formula.* IDs (D25 pre-ID debt)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Traditional TCM point/formula associations; does NOT constitute individualized patient prescriptions."
+          },
+          "suggested_action": "Migrate cond.herb_formulas strings to canonical formula.* IDs per D25; never auto-generate patient prescriptions."
+        },
+        {
+          "node_order": 8,
+          "node": "Medication and Herb Safety",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "Anticoagulants (deep lumbar/paraspinal/gluteal needling)",
+            "Lumbar kidney-zone depth locks (BL22, BL23, BL52, BL51)",
+            "NSAIDs/opioids/gabapentinoids interaction screening in older LBP patients"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Grounded in live safety engine (5ef76f1e: MAOI/serotonin/thyroid/anticoagulant checks), Claude S1/S3 needling safety patches, and P0 bilingual safety candidates."
+          },
+          "suggested_action": "Keep drug-herb-supplement interaction engine and acupoint anatomical depth/pregnancy locks wired into every clinical topic card."
+        },
+        {
+          "node_order": 9,
+          "node": "Approved Patient Education",
+          "existing_canonical_ids": [
+            "edu.low_back_pain"
+          ],
+          "existing_links": [
+            "edu.low_back_pain (review_status='approved' on main)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Strict separation between landed approved edu.* modules and unapproved P08/R4 drafts; Mode B = DISABLED."
+          },
+          "suggested_action": "Wire approved module directly to Codex Patient Education UI (see P3 spec)."
+        },
+        {
+          "node_order": 10,
+          "node": "Related Learning Topics",
+          "existing_canonical_ids": [
+            "cee.physical_exam (4 lumbar + 2 sciatic/SI Core exams)",
+            "cee.location_needling (BL22/23/51/52 kidney depth limits)",
+            "NCBAHM BIO (Cauda equina red flags & LBP differential)",
+            "SWCS 2 LBP Lab"
+          ],
+          "existing_links": [
+            "cee.physical_exam (4 lumbar + 2 sciatic/SI Core exams)",
+            "cee.location_needling (BL22/23/51/52 kidney depth limits)",
+            "NCBAHM BIO (Cauda equina red flags & LBP differential)",
+            "SWCS 2 LBP Lab"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Bound to school_exam_scope.json (SWCS/CEE) & board_tags.json (NCBAHM) via canonical IDs — zero duplicate learning copies."
+          },
+          "suggested_action": "Render Study Hub / CEE / Board Exam views strictly by querying canonical IDs and tags (single source of truth)."
+        }
+      ],
+      "concrete_remediation_candidates": [
+        {
+          "candidate_id": "p2_link.low_back_pain.cond.sciatica",
+          "op": "append_unique",
+          "record_id": "cond.sciatica",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.low_back_pain",
+          "current_value": [
+            "sym.numbness",
+            "sym.weakness"
+          ],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Sciatica / lumbosacral radiculopathy is a core biomedical differential of low back pain (NICE NG59 / ACP LBP CPG); already in p22_links_checked or needs sym.low_back_pain link.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        },
+        {
+          "candidate_id": "p2_link.low_back_pain.cond.piriformis_syndrome",
+          "op": "append_unique",
+          "record_id": "cond.piriformis_syndrome",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.low_back_pain",
+          "current_value": [
+            "sym.numbness"
+          ],
+          "evidence_class": "教科書關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "Deep gluteal / piriformis syndrome is a recognized non-discogenic differential of low back/buttock pain; canonical card lacks sym.low_back_pain.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        },
+        {
+          "candidate_id": "p2_link.low_back_pain.cond.spondylolisthesis",
+          "op": "append_unique",
+          "record_id": "cond.spondylolisthesis",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.low_back_pain",
+          "current_value": [],
+          "evidence_class": "教科書關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Lumbar spondylolisthesis directly presents with mechanical low back pain; canonical card lacks sym.low_back_pain.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        }
+      ]
+    },
+    {
+      "topic_key": "headache",
+      "name_en": "Headache",
+      "name_zh": "頭痛",
+      "ten_node_chain": [
+        {
+          "node_order": 1,
+          "node": "Chief Complaint",
+          "existing_canonical_ids": [
+            "sym.headache"
+          ],
+          "existing_links": [
+            "sym.headache (頭痛 / Headache)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Canonical symptom entry in data/symptoms/symptoms.json."
+          },
+          "suggested_action": "Retain immutable canonical sym.* anchor; use as single entry point for all 9 downstream hops."
+        },
+        {
+          "node_order": 2,
+          "node": "Red Flags",
+          "existing_canonical_ids": [
+            "rf.tension_headache.legacy01",
+            "rf.tension_headache.legacy02",
+            "rf.tension_headache.legacy03",
+            "rf.migraine.legacy01",
+            "rf.migraine.legacy02",
+            "rf.migraine.legacy03",
+            "rf.migraine.legacy04",
+            "rf.cluster_headache.legacy01",
+            "rf.cluster_headache.legacy02",
+            "rf.cluster_headache.legacy03"
+          ],
+          "existing_links": [
+            "Symptom red_flags present=true",
+            "10 linked redFlagRegistry entries"
+          ],
+          "missing_links": [
+            "rf.migraine.legacy04 (provenance_status='not_found')",
+            "rf.cluster_headache.legacy01 (provenance_status='not_found')"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "2 legacy rf.* entries remain not_found (already covered by Claude S4/S5 sol_redflags_20261229 @ 7563771d awaiting Ting; do not duplicate)."
+          },
+          "suggested_action": "Await Ting approval of Claude S4/S5 sol_redflags_20261229 (7563771d) — do NOT submit competing rf.* patch."
+        },
+        {
+          "node_order": 3,
+          "node": "Differential Diagnosis",
+          "existing_canonical_ids": [
+            "cond.tension_headache",
+            "cond.migraine",
+            "cond.cluster_headache",
+            "cond.influenza",
+            "cond.sleep_apnea",
+            "cond.eye_strain",
+            "cond.anemia",
+            "cond.giant_cell_arteritis",
+            "cond.polycythemia_vera",
+            "cond.preeclampsia",
+            "cond.acute_angle_closure_glaucoma",
+            "cond.acute_bacterial_sinusitis",
+            "cond.cervicogenic_headache",
+            "cond.meningitis"
+          ],
+          "existing_links": [
+            "Symptom differentiation present=true",
+            "14 Western conditions linked"
+          ],
+          "missing_links": [
+            "cond.migraine_vestibular missing sym.headache link",
+            "cond.medication_overuse_headache missing sym.headache link",
+            "cond.menstrual_migraine missing sym.headache link",
+            "cond.trigeminal_neuralgia missing sym.headache link"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "cond.preeclampsia",
+              "note": "Valid critical secondary headache red-flag link (obstetric emergency) — RETAIN, never remove!"
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Clinical practice guidelines & textbook differential trees (NICE/ACOG/ICHD-3/JOSPT/Bates)."
+          },
+          "suggested_action": "Apply the non-duplicated sign_symptom_ids link candidates listed in Node 5 so clinicians see full primary differentials from Chief Complaint."
+        },
+        {
+          "node_order": 4,
+          "node": "Physical Examination",
+          "existing_canonical_ids": [],
+          "existing_links": [],
+          "missing_links": [
+            "Core 50 exam.kernig_sign & exam.brudzinski_sign (meningitis red-flag screen) are staged in p22_links_checked.patch.json; cranial nerve exams (CN II–XII) apply to secondary headache neuro-screening."
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Core 50 (SWCS 2) + staged D42 Clinical Extension (Claude S6 7563771d, pending P1 audit fixes)."
+          },
+          "suggested_action": "Land p22_links_checked (links Kernig & Brudzinski to meningitis)."
+        },
+        {
+          "node_order": 5,
+          "node": "Relevant Biomedical Conditions",
+          "existing_canonical_ids": [
+            "cond.tension_headache",
+            "cond.migraine",
+            "cond.cluster_headache",
+            "cond.influenza",
+            "cond.sleep_apnea",
+            "cond.eye_strain",
+            "cond.anemia",
+            "cond.giant_cell_arteritis",
+            "cond.polycythemia_vera",
+            "cond.preeclampsia",
+            "cond.acute_angle_closure_glaucoma",
+            "cond.acute_bacterial_sinusitis",
+            "cond.cervicogenic_headache",
+            "cond.meningitis"
+          ],
+          "existing_links": [
+            "cond.tension_headache (Tension-Type Headache)",
+            "cond.migraine (Migraine)",
+            "cond.cluster_headache (Cluster Headache (context))",
+            "cond.influenza (Influenza)",
+            "cond.sleep_apnea (Obstructive Sleep Apnea (OSA))",
+            "cond.eye_strain (Digital Eye Strain / Asthenopia)",
+            "cond.anemia (Anemia)",
+            "cond.giant_cell_arteritis (Giant Cell Arteritis)",
+            "cond.polycythemia_vera (Polycythemia Vera)",
+            "cond.preeclampsia (Preeclampsia / Eclampsia)",
+            "cond.acute_angle_closure_glaucoma (Acute Angle-Closure Glaucoma)",
+            "cond.acute_bacterial_sinusitis (Acute Bacterial Rhinosinusitis)",
+            "cond.cervicogenic_headache (Cervicogenic Headache)",
+            "cond.meningitis (Meningitis)"
+          ],
+          "missing_links": [
+            "cond.migraine_vestibular (已有實證的關聯)",
+            "cond.medication_overuse_headache (已有實證的關聯)",
+            "cond.menstrual_migraine (已有實證的關聯)",
+            "cond.trigeminal_neuralgia (教科書關聯)"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "cond.preeclampsia",
+              "note": "Valid critical secondary headache red-flag link (obstetric emergency) — RETAIN, never remove!"
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Every candidate target already exists as a canonical cond.* record on 5ef76f1e; zero new duplicate cards proposed."
+          },
+          "suggested_action": "Review 4 exact sign_symptom_ids link candidate(s) (see remediation_candidates[] below)."
+        },
+        {
+          "node_order": 6,
+          "node": "TCM Pattern Differentiation",
+          "existing_canonical_ids": [
+            "pattern.liver_qi_stagnation",
+            "pattern.qi_blood_deficiency",
+            "pattern.liver_yang_rising",
+            "pattern.spleen_qi_deficiency",
+            "pattern.blood_stasis",
+            "pattern.blood_deficiency",
+            "pattern.kidney_qi_deficiency",
+            "pattern.qi_deficiency",
+            "pattern.phlegm_damp",
+            "pattern.wind_heat",
+            "pattern.wind_cold",
+            "pattern.wind_damp_exterior",
+            "pattern.liver_fire",
+            "pattern.qi_stagnation_blood_stasis",
+            "pattern.kidney_yang_deficiency",
+            "pattern.spleen_stomach_yang_deficiency",
+            "pattern.wind_heat_invading_lung",
+            "pattern.liver_blood_deficiency",
+            "pattern.kidney_yin_deficiency",
+            "pattern.heart_spleen_deficiency",
+            "pattern.liver_kidney_yin_deficiency"
+          ],
+          "existing_links": [
+            "pattern.liver_qi_stagnation (肝氣鬱結)",
+            "pattern.qi_blood_deficiency (氣血兩虛)",
+            "pattern.liver_yang_rising (肝陽上亢)",
+            "pattern.spleen_qi_deficiency (脾氣虛)",
+            "pattern.blood_stasis (瘀血內阻)",
+            "pattern.blood_deficiency (血虛)",
+            "pattern.kidney_qi_deficiency (腎氣虛)",
+            "pattern.qi_deficiency (氣虛)",
+            "pattern.phlegm_damp (痰濕內蘊)",
+            "pattern.wind_heat (風熱)",
+            "pattern.wind_cold (風寒)",
+            "pattern.wind_damp_exterior (風濕襲表證)",
+            "pattern.liver_fire (肝火上炎)",
+            "pattern.qi_stagnation_blood_stasis (氣滯血瘀)",
+            "pattern.kidney_yang_deficiency (腎陽虛)",
+            "pattern.spleen_stomach_yang_deficiency (脾胃陽虛)",
+            "pattern.wind_heat_invading_lung (風熱犯肺)",
+            "pattern.liver_blood_deficiency (肝血虛)",
+            "pattern.kidney_yin_deficiency (腎陰虛)",
+            "pattern.heart_spleen_deficiency (心脾兩虛)",
+            "pattern.liver_kidney_yin_deficiency (肝腎陰虛)"
+          ],
+          "missing_links": [
+            "cond.giant_cell_arteritis has empty related_patterns",
+            "cond.polycythemia_vera has empty related_patterns",
+            "cond.preeclampsia has empty related_patterns",
+            "cond.acute_angle_closure_glaucoma has empty related_patterns",
+            "cond.acute_bacterial_sinusitis has empty related_patterns",
+            "cond.cervicogenic_headache has empty related_patterns",
+            "cond.meningitis has empty related_patterns"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Canonical related_patterns IDs in pattern_library.json (note: legacy pre-ID inline cond.tcm_patterns objects remain as D25 migration debt)."
+          },
+          "suggested_action": "Use related_patterns canonical IDs exclusively for new views; retire pre-ID inline cond.tcm_patterns objects progressively per D25."
+        },
+        {
+          "node_order": 7,
+          "node": "Existing Acupoints and Formula References",
+          "existing_canonical_ids": [
+            "SP6",
+            "BL64",
+            "LR3",
+            "TE23",
+            "BL10",
+            "SI6",
+            "PC6",
+            "GV20",
+            "LI4",
+            "TE11",
+            "LR2",
+            "GB20",
+            "TE4",
+            "BL60",
+            "GV16",
+            "formula.si_wu_tang",
+            "formula.wu_zhu_yu_tang",
+            "formula.gui_pi_tang",
+            "formula.si_ni_tang",
+            "formula.da_qing_long_tang",
+            "formula.gui_zhi_tang",
+            "formula.da_chai_hu_tang",
+            "formula.xiao_jian_zhong_tang",
+            "formula.xiao_qing_long_tang",
+            "formula.wu_ling_san",
+            "formula.ban_xia_xie_xin_tang",
+            "formula.chai_hu_gui_zhi_tang",
+            "formula.ma_huang_tang",
+            "formula.ling_gui_zhu_gan_tang",
+            "formula.gui_zhi_jia_long_gu_mu_li_tang"
+          ],
+          "existing_links": [
+            "65 resolved canonical points",
+            "58 resolved canonical formulas (from pattern.typical_formulas & cond.herb_formulas)"
+          ],
+          "missing_links": [
+            "38 raw Chinese formula strings in cond.herb_formulas not yet mapped to formula.* IDs (D25 pre-ID debt)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Traditional TCM point/formula associations; does NOT constitute individualized patient prescriptions."
+          },
+          "suggested_action": "Migrate cond.herb_formulas strings to canonical formula.* IDs per D25; never auto-generate patient prescriptions."
+        },
+        {
+          "node_order": 8,
+          "node": "Medication and Herb Safety",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "Triptans / SSRIs / SNRIs serotonin-syndrome & St. John's Wort / Ginseng screening (5ef76f1e)",
+            "Anticoagulants (subarachnoid/intracranial hemorrhage red flag)",
+            "Suboccipital/cervical depth locks (GB20, GV15, GV16, BL10)",
+            "Pregnancy contraindications in preeclampsia/menstrual migraine"
+          ],
+          "missing_links": [
+            "cond.influenza & cond.sleep_apnea acupoint_protocol_evidence EN safety fields (repaired in P0 candidates above)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Grounded in live safety engine (5ef76f1e: MAOI/serotonin/thyroid/anticoagulant checks), Claude S1/S3 needling safety patches, and P0 bilingual safety candidates."
+          },
+          "suggested_action": "Keep drug-herb-supplement interaction engine and acupoint anatomical depth/pregnancy locks wired into every clinical topic card."
+        },
+        {
+          "node_order": 9,
+          "node": "Approved Patient Education",
+          "existing_canonical_ids": [
+            "edu.headache_migraine"
+          ],
+          "existing_links": [
+            "edu.headache_migraine (review_status='approved' on main)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Strict separation between landed approved edu.* modules and unapproved P08/R4 drafts; Mode B = DISABLED."
+          },
+          "suggested_action": "Wire approved module directly to Codex Patient Education UI (see P3 spec)."
+        },
+        {
+          "node_order": 10,
+          "node": "Related Learning Topics",
+          "existing_canonical_ids": [
+            "cee.physical_exam (Kernig, Brudzinski, CN II–XII)",
+            "cee.location_needling (GV15/GV16/GB20 medulla oblongata danger)",
+            "NCBAHM BIO (SNNOOP10 secondary headache red flags)",
+            "NCBAHM FOM (6-channel headache localization)"
+          ],
+          "existing_links": [
+            "cee.physical_exam (Kernig, Brudzinski, CN II–XII)",
+            "cee.location_needling (GV15/GV16/GB20 medulla oblongata danger)",
+            "NCBAHM BIO (SNNOOP10 secondary headache red flags)",
+            "NCBAHM FOM (6-channel headache localization)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Bound to school_exam_scope.json (SWCS/CEE) & board_tags.json (NCBAHM) via canonical IDs — zero duplicate learning copies."
+          },
+          "suggested_action": "Render Study Hub / CEE / Board Exam views strictly by querying canonical IDs and tags (single source of truth)."
+        }
+      ],
+      "concrete_remediation_candidates": [
+        {
+          "candidate_id": "p2_link.headache.cond.migraine_vestibular",
+          "op": "append_unique",
+          "record_id": "cond.migraine_vestibular",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.headache",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "ICHD-3 / Barany Society vestibular migraine presents with migraine headache & vertigo; canonical card lacks sym.headache.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        },
+        {
+          "candidate_id": "p2_link.headache.cond.medication_overuse_headache",
+          "op": "append_unique",
+          "record_id": "cond.medication_overuse_headache",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.headache",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "ICHD-3 MOH is a primary chronic-headache differential; canonical card lacks sym.headache.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        },
+        {
+          "candidate_id": "p2_link.headache.cond.menstrual_migraine",
+          "op": "append_unique",
+          "record_id": "cond.menstrual_migraine",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.headache",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "ICHD-3 menstrual migraine directly presents with headache; canonical card lacks sym.headache.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        },
+        {
+          "candidate_id": "p2_link.headache.cond.trigeminal_neuralgia",
+          "op": "append_unique",
+          "record_id": "cond.trigeminal_neuralgia",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.headache",
+          "current_value": [],
+          "evidence_class": "教科書關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "Facial/cranial pain differential for unilateral headache/facial pain; link as secondary cranial-pain differential only (not primary headache).",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        }
+      ]
+    },
+    {
+      "topic_key": "knee_pain",
+      "name_en": "Knee Pain",
+      "name_zh": "膝痛",
+      "ten_node_chain": [
+        {
+          "node_order": 1,
+          "node": "Chief Complaint",
+          "existing_canonical_ids": [
+            "sym.knee_pain"
+          ],
+          "existing_links": [
+            "sym.knee_pain (膝痛 / Knee pain)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Canonical symptom entry in data/symptoms/symptoms.json."
+          },
+          "suggested_action": "Retain immutable canonical sym.* anchor; use as single entry point for all 9 downstream hops."
+        },
+        {
+          "node_order": 2,
+          "node": "Red Flags",
+          "existing_canonical_ids": [
+            "rf.knee_osteoarthritis.legacy01",
+            "rf.knee_osteoarthritis.legacy02",
+            "rf.knee_osteoarthritis.legacy03",
+            "rf.meniscus_injury.legacy01",
+            "rf.meniscus_injury.legacy02",
+            "rf.meniscus_injury.legacy03"
+          ],
+          "existing_links": [
+            "Symptom red_flags present=true",
+            "6 linked redFlagRegistry entries"
+          ],
+          "missing_links": [
+            "rf.meniscus_injury.legacy01 (provenance_status='not_found')",
+            "rf.meniscus_injury.legacy02 (provenance_status='not_found')"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "2 legacy rf.* entries remain not_found (already covered by Claude S4/S5 sol_redflags_20261229 @ 7563771d awaiting Ting; do not duplicate)."
+          },
+          "suggested_action": "Await Ting approval of Claude S4/S5 sol_redflags_20261229 (7563771d) — do NOT submit competing rf.* patch."
+        },
+        {
+          "node_order": 3,
+          "node": "Differential Diagnosis",
+          "existing_canonical_ids": [
+            "cond.knee_osteoarthritis",
+            "cond.meniscus_injury"
+          ],
+          "existing_links": [
+            "Symptom differentiation present=true",
+            "2 Western conditions linked"
+          ],
+          "missing_links": [
+            "cond.patellofemoral_pain missing sym.knee_pain link",
+            "cond.patellar_tendinopathy missing sym.knee_pain link"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "exam.lachman_test -> cond.meniscus_injury / cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — Lachman is ACL-specific; do NOT force-link to meniscus or OA."
+            },
+            {
+              "id": "exam.thessaly_test -> cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — OA is a confounder, not target pathology."
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Clinical practice guidelines & textbook differential trees (NICE/ACOG/ICHD-3/JOSPT/Bates)."
+          },
+          "suggested_action": "Apply the non-duplicated sign_symptom_ids link candidates listed in Node 5 so clinicians see full primary differentials from Chief Complaint."
+        },
+        {
+          "node_order": 4,
+          "node": "Physical Examination",
+          "existing_canonical_ids": [
+            "exam.mcmurray",
+            "exam.apley_compression",
+            "exam.apley_distraction"
+          ],
+          "existing_links": [
+            "exam.mcmurray -> [cond.meniscus_injury]",
+            "exam.apley_compression -> [cond.meniscus_injury]",
+            "exam.apley_distraction -> [cond.meniscus_injury]"
+          ],
+          "missing_links": [
+            "5 Core-50 knee ligament exams (anterior_drawer_knee, posterior_drawer_knee, valgus_stress_knee, varus_stress_knee, knee_ml_stability) + D42 Lachman lack canonical ACL/PCL/MCL/LCL/ITBS condition cards (HOLD — do NOT force-link!). D42 Thessaly links cleanly to cond.meniscus_injury."
+          ],
+          "inappropriate_links": [
+            {
+              "id": "exam.lachman_test -> cond.meniscus_injury / cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — Lachman is ACL-specific; do NOT force-link to meniscus or OA."
+            },
+            {
+              "id": "exam.thessaly_test -> cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — OA is a confounder, not target pathology."
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Core 50 (SWCS 2) + staged D42 Clinical Extension (Claude S6 7563771d, pending P1 audit fixes)."
+          },
+          "suggested_action": "Land p22_links_checked for patellofemoral/patellar_tendinopathy; keep 5 knee ligament Core exams + Lachman unlinked (HOLD) until Ting authorizes ACL/PCL/MCL/LCL/ITBS condition cards."
+        },
+        {
+          "node_order": 5,
+          "node": "Relevant Biomedical Conditions",
+          "existing_canonical_ids": [
+            "cond.knee_osteoarthritis",
+            "cond.meniscus_injury"
+          ],
+          "existing_links": [
+            "cond.knee_osteoarthritis (Knee Osteoarthritis)",
+            "cond.meniscus_injury (Meniscus Injury (context))"
+          ],
+          "missing_links": [
+            "cond.patellofemoral_pain (已有實證的關聯)",
+            "cond.patellar_tendinopathy (已有實證的關聯)"
+          ],
+          "inappropriate_links": [
+            {
+              "id": "exam.lachman_test -> cond.meniscus_injury / cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — Lachman is ACL-specific; do NOT force-link to meniscus or OA."
+            },
+            {
+              "id": "exam.thessaly_test -> cond.knee_osteoarthritis",
+              "note": "Already REMOVED in P22 Rev 2/3 — OA is a confounder, not target pathology."
+            }
+          ],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Every candidate target already exists as a canonical cond.* record on 5ef76f1e; zero new duplicate cards proposed."
+          },
+          "suggested_action": "Review 2 exact sign_symptom_ids link candidate(s) (see remediation_candidates[] below)."
+        },
+        {
+          "node_order": 6,
+          "node": "TCM Pattern Differentiation",
+          "existing_canonical_ids": [
+            "pattern.wind_damp_bi",
+            "pattern.kidney_yang_deficiency",
+            "pattern.qi_blood_deficiency",
+            "pattern.blood_stasis",
+            "pattern.qi_stagnation_blood_stasis",
+            "pattern.damp_heat_lower_burner",
+            "pattern.liver_qi_stagnation",
+            "pattern.wind_cold_damp_bi",
+            "pattern.kidney_essence_deficiency",
+            "pattern.liver_kidney_yin_deficiency",
+            "pattern.wind_damp_exterior"
+          ],
+          "existing_links": [
+            "pattern.wind_damp_bi (風寒濕痺)",
+            "pattern.kidney_yang_deficiency (腎陽虛)",
+            "pattern.qi_blood_deficiency (氣血兩虛)",
+            "pattern.blood_stasis (瘀血內阻)",
+            "pattern.qi_stagnation_blood_stasis (氣滯血瘀)",
+            "pattern.damp_heat_lower_burner (下焦濕熱)",
+            "pattern.liver_qi_stagnation (肝氣鬱結)",
+            "pattern.wind_cold_damp_bi (風寒濕痹)",
+            "pattern.kidney_essence_deficiency (腎精不足)",
+            "pattern.liver_kidney_yin_deficiency (肝腎陰虛)",
+            "pattern.wind_damp_exterior (風濕襲表證)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Canonical related_patterns IDs in pattern_library.json (note: legacy pre-ID inline cond.tcm_patterns objects remain as D25 migration debt)."
+          },
+          "suggested_action": "Use related_patterns canonical IDs exclusively for new views; retire pre-ID inline cond.tcm_patterns objects progressively per D25."
+        },
+        {
+          "node_order": 7,
+          "node": "Existing Acupoints and Formula References",
+          "existing_canonical_ids": [
+            "SP10",
+            "ST36",
+            "GB33",
+            "LR8",
+            "BL40",
+            "ST32",
+            "PC6",
+            "KI1",
+            "ST35",
+            "GB34",
+            "SP9",
+            "GB30",
+            "KI10",
+            "BL57",
+            "LR7",
+            "formula.fang_ji_huang_qi_tang",
+            "formula.shi_quan_da_bu_tang",
+            "formula.xiao_yao_san",
+            "formula.shao_yao_gan_cao_tang",
+            "formula.gui_zhi_shao_yao_zhi_mu_tang",
+            "formula.dang_gui_si_ni_tang",
+            "formula.ling_gui_zhu_gan_tang",
+            "formula.chai_hu_gui_zhi_tang",
+            "formula.zhen_wu_tang",
+            "formula.ge_gen_tang",
+            "formula.xiang_sha_liu_jun_zi_tang",
+            "formula.jia_wei_xiao_yao_san",
+            "formula.liu_jun_zi_tang",
+            "formula.bu_zhong_yi_qi_tang",
+            "formula.xian_fang_huo_ming_yin"
+          ],
+          "existing_links": [
+            "29 resolved canonical points",
+            "26 resolved canonical formulas (from pattern.typical_formulas & cond.herb_formulas)"
+          ],
+          "missing_links": [
+            "16 raw Chinese formula strings in cond.herb_formulas not yet mapped to formula.* IDs (D25 pre-ID debt)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Traditional TCM point/formula associations; does NOT constitute individualized patient prescriptions."
+          },
+          "suggested_action": "Migrate cond.herb_formulas strings to canonical formula.* IDs per D25; never auto-generate patient prescriptions."
+        },
+        {
+          "node_order": 8,
+          "node": "Medication and Herb Safety",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "Anticoagulants (hemarthrosis / intra-articular knee bleeding risk)",
+            "Diabetic neuropathy / prosthetic joint infection precaution around knee joint capsule (ST35, EX-LE4/EX-LE5)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Grounded in live safety engine (5ef76f1e: MAOI/serotonin/thyroid/anticoagulant checks), Claude S1/S3 needling safety patches, and P0 bilingual safety candidates."
+          },
+          "suggested_action": "Keep drug-herb-supplement interaction engine and acupoint anatomical depth/pregnancy locks wired into every clinical topic card."
+        },
+        {
+          "node_order": 9,
+          "node": "Approved Patient Education",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "NONE landed approved on main"
+          ],
+          "missing_links": [
+            "GAP: Knee Pain has 0 landed approved AND 0 staged P08 R4 draft modules"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "Strict separation between landed approved edu.* modules and unapproved P08/R4 drafts; Mode B = DISABLED."
+          },
+          "suggested_action": "Register future Knee Pain patient-education module scope with Claude/Ting rather than creating unauthorized module now."
+        },
+        {
+          "node_order": 10,
+          "node": "Related Learning Topics",
+          "existing_canonical_ids": [
+            "cee.physical_exam (9 knee Core exams — highest single region count in Core 50)",
+            "SWCS 2 Knee Orthopedic Lab",
+            "NCBAHM BIO I.B (Knee ligament & meniscal special tests)"
+          ],
+          "existing_links": [
+            "cee.physical_exam (9 knee Core exams — highest single region count in Core 50)",
+            "SWCS 2 Knee Orthopedic Lab",
+            "NCBAHM BIO I.B (Knee ligament & meniscal special tests)"
+          ],
+          "missing_links": [
+            "5 knee ligament Core exams unlinked to conditions weaken Study Hub -> Condition -> Exam drill-down"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Bound to school_exam_scope.json (SWCS/CEE) & board_tags.json (NCBAHM) via canonical IDs — zero duplicate learning copies."
+          },
+          "suggested_action": "Render Study Hub / CEE / Board Exam views strictly by querying canonical IDs and tags (single source of truth)."
+        }
+      ],
+      "concrete_remediation_candidates": [
+        {
+          "candidate_id": "p2_link.knee_pain.cond.patellofemoral_pain",
+          "op": "append_unique",
+          "record_id": "cond.patellofemoral_pain",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.knee_pain",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Patellofemoral pain syndrome is the most common anterior knee pain condition (JOSPT CPG); already covered in p22_links_checked.patch.json.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        },
+        {
+          "candidate_id": "p2_link.knee_pain.cond.patellar_tendinopathy",
+          "op": "append_unique",
+          "record_id": "cond.patellar_tendinopathy",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.knee_pain",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": true,
+          "rationale": "Patellar tendinopathy directly presents with anterior knee pain; already covered in p22_links_checked.patch.json.",
+          "suggested_action": "ALREADY STAGED in queue_lift_20261223/p22_links_checked.patch.json — land after P13 ordering; do NOT duplicate."
+        }
+      ]
+    },
+    {
+      "topic_key": "dysmenorrhea",
+      "name_en": "Dysmenorrhea",
+      "name_zh": "痛經",
+      "ten_node_chain": [
+        {
+          "node_order": 1,
+          "node": "Chief Complaint",
+          "existing_canonical_ids": [
+            "sym.dysmenorrhea"
+          ],
+          "existing_links": [
+            "sym.dysmenorrhea (痛經 / Dysmenorrhea)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Canonical symptom entry in data/symptoms/symptoms.json."
+          },
+          "suggested_action": "Retain immutable canonical sym.* anchor; use as single entry point for all 9 downstream hops."
+        },
+        {
+          "node_order": 2,
+          "node": "Red Flags",
+          "existing_canonical_ids": [
+            "rf.endometriosis.legacy01",
+            "rf.endometriosis.legacy02",
+            "rf.endometriosis.legacy03",
+            "rf.endometriosis.legacy04",
+            "rf.primary_dysmenorrhea.legacy01",
+            "rf.primary_dysmenorrhea.legacy02",
+            "rf.primary_dysmenorrhea.legacy03",
+            "rf.primary_dysmenorrhea.legacy04",
+            "rf.female_infertility.legacy01",
+            "rf.female_infertility.legacy02",
+            "rf.female_infertility.legacy03",
+            "rf.female_infertility.legacy04",
+            "rf.secondary_dysmenorrhea.legacy01",
+            "rf.secondary_dysmenorrhea.legacy02",
+            "rf.secondary_dysmenorrhea.legacy03",
+            "rf.secondary_dysmenorrhea.legacy04"
+          ],
+          "existing_links": [
+            "Symptom red_flags present=true",
+            "16 linked redFlagRegistry entries"
+          ],
+          "missing_links": [
+            "rf.endometriosis.legacy01 (provenance_status='not_found')",
+            "rf.endometriosis.legacy02 (provenance_status='not_found')",
+            "rf.female_infertility.legacy03 (provenance_status='not_found')",
+            "rf.secondary_dysmenorrhea.legacy04 (provenance_status='not_found')"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "未證實候選",
+            "detail": "4 legacy rf.* entries remain not_found (already covered by Claude S4/S5 sol_redflags_20261229 @ 7563771d awaiting Ting; do not duplicate)."
+          },
+          "suggested_action": "Await Ting approval of Claude S4/S5 sol_redflags_20261229 (7563771d) — do NOT submit competing rf.* patch."
+        },
+        {
+          "node_order": 3,
+          "node": "Differential Diagnosis",
+          "existing_canonical_ids": [
+            "cond.endometriosis",
+            "cond.primary_dysmenorrhea",
+            "cond.female_infertility",
+            "cond.secondary_dysmenorrhea"
+          ],
+          "existing_links": [
+            "Symptom differentiation present=true",
+            "4 Western conditions linked"
+          ],
+          "missing_links": [
+            "cond.uterine_fibroids missing sym.dysmenorrhea link",
+            "cond.adenomyosis missing sym.dysmenorrhea link"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Clinical practice guidelines & textbook differential trees (NICE/ACOG/ICHD-3/JOSPT/Bates)."
+          },
+          "suggested_action": "Apply the non-duplicated sign_symptom_ids link candidates listed in Node 5 so clinicians see full primary differentials from Chief Complaint."
+        },
+        {
+          "node_order": 4,
+          "node": "Physical Examination",
+          "existing_canonical_ids": [],
+          "existing_links": [],
+          "missing_links": [
+            "Gynecologic pelvic exam / transvaginal ultrasound are outside SWCS 2 orthopedic physical exam scope — 0 Core-50 orthopedic links is CLINICALLY APPROPRIATE (do NOT force orthopedic exams onto dysmenorrhea!)."
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "0 orthopedic Core-50 exam links is clinically appropriate for gynecologic dysmenorrhea; do NOT force orthopedic tests."
+          },
+          "suggested_action": "Retain existing Core-50 links without forced additions."
+        },
+        {
+          "node_order": 5,
+          "node": "Relevant Biomedical Conditions",
+          "existing_canonical_ids": [
+            "cond.endometriosis",
+            "cond.primary_dysmenorrhea",
+            "cond.female_infertility",
+            "cond.secondary_dysmenorrhea"
+          ],
+          "existing_links": [
+            "cond.endometriosis (Endometriosis)",
+            "cond.primary_dysmenorrhea (Primary Dysmenorrhea)",
+            "cond.female_infertility (Female Infertility)",
+            "cond.secondary_dysmenorrhea (Secondary Dysmenorrhea)"
+          ],
+          "missing_links": [
+            "cond.uterine_fibroids (已有實證的關聯)",
+            "cond.adenomyosis (已有實證的關聯)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Every candidate target already exists as a canonical cond.* record on 5ef76f1e; zero new duplicate cards proposed."
+          },
+          "suggested_action": "Review 2 exact sign_symptom_ids link candidate(s) (see remediation_candidates[] below)."
+        },
+        {
+          "node_order": 6,
+          "node": "TCM Pattern Differentiation",
+          "existing_canonical_ids": [
+            "pattern.qi_stagnation_blood_stasis",
+            "pattern.blood_stasis",
+            "pattern.kidney_yang_deficiency",
+            "pattern.heart_spleen_deficiency",
+            "pattern.liver_blood_deficiency",
+            "pattern.liver_qi_stagnation",
+            "pattern.kidney_yin_deficiency",
+            "pattern.spleen_kidney_yang_deficiency",
+            "pattern.qi_blood_deficiency",
+            "pattern.cold_stagnation_liver_channel",
+            "pattern.damp_heat_lower_burner",
+            "pattern.liver_spleen_disharmony",
+            "pattern.spleen_qi_deficiency",
+            "pattern.phlegm_damp"
+          ],
+          "existing_links": [
+            "pattern.qi_stagnation_blood_stasis (氣滯血瘀)",
+            "pattern.blood_stasis (瘀血內阻)",
+            "pattern.kidney_yang_deficiency (腎陽虛)",
+            "pattern.heart_spleen_deficiency (心脾兩虛)",
+            "pattern.liver_blood_deficiency (肝血虛)",
+            "pattern.liver_qi_stagnation (肝氣鬱結)",
+            "pattern.kidney_yin_deficiency (腎陰虛)",
+            "pattern.spleen_kidney_yang_deficiency (脾腎陽虛)",
+            "pattern.qi_blood_deficiency (氣血兩虛)",
+            "pattern.cold_stagnation_liver_channel (寒滯肝脈)",
+            "pattern.damp_heat_lower_burner (下焦濕熱)",
+            "pattern.liver_spleen_disharmony (肝脾不和)",
+            "pattern.spleen_qi_deficiency (脾氣虛)",
+            "pattern.phlegm_damp (痰濕內蘊)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Canonical related_patterns IDs in pattern_library.json (note: legacy pre-ID inline cond.tcm_patterns objects remain as D25 migration debt)."
+          },
+          "suggested_action": "Use related_patterns canonical IDs exclusively for new views; retire pre-ID inline cond.tcm_patterns objects progressively per D25."
+        },
+        {
+          "node_order": 7,
+          "node": "Existing Acupoints and Formula References",
+          "existing_canonical_ids": [
+            "LR14",
+            "SP8",
+            "ST36",
+            "BL18",
+            "BL23",
+            "ST25",
+            "SP6",
+            "KI13",
+            "GB26",
+            "GV4",
+            "LR3",
+            "CV3",
+            "CV4",
+            "CV6",
+            "KI2",
+            "formula.shen_ling_bai_zhu_san",
+            "formula.gui_zhi_fu_ling_wan",
+            "formula.xiao_yao_san",
+            "formula.wen_jing_tang",
+            "formula.gui_pi_tang",
+            "formula.si_ni_san",
+            "formula.si_wu_tang",
+            "formula.gui_zhi_tang",
+            "formula.shi_quan_da_bu_tang",
+            "formula.xiao_chai_hu_tang",
+            "formula.ban_xia_hou_po_tang",
+            "formula.tao_he_cheng_qi_tang",
+            "formula.wu_mei_wan",
+            "formula.huang_lian_e_jiao_tang",
+            "formula.dang_gui_si_ni_tang"
+          ],
+          "existing_links": [
+            "30 resolved canonical points",
+            "33 resolved canonical formulas (from pattern.typical_formulas & cond.herb_formulas)"
+          ],
+          "missing_links": [
+            "17 raw Chinese formula strings in cond.herb_formulas not yet mapped to formula.* IDs (D25 pre-ID debt)"
+          ],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "傳統中醫理論",
+            "detail": "Traditional TCM point/formula associations; does NOT constitute individualized patient prescriptions."
+          },
+          "suggested_action": "Migrate cond.herb_formulas strings to canonical formula.* IDs per D25; never auto-generate patient prescriptions."
+        },
+        {
+          "node_order": 8,
+          "node": "Medication and Herb Safety",
+          "existing_canonical_ids": [],
+          "existing_links": [
+            "MANDATORY pregnancy exclusion (ectopic pregnancy red flag + lower-abdomen heat/acupuncture pregnancy gate: SP6, LI4, BL32, CV3–CV7, ST28–ST30)",
+            "Blood-invigorating herbs (e.g., 桃仁, 紅花, 益母草, 三棱, 莪朮, 川芎) strict pregnancy & menorrhagia/anticoagulant contraindications",
+            "NSAIDs/hormonal therapy co-management"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Grounded in live safety engine (5ef76f1e: MAOI/serotonin/thyroid/anticoagulant checks), Claude S1/S3 needling safety patches, and P0 bilingual safety candidates."
+          },
+          "suggested_action": "Keep drug-herb-supplement interaction engine and acupoint anatomical depth/pregnancy locks wired into every clinical topic card."
+        },
+        {
+          "node_order": 9,
+          "node": "Approved Patient Education",
+          "existing_canonical_ids": [
+            "edu.dysmenorrhea"
+          ],
+          "existing_links": [
+            "edu.dysmenorrhea (review_status='approved' on main)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "已有實證的關聯",
+            "detail": "Strict separation between landed approved edu.* modules and unapproved P08/R4 drafts; Mode B = DISABLED."
+          },
+          "suggested_action": "Wire approved module directly to Codex Patient Education UI (see P3 spec)."
+        },
+        {
+          "node_order": 10,
+          "node": "Related Learning Topics",
+          "existing_canonical_ids": [
+            "NCBAHM FOM & CH (Gynecology dysmenorrhea patterns & Blood-invigorating formulas)",
+            "cee.location_needling (Pregnancy-forbidden points SP6, LI4, BL60, BL67, lower abdominal/sacral points)",
+            "P08/R4 D41 Rule 3 (Unknown pregnancy safety gate)"
+          ],
+          "existing_links": [
+            "NCBAHM FOM & CH (Gynecology dysmenorrhea patterns & Blood-invigorating formulas)",
+            "cee.location_needling (Pregnancy-forbidden points SP6, LI4, BL60, BL67, lower abdominal/sacral points)",
+            "P08/R4 D41 Rule 3 (Unknown pregnancy safety gate)"
+          ],
+          "missing_links": [],
+          "inappropriate_links": [],
+          "evidence": {
+            "class": "教科書關聯",
+            "detail": "Bound to school_exam_scope.json (SWCS/CEE) & board_tags.json (NCBAHM) via canonical IDs — zero duplicate learning copies."
+          },
+          "suggested_action": "Render Study Hub / CEE / Board Exam views strictly by querying canonical IDs and tags (single source of truth)."
+        }
+      ],
+      "concrete_remediation_candidates": [
+        {
+          "candidate_id": "p2_link.dysmenorrhea.cond.uterine_fibroids",
+          "op": "append_unique",
+          "record_id": "cond.uterine_fibroids",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.dysmenorrhea",
+          "current_value": [
+            "sym.heavy_menstrual_bleeding"
+          ],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "Uterine leiomyomas are a classic biomedical cause of secondary dysmenorrhea (ACOG PB 228); canonical card lacks sym.dysmenorrhea.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        },
+        {
+          "candidate_id": "p2_link.dysmenorrhea.cond.adenomyosis",
+          "op": "append_unique",
+          "record_id": "cond.adenomyosis",
+          "field": "sign_symptom_ids",
+          "add_value": "sym.dysmenorrhea",
+          "current_value": [],
+          "evidence_class": "已有實證的關聯",
+          "already_in_p22_links_checked": false,
+          "rationale": "Adenomyosis is a classic cause of progressive secondary dysmenorrhea (ACOG / ESHRE); canonical card lacks sym.dysmenorrhea.",
+          "suggested_action": "Stage sign_symptom_ids append candidate for SOL/architecture review."
+        }
+      ]
+    }
+  ]
+}

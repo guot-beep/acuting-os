@@ -6,7 +6,7 @@
   "branch": "antigravity/p24-integration-readiness-20261224",
   "allowed_scope": "data/staging/package24/**",
   "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
-  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
   "revision": 4,
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
@@ -176,6 +176,41 @@
       {
         "file": "data/staging/package24/rectification_p4_medical_content_quality_20261229.json",
         "scope": "Rectification Priority 4: High-risk user-visible bilingual medical content quality audit on 71124ab9 (60 acupoint EN pregnancy omissions, 14 herb pregnancy asymmetries, GV1 angle conflict, 17 condition RF numeric diffs, 359/315/134 garbled 361.json EN fields; 0 pharm/supplement/exam/911 gaps)."
+      }
+    ]
+  },
+  "sprint02_20261229_deliverables": {
+    "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+    "claude_s3_s6_checked_sha": "7563771ddd55048c6a697eb277b7e52a014b741f",
+    "claude_s1_s2_checked_sha": "15824a9f",
+    "mode": "REVIEW_ONLY",
+    "production_authorization": "NOT_GRANTED",
+    "mode_b_status": "DISABLED",
+    "acuting_play_scope": "OUT_OF_SCOPE",
+    "files_added": [
+      {
+        "file": "data/staging/package24/p0_77_safety_gaps_repair_candidates_20261229.json",
+        "scope": "P0: Complete reviewable bilingual repair candidates for all 77 unclaimed rendered-only safety gaps (59 APE / 115 bullets + 18 herb safety_info.contraindications_en), 6-category classification, 100% source_ids preserved, 0 overlap with Claude S1-S6."
+      },
+      {
+        "file": "data/staging/package24/p1_swcs_9cards_s6_independent_audit_20261229.json",
+        "scope": "P1: Independent 49-check field-by-field audit of Claude package22_sol_s6_20261229/swcs_extension9.patch.json (19 SUPPORTED, 24 PARTIALLY_SUPPORTED, 2 UNSUPPORTED, 1 CONFLICT, 3 HOLD; 3 Round-17 regressions caught; 16 new_exam_sources verified)."
+      },
+      {
+        "file": "data/staging/package24/p2_5topics_connectivity_remediation_candidates_20261229.json",
+        "scope": "P2: Concrete 10-node x 5-topic remediation candidates (50 nodes, 5 evidence classes, 13 sign_symptom_ids candidates [6 already in p22_links_checked, 7 net-new], 0 forced links, 0 duplicate cards, 0 prescriptions)."
+      },
+      {
+        "file": "data/staging/package24/p3_patient_education_codex_ui_data_spec_20261229.json",
+        "scope": "P3: Codex-ready UI & data specification for approved edu.* modules (9 required sections, zero PHI, Mode A allowlist, Mode B DISABLED, EN/ZH/Bilingual, KO/JA/RU review gate requirements)."
+      },
+      {
+        "file": "data/staging/package24/p4_antigravity_5h_autodispatch_compatibility_20261229.json",
+        "scope": "P4: Read-only compatibility assessment for 5-hour auto-dispatch rotation (6 capability ratings + minimal Claude-controller integration proposal; zero scheduler/credential/paid-API actions)."
+      },
+      {
+        "file": "data/staging/package24/SOL_AND_CLAUDE_HANDOFF_20261229.md",
+        "scope": "Single SOL & Claude readable Markdown handoff summarizing Sprint 01 + Sprint 02 deliverables, remote SHAs, verification results, and open SOL/Ting adjudication questions."
       }
     ]
   }

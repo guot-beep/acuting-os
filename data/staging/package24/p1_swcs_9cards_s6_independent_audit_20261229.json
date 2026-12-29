@@ -1,0 +1,346 @@
+{
+  "artifact_id": "p1_swcs_9cards_s6_independent_audit_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "SOL / Ting Sprint 02 (2026-12-29) — P1: Independent Field-by-Field Evidence Audit of Claude package22_sol_s6_20261229",
+  "audited_target": "origin/claude/integration-controller-20261229 @ 7563771d : data/staging/package22_sol_s6_20261229/swcs_extension9.patch.json + README.md",
+  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "claude_s6_sha": "7563771ddd55048c6a697eb277b7e52a014b741f",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_INDEPENDENT_AUDIT",
+  "production_authorization": "NOT_GRANTED",
+  "governance_invariants": {
+    "rebuilt_9_cards": false,
+    "core_exam_50_untouched": true,
+    "clinical_extension_landed": false,
+    "invented_accuracy_numbers": 0
+  },
+  "verdict_totals_across_49_audited_checks": {
+    "SUPPORTED": 19,
+    "PARTIALLY_SUPPORTED": 24,
+    "UNSUPPORTED": 2,
+    "CONFLICT": 1,
+    "HOLD": 3
+  },
+  "new_exam_sources_16_audit": {
+    "total_keys": 16,
+    "missing_key_references": 0,
+    "unused_keys": 0,
+    "collisions_with_existing_67_sources": 0,
+    "structural_mapping_verdict": "SUPPORTED",
+    "metadata_and_item_source_defects": [
+      "Defect 1 (Round-17 regression): exam.lachman_test item sources[] still omits PMID 41834844 (pm_lameire2026).",
+      "Defect 2 (Round-17 regression): exam.thessaly_test item sources[] still omits PMID 34993555 (pm_bmi_knee2021).",
+      "Defect 3 (Round-17 regression): exam.monofilament_10g field_sources.limitations_en still has unmarked silent omission (needs \"...\").",
+      "Defect 4 (Missing item URL): exam.hawkins_kennedy field_sources.procedure_en cites st_shoulder25, but item sources[] omits https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html.",
+      "Defect 5 (Unverified URL = HOLD): https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/ appears in sources[] on 3 shoulder cards (S6-1/2/3) despite Claude README noting full text could not be fetched.",
+      "Defect 6 (Placeholder author strings): 7 new_exam_sources entries use generic placeholder authors (e.g. \"Single-arm vs double-arm Jobe cohort authors\") and 4 web sources have authors=\"\"; clean before canonical landing."
+    ]
+  },
+  "hawkins_kennedy_variant_summary": "SOL S6 finalized procedure_en is clean (classic 90°/90° passive internal rotation; does NOT mix in Stanford's cross-body horizontal adduction variant). However, the attached st_shoulder25 quote stops before internal rotation and its URL is omitted from item sources[].",
+  "cards": [
+    {
+      "exam_id": "exam.neer_impingement",
+      "sol_ref": "S6-1",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "st_shoulder25",
+          "finding": "Stanford Medicine 25 quote verifies forearm pronation + passive overhead flexion, but does not mention scapular stabilization, scapular-plane elevation, or stop-at-tolerance wording added in SOL S6."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "Retained Hegedus 2012 quote supports \"does not independently identify the affected tissue\" (not pathognomonic), but does not define familiar shoulder pain reproduction during passive elevation."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "Pooled Sn 72% / Sp 60% and need for comprehensive clinical exam match Hegedus 2012 verbatim; note confounders list (adhesive capsulitis, OA, labral) is textbook clinical reasoning beyond the single quote."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "sp_rotator_cuff_anat",
+          "finding": "Retained StatPearls quote describes limited intrinsic glenohumeral stability only; does not directly state fracture, dislocation, severe osteoporosis, or postoperative movement-restriction contraindications."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "72% Sn / 60% Sp and subacromial impingement meta-analysis population match verbatim quote."
+        },
+        "unverified_extra_source_check": {
+          "verdict": "HOLD",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "finding": "Listed in item sources[] as \"SOL S6 標示已核對\", but Claude README honestly records full text could not be fetched locally; cannot count as locally verified until retrieved."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.hawkins_kennedy",
+      "sol_ref": "S6-2",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "st_shoulder25",
+          "finding": "Quote verifies 90° shoulder + 90° elbow flexion and supporting the relaxed arm, but stops before passive internal rotation; Stanford Medicine 25 URL is also MISSING from item-level sources[]."
+        },
+        "hawkins_kennedy_variant_check": {
+          "verdict": "SUPPORTED",
+          "finding": "No maneuver confusion inside SOL S6 finalized procedure text: SOL S6 cleanly retains classic 90°/90° passive internal rotation without adding Stanford's cross-body horizontal adduction variant. Recommend adding a short note or selecting an explicit classic-maneuver quote so source and text align."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "Hegedus 2012 quote supports non-pathognomonic interpretation, not the positive pain-on-internal-rotation criterion itself."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "79% Sn / 59% Sp and multi-test combination advice match Hegedus 2012."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "sp_rotator_cuff_anat",
+          "finding": "StatPearls anatomy quote covers limited intrinsic stability only; does not directly state fracture, dislocation, postoperative restrictions, or forceful internal rotation avoidance."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_hegedus2012",
+          "finding": "79% Sn / 59% Sp and subacromial impingement meta-analysis population match verbatim quote."
+        },
+        "unverified_extra_source_check": {
+          "verdict": "HOLD",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "finding": "Same unverified PMC4935057 full-text gap as S6-1; also add st_shoulder25 URL to item sources[]."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.empty_can_jobe",
+      "sol_ref": "S6-3",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "st_shoulder25",
+          "finding": "Stanford quote verifies thumbs-down position and pushing downward against resistance for pain and weakness, but does not specify 90° elevation, 30° anterior scapular plane, or unilateral vs bilateral testing."
+        },
+        "positive_finding_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_jobe2023",
+          "finding": "84.4% single-arm weakness Sn and 66.7% double-arm weakness+pain Sp match PMID 37547080 verbatim."
+        },
+        "limitations_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_jobe2023",
+          "finding": "Low diagnostic value, 46.25%–60% accuracy, 46.9%–84.4% Sn, 25%–66.7% Sp match PMID 37547080; \"maximum positive likelihood ratio of 1.5\" is NOT inside accuracy.quote_en or field_sources.limitations_en quote (must verify against full abstract/table before claiming)."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "sp_rotator_cuff_anat",
+          "finding": "Quote notes rotator cuff pathology causes pain/weakness/instability, but does not directly state acute trauma or suspected fracture contraindications."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_jobe2023",
+          "finding": "80-patient MRI cohort (32 FT SSP tears), Sn 46.9%–84.4%, Sp 25%–66.7% match PMID 37547080."
+        },
+        "unverified_extra_source_check": {
+          "verdict": "HOLD",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "finding": "Same unverified PMC4935057 full-text gap as S6-1/S6-2."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.lachman_test",
+      "sol_ref": "S6-4",
+      "fields": {
+        "procedure_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "sp_lachman",
+          "finding": "StatPearls NBK554415 verbatim quote directly supports supine 20–30° knee flexion, stabilizing distal femur, and grasping proximal tibia (note slight external rotation for ITB relaxation in quote is omitted in SOL S6 text, non-conflicting)."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "sp_lachman",
+          "finding": "Retained quote only defines Lachman as evaluating anterior tibial translation; does not explicitly support soft/absent endpoint, non-exclusion of partial/complete tears, or acute guarding confounding."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_sokal2022",
+          "finding": "Overall 81%/85% (95% CI 73–87 / 73–92) and lower accuracy for complete tears (68%/79%) and post-acute injuries (70%/77%) match Sokal 2022 (PMID 35150292)."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_lameire2026",
+          "finding": "TWO DEFECTS: (1) Round-17 regression — PMID 41834844 (pm_lameire2026) is STILL MISSING from item-level sources[] in S6 patch; (2) Lameire 2026 quote only states multiligament knee injuries are complex and does NOT support PCL posterior tibial sag false-positive, fracture/dislocation contraindication, or immediate ED referral for neurovascular injury."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_sokal2022",
+          "finding": "Population (excluding concomitant knee ligament injury) and pooled 81%/85% match Sokal 2022 verbatim."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.thessaly_test",
+      "sol_ref": "S6-5",
+      "fields": {
+        "procedure_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "aafp_knee2018",
+          "finding": "AAFP 2018 verbatim quote directly supports holding outstretched hands, standing flat-footed on floor, flexing knee 20°, and internally/externally rotating 3 times."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_thessaly2020",
+          "finding": "Quote confirms Thessaly screens for medial meniscal tears alongside McMurray/JLT, but does not define joint-line pain, catching, or locking criteria."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_thessaly_us2021",
+          "finding": "MRI/arthroscopy Sn/Sp (56.2%, 76.6%, 88.4%) match PMID 32983383 and physiological MME matches PMID 34404437; note BMI mention in limitations_en relies on PMID 34993555 which is missing from item sources[]."
+        },
+        "cautions_en": {
+          "verdict": "UNSUPPORTED",
+          "attached_source": "pm_bmi_knee2021",
+          "finding": "TOPIC MISMATCH + ROUND-17 REGRESSION: (1) SOL S6 moved BMI out of cautions_en into limitations_en, so cautions_en now covers ONLY weight-bearing inability, fracture, acute locking, instability, fall risk, and same-day medical evaluation — NONE of which is supported by the attached pm_bmi_knee2021 BMI quote; (2) PMID 34993555 is STILL MISSING from item-level sources[]."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_thessaly2020",
+          "finding": "106 knee-pain outpatients + 82 controls and MRI/arthroscopy figures match PMID 32983383 verbatim."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.phalen_test",
+      "sol_ref": "S6-6",
+      "fields": {
+        "procedure_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "st_carpal25",
+          "finding": "Stanford Medicine 25 quote verifies placing wrist dorsum together for 1 minute (60 seconds)."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_tinel_ncs2025",
+          "finding": "Retained quote discusses weak-to-moderate NCS correlation only; does not define median-nerve digit distribution (palmar thumb, index, middle, radial ring finger) or 60-second reproduction."
+        },
+        "limitations_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_dabbagh2023",
+          "finding": "7 studies / 604 patients Sn 0.57 / Sp 0.67 and combining provocative + sensorimotor/hand-diagram/questionnaires match Dabbagh 2023; however, specific mention of \"CTS-6\" comes from AAOS CPG (in item sources[]) rather than Dabbagh 2023 quote."
+        },
+        "cautions_en": {
+          "verdict": "UNSUPPORTED",
+          "attached_source": "pm_dabbagh2023",
+          "finding": "TOPIC MISMATCH: Attached Dabbagh 2023 quote discusses unclear/high risk of bias in CTS accuracy studies, which does NOT support acute wrist fracture, gross joint instability, or severe arthritis contraindications in SOL S6 cautions_en."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_dabbagh2023",
+          "finding": "7 studies (604 patients), Sn 0.57 (0.44–0.68), Sp 0.67 (0.52–0.79) match verbatim quote."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.tinel_wrist",
+      "sol_ref": "S6-7",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "st_carpal25",
+          "finding": "Stanford quote verifies tapping over volar carpal ligament/median nerve at carpal tunnel, but specifies \"for up to 60 seconds\" (not in SOL S6 text) and does not compare fingertip vs reflex hammer percussion."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_tinel_ncs2025",
+          "finding": "Quote supports interpreting positive Tinel as marker of severe/chronic sensory impairment, but does not define distal median-digit tingling/electric-shock radiation."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_tinel_meta2026",
+          "finding": "16 studies (2,471 participants), reflex hammer 62.1%/78.9% vs fingertip 40.0%/86.1% match PMID 42254332 verbatim."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_tinel_ncs2025",
+          "finding": "Quote directly supports \"do not base diagnosis or surgical decision on Tinel sign alone\", but does not cover avoiding open wounds, acute fractures, or infected areas."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_tinel_meta2026",
+          "finding": "16 studies (9 hammer / 8 fingertip) and exact pooled figures match PMID 42254332 verbatim."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.monofilament_10g",
+      "sol_ref": "S6-8",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "iwgdf_practical2023",
+          "finding": "IWGDF quote verifies two actual applications + one mock application (3 questions per site), but does not quote the three specific plantar sites (great toe, 1st MT head, 5th MT head) or 2-second timing (present elsewhere in IWGDF Appendix I)."
+        },
+        "positive_finding_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_monofilament_cal2024",
+          "finding": "SOURCE MISMATCH FOR NEW THRESHOLD: SOL S6 introduced IWGDF's \"at least two incorrect responses out of three indicate LOPS\", but field_sources still points to pm_monofilament_cal2024 (which only discusses ulcer/amputation prevention). Needs IWGDF 2023 Appendix I verbatim quote for the 2-of-3 rule."
+        },
+        "limitations_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_dunker2023",
+          "finding": "ROUND-17 REGRESSION: field_sources.limitations_en quote still silently deletes PPV/NPV/LR clauses between \"0.87).\" and \"The SWME...\" WITHOUT explicit \"...\" ellipsis (already fixed in Antigravity bf4e7bc7, not yet carried into Claude S6 patch)."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_monofilament_cal2024",
+          "finding": "Quote verifies calibration/device reliability only; does NOT support avoiding ulcers/calluses/scars/sliding (IWGDF 2023) or avoiding hot packs/moxibustion over insensate skin (ADA/NIDDK)."
+        },
+        "accuracy_and_population": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_wang2017",
+          "finding": "Wang 2017 (8 trials vs NCS: Sn 0.53, Sp 0.88, LR+ 4.56) and Dunker 2023 (506 patients: Sn 0.60, Sp 0.82) match verbatim abstracts."
+        }
+      }
+    },
+    {
+      "exam_id": "exam.tuning_fork_128hz",
+      "sol_ref": "S6-9",
+      "fields": {
+        "procedure_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "iwgdf_practical2023",
+          "finding": "IWGDF quote verifies dorsal distal phalanx of first toe; 2 vibrating + 1 sham application and proximal escalation (medial malleolus/tibial tuberosity) are outside the single short quote."
+        },
+        "positive_finding_en": {
+          "verdict": "CONFLICT",
+          "attached_source": "pm_ttf2024",
+          "finding": "PROTOCOL-VS-SOURCE MISMATCH: SOL S6 positive_finding_en adopts IWGDF's on/off sham threshold (\"at least two incorrect responses out of three\"), whereas the attached field_sources.positive_finding_en quote (pm_ttf2024) defines a TIMED 4.8-second cutoff! Attach iwgdf_practical2023 verbatim quote to positive_finding_en instead of pm_ttf2024."
+        },
+        "limitations_en": {
+          "verdict": "SUPPORTED",
+          "attached_source": "pm_dspn_consensus2026",
+          "finding": "Correctly qualifies that 4.8s timed cutoff (76%/77%) and absent sensation (70%/90%) are study/method-specific and combines with monofilament + pinprick/temperature per PMID 42928304."
+        },
+        "cautions_en": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_dspn_consensus2026",
+          "finding": "Quote directly supports screening diabetic patients even without pain/symptoms, but does not state avoiding ulcers/infected wounds/fractures or 128-Hz-only frequency rule."
+        },
+        "accuracy_and_population": {
+          "verdict": "PARTIALLY_SUPPORTED",
+          "attached_source": "pm_ttf2024",
+          "finding": "Numbers (149 outpatients; 4.8s mild 76%/77%; absent severe 70%/90%) match PMID 38862223 verbatim, BUT note that accuracy comes from a TIMED 128-Hz protocol whereas procedure_en teaches the IWGDF 2-of-3 on/off sham protocol (no diagnostic accuracy figure for IWGDF 2-of-3 is invented here; keep caveat explicit)."
+        }
+      }
+    }
+  ],
+  "priority_fixes_recommended_for_claude_before_landing": [
+    "1. Fix 2 UNSUPPORTED cautions_en quotes (exam.thessaly_test BMI quote mismatched after BMI moved to limitations_en; exam.phalen_test ROB quote mismatched to fracture/arthritis cautions).",
+    "2. Fix 1 CONFLICT in exam.tuning_fork_128hz positive_finding_en (IWGDF 2-of-3 on/off threshold paired with timed 4.8s pm_ttf2024 quote) and exam.monofilament_10g positive_finding_en (IWGDF 2-of-3 threshold paired with calibration quote).",
+    "3. Pull Antigravity Round-17 fixes from bf4e7bc7 (add PMID 41834844 to Lachman sources[], add PMID 34993555 to Thessaly sources[], add \"...\" ellipsis to Monofilament limitations_en quote).",
+    "4. Add st_shoulder25 URL to exam.hawkins_kennedy sources[], remove or locally verify PMC4935057 on S6-1/2/3, and verify Jobe \"maximum LR+ 1.5\" verbatim against PMID 37547080."
+  ]
+}

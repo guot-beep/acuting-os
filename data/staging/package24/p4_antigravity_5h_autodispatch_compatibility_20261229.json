@@ -1,0 +1,79 @@
+{
+  "assessment_id": "p4_antigravity_5h_autodispatch_compatibility_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "SOL / Ting Sprint 02 (2026-12-29) — P4: Read-Only Compatibility Assessment for 5-Hour Rotation Auto-Dispatch",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_COMPATIBILITY_ASSESSMENT",
+  "compliance_invariants": {
+    "built_second_controller": false,
+    "registered_windows_task_scheduler": false,
+    "ui_keyboard_mouse_automation_or_login_bypass": false,
+    "read_private_credentials": false,
+    "enabled_paid_api": false
+  },
+  "local_environment_probe_readonly": {
+    "os": "Windows (PowerShell 5.1)",
+    "agy_cli_in_path": false,
+    "antigravity_cli_in_path": false,
+    "note": "Ran read-only Get-Command agy / antigravity; neither binary is currently installed in PATH on this machine. All capability statuses below explicitly distinguish official antigravity.google platform support vs local host test status."
+  },
+  "six_capability_ratings": [
+    {
+      "capability": "1. Official CLI (官方支援的 CLI)",
+      "rating": "SUPPORTED",
+      "local_host_status": "NOT_TESTED (agy binary not installed in PATH on this Windows host)",
+      "evidence": "Official Google Antigravity CLI (`agy`) is documented at antigravity.google/docs/cli/reference.md and builtin skill antigravity-guide/references/cli.md. Authenticates via Ting's existing Google account plan (no separate paid Gemini API key required, unlike the Python SDK which uses GEMINI_API_KEY and is excluded under no-paid-API rule)."
+    },
+    {
+      "capability": "2. Non-Interactive Task Execution (非互動式任務執行)",
+      "rating": "SUPPORTED",
+      "local_host_status": "NOT_TESTED (pending agy CLI install by Ting)",
+      "evidence": "Official `agy -p \"<prompt>\"` / `--print` runs a single prompt headlessly, writes clean output to stdout (logs to stderr), supports `--output-format json|stream-json`, `--mode plan|accept-edits`, `--sandbox`, and exits automatically upon completion."
+    },
+    {
+      "capability": "3. Job Status Query (工作狀態查詢)",
+      "rating": "PARTIAL",
+      "local_host_status": "NOT_TESTED",
+      "evidence": "`agy` supports `--output-format stream-json` for live progress streaming and `--conversation <id>` / `-c` for session resume, but does NOT provide a standalone multi-agent job-status server. Claude's single controller must track PID/running/completed state in a repo-external or git status ledger."
+    },
+    {
+      "capability": "4. Task Completion Notification (任務完成通知)",
+      "rating": "PARTIAL",
+      "local_host_status": "NOT_TESTED",
+      "evidence": "Headless `agy -p` terminates with standard OS exit code + stdout JSON payload (plus Antigravity Hooks documented at antigravity.google/docs/hooks.md). No built-in cross-agent push queue; Claude's controller should detect completion via child-process exit code + verifying pushed staging branch SHA and handoff Markdown file."
+    },
+    {
+      "capability": "5. Available Quota Information (可用額度資訊)",
+      "rating": "SUPPORTED",
+      "local_host_status": "NOT_TESTED (pending agy CLI install)",
+      "evidence": "Official docs specify `agy usage` and machine-readable `agy usage --json` (prints model-group remaining quota % and 5-hour/weekly reset countdown on consumer plans, or Workspace quota summary) without launching the interactive TUI or reading private credential files."
+    },
+    {
+      "capability": "6. Safe Task Claiming Mechanism (安全的任務領取機制)",
+      "rating": "UNSUPPORTED",
+      "local_host_status": "UNSUPPORTED_NATIVELY (must live in Claude controller)",
+      "evidence": "`agy` CLI is an executor, not a distributed queue coordinator. It has no native lease/lock mechanism to prevent two agents from editing the same branch or colliding with Claude/Codex."
+    }
+  ],
+  "minimal_integration_proposal_for_claude_controller": {
+    "owner": "Claude Code (sole controller; Antigravity acts strictly as stateless headless worker)",
+    "prerequisites_by_ting": [
+      "1. Install official `agy` CLI on the Windows host and complete one-time interactive Google sign-in (`agy` -> Continue with Google; uses existing plan quota, zero paid API).",
+      "2. Verify `agy --version` and `agy usage --json` return exit code 0 in PowerShell."
+    ],
+    "five_step_safe_rotation_protocol": [
+      "Step 1 (Quota Pre-Flight): Claude controller runs `agy usage --json` (read-only). If remaining quota is below threshold, skip Antigravity slot and rotate to next available worker cleanly.",
+      "Step 2 (Atomic Lease Claim): Claude controller writes a single task lease file (e.g., `task_id`, `owner: \"antigravity\"`, `allowed_branch`, `allowed_scope_glob`, `base_main_sha`, `lease_expires_at` = +4.5h) BEFORE invoking Antigravity, preventing concurrent branch overlap.",
+      "Step 3 (Sandboxed Headless Execution): Controller invokes `agy -p <dispatch_prompt_file> --mode accept-edits --sandbox --output-format json` inside a dedicated isolated git worktree checked out on the leased staging branch only.",
+      "Step 4 (Automated Verification Gate): On process exit, controller checks exit code == 0, runs `node scripts/check-delivery-scope.js --strict origin/<leased_branch>` (must be HARD 0), verifies JSON parse + updated `SOL_AND_CLAUDE_HANDOFF_<YYYYMMDD>.md`, and records full 40-char commit SHA.",
+      "Step 5 (Release / Fail-Safe): Controller marks lease `completed` or `blocked_timeout` and never auto-merges to `main` or deploys (`Production Authorization = NOT_GRANTED`)."
+    ],
+    "explicit_exclusions": [
+      "Do NOT use Python SDK (`pip install google-antigravity`) because it relies on `GEMINI_API_KEY` (paid API).",
+      "Do NOT use GUI/PowerShell SendKeys/AutoHotkey to drive the Antigravity desktop app.",
+      "Do NOT parse `~/.gemini/` auth tokens directly; rely strictly on official `agy usage --json`."
+    ]
+  }
+}
