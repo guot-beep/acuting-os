@@ -1,0 +1,73 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s1_live",
+  "batch": "tier_labels",
+  "branch": "claude/rf-tier-3-20261229",
+  "base_main_sha": "7266d96d",
+  "applied_at": "2026-12-29T23:04:15.025Z",
+  "files": [
+    "data/pathology/red_flag_registry.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.tier",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "path": "tier",
+      "before": "urgent_referral",
+      "before_absent": false,
+      "after": "emergency_referral"
+    },
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.tier_basis",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "path": "tier_basis",
+      "before": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "before_absent": false,
+      "after": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.tier",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "path": "tier",
+      "before": "urgent_referral",
+      "before_absent": false,
+      "after": "emergency_referral"
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.tier_basis",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "path": "tier_basis",
+      "before": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "before_absent": false,
+      "after": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.tier",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.breech_presentation.legacy03",
+      "path": "tier",
+      "before": "urgent_referral",
+      "before_absent": false,
+      "after": "emergency_referral"
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.tier_basis",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.breech_presentation.legacy03",
+      "path": "tier_basis",
+      "before": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "before_absent": false,
+      "after": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
+    }
+  ]
+}
