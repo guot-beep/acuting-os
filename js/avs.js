@@ -395,8 +395,40 @@
     stated_absent: "寫明沒有", unrecognized_token: "不認得的旗標代碼", no_engine_rule: "沒有對應的提醒規則", pain_radiation: "疼痛放射,不是放療"
   };
   const PHASE_ZH = { active: "正在接受治療", post_treatment: "已結束或曾接受,不是治療中。血球數、感染、出血等治療後影響是否需要追蹤,請確認;病歷沒有寫病人有這些問題", not_started: "還沒開始,不是治療中。請確認是否已安排", uncertain: "治療狀態不明,請確認是進行中、已結束還是還沒開始" };
-  /** 判讀結果 → 幾行中文。tone: conflict / active / review / allergy / unresolved / cleared */
-  function describeSafety(a) {
+  // 英文模式用(Ting 2026-12-29)。只翻介面的話;病歷原文照引,不翻。每個代碼都要有,test-c8-rc-integration.js 會查。
+  const TOKEN_EN = { "safety.anticoagulant": "anticoagulant", "safety.antiplatelet": "antiplatelet", "safety.active_chemotherapy": "Chemotherapy", "safety.active_radiation": "Radiation therapy", "safety.immunosuppressed": "Immunosuppression", "safety.pregnancy": "Pregnancy", "safety.bleeding_tendency": "Bleeding tendency", "safety.pacemaker": "Pacemaker", "safety.diabetes": "Diabetes", "safety.active_heavy_bleeding": "Heavy bleeding", "safety.post_exertional_malaise": "Post-exertional malaise", "safety.hormone_sensitive_malignancy": "Hormone-sensitive cancer", "safety.potassium_restriction_ordered": "Potassium restriction order" };
+  const SOURCE_EN = { visit_flag: "Safety flag (this visit)", case_flag: "Safety flag (case)", ledger: "Medication ledger", visit_medication: "Western medicine card (this visit's SOAP)", current_meds: "Current medications field", visit_meds_text: "Western medicine text (this visit's SOAP)", allergies: "Allergies field" };
+  const REASON_EN = {
+    stated: "recorded as present", not_stopped: "recorded as not stopped", canonical_token: "standard flag", legacy_token: "standard flag (older form)", ledger_current: "in use", ledger_prn: "as needed", visit_medication: "selected this visit",
+    mention_only: "name only; does not say whether it is in use", listed_as_current: "listed under current medications, with no date", class_unconfirmed: "general term only; type and drug not known", symptom_not_tendency: "describes bleeding, not a bleeding tendency", status_vs_stop_date: "marked in use but has a stop date",
+    stated_uncertain: "worded as uncertain", positive_test: "positive pregnancy test recorded", stated_unknown: "recorded as unknown", not_assessed: "not asked or not checked yet", absence_expired: "case record says no, but with no date; not confirmed this visit",
+    stated_past: "past history", stated_resolved: "stopped or ended", stated_recently_stopped: "stopped recently", ledger_stopped: "stopped", ledger_status_unknown: "status blank or unclear", temporarily_held: "on hold", not_started: "not started yet",
+    id_name_mismatch: "the linked drug does not match the name", family_history: "family history", subject_unclear: "unclear whether this is about the patient or someone else", about_someone_else: "about someone else, not the patient",
+    ambiguous_term: "the term has two meanings", compound_term: "part of a different term", negative_result: "recorded as negative, but unclear", planned_or_advised: "looks like advice or a plan, not current use", not_about_now: "not about the present", borderline: "borderline or early stage", review_prompt: "review prompt from the menu",
+    allergy_only: "allergy", allergy_negated: "no allergy recorded; does not say whether it is in use", allergy_but_in_use: "recorded as an allergy and also as in use", allergy_with_other_text: "other text after the allergy could not be read",
+    negation_with_other_text: "recorded as no, but with other text beside it", negation_not_understood: "the negative wording could not be read", negation_recent_only: "says no only for the recent period", negation_scope_unclear: "unclear what the “no” applies to", negation_about_something_else: "the “no” is about something else",
+    stated_absent: "recorded as absent", unrecognized_token: "unrecognized flag code", no_engine_rule: "no matching reminder rule", pain_radiation: "radiating pain, not radiation therapy"
+  };
+  const PHASE_EN = { active: "treatment under way", post_treatment: "treatment ended or was given in the past; not in active treatment. Please confirm whether later effects such as blood counts, infection or bleeding need follow-up. The record does not say the patient has these problems", not_started: "not started; not in active treatment. Please confirm whether it is scheduled", uncertain: "treatment status unclear. Please confirm whether it is under way, finished or not started" };
+  function describeSafetyEn(a) {
+    const drug = (label) => String(label || "").replace(/^([^\u3400-\u9fff]*[A-Za-z][^\u3400-\u9fff]*?)\s*[\u3400-\u9fff].*$/, "$1");   // 藥物庫的名稱是「英文 中文」;只有中文名時照留
+    const src = (r) => `${SOURCE_EN[r.source] || r.source} “${r.raw}”: ${REASON_EN[r.reason] || r.reason}${r.source === "ledger" && r.state === "discontinued" ? ` (stopped: ${r.stopApprox || "date not entered"})` : ""}`;
+    const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const title = (it) => { const cls = it.tokens.map((t) => TOKEN_EN[t] || t).join(" or "); return it.label ? `${drug(it.label)} (${cls})` : upper(cls); };
+    const line = (it, tone, lead) => ({ tone, text: `${title(it)}: ${lead}`, sources: it.evidence.map(src) });
+    const out = [], known = a.items.filter((it) => it.tokens.some((t) => TOKEN_EN[t]));
+    for (const it of known.filter((x) => x.conflict)) out.push(line(it, "conflict", "the record is inconsistent; please confirm"));
+    for (const it of known.filter((x) => x.level === "L1")) out.push(line(it, "active", it.phase ? PHASE_EN.active : it.kind ? (it.prn ? "used as needed (PRN)" : "in use") : "present"));
+    for (const it of known.filter((x) => x.level === "L2" && !x.conflict)) out.push(line(it, "review", it.phase ? PHASE_EN[it.phase] : `${REASON_EN[it.why] || "unclear wording"}; please confirm`));
+    for (const x of a.allergies) out.push({ tone: "allergy", text: `${drug(x.label)}: allergy recorded. ${x.inUse ? "Use is also recorded; please confirm" : "An allergy record does not mean it is in use"}`, sources: x.evidence.map((r) => `${SOURCE_EN[r.source]} “${r.raw}”`) });
+    if (a.unresolved.length) out.push({ tone: "unresolved", text: "No matching rule, so no reminder will be produced", sources: [...new Set(a.unresolved.map((r) => `${SOURCE_EN[r.source] || ""} “${r.raw}”`))] });
+    const inConflict = new Set(known.filter((x) => x.conflict).flatMap((x) => x.evidence));
+    for (const it of known.filter((x) => x.level === "L0" && !x.evidence.every((r) => inConflict.has(r)))) out.push(line(it, "cleared", { other_person: "not about the patient; no reminder", unrelated: "same word, different meaning; no reminder" }[it.status] || "recorded as absent; no reminder"));
+    return out;
+  }
+  /** 判讀結果 → 幾行字(預設中文;lang = "en" 給英文模式)。tone: conflict / active / review / allergy / unresolved / cleared */
+  function describeSafety(a, lang) {
+    if (lang === "en") return describeSafetyEn(a);
     const src = (r) => `${SOURCE_ZH[r.source] || r.source}「${r.raw}」${REASON_ZH[r.reason] || r.reason}${r.source === "ledger" && r.state === "discontinued" ? `(停用時間:${r.stopApprox || "沒填"})` : ""}`;
     const title = (it) => { const cls = it.tokens.map((t) => TOKEN_ZH[t] || t).join("或"); return it.label ? `${it.label}(${cls})` : cls; };
     const line = (it, tone, lead) => ({ tone, text: `${title(it)}:${lead}`, sources: it.evidence.map(src) });
@@ -418,7 +450,7 @@
   /** 草稿缺什麼(只提示,不擋)。勾了中藥注意事項、卻沒有用藥列:可能是用藥漏填。 */
   function draftWarnings(draft) {
     const d = draft || {}, texts = [...(d.renderedAdvice || []).filter((a) => a.selected !== false), ...(d.clinicianAddedAdvice || [])].filter((a) => a.category === "herb_caution" && String(a.text_zh || "").trim()).map((a) => String(a.text_zh).trim());
-    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `這份摘要沒有任何用藥列,這 ${texts.length} 句「中藥注意事項」會單獨印給病人。如果是用藥漏填,請先補。`, texts }] : [];
+    return texts.length && !(d.medicationInstructionsSnapshot || []).length ? [{ code: "herb_caution_without_medication_rows", message_zh: `這份摘要沒有任何用藥列,這 ${texts.length} 句「中藥注意事項」會單獨印給病人。如果是用藥漏填,請先補。`, message_en: `This summary has no medicine rows, so ${texts.length === 1 ? "this herb caution" : `these ${texts.length} herb cautions`} will print on the patient sheet alone. If a medicine was left out, add it first.`, texts }] : [];
   }
 
   /* ---- 療法來源解析(§7)------------------------------------------------
@@ -1018,6 +1050,7 @@ ${sec("下次回診", snapshot.followUpSnapshot ? `<p>回診安排:${esc(snapsho
     explainSafetyFlags,
     assessSafety,
     describeSafety,
+    SAFETY_TEXT: { zh: { token: TOKEN_ZH, source: SOURCE_ZH, reason: REASON_ZH, phase: PHASE_ZH }, en: { token: TOKEN_EN, source: SOURCE_EN, reason: REASON_EN, phase: PHASE_EN } },
     draftWarnings,
     inferModalitiesFromText,
     resolveModalities,

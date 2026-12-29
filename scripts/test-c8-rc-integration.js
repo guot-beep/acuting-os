@@ -20,13 +20,14 @@ const check = (id, fn) => { let r; try { r = fn(); } catch (e) { r = "丟例外:
 
 // app.js 真的函式 + 指定版本的引擎
 const site = (avsSrc, appSrc, names) => {
-  const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K });
+  const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K, contentMode: "bilingual" });
   vm.runInContext(avsSrc, box);
   vm.runInContext((/^const avsDrugRecords = /m.test(appSrc) ? extractConsts(appSrc, ["avsDrugRecords"]) : "") + extractFunctions(appSrc, names), box);
   return { box, alerts, AVS: box.AcuTingAVS };
 };
 const COMMON = ["avsAgentNameOf", "buildAvsDraftFor", "avsRenderChecked", "avsRenderTextChecked", "escapeHtml", "escapeAttribute", "renderAvsMedExclusions"];
-const NEW = site(read("js/avs.js"), read("app.js"), [...COMMON, "renderAvsSafetyReview", "avsDraftWarningsHtml"]), OLD = site(old("js/avs.js"), old("app.js"), COMMON);
+const SCREEN = ["modeText", "avsAgentNameEn", "avsCareNameEn", "renderAvsCheckout", "shortCitation"];
+const NEW = site(read("js/avs.js"), read("app.js"), [...COMMON, ...SCREEN, "renderAvsSafetyReview", "avsDraftWarningsHtml"]), OLD = site(old("js/avs.js"), old("app.js"), COMMON);
 
 // ---- 虛構病例
 const row = (x) => ({ id: "exp.fake", agentId: "", nameText: "", doseText: "", frequencyText: "", status: "current", events: [], ...x });
@@ -182,6 +183,18 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("本次西藥文字/跟勾的藥卡同一個藥 → 只列一次", () => read2({ westernMeds: "warfarin", medicationLinks: ["drug.warfarin"] }) === AC1 + "/active" || read2({ westernMeds: "warfarin", medicationLinks: ["drug.warfarin"] }));
   check("本次西藥文字/這次寫停了、目前用藥欄還寫在用 → 列矛盾", () => { const got = read2({ westernMeds: "stopped warfarin" }, { currentMeds: "warfarin 5 mg daily" }); return got === AC1 + "/conflict" || got; });
   check("本次西藥文字/提醒預設勾選,原文不印給病人、不進定稿", () => { const k = plain(mk({}, { westernMeds: "Eliquis 5 mg SECRETWORD" })), d = NEW.box.buildAvsDraftFor(k, noteOf(k)), s = NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")[0]; return (d.renderedAdvice.some((a) => a.selected && /抗凝血/.test(a.text_zh)) && !JSON.stringify(s).includes("SECRETWORD") && !NEW.AVS.renderPatientHtml(s, {}).includes("SECRETWORD")) || JSON.stringify(s).slice(0, 300); });
+  // 結帳畫面英文模式(Ting 2026-12-29):介面全英文;病人會拿到的字、病歷原文、藥名與題目照原樣
+  vm.runInContext((read("app.js").match(/^const (?:AVS_(?:CATEGORY|EVIDENCE_TYPE)_LABELS(?:_EN)? = \{[\s\S]*?\n\};|avsCategoryLabel = .*)$/gm) || []).join("\n").replace(/^const /gm, "var ") + "\nvar avsWorkingDraft = null, SCR = {}; function wireAvsCheckoutEvents() {} function avsCheckoutContext() { return SCR; } var document = { querySelector: () => SCR.body };", NEW.box);
+  const coScreen = (k, mode, snaps, draft) => { const n = { ...noteOf(k), avsSnapshots: snaps || [] }; NEW.box.contentMode = mode; NEW.box.SCR = { kase: k, note: n, body: { innerHTML: "" } }; NEW.box.avsWorkingDraft = draft === undefined ? NEW.box.buildAvsDraftFor(k, n) : draft; NEW.box.renderAvsCheckout(); const h = NEW.box.SCR.body.innerHTML; NEW.box.contentMode = "bilingual"; return h; };
+  const HAN = /[\u3400-\u9fff]/;
+  // 可以留中文的只有:可編輯的病人文字、病歷原文引號內、藥名表格、自我觀察題目
+  const chrome = (h) => h.replace(/<textarea[\s\S]*?<\/textarea>/g, "").replace(/“[^”]*”/g, "").replace(/<td>[^<]*<\/td>/g, "").replace(/<label class="avs-co-watch-row">[\s\S]*?<\/label>/g, "").replace(/<div class="avs-co-why">[\s\S]*?<\/div>/g, "");
+  for (const n of names) check(`英文模式/${n}:介面沒有中文`, () => { const h = chrome(coScreen(CASES[n], "english")), i = h.search(HAN); return i < 0 ? h.includes("Safety check") || "沒有畫面" : h.slice(Math.max(0, i - 60), i + 60); });
+  check("英文模式/已定稿、歷史版本、更正草稿:介面沒有中文", () => { const k = CASES["用藥帳使用中"], d = plain(NEW.box.buildAvsDraftFor(k, noteOf(k))), l1 = plain(NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")), c = plain(NEW.AVS.createCorrectionDraft(l1)), l2 = plain(NEW.AVS.finalizeSnapshot([...l1, c], c.id, "2026-12-29T00:00:00Z")); const bad = [coScreen(k, "english", l1, null), coScreen(k, "english", l2, null), coScreen(k, "english", [...l1, c], c)].map(chrome).find((h) => HAN.test(h)); return !bad || bad.slice(Math.max(0, bad.search(HAN) - 80), bad.search(HAN) + 60); });
+  check("英文模式/代碼表中英一一對應,英文裡沒有中文", () => { const { zh, en } = NEW.AVS.SAFETY_TEXT, bad = []; for (const g of Object.keys(zh)) { if (Object.keys(zh[g]).sort().join() !== Object.keys(en[g]).sort().join()) bad.push(g); for (const [k, v] of Object.entries(en[g])) if (!v || HAN.test(v)) bad.push(k); } return !bad.length || bad.join(); });
+  check("英文模式/每個案例的行數、語氣、來源數跟中文相同", () => { const bad = names.filter((n) => { const a = NEW.AVS.assessSafety({ kase: CASES[n], note: noteOf(CASES[n]), drugs: K.pharmDrugs.records }), s = (l) => NEW.AVS.describeSafety(a, l).map((x) => x.tone + x.sources.length).join(); return s("zh") !== s("en"); }); return !bad.length || bad.join(); });
+  check("英文模式/不叫人停藥、改藥、調劑量,也不說能不能治療", () => { const bad = Object.values(NEW.AVS.SAFETY_TEXT.en).flatMap((g) => Object.values(g)).filter((t) => /\b(?:stop taking|discontinue|reduce|increase|contraindicat|do not treat|safe to|avoid)/i.test(t)); return !bad.length || bad.join(); });
+  check("英文模式/病人紙本跟中文模式逐字相同", () => { const bad = names.filter((n) => { NEW.box.contentMode = "english"; const h = NEW.box.avsRenderChecked(NEW.box.buildAvsDraftFor(CASES[n], noteOf(CASES[n])), CASES[n], noteOf(CASES[n])); NEW.box.contentMode = "bilingual"; return h !== web[n]; }); return !bad.length || bad.join(); });
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));
