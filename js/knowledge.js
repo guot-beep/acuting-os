@@ -2071,7 +2071,7 @@
       boxed,
       acuBlock,
       detailSection("禁忌", "Contraindications", pair(record.contraindications_zh, record.contraindications_en)),
-      detailSection(...((record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
+      detailSection(...((record.herb_drug_interactions_graded || []).some((g) => g && asList(g.sources).some((s) => !/^dailymed:/.test(s))) ? ["與中藥、補充劑的交互作用", "Herb and supplement interactions"] : (record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
         // 只有逐味分級的那幾張是標籤點名的;自由註記不一定,標題不替它宣稱。
         // herb_drug_interactions_graded(8 種藥)逐味列出標籤點名的中藥 ——
         // 對一個中西醫並用的診所,這是這張卡最直接的用途,先前完全沒上過畫面。
