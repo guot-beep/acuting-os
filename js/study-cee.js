@@ -77,7 +77,7 @@
     const course = root.AcuTingStudyCourse;
     const app = () => root.ACUTING_APP_DATA || {};
     const progress = makeProgress((() => { try { return root.localStorage; } catch (_) { return null; } })());
-    const st = { page: "dash", branch: "", node: "", leaf: "", cover: false, shown: new Set(), table: "shu",
+    const st = { page: "dash", tier: "core", branch: "", node: "", leaf: "", cover: false, shown: new Set(), table: "shu",
       region: "", symptom: "", step: "", ddx: "", family: "", pattern: "", filter: { type: "", channel: "", region: "", due: false }, deck: null };
     let pointMap, itemList, itemMap;
 
@@ -164,7 +164,7 @@
         add({ id: `pattern|${r.id}`, type: "pattern", pattern: r.id, q: [`${r.name_zh}：主症、舌脈、治則？`, `${r.name_en}: key signs, tongue, pulse, principle?`], body: () => patternBody(r) });
       return out;
     }
-    const row = (zh, en, value) => value ? `<dt>${text(zh, en)}</dt><dd>${value}</dd>` : "";
+    const row = (zh, en, value) => value ? `<dt>${pair(zh, en)}</dt><dd>${value}</dd>` : "";
     const examBody = r => `<dl class="cee-facts">${row("操作", "Procedure", show(r.procedure_zh, r.procedure_en))}
       ${row("陽性", "Positive", show(r.positive_finding_zh, r.positive_finding_en))}${row("提示", "Suggests", show(r.screens_for_zh, r.screens_for_en))}
       ${row("限制", "Limits", show(r.limitations_zh, r.limitations_en))}${row("注意", "Caution", show(r.cautions_zh, r.cautions_en))}</dl>`;
@@ -317,15 +317,38 @@
     const uniq = rowsIn => [...new Map(rowsIn.map(r => [r.id, r])).values()];
     const condLink = c => `<button type="button" data-cond="${esc(c.id)}">${show(c.name_zh, c.name_en)} →</button>`;
     const examLink = e => `<button type="button" data-exam="${esc(e.id)}">${show(e.name_zh, e.name_en)} →</button>`;
-    const none = (zh, en) => `<p class="cee-gap">${text(zh, en)}</p>`;
+    const none = (zh, en) => `<p class="cee-gap">${pair(zh, en)}</p>`;
     /* 走到警訊這一步就是要看警訊,不再多按一次 */
     const openFlags = c => (ctx.api.redFlagsHtml?.(c) || "").replace(/^<details/, "<details open");
+    function tiers(active="") {
+      const exams=ctx.exams(), marks=progress.read(), learned=exams.filter(e=>marks["exam|"+e.id]?.s==="learned").length;
+      const unavailable=progress.error()==="unreadable";
+      const {answered=0,correct=0}=ctx.quizStats?.() || {};
+      const tier=(id,title,stats)=>`<button type="button" data-cee="tier" data-val="${id}" ${active?`aria-pressed="${id===active}"`:""}>
+        <strong>${title}</strong>${stats}</button>`;
+      return `<div class="cee-tiers" role="group" aria-label="SWCS">
+        ${tier("core",pair("核心考試 — 50","Core Examination — 50"),`
+          ${unavailable ? `<span>${pair("無法讀取本機進度","Device progress unavailable")}</span>` : `
+          <span>${progress.error()?pair("本頁已學","Learned this session"):pair("本機已學","Learned on device")} <b>${learned} / 50 · ${learned*2}%</b></span>
+          <progress max="50" value="${learned}" aria-label="${text("核心考試進度","Core examination progress")}"></progress>`}
+          <small>${pair("答對／作答","Session correct / answered")} <b>${correct} / ${answered}</b></small>`)}
+        ${tier("extension",pair("臨床延伸 — 10","Clinical Extension — 10"),`
+          <span>${pair("未開放","Not open")}</span>
+          <small>${pair("已學","Learned")} <b>— / 10</b> · ${pair("無測驗","Quiz unavailable")}</small>`)}
+      </div>`;
+    }
     function swcs() {
       const exams = ctx.exams(), inRegion = id => exams.filter(e => EXAM_REGION[e.region] === id);
-      const head = `${back("dash", "入診考", "Clinic Entry Exam")}<h3>${pair("西醫臨床 1–3", "SWCS 1–3")}</h3>
-        <div class="cee-regions" role="group" aria-label="${text("身體部位", "Body region")}">${SWCS.map(id => `<button type="button" data-cee="region" data-val="${id}" aria-pressed="${st.region === id}">${pair(...REGIONS[id])} · ${inRegion(id).length || text("缺口", "Gap")}</button>`).join("")}</div>`;
-      if (!st.region) return head + `<p>${text("先選部位，再照看診順序走：症狀、解剖、鑑別、檢查、判讀、警訊。", "Choose a region, then follow the visit order: symptom, anatomy, differential, exam, interpretation, red flags.")}</p>
-        ${none("理學檢查卡目前只有 SWCS 2 的 50 張。SWCS 1 技能與 SWCS 3 檢驗判讀還沒有卡片，先用 Board Prep。", "Exam cards cover SWCS 2 only (50). SWCS 1 skills and SWCS 3 lab interpretation have no cards yet. Use Board Prep.")}${ctx.courses()}`;
+      const title = `<button type="button" class="cee-back" data-cee="page" data-val="dash">← ${pair("入診考","Clinic Entry Exam")}</button>
+        <h3>${pair("西醫臨床 1–3", "SWCS 1–3")}</h3>${tiers(st.tier)}`;
+      if(st.tier==="extension")return title+`<p class="cee-gap" role="status">${pair("臨床延伸尚待核准，暫不提供教材或測驗。進度與核心考試分開計算。","Clinical Extension is awaiting approval. Lessons and quizzes are unavailable. Progress is separate from Core Examination.")}</p>`;
+      const head = title+`
+        ${exams.length<50?`<p class="cee-gap" role="status">${pair("可用核心卡","Core cards available")} ${exams.length} / 50</p>`:""}
+        <div class="study-actions"><button type="button" data-go="browse">${pair("速查核心卡","Browse core cards")}</button>
+        ${ctx.quizStats?.().ready?`<button type="button" data-go="start">${pair("核心自測 5 題","Core quiz · 5 questions")}</button>`:""}</div>
+        <div class="cee-regions" role="group" aria-label="${text("身體部位 · Body region", "Body region")}">${SWCS.map(id => `<button type="button" data-cee="region" data-val="${id}" aria-pressed="${st.region === id}">${pair(...REGIONS[id])} · ${inRegion(id).length || pair("缺口", "Gap")}</button>`).join("")}</div>`;
+      if (!st.region) return head + `<p>${pair("選擇部位，依序查看症狀、解剖、鑑別、檢查、判讀與警訊。","Choose a region to explore symptoms, anatomy, differential, exams, interpretation and red flags.")}</p>
+        <p class="cee-gap">${pair("核心考試採用西醫臨床二的理學檢查卡。西醫臨床一技能和三的檢驗判讀請見國考準備。","Core cards cover SWCS 2. See Board Prep for SWCS 1 skills and SWCS 3 lab interpretation.")}</p>${ctx.courses()}`;
       const all = inRegion(st.region);
       if (!all.length) return head + none("這個部位還沒有理學檢查卡。", "No physical exam cards for this region yet.");
       const allConds = uniq(all.flatMap(condsOf)), symptoms = uniq(allConds.flatMap(symsOf));
@@ -334,11 +357,11 @@
       const linked = all.filter(e => condsOf(e).some(c => conds.includes(c))), loose = all.filter(e => !condsOf(e).length);
       const shownExams = picked ? linked : all;
       const steps = [
-        ["symptom", "症狀", "Symptom", symptoms.length, () => symptoms.length ? `<p>${text("選一個症狀，下面各步只留有連結的。", "Pick a symptom to narrow the next steps to linked records.")}</p><div class="cee-groups">${symptoms.map(s => `<button type="button" data-cee="symptom" data-val="${esc(s.id)}" aria-pressed="${picked === s}">${show(s.name_zh, s.name_en)}</button>`).join("")}</div>${picked ? `<button type="button" data-sym="${esc(picked.id)}">${text("看症狀卡", "Symptom card")} →</button>` : ""}` : none("這個部位的病症卡還沒有連到症狀。", "Condition cards for this region have no linked symptoms.")],
-        ["anatomy", "解剖", "Anatomy", text("缺口", "Gap"), () => none("檢查卡沒有獨立的解剖欄位，解剖資料檔也還是空的。先看每項檢查「提示」的構造。", "Exam cards have no anatomy field, and the anatomy files are still empty. See the structure named under each exam.") + `<ul>${shownExams.map(e => `<li>${show(e.name_zh, e.name_en)} — ${show(e.screens_for_zh, e.screens_for_en)}</li>`).join("")}</ul>`],
-        ["ddx", "鑑別", "Differential", conds.length, () => conds.length ? `<p>${text("只列檢查卡已經連好的病症，不是完整鑑別，也不是診斷。", "Only conditions already linked from exam cards. Not a full differential or a diagnosis.")}</p><ul class="cee-links">${conds.map(c => `<li>${condLink(c)}</li>`).join("")}</ul>` : none("沒有連到病症。", "No linked conditions.")],
-        ["exam", "檢查", "Physical exam", shownExams.length, () => `<ul class="cee-links">${shownExams.map(e => `<li>${examLink(e)}${condsOf(e).length ? "" : `<small>${text("沒有連到病症", "No condition link")}</small>`}</li>`).join("")}</ul>${picked && loose.length ? `<p class="cee-src">${text("另外", "Another")} ${loose.length} ${text("張沒有連到病症，取消症狀篩選就看得到。", "exams have no condition link. Clear the symptom to see them.")}</p>` : ""}
-          <button type="button" data-cee="deal" data-val="${esc(shownExams.map(e => "exam|" + e.id).join("\n"))}">${text("用這組翻卡", "Flashcards from this set")} · ${shownExams.length}</button>`],
+        ["symptom", "症狀", "Symptom", symptoms.length, () => symptoms.length ? `<p>${pair("選一個症狀，下面各步只留有連結的。", "Pick a symptom to narrow the next steps to linked records.")}</p><div class="cee-groups">${symptoms.map(s => `<button type="button" data-cee="symptom" data-val="${esc(s.id)}" aria-pressed="${picked === s}">${show(s.name_zh, s.name_en)}</button>`).join("")}</div>${picked ? `<button type="button" data-sym="${esc(picked.id)}">${pair("看症狀卡", "Symptom card")} →</button>` : ""}` : none("這個部位的病症卡還沒有連到症狀。", "Condition cards for this region have no linked symptoms.")],
+        ["anatomy", "解剖", "Anatomy", pair("缺口", "Gap"), () => none("檢查卡沒有獨立的解剖欄位，解剖資料檔也還是空的。先看每項檢查「提示」的構造。", "Exam cards have no anatomy field, and the anatomy files are still empty. See the structure named under each exam.") + `<ul>${shownExams.map(e => `<li>${show(e.name_zh, e.name_en)} — ${show(e.screens_for_zh, e.screens_for_en)}</li>`).join("")}</ul>`],
+        ["ddx", "鑑別", "Differential", conds.length, () => conds.length ? `<p>${pair("只列檢查卡已經連好的病症，不是完整鑑別，也不是診斷。", "Only conditions already linked from exam cards. Not a full differential or a diagnosis.")}</p><ul class="cee-links">${conds.map(c => `<li>${condLink(c)}</li>`).join("")}</ul>` : none("沒有連到病症。", "No linked conditions.")],
+        ["exam", "檢查", "Physical exam", shownExams.length, () => `<ul class="cee-links">${shownExams.map(e => `<li>${examLink(e)}${condsOf(e).length ? "" : `<small>${pair("沒有連到病症", "No condition link")}</small>`}</li>`).join("")}</ul>${picked && loose.length ? `<p class="cee-src">${pair("另外", "Another")} ${loose.length} ${pair("張沒有連到病症，取消症狀篩選就看得到。", "exams have no condition link. Clear the symptom to see them.")}</p>` : ""}
+          <button type="button" data-cee="deal" data-val="${esc(shownExams.map(e => "exam|" + e.id).join("\n"))}">${pair("用這組翻卡", "Flashcards from this set")} · ${shownExams.length}</button>`],
         ["read", "判讀", "Interpretation", shownExams.length, () => shownExams.map(e => `<details><summary>${show(e.name_zh, e.name_en)}</summary>${examBody(e)}</details>`).join("")],
         ["flags", "警訊", "Red flags", "", () => {
           const act = shownExams.filter(e => e.if_positive), withFlags = conds.map(c => [c, openFlags(c)]);
@@ -346,7 +369,7 @@
             ${withFlags.map(([c, html]) => `<div class="cee-flags"><strong>${show(c.name_zh, c.name_en)}</strong>${html || none("這張病症卡還沒有警訊資料。沒有資料不等於安全。", "No red flags entered on this card. Missing data does not mean safe.")}</div>`).join("")}
             ${!act.length && !conds.length ? none("沒有連到警訊。沒有資料不等於安全。", "No linked red flags. Missing data does not mean safe.") : ""}`; }]
       ];
-      return `${head}${picked ? `<p class="study-selection cee-picked">${show(picked.name_zh, picked.name_en)} <button type="button" data-cee="symptom" data-val="${esc(picked.id)}">${text("取消篩選", "Clear")}</button></p>` : ""}
+      return `${head}${picked ? `<p class="study-selection cee-picked">${show(picked.name_zh, picked.name_en)} <button type="button" data-cee="symptom" data-val="${esc(picked.id)}">${pair("取消篩選", "Clear")}</button></p>` : ""}
         <div class="cee-steps">${steps.map(([k, zh, en, n, body], i) => fold("step", k, `${i + 1}. ${pair(zh, en)}`, n, st.step === k, body)).join("")}</div>`;
     }
 
@@ -420,7 +443,13 @@
     const toggle = (key, val) => { st[key] = st[key] === val ? "" : val; };
     function click({ cee: action, val }) {
       const top = { top: true };
+      if (action==="tier") {
+        st.page="swcs";
+        st.tier=val==="extension"?"extension":"core";
+        return {focus:'[data-cee="tier"][aria-pressed="true"]'};
+      }
       if (action === "page") {
+        if(val==="swcs")st.tier="core";
         if (val === "channels") Object.assign(st, { page: "tree", branch: "channels", node: "", leaf: "" });
         else st.page = PAGES[val] ? val : "dash";
         st.shown.clear();
@@ -457,7 +486,7 @@
       st.filter[key] = key === "due" ? target.checked : target.value;
       return { focus: `[data-cee-filter="${key}"]` };
     }
-    return { view: () => `<section class="cee">${PAGES[st.page]()}</section>`, click, change, progress, items, state: st, reset: () => { st.page = "dash"; } };
+    return { tiers, view: () => `<section class="cee">${PAGES[st.page]()}</section>`, click, change, progress, items, state: st, reset: () => { st.page = "dash"; } };
   }
 
   root.AcuTingCee = { create, makeProgress, KEY, REGION_OF, EXAM_REGION, SWCS };
