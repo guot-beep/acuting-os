@@ -2,9 +2,9 @@
   "contract": "acuting-patient-education-v1",
   "package_id": "package08",
   "subpackage": "r4",
-  "revision": "r4-v2-c9-remediation-20261224",
+  "revision": 11,
   "branch": "antigravity/p08-patient-education-research-20261216",
-  "base_main_sha": "8da872e0",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "review_status": "draft",
   "production_authorization": "NOT_GRANTED",
   "mode_b_enabled": false,
@@ -420,13 +420,13 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately for saddle numbness, loss of bowel or bladder control, inability to urinate, or sudden foot drop or bilateral leg weakness.",
-          "text_zh": "若出現會陰部麻木、大小便失禁、無法排尿、突發垂足或雙腿無力，請立即前往急診。"
+          "text_en": "Seek emergency care immediately for saddle numbness, new loss of bowel or bladder control, inability to urinate, sudden foot drop, new bilateral leg weakness, rapidly worsening leg weakness, or severe unrelenting pain accompanied by fever.",
+          "text_zh": "若出現會陰部麻木、新發大小便失禁、無法排尿、突發垂足、新發雙腿無力、腿部無力快速加重，或劇痛無法緩解且伴隨發燒，請立即前往急診。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day medical evaluation for rapidly worsening leg weakness or severe unrelenting pain with fever.",
-          "text_zh": "若腿部無力快速加重，或劇痛無法緩解合併發燒，請於當日就醫評估。"
+          "text_en": "Seek same-day medical evaluation for significantly worsening leg pain or numbness that substantially interferes with daily activities, without the emergency warning signs above.",
+          "text_zh": "若腿部疼痛或麻木明顯惡化、嚴重影響日常活動，但未出現上述急診警訊，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -688,13 +688,13 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Call 911 or go to the nearest emergency room for immediate physical danger, self-harm injury, or chest pain with shortness of breath; call or text 988 in the US for immediate mental health crisis support.",
-          "text_zh": "若處於立即人身危險、自傷或伴隨胸痛與呼吸困難，請立刻撥打 911 急救電話或前往急診；心理危機支援請聯繫當地心理危機專線（美國可撥打或傳訊 988）。"
+          "text_en": "Call 911 or seek emergency care immediately for immediate physical danger, self-harm, imminent risk of harming yourself or others, inability to remain safe, chest pain, difficulty breathing, or agitation with fever and tremor after medication changes. For mental health crisis support, contact your local crisis service (call or text 988 in the US), but do not delay emergency care.",
+          "text_zh": "若出現立即人身危險、自傷、立即自傷或傷害他人的風險、無法確保自身安全、胸痛、呼吸困難，或調整藥物後出現躁動合併發燒與震顫，請立即撥打 911 或前往急診；心理危機支援可聯繫當地危機專線（美國可撥打或傳訊 988），但不得因此延誤急救。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day clinical evaluation for worsening panic, inability to care for daily needs, or agitation with fever and tremor after medication changes.",
-          "text_zh": "若恐慌急劇惡化、無法維持基本生活，或調整藥物後出現躁動合併發燒與震顫，請於當日就醫。"
+          "text_en": "Seek same-day clinical evaluation for rapidly worsening panic or impaired ability to manage basic daily activities if you can remain safe and have none of the emergency warning signs above.",
+          "text_zh": "若恐慌急劇惡化或已影響基本生活功能，但仍能確保自身安全且無上述急診警訊，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -864,13 +864,13 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately for severe worsening abdominal pain, rigid abdomen, inability to pass gas, or persistent vomiting.",
-          "text_zh": "若出現劇烈且持續加重之腹痛、腹部僵硬、無法排氣或持續嘔吐，請立即前往急診。"
+          "text_en": "Seek emergency care immediately for severe worsening abdominal pain, abdominal rigidity, inability to pass gas, persistent vomiting, bright red rectal bleeding with dizziness, continuous or heavy rectal bleeding, or sudden inability to pass stool with marked abdominal distension.",
+          "text_zh": "若出現劇烈且持續加重的腹痛、腹部僵硬、無法排氣、持續嘔吐、鮮血便伴隨頭暈、持續或大量直腸出血，或突然完全無法排便合併明顯腹脹，請立即前往急診。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day evaluation for bright red rectal bleeding with dizziness or sudden complete constipation with marked abdominal distension.",
-          "text_zh": "若出現鮮血便伴隨頭暈，或突發完全無法排便合併明顯腹脹，請於當日就醫評估。"
+          "text_en": "Seek same-day medical evaluation for small amounts of bright red rectal bleeding without the emergency warning signs above, or significantly worsening constipation while still able to pass gas and without those emergency warning signs.",
+          "text_zh": "若出現少量鮮血便而無上述急診警訊，或便秘明顯惡化但仍能排氣且無上述急診警訊，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -1049,13 +1049,13 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately if soaking through 1 or more pads or tampons every hour for 2 consecutive hours, feeling faint or short of breath, or having heavy bleeding with possible pregnancy.",
-          "text_zh": "若連續兩小時每小時濕透一片以上衛生棉或棉條、出現頭暈昏厥或呼吸急促，或可能懷孕伴隨大量出血，請立即前往急診。"
+          "text_en": "Seek emergency care immediately if soaking through one or more pads or tampons per hour for two consecutive hours, experiencing near-fainting, fainting, difficulty breathing, chest pain, a persistently rapid heartbeat at rest, profound weakness, or heavy bleeding with possible pregnancy.",
+          "text_zh": "若連續兩小時每小時濕透一片以上衛生棉或棉條、出現頭暈欲昏厥、昏厥、呼吸困難、胸痛、靜息時心跳持續過快、極度虛弱，或可能懷孕且伴隨大量出血，請立即前往急診。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day medical evaluation for passing large clots with marked fatigue, pallor, or rapid heartbeat.",
-          "text_zh": "若排出大塊血塊並伴隨明顯疲倦、臉色蒼白或心悸，請於當日就醫評估。"
+          "text_en": "Seek prompt same-day medical evaluation for passing large blood clots, especially with fatigue, pallor, or intermittent palpitations, without the emergency warning signs above.",
+          "text_zh": "若排出大塊血塊，尤其伴隨疲倦、臉色蒼白或間歇性心悸，但未出現上述急診警訊，請於當日儘速就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -1135,13 +1135,13 @@
       "defined_red_flags": [
         {
           "tier": "emergency",
-          "text_en": "Seek emergency care immediately for chest pain, shortness of breath, sudden severe headache, or heavy vaginal bleeding with dizziness.",
-          "text_zh": "若出現胸痛、呼吸困難、突發劇烈頭痛，或大量陰道出血伴隨頭暈，請立即前往急診。"
+          "text_en": "Call 911 or seek emergency care immediately for chest pain, difficulty breathing, sudden severe headache, heavy vaginal bleeding with dizziness, persistent palpitations with lightheadedness or near-fainting, imminent risk of harming yourself or others, or inability to remain safe. For mental health crisis support, contact your local crisis service (call or text 988 in the US), but do not delay emergency care.",
+          "text_zh": "若出現胸痛、呼吸困難、突發劇烈頭痛、大量陰道出血伴隨頭暈、持續心悸伴隨頭昏或近昏厥，或有立即自傷、傷害他人的風險或無法確保自身安全，請立即撥打 911 或前往急診；心理危機支援可聯繫當地危機專線（美國可撥打或傳訊 988），但不得因此延誤急救。"
         },
         {
           "tier": "same_day",
-          "text_en": "Seek same-day evaluation for persistent palpitations with lightheadedness or sudden severe mood crisis.",
-          "text_zh": "若持續心悸伴隨頭昏或出現突發嚴重情緒危機，請於當日就醫評估。"
+          "text_en": "Seek same-day medical evaluation if palpitations accompanied by lightheadedness have resolved, or if a severe emotional crisis occurs while you remain safe and have none of the emergency warning signs above.",
+          "text_zh": "若心悸伴隨頭昏但症狀現已停止，或出現嚴重情緒危機但仍能確保自身安全且無上述急診警訊，請於當日就醫評估。"
         },
         {
           "tier": "routine_follow_up",
@@ -1349,5 +1349,23 @@
     "tier_2_completed_translations": "en + zh-Hant base bilingual pairs present on 15/15 modules; extended locales (zh-Hans, ja, ko, es, ru, vi) = 0/15 (cleared placeholder drafts honestly)",
     "tier_3_needs_language_review": "zh-Hans, ja, ko, es, ru, vi (all 6 extended locales across 15 modules = 90 locale slots require qualified clinical translation + human language review before any patient delivery; NEVER marked approved)",
     "tier_4_needs_medical_review": "15/15 modules (all 15 draft modules awaiting SOL medical review and Ting D41 governance decision; edu.post_exercise_soreness also awaits C9 sym.myalgia canonical landing)"
+  },
+  "sol_r1_r5_urgency_applied_20261229": {
+    "source": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_R4_URGENCY.md (2026-12-25)",
+    "modules_updated": [
+      "edu.constipation",
+      "edu.sciatica",
+      "edu.stress_anxiety",
+      "edu.heavy_menstrual_bleeding",
+      "edu.menopause"
+    ],
+    "fields_modified": [
+      "defined_red_flags[tier=emergency].text_en/text_zh",
+      "defined_red_flags[tier=same_day].text_en/text_zh"
+    ],
+    "routine_follow_up_untouched": true,
+    "module_review_status_unchanged": "draft (R1-R5 approves urgency wording ONLY, NOT full card approval or production release)",
+    "mode_b_enabled": false,
+    "extended_6_locales_untouched_empty": true
   }
 }

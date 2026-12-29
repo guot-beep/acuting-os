@@ -367,5 +367,31 @@
         }
       }
     ]
+  },
+  "updated_at": "2026-12-29",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "sol_r1_r5_urgency_applied_20261229": {
+    "source": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_R4_URGENCY.md (2026-12-25)",
+    "modules_updated": [
+      "edu.constipation",
+      "edu.sciatica",
+      "edu.stress_anxiety",
+      "edu.heavy_menstrual_bleeding",
+      "edu.menopause"
+    ],
+    "fields_modified": [
+      "defined_red_flags[tier=emergency].text_en/text_zh",
+      "defined_red_flags[tier=same_day].text_en/text_zh"
+    ],
+    "routine_follow_up_untouched": true,
+    "module_review_status_unchanged": "draft (R1-R5 approves urgency wording ONLY, NOT full card approval or production release)",
+    "mode_b_enabled": false,
+    "extended_6_locales_untouched_empty": true
+  },
+  "contract_validation_snapshot_20261229": {
+    "command": "node scripts/patient-education-contract.js check data/staging/package08/r4/r4_modules_15.json",
+    "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+    "result": "PASS — 15/15 (sym.myalgia now present on main; format PASS !== medical content approval; D41 gates still active)",
+    "verification_tag": "LOCAL_TEST_VERIFIED"
   }
 }
