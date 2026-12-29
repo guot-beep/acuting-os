@@ -7,7 +7,7 @@
   "allowed_scope": "data/staging/package24/**",
   "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
   "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
-  "revision": 3,
+  "revision": 4,
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "mode_b": "DISABLED",
@@ -127,5 +127,23 @@
       "approved": 0,
       "ids": []
     }
-  }
+  },
+  "night_intensive_20261228_additions": [
+    {
+      "file": "bilingual_quality_audit_880_20261228.json",
+      "basis": "P2 Night Intensive: full 880-row raw vs 949-row --rendered bilingual audit (428 raw false positives separated, 77 rendered-only clinical safety gaps surfaced, 17 P0 safety parity findings)."
+    },
+    {
+      "file": "browser_qa_readonly_report_20261228.json",
+      "basis": "P3 Night Intensive: LOCAL_TEST_VERIFIED real Chromium QA (run-browser-checks.js 6/6 PASS, validate-education-roundtrip.js 22/22 PASS, custom 18-cell matrix 16/18 PASS, 0 UI edits)."
+    },
+    {
+      "file": "CLAUDE_2330_HANDOFF.md",
+      "basis": "P5 Night Intensive: 23:30 PST Claude integration handoff with latest main SHA, all active branch SHAs, cross-branch conflict matrix, SOL review packets, and 2-3 hour execution plan."
+    },
+    {
+      "file": "CODEX_2330_HANDOFF.md",
+      "basis": "P5 Night Intensive: 23:30 PST Codex UI/UX handoff with real Chromium QA results, reproducible issues (QA-UI-01/02/03), Study Hub D42 isolation plan, Patient Education checks, and 2-3 hour plan."
+    }
+  ]
 }

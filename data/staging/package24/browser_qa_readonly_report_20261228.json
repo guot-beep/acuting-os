@@ -1,0 +1,515 @@
+{
+  "artifact_id": "browser_qa_readonly_report_20261228",
+  "package_id": "package24",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "executed_at": "2026-12-28",
+  "verification_label": "LOCAL_TEST_VERIFIED",
+  "ui_source_mutations": 0,
+  "acuting_play_excluded": true,
+  "real_patient_cases_accessed": false,
+  "environment": {
+    "playwright_dir": "C:\\Users\\guoti\\AppData\\Local\\npm-cache\\_npx\\31e32ef8478fbf80\\node_modules\\playwright",
+    "chromium_exe": "C:\\Users\\guoti\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe",
+    "repo_package_json_modified": false
+  },
+  "official_repo_browser_suites": {
+    "run_browser_checks_js": {
+      "status": "PASS",
+      "passed_scripts": 6,
+      "total_scripts": 6,
+      "breakdown": [
+        "PASS validate-condition-preview.js (18s — 375/390/768/1280/1440px x english & bilingual)",
+        "PASS validate-language-render.js (117s — 37 checks)",
+        "PASS validate-preshift-return-ui.js (21s — 375/390/1280px, scrollDrift=0)",
+        "PASS validate-reader-resilience.js (6s — delayed/offline/touch/keyboard/restored/zoom=2)",
+        "PASS validate-study-preview.js (78s — 390/1280px x bilingual & english, exams=50)",
+        "PASS validate-workspace-display.js (126s — 190 checks)"
+      ]
+    },
+    "validate_education_roundtrip_js": {
+      "status": "PASS",
+      "passed_assertions": 22,
+      "total_assertions": 22,
+      "skipped_optional": "1 (old-vs-new simultaneous tab test requires OLD_ROOT)",
+      "synthetic_fixtures_only": true
+    }
+  },
+  "custom_viewport_language_matrix": {
+    "viewports": [
+      "desktop 1440x900",
+      "tablet 768x1024",
+      "mobile 390x844"
+    ],
+    "targets": [
+      "Study Hub (#ws/study)",
+      "Knowledge Explorer (#ws/symptom)",
+      "Patient Education Prototype (prototypes/patient-education/index.html)"
+    ],
+    "passed_cells": 16,
+    "total_cells": 18,
+    "horizontal_overflow_gt_2px_cells": 0,
+    "js_page_errors_total": 0,
+    "screenshots_saved_in_scratch": 12,
+    "cells": [
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "study_hub",
+        "mode": "bilingual",
+        "pass": false,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "http_errors": [],
+        "text_len": 1303,
+        "cjk_count": 87,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "study_hub_desktop_bilingual.png"
+      },
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "study_hub",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1649,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "study_hub_desktop_english.png"
+      },
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "knowledge_explorer",
+        "mode": "bilingual",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 10286,
+        "cjk_count": 440,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "knowledge_explorer_desktop_bilingual.png"
+      },
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "knowledge_explorer",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 8184,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "knowledge_explorer_desktop_english.png"
+      },
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "patient_education_proto",
+        "mode": "zh",
+        "pass": false,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": null,
+        "screenshot": "patient_education_proto_desktop_zh.png"
+      },
+      {
+        "viewport": "desktop",
+        "width": 1440,
+        "target": "patient_education_proto",
+        "mode": "en",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [
+          "把還沒核准的主題也當成已核准",
+          "只為了試畫面",
+          "病人衛教",
+          "原型示範",
+          "虛構病人",
+          "不可交給病人"
+        ],
+        "nav_drawer_a11y": null,
+        "screenshot": "patient_education_proto_desktop_en.png"
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "study_hub",
+        "mode": "bilingual",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1329,
+        "cjk_count": 88,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": null
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "study_hub",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1660,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": null
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "knowledge_explorer",
+        "mode": "bilingual",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 6610,
+        "cjk_count": 282,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": null
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "knowledge_explorer",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 5442,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": null
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "patient_education_proto",
+        "mode": "zh",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": null,
+        "screenshot": null
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "target": "patient_education_proto",
+        "mode": "en",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [
+          "把還沒核准的主題也當成已核准",
+          "只為了試畫面",
+          "病人衛教",
+          "原型示範",
+          "虛構病人",
+          "不可交給病人"
+        ],
+        "nav_drawer_a11y": null,
+        "screenshot": null
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "study_hub",
+        "mode": "bilingual",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1330,
+        "cjk_count": 88,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "study_hub_mobile_bilingual.png"
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "study_hub",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1660,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "study_hub_mobile_english.png"
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "knowledge_explorer",
+        "mode": "bilingual",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 6610,
+        "cjk_count": 282,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "knowledge_explorer_mobile_bilingual.png"
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "knowledge_explorer",
+        "mode": "english",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 5442,
+        "cjk_count": 0,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": {
+          "id": "navPanel",
+          "cls": "nav-panel",
+          "ariaHidden": null,
+          "inert": false,
+          "tabbableInside": 24
+        },
+        "screenshot": "knowledge_explorer_mobile_english.png"
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "patient_education_proto",
+        "mode": "zh",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [],
+        "nav_drawer_a11y": null,
+        "screenshot": "patient_education_proto_mobile_zh.png"
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "target": "patient_education_proto",
+        "mode": "en",
+        "pass": true,
+        "overflow_px": 0,
+        "page_errors": [],
+        "console_errors": [],
+        "http_errors": [],
+        "text_len": 1029,
+        "cjk_count": 38,
+        "cjk_sample_in_en": [
+          "把還沒核准的主題也當成已核准",
+          "只為了試畫面",
+          "病人衛教",
+          "原型示範",
+          "虛構病人",
+          "不可交給病人"
+        ],
+        "nav_drawer_a11y": null,
+        "screenshot": "patient_education_proto_mobile_en.png"
+      }
+    ]
+  },
+  "reproducible_ui_findings_for_codex": [
+    {
+      "id": "QA-UI-01",
+      "severity": "MEDIUM",
+      "area": "Bilingual / English Mode",
+      "location": "app.js:2371 & app.js:8886",
+      "repro": "Open app on http://127.0.0.1:<port>/#ws/study and switch to English mode (#modeEnglishBtn).",
+      "observed": "app.js:2371 sets the 127.0.0.1 vs localhost origin-mismatch warning banner via modeText() only at initial render and does NOT re-render it when switching display language dynamically; additionally app.js:8886 renders a hardcoded Chinese <p> warning ('病歷存在瀏覽器裡,而且綁定開啟網址...') without modeText().",
+      "expected": "Origin-mismatch banner and case-storage origin notices should re-render into English whenever English mode is active."
+    },
+    {
+      "id": "QA-UI-02",
+      "severity": "LOW",
+      "area": "Accessibility / Off-canvas Navigation Drawer",
+      "location": "index.html:40 (#navClose / nav drawer container)",
+      "repro": "Load #ws/study or #ws/symptom on 390px / 768px / 1440px without opening the slide-out navigation drawer and inspect bounding rects + DOM attributes of nav links.",
+      "observed": "24 interactive elements (#navClose, .nav-home, .nav-sub, #modeEnglishBtn) remain in layout geometry translated offscreen right (left=400..716 on 390px viewport); verify inert / visibility:hidden when closed so keyboard Tab focus cannot enter the closed drawer.",
+      "expected": "Closed off-canvas drawer should carry inert or visibility:hidden while closed, restoring focusability only when open."
+    },
+    {
+      "id": "QA-UI-03",
+      "severity": "LOW",
+      "area": "Study Hub / English Mode Static CJK Check",
+      "location": "prototypes/patient-education/index.html & #ws/study & #ws/symptom",
+      "repro": "Check cjk_sample_in_en across all English-mode matrix cells.",
+      "observed": [
+        {
+          "target": "patient_education_proto",
+          "viewport": "desktop",
+          "sample": [
+            "把還沒核准的主題也當成已核准",
+            "只為了試畫面",
+            "病人衛教",
+            "原型示範",
+            "虛構病人",
+            "不可交給病人"
+          ]
+        },
+        {
+          "target": "patient_education_proto",
+          "viewport": "tablet",
+          "sample": [
+            "把還沒核准的主題也當成已核准",
+            "只為了試畫面",
+            "病人衛教",
+            "原型示範",
+            "虛構病人",
+            "不可交給病人"
+          ]
+        },
+        {
+          "target": "patient_education_proto",
+          "viewport": "mobile",
+          "sample": [
+            "把還沒核准的主題也當成已核准",
+            "只為了試畫面",
+            "病人衛教",
+            "原型示範",
+            "虛構病人",
+            "不可交給病人"
+          ]
+        }
+      ],
+      "expected": "Verify any remaining Chinese strings in English mode are intentional source-labeled TCM glosses rather than unlocalized UI chrome."
+    }
+  ],
+  "codex_repro_commands_powershell": [
+    "$env:PLAYWRIGHT_DIR='C:\\Users\\guoti\\AppData\\Local\\npm-cache\\_npx\\31e32ef8478fbf80\\node_modules\\playwright'",
+    "$env:CHROMIUM_EXE='C:\\Users\\guoti\\AppData\\Local\\ms-playwright\\chromium-1255\\chrome-win64\\chrome.exe'",
+    "node scripts/build-site.js",
+    "node scripts/run-browser-checks.js",
+    "node scripts/validate-education-roundtrip.js"
+  ]
+}
