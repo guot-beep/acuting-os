@@ -97,6 +97,13 @@
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
 
+### 🔁 第十九輪:QA 修正分支 `f881ff93`(2026-12-29 下午,Claude)
+
+- **去重:收。** 同一個藥登錄兩筆(目前用藥+需要時服用)會重複提醒。65 張藥卡逐張量:修正前 37 張重複,修正後 0;`validate-interaction-check` 324/324、`test-c8-rc-integration` 226/226。兩筆查到的是同一張卡,不會少掉提醒。
+- **病例頁英文化:收,退一處。** `js/router.js` 把「可選既有代碼，或以逗號分隔多項條件。」的英文填成空字串,英文畫面會少掉操作說明。請補英文。
+- **測試要改:** `test-autonomous-safety-regression.js` 併上最新 main 就停在「app.js 找不到 const GR_PER_GROUP」,因為 main `84ad70d5` 已把搜尋拆成獨立模組。請併最新 main,改讀新位置,全部跑過再交。
+- 兩處修好後才排入 main,上線仍要 Ting 同意。P24 Sprint 02(`1315a41f`)收到,還沒逐條審。
+
 ### ✅ 第十八輪:R4、P23、P21、P22、P24 12/29 早上交件(2026-12-29,Claude)
 
 逐字核對過,都還沒入庫,也不等於醫學核准。
