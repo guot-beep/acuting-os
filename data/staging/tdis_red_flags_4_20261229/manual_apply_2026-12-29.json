@@ -1,0 +1,163 @@
+{
+  "why_not_engine": "引擎擋下 8 條,唯一理由 internal_note_in_content:這個欄位既有的 source 寫著 red_flag_registry.json(畫面會換成病名,不印檔名)。沒有放寬引擎;逐格比對線上值後直接寫入,做法同 sol_redflags_20261229/tdis_copies.manual_apply。",
+  "approval": "「換新句並推上 main」(Ting 2026-12-29,主線視窗)",
+  "sol": "句子沿用 SOL_VERDICT_S1.md 已裁定、已入庫的登記檔原文",
+  "changes": [
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_zh[1].finding",
+      "before": "大量出血合併貧血症狀",
+      "after": "大量子宮出血合併貧血症狀"
+    },
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_zh[1].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_zh[1].recommended_action",
+      "before": "儘速就醫處理",
+      "after": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。"
+    },
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_en[1].finding",
+      "before": "Heavy bleeding with anemia symptoms",
+      "after": "Heavy uterine bleeding with anemia symptoms"
+    },
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_en[1].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_en[1].recommended_action",
+      "before": "Seek prompt medical treatment",
+      "after": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain."
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_zh[1].finding",
+      "before": "大量出血合併貧血症狀",
+      "after": "大量子宮出血合併貧血症狀"
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_zh[1].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_zh[1].recommended_action",
+      "before": "儘速就醫處理",
+      "after": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。"
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_en[1].finding",
+      "before": "Heavy bleeding with anemia symptoms",
+      "after": "Heavy uterine bleeding with anemia symptoms"
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_en[1].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_en[1].recommended_action",
+      "before": "Seek prompt medical treatment",
+      "after": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain."
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_zh[0].finding",
+      "before": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）",
+      "after": "嚴重或持續子宮出血合併貧血症狀"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_zh[0].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_zh[0].recommended_action",
+      "before": "儘速就醫評估",
+      "after": "須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_zh[0].rationale",
+      "before": "需即時評估與處理貧血",
+      "after": "需即時評估與處理貧血（貧血症狀如頭暈、心悸、氣短）"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_en[0].finding",
+      "before": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea)",
+      "after": "Severe or ongoing uterine bleeding with anemia symptoms"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_en[0].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_en[0].recommended_action",
+      "before": "Seek prompt medical evaluation",
+      "after": "Requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain."
+    },
+    {
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_en[0].rationale",
+      "before": "Anemia requires prompt evaluation and treatment",
+      "after": "Anemia requires prompt evaluation and treatment (anemia symptoms such as dizziness, palpitations, dyspnea)"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_zh[2].finding",
+      "before": "胎動明顯減少",
+      "after": "胎動較平常明顯減少、停止或出現異常變化"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_zh[2].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_zh[2].recommended_action",
+      "before": "儘速就醫評估",
+      "after": "立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_en[2].finding",
+      "before": "Marked decrease in fetal movement",
+      "after": "Fetal movements decrease noticeably, stop, or change abnormally"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_en[2].urgency_level",
+      "before": "urgent",
+      "after": "emergency"
+    },
+    {
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_en[2].recommended_action",
+      "before": "Seek prompt medical evaluation",
+      "after": "Contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day."
+    }
+  ]
+}

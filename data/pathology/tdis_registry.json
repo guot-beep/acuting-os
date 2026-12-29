@@ -5190,9 +5190,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "大量出血合併貧血症狀",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫處理",
+     "finding": "大量子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
      "rationale": "大量出血合併貧血需即時處理",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5220,9 +5220,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "Heavy bleeding with anemia symptoms",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical treatment",
+     "finding": "Heavy uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
      "rationale": "Heavy bleeding with anemia requires prompt treatment",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5315,9 +5315,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "大量出血合併貧血症狀",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫處理",
+     "finding": "大量子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
      "rationale": "大量出血合併貧血需即時處理",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5345,9 +5345,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "Heavy bleeding with anemia symptoms",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical treatment",
+     "finding": "Heavy uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
      "rationale": "Heavy bleeding with anemia requires prompt treatment",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -6413,9 +6413,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
     },
     {
-     "finding": "胎動明顯減少",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
+     "finding": "胎動較平常明顯減少、停止或出現異常變化",
+     "urgency_level": "emergency",
+     "recommended_action": "立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
      "rationale": "需即時評估胎兒狀態",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
     },
@@ -6443,9 +6443,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
     },
     {
-     "finding": "Marked decrease in fetal movement",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical evaluation",
+     "finding": "Fetal movements decrease noticeably, stop, or change abnormally",
+     "urgency_level": "emergency",
+     "recommended_action": "Contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
      "rationale": "Requires prompt evaluation of fetal status",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
     },
@@ -6770,10 +6770,10 @@
    "treatment_principle_en": "The basic method is to invigorate Blood, resolve stasis, and dissipate the mass. For concurrent Phlegm-Damp, transform Phlegm and eliminate Dampness; for concurrent Damp-Heat, clear Heat and disinhibit Dampness — treatment should reduce the mass by roughly half and then stop, avoiding excessive attacking therapy that damages Righteous Qi.",
    "red_flags_zh": [
     {
-     "finding": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
-     "rationale": "需即時評估與處理貧血",
+     "finding": "嚴重或持續子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+     "rationale": "需即時評估與處理貧血（貧血症狀如頭暈、心悸、氣短）",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
     },
     {
@@ -6800,10 +6800,10 @@
    ],
    "red_flags_en": [
     {
-     "finding": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea)",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical evaluation",
-     "rationale": "Anemia requires prompt evaluation and treatment",
+     "finding": "Severe or ongoing uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+     "rationale": "Anemia requires prompt evaluation and treatment (anemia symptoms such as dizziness, palpitations, dyspnea)",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
     },
     {
