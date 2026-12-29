@@ -1,0 +1,1576 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch1_r5",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "a29837b0",
+  "applied_at": "2026-12-29T08:33:44.596Z",
+  "files": [
+    "data/pathology/condition_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "package20.batch1.cond.burns",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.burns",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.burns",
+        "entity_type": "biomedical_condition",
+        "name_zh": "燒燙傷",
+        "name_en": "Burns",
+        "category": "derm",
+        "icd_hint": "T30",
+        "review_status": "draft",
+        "aliases_zh": [
+          "熱灼傷",
+          "化學灼傷",
+          "電灼傷"
+        ],
+        "aliases_en": [
+          "Thermal burn",
+          "Burn injury",
+          "Scald injury"
+        ],
+        "summary_zh": "燒燙傷是由熱力、化學物質、電流或輻射引起的組織損傷。熱灼傷及部分酸性化學灼傷可造成凝固性壞死，鹼性灼傷則可造成液化性壞死與持續深層組織損傷；嚴重度取決於深度分級、體表面積（TBSA）、受累部位與是否合併吸入性損傷。",
+        "summary_en": "Burns are tissue injuries caused by thermal, chemical, electrical, or radiation exposure. Thermal burns and certain acid burns may cause coagulative necrosis, whereas alkali burns may cause liquefactive necrosis and progressive deep tissue injury; severity depends on depth, total body surface area (TBSA), anatomic location, and inhalation injury.",
+        "etiology_zh": "常見原因包括火焰、高溫液體燙傷、接觸高溫物體、強酸強鹼化學灼傷、高壓或低壓電擊、紫外線／輻射，以及中醫臨床中艾灸操作不當所致之醫源性燙傷。",
+        "etiology_en": "Causes include flame, scalding liquids, hot-object contact, acid/alkali chemical exposure, electrical current, radiation, and iatrogenic moxibustion burns in acupuncture practice.",
+        "western_pathology_zh": "熱灼傷與部分酸性化學灼傷導致蛋白變性與凝固性壞死，而鹼性化學灼傷經皂化反應造成液化性壞死與持續深層組織破壞。經典燒傷創面由內而外分為中心凝固區、中層停滯區（灌流不足可轉為壞死）與外層充血區；大面積燒傷可引發全身微血管通透性劇增、低血容性休克、高代謝與敗血症風險。",
+        "western_pathology_en": "Thermal and certain acid burns cause protein denaturation and coagulative necrosis, whereas alkali burns produce saponification, liquefactive necrosis, and progressive deep tissue injury. Classical thermal wounds exhibit central coagulation, surrounding stasis (at risk of ischemic conversion), and outer hyperemia zones; major burns trigger systemic capillary leak, hypovolemic burn shock, hypermetabolism, and sepsis.",
+        "western_context_zh": "深度分級：一度（表淺表皮，紅斑乾燥疼痛、無水泡）、淺二度（淺層真皮，紅潤水泡劇痛、壓之褪色）、深二度（深層真皮，蒼白或斑駁、痛覺減退、易留疤）、三度（全層皮膚破壞，焦痂皮革樣、無痛覺）與四度（侵犯筋膜、肌肉或骨骼）。\n\n面積估算：成人快速評估採「九分法」（頭頸 9%、單上肢各 9%、前軀幹 18%、後軀幹 18%、單下肢各 18%、會陰 1%）；小面積或散在燒傷可用病人手掌含手指約等於 1% TBSA 估算。\n\n理學檢查與鑑別：評估氣道（鼻毛焦黑、炭末痰、聲音嘶啞）、燒傷深度與 TBSA、環狀焦痂所致腔室症候群及遠端脈搏；鑑別接觸性皮膚炎與蜂窩性組織炎。若缺乏明確燒傷暴露史，卻出現廣泛水泡、表皮剝脫或黏膜受累，須考慮史帝文生－強森症候群／毒性表皮壞死鬆解症（SJS/TEN）及葡萄球菌性燙傷樣皮膚症候群（SSSS）等疾病，並立即接受緊急醫療評估。\n\n轉診燒燙傷中心條件（美國燒傷學會 ABA）：部分皮層燒傷達 10% TBSA 或以上、任何全層燒傷、臉部、手、足、生殖器、會陰或關節處的深部部分皮層或全層燒傷，以及伴有重要共病、合併創傷、疼痛控制不佳、疑似吸入性損傷、化學灼傷、高壓電傷或雷擊者，須立即諮詢燒傷中心並考慮轉送。任何可能的深部燒傷、低於 10% TBSA 的部分皮層燒傷及低壓電傷亦應依燒傷中心指引安排諮詢。兒童燒傷可能因疼痛照護、換藥、復健及其他安全考量而受益於燒傷中心轉介。若疑似呼吸道損傷、生命徵象不穩定或肢體灌流受損，立即啟動緊急醫療服務。頸部、胸部或四肢深部環狀燒傷須立即接受緊急醫療評估；如出現呼吸受限或遠端肢體灌流異常，應立即啟動緊急醫療服務。表淺一度燒傷不計入 TBSA。\n\n針灸臨床安全：燒傷創面、水泡、焦痂及植皮處嚴禁針刺與艾灸；艾灸燙傷屬重要執業安全與醫療責任風險，尤其於糖尿病周邊神經病變、感覺減退、高齡或局部麻木病人更須嚴格控溫與直視監測。",
+        "western_context_en": "Depth classification: Superficial/first-degree (epidermis only, erythematous, dry, painful, no blisters), superficial partial-thickness (papillary dermis, moist, blistered, blanches, very painful), deep partial-thickness (reticular dermis, mottled/pale, reduced pain, scarring risk), full-thickness/third-degree (leathery eschar, insensate), and fourth-degree (fascia, muscle, or bone).\n\nTBSA estimation: Adult Rule of Nines allocates 9% head/neck, 9% each upper limb, 18% anterior trunk, 18% posterior trunk, 18% each lower limb, and 1% perineum; the patient's palm with fingers approximates 1% TBSA for scattered burns.\n\nPhysical exam & differential: Assess airway signs (singed nasal hairs, carbonaceous sputum, hoarseness), burn depth/TBSA, circumferential eschar risking compartment syndrome, and distal perfusion; differentiate from bullous contact dermatitis and cellulitis. In the absence of a clear burn exposure, widespread blistering, epidermal detachment, or mucosal involvement warrants consideration of conditions such as Stevens–Johnson syndrome/toxic epidermal necrolysis (SJS/TEN) and staphylococcal scalded skin syndrome (SSSS), with immediate emergency medical evaluation.\n\nBurn-center referral criteria (ABA): Immediate burn-center consultation with consideration for transfer is indicated for partial-thickness burns involving at least 10% TBSA, any full-thickness burn, deep partial- or full-thickness burns involving the face, hands, feet, genitalia, perineum, or joints, burns with significant comorbidities or concomitant trauma, poorly controlled pain, suspected inhalation injury, chemical injuries, high-voltage electrical injuries, or lightning injuries. Consultation is also recommended for potentially deep burns of any size, partial-thickness burns involving less than 10% TBSA, and low-voltage electrical injuries. Pediatric burns may benefit from burn-center referral for pain management, dressing changes, rehabilitation, and other safety considerations. Activate EMS immediately for suspected airway injury, hemodynamic instability, or threatened limb perfusion. Deep circumferential burns of the neck, chest, or extremities require immediate emergency assessment. Activate emergency medical services immediately if respiratory compromise or impaired distal limb perfusion develops. Superficial burns are excluded from TBSA calculations.\n\nAcupuncture practice safety: Never needle or apply moxibustion over burned skin, blisters, eschar, or skin grafts; moxibustion-induced burns represent a major clinical malpractice and infection hazard, particularly in patients with diabetes or impaired thermal sensation.",
+        "risk_factors_zh": [
+          {
+            "factor": "職業高溫、化學或電氣暴露及居家熱液接觸",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 28613524 (2023)"
+          },
+          {
+            "factor": "周邊神經病變或糖尿病導致局部溫覺減退（易發生艾灸或熱敷燙傷）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "PMID 42272806 (2026, 個案報告證據，不可推論發生率)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Occupational thermal, chemical, or electrical exposure and domestic scald hazards",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 28613524 (2023)"
+          },
+          {
+            "factor": "Peripheral neuropathy or diabetes causing impaired thermal sensation (elevates moxibustion/thermal burn risk)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "PMID 42272806 (2026, case-report evidence only; incidence not inferred)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "吸入性嗆傷徵兆（臉部燒傷、鼻毛焦黑、炭末痰、聲音嘶啞、喘鳴或呼吸困難）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即撥打 911 送急診與燒燙傷中心進行氣道保護與氧合處置",
+            "rationale": "上呼吸道熱損傷水腫可於數小時內迅速閉塞氣道，且可能合併一氧化碳或氰化物中毒",
+            "source": "StatPearls PMID 28613524 (2023)；StatPearls 熱燒傷 PMID 28613481 (2023)"
+          },
+          {
+            "finding": "部分皮層燒傷達 10% 體表面積（TBSA）或以上（表淺一度不計入）、任何全層燒傷、臉／手／足／生殖器／會陰／大關節深部燒傷、頸部、胸部或四肢深部環狀燒傷、或伴有呼吸受限、遠端肢體灌流異常的環狀燒傷、化學灼傷、高壓電擊或雷擊，或伴有重要共病、合併創傷、疼痛控制不佳",
+            "urgency_level": "emergency",
+            "recommended_action": "部分皮層燒傷達 10% TBSA 或以上、任何全層燒傷、臉部、手、足、生殖器、會陰或關節處的深部部分皮層或全層燒傷，以及伴有重要共病、合併創傷、疼痛控制不佳、疑似吸入性損傷、化學灼傷、高壓電傷或雷擊者，須立即諮詢燒傷中心並考慮轉送。任何可能的深部燒傷、低於 10% TBSA 的部分皮層燒傷及低壓電傷亦應依燒傷中心指引安排諮詢。兒童燒傷可能因疼痛照護、換藥、復健及其他安全考量而受益於燒傷中心轉介。若疑似呼吸道損傷、生命徵象不穩定或肢體灌流受損，立即啟動緊急醫療服務。頸部、胸部或四肢深部環狀燒傷須立即接受緊急醫療評估；如出現呼吸受限或遠端肢體灌流異常，應立即啟動緊急醫療服務。",
+            "rationale": "大面積、特殊解剖部位、化學與電擊燒傷具休克、腔室症候群、深層持續壞死、功能喪失與敗血症高風險",
+            "source": "美國燒傷學會轉診指引；創傷外科技術圖譜第 48 章（燒傷焦痂切開）"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Signs of inhalation injury (facial burns, singed nasal hairs, carbonaceous sputum, hoarseness, stridor, or dyspnea)",
+            "urgency_level": "emergency",
+            "recommended_action": "Call 911 immediately for emergency airway protection and burn-center transfer",
+            "rationale": "Thermal upper-airway edema can rapidly occlude the airway and may coexist with carbon monoxide or cyanide toxicity",
+            "source": "StatPearls PMID 28613524 (2023); StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)"
+          },
+          {
+            "finding": "Partial-thickness burns >=10% TBSA (excluding superficial first-degree burns), any full-thickness burn, deep partial- or full-thickness burns of face/hands/feet/genitalia/perineum/major joints, deep circumferential burns of the neck, chest, or extremities, or circumferential burns associated with respiratory compromise or impaired distal limb perfusion, chemical burns, high-voltage electrical injuries, or lightning injuries, or burns with significant comorbidities, concomitant trauma, or poorly controlled pain",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate burn-center consultation with consideration for transfer is indicated for partial-thickness burns involving at least 10% TBSA, any full-thickness burn, deep partial- or full-thickness burns involving the face, hands, feet, genitalia, perineum, or joints, burns with significant comorbidities or concomitant trauma, poorly controlled pain, suspected inhalation injury, chemical injuries, high-voltage electrical injuries, or lightning injuries. Consultation is also recommended for potentially deep burns of any size, partial-thickness burns involving less than 10% TBSA, and low-voltage electrical injuries. Pediatric burns may benefit from burn-center referral for pain management, dressing changes, rehabilitation, and other safety considerations. Activate EMS immediately for suspected airway injury, hemodynamic instability, or threatened limb perfusion. Deep circumferential burns of the neck, chest, or extremities require immediate emergency assessment. Activate emergency medical services immediately if respiratory compromise or impaired distal limb perfusion develops.",
+            "rationale": "Major, high-risk anatomic, chemical, and electrical burns carry high risks of shock, compartment syndrome, progressive tissue necrosis, functional loss, and sepsis",
+            "source": "ABA Guidelines for Burn Patient Referral; Atlas of Surgical Techniques in Trauma, Ch. 48"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "急性燒燙傷非針灸主治；僅於創面完全癒合後之慢性疤痕疼痛或伴隨焦慮，經醫師評估無感染後方可考量遠端輔助照護",
+          "precautions": "燒傷創面、水泡、焦痂、感染區與植皮部位嚴禁針刺與艾灸；臨床施灸須全程直視監控並嚴防醫源性燙傷。小面積熱灼傷可用流動涼水進行初步降溫，避免冰塊、刺破水泡或塗抹未經醫療評估的草藥；重大燒傷不得因局部處置而延誤急救轉送。",
+          "co_management": "急性燒傷應依深度、面積、位置及全身狀況接受適當醫療評估；符合緊急轉診條件者立即轉急診或燒傷中心。清創、輸液及抗菌治療由醫療團隊依個別適應症決定，不得因針灸延誤處置。任何疑似感染（紅腫擴大、膿液、發燒）立即回診西醫。",
+          "evidence": "clinical_judgment",
+          "source": "美國燒傷學會轉診指引；MedlinePlus 輕度燒傷；PMID 42272806（2026，病例報告）"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Acute burns are not treated with acupuncture; only healed post-burn chronic pain or anxiety may be considered for distal adjunctive care after medical clearance",
+          "precautions": "Never needle or apply moxibustion over burned skin, blisters, eschar, infected areas, or skin grafts; closely monitor all moxibustion to prevent iatrogenic burns. Cool minor thermal burns with cool running water; avoid ice, rupturing blisters, or applying unevaluated herbal preparations. First aid must not delay emergency transfer for major burns.",
+          "co_management": "Acute burns require appropriate medical assessment according to depth, extent, location, and systemic condition. Burns meeting emergency referral criteria require immediate ED or burn-center referral. Debridement, fluid resuscitation, and antimicrobial treatment are determined by the medical team according to individual indications and must not be delayed by acupuncture. Refer promptly for any spreading erythema, pus, or fever.",
+          "evidence": "clinical_judgment",
+          "source": "ABA Guidelines for Burn Patient Referral; MedlinePlus Minor Burns; PMID 42272806 (2026, case report)"
+        },
+        "sign_symptom_ids": [
+          "sym.fever",
+          "sym.shortness_of_breath"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Burns",
+          "StatPearls — Thermal Burns: https://pubmed.ncbi.nlm.nih.gov/28613524/",
+          "StatPearls — Chemical Burns: https://pubmed.ncbi.nlm.nih.gov/29763063/",
+          "StatPearls — Acute and Chronic Thermal Burn Evaluation and Management: https://pubmed.ncbi.nlm.nih.gov/28613481/",
+          "StatPearls — Burn Resuscitation and Management: https://pubmed.ncbi.nlm.nih.gov/28613546/",
+          "American Burn Association — Guidelines for Burn Patient Referral: https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral",
+          "MedlinePlus — Burns First Aid (Minor Burns): https://medlineplus.gov/ency/article/000030.htm",
+          "Case Report — Moxibustion thermal burn hazard (case-report evidence only; incidence not inferred): https://pubmed.ncbi.nlm.nih.gov/42272806/",
+          "StatPearls — Staphylococcal Scalded Skin Syndrome: https://www.ncbi.nlm.nih.gov/books/NBK448135/",
+          "Update on Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis: Diagnosis and Management (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11511757/",
+          "Atlas of Surgical Techniques in Trauma — Escharotomy in Burns (Chapter 48): https://www.cambridge.org/core/books/abs/atlas-of-surgical-techniques-in-trauma/escharotomy-in-burns/A634846A1210D4D56182D0020D5BEEA3",
+          "Guidelines for the management of burns, second edition (J Dermatol 2020): https://doi.org/10.1111/1346-8138.15335"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063"
+          ],
+          "summary_en": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063",
+            "PMID 42272806 (2026, case report)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063",
+            "PMID 42272806 (2026, case report)"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063",
+            "StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)",
+            "StatPearls Burn Resuscitation PMID 28613546 (2023)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Chemical Burns PMID 29763063",
+            "StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)",
+            "StatPearls Burn Resuscitation PMID 28613546 (2023)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)",
+            "ABA Guidelines for Burn Patient Referral",
+            "PMID 42272806 (2026, case report)",
+            "StatPearls NBK448135",
+            "PMC11511757 (2024)"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 28613524 (2023)",
+            "StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)",
+            "ABA Guidelines for Burn Patient Referral",
+            "PMID 42272806 (2026, case report)",
+            "StatPearls NBK448135",
+            "PMC11511757 (2024)"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 28613524 (2023)",
+            "ABA Guidelines for Burn Patient Referral",
+            "Atlas of Surgical Techniques in Trauma, Ch. 48"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 28613524 (2023)",
+            "ABA Guidelines for Burn Patient Referral",
+            "Atlas of Surgical Techniques in Trauma, Ch. 48"
+          ],
+          "acupuncture_scope_zh": [
+            "PMID 42272806 (2026, case report)",
+            "MedlinePlus Minor Burns",
+            "ABA Guidelines for Burn Patient Referral"
+          ],
+          "acupuncture_scope_en": [
+            "PMID 42272806 (2026, case report)",
+            "MedlinePlus Minor Burns",
+            "ABA Guidelines for Burn Patient Referral"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.post_bariatric_surgery",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.post_bariatric_surgery",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.post_bariatric_surgery",
+        "entity_type": "biomedical_condition",
+        "name_zh": "減重手術術後狀態",
+        "name_en": "Post-Bariatric Surgery Status (Gastric Bypass & Sleeve Gastrectomy)",
+        "category": "gi",
+        "icd_hint": "Z98.84",
+        "review_status": "draft",
+        "aliases_zh": [
+          "胃繞道術後",
+          "袖狀胃切除術後",
+          "減重代謝手術後"
+        ],
+        "aliases_en": [
+          "Gastric bypass status",
+          "Roux-en-Y gastric bypass",
+          "Sleeve gastrectomy status"
+        ],
+        "summary_zh": "減重手術（以 Roux-en-Y 胃繞道與腹腔鏡袖狀胃切除為主）透過限制胃容量與／或改變腸道吸收路徑達成體重與代謝控制，術後病人需終身監測微量營養素缺乏、傾食症候群、藥物吸收改變及急腹症併發症。",
+        "summary_en": "Bariatric surgery—principally Roux-en-Y gastric bypass (RYGB) and sleeve gastrectomy—alters gastric volume and/or intestinal absorption, requiring lifelong monitoring for micronutrient deficiencies, dumping syndrome, altered oral absorption, and acute surgical emergencies.",
+        "etiology_zh": "常見術式包括 Roux-en-Y 胃繞道術（兼具限制與吸收不良機制，繞過大部分胃與十二指腸）與袖狀胃切除術（沿胃大彎切除大部分胃以限制容量），少數採膽胰分流術。",
+        "etiology_en": "Primary procedures include Roux-en-Y gastric bypass (combined restrictive and malabsorptive procedure bypassing the distal stomach and duodenum) and laparoscopic sleeve gastrectomy (resecting a large portion of the stomach along the greater curvature).",
+        "western_pathology_zh": "營養素與藥物吸收改變取決於具體術式：胃繞道手術（如 RYGB）與膽胰分流術因繞過十二指腸與近端空腸，較易引起鐵、鈣、維生素 D、葉酸、維生素 B12 及脂溶性維生素吸收不良；袖狀胃切除術（SG）無十二指腸繞道，但因胃容積大幅縮小、內因子與胃酸減少及飲食攝取下降，仍具維生素 B12、鐵、鈣、維生素 D 與硫胺（維生素 B1）缺乏風險。口服西藥吸收可能隨術式與劑型改變；中藥煎劑之具體生體可用率尚未經實證核對，不得直接套用西藥吸收研究結論。",
+        "western_pathology_en": "Nutrient and drug absorption changes are procedure-specific: bypass procedures (such as RYGB and biliopancreatic diversion) bypass the duodenum and proximal jejunum, elevating risk of iron, calcium, vitamin D, folate, vitamin B12, and fat-soluble vitamin deficiencies; sleeve gastrectomy does not bypass the duodenum but still predisposes to vitamin B12, iron, calcium, vitamin D, and thiamine (vitamin B1) deficiencies via reduced intake, gastric acid, and intrinsic factor. Oral medication absorption may vary by procedure and formulation; bioavailability of Chinese herbal decoctions has not been specifically verified and cannot be inferred directly from pharmaceutical absorption studies.",
+        "western_context_zh": "臨床表現與營養缺乏：早期傾食（餐後 1 小時內腹絞痛、噁心、腹瀉、心悸、出汗、頭暈）；晚期傾食（餐後 1–3 小時低血糖、震顫、冷汗、意識模糊）；維生素 B12 缺乏（巨球性貧血、周邊神經病變）；鐵缺乏（缺鐵性貧血）；鈣與維生素 D 缺乏（續發性副甲狀腺亢進與骨質疏鬆）；硫胺缺乏（步態不穩、眼肌麻痺、意識錯亂之韋尼克腦病變）。\n\n藥物與中藥注意：減重手術後，尤其胃繞道術後，應避免自行使用非類固醇消炎藥（NSAIDs），以降低吻合口潰瘍等併發症風險。若有必要的處方用藥，包括基於心血管適應症使用的 aspirin，應由開藥醫師與減重手術團隊評估，不得自行停藥。減重手術可能改變部分口服藥物的吸收及劑型適用性，應由開藥醫師或藥師評估。中藥湯劑及膠囊於不同減重術式後的吸收與安全性缺乏充分資料，須個別評估，不可自行調整或替代必要處方藥物。\n\n理學檢查與鑑別：持續且無法解釋的心搏過速是術後重要警訊；合併腹痛、發燒、呼吸急促或低血壓時，須立即排除吻合口滲漏及其他重大併發症。另須評估腹部壓痛與反彈痛、脫水及神經學徵象（步態、眼球運動、遠端感覺）；鑑別吻合口滲漏、內疝氣／小腸阻塞、邊緣潰瘍出血、膽結石（快速減重易發）與低血糖。",
+        "western_context_en": "Clinical presentation & deficiencies: Early dumping (within 1 hour of a meal: cramping, nausea, diarrhea, palpitations, diaphoresis, dizziness); late dumping (1–3 hr postprandial reactive hypoglycemia); vitamin B12 deficiency (megaloblastic anemia, neuropathy); iron deficiency; calcium/vitamin D deficiency (secondary hyperparathyroidism, metabolic bone disease); thiamine deficiency (ataxia, ophthalmoplegia, confusion of Wernicke encephalopathy).\n\nMedication & herbal considerations: Self-directed use of nonsteroidal anti-inflammatory drugs (NSAIDs) should be avoided after bariatric surgery, particularly gastric bypass, because of the risk of complications such as marginal ulcers. Medically necessary prescriptions, including aspirin for cardiovascular indications, require review by the prescriber and bariatric team and must not be discontinued independently. Bariatric surgery may alter the absorption of some oral medications and the suitability of particular formulations; medication review by the prescriber or pharmacist is required. Absorption and safety data for herbal decoctions and capsules after different bariatric procedures are insufficient, requiring individual assessment. Essential prescription medications must not be independently adjusted or replaced.\n\nPhysical exam & differential: Check for persistent unexplained tachycardia (an important postoperative warning sign requiring urgent exclusion of anastomotic leakage and other serious complications when accompanied by abdominal pain, fever, tachypnea, or hypotension), abdominal tenderness/rebound, hydration, and neurologic signs (gait, eye movements, distal sensation); differentiate anastomotic leak, internal hernia/bowel obstruction, marginal ulcer bleeding, gallstones, and hypoglycemia.",
+        "risk_factors_zh": [
+          {
+            "factor": "未按醫囑終身補充綜合維生素／微量營養素或未定期抽血追蹤",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 37276282 (2026)"
+          },
+          {
+            "factor": "術後持續嘔吐或攝取高糖精製碳水化合物（分別誘發硫胺缺乏與傾食症候群）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 37276282 (2026)；StatPearls 傾食症候群 PMID 29261889 (2026)"
+          },
+          {
+            "factor": "胃繞道術後使用口服非類固醇消炎藥（NSAIDs）或吸菸（邊緣潰瘍風險）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls 胃繞道慢性併發症 PMID 30137773 (2023)；減重手術門診指引 PMC9516804 (2022)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Nonadherence to lifelong micronutrient supplementation or laboratory surveillance",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 37276282 (2026)"
+          },
+          {
+            "factor": "Persistent postoperative vomiting or high-sugar meals (precipitating thiamine deficiency or dumping syndrome)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 37276282 (2026); StatPearls Dumping Syndrome PMID 29261889 (2026)"
+          },
+          {
+            "factor": "Oral NSAID use or smoking after gastric bypass (marginal ulcer and perforation risk)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls RYGB Chronic Complications PMID 30137773 (2023); OBA Guidelines PMC9516804 (2022)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "減重手術後持續且無法解釋的心搏過速、新發持續性或劇烈腹痛、發燒、低血壓、呼吸急促、低血氧、吐血或黑便",
+            "urgency_level": "emergency",
+            "recommended_action": "減重手術後出現持續且無法解釋的心搏過速、新發持續性或劇烈腹痛、發燒、低血壓、呼吸急促、低血氧、吐血或黑便，應立即接受急診評估，以排除吻合口滲漏、腸阻塞、出血、感染或血栓栓塞等併發症。不得等待所有症狀出現或心率達特定數值才轉診。同時通知原減重外科團隊。",
+            "rationale": "高度懷疑吻合口滲漏、內疝氣併腸絞窄或邊緣潰瘍出血／穿孔，延誤可迅速進展為敗血症與休克",
+            "source": "減重手術門診指引 PMC9516804 (2022)"
+          },
+          {
+            "finding": "術後反覆或持續嘔吐、飲食攝取不足，但仍能維持補水且尚無急症警訊。",
+            "urgency_level": "urgent",
+            "recommended_action": "須於當日聯繫減重手術團隊或接受緊急醫療評估，並立即評估硫胺素缺乏；懷疑缺乏時不得等待檢驗結果才開始適當補充治療。若無法維持補水或出現其他急症警訊，須立即轉急診。",
+            "rationale": "減重術後持續嘔吐可於短時間內耗盡體內硫胺儲備，不可等待神經症狀出現才介入預防韋尼克腦病變",
+            "source": "英國減重代謝外科學會指引 PMID 32743907 (2020)"
+          },
+          {
+            "finding": "無法維持補水、嚴重腹痛、意識改變、步態不穩或眼球運動異常（眼球震顫／複視）",
+            "urgency_level": "emergency",
+            "recommended_action": "出現上述任何急症警訊時，均須立即接受急診評估，不以是否懷疑硫胺素缺乏作為轉診前提。疑似硫胺素缺乏或 Wernicke 腦病時，應立即轉急診接受非口服硫胺素治療；可行時應在葡萄糖給予前或同時補充硫胺素，但不得因此延誤嚴重低血糖的緊急葡萄糖治療。疑似硫胺素缺乏者不應持續接受未伴隨硫胺素補充的葡萄糖輸液。同時評估吻合口滲漏、內疝氣與嚴重脫水。",
+            "rationale": "延誤治療可致不可逆神經損傷、敗血症或腸壞死",
+            "source": "英國減重代謝外科學會指引 PMID 32743907 (2020)；急診醫學期刊 PMID 22104258 (2012)"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Persistent unexplained tachycardia, new persistent or severe abdominal pain, fever, hypotension, tachypnea, hypoxemia, hematemesis, or melena following bariatric surgery",
+            "urgency_level": "emergency",
+            "recommended_action": "Persistent unexplained tachycardia, new persistent or severe abdominal pain, fever, hypotension, tachypnea, hypoxemia, hematemesis, or melena following bariatric surgery requires immediate ED assessment for complications such as anastomotic leakage, obstruction, bleeding, infection, or thromboembolism. Referral must not be delayed until all symptoms are present or a particular heart-rate threshold is reached. Also notify the bariatric surgical team.",
+            "rationale": "Suggests anastomotic leak, internal hernia with bowel strangulation, or marginal ulcer bleeding/perforation risking sepsis and shock",
+            "source": "OBA Guidelines PMC9516804 (2022)"
+          },
+          {
+            "finding": "Recurrent or persistent postoperative vomiting or inadequate dietary intake, with hydration maintained and no emergency warning signs.",
+            "urgency_level": "urgent",
+            "recommended_action": "Contact the bariatric surgical team or obtain same-day urgent medical assessment, including prompt evaluation for thiamine deficiency. When deficiency is suspected, appropriate replacement must not be delayed pending laboratory confirmation. Inability to maintain hydration or other emergency warning signs requires immediate ED referral.",
+            "rationale": "Persistent postoperative vomiting rapidly depletes thiamine stores; intervention must not be delayed until neurologic deficits develop",
+            "source": "BOMSS PMID 32743907 (2020)"
+          },
+          {
+            "finding": "Inability to maintain hydration, severe abdominal pain, altered mental status, ataxia, or abnormal eye movements (nystagmus/diplopia)",
+            "urgency_level": "emergency",
+            "recommended_action": "Any of the above emergency warning signs warrants immediate ED assessment, regardless of whether thiamine deficiency is suspected. Suspected thiamine deficiency or Wernicke encephalopathy requires immediate ED referral for parenteral thiamine treatment. Thiamine should be administered before or concurrently with glucose when feasible, but emergency glucose treatment for severe hypoglycemia must not be delayed. Continued glucose administration without thiamine replacement should be avoided when thiamine deficiency is suspected. Also assess for anastomotic leak, internal hernia, and severe dehydration.",
+            "rationale": "Delayed emergency management risks irreversible neurologic injury, sepsis, or bowel necrosis",
+            "source": "BOMSS PMID 32743907 (2020); J Emerg Med PMID 22104258 (2012)"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "穩定術後病人可考量以針灸輔助術後噁心、焦慮或慢性肌肉骨骼疼痛；不可用於處理急性術後併發症或取代營養素補充",
+          "precautions": "不得直接針刺尚未癒合的手術切口、感染區或其他受損組織；腹部局部針刺須依術後癒合情況、解剖變化及手術團隊評估決定。減重手術可能改變部分口服藥物的吸收及劑型適用性，應由開藥醫師或藥師評估。中藥湯劑及膠囊於不同減重術式後的吸收與安全性缺乏充分資料，須個別評估，不可自行調整或替代必要處方藥物。減重手術後，尤其胃繞道術後，應避免自行使用非類固醇消炎藥（NSAIDs），以降低吻合口潰瘍等併發症風險。若有必要的處方用藥，包括基於心血管適應症使用的 aspirin，應由開藥醫師與減重手術團隊評估，不得自行停藥。術後持續且無法解釋的心搏過速、新發持續或劇烈腹痛，以及無法維持補水等急症警訊，須立即轉急診。反覆或持續嘔吐但尚無急症警訊者，須於當日聯繫減重手術團隊或接受緊急醫療評估。",
+          "co_management": "與減重外科、營養師及基層醫師共同管理終身微量營養素監測（B12、鐵、鈣、維生素 D、硫胺）與藥物劑型調整",
+          "evidence": "clinical_judgment",
+          "source": "英國減重代謝外科學會指引 PMID 32743907 (2020)；減重手術門診指引 PMC9516804 (2022)；減重手術圍術期指引 doi 10.1002/oby.22719；CCAHM 潔針技術手冊（第 7 版）"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "In medically stable postoperative patients, acupuncture may be considered as adjunct support for nausea, anxiety, or chronic musculoskeletal pain; never use for acute surgical complications or as a substitute for micronutrient repletion",
+          "precautions": "Do not needle unhealed surgical incisions, infected areas, or other damaged tissue. Local abdominal needling requires consideration of postoperative healing, altered anatomy, and assessment by the surgical team. Bariatric surgery may alter the absorption of some oral medications and the suitability of particular formulations; medication review by the prescriber or pharmacist is required. Absorption and safety data for herbal decoctions and capsules after different bariatric procedures are insufficient, requiring individual assessment. Essential prescription medications must not be independently adjusted or replaced. Self-directed use of nonsteroidal anti-inflammatory drugs (NSAIDs) should be avoided after bariatric surgery, particularly gastric bypass, because of the risk of complications such as marginal ulcers. Medically necessary prescriptions, including aspirin for cardiovascular indications, require review by the prescriber and bariatric team and must not be discontinued independently. Persistent unexplained postoperative tachycardia, new persistent or severe abdominal pain, inability to maintain hydration, or other emergency warning signs require immediate ED referral. Recurrent or persistent vomiting without emergency warning signs warrants same-day contact with the bariatric team or urgent medical assessment.",
+          "co_management": "Coordinate with the bariatric surgical team, dietitian, and primary care clinician for lifelong nutrient monitoring (B12, iron, calcium, vitamin D, thiamine) and medication formulation review",
+          "evidence": "clinical_judgment",
+          "source": "BOMSS PMID 32743907 (2020); OBA Guidelines PMC9516804 (2022); doi 10.1002/oby.22719; CCAHM Clean Needle Technique Manual (7th ed.)"
+        },
+        "sign_symptom_ids": [
+          "sym.abdominal_pain",
+          "sym.nausea",
+          "sym.vomiting",
+          "sym.diarrhea",
+          "sym.dizziness",
+          "sym.weight_loss"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Gastric bypass",
+          "StatPearls — Bariatric Surgery Malnutrition Complications (2026): https://pubmed.ncbi.nlm.nih.gov/37276282/",
+          "StatPearls — Dumping Syndrome (2026): https://pubmed.ncbi.nlm.nih.gov/29261889/",
+          "StatPearls — Roux-en-Y Gastric Bypass Chronic Complications (2023): https://pubmed.ncbi.nlm.nih.gov/30137773/",
+          "OBA Guidelines — Acute abdomen after bariatric surgery (World J Emerg Surg 2022): https://pmc.ncbi.nlm.nih.gov/articles/PMC9516804/",
+          "BOMSS (2020) — Perioperative and Postoperative Biochemical Monitoring and Micronutrient Replacement: https://pubmed.ncbi.nlm.nih.gov/32743907/",
+          "BOMSS (2020) — journal page: https://doi.org/10.1111/obr.13087",
+          "J Emerg Med (2012) — Glucose before thiamine: https://pubmed.ncbi.nlm.nih.gov/22104258/",
+          "Perioperative Support of Patients Undergoing Bariatric Procedures — 2019 Update (Obesity 2020): https://doi.org/10.1002/oby.22719",
+          "CCAHM — Clean Needle Technique Manual (7th ed.): https://www.ccahm.org/Document.asp?DocID=10950",
+          "BOMSS (2020) — full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC7583474/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 37276282 (2026)",
+            "StatPearls Dumping Syndrome PMID 29261889 (2026)",
+            "BOMSS PMID 32743907 (2020)"
+          ],
+          "summary_en": [
+            "StatPearls PMID 37276282 (2026)",
+            "StatPearls Dumping Syndrome PMID 29261889 (2026)",
+            "BOMSS PMID 32743907 (2020)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 37276282 (2026)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 37276282 (2026)"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 37276282 (2026)",
+            "BOMSS PMID 32743907 (2020)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 37276282 (2026)",
+            "BOMSS PMID 32743907 (2020)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 37276282 (2026)",
+            "StatPearls Dumping Syndrome PMID 29261889 (2026)",
+            "BOMSS PMID 32743907 (2020)",
+            "OBA Guidelines PMC9516804 (2022)",
+            "StatPearls RYGB Chronic Complications PMID 30137773 (2023)",
+            "doi 10.1002/oby.22719"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 37276282 (2026)",
+            "StatPearls Dumping Syndrome PMID 29261889 (2026)",
+            "BOMSS PMID 32743907 (2020)",
+            "OBA Guidelines PMC9516804 (2022)",
+            "StatPearls RYGB Chronic Complications PMID 30137773 (2023)",
+            "doi 10.1002/oby.22719"
+          ],
+          "red_flags_zh": [
+            "OBA Guidelines PMC9516804 (2022)",
+            "BOMSS PMID 32743907 (2020)",
+            "J Emerg Med PMID 22104258 (2012)"
+          ],
+          "red_flags_en": [
+            "OBA Guidelines PMC9516804 (2022)",
+            "BOMSS PMID 32743907 (2020)",
+            "J Emerg Med PMID 22104258 (2012)"
+          ],
+          "acupuncture_scope_zh": [
+            "OBA Guidelines PMC9516804 (2022)",
+            "BOMSS PMID 32743907 (2020)",
+            "doi 10.1002/oby.22719",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ],
+          "acupuncture_scope_en": [
+            "OBA Guidelines PMC9516804 (2022)",
+            "BOMSS PMID 32743907 (2020)",
+            "doi 10.1002/oby.22719",
+            "CCAHM Clean Needle Technique Manual (7th ed.)"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.peritonitis",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.peritonitis",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.peritonitis",
+        "entity_type": "biomedical_condition",
+        "name_zh": "腹膜炎",
+        "name_en": "Peritonitis",
+        "category": "gi",
+        "icd_hint": "K65",
+        "review_status": "draft",
+        "aliases_zh": [
+          "自發性細菌性腹膜炎",
+          "續發性腹膜炎",
+          "腹膜透析腹膜炎"
+        ],
+        "aliases_en": [
+          "Spontaneous bacterial peritonitis",
+          "Secondary peritonitis",
+          "Peritoneal dialysis-associated peritonitis"
+        ],
+        "summary_zh": "腹膜炎為覆蓋腹腔內壁與臟器之腹膜發生急性發炎（多為細菌感染），可分為自發性細菌性腹膜炎（常見於肝硬化腹水）、續發性腹膜炎（腸胃道穿孔或腹腔臟器破裂）及腹膜透析相關腹膜炎；疑似腹膜炎一律須立即接受緊急醫療評估。",
+        "summary_en": "Peritonitis is acute inflammation (typically infectious) of the peritoneum, classified into spontaneous bacterial peritonitis (commonly in cirrhotic ascites), secondary peritonitis (gastrointestinal perforation or visceral rupture), and peritoneal dialysis-associated peritonitis; all suspected cases require immediate medical evaluation.",
+        "etiology_zh": "自發性細菌性腹膜炎常發生於肝硬化合併腹水時，其特徵為未發現需要外科處理的腹腔內感染來源。繼發性腹膜炎常由胃腸道穿孔、感染性腹腔病灶或其他腹腔內病變引起。腹膜透析相關腹膜炎屬需獨立評估的臨床類別，可能與接觸污染、導管感染或腹腔內感染來源相關。",
+        "etiology_en": "Spontaneous bacterial peritonitis commonly occurs in patients with cirrhosis and ascites, without an identifiable intra-abdominal source requiring surgical treatment. Secondary peritonitis commonly results from gastrointestinal perforation, intra-abdominal infection, or other intra-abdominal pathology. Peritoneal dialysis-associated peritonitis is a distinct clinical category requiring separate evaluation and may result from touch contamination, catheter-related infection, or an intra-abdominal source.",
+        "western_pathology_zh": "腹膜受到感染或化學性刺激（如胃酸、膽汁、腸內容物）可引發局部及全身性發炎。嚴重腹膜炎，尤其胃腸道穿孔所致的續發性腹膜炎，可伴隨腸麻痺、腹腔及腸道內液體滯留、循環血容量下降，並可能進展為敗血症、休克或多重器官功能障礙。",
+        "western_pathology_en": "Infectious or chemical irritation (e.g., gastric acid, bile, or enteric contents) of the peritoneum can trigger local and systemic inflammation. Severe peritonitis, particularly secondary peritonitis caused by gastrointestinal perforation, may result in ileus, intra-abdominal and intestinal fluid sequestration, reduced circulating volume, sepsis, shock, or multiorgan dysfunction.",
+        "western_context_zh": "臨床表現與理學檢查：劇烈彌漫或局部腹痛（咳嗽、震動或移動時加重，病人常靜臥不動）、發燒、噁心嘔吐、腸音減弱或消失；典型腹膜刺激徵象包括腹肌防衛（guarding）、板狀腹（board-like rigidity）與反彈痛（rebound tenderness）。肝硬化自發性腹膜炎可能僅表現為腹水惡化、發燒、腎功能惡化或肝性腦病變；腹膜透析病人常見透析液混濁與腹痛。\n\n鑑別診斷：急性闌尾炎、急性膽囊炎、急性胰臟炎、腸阻塞、異位妊娠破裂、骨盆腔發炎、主動脈瘤破裂與下葉肺炎（轉移性腹痛）。\n\n診斷與處置：疑似腹膜炎須立即接受醫療評估，並由醫療團隊依病因、循環狀態及感染嚴重程度決定靜脈輸液、血液培養、腹水或透析液檢驗及腹部影像等處置。肝硬化合併腹水患者的腹水嗜中性球（PMN）計數達 250 cells/mm³ 或以上時，須高度警覺自發性細菌性腹膜炎，並評估是否存在續發性腹膜炎的感染來源。立位胸腹部 X 光可協助辨識腹腔游離氣體，腹部 CT 更有助於評估穿孔位置、感染來源及其他腹腔內病變；陰性 X 光不能排除胃腸道穿孔。續發性腹膜炎通常需全身性抗生素及感染源控制；自發性細菌性腹膜炎須由肝病醫療團隊處理；腹膜透析相關腹膜炎通常優先採腹腔內抗生素，合併全身性敗血症時須評估全身性給藥與急救。",
+        "western_context_en": "Clinical presentation & exam: Severe diffuse or focal abdominal pain worsened by coughing or movement (patient lies still), fever, nausea/vomiting, hypoactive or absent bowel sounds, involuntary guarding, board-like rigidity, and rebound tenderness. Cirrhotic SBP may present subtly with worsening ascites, fever, renal injury, or hepatic encephalopathy; peritoneal dialysis patients classically present with cloudy effluent and abdominal pain.\n\nDifferential diagnosis: Acute appendicitis, cholecystitis, acute pancreatitis, bowel obstruction, ruptured ectopic pregnancy, pelvic inflammatory disease, ruptured abdominal aortic aneurysm, and lower-lobe pneumonia.\n\nWorkup & management: Suspected peritonitis requires immediate medical assessment. Intravenous fluids, blood cultures, ascitic or dialysis-effluent testing, and abdominal imaging are determined by the medical team according to the underlying cause, circulatory status, and infection severity. An ascitic polymorphonuclear leukocyte (PMN) count of at least 250 cells/mm³ in a patient with cirrhosis and ascites raises strong concern for spontaneous bacterial peritonitis, while a secondary intra-abdominal source must also be considered. Upright chest or abdominal radiographs may identify free intraperitoneal air, whereas abdominal CT better assists in localizing perforation, identifying infection sources, and evaluating other intra-abdominal pathology. A negative radiograph does not exclude gastrointestinal perforation. Secondary peritonitis generally requires systemic antibiotics and source control; spontaneous bacterial peritonitis requires medical management; peritoneal dialysis-associated peritonitis generally prefers intraperitoneal antibiotics unless systemic sepsis or other circumstances necessitate systemic therapy.",
+        "risk_factors_zh": [
+          {
+            "factor": "肝硬化合併腹水或既往自發性細菌性腹膜炎病史",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls 自發性細菌性腹膜炎 PMID 28846337 (2023)"
+          },
+          {
+            "factor": "長期腹膜透析（導管出口感染或操作污染）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "國際腹膜透析學會指引 PMID 35264029 (2022)"
+          },
+          {
+            "factor": "未治療消化性潰瘍、急性闌尾炎、憩室炎或近期腹部手術",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls 敗血性腹膜炎 PMID 30252385 (2022)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Cirrhosis with ascites or prior spontaneous bacterial peritonitis",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls SBP PMID 28846337 (2023)"
+          },
+          {
+            "factor": "Chronic peritoneal dialysis (catheter exit-site infection or touch contamination)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "ISPD PMID 35264029 (2022)"
+          },
+          {
+            "factor": "Untreated peptic ulcer disease, appendicitis, diverticulitis, or recent abdominal surgery",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls Septic Peritonitis PMID 30252385 (2022)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "任何疑似腹膜炎徵象（板狀腹、反彈痛、腹肌防衛、發燒、低血壓／心搏過速、肝硬化病人新發腹痛／意識改變或腹膜透析液混濁）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即停止針灸並安排緊急醫療評估（撥打 911 或轉急診）；不得使用針灸、中藥或自行用藥延誤轉送。急診醫療團隊可提供適當止痛，不應因擔心掩蓋症狀而延誤必要止痛。",
+            "rationale": "腹膜炎進展迅速，延誤抗生素或外科清創可導致敗血性休克與高死亡率",
+            "source": "國際腹膜透析學會指引 (PMID 35264029)；Cochrane 回顧 (PMID 21249672)"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Any suspected peritonitis (board-like rigidity, rebound tenderness, involuntary guarding, fever, hypotension/tachycardia, new abdominal pain/encephalopathy in cirrhosis, or cloudy peritoneal dialysis effluent)",
+            "urgency_level": "emergency",
+            "recommended_action": "Stop acupuncture and arrange emergency medical assessment (call 911 / ED transfer). Do not delay transfer for acupuncture, herbal treatment, or self-medication. Appropriate analgesia may be administered by the emergency medical team and should not be withheld solely because of concern about masking symptoms.",
+            "rationale": "Peritonitis progresses rapidly to septic shock and high mortality if antimicrobial therapy or surgical source control is delayed",
+            "source": "ISPD Peritonitis Guidelines 2022 (PMID 35264029); Cochrane Analgesia for Acute Abdominal Pain (PMID 21249672)"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——疑似腹膜炎屬絕對急診，嚴禁以針灸或中藥取代急診處置",
+          "precautions": "發現板狀腹、反彈痛、腹肌防衛、透析液混濁或敗血症徵象立即停止評估並轉送急診；絕不針刺急腹症腹部",
+          "co_management": "疑似腹膜炎須立即接受醫療評估。續發性腹膜炎通常需全身性抗生素及感染源控制；自發性細菌性腹膜炎須由肝病醫療團隊處理；腹膜透析相關腹膜炎通常優先採腹腔內抗生素，合併全身性敗血症時須評估全身性給藥與急救。",
+          "evidence": "unknown",
+          "source": "StatPearls 敗血性腹膜炎 PMID 30252385 (2022)；StatPearls 自發性細菌性腹膜炎 PMID 28846337 (2023)；國際腹膜透析學會指引 PMID 35264029 (2022)"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — suspected peritonitis is an absolute medical/surgical emergency; never treat with acupuncture or delay emergency care",
+          "precautions": "Halt evaluation immediately and transfer to the ED for rigidity, rebound tenderness, guarding, cloudy dialysis effluent, or sepsis signs; never needle an acute abdomen",
+          "co_management": "Suspected peritonitis requires immediate medical evaluation. Secondary peritonitis generally requires systemic antibiotics and source control; spontaneous bacterial peritonitis requires hepatology/medical management; intraperitoneal antibiotics are generally preferred for peritoneal dialysis-associated peritonitis unless systemic sepsis necessitates systemic therapy.",
+          "evidence": "unknown",
+          "source": "StatPearls Septic Peritonitis PMID 30252385 (2022); StatPearls SBP PMID 28846337 (2023); ISPD PMID 35264029 (2022)"
+        },
+        "sign_symptom_ids": [
+          "sym.abdominal_pain",
+          "sym.fever",
+          "sym.nausea",
+          "sym.vomiting",
+          "sym.abdominal_bloating"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Peritonitis",
+          "StatPearls — Septic Peritonitis (2022): https://pubmed.ncbi.nlm.nih.gov/30252385/",
+          "StatPearls — Spontaneous Bacterial Peritonitis (2023): https://pubmed.ncbi.nlm.nih.gov/28846337/",
+          "ISPD (2022) — Peritonitis Guideline Recommendations: 2022 Update on Prevention and Treatment: https://pubmed.ncbi.nlm.nih.gov/35264029/",
+          "ISPD (2022) — journal page: https://doi.org/10.1177/08968608221080586",
+          "AASLD (2021) — Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome Practice Guidance: https://doi.org/10.1002/hep.31884",
+          "Cochrane Database Syst Rev (2011) — Analgesia in Patients with Acute Abdominal Pain: https://pubmed.ncbi.nlm.nih.gov/21249672/",
+          "Anesthetic management for patients with perforation peritonitis (2013): https://pmc.ncbi.nlm.nih.gov/articles/PMC3819835/",
+          "WSES guideline — Perforated and bleeding peptic ulcer (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)"
+          ],
+          "summary_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)"
+          ],
+          "etiology_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "AASLD Guidance doi 10.1002/hep.31884"
+          ],
+          "etiology_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "AASLD Guidance doi 10.1002/hep.31884"
+          ],
+          "western_pathology_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "PMC3819835 (2013)"
+          ],
+          "western_pathology_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "PMC3819835 (2013)"
+          ],
+          "western_context_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "AASLD Guidance doi 10.1002/hep.31884",
+            "WSES PMC6947898 (2020)"
+          ],
+          "western_context_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "AASLD Guidance doi 10.1002/hep.31884",
+            "WSES PMC6947898 (2020)"
+          ],
+          "red_flags_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "Cochrane PMID 21249672 (2011)"
+          ],
+          "red_flags_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)",
+            "Cochrane PMID 21249672 (2011)"
+          ],
+          "acupuncture_scope_zh": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)"
+          ],
+          "acupuncture_scope_en": [
+            "StatPearls Septic Peritonitis PMID 30252385 (2022)",
+            "StatPearls SBP PMID 28846337 (2023)",
+            "ISPD PMID 35264029 (2022)"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.chlamydia",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.chlamydia",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.chlamydia",
+        "entity_type": "biomedical_condition",
+        "name_zh": "披衣菌感染",
+        "name_en": "Chlamydia Infection",
+        "category": "gyn_fertility",
+        "icd_hint": "A56",
+        "review_status": "draft",
+        "aliases_zh": [
+          "砂眼披衣菌性傳染病",
+          "衣原體感染"
+        ],
+        "aliases_en": [
+          "Chlamydia trachomatis infection",
+          "Genital chlamydia"
+        ],
+        "summary_zh": "披衣菌感染是由砂眼披衣菌引起之美國最常見法定通報細菌性性傳染病；多數感染者完全無症狀，未治療可上行引發骨盆腔發炎（PID）、輸卵管疤痕、異位妊娠與不孕，須由西醫以抗生素治療並同步治療性伴侶。",
+        "summary_en": "Chlamydia trachomatis infection is the most frequently reported bacterial sexually transmitted infection in the United States; most cases are asymptomatic, yet untreated infection can ascend to cause pelvic inflammatory disease (PID), tubal scarring, ectopic pregnancy, and infertility, requiring physician antibiotic therapy, partner treatment, and public-health reporting.",
+        "etiology_zh": "由絕對細胞內寄生菌砂眼披衣菌（Chlamydia trachomatis）經陰道、肛門或口交性接觸傳播，亦可於分娩時垂直傳染新生兒引起結膜炎或肺炎。",
+        "etiology_en": "Caused by the obligate intracellular bacterium Chlamydia trachomatis, transmitted through vaginal, anal, or oral sexual contact and perinatally during childbirth (causing neonatal conjunctivitis or pneumonia).",
+        "western_pathology_zh": "原體附著並進入泌尿生殖道、直腸或口咽柱狀上皮細胞內複製，引發持續性黏膜發炎與免疫介導之組織纖維化；女性上行感染子宮內膜與輸卵管導致骨盆腔發炎、輸卵管阻塞、慢性骨盆痛及異位妊娠；男性可引起副睪炎或反應性關節炎。",
+        "western_pathology_en": "Elementary bodies invade columnar epithelial cells of the urogenital tract, rectum, or oropharynx, triggering chronic mucosal inflammation and immune-mediated fibrosis. Ascending infection in females causes PID, tubal occlusion, chronic pelvic pain, and ectopic pregnancy; males may develop epididymitis or reactive arthritis.",
+        "western_context_zh": "臨床表現：男女感染者皆常無症狀；有症狀者表現為黏液膿性子宮頸或尿道分泌物、排尿灼熱疼痛、性交後出血、經間期出血、下腹／骨盆痛或單側陰囊腫痛。\n\n篩檢與診斷（CDC 與 USPSTF 指引）：建議所有未滿 25 歲性活躍女性及 25 歲以上具風險因子女性每年篩檢；確診採核酸擴增檢測（NAAT，如陰道拭子或初段尿液）。\n\n鑑別診斷：淋病（常合併感染）、滴蟲性陰道炎、黴漿菌尿道炎、急性泌尿道感染、細菌性陰道炎與異位妊娠。\n\n治療與公衛規範：屬美國法定通報性傳染病（notifiable STI）；一線西藥為口服 doxycycline（孕婦改用 azithromycin，由醫師處方）。患者須於單劑治療後至少等待七日，或完成七日療程，且症狀已緩解（如有症狀）、所有相關性伴侶均已接受適當治療後，方可恢復性行為。此舉亦為降低再感染風險。診斷或症狀出現前 60 日內的性伴侶應接受評估及治療；若最近一位性伴侶的接觸時間超過 60 日，仍應接受評估與治療。患者應於治療後約三個月重新檢驗；孕婦另須於治療完成約四週後進行治癒確認檢驗。",
+        "western_context_en": "Clinical presentation: Infection is frequently asymptomatic in both women and men; symptomatic cases present with mucopurulent cervical or urethral discharge, dysuria, postcoital or intermenstrual bleeding, lower abdominal/pelvic pain, or unilateral scrotal pain.\n\nScreening & diagnosis (CDC/USPSTF): Annual screening is recommended for all sexually active women <25 years and older women with risk factors; nucleic acid amplification testing (NAAT) from vaginal swabs or first-catch urine is the diagnostic standard.\n\nDifferential diagnosis: Gonorrhea (frequent co-infection), trichomoniasis, Mycoplasma genitalium urethritis, bacterial UTI, bacterial vaginosis, and ectopic pregnancy.\n\nManagement & public health: Nationally notifiable STI in the United States. First-line physician-prescribed therapy is oral doxycycline (azithromycin in pregnancy). Sexual intercourse should be avoided for at least seven days after single-dose therapy or until completion of a seven-day regimen, resolution of symptoms if present, and appropriate treatment of all relevant sexual partners. These steps also reduce reinfection. Partners within the 60 days preceding symptom onset or diagnosis should receive evaluation and treatment; the most recent partner should also be evaluated and treated even if the last contact occurred more than 60 days earlier. Patients should be retested approximately three months after treatment. Pregnant patients additionally require a test of cure approximately four weeks after completion of treatment.",
+        "risk_factors_zh": [
+          {
+            "factor": "未持續正確使用保險套、多位或新性伴侶、或既往性傳染病病史",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30725971 (2026)；美國疾管署性傳染病指引：披衣菌"
+          },
+          {
+            "factor": "性活躍且未滿 25 歲的女性，以及 25 歲以上具感染風險之女性（建議定期篩檢；其他族群依暴露情況及適用指南評估）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "美國疾管署性病治療指引（披衣菌）"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Inconsistent condom use, new or multiple sexual partners, or prior STI history",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 30725971 (2026); CDC STI Guidelines — Chlamydia"
+          },
+          {
+            "factor": "Sexually active women younger than 25 years and older women with relevant risk factors (routine screening recommended; screening in other populations depends on exposure and applicable guidelines)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "CDC STI Treatment Guidelines — Chlamydial Infections"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "疑似骨盆腔發炎合併劇烈疼痛、高燒、嚴重嘔吐、懷孕或疑似異位妊娠、生命徵象不穩定或無法排除外科急症時，須立即轉急診。",
+            "urgency_level": "emergency",
+            "recommended_action": "立即轉急診。是否需住院或靜脈抗菌治療由醫療團隊依臨床指徵決定。",
+            "rationale": "延誤治療骨盆腔發炎會增加輸卵管卵巢膿瘍、敗血症與永久不孕風險，且必須立即排除異位妊娠破裂",
+            "source": "美國疾管署性傳染病指引：骨盆腔發炎"
+          },
+          {
+            "finding": "疑似骨盆腔發炎，包括新發或持續下腹／骨盆疼痛，即使症狀輕微，但尚無急症警訊。可伴隨異常陰道分泌物或子宮頸舉痛。",
+            "urgency_level": "urgent",
+            "recommended_action": "於當日接受醫療評估。若出現劇烈疼痛、高燒、嚴重嘔吐、懷孕或疑似異位妊娠、生命徵象不穩定或無法排除外科急症，應立即轉急診。",
+            "rationale": "延誤治療骨盆腔發炎會增加輸卵管卵巢膿瘍與永久不孕風險",
+            "source": "美國疾管署性傳染病指引：骨盆腔發炎"
+          },
+          {
+            "finding": "急性單側陰囊劇痛腫脹（需緊急區分副睪炎與睪丸扭轉）",
+            "urgency_level": "emergency",
+            "recommended_action": "突發或劇烈單側睪丸疼痛應立即轉急診接受睪丸扭轉評估。若臨床高度懷疑睪丸扭轉，不得因等待影像檢查而延誤緊急泌尿科或外科處置。",
+            "rationale": "睪丸扭轉於數小時內可造成睪丸缺血壞死，不能在門診推定僅為感染",
+            "source": "美國疾管署性傳染病指引：副睪炎；StatPearls 睪丸扭轉 PMID 28846325 (2023)"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Suspected pelvic inflammatory disease accompanied by severe pain, high fever, severe vomiting, pregnancy or suspected ectopic pregnancy, unstable vital signs, or inability to exclude a surgical emergency requires immediate ED referral.",
+            "urgency_level": "emergency",
+            "recommended_action": "Refer to the ED immediately. Hospitalization and intravenous antimicrobial treatment are determined by the medical team according to clinical indications.",
+            "rationale": "Delayed PID therapy increases risks of tubo-ovarian abscess, sepsis, and tubal infertility; ectopic pregnancy must be urgently excluded",
+            "source": "CDC STI Guidelines — PID"
+          },
+          {
+            "finding": "Suspected pelvic inflammatory disease, including new or persistent lower abdominal or pelvic pain, even when mild, without emergency warning signs. Abnormal vaginal discharge or cervical motion tenderness may be present.",
+            "urgency_level": "urgent",
+            "recommended_action": "Obtain same-day medical assessment. Severe pain, high fever, severe vomiting, pregnancy or suspected ectopic pregnancy, unstable vital signs, or inability to exclude a surgical emergency requires immediate ED referral.",
+            "rationale": "Delayed PID therapy increases risks of tubo-ovarian abscess and tubal infertility",
+            "source": "CDC STI Guidelines — PID"
+          },
+          {
+            "finding": "Acute unilateral scrotal pain and swelling (must distinguish epididymitis from testicular torsion)",
+            "urgency_level": "emergency",
+            "recommended_action": "Sudden or severe unilateral testicular pain requires immediate ED assessment for testicular torsion. When clinical suspicion is high, urgent urological or surgical management must not be delayed while awaiting imaging.",
+            "rationale": "Testicular torsion causes irreversible ischemia within hours and cannot be excluded clinically without urgent evaluation",
+            "source": "CDC STI Guidelines — Epididymitis; StatPearls Testicular Torsion PMID 28846325 (2023)"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用作為感染治癒手段；細菌性性傳染病須由西醫以標準抗生素根除，針灸不可取代或延誤抗生素治療",
+          "precautions": "問診出現異常分泌物、排尿痛、性交後出血或不孕評估時應建議就醫進行標準 STI 篩檢；落實標準防護與保密倫理",
+          "co_management": "轉診基層醫療、婦產科或公衛診所進行 NAAT 檢測、淋病／HIV／梅毒聯合篩檢、法定通報與性伴侶同步治療",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署性傳染病指引：披衣菌"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not an antimicrobial treatment; bacterial STIs require physician-prescribed antibiotics for eradication and must never be delayed for acupuncture",
+          "precautions": "Promptly refer patients with abnormal discharge, dysuria, postcoital bleeding, or infertility workups for formal STI screening while maintaining standard precautions and confidentiality",
+          "co_management": "Coordinate with primary care, OB/GYN, or public health clinics for NAAT testing, concurrent gonorrhea/HIV/syphilis screening, mandatory reporting, and partner treatment",
+          "evidence": "clinical_judgment",
+          "source": "CDC STI Guidelines — Chlamydia"
+        },
+        "sign_symptom_ids": [
+          "sym.vaginal_discharge",
+          "sym.dysuria",
+          "sym.intermenstrual_bleeding",
+          "sym.abdominal_pain"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Sexually transmitted infections",
+          "StatPearls — Chlamydia trachomatis Infection (2026): https://pubmed.ncbi.nlm.nih.gov/30725971/",
+          "CDC STI Treatment Guidelines — Chlamydial Infections: https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm",
+          "CDC STI Treatment Guidelines — Pelvic Inflammatory Disease: https://www.cdc.gov/std/treatment-guidelines/pid.htm",
+          "CDC STI Treatment Guidelines — Epididymitis: https://www.cdc.gov/std/treatment-guidelines/epididymitis.htm",
+          "StatPearls — Testicular Torsion (2023): https://pubmed.ncbi.nlm.nih.gov/28846325/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "summary_en": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 30725971 (2026)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 30725971 (2026)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 30725971 (2026)",
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "red_flags_zh": [
+            "CDC STI Guidelines — PID",
+            "CDC STI Guidelines — Epididymitis",
+            "StatPearls Testicular Torsion PMID 28846325 (2023)"
+          ],
+          "red_flags_en": [
+            "CDC STI Guidelines — PID",
+            "CDC STI Guidelines — Epididymitis",
+            "StatPearls Testicular Torsion PMID 28846325 (2023)"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC STI Guidelines — Chlamydia"
+          ],
+          "acupuncture_scope_en": [
+            "CDC STI Guidelines — Chlamydia"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.gonorrhea",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.gonorrhea",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.gonorrhea",
+        "entity_type": "biomedical_condition",
+        "name_zh": "淋病",
+        "name_en": "Gonorrhea",
+        "category": "gyn_fertility",
+        "icd_hint": "A54",
+        "review_status": "draft",
+        "aliases_zh": [
+          "淋病雙球菌感染",
+          "淋菌性尿道炎／子宮頸炎"
+        ],
+        "aliases_en": [
+          "Neisseria gonorrhoeae infection",
+          "Gonococcal infection"
+        ],
+        "summary_zh": "淋病是由淋病奈瑟菌（淋病雙球菌）引起之美國法定通報細菌性性傳染病，可侵犯泌尿生殖道、直腸與咽喉。淋病奈瑟菌的抗菌藥物抗藥性限制了治療選擇。依美國 CDC 指引，單純性泌尿生殖道、直腸及咽部淋病通常以肌肉注射 ceftriaxone 治療；播散性淋病感染及其他複雜感染須採不同的醫療評估與治療方案。未治療可導致骨盆腔發炎、不孕或播散性淋病（關節炎－皮膚炎三聯徵），須由西醫治療並同步治療性伴侶。",
+        "summary_en": "Gonorrhea is a nationally notifiable bacterial STI caused by Neisseria gonorrhoeae affecting urogenital, rectal, and pharyngeal mucosa. Antimicrobial resistance in Neisseria gonorrhoeae limits treatment options. Under U.S. CDC guidelines, uncomplicated urogenital, rectal, and pharyngeal gonorrhea is generally treated with intramuscular ceftriaxone. Disseminated gonococcal infection and other complicated infections require different medical evaluation and treatment regimens. Untreated infection risks PID, infertility, or disseminated gonococcal infection (arthritis-dermatitis syndrome), requiring medical treatment and partner management.",
+        "etiology_zh": "由革蘭氏陰性雙球菌淋病雙球菌（Neisseria gonorrhoeae）引起，臨床檢體中可見菌體位於嗜中性球內，但並非絕對細胞內寄生菌；經性接觸或分娩垂直傳染；該菌對盤尼西林、四環素、氟喹諾酮及阿奇黴素之抗藥性廣泛存在，抗藥監測為全球公衛重點。",
+        "etiology_en": "Caused by the gram-negative diplococcus Neisseria gonorrhoeae, which may be observed within neutrophils in clinical specimens but is not an obligate intracellular organism; transmission is sexual or perinatal; widespread resistance to penicillins, tetracyclines, fluoroquinolones, and azithromycin makes antimicrobial resistance surveillance a major public-health priority.",
+        "western_pathology_zh": "淋病雙球菌藉菌毛黏附黏膜上皮細胞引發劇烈嗜中性球發炎反應與膿性分泌物；女性上行感染可致骨盆腔發炎、輸卵管膿瘍與肝周炎（Fitz-Hugh-Curtis 症候群）；血行播散形成播散性淋病（DGI），導致游走性多關節痛、腱鞘炎、無痛性膿皰出血皮疹或化膿性單關節炎，罕見併發心內膜炎或腦膜炎。",
+        "western_pathology_en": "Pili-mediated mucosal attachment triggers intense neutrophilic inflammation and purulent exudate. Ascending spread causes PID, tubo-ovarian abscess, and perihepatitis (Fitz-Hugh-Curtis syndrome); hematogenous spread produces disseminated gonococcal infection (DGI) presenting with migratory polyarthralgia, tenosynovitis, pustular/hemorrhagic dermatitis, or septic monoarthritis, and rarely endocarditis or meningitis.",
+        "western_context_zh": "臨床表現：男性常見顯著膿性尿道分泌物與排尿灼痛，但咽喉與直腸感染及多數女性感染常無症狀；播散性淋病表現為發燒、游走性多關節痛、腱鞘炎與肢端膿皰皮疹，或急性化膿性關節炎。\n\n理學檢查與診斷：泌尿生殖道／咽喉／直腸部位 NAAT 核酸檢測（懷疑治療失敗或抗藥時另做細菌培養與藥敏試驗），並常規合併篩檢披衣菌、梅毒與 HIV。\n\n鑑別診斷：披衣菌感染、滴蟲感染、細菌性尿道炎、反應性關節炎、非淋菌性化膿性關節炎與腦膜炎雙球菌血症。\n\n治療與公衛規範：屬法定通報性傳染病；依 CDC 指引無併發症成人一線處方為單劑肌肉注射 ceftriaxone（若未排除披衣菌則合併治療）；咽喉感染須於治療後 7–14 天進行治癒檢驗（test of cure）；近 60 天性伴侶應接受評估與治療；若最近性接觸超過 60 天，仍須處理最近性伴侶。患者及相關性伴侶均須完成適當治療，且各自治療後至少七日、相關症狀已緩解（如有症狀），方可恢復性行為。約三個月後再次檢測。",
+        "western_context_en": "Clinical presentation: Males often develop purulent urethral discharge and dysuria, whereas females and pharyngeal/rectal infections are frequently asymptomatic; DGI presents with fever, migratory polyarthralgia, tenosynovitis, and distal pustular skin lesions, or acute septic monoarthritis.\n\nPhysical exam & diagnosis: Site-specific NAAT (urogenital, pharyngeal, rectal), with culture and antimicrobial susceptibility testing when treatment failure is suspected; co-screen for chlamydia, syphilis, and HIV.\n\nDifferential diagnosis: Chlamydia, trichomoniasis, bacterial UTI, reactive arthritis, nongonococcal septic arthritis, and meningococcemia.\n\nManagement & public health: Nationally notifiable STI. CDC first-line therapy for uncomplicated adult infection is single-dose intramuscular ceftriaxone (plus chlamydia coverage if not excluded); pharyngeal gonorrhea requires a test of cure 7–14 days after treatment. Partners within the preceding 60 days should be evaluated and treated, including the most recent partner if last contact was more than 60 days earlier. Sexual activity should be avoided until the patient and relevant sexual partners have received appropriate treatment, at least seven days have passed following their respective treatments, and symptoms have resolved if present. Retest at approximately three months.",
+        "risk_factors_zh": [
+          {
+            "factor": "未持續使用保險套、新或多位性伴侶、或既往性傳染病病史",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 32644329 (2026)；美國疾管署性傳染病指引：成人淋菌感染"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Inconsistent condom use, new or multiple sexual partners, or prior STI history",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 32644329 (2026); CDC STI Guidelines — Gonococcal Infections Adults"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "急性紅腫熱痛關節或疑似感染性關節炎（即使沒有發燒）、游走性多關節痛／腱鞘炎／肢端膿皰皮疹（疑播散性淋病）、疑似敗血症，或疑似骨盆腔發炎合併劇烈疼痛、高燒、嚴重嘔吐、懷孕或疑似異位妊娠、生命徵象不穩定或無法排除外科急症。",
+            "urgency_level": "emergency",
+            "recommended_action": "急性紅腫熱痛關節、疑似感染性關節炎、播散性淋病感染或敗血症者，即使沒有發燒，仍須立即接受急診評估。疑似骨盆腔發炎合併上述任何急症警訊時，亦須立即轉急診。醫療團隊應依臨床情況安排血液、關節液及相關部位檢驗，並決定抗菌藥物種類、給藥途徑及住院需要；不可將所有疑似病例一律指定為接受關節液培養及靜脈抗菌治療。",
+            "rationale": "化膿性關節炎可迅速破壞關節軟骨，播散性淋病可能併發心內膜炎或腦膜炎",
+            "source": "美國疾管署性傳染病指引：成人淋菌感染；美國疾管署性傳染病指引：骨盆腔發炎；自體關節感染性關節炎指引 PMC9901514 (2023)"
+          },
+          {
+            "finding": "疑似骨盆腔發炎，包括新發或持續下腹／骨盆疼痛（即使症狀輕微），但尚無急症警訊",
+            "urgency_level": "urgent",
+            "recommended_action": "疑似骨盆腔發炎但尚無急症警訊者，須於當日接受醫療評估；若出現重症警訊，立即轉急診。",
+            "rationale": "延誤治療骨盆腔發炎會增加輸卵管卵巢膿瘍與永久不孕風險",
+            "source": "美國疾管署性傳染病指引：骨盆腔發炎"
+          },
+          {
+            "finding": "疑似淋菌性眼部感染（明顯眼痛、結膜劇烈紅腫或大量膿性眼分泌物）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即轉急診或眼科緊急醫療評估與全身性抗菌治療",
+            "rationale": "淋菌性結膜炎進展迅速，具角膜潰瘍、穿孔與失明高風險",
+            "source": "美國疾管署性病治療指引（淋病）"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Acutely inflamed painful joint or suspected septic arthritis (even without fever), migratory polyarthralgia/tenosynovitis/pustular rash (suspected DGI), suspected sepsis, or suspected pelvic inflammatory disease accompanied by severe pain, high fever, severe vomiting, pregnancy or suspected ectopic pregnancy, unstable vital signs, or inability to exclude a surgical emergency.",
+            "urgency_level": "emergency",
+            "recommended_action": "An acutely inflamed painful joint, suspected septic arthritis, disseminated gonococcal infection, or sepsis warrants immediate ED evaluation, even in the absence of fever. Suspected pelvic inflammatory disease accompanied by any of the above emergency warning signs also requires immediate ED referral. Blood, synovial-fluid, and relevant site testing, antimicrobial selection and route, and the need for hospitalization are determined by the medical team according to clinical indications.",
+            "rationale": "Septic arthritis rapidly destroys joint cartilage and DGI can progress to endocarditis or meningitis",
+            "source": "CDC STI Guidelines — Gonococcal Infections Adults; CDC STI Guidelines — PID; SANJO Guideline PMC9901514 (2023)"
+          },
+          {
+            "finding": "Suspected pelvic inflammatory disease, including new or persistent lower abdominal or pelvic pain even when mild, without emergency warning signs",
+            "urgency_level": "urgent",
+            "recommended_action": "Suspected pelvic inflammatory disease without emergency warning signs requires same-day medical assessment; severe warning signs require immediate ED referral.",
+            "rationale": "Delayed PID therapy increases risks of tubo-ovarian abscess and tubal infertility",
+            "source": "CDC STI Guidelines — PID"
+          },
+          {
+            "finding": "Suspected gonococcal ocular infection (significant eye pain, severe conjunctival inflammation, or profuse purulent ocular discharge)",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate emergency medical or ophthalmic evaluation for systemic antimicrobial therapy",
+            "rationale": "Gonococcal conjunctivitis progresses rapidly and threatens corneal perforation and vision loss",
+            "source": "CDC STI Treatment Guidelines — Gonococcal Infections"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——淋病與播散性淋病須由西醫以具抗菌活性之處方抗生素治療，嚴禁以針灸處理疑似化膿性關節炎或活動期感染",
+          "precautions": "疑似感染性關節炎或播散性淋病感染，包括急性紅腫熱痛關節或腱鞘炎伴膿皰性皮疹，即使沒有發燒，仍須立即轉急診，不得以針灸處理。單純膿性生殖道分泌物而無急症警訊者，須儘速接受性傳染病檢測及醫療評估。",
+          "co_management": "轉診基層醫療、急診或公衛診所執行 NAAT／培養、ceftriaxone 注射治療、法定通報與性伴侶同步治療",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署性傳染病指引：成人淋菌感染；自體關節感染性關節炎指引 PMC9901514 (2023)"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — gonorrhea and DGI require active physician-prescribed antibiotic therapy; never needle a suspected septic joint or active gonococcal infection",
+          "precautions": "Suspected septic arthritis or disseminated gonococcal infection, including an acutely inflamed painful joint or tenosynovitis with a pustular rash, requires immediate ED referral even without fever and must not be treated with acupuncture. Purulent genital discharge without emergency warning signs warrants prompt STI testing and medical assessment.",
+          "co_management": "Refer to primary care, ED, or public health clinic for NAAT/culture, ceftriaxone therapy, mandatory reporting, and partner treatment",
+          "evidence": "clinical_judgment",
+          "source": "CDC STI Guidelines — Gonococcal Infections Adults; SANJO Guideline PMC9901514 (2023)"
+        },
+        "sign_symptom_ids": [
+          "sym.vaginal_discharge",
+          "sym.dysuria",
+          "sym.joint_swelling",
+          "sym.fever",
+          "sym.rash"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Sexually transmitted infections",
+          "StatPearls — Gonorrhea (2026): https://pubmed.ncbi.nlm.nih.gov/32644329/",
+          "CDC STI Treatment Guidelines — Gonococcal Infections Among Adolescents and Adults: https://www.cdc.gov/std/treatment-guidelines/gonorrhea-adults.htm",
+          "CDC STI Treatment Guidelines — Pelvic Inflammatory Disease: https://www.cdc.gov/std/treatment-guidelines/pid.htm",
+          "Guideline for management of septic arthritis in native joints (SANJO) (2023): https://pmc.ncbi.nlm.nih.gov/articles/PMC9901514/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "summary_en": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 32644329 (2026)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 32644329 (2026)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "CDC STI Guidelines — PID",
+            "SANJO Guideline PMC9901514 (2023)"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 32644329 (2026)",
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "CDC STI Guidelines — PID",
+            "SANJO Guideline PMC9901514 (2023)"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "SANJO Guideline PMC9901514 (2023)"
+          ],
+          "acupuncture_scope_en": [
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "SANJO Guideline PMC9901514 (2023)"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.suicidal_ideation",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.suicidal_ideation",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.suicidal_ideation",
+        "entity_type": "biomedical_condition",
+        "name_zh": "自殺意念",
+        "name_en": "Suicidal Ideation",
+        "category": "psych_sleep",
+        "icd_hint": "R45.851",
+        "review_status": "draft",
+        "aliases_zh": [
+          "自殺想法",
+          "自殺意念",
+          "急性自殺危機"
+        ],
+        "aliases_en": [
+          "Suicidal thoughts",
+          "Suicidal ideation",
+          "Acute suicide crisis"
+        ],
+        "summary_zh": "自殺意念涵蓋從被動希望不再活著到主動計畫與意圖之精神醫療警訊；實證確認直接、同理地詢問自殺想法不會增加自殺風險。針灸師之專業職責為辨識警訊、確保當下安全、啟動危機專線（美國 988）或 911 緊急轉介與客觀紀錄，絕不自行單獨處理急性自殺危機。",
+        "summary_en": "Suicidal ideation spans passive thoughts of wishing not to be alive to active intent or planning; evidence demonstrates that asking directly and compassionately about suicidal thoughts does not increase risk. An acupuncturist's role is recognition, immediate safety support, crisis/emergency referral (988 Suicide & Crisis Lifeline or 911), and objective documentation—never managing acute suicide risk independently.",
+        "etiology_zh": "常與重度憂鬱症、雙極性情感障礙、思覺失調症、創傷後壓力症候群、物質使用障礙、慢性難治疼痛、嚴重失眠、近期重大喪親或社會孤立等多重生物－心理－社會因素交織相關。創傷後壓力症候群（PTSD）可能與較高自殺風險相關，其風險亦受到共病憂鬱症、物質使用障礙及其他心理社會因素影響。",
+        "etiology_en": "Multifactorial biopsychosocial etiology commonly associated with major depressive disorder, bipolar disorder, psychotic disorders, PTSD, substance use disorder, severe chronic pain, severe insomnia, acute interpersonal loss, and social isolation. Post-traumatic stress disorder (PTSD) may be associated with elevated suicide risk, which is also influenced by comorbid depression, substance use disorders, and other psychosocial factors.",
+        "western_pathology_zh": "研究發現自殺風險可能與壓力反應系統、情緒調節及認知控制功能變化有關，但目前不存在可單獨診斷或可靠預測個人急性自殺危機的神經生物標記；臨床評估須以完整結構化自殺風險與安全評估為核心。",
+        "western_pathology_en": "Research suggests associations between suicidal risk and alterations in stress-response, emotional regulation, and cognitive-control systems, but no neurobiological marker independently diagnoses or reliably predicts an individual's acute suicide risk; structured clinical safety assessment remains essential.",
+        "western_context_zh": "臨床辨識與問診原則：直接且不帶批判地詢問病人近期是否出現不想活或傷害自己的想法；研究一致確認直接詢問不會誘發或增加自殺風險，反而提供求援通道。結構化評估可區分被動意念與具主動意圖、時間感或準備行為之高急迫危機（本卡不列任何具體方法細節）。\n\n理學與精神狀態觀察：觀察情緒絕望、明顯激躁、精神病性症狀（幻聽／妄想）及酒精或藥物中毒狀態。極端情緒變化，包括從明顯痛苦或悲傷突然轉為異常平靜，以及交代後事、贈送重要物品或向親友道別，均可能是自殺風險警訊，須結合整體情況評估。鑑別重度憂鬱發作、雙極性混合發作、譫妄、物質中毒戒斷與藥物不良反應（如部分抗憂鬱藥初期激躁）。\n\n針灸師專業邊界與轉介流程：針灸師不具危機精神醫療處置權責，不可承諾保密而不通報迫切自傷危險，亦不可單靠針灸或簽署無實證效力之「不自殺契約」放行高危病人。患者出現當下主動自殺意念、明確自殺意圖、近期自殺行為、無法維持自身安全或無法確定是否存在迫切危險時，應立即安排緊急專業評估。在安全可行的情況下，鼓勵患者留在安全場所接受陪伴及專業評估，避免自行駕車或無人陪同離開。若患者欲離開而安全性仍無法確認，應立即啟動診所緊急處置流程及緊急醫療服務，不得以自行強制拘留取代專業危機處置。經合格專業人員確認無迫切危險者，仍須安排及時心理或精神醫療評估、協作式安全計畫及後續追蹤。危機專線可以提供輔助支持，但不可替代迫切危險時的緊急醫療處置。\n\n病歷紀錄要點：客觀逐字記錄病人原話、詢問內容、風險分級評估、當下安全處置、啟動之危機資源（988／911／急診）、通知對象與轉介追蹤時間，並遵循執業地強制通報與保密例外法規。",
+        "western_context_en": "Clinical recognition & inquiry: Ask directly and nonjudgmentally whether the patient has thoughts of not wanting to live or harming themselves; evidence consistently confirms that asking directly does not implant ideas or increase suicide risk and opens a pathway to care. Structured screening distinguishes passive ideation from active intent, urgency, or preparatory behavior (no method details are recorded here).\n\nMental status assessment & differential: Note severe hopelessness, acute agitation, psychosis (command hallucinations), or intoxication. Extreme mood changes, including a sudden shift from marked distress or sadness to unusual calmness, as well as putting affairs in order, giving away important possessions, or saying goodbye to others, may indicate elevated suicide risk and require assessment in context. Consider major depression, bipolar mixed states, delirium, substance intoxication/withdrawal, and medication-emergent agitation.\n\nScope of practice & referral protocol: Acupuncturists do not independently treat acute suicide risk, must not promise unconditional confidentiality when imminent danger exists, and must never rely on acupuncture or unproven 'no-harm contracts' to discharge an acutely unsafe patient. Current active suicidal thoughts, suicidal intent, recent suicidal behavior, inability to maintain personal safety, or uncertainty about imminent danger requires immediate professional emergency assessment. When safe and feasible, encourage the patient to remain in a safe setting with supportive supervision while awaiting professional assessment, avoiding self-driving or unaccompanied departure. If the patient wishes to leave and safety cannot be established, activate the clinic emergency protocol and emergency medical services immediately. Independent forced detention must not substitute for professional crisis intervention. Patients assessed by qualified professionals as not being in imminent danger still require timely behavioral-health evaluation, collaborative safety planning, and follow-up. Crisis-line support may supplement, but must not replace, emergency medical intervention for imminent danger.\n\nDocumentation standards: Objectively document verbatim patient statements, screening questions asked, immediate safety actions taken, crisis resources contacted (988/911/ED), warm-handoff referrals, and legal/reporting steps followed per state regulations.",
+        "risk_factors_zh": [
+          {
+            "factor": "既往自殺企圖史（重要風險因子，須結合目前意念、精神狀態、物質使用、社會支持及安全能力綜合評估）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 33351435 (2024)；美國疾管署自殺風險因子"
+          },
+          {
+            "factor": "劇烈慢性疼痛、嚴重失眠、近期重大失落或社會孤立",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "美國疾管署自殺風險因子；美國國家精神衛生研究院自殺警訊"
+          },
+          {
+            "factor": "穩定之社會支持系統與及時獲得心理衛生／危機照護",
+            "direction": "decreases",
+            "modifiable": true,
+            "source": "StatPearls PMID 33351435 (2024)；美國疾管署自殺風險因子"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Previous suicide attempt (important risk factor requiring assessment together with current ideation, mental status, substance use, social support, and ability to remain safe)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 33351435 (2024); CDC Suicide Risk Factors"
+          },
+          {
+            "factor": "Severe chronic pain, severe insomnia, recent acute loss, or social isolation",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC Suicide Risk Factors; NIMH Warning Signs of Suicide"
+          },
+          {
+            "factor": "Strong social connectedness and timely access to behavioral-health and crisis care",
+            "direction": "decreases",
+            "modifiable": true,
+            "source": "StatPearls PMID 33351435 (2024); CDC Suicide Risk Factors"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "當下主動自殺意念、明確自殺意圖、近期準備行為或自殺企圖、無法維持自身安全，或因嚴重精神病性症狀、中毒或精神狀態不穩定而無法確認安全性。",
+            "urgency_level": "emergency",
+            "recommended_action": "停止針灸，在不危及自身或他人安全的前提下保持陪伴，立即啟動診所緊急處置流程與 EMS（911），安排安全轉送與專業交接。危機專線（988）可提供支援，但不得取代迫切危險時的急診處置。在安全可行的情況下陪伴患者，協助安排緊急專業評估及安全轉送；不得以強制拘留、口頭安全承諾或針灸治療取代專業危機處置。",
+            "rationale": "迫切自殺危險不可僅憑有無具體計畫判定能否離院，須即時專業危機評估與安全交接",
+            "source": "美國國家精神衛生研究院五步驟；美國國家精神衛生研究院成人門診簡短自殺安全評估指引（供受訓臨床人員）"
+          },
+          {
+            "finding": "被動死亡意念，即使未合併嚴重絕望或激躁；或出現明顯情緒惡化及其他自殺風險警訊，但尚未辨識出迫切危險。",
+            "urgency_level": "urgent",
+            "recommended_action": "應於當日協助患者取得合格專業人員的自殺風險與安全評估，並依評估結果安排後續照護及協作式安全計畫。若無法確認患者安全、出現主動自殺意念或其他急症警訊，須立即啟動緊急危機處置流程。可協助聯繫美國 988 危機專線；不得僅依患者口頭承諾判斷安全。",
+            "rationale": "被動意念可迅速演變為主動危機，需即時專業風險評估與安全計畫建立",
+            "source": "美國國家精神衛生研究院成人門診簡短自殺安全評估指引（供受訓臨床人員）；美國國家精神衛生研究院自殺警訊"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Current active suicidal ideation, expressed suicidal intent, recent preparatory behavior or suicide attempt, inability to maintain personal safety, or inability to establish safety because of severe psychiatric symptoms, intoxication, or mental-status instability.",
+            "urgency_level": "emergency",
+            "recommended_action": "Stop acupuncture, remain with the patient when safe, activate the clinic emergency protocol and EMS (911), and arrange safe transfer with a professional handoff. A crisis line (988) may provide support but must not replace emergency care during imminent danger. When safe and feasible, remain with the patient and arrange emergency professional assessment and safe transfer. Forced detention, verbal safety promises, and acupuncture must not substitute for professional crisis intervention.",
+            "rationale": "Imminent suicide risk cannot be ruled out solely by absence of an articulated plan and requires immediate professional crisis evaluation and safe handoff",
+            "source": "NIMH 5 Action Steps; NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)"
+          },
+          {
+            "finding": "Passive death wishes, even without severe hopelessness or agitation, or marked emotional deterioration and other suicide-risk warning signs, without identified imminent danger.",
+            "urgency_level": "urgent",
+            "recommended_action": "Facilitate same-day suicide-risk and safety assessment by a qualified professional, followed by appropriate care and collaborative safety planning based on that assessment. If safety cannot be established, or active suicidal ideation or other emergency warning signs emerge, activate the emergency crisis-response pathway immediately. Help connect the patient with the 988 Suicide & Crisis Lifeline. A patient's verbal promise alone must not be used to establish safety.",
+            "rationale": "Passive ideation can escalate rapidly; timely behavioral-health evaluation and formal safety planning are required",
+            "source": "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians); NIMH Warning Signs of Suicide"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——針灸師不可自行處理急性自殺意念；職責為即時辨識、關懷詢問、安全守護與緊急轉介（911／988）",
+          "precautions": "切勿因擔心刺激病人而迴避直接詢問。針灸師應在其專業能力與執業範圍內辨識危機警訊，停止非必要治療，在不危及自身或他人安全的情況下維持陪伴並安排緊急轉介。不得以強制拘留取代專業緊急處置。應記錄觀察結果、已採取的措施、轉介及交接情況；針灸不得替代自殺風險評估、危機介入或精神醫療。",
+          "co_management": "針灸師之角色嚴格限於辨識、直接關懷詢問與即時安全轉介（指引等級僅適用於危機辨識與轉介規範，不代表支持針灸治療急性自殺意念）。對非迫切危險者協助聯繫精神健康專業、建立安全計畫與確認交接；若風險不明或無法維持安全，立即啟動 911／急診處置。",
+          "evidence": "guideline",
+          "source": "美國國家精神衛生研究院五步驟；美國國家精神衛生研究院成人門診簡短自殺安全評估指引（供受訓臨床人員）"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — acupuncturists must never manage acute suicidal ideation independently; the clinical role is recognition, direct compassionate inquiry, safety support, and immediate referral (911/988)",
+          "precautions": "Never avoid asking directly out of fear of increasing risk. Acupuncturists should recognize crisis warning signs within their competence and scope of practice, stop nonessential treatment, maintain supportive supervision when safe, and arrange emergency referral. Forced detention must not substitute for professional emergency intervention. Document observations, actions taken, referral, and handoff. Acupuncture must not replace suicide-risk assessment, crisis intervention, or psychiatric care.",
+          "co_management": "The acupuncturist's role is strictly recognition, direct inquiry, and immediate safety referral (guideline-level evidence applies solely to crisis screening/referral, NOT acupuncture treatment of acute suicidal ideation). For non-imminent ideation, facilitate timely behavioral-health care, an individualized safety plan, and confirmed handoff; escalate immediately to EMS/ED if risk is uncertain or safety cannot be maintained.",
+          "evidence": "guideline",
+          "source": "NIMH 5 Action Steps; NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)"
+        },
+        "sign_symptom_ids": [
+          "sym.low_mood",
+          "sym.anxiety"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Suicidal ideation",
+          "StatPearls — Suicidal Ideation (2024): https://pubmed.ncbi.nlm.nih.gov/33351435/",
+          "NIMH — 5 Action Steps to Help Someone Having Thoughts of Suicide: https://www.nimh.nih.gov/health/publications/5-action-steps-to-help-someone-having-thoughts-of-suicide",
+          "NIMH — Adult Outpatient Brief Suicide Safety Assessment Guide (for trained clinicians): https://www.nimh.nih.gov/research/research-conducted-at-nimh/asq-toolkit-materials/adult-outpatient/adult-outpatient-brief-suicide-safety-assessment-guide",
+          "NIMH — Warning Signs of Suicide: https://www.nimh.nih.gov/health/publications/warning-signs-of-suicide",
+          "CDC — Risk and Protective Factors for Suicide: https://www.cdc.gov/suicide/risk-factors/index.html",
+          "VA National Center for PTSD — Suicide and PTSD: https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp",
+          "NIMH — Frequently Asked Questions About Suicide: https://www.nimh.nih.gov/health/publications/suicide-faq"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 33351435 (2024)",
+            "NIMH 5 Action Steps"
+          ],
+          "summary_en": [
+            "StatPearls PMID 33351435 (2024)",
+            "NIMH 5 Action Steps"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 33351435 (2024)",
+            "CDC Suicide Risk Factors",
+            "VA National Center for PTSD"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 33351435 (2024)",
+            "CDC Suicide Risk Factors",
+            "VA National Center for PTSD"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 33351435 (2024)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 33351435 (2024)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 33351435 (2024)",
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)",
+            "NIMH Warning Signs of Suicide",
+            "NIMH Suicide FAQ"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 33351435 (2024)",
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)",
+            "NIMH Warning Signs of Suicide",
+            "NIMH Suicide FAQ"
+          ],
+          "red_flags_zh": [
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)",
+            "NIMH Warning Signs of Suicide"
+          ],
+          "red_flags_en": [
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)",
+            "NIMH Warning Signs of Suicide"
+          ],
+          "acupuncture_scope_zh": [
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)"
+          ],
+          "acupuncture_scope_en": [
+            "NIMH 5 Action Steps",
+            "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.pediculosis",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.pediculosis",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.pediculosis",
+        "entity_type": "biomedical_condition",
+        "name_zh": "蝨病",
+        "name_en": "Pediculosis (Lice Infestation)",
+        "category": "derm",
+        "icd_hint": "B85",
+        "review_status": "draft",
+        "aliases_zh": [
+          "頭蝨",
+          "體蝨",
+          "陰蝨",
+          "蝨類寄生蟲感染"
+        ],
+        "aliases_en": [
+          "Head lice",
+          "Body lice",
+          "Pubic lice",
+          "Pediculosis capitis/corporis/pubis"
+        ],
+        "summary_zh": "蝨病是由寄居於人類毛髮或衣物縫隙之吸血節肢動物引起的傳染性皮膚寄生蟲病，分為頭蝨、體蝨與陰蝨三型；體蝨為流行性斑疹傷寒等重大傳染病病媒，陰蝨常經性接觸傳播故須合併篩檢其他性傳染病。",
+        "summary_en": "Pediculosis is a contagious ectoparasitic infestation caused by blood-feeding lice in three forms—head lice (capitis), body lice (corporis), and pubic lice (pubis); body lice transmit serious vector-borne infections such as epidemic typhus, and pubic lice warrant screening for concurrent STIs.",
+        "etiology_zh": "人體蝨病主要分為頭蝨（Pediculus humanus capitis）、體蝨（Pediculus humanus corporis）與陰蝨三種類型。頭蝨與體蝨傳統上分類為人蝨（Pediculus humanus）的不同亞種，分子研究亦支持將其視為同一物種的不同生態型；陰蝨則屬 Pthirus pubis。體蝨可傳播流行性斑疹傷寒、戰壕熱與回歸熱。",
+        "etiology_en": "Human pediculosis has three principal forms: head lice (Pediculus humanus capitis), body lice (Pediculus humanus corporis), and pubic lice. Head and body lice are traditionally classified as subspecies of Pediculus humanus, while molecular studies also support their classification as distinct ecotypes of the same species. Pubic lice belong to Pthirus pubis. Body lice can transmit epidemic typhus, trench fever, and louse-borne relapsing fever.",
+        "western_pathology_zh": "蝨子以口器刺入皮膚吸血並注入具抗凝與血管活性之唾液，誘發宿主遲發型過敏反應導致劇烈搔癢、丘疹與抓破繼發細菌感染（膿痂疹／蜂窩性組織炎）。唯獨體蝨可傳播病原體，包括普氏立克次體（流行性斑疹傷寒）、回歸熱螺旋體（蝨媒回歸熱）與五日熱巴通氏菌（戰壕熱）。",
+        "western_pathology_en": "Lice pierce skin to feed and inject antigenic saliva, eliciting delayed hypersensitivity pruritus, papules, and excoriations prone to secondary bacterial infection. Uniquely, body lice act as vectors for Rickettsia prowazekii (epidemic typhus), Borrelia recurrentis (louse-borne relapsing fever), and Bartonella quintana (trench fever).",
+        "western_context_zh": "臨床表現與理學檢查：頭蝨見於耳後與枕部頭皮，可見活蝨或緊黏毛幹難以撥落之蟲卵（nits）；體蝨見軀幹與腰帶處線狀抓痕與色素沉著，檢查衣物縫線可發現成蟲與蟲卵。陰蝨常引起恥骨毛區搔癢，可見附著於毛髮的蝨蟲或蟲卵，部分患者可能出現藍灰色斑（maculae ceruleae）或內衣上的小血點。\n\n鑑別診斷：頭皮屑／脂漏性皮膚炎（頭皮屑易撥離毛幹）、毛幹管型、疥瘡、接觸性皮膚炎、異位性皮膚炎、毛囊炎與其他性傳染病。\n\n治療與安全重點：頭蝨需依年齡及個別藥品核准用途選用滅蝨劑，是否重複治療依產品而異；陰蝨一線治療通常為 permethrin 或 pyrethrins/piperonyl butoxide，不可將所有頭蝨用藥直接套用至陰蝨或眼睫毛。體蝨主要以個人衛生改善、清洗衣物與寢具處理，多數病例不需額外滅蝨藥物。陰蝨患者應接受其他性傳染病篩檢。依美國 CDC 指引，陰蝨患者應通知過去一個月內的性伴侶接受適當評估及治療，並於患者與相關伴侶完成治療、必要衣物寢具清潔及確認無持續感染後，方可恢復性接觸。滅蝨藥物應依蝨病種類及適應症使用，體蝨主要採取衛生及衣物寢具處理措施。兒童若發現陰蝨，尤其位於睫毛時，應由醫療專業人員評估病因及兒童安全；一般滅蝨藥物不得自行塗於眼睛。",
+        "western_context_en": "Clinical presentation & exam: Head lice localize to postauricular and occipital hair with live lice or firmly adherent nits; body lice cause truncal/waistline linear excoriations and hyperpigmentation with lice found in clothing seams. Pubic lice commonly cause pubic-area itching, with lice or nits attached to hairs. Some patients may develop bluish-gray macules (maculae ceruleae) or small bloodstains on underwear.\n\nDifferential diagnosis: Seborrheic dermatitis/dandruff (easily slides off hair shaft), hair casts, scabies, contact dermatitis, atopic dermatitis, folliculitis, and other STIs.\n\nManagement & safety: Head lice treatment depends on age, product indication, and product-specific retreatment instructions; first-line pubic lice treatment generally includes permethrin or pyrethrins with piperonyl butoxide, and head-lice treatments must not be extrapolated to pubic or eyelash infestation. Body lice are primarily managed through improved personal hygiene and laundering of clothing and bedding; additional pediculicides are unnecessary in most cases. Patients with pubic lice should undergo screening for other sexually transmitted infections. Under U.S. CDC guidance, sexual partners from the preceding month should receive appropriate evaluation and treatment. Sexual contact should be avoided until both the patient and relevant partners have completed treatment, necessary laundering and decontamination, and assessment for persistent infestation. Pediculicides should be used according to the lice type and clinical indication; body lice are primarily managed through hygiene and clothing and bedding measures. Pubic lice in children, particularly on eyelashes, warrant professional medical and child-safety assessment. Ordinary pediculicides must not be self-applied to the eyes.",
+        "risk_factors_zh": [
+          {
+            "factor": "學齡兒童頭對頭密切接觸（頭蝨）或親密性接觸（陰蝨）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29262055 (2026)"
+          },
+          {
+            "factor": "無家可歸、擁擠避難環境或缺乏衣物換洗條件（體蝨與蝨媒傳染病）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29489282 (2024)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Head-to-head contact among school-aged children (head lice) or sexual contact (pubic lice)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29262055 (2026)"
+          },
+          {
+            "factor": "Homelessness, overcrowded shelters, or inability to launder clothing regularly (body lice and louse-borne diseases)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29489282 (2024)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "體蝨感染者出現發燒、劇烈頭痛、肌痛、意識改變或軀幹皮疹（疑流行性斑疹傷寒、回歸熱或戰壕熱）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即轉急診評估蝨媒系統性細菌感染與靜脈／口服抗生素治療",
+            "rationale": "體蝨傳播之流行性斑疹傷寒與回歸熱若延誤治療可致休克、器官衰竭與死亡",
+            "source": "StatPearls PMID 29489282 (2024)"
+          },
+          {
+            "finding": "抓破處出現擴散性紅腫熱痛、化膿或發燒（繼發蜂窩性組織炎／膿痂疹）",
+            "urgency_level": "urgent",
+            "recommended_action": "當日轉診西醫評估抗生素治療",
+            "rationale": "繼發性細菌皮膚軟組織感染需處方抗菌藥物控制",
+            "source": "StatPearls PMID 29262055 (2026)"
+          },
+          {
+            "finding": "眼睫毛受累（眼瞼／睫毛蝨寄生）或兒童出現陰蝨／睫毛蝨感染",
+            "urgency_level": "urgent",
+            "recommended_action": "轉介醫療／眼科人員處置，嚴禁將一般滅蝨劑接觸眼睛；兒童陰蝨或睫毛感染須依臨床情況啟動兒童安全評估",
+            "rationale": "一般滅蝨劑具眼部毒性風險；兒童生殖器或睫毛陰蝨感染需評估潛在不當對待或暴露來源",
+            "source": "美國疾管署性傳染病指引：體外寄生蟲；美國疾管署陰蝨"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Fever, severe headache, myalgias, altered mental status, or truncal rash in a patient with body lice (suspected epidemic typhus, relapsing fever, or trench fever)",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate ED referral for evaluation and antimicrobial treatment of louse-borne systemic infection",
+            "rationale": "Untreated louse-borne typhus and relapsing fever carry substantial risk of shock, organ failure, and death",
+            "source": "StatPearls PMID 29489282 (2024)"
+          },
+          {
+            "finding": "Spreading erythema, warmth, purulence, or fever at excoriation sites (secondary cellulitis/impetigo)",
+            "urgency_level": "urgent",
+            "recommended_action": "Same-day medical referral for antibiotic evaluation",
+            "rationale": "Secondary bacterial skin and soft-tissue infection requires prescription antimicrobial therapy",
+            "source": "StatPearls PMID 29262055 (2026)"
+          },
+          {
+            "finding": "Eyelash infestation or pubic/eyelash lice in children",
+            "urgency_level": "urgent",
+            "recommended_action": "Refer for medical/ophthalmic evaluation and avoid applying standard pediculicides to the eyes; pubic or eyelash lice in children warrants appropriate child-safety assessment",
+            "rationale": "Standard pediculicides cause ocular toxicity, and pediatric pubic/eyelash infestation requires evaluation for child safety",
+            "source": "CDC STI Ectoparasitic Infections; CDC Pubic Lice"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——活動期蝨病屬傳染性寄生蟲感染。應先依蝨病種類完成適當的醫療處理及傳播控制，包括需要時的滅蝨藥物或衛生措施。針灸不能消除蝨蟲感染，且不得造成診間交叉傳播。",
+          "precautions": "活動期感染暫緩常規門診針灸並隔離高溫處理接觸過之布單枕套；絕不在抓破感染皮膚下針；體蝨感染合併發燒或疑似蝨媒全身性感染者，應依本卡緊急轉診流程立即接受急診評估；陰蝨建議 STI 篩檢",
+          "co_management": "轉診基層醫療或皮膚科，評估滅蝨藥物的適應症、繼發感染與陰蝨伴隨的 STI 篩檢。依美國 CDC 指引，陰蝨患者應通知過去一個月內的性伴侶接受適當評估及治療，並於患者與相關伴侶完成治療、必要衣物寢具清潔及確認無持續感染後，方可恢復性接觸。滅蝨藥物應依蝨病種類及適應症使用，體蝨主要採取衛生及衣物寢具處理措施。",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署性傳染病指引：體外寄生蟲；美國疾管署體蝨；美國疾管署頭蝨臨床照護；美國疾管署陰蝨治療；美國疾管署流行性斑疹傷寒"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — active pediculosis is a contagious infestation. Appropriate medical management and transmission-control measures must be completed according to the type of lice infestation, including pediculicides when indicated or hygiene measures. Acupuncture does not eradicate lice and must not contribute to cross-transmission in the clinical setting.",
+          "precautions": "Defer routine acupuncture during active infestation, launder/sanitize exposed clinic linens at high heat, never needle excoriated/infected skin, and advise STI screening for pubic lice. Patients with body lice accompanied by fever or suspected systemic louse-borne infection require immediate ED assessment under this card's emergency referral pathway.",
+          "co_management": "Refer to primary care or dermatology to assess the indication for pediculicides, secondary infection, and STI screening when pubic lice are present. Under U.S. CDC guidance, sexual partners from the preceding month should receive appropriate evaluation and treatment. Sexual contact should be avoided until both the patient and relevant partners have completed treatment, necessary laundering and decontamination, and assessment for persistent infestation. Pediculicides should be used according to the lice type and clinical indication; body lice are primarily managed through hygiene and clothing and bedding measures.",
+          "evidence": "clinical_judgment",
+          "source": "CDC STI Ectoparasitic Infections; CDC Body Lice; CDC Head Lice Clinical Care; CDC Pubic Lice Treatment; CDC Epidemic Typhus"
+        },
+        "sign_symptom_ids": [
+          "sym.pruritus",
+          "sym.rash",
+          "sym.fever"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Contagious skin conditions (lice)",
+          "StatPearls — Pediculosis (2026): https://pubmed.ncbi.nlm.nih.gov/29262055/",
+          "StatPearls — Pediculosis Corporis (2024): https://pubmed.ncbi.nlm.nih.gov/29489282/",
+          "CDC — Head Lice Clinical Care: https://www.cdc.gov/lice/hcp/clinical-care/index.html",
+          "CDC — Lice Treatment Overview: https://www.cdc.gov/lice/treatment/index.html",
+          "CDC — About Body Lice: https://www.cdc.gov/lice/about/body-lice.html",
+          "CDC — About Pubic Lice: https://www.cdc.gov/lice/about/pubic-lice.html",
+          "CDC STI Treatment Guidelines — Ectoparasitic Infections (Pediculosis Pubis): https://www.cdc.gov/std/treatment-guidelines/ectoparasitic.htm",
+          "CDC DPDx — Pediculosis: https://www.cdc.gov/dpdx/pediculosis/",
+          "CDC — About Lice: https://www.cdc.gov/lice/about/index.html",
+          "CDC — Treatment of Pubic Lice: https://www.cdc.gov/lice/treatment/pubic-lice.html",
+          "European guideline for the management of pediculosis pubis (2017): https://pubmed.ncbi.nlm.nih.gov/28714128/",
+          "CDC — About Epidemic Typhus: https://www.cdc.gov/typhus/about/epidemic.html",
+          "European guideline for the management of pediculosis pubis (2017, IUSTI PDF): https://iusti.org/wp-content/uploads/2026/03/PPubis.pdf"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)"
+          ],
+          "summary_en": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)",
+            "CDC Body Lice",
+            "CDC DPDx Pediculosis"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)",
+            "CDC Body Lice",
+            "CDC DPDx Pediculosis"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)",
+            "CDC Head Lice Clinical Care",
+            "CDC Lice Treatment",
+            "CDC STI Ectoparasitic Infections",
+            "CDC Body Lice",
+            "CDC Pubic Lice",
+            "CDC Pubic Lice Treatment",
+            "PMID 28714128 (2017)"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 29262055 (2026)",
+            "StatPearls PMID 29489282 (2024)",
+            "CDC Head Lice Clinical Care",
+            "CDC Lice Treatment",
+            "CDC STI Ectoparasitic Infections",
+            "CDC Body Lice",
+            "CDC Pubic Lice",
+            "CDC Pubic Lice Treatment",
+            "PMID 28714128 (2017)"
+          ],
+          "red_flags_zh": [
+            "StatPearls PMID 29489282 (2024)",
+            "StatPearls PMID 29262055 (2026)",
+            "CDC STI Ectoparasitic Infections",
+            "CDC Pubic Lice"
+          ],
+          "red_flags_en": [
+            "StatPearls PMID 29489282 (2024)",
+            "StatPearls PMID 29262055 (2026)",
+            "CDC STI Ectoparasitic Infections",
+            "CDC Pubic Lice"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC STI Ectoparasitic Infections",
+            "CDC Body Lice",
+            "CDC Head Lice Clinical Care",
+            "CDC Epidemic Typhus"
+          ],
+          "acupuncture_scope_en": [
+            "CDC STI Ectoparasitic Infections",
+            "CDC Body Lice",
+            "CDC Head Lice Clinical Care",
+            "CDC Epidemic Typhus"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.mrsa_infection",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.mrsa_infection",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.mrsa_infection",
+        "entity_type": "biomedical_condition",
+        "name_zh": "抗甲氧西林金黃色葡萄球菌感染（MRSA）",
+        "name_en": "Methicillin-Resistant Staphylococcus aureus (MRSA) Infection",
+        "category": "derm",
+        "icd_hint": "A49.02",
+        "review_status": "draft",
+        "aliases_zh": [
+          "耐甲氧西林金黃色葡萄球菌感染",
+          "社區型抗藥金黃葡萄球菌感染",
+          "醫療照護相關抗藥金黃葡萄球菌感染"
+        ],
+        "aliases_en": [
+          "MRSA",
+          "Community-associated MRSA",
+          "Healthcare-associated MRSA"
+        ],
+        "summary_zh": "耐甲氧西林金黃色葡萄球菌（MRSA）感染是對甲氧西林及多數常規 β-內醯胺類抗生素具抗藥性之金黃色葡萄球菌感染；抗菌藥物選擇須依感染部位與藥敏結果判定，範圍涵蓋皮膚軟組織膿瘍至菌血症、肺炎與心內膜炎。",
+        "summary_en": "Methicillin-resistant Staphylococcus aureus (MRSA) is resistant to methicillin and most conventional beta-lactam antibiotics; antibiotic selection depends on infection site and susceptibility results, spanning skin and soft-tissue abscesses to bacteremia, pneumonia, and endocarditis.",
+        "etiology_zh": "MRSA 可經直接皮膚接觸、受污染物品或醫療器材傳播。皮膚或鼻腔無症狀帶菌者亦可能在皮膚屏障受損時發生自身感染。其甲氧西林抗藥性通常與改變青黴素結合蛋白的抗藥性基因有關。",
+        "etiology_en": "MRSA may spread through direct skin contact, contaminated objects, or medical equipment. Individuals colonized on the skin or in the nose may also develop endogenous infection when the skin barrier is disrupted. Methicillin resistance is generally associated with resistance genes encoding altered penicillin-binding proteins.",
+        "western_pathology_zh": "mecA 基因編碼之 PBP2a 對甲氧西林、oxacillin 與多數頭孢菌素親和力極低使 β-內醯胺類失效；細菌毒素（如 CA-MRSA 之 Panton-Valentine 殺白血球素 PVL）破壞嗜中性球並造成組織壞死與膿瘍形成，若進入血流可播散引發敗血症、感染性心內膜炎、骨髓炎或壞死性肺炎。",
+        "western_pathology_en": "PBP2a, encoded by the mecA gene, confers resistance to methicillin, oxacillin, and most cephalosporins; virulence factors (such as Panton-Valentine leukocidin in CA-MRSA) lyse neutrophils and promote tissue necrosis and abscess formation, with hematogenous risk of sepsis, infective endocarditis, osteomyelitis, or necrotizing pneumonia.",
+        "western_context_zh": "臨床表現與理學檢查：CA-MRSA 典型表現為紅腫熱痛、中央具波動感或化膿之皮膚癤／膿瘍（病人常誤認為「蜘蛛咬傷」）；HA-MRSA 常見手術傷口感染、導管相關菌血症、肺炎或人工關節感染。檢查重點為劃記紅斑邊界、觸診波動感、評估淋巴管炎紅線及全身生命徵象。\n\n鑑別診斷：甲氧西林敏感金黃葡萄球菌（MSSA）膿瘍、鏈球菌非化膿性蜂窩性組織炎、節肢動物咬傷、化膿性汗腺炎、表皮樣囊腫發炎及壞死性筋膜炎（劇痛與體表表現不成比例、撚髮音、血泡）。\n\n診斷與治療：可引流的皮膚膿瘍通常以切開引流為主要處置；是否加用抗生素取決於全身症狀、宿主風險、感染部位及嚴重程度。抗菌藥物須依藥敏與部位選用，Daptomycin 因受肺表面張力素去活化而不適用於肺炎治療。\n\n針灸診所感染控制（潔針技術 CNT）：嚴禁在任何活動性紅腫、膿瘍或蜂窩性組織炎區域附近下針或拔罐；落實手部衛生、單次無菌拋棄式針具、診療床／接觸表面以 EPA 核准殺菌劑消毒、隔離覆蓋滲液傷口，並避免共用未消毒之拔罐或刮痧器具。",
+        "western_context_en": "Clinical presentation & exam: CA-MRSA classically causes erythematous, tender, warm, fluctuant purulent furuncles or abscesses (often mistaken by patients for 'spider bites'); HA-MRSA commonly presents as surgical-site infection, catheter bacteremia, pneumonia, or prosthetic joint infection. Demarcate erythema borders, assess fluctuance, check for lymphangitic streaking, and record vitals.\n\nDifferential diagnosis: MSSA abscess, nonpurulent streptococcal cellulitis, arthropod bite, hidradenitis suppurativa, inflamed epidermoid cyst, and necrotizing fasciitis (pain out of proportion, crepitus, hemorrhagic bullae).\n\nManagement: Drainable skin abscesses generally require incision and drainage; additional antibiotics depend on systemic findings, host risk, infection site, and severity. Daptomycin is not indicated for treatment of pneumonia.\n\nAcupuncture infection control (Clean Needle Technique): Never needle, cup, or gua sha over or adjacent to erythema, abscesses, or cellulitis; enforce hand hygiene, sterile single-use needles, EPA-registered surface disinfection, covered draining lesions, and strict sterilization/non-sharing of non-disposable tools.",
+        "risk_factors_zh": [
+          {
+            "factor": "近期住院、手術、透析、留置導管或人工關節（HA-MRSA 風險）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 29489200 (2025)；美國疾管署 MRSA"
+          },
+          {
+            "factor": "社區型 MRSA（CA-MRSA）：接觸性運動、群聚居住、皮膚屏障破損及注射型藥物濫用均可能增加 MRSA 感染風險；艾灸造成的皮膚燙傷亦可能成為感染入口，但現有個案報告不能建立其發生率。",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29489200 (2025)；美國疾管署 MRSA；PMID 42272806（2026，病例報告，不推論發生率）"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Recent hospitalization, surgery, dialysis, indwelling catheters, or prosthetic devices (HA-MRSA risk)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 29489200 (2025); CDC MRSA"
+          },
+          {
+            "factor": "Community-associated MRSA (CA-MRSA): Contact sports, crowded living conditions, disrupted skin barriers, and injection drug use may increase MRSA infection risk. Moxibustion-induced burns may also provide an entry site for infection, although the available case-report evidence cannot establish incidence.",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 29489200 (2025); CDC MRSA; PMID 42272806 (2026, case report; incidence not inferred)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "快速擴散之蜂窩性組織炎、高燒寒顫、低血壓／心搏過速（敗血症）、劇痛與皮膚外觀不成比例／血泡／撚髮音（疑壞死性筋膜炎），疑似感染性關節炎，或臉部感染伴快速擴散、眼眶受累、神經學異常或全身性重症徵象",
+            "urgency_level": "emergency",
+            "recommended_action": "疑似壞死性軟組織感染、敗血症、感染性關節炎或快速進展的重症感染，應立即轉急診。臉部感染若伴隨快速擴散、眼眶受累、神經學異常或全身性重症徵象，亦須立即接受急診評估。不得因等待培養結果或進行針灸而延誤處置。疑似壞死性軟組織感染須接受緊急外科評估與適當的廣效經驗性抗菌治療；其他重症感染則由醫療團隊依感染部位、嚴重程度及臨床指徵決定外科介入與抗菌治療。生命徵象不穩定或無法安全轉送者，應立即啟動緊急醫療服務（911）。",
+            "rationale": "侵襲性 MRSA 與壞死性軟組織感染進展極快，可迅速惡化為敗血性休克與器官衰竭",
+            "source": "美國感染症學會指引 PMID 24973422 (2014)；StatPearls PMID 29489200 (2025)；自體關節感染性關節炎指引 PMC9901514 (2023)"
+          },
+          {
+            "finding": "波動性化膿膿瘍、糖尿病／免疫低下病人局部紅腫或一般抗生素無效之皮膚感染",
+            "urgency_level": "urgent",
+            "recommended_action": "疑似化膿性皮膚感染或膿瘍者應於當日接受醫療評估。膿瘍可能需要切開引流；細菌培養及抗菌藥物應依感染嚴重度、全身症狀、共病及微生物檢驗結果決定。不得僅憑外觀確診 MRSA，也不得假定所有膿瘍均須使用全身性抗菌藥物。",
+            "rationale": "膿瘍常需引流評估；抗菌藥物的必要性與種類依嚴重度、共病及微生物檢驗結果決定",
+            "source": "美國感染症學會指引 PMID 24973422 (2014)；美國疾管署 MRSA"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Rapidly spreading cellulitis, high fever/chills, hypotension/tachycardia (sepsis), severe pain out of proportion/hemorrhagic bullae/crepitus (suspected necrotizing fasciitis), suspected septic arthritis, or facial infection with rapid progression, orbital involvement, neurologic abnormalities, or signs of systemic severe illness",
+            "urgency_level": "emergency",
+            "recommended_action": "Suspected necrotizing soft-tissue infection, sepsis, septic arthritis, or rapidly progressive severe infection requires immediate ED referral. Facial infections accompanied by rapid progression, orbital involvement, neurologic abnormalities, or signs of systemic severe illness also require emergency assessment. Treatment must not be delayed while awaiting culture results or providing acupuncture. Suspected necrotizing soft-tissue infection requires urgent surgical assessment and appropriate broad empiric antimicrobial therapy. For other severe infections, surgical intervention and antimicrobial therapy are determined by the medical team according to the infection site, severity, and clinical indications. Activate EMS (911) immediately when vital signs are unstable or safe transport is otherwise unavailable.",
+            "rationale": "Invasive MRSA and necrotizing soft-tissue infections progress rapidly to septic shock and organ failure",
+            "source": "IDSA PMID 24973422 (2014); StatPearls PMID 29489200 (2025); SANJO Guideline PMC9901514 (2023)"
+          },
+          {
+            "finding": "Fluctuant purulent abscess, localized infection in diabetes/immunocompromise, or skin infection failing beta-lactam therapy",
+            "urgency_level": "urgent",
+            "recommended_action": "Suspected purulent skin infection or abscess requires same-day medical assessment. An abscess may require incision and drainage, while culture and antimicrobial therapy depend on disease severity, systemic symptoms, comorbidities, and microbiological findings. MRSA must not be diagnosed solely by appearance, and systemic antimicrobials are not required for every abscess.",
+            "rationale": "Abscesses commonly need assessment for drainage; the need for and choice of antimicrobials depend on severity, comorbidities, and microbiological findings",
+            "source": "IDSA PMID 24973422 (2014); CDC MRSA"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "活動性 MRSA 感染須由醫療人員依臨床情況選擇引流、抗菌藥物及其他感染處置；針灸不是其治療手段。",
+          "precautions": "嚴格遵守潔針技術（CNT）。活動性、尚未控制或無法完整覆蓋的化膿性感染應暫緩非必要針灸治療。禁止在感染病灶及周邊受影響皮膚處針刺、拔罐或刮痧；須依感染控制規範處理器材、手部衛生及污染物。感染病灶亦不得施灸。",
+          "co_management": "疑似化膿性皮膚感染或膿瘍者應於當日接受醫療評估。膿瘍可能需要切開引流；細菌培養及抗菌藥物應依感染嚴重度、全身症狀、共病及微生物檢驗結果決定。不得僅憑外觀確診 MRSA，也不得假定所有膿瘍均須使用全身性抗菌藥物。待感染完全消退後方恢復一般針灸照護。",
+          "evidence": "guideline",
+          "source": "CCAHM 潔針技術手冊（第 7 版）；美國疾管署 MRSA；美國感染症學會指引 PMID 24973422 (2014)"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Active MRSA infection requires medical management, with drainage, antimicrobial therapy, or other interventions as clinically indicated; acupuncture is not a treatment for the infection.",
+          "precautions": "Enforce Clean Needle Technique (CNT). Nonessential acupuncture should be deferred in patients with active, uncontrolled, or inadequately covered draining infections. Needling, cupping, and gua sha must not be performed over infectious lesions or affected surrounding skin. Follow appropriate infection-control procedures for equipment, hand hygiene, and contaminated materials. Moxibustion must not be applied over infected skin.",
+          "co_management": "Suspected purulent skin infection or abscess requires same-day medical assessment. An abscess may require incision and drainage, while culture and antimicrobial therapy depend on disease severity, systemic symptoms, comorbidities, and microbiological findings. MRSA must not be diagnosed solely by appearance, and systemic antimicrobials are not required for every abscess. Resume routine acupuncture only after complete resolution.",
+          "evidence": "guideline",
+          "source": "CCAHM Clean Needle Technique Manual (7th ed.); CDC MRSA; IDSA PMID 24973422 (2014)"
+        },
+        "sign_symptom_ids": [
+          "sym.fever",
+          "sym.rash"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Bacterial infections (MRSA)",
+          "StatPearls — Methicillin-Resistant Staphylococcus aureus (2025): https://pubmed.ncbi.nlm.nih.gov/29489200/",
+          "CDC — MRSA Overview: https://www.cdc.gov/mrsa/about/index.html",
+          "IDSA (2014) — Skin and Soft Tissue Infections guideline: https://pubmed.ncbi.nlm.nih.gov/24973422/",
+          "IDSA — Skin and Soft Tissue Infections (society page): https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/",
+          "CCAHM — Clean Needle Technique Manual (7th ed.): https://www.ccahm.org/Document.asp?DocID=10950",
+          "DailyMed (FDA SPL) — Daptomycin Injection (not indicated for pneumonia): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6c3df37-8481-46c2-8048-199bad37c933",
+          "Case Report — Moxibustion burns leading to disseminated MRSA (case-report evidence only): https://pubmed.ncbi.nlm.nih.gov/42272806/",
+          "Guideline for management of septic arthritis in native joints (SANJO) (2023): https://pmc.ncbi.nlm.nih.gov/articles/PMC9901514/"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA"
+          ],
+          "summary_en": [
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 29489200 (2025)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 29489200 (2025)"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 29489200 (2025)",
+            "IDSA PMID 24973422 (2014)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)",
+            "DailyMed Daptomycin"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 29489200 (2025)",
+            "IDSA PMID 24973422 (2014)",
+            "CCAHM Clean Needle Technique Manual (7th ed.)",
+            "DailyMed Daptomycin"
+          ],
+          "red_flags_zh": [
+            "IDSA PMID 24973422 (2014)",
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA",
+            "SANJO Guideline PMC9901514 (2023)"
+          ],
+          "red_flags_en": [
+            "IDSA PMID 24973422 (2014)",
+            "StatPearls PMID 29489200 (2025)",
+            "CDC MRSA",
+            "SANJO Guideline PMC9901514 (2023)"
+          ],
+          "acupuncture_scope_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.)",
+            "CDC MRSA",
+            "IDSA PMID 24973422 (2014)"
+          ],
+          "acupuncture_scope_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.)",
+            "CDC MRSA",
+            "IDSA PMID 24973422 (2014)"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -33,7 +33,7 @@
 | 60 | `package12_atomic` | `claude/p12-atomic-staging-20261221` @ `133e2db7` | partial / pending / approved | — | `data/pharmacology/drug_classes.json`、`data/pharmacology/drug_systems.json`、`data/pharmacology/drug_targets.json`、`data/pharmacology/drugs.json` | 307 | 等 SOL 與臨床安全。分類 146 筆先套,藥卡 152 張後套;另要補 152 張的兩份標籤登記 |
 | 65 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | pending / pending / partial | — | `data/pathology/pattern_library.json` | 671 | 等 SOL(配穴理由)與 Ting |
 | 66 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | pending / pending / partial | `package14` | `data/pathology/pattern_library.json` | 299 | 等 SOL(配穴理由)與 Ting |
-| 70 | `package20` | `claude/p20-r4-edits-20261228` @ `613087a9` | partial / partial / partial | — | `data/acupoints/extra_points.json`、`data/pathology/condition_canon_shortlist.json`、`data/supplements/supplements.json` | 21 | Claude 改 20 張 36 項,送 SOL 局部覆核;臨產準備等產科審核者 |
+| 70 | `package20` | `claude/p20-r5-edits-20261229` @ `2cc29d28` | partial / partial / partial | — | `data/acupoints/extra_points.json`、`data/pathology/condition_canon_shortlist.json`、`data/supplements/supplements.json` | 1 | 臨產準備等產科審核者;其餘已入庫 |
 | 80 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `65f8f540` | pending / pending / partial | `package13`、`package13_batch2` | `data/exams/clinical_exams.json`、`data/pathology/condition_canon_shortlist.json` | 27 | 27 條連結等架構核准,要排在 P13 後面;10 張擴充卡先修再送 SOL |
 | 90 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `1cf9e82f` | in_review / pending / partial | `package08_r4_cards` | `data/patient_education/modules.json` | — | Mode B 關閉。等 Antigravity 帶入 SOL 五題定稿與 P23 兩處小修,再做內容雙審 |
 

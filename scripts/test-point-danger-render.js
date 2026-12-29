@@ -156,7 +156,7 @@ const set = (s) => new Set(s.split(" "));
 const OWN = set("EX-UE13 EX-UE14 EX-UE15 EX-UE16 EX-UE17 EX-LE1 EX-LE3 EX-LE6 EX-LE7 EX-LE8 EX-LE9 EX-LE11 EX-LE13 EX-LE14 EX-LE15 EX-LE16 T33.07 T88.09"); // 原文說這一穴可灸
 const OTHER = set("T11.01 T11.24 T33.13 T77.19 T1010.15"); // 提到灸,但灸的是別的穴
 const RULED = set("EX-UE12 EX-LE2 EX-LE5 EX-LE4"); // 原文寫 Moxa applicable / Direct moxa contraindicated,走既有規則
-const SILENT = set("EX-HN4 EX-HN5 EX-HN7 EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10"); // 艾灸欄寫的是「來源沒說」
+const SILENT = set("EX-HN4 EX-HN5 EX-HN7 EX-HN11 EX-HN12 EX-HN13 EX-HN17 EX-HN18 EX-HN19 EX-HN21 EX-HN22 EX-CA2 EX-UE7 EX-UE10 EX-UE18"); // 艾灸欄寫的是「來源沒說」
 const D = {}; for (const f of ["data/tung/point_index.js", "data/generated/app_data.js"]) vm.runInNewContext(fs.readFileSync(path.join(ROOT, f), "utf8"), Object.assign(D, { globalThis: D, window: D }));
 const cards = (mutate = (s) => s) => {
   const body = extractFunctions(src, [...FNS, "tungIndexPoint"]), out = mutate(body); if (mutate.name === "broken" && out === body) throw new Error("負控沒有改到程式,測試無效");

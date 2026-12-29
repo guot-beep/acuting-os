@@ -4425,6 +4425,690 @@
         }
       ],
       "review_status": "draft"
+    },
+    {
+      "id": "supp.digestive_enzymes",
+      "name_zh": "消化酵素",
+      "name_en": "Digestive Enzymes (OTC Blends vs. Prescription Pancrelipase)",
+      "aliases": [
+        "pancreatin",
+        "bromelain/papain blends",
+        "lactase",
+        "alpha-galactosidase",
+        "pancrelipase"
+      ],
+      "category": "enzymes",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "OTC multi-enzyme capsules (amylase, protease, lipase, bromelain, papain)",
+        "single-enzyme OTC products (lactase, alpha-galactosidase)",
+        "FDA-regulated prescription enteric-coated pancrelipase (separate medical category)"
+      ],
+      "common_forms_zh": [
+        "市售複方消化酵素膠囊（澱粉酶、蛋白酶、脂肪酶、鳳梨酵素、木瓜酵素）",
+        "單一消化酵素產品（乳糖酶、α-半乳糖苷酶）",
+        "美國食品藥物管理局核准之處方腸溶胰酶製劑（屬處方藥，與市售補充劑分開）"
+      ],
+      "typical_dose_range_en": "No standardized dose exists for OTC multi-enzyme blends (enzyme activity units vary widely across brands). Prescription pancrelipase dosing (e.g., CREON, DailyMed SPL) is product-specific and adjusted according to USP lipase activity units, meals, indication, and medical assessment; prescription pancrelipase products must NOT be interchanged without clinical review, and OTC enzymes must NEVER substitute for prescription pancrelipase in EPI.",
+      "typical_dose_range_zh": "市售複方消化酵素無統一標準劑量（各廠牌酵素活性單位差異極大）。處方胰酶（如 CREON，DailyMed 仿單）劑量須依核准產品、脂肪酶活性單位、餐次、適應症及醫師評估調整，不可任意互換製劑；市售消化酵素絕不可替代處方胰酶治療胰外分泌功能不全。",
+      "dose_source": {
+        "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "FDA-approved prescription pancrelipase products and OTC dietary supplements are subject to different regulatory and quality requirements. Prescription pancrelipase is indicated for exocrine pancreatic insufficiency, and excessive doses may cause fibrosing colonopathy. Consider porcine-protein hypersensitivity, restrictions against crushing or chewing delayed-release formulations, and individual risks in patients with hyperuricemia, gout, or renal impairment. Unusual or persistent severe gastrointestinal symptoms require prompt prescriber contact. OTC digestive enzymes must not replace prescription pancrelipase.",
+          "note_zh": "FDA 核准的處方胰酶製劑與市售膳食補充劑適用不同監管及品質要求。處方胰酶適用於胰外分泌功能不全，過高劑量可能造成纖維化結腸病變。應注意豬源成分過敏、腸溶製劑不得任意壓碎或咀嚼，以及高尿酸血症、痛風或腎功能異常患者的個別風險。出現異常或持續嚴重胃腸道症狀時應聯繫開藥醫師。OTC 消化酵素不得替代處方胰酶。",
+          "interaction_flags": [
+            "prescription_pancrelipase_distinction",
+            "fibrosing_colonopathy_high_dose",
+            "porcine_allergen_dietary"
+          ],
+          "source": {
+            "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
+          }
+        },
+        {
+          "note_en": "Preparations containing carbohydrate-splitting enzymes such as amylase or pancreatin may reduce the effects of acarbose or miglitol and should not be used concomitantly according to their prescribing information. Bromelain may increase bleeding risk with anticoagulants or antiplatelets, although clinical evidence is limited; hypersensitivity and other ingredient-specific interactions must also be considered. Identical interaction conclusions should not be extrapolated to papain. Pharmacists should review combination products according to their actual ingredients and concurrent medications.",
+          "note_zh": "含澱粉酶或 pancreatin 等分解碳水化合物酵素的製劑，可能降低 acarbose 或 miglitol 的藥效，依兩者仿單不宜同時使用。Bromelain 可能增加抗凝血或抗血小板藥物相關出血風險，但臨床證據有限；亦須注意相關過敏及其他成分特異性交互作用。Papain 不應直接套用相同的交互作用結論。所有複方應由藥師依實際成分及用藥評估。",
+          "interaction_flags": [
+            "alpha_glucosidase_inhibitors_amylase_pancreatin",
+            "anticoagulants_bromelain_review"
+          ],
+          "source": {
+            "name": "DailyMed Acarbose (miglitol and MSKCC bromelain listed in sources)",
+            "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "possible_concern",
+            "staged_label": "possible_bleeding_concern",
+            "note_en": "Bromelain-containing products may present a potential bleeding interaction, although clinical evidence is limited (MSKCC); patients taking anticoagulants or antiplatelets should obtain pharmacist review. An equivalent interaction for papain has not been established by the reviewed sources."
+          },
+          "immunosuppressant": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": null
+          },
+          "thyroid": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": null
+          }
+        },
+        "focus_note_en": "Component-specific review required: carbohydrate-splitting enzymes (amylase, pancreatin) may reduce acarbose/miglitol efficacy (FDA labeling); bromelain carries limited bleeding-interaction concern (MSKCC); never interchange prescription pancrelipase brands or substitute OTC blends.",
+        "source": {
+          "name": "DailyMed Acarbose (miglitol and MSKCC bromelain listed in sources)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "Prescription pancreatic enzyme replacement is standard treatment for exocrine pancreatic insufficiency, whereas lactase may help some patients with lactose intolerance digest lactose. These therapies have distinct indications and supporting evidence. Evidence for other single enzymes and combination digestive-enzyme products must be evaluated separately by ingredient and indication. The efficacy of prescription pancrelipase cannot be extrapolated to OTC blends for dyspepsia or irritable bowel syndrome.",
+      "evidence_snapshot_zh": "處方胰酶為胰外分泌功能不全的標準治療；乳糖酶則可幫助部分乳糖不耐症患者消化乳糖。兩者具有不同適應症及證據來源。其他單一酵素及複方消化酵素的療效須依成分、適應症與研究證據分別評估；不可由處方胰酶的療效推論一般 OTC 複方對消化不良或腸躁症有效。",
+      "evidence_source": {
+        "name": "NIDDK — Exocrine Pancreatic Insufficiency Treatment (prescription pancreatic enzymes only; lactase: NIDDK Lactose Intolerance Treatment, listed in sources)",
+        "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency/treatment"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "DailyMed (FDA SPL) — Acarbose Tablets (Digestive Enzyme Interaction)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d1b627e1-d78d-47dd-93f5-2bf4998466ba"
+        },
+        {
+          "name": "DailyMed (FDA SPL) — Miglitol Tablets (Digestive Enzyme Interaction)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f16ecb50-e54e-43e1-8789-eaf5bc94f332"
+        },
+        {
+          "name": "MSKCC — Bromelain Herb Monograph",
+          "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/bromelain"
+        },
+        {
+          "name": "StatPearls — Pancrelipase Therapy (pancrelipase scope only)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30521237/"
+        },
+        {
+          "name": "DailyMed (FDA SPL) — CREON (Pancrelipase)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d"
+        },
+        {
+          "name": "FDA — Questions and Answers on Dietary Supplements",
+          "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements"
+        },
+        {
+          "name": "NIDDK — Treatment for Lactose Intolerance",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/treatment"
+        },
+        {
+          "name": "NIDDK — Treatment for Exocrine Pancreatic Insufficiency",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency/treatment"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "supp.guarana",
+      "name_zh": "瓜拿納",
+      "name_en": "Guarana (Paullinia cupana)",
+      "aliases": [
+        "Paullinia cupana",
+        "Brazilian cocoa",
+        "guarana seed extract"
+      ],
+      "category": "botanical_extracts",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "standardized seed extract capsules/tablets",
+        "energy drinks and shots",
+        "weight-loss multi-ingredient blends"
+      ],
+      "common_forms_zh": [
+        "標準化種子萃取膠囊／錠劑",
+        "能量飲料與提神飲品",
+        "複方體重管理補充品"
+      ],
+      "typical_dose_range_en": "Guarana has no established therapeutic dose; evaluate total caffeine exposure from all sources (coffee, tea, energy drinks, guarana). The FDA identifies 400 mg/day as an intake generally not associated with negative effects in most healthy non-pregnant adults—NOT as a universal safety limit. During pregnancy, ACOG Committee Opinion No. 462 (PMID 20664420) advises total caffeine intake below 200 mg/day (MedlinePlus also notes >300 mg/day is linked to miscarriage risk).",
+      "typical_dose_range_zh": "瓜拿納無確立治療劑量，須計算所有來源（咖啡、茶、能量飲料、瓜拿納）的咖啡因總量。美國食品藥物管理局指出多數健康成人每日 400 毫克咖啡因通常不伴明顯不良作用，但不代表所有人的安全上限。孕期依美國婦產科學會第 462 號委員會意見（PMID 20664420）建議總咖啡因攝取應低於每日 200 毫克（美國國家醫學圖書館亦記載每日超過 300 毫克與流產風險增加相關）。",
+      "dose_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/935.html"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "Hidden and additive caffeine exposure: Combining guarana with other caffeinated beverages, decongestants, or CNS stimulants may cause tachycardia, arrhythmias, elevated blood pressure, tremor, severe anxiety, insomnia, or seizures. Chest pain, syncope, persistent severe palpitations, seizures, or altered consciousness requires stopping guarana and self-administered caffeine supplements and beverages and obtaining immediate emergency care.",
+          "note_zh": "隱藏與疊加咖啡因風險：瓜拿納與其他含咖啡因飲品、去充血劑或中樞興奮劑併用，可能引起心搏過速、心律不整、血壓升高、震顫、嚴重焦慮、失眠或癲癇發作。若出現胸痛、昏厥、持續嚴重心悸、癲癇發作或意識改變，應停止攝取瓜拿納及自行使用的含咖啡因補充品與飲品，立即啟動緊急醫療處置。",
+          "interaction_flags": [
+            "stimulants_additive_caffeine",
+            "arrhythmia_hypertension",
+            "caffeine_toxicity_emergency"
+          ],
+          "source": {
+            "name": "MedlinePlus / Poison Control",
+            "url": "https://medlineplus.gov/druginfo/natural/935.html"
+          }
+        },
+        {
+          "note_en": "During pregnancy, total caffeine intake should remain below 200 mg/day. Breastfeeding patients should limit total caffeine exposure and monitor the infant for sleep disturbances or irritability. Patients with uncontrolled hypertension, cardiac arrhythmias, panic or severe anxiety, or a seizure history should not self-administer high-caffeine guarana products. Reduce or avoid caffeine if it triggers gastroesophageal reflux or other gastrointestinal symptoms. Caffeine may interact with MAOIs, clozapine, lithium, and adenosine. Patients taking lithium should not independently make major changes in caffeine intake; patients undergoing adenosine cardiac stress testing must follow the testing facility's caffeine restrictions.",
+          "note_zh": "孕期每日總咖啡因攝取應低於 200 毫克；哺乳期應控制總量並留意嬰兒是否出現睡眠問題或躁動。未控制高血壓、心律不整、恐慌或嚴重焦慮、癲癇發作病史者，不宜自行使用高咖啡因瓜拿納製劑。若咖啡因引發胃食道逆流或胃腸症狀，應減少或避免攝取。咖啡因可與單胺氧化酶抑制劑、clozapine、lithium、adenosine 等藥物產生交互作用；使用 lithium 者不得自行大幅改變咖啡因攝取量，接受 adenosine 心臟壓力測試者須遵守檢查機構的咖啡因停用指示。",
+          "interaction_flags": [
+            "pregnancy_limit",
+            "maois",
+            "lithium_clozapine",
+            "adenosine_stress_test"
+          ],
+          "source": {
+            "name": "MedlinePlus / ACOG",
+            "url": "https://medlineplus.gov/druginfo/natural/935.html"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "possible_concern",
+            "staged_label": "possible_bleeding_concern",
+            "note_en": "MedlinePlus identifies a potential bleeding concern when guarana is combined with anticoagulants or antiplatelet drugs; clinical evidence is insufficient to establish the magnitude of risk, so medication reconciliation is appropriate."
+          },
+          "immunosuppressant": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          },
+          "thyroid": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          }
+        },
+        "focus_note_en": "Primary safety concerns are cumulative caffeine/stimulant toxicity, arrhythmias, hypertension, pregnancy limits, and drug interactions (stimulants, MAOIs, lithium, clozapine).",
+        "source": {
+          "name": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/natural/935.html"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "Guarana seeds contain caffeine and other methylxanthines. Some short-term studies suggest small improvements in cognitive-task response time, but evidence is insufficient to establish equivalence to matched caffeine doses or additional benefits independent of caffeine. Clinical efficacy for sustained weight loss, athletic enhancement, or chronic fatigue treatment remains unestablished.",
+      "evidence_snapshot_zh": "瓜拿納種子富含咖啡因及其他甲基黃嘌呤。部分短期研究顯示認知任務反應時間可能小幅改善，但尚無充分證據確立其與等量咖啡因的效果相同，或具有獨立於咖啡因的額外效益。長期減重、運動增能及慢性疲勞治療的臨床療效尚未確立。",
+      "evidence_source": {
+        "name": "Guarana and cognitive performance: systematic review and meta-analysis (2023)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36678305/"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "MedlinePlus — Guarana Natural Medicines Monograph",
+          "url": "https://medlineplus.gov/druginfo/natural/935.html"
+        },
+        {
+          "name": "ACOG Committee Opinion No. 462 (2010) — Moderate Caffeine Consumption During Pregnancy (<200 mg/day)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20664420/"
+        },
+        {
+          "name": "FDA Consumer Update — Spilling the Beans: How Much Caffeine is Too Much?",
+          "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+        },
+        {
+          "name": "Food Addit Contam (2026) — Caffeine Labeling in Guarana Products",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42329224/"
+        },
+        {
+          "name": "NIDDK — Eating, Diet, & Nutrition for GER & GERD",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition"
+        },
+        {
+          "name": "NIDDK — Eating, Diet, & Nutrition for Peptic Ulcers",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/peptic-ulcers-stomach-ulcers/eating-diet-nutrition"
+        },
+        {
+          "name": "Effect of Guarana (Paullinia cupana) on Cognitive Performance: A Systematic Review and Meta-Analysis (2023)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36678305/"
+        },
+        {
+          "name": "Poison Control — How much caffeine is safe?",
+          "url": "https://www.poison.org/articles/caffeine"
+        },
+        {
+          "name": "Poison Control — First aid",
+          "url": "https://www.poison.org/first-aid-for-poisonings"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "supp.arnica_homeopathic",
+      "name_zh": "順勢山金車製劑",
+      "name_en": "Arnica (Homeopathic Dilutions vs. Botanical Topical Preparations)",
+      "aliases": [
+        "Arnica montana",
+        "homeopathic arnica",
+        "arnica gel"
+      ],
+      "category": "homeopathic",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "Oral homeopathic pellets or tablets labeled with different serial dilutions, such as 6C or 30C. The labeled dilution does not guarantee the actual concentration of active constituents, safety, or purity.",
+        "topical diluted arnica gel/cream/ointment for intact skin only",
+        "raw/undiluted Arnica montana herb (TOXIC orally — NOT for internal use)"
+      ],
+      "common_forms_zh": [
+        "口服順勢療法糖球或錠劑，具有不同連續稀釋標示（如 6C、30C）。標示不能保證產品的實際活性成分濃度、安全性或純度。",
+        "限用於完整皮膚之外用稀釋山金車凝膠／藥膏",
+        "未稀釋山金車原植物（口服具劇毒，嚴禁內服）"
+      ],
+      "typical_dose_range_en": "No medically established dose. Properly manufactured highly diluted homeopathic products may contain no measurable starting material, but labeling does NOT guarantee actual concentration, purity, or safety. Topical botanical gels are for brief use on intact skin only; non-homeopathic oral Arnica montana presents severe poisoning risks (MedlinePlus; NCCIH).",
+      "typical_dose_range_zh": "無醫學確立劑量。適當製造的高度稀釋順勢製品可能不含可測量的原始成分，但產品標示不能保證實際濃度、純度或安全性。植物外用凝膠僅限短期塗抹完整皮膚；非順勢稀釋的山金車內服具有中毒風險（美國國家醫學圖書館；美國國家補充與整合健康中心）。",
+      "dose_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/721.html"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "Non-homeopathic or insufficiently diluted botanical arnica preparations may cause serious oral toxicity, including vomiting, bleeding, cardiac or other organ injury, coma, and death. Potentially toxic botanical preparations must not be self-administered orally. Suspected ingestion requires immediate poison-control consultation or urgent medical assessment without waiting for symptoms. Severe symptoms require immediate EMS activation.",
+          "note_zh": "非順勢稀釋或未充分稀釋的山金車植物製劑可能具有嚴重口服毒性，可造成嘔吐、出血、心臟或其他器官損傷、昏迷及死亡。不得自行內服具毒性風險的植物製劑。疑似攝入有毒製劑者應立即聯繫毒物控制中心或接受緊急醫療評估，不得等待症狀出現；嚴重症狀應立即啟動緊急醫療服務。",
+          "interaction_flags": [
+            "undiluted_oral_toxicity",
+            "broken_skin_contraindicated"
+          ],
+          "source": {
+            "name": "MedlinePlus",
+            "url": "https://medlineplus.gov/druginfo/natural/721.html"
+          }
+        },
+        {
+          "note_en": "Avoid arnica during pregnancy and lactation. Never apply topical arnica to broken skin, open wounds, or mucous membranes; Asteraceae/Compositae allergy risk. Patients taking anticoagulant or antiplatelet medications should not self-administer arnica; notify the surgical team before planned procedures—MedlinePlus recommends discontinuing arnica at least two weeks before scheduled surgery.",
+          "note_zh": "懷孕與哺乳期間避免使用山金車。外用山金車嚴禁塗抹於破損皮膚、開放傷口或黏膜；菊科植物過敏者慎用。使用抗凝血或抗血小板藥物者應避免自行使用；預定手術前須通知手術團隊，美國國家醫學圖書館建議至少提前兩週停止使用山金車。",
+          "interaction_flags": [
+            "pregnancy_lactation_avoid",
+            "perioperative_bleeding_risk",
+            "asteraceae_allergy",
+            "anticoagulants_antiplatelets"
+          ],
+          "source": {
+            "name": "MedlinePlus",
+            "url": "https://medlineplus.gov/druginfo/natural/721.html"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "possible_concern",
+            "staged_label": "possible_bleeding_concern",
+            "note_en": "Patients taking anticoagulant or antiplatelet medications should not self-administer arnica; MedlinePlus recommends stopping at least two weeks before scheduled surgery."
+          },
+          "immunosuppressant": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "Available evidence is insufficient to establish specific clinical interactions between arnica preparations and immunosuppressants or thyroid medications. This does not establish that all arnica products can be safely combined with these medications."
+          },
+          "thyroid": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "Available evidence is insufficient to establish specific clinical interactions between arnica preparations and immunosuppressants or thyroid medications. This does not establish that all arnica products can be safely combined with these medications."
+          }
+        },
+        "focus_note_en": "Critical safety distinction: ultra-diluted homeopathic pellets vs. topical botanical gel (intact skin only) vs. toxic undiluted oral Arnica montana.",
+        "source": {
+          "name": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/natural/721.html"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "NCCIH reports that there is little scientific evidence supporting homeopathy as effective for specific health conditions. Studies of arnica for postoperative symptoms involve different oral and topical preparations and have inconsistent results. Findings from specific topical botanical gels must not be generalized to all arnica products or oral homeopathic preparations.",
+      "evidence_snapshot_zh": "NCCIH 指出，支持順勢療法對特定疾病具有效性的科學證據極為有限。山金車用於術後症狀的研究涉及不同口服及外用製劑，結果不一致。特定植物性外用凝膠的研究結果不可推廣至所有山金車產品或口服順勢製劑。",
+      "evidence_source": {
+        "name": "NCCIH",
+        "url": "https://www.nccih.nih.gov/health/homeopathy"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "NCCIH — Homeopathy",
+          "url": "https://www.nccih.nih.gov/health/homeopathy"
+        },
+        {
+          "name": "MedlinePlus — Arnica",
+          "url": "https://medlineplus.gov/druginfo/natural/721.html"
+        },
+        {
+          "name": "Cureus (2026) — Arnica montana Postoperative Systematic Review",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42698408/"
+        },
+        {
+          "name": "FDA — Homeopathic Products",
+          "url": "https://www.fda.gov/drugs/nonprescription-over-counter-drugs-consumer-information/homeopathic-products"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "supp.dhea",
+      "name_zh": "脫氫表雄酮（DHEA）",
+      "name_en": "DHEA (Dehydroepiandrosterone)",
+      "aliases": [
+        "dehydroepiandrosterone",
+        "prasterone"
+      ],
+      "category": "hormones_precursors",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "oral OTC DHEA capsules/tablets (NOT interchangeable with prescription vaginal prasterone)",
+        "prescription vaginal prasterone inserts (INTRAROSA, FDA-approved separately for dyspareunia due to GSM; contraindicated in undiagnosed abnormal genital bleeding)"
+      ],
+      "common_forms_zh": [
+        "非處方口服 DHEA 膠囊／錠劑（不可與處方陰道 prasterone 互相替代）",
+        "處方陰道 prasterone 栓劑（INTRAROSA，另案核准用於更年期性交疼痛；未經診斷異常生殖道出血禁用）"
+      ],
+      "typical_dose_range_en": "No established universally safe oral DHEA dose exists for routine supplementation, and research doses must not be interpreted as self-treatment recommendations. Prescription vaginal prasterone is not interchangeable with oral DHEA supplements. The U.S. label indicates vaginal prasterone for moderate-to-severe dyspareunia due to postmenopausal vulvar and vaginal atrophy. Undiagnosed abnormal genital bleeding is a contraindication, and current or previous breast cancer carries a labeling warning; the product has not been studied in women with a history of breast cancer.",
+      "typical_dose_range_zh": "常規口服 DHEA 補充尚無確立的通用安全劑量，研究劑量不可視為自用建議。處方陰道 prasterone 與口服 DHEA 補充劑不可互換。依美國核准標籤，陰道 prasterone 用於更年期外陰陰道萎縮所致中度至重度性交疼痛；未經診斷的異常生殖道出血為禁忌，現有或既往乳癌患者另有標籤警告，且未在具有乳癌病史的患者中完成相應研究。",
+      "dose_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/331.html"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "DHEA is a precursor to estrogens and androgens. Patients with hormone-sensitive malignancies (breast, prostate, ovarian, endometrial cancers), endometriosis, uterine fibroids, or other conditions potentially worsened by sex hormones should NOT self-administer oral DHEA. Avoid use with tamoxifen, fulvestrant, or aromatase inhibitors, and obtain oncology review for other hormone-directed cancer therapies. DHEA may also increase bruising and bleeding risk when combined with anticoagulant or antiplatelet medications—pharmacist or prescriber review is required (MedlinePlus). Licorice may affect endogenous DHEA concentrations, and concurrent use with DHEA supplements may increase the risk of adverse effects. Patients using licorice-containing herbal formulas should obtain professional review before combining them with DHEA. This potential interaction should not be classified as an established absolute contraindication.",
+          "note_zh": "DHEA 可轉化為雌激素與雄激素。具有荷爾蒙敏感性腫瘤（乳癌、攝護腺癌、卵巢癌、子宮內膜癌）、子宮內膜異位症、子宮肌瘤或其他可能因性荷爾蒙作用而惡化的疾病者，不應自行使用口服 DHEA。使用 tamoxifen、fulvestrant 或芳香環酶抑制劑者應避免使用 DHEA，其他抗腫瘤荷爾蒙療法須經腫瘤專科評估。DHEA 與抗凝血或抗血小板藥物併用可能增加瘀青與出血風險，須由藥師或開藥醫師評估（美國國家醫學圖書館）。甘草可能影響體內 DHEA 濃度，與 DHEA 補充劑併用可能增加其不良反應風險。使用含甘草中藥方劑的患者，應由醫療人員審核同時使用 DHEA 的適當性；目前不應將此潛在交互作用描述為已確立的絕對禁忌。",
+          "interaction_flags": [
+            "hormone_sensitive_malignancy",
+            "endometriosis_uterine_fibroids",
+            "tamoxifen_fulvestrant_aromatase_inhibitors",
+            "anticoagulant_antiplatelet_bleeding_risk"
+          ],
+          "source": {
+            "name": "MedlinePlus / DailyMed INTRAROSA",
+            "url": "https://medlineplus.gov/druginfo/natural/331.html"
+          }
+        },
+        {
+          "note_en": "Oral DHEA supplementation should be avoided during pregnancy and lactation and in patients with PCOS or liver disease. Patients with diabetes, dyslipidemia, cardiovascular disease, or mood disorders require prior medical assessment. DHEA may affect blood glucose, HDL cholesterol, androgenic symptoms, and mood stability; marked irritability, impulsivity, or abnormal mood elevation warrants medical contact. DHEA/prasterone is included on the WADA Prohibited List; NCAA rules require separate verification.",
+          "note_zh": "孕期、哺乳期、多囊性卵巢症候群或肝病患者應避免口服 DHEA 補充。糖尿病、高血脂、心血管疾病及情緒障礙患者應先接受醫療評估。DHEA 可能影響血糖、HDL 膽固醇、雄激素相關症狀及情緒穩定性；出現明顯煩躁、衝動或異常情緒高昂者應聯繫醫療人員。DHEA／prasterone 列入 WADA 禁用清單；NCAA 規定須另行核對。",
+          "interaction_flags": [
+            "pregnancy_lactation_pcos_liver_avoid",
+            "diabetes_lipids_cv_mood_review",
+            "wada_banned_sport"
+          ],
+          "source": {
+            "name": "MedlinePlus / WADA",
+            "url": "https://medlineplus.gov/druginfo/natural/331.html"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "possible_concern",
+            "staged_label": "possible_bleeding_concern",
+            "note_en": "DHEA may increase bruising and bleeding risk when combined with anticoagulant or antiplatelet medications (MedlinePlus 331). Pharmacist or prescriber review is required."
+          },
+          "immunosuppressant": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "The reviewed evidence is insufficient to establish a specific clinical interaction between DHEA and immunosuppressants. Transplant recipients and other patients receiving immunosuppressive therapy should not self-administer DHEA without specialist review."
+          },
+          "thyroid": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "Available evidence is insufficient to establish a specific clinical interaction between DHEA and thyroid medications. Patients receiving treatment for thyroid disease should obtain prescriber review before supplementation and must not independently alter their thyroid medication."
+          }
+        },
+        "focus_note_en": "Prioritize review of anticoagulants, antiplatelets, tamoxifen, fulvestrant, aromatase inhibitors, estrogen, testosterone, antidepressants, triazolam, and potentially affected CYP3A4 substrates. Review other supplements and herbs that may increase bleeding risk. Interaction significance depends on the specific medication and patient circumstances; potential interactions must not all be classified as confirmed clinical drug interactions. Licorice may affect endogenous DHEA concentrations, and concurrent use with DHEA supplements may increase the risk of adverse effects. Patients using licorice-containing herbal formulas should obtain professional review before combining them with DHEA. This potential interaction should not be classified as an established absolute contraindication.",
+        "source": {
+          "name": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/natural/331.html"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "Endogenous adrenal steroid precursor to estrogens and androgens. Prescription vaginal prasterone is FDA-approved for moderate-to-severe dyspareunia due to vulvar/vaginal atrophy (NOT interchangeable with oral DHEA); OTC oral DHEA claims for anti-aging, cognitive enhancement, or athletic performance lack reliable clinical efficacy and carry endocrine, oncologic, and bleeding-interaction risks.",
+      "evidence_snapshot_zh": "腎上腺分泌之雌激素與雄激素前驅物。處方陰道 prasterone 核准用於更年期外陰陰道萎縮所致性交疼痛（不可與口服 DHEA 互換）；市售口服 DHEA 宣稱抗衰老、增進認知或運動表現均缺乏可靠臨床療效，且具內分泌、腫瘤與出血交互作用風險。",
+      "evidence_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/331.html"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "MedlinePlus — DHEA Natural Medicines Monograph (anticoagulants/antiplatelets, hormone therapies, triazolam, CYP3A4)",
+          "url": "https://medlineplus.gov/druginfo/natural/331.html"
+        },
+        {
+          "name": "DailyMed (FDA SPL) — INTRAROSA (Prasterone) Vaginal Insert",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ada639d4-bac0-2ad0-e053-2a95a90afce7"
+        },
+        {
+          "name": "WADA — World Anti-Doping Agency Prohibited List (DHEA / Prasterone)",
+          "url": "https://www.wada-ama.org/en/prohibited-list"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "supp.five_htp",
+      "name_zh": "五羥色胺酸（5-HTP）",
+      "name_en": "5-HTP (5-Hydroxytryptophan)",
+      "aliases": [
+        "5-hydroxytryptophan",
+        "oxitriptan",
+        "Griffonia simplicifolia extract"
+      ],
+      "category": "amino_acids_performance",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "Griffonia simplicifolia seed-derived 5-HTP capsules/tablets",
+        "time-release tablets"
+      ],
+      "common_forms_zh": [
+        "加納籽萃取五羥色胺酸膠囊／錠劑",
+        "緩釋錠劑"
+      ],
+      "typical_dose_range_en": "No established safe self-supplementation dose exists. MedlinePlus describes historical adult use of 150–800 mg/day, but this must NOT be interpreted as a safe or recommended range (very large doses such as 6–10 g/day cause serious adverse effects). Reconcile all prescription drugs, OTC medications, and supplements before use, particularly serotonergic and sedating agents.",
+      "typical_dose_range_zh": "尚無確立的自行補充安全劑量。美國國家醫學圖書館記載的成人歷史使用量為每日 150 至 800 毫克，不能解讀為安全或推薦範圍（極高劑量如每日 6 至 10 克可致嚴重不良反應）。使用前須確認所有處方藥、非處方藥及補充劑，尤其是血清素相關與鎮靜類產品。",
+      "dose_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/794.html"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "Combining 5-HTP with serotonergic medications or supplements (antidepressants, tramadol, dextromethorphan, triptans, SAMe, St. John's wort, or other serotonin-enhancing products) may cause severe or potentially life-threatening serotonin syndrome; avoid unsupervised combinations. Fever, clonus, hyperreflexia, agitation, confusion, or seizures may indicate serotonin syndrome and require immediate emergency assessment. Avoid combining with carbidopa without specialist oversight (moderate CNS interaction per MedlinePlus).",
+          "note_zh": "5-HTP 與血清素能藥物或補充劑（抗憂鬱藥、tramadol、dextromethorphan、triptans、SAMe、貫葉連翹或其他升高血清素產品）合用可能造成嚴重甚至危及生命的血清素症候群，避免自行併用。若出現發熱、肌陣攣、反射亢進、激躁、意識混亂或癲癇發作，須警惕血清素症候群並立即接受急診評估。未經專科監測避免併用 carbidopa（美國國家醫學圖書館列為中度交互作用）。",
+          "interaction_flags": [
+            "serotonin_syndrome_emergency_review",
+            "carbidopa_interaction"
+          ],
+          "source": {
+            "name": "MedlinePlus",
+            "url": "https://medlineplus.gov/druginfo/natural/794.html"
+          }
+        },
+        {
+          "note_en": "5-HTP may cause drowsiness and can increase excessive sedation or respiratory depression (slowed breathing) when combined with sedatives/CNS depressants (MedlinePlus); avoid unsupervised combinations. Difficulty awakening or slowed breathing requires immediate emergency care.",
+          "note_zh": "5-HTP 可能造成嗜睡，與鎮靜藥／中樞神經抑制劑併用可能增加過度鎮靜及呼吸抑制（呼吸變慢）風險（美國國家醫學圖書館）；避免自行併用，若出現難以喚醒或呼吸減慢立即尋求急救。",
+          "interaction_flags": [
+            "cns_depressants_review",
+            "respiratory_depression_emergency"
+          ],
+          "source": {
+            "name": "MedlinePlus",
+            "url": "https://medlineplus.gov/druginfo/natural/794.html"
+          }
+        },
+        {
+          "note_en": "Cases of eosinophilia-myalgia syndrome (EMS) have been reported in some people who took 5-HTP; MedlinePlus notes there is not enough scientific evidence to determine whether EMS is caused by 5-HTP itself, a product contaminant, or another factor—use cautiously. Avoid in pregnancy, breastfeeding, and for at least two weeks before scheduled surgery.",
+          "note_zh": "部分服用 5-HTP 者曾通報嗜酸性白血球增多－肌痛症候群（EMS）；美國國家醫學圖書館指出現有科學證據不足以確定係由 5-HTP 本身、雜質或其他因素所致，故須謹慎評估。孕期、哺乳期及手術前至少兩週應避免使用。",
+          "interaction_flags": [
+            "ems_contaminant_history",
+            "perioperative_hold",
+            "pregnancy_lactation_avoid"
+          ],
+          "source": {
+            "name": "MedlinePlus",
+            "url": "https://medlineplus.gov/druginfo/natural/794.html"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "Primary sources do not establish a direct interaction between 5-HTP and anticoagulant or antiplatelet drugs; bleeding risks associated with SSRIs must not be automatically attributed to 5-HTP."
+          },
+          "immunosuppressant": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          },
+          "thyroid": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          }
+        },
+        "focus_note_en": "Critical alerts: serotonin syndrome with serotonergic drugs/supplements, additive sedation/respiratory depression with CNS depressants, carbidopa interaction, EMS history, and 2-week perioperative discontinuation (MedlinePlus 794).",
+        "source": {
+          "name": "MedlinePlus",
+          "url": "https://medlineplus.gov/druginfo/natural/794.html"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "Direct metabolic precursor to serotonin derived commercially from Griffonia simplicifolia seeds. Small, low-certainty trials explored 5-HTP for depression, sleep, or migraine, but rigorous large-scale clinical evidence is insufficient to establish efficacy, and serotonergic drug-interaction risks are substantial.",
+      "evidence_snapshot_zh": "由加納籽萃取之血清素直接代謝前驅物。雖有小型低確定性試驗探討其於憂鬱、睡眠或偏頭痛之應用，但缺乏大型嚴謹臨床試驗證實療效，且與西藥併用引發血清素症候群之安全風險顯著。",
+      "evidence_source": {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/natural/794.html"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "MedlinePlus — 5-HTP Natural Medicines Monograph",
+          "url": "https://medlineplus.gov/druginfo/natural/794.html"
+        },
+        {
+          "name": "MedlinePlus — Serotonin Syndrome",
+          "url": "https://medlineplus.gov/ency/article/007272.htm"
+        },
+        {
+          "name": "2017 case report — Dietary supplement–drug interaction associated with serotonin syndrome progressing to acute compartment syndrome",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5580516/"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "supp.yohimbine",
+      "name_zh": "育亨賓",
+      "name_en": "Yohimbe / Yohimbine",
+      "aliases": [
+        "yohimbe",
+        "Pausinystalia yohimbe",
+        "yohimbine hydrochloride"
+      ],
+      "category": "botanical_extracts",
+      "maturity": "skeleton",
+      "common_forms_en": [
+        "yohimbe bark extract capsules",
+        "yohimbine HCl sports/weight-loss/sexual-health supplements (frequently mislabeled)"
+      ],
+      "common_forms_zh": [
+        "育亨賓樹皮萃取膠囊",
+        "含鹽酸育亨賓之減重／體能／性功能補充品（市售標示不實比例高）"
+      ],
+      "typical_dose_range_en": "NO recommended OTC supplement dose. NCCIH and California Poison Control surveillance flag yohimbe supplements as high-risk. In Cohen et al. (2016, PMID 26391406), of 49 tested U.S. retail brands, 11 (22%) specified a yohimbine quantity; among products with stated quantities, measured content ranged from 23% to 147% of label claims (this range does not represent all 49 products, and only 4.1% provided accurate quantity plus adverse-effect warnings).",
+      "typical_dose_range_zh": "不建議自行服用任何市售非處方劑量。美國國家補充與整合健康中心及加州毒物中心監測列其為高風險補充品。美國 49 種市售產品檢驗研究（Cohen 等，2016，PMID 26391406）顯示，其中 11 種（22%）標示具體育亨賓含量，在有標示量的產品中實測含量介於標示值的 23% 至 147%（此數據不代表全部 49 種產品均有可比較標示值，且僅 4.1% 同時正確標示含量與警語）。",
+      "dose_source": {
+        "name": "NCCIH / PubMed (Cohen 2016)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
+      },
+      "key_safety_notes": [
+        {
+          "note_en": "HIGH CARDIOVASCULAR & NEUROPSYCHIATRIC RISK: Unsupervised use of OTC yohimbe supplements is NOT recommended, particularly in patients with cardiovascular disease, arrhythmias, blood pressure disorders, or psychiatric/anxiety conditions (NCCIH). Yohimbine is associated with adverse effects including cardiac arrhythmias, blood pressure abnormalities, myocardial infarction, tachycardia, anxiety, gastrointestinal symptoms, and seizures. Chest pain, syncope, severe palpitations, seizures, or altered consciousness requires immediate discontinuation of the yohimbe supplement and emergency medical care.",
+          "note_zh": "具高度心血管與神經精神風險：不建議自行使用市售育亨賓補充品，已有心血管疾病、心律不整、血壓異常或精神焦慮疾病者尤其應避免（美國國家補充與整合健康中心）。育亨賓與心律不整、血壓異常、心肌梗塞、心搏過速、焦慮、腸胃不適及癲癇發作等不良反應相關；若出現胸痛、昏厥、嚴重心悸、癲癇發作或意識改變，應立即停止使用育亨賓補充品並啟動緊急醫療處置。",
+          "interaction_flags": [
+            "hypertension_arrhythmia_mi",
+            "anxiety_seizure",
+            "cardiovascular_emergency_warning",
+            "product_mislabeling"
+          ],
+          "source": {
+            "name": "NCCIH / PubMed",
+            "url": "https://www.nccih.nih.gov/health/yohimbe"
+          }
+        },
+        {
+          "note_en": "Patients taking monoamine oxidase inhibitors (MAOIs) or tricyclic antidepressants (TCAs) should not use yohimbe supplements. Patients taking antihypertensive or other cardiovascular medications require assessment by the prescribing clinician and should not self-combine these products. Avoid use during pregnancy and breastfeeding. Unsupervised use of OTC yohimbe supplements is not recommended because of serious adverse effects and unreliable product labeling. Many countries restrict or ban yohimbe supplements due to serious adverse effects and inaccurate labeling (Cohen et al., PMID 26391406).",
+          "note_zh": "正在使用單胺氧化酶抑制劑（MAOI）或三環抗憂鬱藥（TCA）者不得使用育亨賓補充品。使用降血壓藥或其他影響心血管功能的藥物者，應由處方醫師評估，不得自行併用。懷孕及哺乳期間應避免使用。由於嚴重不良反應及產品標示不可靠，不建議自行使用市售育亨賓補充品。因嚴重不良反應與標示不實（Cohen 等，PMID 26391406），多國已限制或禁用育亨賓補充品。",
+          "interaction_flags": [
+            "maois_tcas_avoid",
+            "blood_pressure_medications_review",
+            "pregnancy_lactation_avoid"
+          ],
+          "source": {
+            "name": "NCCIH — Yohimbe",
+            "url": "https://www.nccih.nih.gov/health/yohimbe"
+          }
+        }
+      ],
+      "interaction_focus": {
+        "classes": {
+          "anticoagulant": {
+            "status": "insufficient_data",
+            "staged_label": "insufficient_data",
+            "note_en": "Yohimbine may cause abnormal blood pressure, but the cited evidence does not establish a direct anticoagulant interaction; assess cardiovascular risks independently and do NOT discontinue prescribed anticoagulants on this basis."
+          },
+          "immunosuppressant": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          },
+          "thyroid": {
+            "status": "no_specific_flag_in_source",
+            "staged_label": "no_specific_flag_in_primary_source",
+            "note_en": null
+          }
+        },
+        "focus_note_en": "High-risk botanical (NCCIH; PMID 26391406): arrhythmias, blood pressure problems, MI, seizures, anxiety, poison-control medical care, not for use with MAOIs or TCAs, and mislabeling (23%-147% among the 11/49 brands stating a quantity). No direct anticoagulant interaction established.",
+        "source": {
+          "name": "NCCIH",
+          "url": "https://www.nccih.nih.gov/health/yohimbe"
+        },
+        "staging_ref": "package20_board_gap_cards/batch2"
+      },
+      "evidence_snapshot_en": "Yohimbe refers to the botanical bark or its extract; yohimbine is an active alkaloid with alpha-2 adrenergic receptor antagonist activity—botanical extracts, purified yohimbine, and yohimbine hydrochloride cannot be treated as dose-equivalent products. NCCIH reports very little rigorous human evidence supporting yohimbe dietary supplements for any condition; OTC marketing for erectile dysfunction is NOT FDA-approved in the U.S., and serious cardiovascular and neuropsychiatric adverse events outweigh unproven benefits.",
+      "evidence_snapshot_zh": "Yohimbe 為植物樹皮及其萃取物，yohimbine 為其中具 α2 腎上腺素受體拮抗作用之活性生物鹼；原植物萃取物、純化育亨賓與鹽酸育亨賓不能視為劑量或作用完全相同的產品。美國國家補充與整合健康中心指出目前缺乏嚴謹人體試驗證實育亨賓補充品對任何病症有效，美國並未核准以非處方補充品治療勃起功能障礙，且嚴重心血管與神經精神風險遠高於未證實之效益。",
+      "evidence_source": {
+        "name": "NCCIH",
+        "url": "https://www.nccih.nih.gov/health/yohimbe"
+      },
+      "related_herb_id": null,
+      "related_drugclass_review_flags": [],
+      "sources": [
+        {
+          "name": "NCCIH — Yohimbe",
+          "url": "https://www.nccih.nih.gov/health/yohimbe"
+        },
+        {
+          "name": "Drug Test Anal (2016) — Cohen et al., Yohimbine Content in 49 U.S. Dietary Supplements",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26391406/"
+        },
+        {
+          "name": "Ann Pharmacother (2010) — Retrospective review of adverse drug events associated with yohimbine-containing products reported to the California Poison Control System",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20442348/"
+        },
+        {
+          "name": "Poison Control — First aid",
+          "url": "https://www.poison.org/first-aid-for-poisonings"
+        }
+      ],
+      "review_status": "draft"
     }
   ]
 }

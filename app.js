@@ -5930,7 +5930,7 @@ function inferMoxaText(point) {
   const moxa = String(point.moxaZh || "").trim();
   if (moxaProhibited(point) || /明列禁灸/.test(moxa)) return "不宜灸";
   // 奇穴的艾灸欄是查證紀錄,不是步驟:「來源均未說明艾灸」不能因為字數夠長就算可灸。有任何一個來源明寫可灸的照舊。
-  const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法/.test(moxa)
+  const silent = /未說明(?:艾灸|灸法)|未提供[^。；，]*灸法|沒有[^。；，]*灸法來源/.test(moxa)
     && !/(?:[：:記載寫列稱明]『?(?:可灸|艾灸|灸\s*\d))|可配合艾灸/.test(moxa.replace(/未說明(?:艾灸|灸法)/g, ""));
   if (silent) return "來源未載明";
   if (moxa.length > 5) return moxaDisputeLines(point).length ? "來源說法不一" : "可施灸 (詳見內文步驟)";
