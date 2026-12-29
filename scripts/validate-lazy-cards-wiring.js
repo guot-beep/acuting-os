@@ -32,6 +32,9 @@
  *      renderCards 丟例外時旗標留在 false、trigger 只在該畫時叫 render()、settle 冪等。
  *      反轉的判斷、永遠 false、`!==`、提前 return、換掉參數,靜態比對看不出來,真值表看得出來。
  *
+ *  10. 換頁省略(2026-12-29):navigationSkipsPointDirectory 只准在「hashchange、目標是 #ws/<別頁>、router 已載到」時省;
+ *      真的 render() 接上假的零件跑一次 —— 省的時候 body 的單穴頁 class 照樣收掉、病例照樣更新;不省的時候目錄一定重畫。
+ *
  * 自測全在記憶體裡的字串副本上做,**不寫工作區任何檔案**(D32 的硬規則 —— 這個專案出過
  * gate 自己寫進追蹤檔、併發 session 把資料弄成永久損壞的事)。
  *
@@ -159,6 +162,35 @@ function behaviorFailures(appSrc) {
   h.reset(); h.set("activeWs", "home"); h.settle(); r = h.get(); expect("settle 要把 acuCardsGateSettled 設 true", r.settled === true); expect("settle 時 activeWs=home 不准畫", r.render === 0);
   h.reset(); h.settle(); r = h.get(); expect("settle 時 activeWs 不存在要 fail-open 走 render()", r.render === 1 && r.rendered === true);
   h.settle(); expect("settle 要冪等(第二次不准再 render)", h.get().render === 1);
+  return out;
+}
+
+/* 換頁省略:把真的 render() 與判斷函式抽出來,每個零件換成記名字的替身。 */
+function navigationFailures(appSrc) {
+  const parts = ["render", "navigationSkipsPointDirectory", "isPointDetailMode"].map((n) => { const fb = functionBody(appSrc, n); return fb ? appSrc.slice(fb.at, fb.end + 1) : null; });
+  if (parts.some((p) => !p)) return ["換頁省略:抽不到 render / navigationSkipsPointDirectory / isPointDetailMode(抽 0 筆一律 FAIL)"];
+  const own = new Set(["render", "navigationSkipsPointDirectory", "isPointDetailMode"]);
+  const called = [...new Set([...parts[0].matchAll(/(?:^|[^\w.$])((?:render|update|hydrate|get)[A-Z]\w*)\s*\(/g)].map((m) => m[1]))].filter((n) => !own.has(n));
+  const run = (hash, activeWs, options) => {
+    const calls = [], cls = {};
+    const stubs = called.map((n) => `const ${n} = (...a) => { calls.push("${n}"); return "${n}" === "getFilteredPoints" ? points : undefined; };`).join("\n");
+    new Function("calls", "cls", "hash", "activeWs", "options", `
+      const ACU_WORKSPACE = "acu", contentMode = "bilingual", points = [{ code: "LI4" }]; let selectedCode = "LI4";
+      const window = { location: { hash } }, document = { body: { dataset: activeWs === undefined ? {} : { activeWs }, classList: { toggle: (k, v) => { cls[k] = v; } } } };
+      const cardsEl = {}, detailCard = {}, directoryTotalEl = {}, resultCount = {};
+      ${stubs}\n${parts.join("\n")}\nrender(options);`)(calls, cls, hash, activeWs, options);
+    return { calls, cls };
+  };
+  const out = [], NAV = { navigation: true };
+  const drew = (r) => ["renderDirectoryFilters", "renderSystemToggleDrawer", "renderCardsWhenAcuOpen"].every((n) => r.calls.includes(n));
+  const none = (r) => !["renderDirectoryFilters", "renderSystemToggleDrawer", "renderCardsWhenAcuOpen", "getFilteredPoints"].some((n) => r.calls.includes(n));
+  const expect = (label, f) => { let ok = false, why = ""; try { ok = f(); } catch (e) { why = ":" + e.message; } if (!ok) out.push(`換頁省略:${label}${why}`); };
+  expect("換到 #ws/herb 不該重畫穴位目錄", () => none(run("#ws/herb", "home", NAV)));
+  expect("換到 #ws/cases 時病例仍要更新", () => run("#ws/cases", "home", NAV).calls.includes("renderClinicalCases"));
+  expect("從單穴頁換走時 body 的 point-detail-mode 要收掉", () => run("#ws/herb", "acu", NAV).cls["point-detail-mode"] === false);
+  for (const h of ["#ws/acu", "#point/LI4", "#acupointDirectory", ""]) expect(`換到「${h || "(空)"}」一定要重畫`, () => drew(run(h, "home", NAV)));
+  expect("不是換頁的 render()(改資料、切語言)一定要重畫", () => drew(run("#ws/herb", "herb", undefined)));
+  expect("router 沒載到(activeWs 不存在)時不准省", () => drew(run("#ws/herb", undefined, NAV)));
   return out;
 }
 
@@ -311,6 +343,9 @@ function check(appSrc, routerSrc, htmlSrc) {
   facts.behaviorChecks = beh.length ? "FAIL" : "PASS";
   failures.push(...beh);
 
+  // ── 10. 換頁時省略看不到的穴位目錄 ──
+  failures.push(...navigationFailures(appSrc));
+
   return { failures, facts };
 }
 
@@ -356,6 +391,10 @@ if (process.argv.includes("--self-test")) {
       hit(a.replace(/^let acuCardsRendered = false;.*$/m, "").concat("\nlet acuCardsRendered = false;\n"), /TDZ/)],
     ["hashTargetsAcuWorkspace 少一條進站方式要紅",
       hit(a.replace('if (hash.startsWith("#point/")) return true;', ""), /#point\//)],
+    ["換頁省略:連 #ws/acu 都省要紅", (() => { const s = must("省略 acu", 'return hash.startsWith("#ws/") && hash.slice(4) !== ACU_WORKSPACE;', 'return hash.startsWith("#ws/");'); return s !== null && hit(s, /換頁省略:換到「#ws\/acu」/); })()],
+    ["換頁省略:不看是不是換頁要紅", (() => { const s = must("不看 navigation", "if (!options || !options.navigation) return false;", ""); return s !== null && hit(s, /換頁省略:不是換頁/); })()],
+    ["換頁省略:永遠不省要紅", (() => { const s = must("永遠不省", "const skipDirectory = navigationSkipsPointDirectory(options);", "const skipDirectory = false;"); return s !== null && hit(s, /不該重畫穴位目錄/); })()],
+    ["換頁省略:忘了收 point-detail-mode 要紅", (() => { const s = must("忘了收 class", '    document.body.classList.toggle("point-detail-mode", detailMode);\n    if (cardsEl) cardsEl.hidden = false;', "    if (cardsEl) cardsEl.hidden = false;"); return s !== null && hit(s, /point-detail-mode 要收掉/); })()],
     ["router 抽不到 WORKSPACES 要紅", check(a, "", h).failures.some((f) => /抽 0 筆一律 FAIL/.test(f))]
   ];
   let bad = 0;

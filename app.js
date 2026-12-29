@@ -1311,7 +1311,6 @@ homeSearch.addEventListener("keydown", (event) => {
    shows categorized results directly under the hero search, so studying is
    "type -> see -> click", no scrolling through sections. */
 const globalResultsEl = document.querySelector("#globalResults");
-const GR_PER_GROUP = 6;
 // 打字的 110ms debounce timer。放在模組層是因為 clearGlobalResults 要能取消它:
 // 以前它關在 if (globalResultsEl) {…} 區塊裡,Enter 開卡後 110ms timer 才到,把剛關掉的下拉又畫回來(審查 M3;main 也有)。
 let grTimer = null;
@@ -1319,12 +1318,6 @@ let grTimer = null;
 function knowledgeRecords(key) {
   const k = globalThis.ACUTING_KNOWLEDGE || {};
   return (k[key] && k[key].records) || [];
-}
-
-// Fields vary between array and string across datasets; flatten to text safely.
-function txt(v) {
-  if (Array.isArray(v)) return v.map((x) => (x && typeof x === "object" ? Object.values(x).join(" ") : x)).join(" ");
-  return v == null ? "" : String(v);
 }
 
 function modeText(bilingual, english) {
@@ -1335,148 +1328,9 @@ function modeSpan(bilingual, english) {
   return `<span data-mode-text data-bilingual="${escapeAttribute(bilingual)}" data-english="${escapeAttribute(english)}">${escapeHtml(modeText(bilingual, english))}</span>`;
 }
 
-function scoreMatch(q, ...fields) {
-  const hay = fields.filter(Boolean).map((v) => String(v).toLowerCase());
-  for (const h of hay) if (h === q) return 0;          // exact
-  for (const h of hay) if (h.startsWith(q)) return 1;  // prefix
-  const joined = hay.join("  ");
-  return joined.includes(q) ? 2 : -1;                  // substring / miss
-}
-
-/* 身分欄 vs 內文欄(2026-09-07,包 A 修正)
- * 以前八類的欄位全丟進同一個 scoreMatch:「失眠」在申脈的病症標籤裡是 exact,在失眠
- * 病症卡的名字裡也是 exact,兩個 0 分並列,再靠固定的類別順序(穴位第一)決定 Enter
- * 開哪個 —— 於是「失眠」開了申脈、「黃耆」開了當歸六黃湯(組成含黃耆,方劑排在中藥前)。
- * 身分(id / code / 名字 / 拼音 / 別名)命中永遠要贏內文(功效、主治、組成、標籤)命中:
- * 0–2 給身分,3–5 給內文;同分才看類別順序。 */
-const squashSpaces = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
-function scoreRecord(q, identity, body) {
-  const idScore = scoreMatch(q, ...identity);
-  if (idScore >= 0) return idScore;
-  // 拼音帶不帶空格算同一個身分:「tai chong」= Taichong、「he gu」= Hegu、「T 11.01」= T11.01。
-  // 舊路 findExactPoint 兩邊都去空白再比;09-07 第一版把舊路砍了卻沒把這條搬過來,
-  // 673 個帶空格的穴位拼音查詢從能開變成找不到、59 個開到形近的方/藥(審查 H1)。
-  const idSquashed = scoreMatch(squashSpaces(q), ...identity.filter(Boolean).map(squashSpaces));
-  if (idSquashed >= 0) return idSquashed;
-  const bodyScore = scoreMatch(q, ...body);
-  return bodyScore >= 0 ? bodyScore + 3 : -1;
-}
-
-// 「cond.pcos」的身分也包括 pcos、「formula.gui_zhi_tang」也包括 gui zhi tang:
-// 第一個點號之後的全部(底線換空白)就是這筆的名字,打 PCOS 應該命中病症卡本身,
-// 而不是標題以 PCOS 開頭的鑑別表。穴位代碼(LI4、T88.07)不走這條:沒有命名空間前綴,回空字串。
-function idSlug(id) {
-  const s = String(id || "");
-  const dot = s.indexOf(".");
-  return dot >= 0 ? s.slice(dot + 1).replace(/_/g, " ") : "";
-}
-
-// 類別順序只在同分時才有意義;它也是 renderGlobalResults 分組順序的第二把尺。
-// 病症、症狀排在穴位前:打「感冒」是要看感冒這個病,不是董氏「感冒一穴」(兩邊都是 prefix,同分;審查 M1)。
-// 穴位代碼 / 穴名 exact 命中的查詢(LI4、合谷)不受影響,因為那時只有穴位是 0 分。
-// 證型(patterns)排在病症/症狀後、穴位前:「血虛」「肝鬱」這種辨證用語要開證型卡,不是標籤含它的穴位或方。
-const GR_GROUP_ORDER = ["conditions", "symptoms", "patterns", "points", "formulas", "herbs", "cases", "pharmDrugs", "comparisons"];
-const GR_KIND_BY_GROUP = { points: "point", formulas: "formula", herbs: "herb", conditions: "condition", cases: "case", symptoms: "symptom", patterns: "pattern", pharmDrugs: "pharm", comparisons: "comparison" };
-function grGroupOrder(key) {
-  const order = GR_GROUP_ORDER.indexOf(key);
-  if (order < 0) throw new Error(`unifiedSearch: 分組 ${key} 沒登記在 GR_GROUP_ORDER`);   // 漏登記會讓下拉第一列和 Enter 開的分岔(審查 M7)
-  return order;
-}
-
+// 比對、排名、「Enter 開哪一筆」都在 js/search-core.js(純函式);這裡只把這一頁的資料交給它。
 function unifiedSearch(rawQuery) {
-  const q = String(rawQuery || "").trim().toLowerCase();
-  if (q.length < 1) return null;
-  const pick = (list, mapIdentity, mapBody) => {
-    const scored = [];
-    for (const rec of list) {
-      // 退役卡(review_status deprecated)不進搜尋:身分優先之後它們會用自己的名字排到第一名,
-      // 列上又長得跟活卡一樣(「蘇子」開了退役的 herb.su_zi;審查 M2)。資料層不濾,這裡濾。
-      if (rec && (rec.review_status === "deprecated" || rec.reviewStatus === "deprecated")) continue;
-      const s = scoreRecord(q, mapIdentity(rec), mapBody(rec));
-      if (s >= 0) scored.push({ s, rec });
-    }
-    scored.sort((a, b) => a.s - b.s);   // 穩定排序:同分保留資料順序
-    return { total: scored.length, best: scored.length ? scored[0].s : Infinity, items: scored.slice(0, GR_PER_GROUP).map((x) => x.rec) };
-  };
-
-  const symptomNames = new Map(knowledgeRecords("symptoms").map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`]));
-  return {
-    // Tags are kept short precisely so they can be searched and joined, but the
-    // point index never included them — the 151 restored/translated tags were
-    // unreachable from search, which defeats the reason for keeping them short.
-    // 別名 and the 特定穴 identity were missing too: 「合谷」 is also 虎口, and
-    // 「郄穴」 is how you look for the acute-condition points.
-    // 第二個函式 = 身分欄,第三個 = 內文欄(見 scoreRecord)。
-    // 舊穴位目錄(getFilteredPoints)搜得到的欄位這裡都要有,舊路已拿掉,這是唯一的入口(審查 H2):
-    // standardCode 是董氏的顯示代碼(「T 11.01」),aliases 是別名陣列;位置/解剖/區域/英文主治/證據/注意 進內文。
-    points: pick(points,
-      (p) => [p.code, p.standardCode, p.nameZh, p.nameEn, p.pinyin, txt(p.otherNamesZh), txt(p.aliases)],   // 別名:「合谷」也是虎口
-      (p) => [p.meridian, p.region, p.standardRegion, p.standardZone, p.location, p.locationEn,
-        txt(p.functions), txt(p.patterns), txt(p.functionsEn), txt(p.patternsEn), txt(p.anatomy),
-        txt(p.actionTagsZh), txt(p.actionTagsEn), txt(p.diseaseTagsZh), txt(p.diseaseTagsEn),
-        txt(p.pointIdentityZh), txt(p.pointIdentityEn), p.evidence, p.cautions]),   // 特定穴身分(郄穴)是分類不是名字
-    formulas: pick(knowledgeRecords("formulas"),
-      (f) => [f.name_zh, f.name_en, f.pinyin, f.id, idSlug(f.id), txt(f.aliases_zh)],
-      (f) => [f.category_zh, f.category, txt(f.pattern_indications_zh), txt(f.composition)]),
-    herbs: pick(knowledgeRecords("herbs"),
-      (h) => [h.name_zh, h.name_en, h.pinyin, h.id, idSlug(h.id),
-        txt(h.aliases_zh),    // variant characters (三稜 -> 三棱) must still find the herb
-        txt(h.aliases_en)],   // 「Ma Zi Ren」是火麻仁的英文別名,不該開麻子仁丸(審查 M4)
-      (h) => [h.category, txt(h.channels_entered), txt(h.functions_zh || h.functions), txt(h.modern_use_tags),
-        // condition tags and indications are what a symptom search actually hits
-        // (clicking 腰膝痠痛 on a card searches for it and must find these herbs)
-        txt(h.condition_tags_zh), txt(h.condition_tags_en), txt(h.indications_zh),
-        txt(h.modern_functions_zh), txt(h.actions_en)]),
-    // 內文只比對卡上看得到的字:摘要與症狀標籤。以前比對 tcm_patterns —— 那是匯入的通用分型,卡上不印,
-    // 69 張卡共用同樣幾組字,搜「勃起」會跳出原發性痛經、五十肩等 44 張(2026-12-24 修 bug)。
-    conditions: pick(knowledgeRecords("conditionCanon"),
-      (c) => [c.name_zh, c.name_en, c.id, idSlug(c.id), txt(c.aliases_zh), txt(c.aliases_en)],
-      (c) => [c.category, c.summary_zh, ...(c.sign_symptom_ids || []).map((id) => symptomNames.get(id))]),
-    cases: pick(clinicalCases,
-      (c) => [c.patientCode, c.caseTitle],
-      (c) => [c.chiefComplaint, txt(c.westernConditions), txt(c.tcmPatterns)]),
-    // UI/UX P1#6 (2026-08-23): symptoms / pharm drugs / comparison tables each
-    // have their own workspace but were unreachable from the home search —
-    // typing 「頭痛」 or a drug name said "not found" while the card existed.
-    symptoms: pick(knowledgeRecords("symptoms"),
-      (s) => [s.name_zh, s.name_en, s.pinyin, s.id, idSlug(s.id), txt(s.aliases_zh), txt(s.aliases_en)],
-      () => []),
-    pharmDrugs: pick(knowledgeRecords("pharmDrugs"),
-      (d) => [d.name_zh, d.name_en, d.id, idSlug(d.id), txt(d.brand_names_en)],
-      (d) => [d.mechanism_zh, d.mechanism_en]),
-    comparisons: pick(knowledgeRecords("comparisons"),
-      (c) => [c.title_zh, c.title_en, c.id, idSlug(c.id)],
-      (c) => [txt(c.compares)]),
-    // 證型(2026-09-09 修正):搜尋框 placeholder 從 08-11 起就寫「例:血虛」,但證型從來不在搜尋範圍,
-    // 「血虛」開的是內文含它的潤腸丸。patternLibrary 是證型大卡(openPattern)讀的那一份;patternRegistry 是 id 權威、
-    // 但沒有卡可開,所以搜尋只走 patternLibrary。
-    patterns: pick(knowledgeRecords("patternLibrary"),
-      (p) => [p.name_zh, p.name_en, p.id, idSlug(p.id), txt(p.aliases_zh), txt(p.aliases_en)],
-      (p) => [txt(p.key_signs_zh), txt(p.treatment_principle_zh)]),
-  };
-}
-
-/* 全站最佳命中:各類別自己最好的那一筆裡分數最低者,同分依 GR_GROUP_ORDER。
- * Enter / 搜尋鈕 / 卡片上的搜尋標籤 都開這一筆,而它就是下拉的第一列
- * (renderGlobalResults 用同一把尺排分組),看到什麼就開什麼。 */
-function bestGlobalResult(res) {
-  if (!res) return null;
-  let best = null;
-  for (const key of Object.keys(res)) {
-    const g = res[key];
-    const order = grGroupOrder(key);
-    if (!g || !g.items.length) continue;
-    if (!best || g.best < best.score || (g.best === best.score && order < best.order)) best = { key, order, score: g.best, rec: g.items[0] };
-  }
-  return best;
-}
-
-// Enter 開的那一筆要能不經 DOM 直接開(審查 M8):這裡把搜尋記錄轉成 openSearchTarget 要的欄位。
-function searchTargetData(key, rec) {
-  if (key === "points") return { code: rec.code };
-  if (key === "cases") return { code: rec.patientCode || "" };
-  if (key === "symptoms") return { id: rec.id, name: rec.name_zh || rec.name_en || "" };
-  return { id: rec.id };
+  return AcuTingSearch.search(rawQuery, { points, cases: clinicalCases, records: knowledgeRecords });
 }
 
 // `name` is escaped, so callers cannot smuggle markup through it — that is the
@@ -1521,14 +1375,14 @@ function renderGlobalResults(rawQuery) {
   if (!res) { clearGlobalResults(); return; }
 
   const groups = [];
-  // 分組順序 = 各組最佳分數(身分命中在前、內文命中在後),同分才照 GR_GROUP_ORDER。
-  // 這樣第一列永遠是 bestGlobalResult 那一筆,Enter 開的和眼睛看到的一致。
+  // 分組順序 = 各組最佳分數(身分命中在前、內文命中在後),同分才照 AcuTingSearch.GROUP_ORDER。
+  // 這樣第一列永遠是 AcuTingSearch.best 那一筆,Enter 開的和眼睛看到的一致。
   const group = (key, title, obj, render) => {
     if (!obj.items.length) return;
     const rows = obj.items.map(render).join("");
     const more = obj.total > obj.items.length
       ? `<p class="gr-more">${escapeHtml(modeText(`還有 ${obj.total - obj.items.length} 筆…輸入更精確的字`, `${obj.total - obj.items.length} more results… keep typing to narrow the search`))}</p>` : "";
-    groups.push({ best: obj.best, order: grGroupOrder(key), html: `<section class="gr-group" aria-label="${escapeAttribute(title)}"><h3 class="gr-group__title">${title}（${obj.total}）</h3>${rows}${more}</section>` });
+    groups.push({ best: obj.best, order: AcuTingSearch.groupOrder(key), html: `<section class="gr-group" aria-label="${escapeAttribute(title)}"><h3 class="gr-group__title">${title}（${obj.total}）</h3>${rows}${more}</section>` });
   };
 
   group("points", modeText("穴位 Acupoints", "Acupoints"), res.points, (p) =>
@@ -1552,7 +1406,7 @@ function renderGlobalResults(rawQuery) {
       [sy.name_en, sy.pinyin].filter(Boolean).join(" · "), { id: sy.id, name: sy.name_zh || sy.name_en || "" }));
   group("pharmDrugs", modeText("西藥 Drugs", "Drugs"), res.pharmDrugs, (d) =>
     grItem("pharm", modeText("西藥", "Drug"), "", `${d.name_zh || d.name_en || d.id}`,
-      [d.name_en, txt(d.brand_names_en)].filter(Boolean).join(" · "), { id: d.id }));
+      [d.name_en, AcuTingSearch.txt(d.brand_names_en)].filter(Boolean).join(" · "), { id: d.id }));
   group("patterns", modeText("證型 Patterns", "Patterns"), res.patterns, (p) =>
     grItem("pattern", modeText("證型", "Pattern"), "", `${p.name_zh || p.name_en || p.id}`,
       p.name_en || "", { id: p.id }));
@@ -2252,7 +2106,7 @@ function caseDeepText(item) {
 function homeSearchDestination(query) {
   const q = String(query || "").trim();
   if (!q) return { kind: "empty" };
-  const best = bestGlobalResult(unifiedSearch(q));
+  const best = AcuTingSearch.best(unifiedSearch(q));
   if (best) return { kind: "open", key: best.key, rec: best.rec };
   if (clinicalCases.some((item) => caseDeepText(item).includes(q.toLowerCase()))) return { kind: "cases" };
   return { kind: "empty" };
@@ -2264,7 +2118,7 @@ function runHomeSearch() {
   renderGlobalResults(query);
   const dest = homeSearchDestination(query);
   if (dest.kind === "open") {
-    openSearchTarget(GR_KIND_BY_GROUP[dest.key], searchTargetData(dest.key, dest.rec));   // 不經 DOM,測試測的就是畫面開的
+    openSearchTarget(AcuTingSearch.KIND_BY_GROUP[dest.key], AcuTingSearch.targetData(dest.key, dest.rec));   // 不經 DOM,測試測的就是畫面開的
     return;
   }
   if (dest.kind === "cases") {
@@ -2362,7 +2216,7 @@ function handlePointHashChange(event) {
     return;
   }
   const openedPoint = applyPointHash();
-  render({ keepCaseReading: Boolean(openingReference || returningToCase) });
+  render({ keepCaseReading: Boolean(openingReference || returningToCase), navigation: true });
   if (openedPoint) document.querySelector("#acupunctureWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2792,7 +2646,19 @@ function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(points, null, 2));
 }
 
+/* 換頁(hashchange)而且要去的不是穴位頁:穴位目錄、篩選器、卡片全都在隱藏的 acu 區裡,內容也沒有變,不必重畫。
+ * 2026-12-29 量到:以前切到任何一頁都把 947 張卡和篩選器重畫一次。
+ * 只認 `#ws/<別頁>`:進穴位頁(#ws/acu、#point/…、#<acu 裡的元素>)一律照舊走完整 render(),所以進去看到的永遠是剛畫的;
+ * 資料、語言、篩選改變呼叫的是不帶 navigation 的 render(),也照舊全部重畫。router.js 沒載到(activeWs 不存在)時不省。 */
+function navigationSkipsPointDirectory(options) {
+  if (!options || !options.navigation) return false;
+  if (document.body.dataset.activeWs === undefined) return false;
+  const hash = window.location.hash || "";
+  return hash.startsWith("#ws/") && hash.slice(4) !== ACU_WORKSPACE;
+}
+
 function render(options) {
+  const skipDirectory = navigationSkipsPointDirectory(options);
   updateContentModeUI();
   updateModuleNavigation();
   hydrateFilters();
@@ -2805,11 +2671,17 @@ function render(options) {
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
   // 雲端還沒接上時它自己不畫(查不到時使用者看到的是「沒有這條橫幅」,不是假提醒)。
   if (window.AcuTingHerbInventoryUI && typeof window.AcuTingHerbInventoryUI.renderReviewReminder === "function") window.AcuTingHerbInventoryUI.renderReviewReminder();
-  renderDirectoryFilters();
-  renderSystemToggleDrawer();
+  if (!skipDirectory) { renderDirectoryFilters(); renderSystemToggleDrawer(); }
   renderChannelsWorkspace();
-  const filtered = getFilteredPoints();
   const detailMode = isPointDetailMode();
+  if (skipDirectory) {
+    // 這幾樣照舊每次收:class 掛在 body 上,別頁也看得到;單穴頁的內容不留在隱藏區裡。
+    document.body.classList.toggle("point-detail-mode", detailMode);
+    if (cardsEl) cardsEl.hidden = false;
+    if (detailCard) { detailCard.hidden = true; detailCard.innerHTML = ""; }
+    return;
+  }
+  const filtered = getFilteredPoints();
   // In detail mode the hash owns the selection. Clamping it to the browse
   // list meant that opening #point/SP6 while the list was filtered to
   // 董氏奇穴 rendered points[0] (睛明) instead — the wrong point, silently.
@@ -13015,7 +12887,8 @@ function soapCarryForwardFields(prevNote) {
     // 標記永遠在最前面,選取刪除或整段貼上覆蓋(例如貼 Heidi 轉錄結果)
     // 都會自然把它帶走,不需要額外的「清除標記」步驟。
     if (SOAP_CARRY_FORWARD_TEXT_MARKED_FIELDS.has(key)) {
-      const text = String(v || "").trim();
+      // 上一診的標記沒刪就存檔時,先拿掉舊的再加一個;不然每複診一次就疊一層(2026-12-29 修 bug)。
+      const text = String(v || "").split(SOAP_CARRY_FORWARD_MARKER.trim()).join("").trim();
       out[key] = text ? SOAP_CARRY_FORWARD_MARKER + text : "";
       continue;
     }
