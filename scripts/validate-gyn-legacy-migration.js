@@ -35,12 +35,14 @@ const defects = [];
 
 // G1 + G2
 let expected = 0;
-for (const card of exp.records) card.red_flags_zh.forEach((zh, i) => {
+const REWORDS = require("./lib/approved-red-flag-rewords.js");
+for (const card of exp.records) card.red_flags_zh.forEach((zh0, i) => {
+  const ok = REWORDS[`rf.${card.condition_id.replace(/^cond\./, "")}.legacy${String(i + 1).padStart(2, "0")}`] || { zh: zh0, en: card.red_flags_en[i] || "" }, zh = ok.zh;
   expected += 1;
   const rec = byKey.get(card.condition_id + "|" + zh);
   if (!rec) { defects.push(`G1 missing: ${card.condition_id} [${i}] ${zh.slice(0, 24)}`); return; }
   if (rec.trigger_zh !== zh) defects.push(`G2 zh mutated: ${rec.id}`);
-  if (rec.trigger_en !== (card.red_flags_en[i] || "")) defects.push(`G2 en mutated: ${rec.id}`);
+  if (rec.trigger_en !== ok.en) defects.push(`G2 en mutated: ${rec.id}`);
 });
 
 // G3
@@ -54,10 +56,12 @@ const nf = legacy.filter((r) => r.provenance_status === "not_found").length;
 if (sup !== 83 || nf !== 13 || legacy.length !== 96) defects.push(`G4 ledger ${sup}/${nf}/${legacy.length}, accepted 83/13/96`);
 
 // G5 + G6 + G7
+// 改字的句子:證據查證的是凍結的舊句,照實留著,不改成「支持新句」。只有具名例外可以連舊句。
+const frozenZh = new Map(exp.records.flatMap((c) => c.red_flags_zh.map((zh, i) => [`rf.${c.condition_id.replace(/^cond\./, "")}.legacy${String(i + 1).padStart(2, "0")}`, zh])));
 const WL = /^https:\/\/(www\.)?(cms\.gov|cdc\.gov|medlineplus\.gov|niddk\.nih\.gov|nidcd\.nih\.gov|ninds\.nih\.gov|niams\.nih\.gov|nichd\.nih\.gov|nhlbi\.nih\.gov)\//;
 for (const r of legacy) {
   if (r.provenance_status === "supported") {
-    const linked = (r.evidence || []).filter((e) => e.supports_flag_zh === r.trigger_zh);
+    const linked = (r.evidence || []).filter((e) => e.supports_flag_zh === r.trigger_zh || (REWORDS[r.id] && e.supports_flag_zh === frozenZh.get(r.id)));
     if (!linked.length) defects.push(`G5 no full-text-linked evidence: ${r.id}`);
   } else {
     if ((r.evidence || []).length) defects.push(`G6 not_found with evidence: ${r.id}`);

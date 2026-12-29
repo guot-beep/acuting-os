@@ -957,8 +957,8 @@
     {
       "id": "rf.uterine_fibroids.legacy01",
       "entity_id": "cond.uterine_fibroids",
-      "trigger_zh": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）需即時評估",
-      "trigger_en": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea) — evaluate promptly",
+      "trigger_zh": "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "trigger_en": "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -1320,8 +1320,8 @@
     {
       "id": "rf.irregular_menstruation.legacy02",
       "entity_id": "cond.irregular_menstruation",
-      "trigger_zh": "大量出血合併貧血症狀需即時處理",
-      "trigger_en": "Heavy bleeding with anemia symptoms — treat promptly",
+      "trigger_zh": "大量子宮出血合併貧血症狀須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "trigger_en": "Heavy uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2558,8 +2558,8 @@
     {
       "id": "rf.menopause_syndrome.legacy04",
       "entity_id": "cond.menopause_syndrome",
-      "trigger_zh": "新發胸痛、嚴重頭痛或神經症狀不可歸因於更年期，需即時評估",
-      "trigger_en": "New chest pain, severe headache, or neurologic symptoms must not be attributed to menopause — evaluate promptly",
+      "trigger_zh": "新發不明原因胸痛、突發劇烈頭痛或中風徵象不得歸因於更年期，立即撥打 911；其他新發嚴重頭痛亦須立即急診評估。",
+      "trigger_en": "New unexplained chest pain, sudden severe headache, or signs of stroke must not be attributed to menopause. Call 911 immediately. Other new severe headaches also require immediate emergency department evaluation.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2817,8 +2817,8 @@
     {
       "id": "rf.breech_presentation.legacy03",
       "entity_id": "cond.breech_presentation",
-      "trigger_zh": "胎動明顯減少需即時評估",
-      "trigger_en": "Marked decrease in fetal movement — evaluate promptly",
+      "trigger_zh": "胎動較平常明顯減少、停止或出現異常變化時，立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
+      "trigger_en": "If fetal movements decrease noticeably, stop, or change abnormally, contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
