@@ -90,6 +90,10 @@ const INTEGRATIVE_CLINICAL_FLAGS = new Set([
   'procedural_safety',
   'cough_side_effect',
   'angioedema_risk',
+  'serotonin_syndrome_risk',
+  'mao_inhibitor',
+  'contains_carbidopa_levodopa',
+  'thyroid_hormone_therapy',
 ]);
 
 const VERIFICATION_STATUSES = new Set([

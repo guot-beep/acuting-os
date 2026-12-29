@@ -641,7 +641,7 @@
         "發熱合併意識改變、譫妄或抽搐 → 立即送急診",
         "發熱合併皮膚瘀點、瘀斑或紫斑 → 排除腦膜炎雙球菌敗血症（急症）",
         "免疫低下、化療後、脾臟切除或長期類固醇使用者發熱 → 一律視為急症",
-        "發熱合併血壓下降、心跳過速、呼吸急促、尿量減少 → 疑敗血症，立即轉診",
+        "發熱合併血壓下降、心跳過速、呼吸急促、尿量減少 → 疑敗血症，立即撥打 911",
         "發熱持續逾三週原因不明，或反覆發熱伴體重減輕、盜汗 → 排除結核、淋巴瘤、感染性心內膜炎",
         "三個月以下嬰兒發熱 → 不做針灸處置，立即轉診"
       ],
@@ -650,7 +650,7 @@
         "Fever with altered consciousness, delirium or seizure → send to emergency immediately",
         "Fever with petechiae, purpura or ecchymoses → rule out meningococcal sepsis (emergency)",
         "Fever in anyone immunosuppressed, post-chemotherapy, asplenic or on long-term steroids → treat as an emergency without exception",
-        "Fever with falling blood pressure, tachycardia, tachypnoea or reduced urine output → suspected sepsis, refer immediately",
+        "Fever with falling blood pressure, tachycardia, tachypnoea or reduced urine output → suspected sepsis, call 911 immediately",
         "Unexplained fever lasting more than three weeks, or recurrent fever with weight loss and night sweats → rule out tuberculosis, lymphoma, infective endocarditis",
         "Fever in an infant under three months → no acupuncture treatment, refer immediately"
       ],
@@ -1655,12 +1655,12 @@
         "chest_pain_red_flag"
       ],
       "red_flags_zh": [
-        "肩痛(尤其左肩或雙肩)合併胸痛、胸悶、冒冷汗、呼吸困難或暈厥 → 排除急性冠心症候群，立即就醫",
+        "肩痛(尤其左肩或雙肩)合併胸痛、胸悶、冒冷汗、呼吸困難或暈厥 → 排除急性冠心症候群，立即撥打 911",
         "肩痛伴大重大外傷、明顯畸形或無法活動 → 排除骨折或脫臼",
         "肩痛合併神經血管功能受損徵象(手部麻木發白、脈搏消失) → 需緊急評估"
       ],
       "red_flags_en": [
-        "Shoulder pain (especially left or bilateral) with chest pain, tightness, cold sweat, dyspnea or syncope → rule out acute coronary syndrome, seek care immediately",
+        "Shoulder pain (especially left or bilateral) with chest pain, tightness, cold sweat, dyspnea or syncope → rule out acute coronary syndrome, call 911 immediately",
         "Shoulder pain with major trauma, visible deformity or inability to move the joint → rule out fracture or dislocation",
         "Shoulder pain with signs of neurovascular compromise (pale numb hand, absent pulse) → needs urgent assessment"
       ],
@@ -2405,14 +2405,14 @@
         "chest_pain_red_flag"
       ],
       "red_flags_zh": [
-        "心悸合併暈厥或近乎暈厥 → 需緊急心臟科評估",
-        "心悸合併胸痛、嚴重呼吸困難 → 排除急性心臟事件，立即就醫",
+        "心悸合併暈厥或近乎暈厥 → 立即撥打 911",
+        "心悸合併胸痛、嚴重呼吸困難 → 排除急性心臟事件，立即撥打 911",
         "心悸合併持續性血流動力學不穩(冒冷汗、意識模糊、血壓下降) → 立即送急診",
         "心悸合併已知心臟病史或明顯心律不規則且持續不緩解 → 需心臟科評估"
       ],
       "red_flags_en": [
-        "Palpitations with syncope or near-syncope → needs urgent cardiology evaluation",
-        "Palpitations with chest pain or severe dyspnea → rule out acute cardiac event, seek care immediately",
+        "Palpitations with syncope or near-syncope → call 911 immediately",
+        "Palpitations with chest pain or severe dyspnea → rule out acute cardiac event, call 911 immediately",
         "Palpitations with sustained hemodynamic instability (cold sweat, confusion, falling blood pressure) → send to emergency immediately",
         "Palpitations with a known cardiac history, or a markedly irregular rhythm that does not settle → needs cardiology evaluation"
       ],
@@ -4149,12 +4149,12 @@
       ],
       "red_flags_zh": [
         "突發或嚴重呼吸困難、發紺、無法平躺或講不出完整句子 → 屬急診等級",
-        "呼吸困難合併胸痛、意識改變 → 立即就醫評估",
+        "呼吸困難合併胸痛、意識改變 → 立即撥打 911",
         "夜間陣發性呼吸困難、端坐呼吸、下肢腫 → 排除心衰竭"
       ],
       "red_flags_en": [
         "Sudden or severe breathing difficulty, cyanosis, inability to lie flat, or inability to speak in full sentences → emergency-level",
-        "Breathing difficulty with chest pain or altered mental status → immediate medical evaluation",
+        "Breathing difficulty with chest pain or altered mental status → call 911 immediately",
         "Paroxysmal nocturnal dyspnea, orthopnea, and leg swelling → rule out heart failure"
       ],
       "supporting_measurements": [],
@@ -6895,12 +6895,12 @@
       ],
       "safety_flags": [],
       "red_flags_zh": [
-        "劇烈突發下腹痛合併懷孕可能 → 排除子宮外孕，需緊急就醫",
+        "劇烈突發下腹痛合併懷孕可能 → 疑子宮外孕破裂，立即撥打 911",
         "痛經合併暈厥、發熱或大量出血 → 需醫療評估",
         "痛經近年新發或進行性加重，尤其伴隨性交痛或不孕 → 需排除子宮內膜異位症等續發性病因"
       ],
       "red_flags_en": [
-        "Sudden severe lower abdominal pain with possible pregnancy → rule out ectopic pregnancy, urgent care needed",
+        "Sudden severe lower abdominal pain with possible pregnancy → possible ruptured ectopic pregnancy, call 911 immediately",
         "Dysmenorrhea with syncope, fever, or heavy bleeding → medical evaluation",
         "New or progressively worsening dysmenorrhea, especially with pain on intercourse or infertility → rule out secondary causes such as endometriosis"
       ],
@@ -7072,12 +7072,12 @@
         "active_bleeding_medical_review"
       ],
       "red_flags_zh": [
-        "大量出血合併頭暈、暈厥或呼吸困難 → 需緊急醫療評估",
+        "大量出血合併頭暈、暈厥或呼吸困難 → 立即撥打 911",
         "浸透衛生用品每小時超過一片，持續數小時 → 需緊急處置",
         "月經過多合併懷孕可能 → 需排除流產或其他妊娠相關病因"
       ],
       "red_flags_en": [
-        "Heavy bleeding with dizziness, syncope, or breathing difficulty → urgent medical evaluation",
+        "Heavy bleeding with dizziness, syncope, or breathing difficulty → call 911 immediately",
         "Soaking more than one pad an hour for several hours running → urgent treatment needed",
         "Heavy bleeding with possible pregnancy → rule out miscarriage or other pregnancy-related causes"
       ],
@@ -9816,7 +9816,7 @@
           "points_to": [
             "pattern.true_cold_false_heat"
           ],
-          "distinguishing": "寒戰劇烈兼四肢厥冷、脈微，屬危重虛陽外越徵象，需立即就醫"
+          "distinguishing": "劇烈寒戰若伴四肢冰冷、脈搏微弱、意識改變或其他休克徵象，立即撥打 911。"
         }
       ],
       "differentiation_en": [
@@ -9832,7 +9832,7 @@
           "points_to": [
             "pattern.true_cold_false_heat"
           ],
-          "distinguishing": "Severe rigors with cold limbs and a faint pulse — a critical sign of Yang collapse; requires immediate medical care"
+          "distinguishing": "For severe chills with cold limbs, weak pulse, altered consciousness, or other signs of shock, call 911 immediately."
         }
       ],
       "safety_review_status": "specific_red_flags_present",
@@ -9845,12 +9845,12 @@
         "urgent_red_flag_review"
       ],
       "red_flags_zh": [
-        "惡寒寒戰合併高燒、意識混亂、頸部僵硬 → 需緊急就醫排除腦膜炎等中樞神經感染",
+        "惡寒寒戰合併高燒、意識混亂、頸部僵硬 → 疑似腦膜炎等中樞神經感染或敗血症；有意識改變立即撥打 911，發燒伴頸部僵硬須立即急診",
         "惡寒寒戰合併呼吸困難、腹痛或小便灼熱頻急 → 需緊急評估肺炎、腹內感染或泌尿道感染引發之敗血症",
         "惡寒寒戰劇烈、反覆發作，兼四肢冰冷、意識改變 → 需評估菌血症/敗血症，可能危及生命"
       ],
       "red_flags_en": [
-        "Chills with rigors plus high fever, confusion, or neck stiffness → urgent care to rule out meningitis or other CNS infection",
+        "Chills or rigors with high fever, confusion, or neck stiffness → possible meningitis or other central nervous system infection, or sepsis; for altered consciousness call 911 immediately, and fever with neck stiffness needs immediate emergency department care",
         "Chills with rigors plus dyspnea, abdominal pain, or urinary burning/frequency → urgent evaluation for pneumonia, intra-abdominal infection, or urinary sepsis",
         "Severe, recurrent rigors with cold extremities and altered mental status → evaluate for bacteremia/sepsis, potentially life-threatening"
       ],
@@ -12346,11 +12346,11 @@
       ],
       "safety_flags": [],
       "red_flags_zh": [
-        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 需緊急評估心肺急症，不可歸為單純情緒性嘆氣",
+        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 疑心肺急症，立即撥打 911，不可歸為單純情緒性嘆氣",
         "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
       ],
       "red_flags_en": [
-        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → urgent evaluation for cardiopulmonary emergency; must not be dismissed as purely emotional sighing",
+        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → possible cardiopulmonary emergency, call 911 immediately; must not be dismissed as purely emotional sighing",
         "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
       ],
       "supporting_measurements": [],
@@ -12640,12 +12640,12 @@
         "chest_pain_red_flag"
       ],
       "red_flags_zh": [
-        "新發胸悶合併冒冷汗、噁心、暈厥、氣促或輻射至手臂/下顎的不適 → 需視為潛在心臟急症，立即就醫",
+        "新發胸悶合併冒冷汗、噁心、暈厥、氣促或輻射至手臂/下顎的不適 → 需視為潛在心臟急症，立即撥打 911",
         "活動時誘發、休息可緩解的胸悶反覆發作 → 需醫療評估排除心絞痛",
         "胸悶持續超過幾分鐘不緩解，尤其已知心臟病史者 → 需緊急就醫"
       ],
       "red_flags_en": [
-        "New-onset chest tightness with cold sweating, nausea, syncope, breathlessness, or discomfort radiating to the arm/jaw → treat as a potential cardiac emergency, seek care immediately",
+        "New-onset chest tightness with cold sweating, nausea, syncope, breathlessness, or discomfort radiating to the arm/jaw → treat as a potential cardiac emergency, call 911 immediately",
         "Recurrent chest tightness provoked by exertion and relieved by rest → medical evaluation to rule out angina",
         "Chest tightness persisting more than a few minutes without relief, especially with known heart disease → urgent medical care"
       ],
@@ -12793,17 +12793,17 @@
       ],
       "red_flags_zh": [
         "新發、不明原因的胸痛或胸口壓迫感 → 立即就醫，需優先排除心肌梗塞",
-        "已知心絞痛病患，胸痛在休息 5 分鐘後仍未緩解，或使用硝酸甘油後未緩解 → 立即就醫",
-        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 需緊急評估主動脈剝離",
-        "胸痛合併呼吸急促、單側下肢腫脹或近期長途久坐/久站史 → 需緊急評估肺栓塞",
-        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即就醫，不可延遲"
+        "已知心絞痛病患，胸痛在休息 5 分鐘後仍未緩解，或使用硝酸甘油後未緩解 → 立即撥打 911",
+        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 疑主動脈剝離，立即撥打 911",
+        "胸痛合併呼吸急促、單側下肢腫脹或近期長途久坐/久站史 → 疑肺栓塞，立即撥打 911",
+        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即撥打 911，不可延遲"
       ],
       "red_flags_en": [
         "New, unexplained chest pain or chest pressure → seek care immediately; myocardial infarction must be ruled out first",
-        "In a known angina patient, chest pain not relieved after 5 minutes of rest or after nitroglycerin → seek care immediately",
-        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → urgent evaluation for aortic dissection",
-        "Chest pain with acute shortness of breath, unilateral leg swelling, or recent prolonged sitting/standing → urgent evaluation for pulmonary embolism",
-        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → seek care immediately, do not delay"
+        "In a known angina patient, chest pain not relieved after 5 minutes of rest or after nitroglycerin → call 911 immediately",
+        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → possible aortic dissection, call 911 immediately",
+        "Chest pain with acute shortness of breath, unilateral leg swelling, or recent prolonged sitting/standing → possible pulmonary embolism, call 911 immediately",
+        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → call 911 immediately, do not delay"
       ],
       "supporting_measurements": [
         "metric.pain_score"
@@ -12951,15 +12951,15 @@
         "cardiac_review"
       ],
       "red_flags_zh": [
-        "暈厥發生於運動中或運動後 → 需緊急心臟評估排除致命性心律不整或結構性心臟病",
-        "暈厥合併胸痛、心悸、氣促 → 需緊急評估心因性暈厥",
+        "暈厥發生於運動中或運動後 → 立即撥打 911，以排除致命性心律不整或結構性心臟病",
+        "暈厥合併胸痛、心悸、氣促 → 疑心因性暈厥，立即撥打 911",
         "暈厥毫無預兆突然倒下（尤其合併外傷）或反覆發作 → 需醫療評估",
         "暈厥合併家族年輕猝死病史 → 需心臟科評估",
         "暈厥合併抽搐、舌咬傷、大小便失禁或發作後意識混亂延長 → 需神經科評估排除癲癇"
       ],
       "red_flags_en": [
-        "Syncope occurring during or immediately after exercise → urgent cardiac evaluation to rule out life-threatening arrhythmia or structural heart disease",
-        "Syncope with chest pain, palpitations, breathlessness → urgent evaluation for cardiac syncope",
+        "Syncope occurring during or immediately after exercise → call 911 immediately to rule out life-threatening arrhythmia or structural heart disease",
+        "Syncope with chest pain, palpitations, breathlessness → possible cardiac syncope, call 911 immediately",
         "Syncope with no warning at all (especially with injury from the fall) or recurrent episodes → medical evaluation needed",
         "Syncope with a family history of sudden death at a young age → cardiology evaluation",
         "Syncope with convulsions, tongue biting, incontinence, or prolonged post-episode confusion → neurology evaluation to rule out seizure"
@@ -13107,15 +13107,15 @@
       ],
       "red_flags_zh": [
         "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
-        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，需立即就醫",
+        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，立即撥打 911",
         "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
-        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 需緊急評估肺栓塞"
+        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 疑肺栓塞，立即撥打 911"
       ],
       "red_flags_en": [
         "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
-        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency requiring immediate care",
+        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency, call 911 immediately",
         "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
-        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → urgent evaluation for pulmonary embolism"
+        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → possible pulmonary embolism, call 911 immediately"
       ],
       "supporting_measurements": [],
       "sources": [
@@ -13809,7 +13809,7 @@
         "respiratory_red_flags"
       ],
       "red_flags_zh": [
-        "合併呼吸困難 → 立即就醫",
+        "合併呼吸困難 → 立即撥打 911",
         "流口水、無法吞嚥口水、聲音悶濁（含物聲）→ 提示扁桃體周膿瘍",
         "張口困難、單側劇痛、懸雍垂偏移 → 提示扁桃體周膿瘍",
         "喘鳴聲、身體前傾（三腳架姿勢）、嚴重吞嚥困難但扁桃體未見明顯腫大 → 需視為會厭炎立即處理",
@@ -13817,7 +13817,7 @@
         "咽痛超過數日未緩解或反覆發作，合併頸部淋巴結腫大或皮疹"
       ],
       "red_flags_en": [
-        "Trouble breathing accompanying the sore throat → seek care immediately",
+        "Trouble breathing accompanying the sore throat → call 911 immediately",
         "Drooling, inability to swallow secretions, or a muffled \"hot potato\" voice → suggests peritonsillar abscess",
         "Trismus (difficulty opening the jaw), severe unilateral throat pain, or uvula deviation → suggests peritonsillar abscess",
         "Stridor, tripod positioning, severe dysphagia without obvious tonsillar swelling → treat as epiglottitis until proven otherwise",
@@ -13979,13 +13979,13 @@
       ],
       "safety_flags": [],
       "red_flags_zh": [
-        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴 → 需視為過敏性休克前兆，立即就醫",
+        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴 → 需視為過敏性休克前兆，立即撥打 911",
         "合併新發發熱、明顯腫脹或皮疹",
         "曾有嚴重（過敏性休克）過敏反應病史者，本次咽癢須提高警覺",
         "持續超過一週未緩解或逐漸加重，儘管已嘗試居家緩解措施"
       ],
       "red_flags_en": [
-        "Itching progresses to throat tightness, difficulty swallowing, or wheezing → treat as possible anaphylaxis and seek emergency care",
+        "Itching progresses to throat tightness, difficulty swallowing, or wheezing → treat as possible anaphylaxis and call 911 immediately",
         "New fever, significant swelling, or a rash accompanies the itch",
         "History of a serious (anaphylactic) allergic reaction — treat a new throat itch with heightened caution",
         "Persists beyond one week or worsens despite self-care"
@@ -14874,7 +14874,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "明顯呼吸困難、嘴唇發紺、意識改變、無法言語或飲水 → 立即就醫；靜息時喘鳴、合併流口水、快速惡化提示急症"
+          "why": "明顯呼吸困難、嘴唇發紺、意識改變或因呼吸困難而無法說完整句子時，立即撥打 911。靜息時喘鳴、合併流口水、快速惡化提示急症"
         },
         {
           "dimension": "病程",
@@ -14888,7 +14888,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Significant breathlessness, blue lips/skin, confusion, or inability to speak or drink normally → seek emergency care; stridor at rest with drooling and rapid worsening suggests an emergency"
+          "why": "For marked difficulty breathing, blue lips, altered consciousness, or being too breathless to finish a sentence, call 911 immediately. Stridor at rest with drooling and rapid worsening suggests an emergency"
         },
         {
           "dimension": "Course",
@@ -14938,7 +14938,7 @@
       "red_flags_zh": [
         "首次發作或無法解釋的喘鳴／哮鳴（尤其兒童）需儘速評估",
         "合併明顯呼吸困難、嘴唇或皮膚發紺、意識混亂",
-        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 視為急症",
+        "靜息時仍有喘鳴、迅速惡化，或合併流口水、無法正常言語進食 → 立即撥打 911",
         "使用胸／頸部輔助肌呼吸（凹陷）",
         "因蟲咬或藥物誘發的喘鳴 → 需排除過敏性休克",
         "反覆發作而無明確誘因"
@@ -14946,7 +14946,7 @@
       "red_flags_en": [
         "First-ever episode or unexplained wheeze/stridor (especially in a child) needs prompt evaluation",
         "Accompanying significant breathlessness, blue lips/skin, or confusion",
-        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → treat as an emergency",
+        "Stridor at rest, rapidly worsening, or with drooling and inability to speak/drink normally → call 911 immediately",
         "Use of chest/neck accessory muscles to breathe (retractions)",
         "Wheeze triggered by an insect sting or medication → rule out anaphylaxis",
         "Recurrent wheeze without a clear explanation"
@@ -15194,7 +15194,7 @@
       "inquiry_zh": [
         {
           "dimension": "伴隨症",
-          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；合併呼吸困難需立即就醫"
+          "why": "合併胸痛胸悶提示心肌梗塞可能；合併頭暈或意識喪失；合併噁心嘔吐與皮膚濕冷蒼白；冷汗合併突發或明顯呼吸困難時立即撥打 911。"
         },
         {
           "dimension": "病程",
@@ -15208,7 +15208,7 @@
       "inquiry_en": [
         {
           "dimension": "Accompanying signs",
-          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; with difficulty breathing → seek care immediately"
+          "why": "With chest pain/pressure or palpitations suggests possible heart attack; with dizziness or loss of consciousness; with nausea/vomiting and cold clammy pale skin; for cold sweats with sudden or marked difficulty breathing, call 911 immediately."
         },
         {
           "dimension": "Course",
@@ -15260,7 +15260,7 @@
         "urgent_red_flag_review"
       ],
       "red_flags_zh": [
-        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即就醫",
+        "冷汗合併胸痛或胸悶、心悸 → 視為可能心肌梗塞，立即撥打 911",
         "冷汗合併頭暈或意識喪失（暈厥）",
         "冷汗合併噁心嘔吐，且皮膚濕冷蒼白",
         "冷汗合併呼吸困難",
@@ -15268,7 +15268,7 @@
         "冷汗合併四肢冰冷斑駁、呼吸急促、寒顫或意識混亂 → 需排除敗血症"
       ],
       "red_flags_en": [
-        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call emergency services",
+        "Cold sweat with chest pain/pressure or palpitations → treat as possible heart attack, call 911 immediately",
         "Cold sweat with dizziness or loss of consciousness (fainting)",
         "Cold sweat with nausea/vomiting plus cold, clammy, or pale skin",
         "Cold sweat with difficulty breathing",
@@ -15921,18 +15921,18 @@
         "urgent_red_flag_review"
       ],
       "red_flags_zh": [
-        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即就醫（排除中風）",
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即撥打 911（排除中風）",
         "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
         "意識改變合併抽搐、胸痛或呼吸困難",
-        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 需緊急呼吸道處置",
+        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 立即撥打 911，需緊急呼吸道處置",
         "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
         "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
       ],
       "red_flags_en": [
-        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → seek care immediately (rule out stroke)",
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → call 911 immediately (rule out stroke)",
         "Altered mental status with high fever and stiff neck (rule out meningitis)",
         "Altered mental status with seizures, chest pain, or trouble breathing",
-        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → emergency airway management needed",
+        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → call 911 immediately; emergency airway management needed",
         "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
         "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
       ],
@@ -18597,7 +18597,7 @@
         },
         {
           "dimension": "Accompanying signs",
-          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; swelling of the lips/tongue, throat tightness or breathing difficulty signal angioedema or impending anaphylaxis and require immediate referral"
+          "why": "Abdominal pain and diarrhea suggest intestinal damp-heat or food allergy; for sudden tongue or throat swelling, throat tightness, or difficulty breathing, call 911 immediately; for a suspected severe allergic reaction, use epinephrine according to the emergency plan."
         },
         {
           "dimension": "Aggravating and relieving factors",
@@ -18623,7 +18623,7 @@
         },
         {
           "dimension": "伴隨症",
-          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;唇舌腫脹、喉嚨緊縮、呼吸困難為血管性水腫或過敏性休克前兆,需立即轉診"
+          "why": "腹痛腹瀉提示腸胃濕熱或食物過敏;突發舌頭或咽喉腫脹、喉嚨緊縮或呼吸困難時，立即撥打 911；疑似嚴重過敏反應者依急救計畫使用腎上腺素。"
         },
         {
           "dimension": "緩解與加重因素",
@@ -18642,15 +18642,15 @@
       "pinyin_toned": "xún má zhěn",
       "primary_mode": "patient_reported",
       "red_flags_en": [
-        "Swelling of lips, tongue or throat with voice change, difficulty swallowing or breathing → angioedema involving the upper airway; treat as an emergency and refer immediately",
-        "Accompanied by dizziness, altered consciousness, falling blood pressure, wheeze or generalized flushing → possible anaphylaxis; requires immediate epinephrine and emergency care",
+        "Swelling of lips, tongue or throat with voice change, difficulty swallowing or breathing → angioedema involving the upper airway; call 911 immediately",
+        "Accompanied by dizziness, altered consciousness, falling blood pressure, wheeze or generalized flushing → possible anaphylaxis; call 911 immediately and use epinephrine according to the patient's existing emergency plan and the rescuer's legal qualifications",
         "A single wheal persisting beyond 24 hours, painful or burning rather than simply itchy, and leaving bruising or pigmentation as it fades → suspect urticarial vasculitis; needs skin biopsy and referral",
         "Chronic urticaria (6 weeks or longer) with fever, joint pain, unexplained weight loss or other systemic symptoms → rule out autoimmune disease (e.g. lupus) or an underlying infection",
         "Known history of reaction to insect stings, drugs (e.g. antibiotics, NSAIDs) or foods, with rapid-onset reaction after re-exposure → high anaphylaxis risk; an epinephrine auto-injector should be available"
       ],
       "red_flags_zh": [
-        "合併嘴唇、舌頭、咽喉腫脹,聲音改變、吞嚥或呼吸困難 → 血管性水腫侵犯上呼吸道,應視為急症立即轉診",
-        "合併頭暈、意識改變、血壓下降、喘鳴或全身皮膚潮紅 → 疑似過敏性休克,需立即腎上腺素注射與急救處置",
+        "合併嘴唇、舌頭、咽喉腫脹,聲音改變、吞嚥或呼吸困難 → 血管性水腫侵犯上呼吸道,立即撥打 911",
+        "合併頭暈、意識改變、血壓下降、喘鳴或全身皮膚潮紅 → 疑似過敏性休克,立即撥打 911，並依患者既有急救計畫及施救者合法資格使用腎上腺素",
         "單一風團持續超過24小時不退、伴疼痛灼熱而非單純癢感,消退後留下瘀斑或色素沉著 → 疑似蕁麻疹性血管炎,需皮膚切片與轉診",
         "慢性蕁麻疹(病程6週以上)合併發燒、關節痛、不明原因體重減輕等全身症狀 → 需排除自體免疫疾病(如紅斑性狼瘡)或潛在感染",
         "已知對蜂螫、藥物(如抗生素、非類固醇消炎藥)或食物過敏,再次暴露後快速發作 → 過敏性休克高風險,須備妥腎上腺素自動注射器"
@@ -18887,7 +18887,7 @@
         "夜間盜汗合併不明原因體重下降、持續發燒、淋巴結腫大 → 排除肺結核、淋巴瘤等慢性感染或惡性腫瘤",
         "大量出汗合併心悸、手抖、心跳過速、體重減輕、怕熱 → 排除甲狀腺機能亢進",
         "大量出汗合併飢餓感、心悸、手抖、意識混亂或頭暈，尤其糖尿病患者使用降血糖藥物時 → 立即測血糖，排除低血糖症",
-        "大量出汗合併發燒、心跳過速、意識改變、血壓下降或皮膚濕冷蒼白 → 排除敗血症或休克，需立即送醫",
+        "大量出汗合併發燒、心跳過速、意識改變、血壓下降或皮膚濕冷蒼白 → 排除敗血症或休克，立即撥打 911",
         "突發單側身體多汗或無汗(不對稱) → 提示自主神經病變、Horner氏症候群或中樞神經病灶，需神經科評估",
         "近期新增藥物(如抗憂鬱藥、退燒藥、荷爾蒙製劑或部分降血糖藥)後出現明顯多汗 → 考慮藥物性多汗，評估是否需調整用藥"
       ],
@@ -18896,7 +18896,7 @@
         "Night sweats with unexplained weight loss, persistent fever, or swollen lymph nodes → rule out tuberculosis, lymphoma or other chronic infection or malignancy",
         "Profuse sweating with palpitations, hand tremor, tachycardia, weight loss, heat intolerance → rule out hyperthyroidism",
         "Profuse sweating with hunger, palpitations, tremor, confusion or dizziness, especially in a diabetic patient on glucose-lowering medication → check blood glucose immediately, rule out hypoglycemia",
-        "Profuse sweating with fever, tachycardia, altered consciousness, low blood pressure or cold clammy pale skin → rule out sepsis or shock, seek emergency care",
+        "Profuse sweating with fever, tachycardia, altered consciousness, low blood pressure or cold clammy pale skin → rule out sepsis or shock, call 911 immediately",
         "Sudden-onset asymmetric sweating or absent sweating on one side of the body → suggests autonomic neuropathy, Horner syndrome or a central nervous system lesion, needs neurological evaluation",
         "Marked new-onset excessive sweating after starting a new medication (e.g. antidepressants, antipyretics, hormonal agents, some glucose-lowering drugs) → consider drug-induced sweating, assess whether the medication needs adjusting"
       ],
@@ -20022,14 +20022,14 @@
         }
       ],
       "red_flags_zh": [
-        "突然出現步態不穩、平衡或協調喪失，尤其合併臉部下垂、單側手臂無力、言語不清或視覺改變 → 依 BE-FAST 原則視為中風，立即送急診",
-        "步態不穩合併眩暈、噁心嘔吐、複視或嚴重頭痛，且為突然發作 → 小腦掌管平衡與協調，此組合提示小腦或後循環中風，需緊急神經學評估",
+        "突然出現步態不穩、平衡或協調喪失，尤其合併臉部下垂、單側手臂無力、言語不清或視覺改變 → 依 BE-FAST 原則視為中風，立即撥打 911",
+        "步態不穩合併眩暈、噁心嘔吐、複視或嚴重頭痛，且為突然發作 → 小腦掌管平衡與協調，此組合提示小腦或後循環中風，立即撥打 911",
         "老年人新發或惡化的步態不穩，或有跌倒史／跌倒風險徵象 → 建議依跌倒風險準則(如 NICE NG249)進行多面向跌倒風險評估",
         "步態不穩合併尿失禁與認知功能減退(步態異常常是三主徵中最早、最主要的表現) → 提示常壓性腦積水，屬潛在可逆病因，惟即使符合完整三主徵，分流手術後也並非人人能完全恢復，建議神經影像評估"
       ],
       "red_flags_en": [
-        "Sudden onset of unsteady gait with loss of balance or coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision change → treat as stroke per the BE-FAST protocol, seek emergency care immediately",
-        "Unsteady gait with vertigo, nausea/vomiting, double vision, or severe headache, especially with sudden onset → the cerebellum governs balance and coordination, so this combination suggests cerebellar or posterior-circulation stroke and needs urgent neurological evaluation",
+        "Sudden onset of unsteady gait with loss of balance or coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision change → treat as stroke per the BE-FAST protocol, call 911 immediately",
+        "Unsteady gait with vertigo, nausea/vomiting, double vision, or severe headache, especially with sudden onset → the cerebellum governs balance and coordination, so this combination suggests cerebellar or posterior-circulation stroke; call 911 immediately",
         "New or worsening unsteady gait in an older adult, or a history of falls / fall-risk signs → recommend a multifactorial falls-risk assessment per falls guidance such as NICE NG249",
         "Unsteady gait with urinary incontinence and cognitive decline (gait disturbance is usually the earliest and most dominant of the three) → suggests normal pressure hydrocephalus, a potentially reversible cause — even among patients with the full triad, shunting does not fully resolve symptoms in everyone — recommend neuroimaging evaluation"
       ],
@@ -20128,7 +20128,7 @@
         },
         {
           "dimension": "病程",
-          "why": "首次發作與慢性潰瘍或肝硬化靜脈曲張反覆出血的評估與轉診急迫性完全不同——這一問決定要不要立即送急診"
+          "why": "首次或反覆吐血均須立即接受醫療評估；若有肝硬化、食道胃靜脈曲張病史或大量出血警訊，更須警覺重大消化道出血，必要時立即撥打 911。"
         }
       ],
       "inquiry_en": [
@@ -20150,7 +20150,7 @@
         },
         {
           "dimension": "Course",
-          "why": "A first-ever episode versus recurrent bleeding from a known chronic ulcer or cirrhotic varices differ completely in urgency and referral — this question decides whether to send the patient to the emergency department immediately"
+          "why": "Vomiting blood, whether for the first time or again, always needs immediate medical evaluation; with cirrhosis, a history of esophageal or gastric varices, or warning signs of heavy bleeding, be especially alert for major GI bleeding and call 911 immediately when needed."
         }
       ],
       "differentiation_zh": [
@@ -20230,8 +20230,8 @@
         "supporting_measurements": "刻意留空 —— 現有 metric.* 清單無出血量/血紅素相關量化項"
       },
       "red_flags_zh": [
-        "吐血合併心跳加快、血壓下降、冒冷汗、意識改變 → 低血容量性休克徵象，需立即急診處置與輸液復甦",
-        "鮮紅色血液、量大且持續不止 → 提示活動性大出血，死亡率高，需緊急內視鏡止血評估",
+        "吐血合併心跳加快、血壓下降、冒冷汗、意識改變 → 低血容量性休克徵象，立即撥打 911",
+        "鮮紅色血液、量大且持續不止 → 提示活動性大出血，死亡率高，立即撥打 911",
         "已知肝硬化病史者發生吐血 → 高度懷疑食道或胃靜脈曲張破裂出血，屬內科急症",
         "吐血合併解黑便（柏油便） → 確認上消化道出血，需評估出血總量與是否持續",
         "服用抗凝血劑、抗血小板藥物，或近期大量使用非類固醇消炎止痛藥（NSAID）者發生吐血 → 出血風險高，需立即醫療評估",
@@ -20239,8 +20239,8 @@
         "高齡、合併心血管疾病或腎功能不全者發生吐血 → 死亡風險顯著提高，應優先評估轉診"
       ],
       "red_flags_en": [
-        "Hematemesis with tachycardia, hypotension, cold sweating, or altered consciousness → signs of hypovolemic shock; requires immediate emergency management and fluid resuscitation",
-        "Bright red blood, large volume, and ongoing bleeding → suggests active major hemorrhage with high mortality; requires urgent endoscopic evaluation for hemostasis",
+        "Hematemesis with tachycardia, hypotension, cold sweating, or altered consciousness → signs of hypovolemic shock; call 911 immediately",
+        "Bright red blood, large volume, and ongoing bleeding → suggests active major hemorrhage with high mortality; call 911 immediately",
         "Hematemesis in a patient with known cirrhosis → high suspicion for ruptured esophageal or gastric varices, a medical emergency",
         "Hematemesis followed by melena (black, tarry stool) → confirms upper GI bleeding; assess total blood loss and whether bleeding is ongoing",
         "Hematemesis in someone on anticoagulants, antiplatelet agents, or recent heavy NSAID use → high bleeding risk, requires immediate medical evaluation",
@@ -21325,19 +21325,19 @@
       "primary_mode": "patient_reported",
       "red_flags_en": [
         "Hoarseness persisting or failing to improve beyond 4 weeks → laryngoscopic visualization of the vocal folds is recommended, especially in smokers and heavy drinkers (if a serious underlying cause such as malignancy is suspected, evaluate immediately regardless of duration)",
-        "Hoarseness with breathing difficulty or stridor → an airway emergency requiring immediate management",
+        "Hoarseness with breathing difficulty or stridor → an airway emergency; call 911 immediately",
         "Hoarseness with dysphagia, odynophagia, a palpable neck mass, or unexplained weight loss → rule out laryngeal or esophageal malignancy",
         "Hoarseness with hemoptysis → needs ENT evaluation",
         "New hoarseness after recent neck/chest surgery, intubation, or anesthesia → rule out recurrent laryngeal nerve injury or vocal fold paralysis",
-        "In children, acute hoarseness with stridor, inspiratory distress, or drooling → raises concern for croup or epiglottitis and needs immediate emergency care"
+        "In children, acute hoarseness with stridor, inspiratory distress, or drooling → raises concern for croup or epiglottitis; call 911 immediately"
       ],
       "red_flags_zh": [
         "聲音嘶啞持續或未改善超過4週 → 建議喉鏡直接評估聲帶,尤其吸菸、飲酒者(若懷疑惡性腫瘤等嚴重病因,不論病程長短皆應立即評估,不受此時限限制)",
-        "聲嘶合併呼吸困難、喘鳴(stridor) → 屬呼吸道急症,需立即處理",
+        "聲嘶合併呼吸困難、喘鳴(stridor) → 屬呼吸道急症,立即撥打 911",
         "聲嘶合併吞嚥困難、吞嚥疼痛、頸部可觸及腫塊或不明原因體重減輕 → 排除喉部或食道惡性腫瘤",
         "聲嘶合併咯血 → 需耳鼻喉科評估",
         "近期頸部/胸部手術、氣管插管或麻醉史後新發聲嘶 → 排除喉返神經損傷或聲帶麻痺",
-        "兒童急性聲嘶合併喘鳴、吸氣性呼吸困難、流涎 → 需警覺哮吼(croup)或會厭炎等急症,立即送醫"
+        "兒童急性聲嘶合併喘鳴、吸氣性呼吸困難、流涎 → 需警覺哮吼(croup)或會厭炎等急症,立即撥打 911"
       ],
       "safety_flags": [
         "respiratory_red_flags"

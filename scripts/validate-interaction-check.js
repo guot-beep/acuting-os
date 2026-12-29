@@ -279,8 +279,9 @@ check("診前單:輸出沒有「無交互作用」", !/無交互作用/.test(JSO
   check("病例頁 A 層:一條都沒有 → 說沒有比對,不說「已比對 0 條」", hZero.includes(IC.noHitText(0)) && !/已比對 0 條/.test(hZero) && /沒有比對/.test(IC.noHitText(0)));
   // 6. 範圍句:比了哪幾類
   check("病例頁 B 層:寫明比了哪幾類、哪一側", /比對了:中藥 × 華法林\(出血類\)、二甲雙胍[^<]*\(血糖類\)/.test(hTwo), hTwo.slice(-900));
-  const both = IC.scopeText(IC.check(K, { exposures: [ex("drug.warfarin"), ex("drug.metformin"), ex("supp.omega_3")], herbLinks: [GAN] }).scopeB);
-  check("範圍句:中藥、補充劑兩側分開寫(血糖類沒有補充劑旗標 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
+  const kNoSuppGlu = mut((k) => { k.integrativeFlagCrosswalk.risk_classes.find((r) => r.id === "glucose").supplement_flags = []; });
+  const both = IC.scopeText(IC.check(kNoSuppGlu, { exposures: [ex("drug.warfarin"), ex("drug.metformin"), ex("supp.omega_3")], herbLinks: [GAN] }).scopeB);
+  check("範圍句:中藥、補充劑兩側分開寫(把血糖類的補充劑旗標拿掉 → 補充劑那側不寫二甲雙胍)", /^中藥 × /.test(both) && /;補充劑 × 華法林\(出血類\)$/.test(both), both);
   // 7. C 層
   const kNote = mut((_, f) => { const d = f("pharmDrugs", "drug.warfarin"); d.acupuncture_note_zh = ""; d.acupuncture_note_en = ""; });
   check("病例頁 C 層:藥卡沒寫針刺注意 → 說沒有寫", /C · [\s\S]*⊘ 藥卡沒有寫針刺注意:華法林。/.test(page(kNote, [ex("drug.warfarin")], note("2026-01-09", [FXZ]))) && !/藥卡沒有寫針刺注意/.test(h1));
@@ -401,6 +402,37 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   check("地高辛:標的是「低血鉀會增加毒性」,不標成會造成低血鉀", d("drug.digoxin").integrative_clinical_flags.includes("hypokalemia_increases_toxicity") && !d("drug.digoxin").integrative_clinical_flags.includes("electrolyte_hypokalemia"));
   check("卡馬西平:標低血鈉,不標低血鉀", d("drug.carbamazepine").integrative_clinical_flags.includes("electrolyte_hyponatremia") && !d("drug.carbamazepine").integrative_clinical_flags.includes("electrolyte_hypokalemia"));
   check("眼用阿托品:心跳過快,不是過慢", d("drug.atropine").integrative_clinical_flags.includes("tachycardia") && !d("drug.atropine").integrative_clinical_flags.includes("bradycardia"));
+}
+
+// ── 血清素 / MAOI / 左旋多巴 × 補充劑(2026-12-29)──
+// 藥卡警語早就寫了血清素症候群,但沒有旗標 → 病人同時吃 5-HTP 時一聲不響。
+{
+  const SER = ["sertraline", "escitalopram", "fluoxetine", "trazodone", "phenelzine", "cyclobenzaprine", "ondansetron", "oxycodone"].map((x) => "drug." + x);
+  const hit = (k, drug, supp, cls) => { const r = IC.check(k, { exposures: [ex(drug), ex(supp)] }); return r.tierB.some((b) => b.riskClassId === cls && b.drugId === drug && b.otherId === supp && b.otherQuotes.length > 0) || r.tierA.some((a) => a.drugId === drug && a.otherId === supp); };
+  for (const s of ["supp.five_htp", "supp.same", "supp.st_johns_wort"]) { const miss = SER.filter((d) => !hit(K, d, s, "serotonin")); check(`血清素類 8 種藥 × ${s}:每一種都提醒`, miss.length === 0, miss); }
+  check("苯乙肼 × 育亨賓、瓜拿納:MAOI 類提醒", ["supp.yohimbine", "supp.guarana"].every((s) => hit(K, "drug.phenelzine", s, "mao_inhibitor")));
+  check("卡比多巴/左旋多巴 × 5-HTP、SAMe:提醒", ["supp.five_htp", "supp.same"].every((s) => hit(K, "drug.carbidopa_levodopa", s, "carbidopa_levodopa")));
+  check("負控:二甲雙胍 × 5-HTP 不掛血清素類;舍曲林 × 育亨賓不掛 MAOI 類", !hit(K, "drug.metformin", "supp.five_htp", "serotonin") && !hit(K, "drug.sertraline", "supp.yohimbine", "mao_inhibitor"));
+  const LT = "drug.levothyroxine", both = (d, s) => IC.check(K, { exposures: [ex(d), ex(s)] });
+  check("左旋甲狀腺素 × 鈣、鐵:A 層一條,寫出間隔至少 4 小時,帶標籤來源", ["supp.calcium", "supp.iron"].every((s) => { const a = both(LT, s).tierA; return a.length === 1 && /至少 4 小時/.test(a[0].effectZh) && /^dailymed:/.test(a[0].sources[0] || ""); }));
+  check("左旋甲狀腺素 × 綜合維他命、碘、南非醉茄:甲狀腺用藥類提醒", ["supp.multivitamin", "supp.iodine", "supp.ashwagandha"].every((s) => hit(K, LT, s, "thyroid_therapy")));
+  check("負控:備註只寫「資料不足」的 NAD+、NR、NMN、穀胱甘肽不掛甲狀腺用藥類", ["supp.nad_plus", "supp.nr", "supp.nmn", "supp.glutathione"].every((s) => !hit(K, LT, s, "thyroid_therapy")));
+  check("鎮靜類:唑吡坦、勞拉西泮 × 褪黑激素、南非醉茄提醒", ["drug.zolpidem", "drug.lorazepam"].every((d) => ["supp.melatonin", "supp.ashwagandha"].every((s) => hit(K, d, s, "sedation"))));
+  check("血糖類:二甲雙胍、甘精胰島素 × 人參、南非醉茄、輔酶 Q10、DHEA 提醒", ["drug.metformin", "drug.insulin_glargine"].every((d) => ["supp.asian_ginseng", "supp.ashwagandha", "supp.coq10", "supp.dhea"].every((s) => hit(K, d, s, "glucose"))));
+  // 中藥 × MAOI:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」(2026-12-29 Ting「補麻黃」)
+  const herbHit = (drug, r) => r.tierB.filter((b) => b.riskClassId === "mao_inhibitor" && b.drugId === drug).map((b) => b.otherId);
+  check("苯乙肼 × 麻黃、人參:MAOI 類提醒", ["herb.ma_huang", "herb.ren_shen"].every((h) => herbHit("drug.phenelzine", IC.check(K, { exposures: [ex("drug.phenelzine"), ex(h)] })).includes(h)));
+  const mhFormula = recs("formulas").find((f) => f.id === "formula.ma_huang_tang");
+  check("苯乙肼 × 麻黃湯:從方劑組成帶出麻黃", !!mhFormula && herbHit("drug.phenelzine", IC.check(K, { exposures: [ex("drug.phenelzine")], formulaLinks: [mhFormula.id] })).includes("herb.ma_huang"));
+  check("負控:舍曲林 × 麻黃不掛 MAOI 類", !herbHit("drug.sertraline", IC.check(K, { exposures: [ex("drug.sertraline"), ex("herb.ma_huang")] })).length);
+  // 中藥卡的注意或禁忌寫到 MAOI,就一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
+  const maoHerbs = recs("herbs").filter((h) => /MAOI|MAO inhibitor|單胺氧化酶抑制劑/i.test(JSON.stringify([h.cautions_zh, h.cautions_en, h.contraindications_zh, h.contraindications_en])));
+  const maoNoFlag = maoHerbs.filter((h) => !(h.safety_flags || []).includes("maoi_review")).map((h) => h.id);
+  check("中藥卡寫了 MAOI 就一定有旗標", maoHerbs.length >= 2 && maoNoFlag.length === 0, maoNoFlag);
+  // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
+  const says = recs("pharmDrugs").filter((d) => /serotonin syndrome/i.test(JSON.stringify([d.warnings_en, d.serious_adverse_effects_en, d.drug_interactions_en, d.contraindications_en, d.boxed_warning_en])));
+  const noFlag = says.filter((d) => !(d.integrative_clinical_flags || []).includes("serotonin_syndrome_risk")).map((d) => d.id);
+  check("藥卡寫了血清素症候群就一定有旗標", says.length >= 8 && noFlag.length === 0, noFlag);
 }
 
 // 組合用符號 U+20E0 會疊在下一個字上,把「沒有比對」的「沒」遮住,讀起來意思相反(2026-12-25 手機截圖抓到)。一律用 U+2298。

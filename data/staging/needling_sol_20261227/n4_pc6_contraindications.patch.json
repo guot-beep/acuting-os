@@ -1,0 +1,37 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "needling_sol_20261227",
+  "batch": "n4_pc6_contraindications",
+  "branch": "claude/pc6-contraindication-20261229",
+  "base_main_sha": "89a67a9d",
+  "scope": "內關禁忌欄第一句「出現電擊樣針感屬正常反應」換成 SOL N4-Q5 的神經警訊;同句後半「不可反覆強刺激」與其他三條照留。",
+  "items": [
+    {
+      "item_id": "sol_needling_20261227.n4.PC6.contraindications",
+      "op": "correct",
+      "record_id": "PC6",
+      "field": "contraindications",
+      "expect": [
+        "正中神經直接走行於本穴深部：出現電擊樣針感屬正常反應，但不可反覆強刺激或反覆提插，以免神經損傷。",
+        "孕婦可用本穴止嘔，但須輕刺激；不宜與其他強刺激穴同時重手法操作。",
+        "前臂此處組織淺薄，艾灸量宜輕，避免燙傷。",
+        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。"
+      ],
+      "expect_basis": "main@89a67a9d",
+      "value": [
+        "正中神經直接走行於本穴深部：強烈電擊樣疼痛、灼痛或向手部放射的異常疼痛可能提示正中神經受到刺激或損傷，應立即停止操作並退針或拔針；若麻木或無力持續，須接受醫療評估。不可反覆強刺激或反覆提插，以免神經損傷。",
+        "孕婦可用本穴止嘔，但須輕刺激；不宜與其他強刺激穴同時重手法操作。",
+        "前臂此處組織淺薄，艾灸量宜輕，避免燙傷。",
+        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。"
+      ],
+      "reason": "SOL 2026-12-27 裁定 N4-Q5:強烈電擊痛是警訊,不是正常反應;n4_12_points 漏了這一欄",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.238"
+        }
+      ]
+    }
+  ]
+}

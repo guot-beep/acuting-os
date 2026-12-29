@@ -24,9 +24,16 @@
     "sedation_dizziness": { "name_zh": "鎮靜 / 頭暈", "name_en": "Sedation / dizziness" },
     "immunosuppression": { "name_zh": "免疫抑制", "name_en": "Immunosuppression" },
     "infection_risk": { "name_zh": "感染風險", "name_en": "Infection risk" },
-    "bone_health": { "name_zh": "骨骼健康", "name_en": "Bone health" }
+    "bone_health": { "name_zh": "骨骼健康", "name_en": "Bone health" },
+    "serotonin_syndrome_risk": { "name_zh": "血清素症候群風險", "name_en": "Serotonin syndrome risk" },
+    "mao_inhibitor": { "name_zh": "單胺氧化酶抑制劑(MAOI)", "name_en": "MAO inhibitor" },
+    "contains_carbidopa_levodopa": { "name_zh": "含 carbidopa / 左旋多巴", "name_en": "Contains carbidopa / levodopa" },
+    "thyroid_hormone_therapy": { "name_zh": "甲狀腺素藥物", "name_en": "Thyroid hormone therapy" }
   },
   "supplement_flag_labels": {
+    "thyroid_medication_review": { "name_zh": "甲狀腺用藥:須評估", "name_en": "Thyroid medication: review needed" },
+    "blood_sugar_medication_review": { "name_zh": "血糖用藥:須評估", "name_en": "Blood sugar medication: review needed" },
+    "serotonergic_combination_review": { "name_zh": "血清素類併用:須評估", "name_en": "Serotonergic combination: review needed" },
     "anticoagulant": { "name_zh": "抗凝相關", "name_en": "Anticoagulant-related" },
     "thyroid": { "name_zh": "甲狀腺相關", "name_en": "Thyroid-related" },
     "immunosuppressant": { "name_zh": "免疫抑制劑相關", "name_en": "Immunosuppressant-related" },
@@ -126,6 +133,38 @@
   },
   "risk_classes": [
     {
+      "id": "thyroid_therapy",
+      "name_zh": "甲狀腺用藥類",
+      "name_en": "Thyroid medication",
+      "drug_flags": ["thyroid_hormone_therapy"],
+      "herb_flags": [],
+      "supplement_flags": ["thyroid_medication_review"]
+    },
+    {
+      "id": "serotonin",
+      "name_zh": "血清素類",
+      "name_en": "Serotonin",
+      "drug_flags": ["serotonin_syndrome_risk"],
+      "herb_flags": [],
+      "supplement_flags": ["serotonin_syndrome_emergency_review", "serotonergic_combination_review"]
+    },
+    {
+      "id": "mao_inhibitor",
+      "name_zh": "MAOI 類",
+      "name_en": "MAO inhibitors",
+      "drug_flags": ["mao_inhibitor"],
+      "herb_flags": ["maoi_review"],
+      "supplement_flags": ["maois", "maois_tcas_avoid"]
+    },
+    {
+      "id": "carbidopa_levodopa",
+      "name_zh": "左旋多巴 / carbidopa 類",
+      "name_en": "Levodopa / carbidopa",
+      "drug_flags": ["contains_carbidopa_levodopa"],
+      "herb_flags": [],
+      "supplement_flags": ["carbidopa_interaction", "levodopa_parkinsons"]
+    },
+    {
       "id": "bleeding",
       "name_zh": "出血類",
       "name_en": "Bleeding",
@@ -147,7 +186,7 @@
       "name_en": "Blood glucose",
       "drug_flags": ["glucose_effects", "masking_hypoglycemia"],
       "herb_flags": ["blood_sugar_review"],
-      "supplement_flags": []
+      "supplement_flags": ["blood_sugar_medication_review", "diabetes_lipids_cv_mood_review"]
     },
     {
       "id": "low_blood_pressure",
