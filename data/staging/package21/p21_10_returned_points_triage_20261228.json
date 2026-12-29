@@ -1,0 +1,118 @@
+{
+  "artifact_id": "p21_10_returned_points_triage_20261228",
+  "package_id": "package21",
+  "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "updated_at": "2026-12-28",
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "source_return_file": "data/staging/package21_returned/p21_points_returned.json",
+  "cross_check_against_claude_sol_batches": {
+    "checked_files": [
+      "docs/research_packs/sol_batches_20261224/N1.md..N6.md",
+      "data/staging/pregnancy_en_20261223/course_10.patch.json",
+      "origin/claude/sol-needling-verdict-20261227 @ eaf88150"
+    ],
+    "competing_patches_created": 0,
+    "moxa_54_items_resubmitted": 0,
+    "moxa_note": "All 54 moxa items remain NOT_ADOPTED because canonical online 03e1d73b already carries both conflicting course sources."
+  },
+  "totals": {
+    "returned_items_total": 10,
+    "claude_owned_superseded": 1,
+    "claude_owned_awaiting_sol_n5": 7,
+    "claude_owned_awaiting_sol_n3_q3": 1,
+    "open_sol_adjudication_not_yet_in_n1_n6": 1
+  },
+  "items": [
+    {
+      "item_id": "package21.batch2.ST28.cautions_en",
+      "record_id": "ST28",
+      "field": "cautions_en",
+      "disposition": "CLAUDE_OWNED_SUPERSEDED",
+      "owner_ref": "origin/main:data/staging/pregnancy_en_20261223/course_10.patch.json (pregnancy_en_20261223.course_10.ST28.cautions_en)",
+      "action": "Do NOT resubmit or overwrite; already staged with verified course page citation."
+    },
+    {
+      "item_id": "package21.batch2.ST26.cautions_en",
+      "record_id": "ST26",
+      "field": "cautions_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 12: Bastyr AP Point Book p.74 does not mention pregnancy)",
+      "action": "HOLD awaiting SOL N5 verdict on pregnancy contraindication basis; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST26.contraindications_en",
+      "record_id": "ST26",
+      "field": "contraindications_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 12)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST27.cautions_en",
+      "record_id": "ST27",
+      "field": "cautions_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 13: Bastyr AP Point Book p.74 does not mention pregnancy)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST27.contraindications_en",
+      "record_id": "ST27",
+      "field": "contraindications_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 13)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST28.contraindications_en",
+      "record_id": "ST28",
+      "field": "contraindications_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "data/staging/package21_returned/p21_points_returned.json (bundled with N5 pregnancy contraindication basis; ST28 cautions_en already in course_10)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST29.cautions_en",
+      "record_id": "ST29",
+      "field": "cautions_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 14: Bastyr AP Point Book p.76 does not mention pregnancy)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.ST29.contraindications_en",
+      "record_id": "ST29",
+      "field": "contraindications_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N5",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N5.md (line 14)",
+      "action": "HOLD awaiting SOL N5 verdict; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.CV14.contraindications_en",
+      "record_id": "CV14",
+      "field": "contraindications_en",
+      "disposition": "CLAUDE_OWNED_AWAITING_SOL_N3_Q3",
+      "owner_ref": "docs/research_packs/sol_batches_20261224/N3.md#N3-Q3 (lines 33-38: LR13 & CV14 perpendicular 0.3-0.8 cun vs oblique downward 0.3-0.5 cun)",
+      "action": "HOLD awaiting SOL N3-Q3 verdict; do not print source-comparison prose on card; no competing draft."
+    },
+    {
+      "item_id": "package21.batch2.GV1.contraindications_en",
+      "record_id": "GV1",
+      "field": "contraindications_en",
+      "disposition": "OPEN_SOL_ADJUDICATION_NOT_YET_IN_N1_N6",
+      "owner_ref": "Not listed in docs/research_packs/sol_batches_20261224/N1.md..N6.md (verified 2026-12-28).",
+      "canonical_online_361_state": {
+        "needling": "直刺0.5～1寸",
+        "cautions": "進針方向錯誤可能刺傷直腸，須嚴格控制角度\n局部感染時避開。",
+        "contraindications": [
+          "進針方向錯誤可能刺傷直腸，須嚴格控制角度",
+          "局部感染時避開。"
+        ]
+      },
+      "sol_question_to_rule": "GV1 (Changqiang) was returned because the draft printed source-comparison text on the card (Bastyr AP Point Book p.343 perpendicular 0.5-1.0 cun vs anatomical upward oblique along coccyx to avoid rectum). Request SOL ruling (analogous to N3-Q3): (1) retain rectal-injury warning & local-infection avoidance in English matching canonical Chinese, and (2) rule on authoritative needling angle/depth wording without printing source-comparison prose on the card.",
+      "action": "HOLD pending SOL ruling; do not alter canonical 361.json or invent depth/angle."
+    }
+  ]
+}

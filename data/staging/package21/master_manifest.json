@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-clinical-safety-evidence-20261223",
-  "base_main_sha": "290f89e5",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
   "created_at": "2026-12-23",
   "ui_or_code_modified": false,
   "deliverables": [
@@ -36,5 +36,14 @@
     "CV14 & GV1 needling-direction conflict (AP Point Book perpendicular vs card danger oblique/parallel) held pending SOL ruling.",
     "25 shown chest/back points deeper than AP Point Book and 9 English-perpendicular/Chinese-non-perpendicular points require SOL conservative depth ruling.",
     "4 moxa Source Disagreement points (SP1, BL36, BL37, BL43) and 3 tag-contradiction points (SP11, SP12, ST12) await SOL ruling."
-  ]
+  ],
+  "updated_at": "2026-12-28",
+  "phase4_20261228_triage": {
+    "file": "data/staging/package21/p21_10_returned_points_triage_20261228.json",
+    "returned_items_triaged": "10/10",
+    "claude_owned_or_awaiting_n1_n6": 9,
+    "new_sol_question_identified": "GV1.contraindications_en (not yet in N1-N6)",
+    "competing_patches_created": 0,
+    "production_authorization": "NOT_GRANTED"
+  }
 }
