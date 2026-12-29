@@ -28,6 +28,13 @@
 - 40 題:S3 A 1、B 6;S4 B 8;S5 B 16;S6 內容 B 9、臨床安全 A 1 B 8;HOLD 0。原文 `docs/research_packs/sol_batches_20261229/SOL_VERDICT_*.md`。
 - 成稿:針刺 93 穴 481 條、紅旗 24 條(96 格)、臨床延伸檢查 9 張。正式資料 0 筆變動,等 Ting 核准。
 - 紅旗入庫要連病症卡副本與兩支凍結檢查一起改,做法在 `data/staging/sol_redflags_20261229/README.md`。
+## 2026-12-29 — 交互檢查補甲狀腺、鎮靜、血糖的補充劑提醒(Claude 主線)
+
+- 左旋甲狀腺素 × 鈣、鐵:藥卡新增 2 條標籤記載(DailyMed 交互作用段:碳酸鈣、硫酸亞鐵可能與它結合,間隔至少 4 小時)。
+- 新類別「甲狀腺用藥類」:綜合維他命、碘、南非醉茄。NAD+、NR、NMN、穀胱甘肽雖然掛著 `thyroid`,備註寫的是「資料不足」→ 用新旗標 `thyroid_medication_review` 分開,不掛提醒。
+- 鎮靜類補褪黑激素、南非醉茄;血糖類第一次有補充劑:人參、南非醉茄、輔酶 Q10、DHEA。旗標都來自卡片自己的備註原文。
+- 被引用到的 9 條英文備註補中文翻譯(原本畫面只印英文)。
+- 守門:`validate-interaction-check.js` 加 5 條,含「資料不足不掛提醒」的負控;原本寫死「血糖類沒有補充劑旗標」的那條改用突變資料,守的規則不變。
 
 ## 2026-12-29 — 結帳畫面英文模式改英文(Claude;Ting 要求,修 bug/凍結例外)
 
@@ -59,6 +66,15 @@
 - 其餘 20 張 36 項必改,原文存 `data/staging/package20/sol_verdict_r3_batch1_20261228.md`、`sol_verdict_r3_batch2_20261228.md`,由 Claude 改完再送。
 - 補充劑旗標補 41 個中英名稱;纈草接上「鎮靜類」,跟 lorazepam、zolpidem、oxycodone、alprazolam 一起用時交互檢查會列出。
 - 還沒接:SAMe 跟增加血清素的藥、左旋多巴,交互檢查不會命中(藥卡沒有這兩類旗標);警語在病例頁直接展開。重現:`node scripts/validate-interaction-check.js`。
+
+## 2026-12-29 — 架構整改第一輪:搜尋獨立成模組、切頁變快、安全摘要契約(Claude;Ting 採納 SOL 整改方案;修 bug/凍結例外)
+
+- 首頁搜尋的比對與排名搬到 `js/search-core.js` 並加索引:每打一個字 37.3 → 3.8 ms。700 個查詢新舊結果 0 筆不同。
+- 切到穴位以外的頁面不再重畫藏起來的穴位目錄:平均 677 → 546 ms,病例返回 353 → 224 ms。首頁載入沒有改善。
+- **修 bug**:SOAP 沿用標記沒刪就存檔,下一診會疊兩層;現在只留一個,原文不變。
+- 新增 `js/clinical-safety-summary.js`(沒檢查/資料不足/已比對沒命中/有命中,不准合併),還沒接畫面。
+- `scripts/scan-unmerged-branches.js` 改成對照正式佇列分類分支。計畫與數字:`docs/ARCHITECTURE_REMEDIATION_PLAN_2026-12-29.md`。
+- 重現:`node scripts/test-unified-search.js`、`node scripts/test-clinical-safety-summary.js`。
 
 # 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
 

@@ -374,6 +374,11 @@ jobs:
       # 改名/新增同名卡會讓它們紅,所以放在 D1 部署閘門與 CARE 草稿 PHI 閘門之後,紅了不擋安全層(審查 M5)。
       - name: unified search ranking contract (seed queries, real data)
         run: node scripts/test-unified-search.js
+      # 安全摘要契約(2026-12-29):沒檢查、資料不足、已比對沒命中不准合併;SOAP 沿用標記不疊加。跑真的知識庫。
+      - name: clinical safety summary contract and carried-forward SOAP marker
+        run: node scripts/test-clinical-safety-summary.js
+      - name: branch scanner classification self-test
+        run: node scripts/scan-unmerged-branches.js --self-test
       # 穴位卡的關聯病症只能列病症卡自己還列著的;撤掉的樣板與整頁匯入不能從穴位卡再印出來(2026-12-24)。
       - name: point card condition links match the condition cards
         run: node scripts/test-point-condition-links.js

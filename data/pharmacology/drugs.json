@@ -5702,7 +5702,32 @@
       "boxed_warning_zh": "黑框警語：包括左旋甲狀腺素在內的甲狀腺素不得用於治療肥胖或減重。在正常或超出正常範圍的劑量，尤其與擬交感神經胺合用時，可能產生嚴重或威脅生命的毒性效應。",
       "boxed_warning_en": "BOXED WARNING: Thyroid hormones, including levothyroxine, should not be used for the treatment of obesity or weight loss. Doses within or above the normal range may produce serious or life-threatening toxic effects particularly when given with sympathomimetic amines.",
       "integrative_clinical_flags": [
-        "glucose_effects"
+        "glucose_effects",
+        "thyroid_hormone_therapy"
+      ],
+      "herb_drug_interactions_graded": [
+        {
+          "with": "supp.calcium",
+          "with_label_en": "Calcium carbonate",
+          "with_label_zh": "碳酸鈣",
+          "effect_en": "The label lists calcium carbonate among phosphate binders that may bind levothyroxine and reduce its absorption; take levothyroxine at least 4 hours apart from it",
+          "effect_zh": "標籤把碳酸鈣列為可能與左旋甲狀腺素結合、降低吸收的磷結合劑;左旋甲狀腺素要與它間隔至少 4 小時服用",
+          "evidence": "documented_clinical",
+          "sources": [
+            "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#DRUG_INTERACTIONS"
+          ]
+        },
+        {
+          "with": "supp.iron",
+          "with_label_en": "Ferrous sulfate",
+          "with_label_zh": "硫酸亞鐵",
+          "effect_en": "The label lists ferrous sulfate among phosphate binders that may bind levothyroxine and reduce its absorption; take levothyroxine at least 4 hours apart from it",
+          "effect_zh": "標籤把硫酸亞鐵列為可能與左旋甲狀腺素結合、降低吸收的磷結合劑;左旋甲狀腺素要與它間隔至少 4 小時服用",
+          "evidence": "documented_clinical",
+          "sources": [
+            "dailymed:42a26f8a-dc67-42e4-abb0-d2602afb1b7d#DRUG_INTERACTIONS"
+          ]
+        }
       ]
     },
     {
