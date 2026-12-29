@@ -21,7 +21,7 @@ Production Authorization = NOT_GRANTED。這裡只改待審稿,正式資料 0 �
 ## 加回的具體內容(4 項,SOL 已補審)
 
 Ting 2026-12-29:「留著,另外送 SOL 補審」。題目:`docs/research_packs/sol_batches_20261224/K_KEEP_SPECIFICS.md`。
-SOL 2026-12-29 補審:K1、K2、K4 APPROVE_WITH_EDITS,K3 APPROVE(原文 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_K.md`)。三句中英共 6 條已換成 SOL 定稿(中英都是 SOL 寫的),K3 照原待審稿。**這是內容裁定,仍要 Ting 核准才可入庫**;帳本 `kept_sol_status` 記裁定結果,`zh_sol`/`en_sol` 是 SOL 原定稿與其英譯。
+SOL 2026-12-29 補審:K1、K2、K4 APPROVE_WITH_EDITS,K3 APPROVE(原文 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_K.md`)。三句中英共 6 條已換成 SOL 定稿(中英都是 SOL 寫的),K3 照原待審稿。**Ting 2026-12-29「核准這四句」**(逐句核准,記在帳本 `ting_sentence_approval`,附定稿雜湊;字一改就要重問)。沒有登進 `data/ingest/approvals/`:核准檔以整個欄位為單位,K1、K2、K3 的欄位還有 Ting 沒核准的句子,要等整欄核准才登記;帳本 `kept_sol_status` 記裁定結果,`zh_sol`/`en_sol` 是 SOL 原定稿與其英譯。
 
 - E2-Q3-9(真寒假熱):點名白虎湯、黃連解毒湯,寫成「寒涼清熱方」與傳統辨證上的不適用,不是現代醫學絕對禁忌。
 - E1-Q1-9(原發性膽汁性膽管炎):點名何首烏、黃藥子、白鮮皮、含吡咯里西啶生物鹼的藥材、卡瓦、綠茶萃取物。
