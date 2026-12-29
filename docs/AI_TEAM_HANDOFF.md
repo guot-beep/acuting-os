@@ -64,6 +64,17 @@
 - C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
+<a id="sol-ui-readiness"></a>
+## 2026-12-28 Codex｜SOL UI/UX Integration Readiness
+
+- 分支 `codex/sol-ui-readiness`，基準 `d1de4302bc4f2ebaff91876fe9737491a9db998e`，程式與測試 `2766711163851e6dd5dc7fbb42112a2ba4b4e1cb`。只交 Claude Code 整合。最新主線另改 knowledge.js 病症段，整合時保留主線修改及兩側日誌。
+- P0 五條失效引用保留原 ID，證型缺方與方劑缺藥顯示提示。有結構化 ID 不再用名字猜藥。直接關聯仍 6,379 對，路徑檢查 71,382，無直接關聯症狀為 sym.lumbar_soreness、sym.myalgia。未改 canonical。
+- P1 學習中心與入診考 SWCS 皆可選兩層。核心只認 swcs2_lab#1–50，不收 clinical_extension。已學沿用裝置標記，作答計數只留到重載。延伸 10 顯示未開放，沒有教材、試題或分數。D42 schema 與入庫仍歸 Claude。
+- P2 使用 Playwright 與本機記憶體練習站。設 PLAYWRIGHT_DIR、CHROMIUM_EXE 後執行 `node scripts/validate-sol-ui.js`。設定 SOL_BASE_SHA 為上述基準可重現修改前畫面，取消變數後測新版。375、390、768、1280、1440 px，42 → 47 張圖（加延伸狀態），皆在本機 tmp/output/playwright/sol。無頁面錯誤或水平溢位。手機雙語 aria-label 曾印出 HTML，修正後加入斷言。
+- `validate-study-preview.js` 走 Playwright CLI 與 18441 靜態站，5 寬 × 2 語言。語言檢查 34 項和 76 組。教育回寫預設 22/22，OLD_ROOT 用 D41 前 37e0cfcdc81d7069e66ff81c5021c81cc3b14444 的靜態頁，首次並行載入逾時，單獨重跑 25/25。C8、衛教 UI、契約分別 182、154、111 項。
+- P3 依 P24 rev2 比對實際欄位。Losartan 目前中英各 4 條，僅在瀏覽器暫時遮掉中文測警示。浮小麥英文禁忌仍缺，保留原文並警示。桂枝湯症狀 9/8 不配對。174 處耳穴區名只取現有英名。未生成醫療翻譯。既有方劑安全檢查仍列 1 句只在封存，交內容線。C8 英文草稿仍有中文，未帶入舊 C11 分支改動。
+- P4 Mode B DISABLED。只測既有隔離原型和虛構病例，未模擬核准，未接正式病人端、未改 patient-education-ui.js。無部署，未碰 AcuTing Play。
+
 ## 2026-12-24 Codex｜P11 入診考學習預覽
 
 - `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。

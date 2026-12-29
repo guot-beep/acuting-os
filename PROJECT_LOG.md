@@ -1,3 +1,9 @@
+## 2026-12-28 — Codex · SOL UI/UX 整合預覽（交 Claude，未併主線）
+- 五組缺卡保留原引用，6,379 對關聯不變。腰痠與 sym.myalgia 分開顯示無直接關聯。
+- SWCS 單一入口 → 核心 50 和未開放延伸 10。耳穴定位英文混入中文區名 174 → 0。
+- Chromium 五尺寸前後 42 + 47 張，Study 10 組，教育回寫含舊頁並開 25/25，使用虛構資料。
+- 未解為原始缺卡與浮小麥禁忌缺英文。交接與重跑見 [AI_TEAM_HANDOFF](docs/AI_TEAM_HANDOFF.md#sol-ui-readiness)。
+
 ## 2026-12-25 — 21 張藥卡補風險旗標,carbamazepine 補新版標籤警語(Claude;SOL 裁定,Ting 核准後才併入 main)
 
 - **旗標**:21 張藥卡加 45 個,每一個都在卡片自己引用的 DailyMed 標籤裡找到原句,章節寫進 `field_sources.integrative_clinical_flags`。
