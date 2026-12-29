@@ -1,3 +1,28 @@
+## 2026-12-29 — 交互檢查補「MAOI × 麻黃、人參」(Claude;Ting「補麻黃」)
+
+- 缺口:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」,但沒有旗標,苯乙肼配這兩味(或含它們的方)不會提醒。
+- 做法:新增中藥旗標 `maoi_review`(併用 MAOI 審慎),掛在這兩張卡,接到 MAOI 類。警語文字沒改。
+- 出處:MSKCC 的 Ephedra、Ginseng (Asian) 兩頁,2026-12-29 核對;人參卡補上這筆出處。
+- 守門:`validate-interaction-check.js` 加「中藥卡注意或禁忌寫了 MAOI 就一定有旗標」。
+- 順手更正 `PHARM_CARD_TEMPLATE.md`:三個新旗標插斷了低血鉀那句說明,個數改 21。
+## 2026-12-29 — 病人的診後摘要可以選英文(Claude;Ting 要求,凍結例外)
+
+- 結帳畫面多一個「給病人的摘要語言」。一份摘要一種語言,預設中文;病人的衛教語言偏好是英文、或上一份定稿是英文,就預設英文。
+- 中文摘要與所有舊定稿一字不變。英文定稿的欄位名仍是 text_zh,放的是實際印出的字,另有 language:"en"。
+- 建議庫每一條加 advice_en;用藥帳、自訂句子、回診安排打的中文不會自動翻,畫面會提醒,定稿前再問一次。
+- 建議庫 12 條的英文字句:Ting 2026-12-29 看過全文後核准(原話:「英文字句可以，照這樣上線」)。英文診所名與醫師英文姓名還沒填,英文版不印。
+- 英文模式的介面另補兩處(C11 找到):用藥帳只連藥卡時的藥名、自我觀察題目。
+- 命令列:`generate-avs.js --lang en`。重現:`node scripts/test-c8-rc-integration.js`、`node scripts/validate-avs-library.js`。
+
+## 2026-12-29 — 911 用字 54 條與針刺三項入庫(Claude;Ting「911 和針刺都核准，寫核准檔並推上 main」)
+
+- **911 用字**:線上 22 張症狀卡、54 條,危急情況原本寫「立即就醫／轉診／送急診」等較弱說法,改成「撥打 911」。10 條是 SOL 逐句定稿(E3、E4),44 條(item_id 帶 `.ext.`)是 Claude 依 SOL 通則延伸,SOL 沒有逐句看過;英文都是 Claude 對譯。
+- **針刺**:12 穴 76 條換成 SOL N4 定稿(內關「電擊感屬正常」改成警訊);22 穴 98 條主針法改成警告或較淺針法,教材數字移到標明「未核准為臨床安全範圍」的註記行。
+- **守門修正(修 bug,凍結例外)**:中文欄裡跟英文同源的對照句,不再拿來替英文深度作證;硬攔的穴 26 → 75(改稿入庫前量)。
+- 核准檔 4 份在 `data/ingest/approvals/`,回滾帳 4 份在 `data/ingest/audit/`。獨立比對:228/228 條相符,其他欄位變動 0。
+- **內關補一句**(Ting「內關禁忌欄那句也一起改掉」):禁忌欄原本還寫「出現電擊樣針感屬正常反應」,跟新警訊相反,換成 SOL N4-Q5 的警訊句。`n4_pc6_contraindications`,1 條。
+- 還沒做:P17 有 26 條的 expect 要換成新現值,C7-T/P17 的 GV6–8 `needling` 作廢;P18 約 10 條同理。E1–E5 其餘修訂稿還沒給 SOL 覆審,不在這批。
+
 ## 2026-12-29 — 結帳畫面英文模式改英文(Claude;Ting 要求,修 bug/凍結例外)
 
 - 切到英文模式時,結帳視窗的標題、按鈕、安全確認、提示和確認視窗都是英文。雙語模式一字不變。
@@ -28,6 +53,28 @@
 - 新增 `js/clinical-safety-summary.js`(沒檢查/資料不足/已比對沒命中/有命中,不准合併),還沒接畫面。
 - `scripts/scan-unmerged-branches.js` 改成對照正式佇列分類分支。計畫與數字:`docs/ARCHITECTURE_REMEDIATION_PLAN_2026-12-29.md`。
 - 重現:`node scripts/test-unified-search.js`、`node scripts/test-clinical-safety-summary.js`。
+# 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
+
+- 稿子:`data/staging/needling_sol_20261227/hold_22_points.patch.json`,98 條,引擎擋下 0。17 個十四經穴(BL1、ST1、BL22、BL23、BL52、ST30、SP11、BL31–34、GB12、GB30、TE16、GV6–8)、5 個經外奇穴(EX-B2、B3、HN5、HN7、LE8)。
+- 主針法換成 SOL N1–N6 定稿;教材數字移到標明「未核准為臨床安全範圍」的註記行,課件頁碼逐穴核對過。原文都在 expect。
+- 與 `n4_12_points`(12 穴,76 條)一起在副本模擬入庫,9 支檢查全過。正式資料 0 筆變動。
+- 入庫後,P17 有 17 條要換成新的現值(12 穴稿另有 9 條);C7-T/P17 的 GV6–8 `needling` 與本稿重複,以本稿為準。
+
+
+# 2026-12-27 — 針刺深度守門補漏(修 bug,凍結例外)、SOL 裁定 N1–N6 與 E1–E5 存檔(Claude;醫學資料 0 筆變動)
+
+- **守門漏洞**:中文針法欄裡的「【eLotus/AD 對照】」跟英文同源,守門拿它替英文作證,所以 TE15、GB24、KI27、BL13 這些胸背穴照印較深的英文數字。改成只跟本穴自己的針法行比;督脈棘突間、近肺尖、腎肝脾臟器也算危險區。
+- 硬攔 26 → 75 穴(`node scripts/test-withheld-depth.js`,漏出 0 處);胸區「比課件深還照印」25 → 0(`data/audits/point_depth_dossier.json`)。四肢與頭皮 71 穴數字照印,多一句「中英深度不一致,請查證」。
+- **SOL 裁定**:針刺 32 題、停藥與急診 19 題(266 句)。原文在 `docs/research_packs/sol_batches_20261224/SOL_VERDICT_*.md`。不是入庫授權;E 題全部是還沒上線的稿。
+
+
+## 2026-12-29 — 交互檢查補「血清素類」「MAOI 類」「左旋多巴 / carbidopa 類」(Claude 主線)
+
+- 缺口:P20 入庫 5-HTP、SAMe、育亨賓、瓜拿納後,補充劑卡有旗標,藥卡沒有對應旗標 → 病人同時吃舍曲林與 5-HTP 時,交互檢查不會提血清素症候群。
+- 做法:8 張藥卡加 `serotonin_syndrome_risk`(舍曲林、艾司西酞普蘭、氟西汀、曲唑酮、苯乙肼、環苯扎林、昂丹司瓊、羥考酮),苯乙肼加 `mao_inhibitor`,卡比多巴/左旋多巴加 `contains_carbidopa_levodopa`;聖約翰草既有備註補旗標。警語文字一個字都沒改。
+- 出處:8 張各自引用的 DailyMed 標籤 2026-12-29 重抓核對。苯乙肼標籤沒有用 serotonin syndrome 這個詞,寫的是併用 tryptophan 出現意識混亂、肌陣攣、反射亢進等症候。
+- 守門:`validate-interaction-check.js` 加「藥卡寫了血清素症候群就一定有旗標」;故意拿掉苯乙肼旗標會紅(4 條)。
+- 還沒接:lithium、acarbose、miglitol、三環類沒有藥卡;育亨賓 × 降血壓藥只有會影響心律的那幾種會提醒。
 
 ## 2026-12-28 — 結帳讀本次 SOAP「西藥(本次變動)」文字格(Claude;Ting 同意,修 bug)
 

@@ -2553,7 +2553,9 @@
         },
         {
           "note_en": "Serotonergic combinations can cause serious serotonin-related toxicity.",
-          "interaction_flags": [],
+          "interaction_flags": [
+            "serotonergic_combination_review"
+          ],
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/st-johns-wort"
