@@ -13676,7 +13676,7 @@ function renderAvsSafetyReview(kase, note) {
   const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
   return `<section class="avs-co-section" id="avsSafetyReview">
         <h3>安全確認 Safety check(僅醫師端,不印給病人)</h3>
-        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳、目前用藥和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
+        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳、目前用藥、本次西藥和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
         ${cleared.length ? `<details><summary>判定不用提醒的 ${cleared.length} 項</summary>${cleared.map(row).join("")}</details>` : ""}
       </section>`;
 }

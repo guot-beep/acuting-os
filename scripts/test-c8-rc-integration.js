@@ -174,6 +174,14 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("目前用藥欄/旗標寫沒有、文字寫在用 → 列矛盾", () => read1({ currentMeds: "Eliquis 5 mg BID", safetyFlags: ["no anticoagulants"] }) === AC1 + "/conflict" || read1({ currentMeds: "Eliquis 5 mg BID", safetyFlags: ["no anticoagulants"] }));
   check("目前用藥欄/用藥帳也有同一個藥 → 只列一次", () => read1({ currentMeds: "warfarin", ...MED("current") }) === AC1 + "/active" || read1({ currentMeds: "warfarin", ...MED("current") }));
   check("目前用藥欄/提醒預設勾選,原文不印給病人、不進定稿", () => { const k = plain(mk({ currentMeds: "Eliquis 5 mg SECRETWORD" })), d = NEW.box.buildAvsDraftFor(k, noteOf(k)), s = NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")[0]; return (d.renderedAdvice.some((a) => a.selected && /抗凝血/.test(a.text_zh)) && !JSON.stringify(s).includes("SECRETWORD") && !NEW.AVS.renderPatientHtml(s, {}).includes("SECRETWORD") && s.medicationInstructionsSnapshot.length === 0) || JSON.stringify(s).slice(0, 300); });
+  // 結帳讀本次 SOAP「西藥(本次變動)」文字格(Ting 2026-12-28)
+  const read2 = (note, kase) => { const a = NEW.AVS.assessSafety({ kase: kase || {}, note }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).join()].join("/"); };
+  for (const [t, want] of [["Eliquis 5 mg twice daily", AC1 + "/active"], ["可邁丁", AC1 + "/review"], ["阿士匹靈 100mg", AP1 + "/review"], ["stopped Plavix last week", AP1 + "/review"], ["start Eliquis next week", AC1 + "/review"],
+    ["no warfarin", "/cleared"], ["aspirin allergy", "/allergy"], ["5-ASA", "/"], ["Letrozole CD3-7, progesterone support", "/"], ["", "/"]])
+    check(`本次西藥文字/${JSON.stringify(t)}`, () => read2({ westernMeds: t }) === want || read2({ westernMeds: t }));
+  check("本次西藥文字/跟勾的藥卡同一個藥 → 只列一次", () => read2({ westernMeds: "warfarin", medicationLinks: ["drug.warfarin"] }) === AC1 + "/active" || read2({ westernMeds: "warfarin", medicationLinks: ["drug.warfarin"] }));
+  check("本次西藥文字/這次寫停了、目前用藥欄還寫在用 → 列矛盾", () => { const got = read2({ westernMeds: "stopped warfarin" }, { currentMeds: "warfarin 5 mg daily" }); return got === AC1 + "/conflict" || got; });
+  check("本次西藥文字/提醒預設勾選,原文不印給病人、不進定稿", () => { const k = plain(mk({}, { westernMeds: "Eliquis 5 mg SECRETWORD" })), d = NEW.box.buildAvsDraftFor(k, noteOf(k)), s = NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")[0]; return (d.renderedAdvice.some((a) => a.selected && /抗凝血/.test(a.text_zh)) && !JSON.stringify(s).includes("SECRETWORD") && !NEW.AVS.renderPatientHtml(s, {}).includes("SECRETWORD")) || JSON.stringify(s).slice(0, 300); });
   const bad = out.filter((o) => !o.ok);
   for (const o of out) if (!o.ok || verbose) console.log(`${o.ok ? "ok  " : "FAIL"} ${o.id}${o.ok ? "" : " — " + o.note}`);
   if (verbose) console.log("\n結帳畫面\n" + screen.join("\n"));
