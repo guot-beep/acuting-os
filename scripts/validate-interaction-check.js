@@ -403,6 +403,21 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   check("眼用阿托品:心跳過快,不是過慢", d("drug.atropine").integrative_clinical_flags.includes("tachycardia") && !d("drug.atropine").integrative_clinical_flags.includes("bradycardia"));
 }
 
+// ── 血清素 / MAOI / 左旋多巴 × 補充劑(2026-12-29)──
+// 藥卡警語早就寫了血清素症候群,但沒有旗標 → 病人同時吃 5-HTP 時一聲不響。
+{
+  const SER = ["sertraline", "escitalopram", "fluoxetine", "trazodone", "phenelzine", "cyclobenzaprine", "ondansetron", "oxycodone"].map((x) => "drug." + x);
+  const hit = (k, drug, supp, cls) => { const r = IC.check(k, { exposures: [ex(drug), ex(supp)] }); return r.tierB.some((b) => b.riskClassId === cls && b.drugId === drug && b.otherId === supp && b.otherQuotes.length > 0) || r.tierA.some((a) => a.drugId === drug && a.otherId === supp); };
+  for (const s of ["supp.five_htp", "supp.same", "supp.st_johns_wort"]) { const miss = SER.filter((d) => !hit(K, d, s, "serotonin")); check(`血清素類 8 種藥 × ${s}:每一種都提醒`, miss.length === 0, miss); }
+  check("苯乙肼 × 育亨賓、瓜拿納:MAOI 類提醒", ["supp.yohimbine", "supp.guarana"].every((s) => hit(K, "drug.phenelzine", s, "mao_inhibitor")));
+  check("卡比多巴/左旋多巴 × 5-HTP、SAMe:提醒", ["supp.five_htp", "supp.same"].every((s) => hit(K, "drug.carbidopa_levodopa", s, "carbidopa_levodopa")));
+  check("負控:二甲雙胍 × 5-HTP 不掛血清素類;舍曲林 × 育亨賓不掛 MAOI 類", !hit(K, "drug.metformin", "supp.five_htp", "serotonin") && !hit(K, "drug.sertraline", "supp.yohimbine", "mao_inhibitor"));
+  // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
+  const says = recs("pharmDrugs").filter((d) => /serotonin syndrome/i.test(JSON.stringify([d.warnings_en, d.serious_adverse_effects_en, d.drug_interactions_en, d.contraindications_en, d.boxed_warning_en])));
+  const noFlag = says.filter((d) => !(d.integrative_clinical_flags || []).includes("serotonin_syndrome_risk")).map((d) => d.id);
+  check("藥卡寫了血清素症候群就一定有旗標", says.length >= 8 && noFlag.length === 0, noFlag);
+}
+
 // 組合用符號 U+20E0 會疊在下一個字上,把「沒有比對」的「沒」遮住,讀起來意思相反(2026-12-25 手機截圖抓到)。一律用 U+2298。
 const uiFiles = ["app.js", "index.html", ...fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js")).map((f) => "js/" + f)];
 const overlapping = uiFiles.filter((f) => /\u20e0|\\u20e0/i.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
