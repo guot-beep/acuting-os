@@ -4,6 +4,16 @@
 - 文字只改 4 張卡,都是收緊或改正:川牛膝、薑黃、鱉甲的孕期矛盾統一成較嚴的一邊;赤石脂的「反官桂」改成十九畏的說法。薑黃與赤石脂在 `safety_info` 還有一份會蓋掉正式欄位的副本,一起改了(開卡片才看得到)。
 - 沒套用的(含 8 張放寬孕期/哺乳警語)與理由在同資料夾 `HELD.md`。
 - `safety_flag_vocabulary.json` 補「低血壓」「心律」兩個旗標的中英文名稱。
+# 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
+
+- **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
+- **D42** 理學檢查分兩層:Core 50 分母不動,Clinical Extension 10 另外算。`tier` 欄位與統計隔離還沒做,第一張擴充卡入庫前要先做。
+- **D41** 補記:衛教 Mode B 維持關閉,R4、P23 沒有上線權限。
+- **整合佇列**:`docs/INTEGRATION_QUEUE.md`,由 `review_queue.json` 產生。47 包逐份對 main `1d2c103b` 重跑閘門,待核准 3,790、擋下 2、可直接入庫 0。
+- 新發現:P13 第 2 批有 2 條會洗掉 12/24 上線的針灸出處(閘門擋住);P13 要排在 P22 前面,反過來會被擋。
+- 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
+
+
 ## 2026-12-25 — 認得 ASA、DOAC、NOAC、LMWH 縮寫(Claude;Ting「補上 ASA、DOAC 縮寫辨識」,修 bug)
 
 - 共用藥名對照(`js/avs.js`)加四個縮寫,診前單、結帳、命令列同時生效。ASA 對到 aspirin;其他三個只提醒「抗凝血」類別,不猜是哪個藥。
