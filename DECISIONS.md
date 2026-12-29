@@ -1396,9 +1396,11 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
   只有 `approved` 且寫了 `approved_by` 的列會變成 `topic_mapped` 標記。
 - **Reconsider only if**:考綱改版(換副本、重跑產生器、`outline_version` 換新);或需要逐卡人工覆寫考綱標記(那時才加一個手寫的覆寫檔,仍不寫進卡片)。
 
-## D41 — 病人衛教(P08 / R4):掛在 AVS v3 上,不另建系統;一本臨床狀態帳 · PROPOSED(Claude 設計 2026-12-22;待 Ting 核准)
+## D41 — 病人衛教(P08 / R4):掛在 AVS v3 上,不另建系統;一本臨床狀態帳 · ACCEPTED(Claude 設計 2026-12-22;Ting 2026-12-24 看過原型後核准原話:「核准 D41」)
 
 全文:`docs/PATIENT_EDUCATION_CONTRACT.md`;可執行版 `scripts/patient-education-contract.js`。Production Authorization = NOT_GRANTED。
+
+**核准的範圍是下面七條架構。** 不含:任何衛教內容、正式開放給病人、Mode B 開關。這三件各自要另外核准。
 
 1. 衛教選擇存在 `soap.avsSnapshots[]`,追蹤用下一次 SOAP 的既有欄位;不新開病例或選擇紀錄表。
 2. 疾病用既有 `cond.*`,功能限制放 `functionalStatus`,只有當下安全狀態與醫囑才是 `safety.*`。八個提案收 4、退 4。
@@ -1407,3 +1409,18 @@ Context: 量到的現況(2026-12-16 main)——同一件事「這筆在不在 NC
 5. 外部 AI:Mode A(無字插圖)為預設;Mode B(整張海報草稿)受控、預設關。兩者都用允許清單,收不到病例資料。
 6. 8 個語言;沒經合格譯者審過的翻譯不給病人,也不默默改印英文。
 7. `edu.*` 集合開檔時整筆列為安全層,要 SOL 與臨床安全兩個核准。
+
+**2026-12-25 Ting 裁定:Mode B 維持關閉。** R4、P23 不因同日的治理授權取得上線權限;`patient_education` 的正式建置與畫面接線保持隔離,
+直到內容雙審、`SAFETY_COLLECTIONS` 註冊(已完成)與 Ting 上線授權三項都齊。
+
+## D42 — 理學檢查分兩層:Core Exam 50 固定,Clinical Extension 另外算 · ACCEPTED(Antigravity 提案 2026-12-24;Ting 2026-12-25 核准:「SWCS Two-Tier Architecture — APPROVED」)
+
+Context: D38 §10 只收 SWCS2 Lab 50 項。P22 送來 10 張課件以外、臨床常用的檢查,當時因為超出範圍全退。提案原文在分支
+`antigravity/p22-swcs-clinical-integration-20261223` @ `65f8f540` 的 `swcs_two_tier_architecture_proposal.json`。
+
+1. **Core Exam = 50 項,分母固定。** 就是 D38 §10 那 50 張,名單不因擴充而變。
+2. **Clinical Extension = 10 項**,自己的統計與學習進度:Neer、Hawkins-Kennedy、Jobe、Spurling、Lachman、Thessaly、Phalen、腕部 Tinel、10 g 單絲、128 Hz 音叉。
+3. **兩層不混算。** Extension 不進 Core 的成績、完成率、考試範圍。Extension 卡不寫 `curriculum_refs: swcs2_lab#…`(`validate-study-cee.js` 靠這個字首認 Core)。
+4. **核准的是架構。** 10 張可以進 SOL 內容與臨床安全審核;沒核准的不入正式庫。
+5. **第一張 Extension 入庫之前**,Claude 要先加 `tier` 欄位(`core_exam` / `clinical_extension`)、讓 `validate-exam-standard.js` 收得下第二層、讓學習中心的分母只算 Core,並附「加一張 Extension,Core 仍是 50」的測試。現在還沒做。
+- **Reconsider only if**:學校改 SWCS2 Lab 的項目,或要開第三層(SWCS1 技能、SWCS3 檢驗)。

@@ -27,6 +27,12 @@
 | 病例正本 | Cloudflare D1(通行碼保護,只鎖 `/__clinical/*`;知識庫公開) | — |
 | CI | GitHub Actions `validate`(push main 觸發) | `curl -s "https://api.github.com/repos/guot-beep/acuting-os/actions/runs?head_sha=<sha>"` |
 
+## 2026-12-27 Claude:Ting 12/25 治理裁定已登記 → [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md)
+
+- **唯一正式整合負責人是 Claude Code。** 其他線交分支與 SHA,不自己併 main。
+- P24 已開派工單(只限 staging);理學檢查分 Core 50 與 Extension 10(D42);衛教 Mode B 維持關閉(D41)。
+- 治理授權不是臨床核准。AcuTing Play 不在範圍。
+
 ## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
 
 **步驟 0 已完成:學習中心 2026-12-23 上線(main `bcbc98e0`)。**
@@ -47,7 +53,7 @@
 |---|---|---|---|---|---|---|---|
 | 1 | **P09 語言** | `scripts/validate-language-render.js`、`scripts/report-render-translation-gaps.js`(c5,608 筆候選);P09 盤點 `data/staging/package09/`(只當線索) | 步驟 0 | `js/**` 顯示層、`styles.css`、上述兩支 | 不補譯文、不改 `data/**`;原文缺英譯要標「原文中文」,不准默默印中文 | 18 個工作區英文模式:介面文字中文 0;資料缺譯全列進清單(id、欄位、語言);中文模式仍中英並列 | 否。Public EN 是否顯示病例數字要問 |
 | 2 | **P11 入診考** | `js/study-hub.js`、`ACUTING_KNOWLEDGE.boardTags`、理學檢查 50 張、穴位 `point_identity_*`、`ACUTING_KNOWLEDGE.schoolExamScope`(17 類,12 類有資料;成員用選取條件現算) | 步驟 0;官方範圍檔缺;5 類照 `gap_zh` 顯示缺口 | `js/study-hub.js`、樣式、測試 | 不建新知識卡;不讀 staging;不把校內範圍寫成國考範圍 | 樹狀:十二正經/奇經八脈/特定穴/CNT/理學檢查/SWCS 1–3;每題能回原卡;標明「依課件整理,非學校官方範圍」 | **要**:學校 CEE 範圍檔 |
-| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;存檔層在 `claude/c1-r4-data-layer-20261222`(D41 核准前不併,原型從這條分支開) | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | 併 main 前要 D41 |
+| 3 | **P08/R4 衛教原型** | `docs/PATIENT_EDUCATION_CONTRACT.md` §7、`scripts/patient-education-contract.js`、`js/avs.js` | 契約已定;存檔層已於 2026-12-24 併入 main(`c4c5df61`),往返測試 `scripts/validate-education-roundtrip.js` | 新檔 `js/patient-education-ui.js`,自己的分支 | 不併 main、不接真實病例、不改 `js/avs.js`、不另寫判定;Mode B 不出現 | 8 語言選單(未審語言顯示原因)、單語/雙語、手機/A4/大字;急症時整塊不出現;「不知道」顯示「還沒問」 | D41 已核准;內容 3 個主題由 Ting 直接核准(SOL 沒審),其餘與正式開放還沒有 |
 | 4 | **P10 圖譜** | `js/knowledge-explorer.js`(6,367 對關係) | 步驟 0;13 個 id 對照在 `docs/ANTIGRAVITY_HANDOFF.md`「P09 / P10 / P11 架構審查」 | 顯示層 | 不手填反向關聯;沒來源的邊不畫;退役 id 不顯示 | 症狀/疾病/證型/穴位/方劑/理學檢查六類可逐層展開;一次只開一層;未解析引用維持 5 以下 | 否 |
 | 5 | **臨床流程** | `js/preshift-ui.js`、`js/clinical-brief-ui.js`、`js/prepost-ui.js`、AVS checkout、`AcuTingCaseLearning.audit()` | Track 3 的衛教步驟 | 顯示與版面 | 不加新表單欄位;不合併 D39 的六類來源;不動寫入閘門 | 用虛構病例走完 診前→上次治療→診斷→SOAP→結帳→追蹤,**點擊數比現在少**,前後都要量 | 改流程順序前先給她看 |
 
@@ -57,11 +63,11 @@
 
 ## 2026-12-24 Claude｜C11 工程接管(Ting 核准,T1、T2、T4、T5 已上線)
 
-- main `a29837b0`。沒上線:衛教原型(等 D41)、精簡門診流程(只在練習站,等 Ting)。
+- main `a29837b0`。沒上線:衛教原型(D41 已於 2026-12-24 核准架構;下背痛、頭痛、經痛 3 個主題由 Ting 直接核准,SOL 沒審;尚未接進結帳)。精簡門診流程同日由 Ting 核准上線,程式在 `js/preshift-ui.js`(`openCheckout`、`wireCheckout`);C8 落地改到結帳按鈕列時,要保留 `#avsFinalizeBtn`。
 
-- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型 `claude/c11-r4-prototype-20261224` 另一條,D41 核准前不併。
-- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。`?flow=short` 是等 Ting 決定的精簡流程。
-- 等 C8 落地才做:結帳視窗英文化(C8 正在改 `app.js` 同一段)。
+- 疊起來的順序:`claude/c11-p09-language-20261224` → `claude/c11-p11-exam-20261224` → `claude/c11-p10-graph-20261224` → `claude/c11-flow-20261224`。最後一條已含前三條。衛教原型與存檔層(`claude/c11-r4-prototype-20261224`)已於同日併入 main;index.html 沒有載入衛教畫面,也沒有畫面會寫那四欄。
+- 要測病例畫面不用開 wrangler:`node prototypes/clinic-flow/server.mjs`(四位虛構病人,記憶體病例庫)。頁面就是正式的 `index.html`。
+- C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
 ## 2026-12-24 Codex｜P11 入診考學習預覽
@@ -109,10 +115,13 @@
 - `codex/c5-ui-verification` 承接 C0–C4 與 learning-hub 1f61ca03，基準 cc267d8e，產品 197ee7e6。只審整合差異。舊入口說明由本段取代。學習中心直接預覽 `#ws/study`，正式導覽保留 `#ws/learn`，病症單卡 `?preview=condition#ws/condition`。未合入 main 或部署。
 - 路徑以 `git diff --name-only cc267d8e...197ee7e6` 為準。app.js、index.html、styles.css、js/ 顯示層和 router、scripts/ 顯示測試與清單、兩份交接。與本輪主線比無 data/、src/ 差異。日誌保留兩邊。主線新增的安全攔截未修改。
 - 24ba3b43 本機 Chromium 1280×900，同版正常頁與預覽各五次，毫秒中位/最慢。首次 2320.8/2579.8 → 502.1/557.1，再入 498.1/527.4 → 115.4/148.1，DOM 37478 → 2020。headache 28 筆，64.1/69.4 → 66.1/74。選第二張 33.7/114.5 → 34.1/50.2（原版展開定位，預覽替換單卡）。跨頁回程 85/131.1 → 82.4/94.3。搜尋與選卡中位未改善。未量正式網站速度。
+- **執行方式(12/24)**:`node scripts/build-site.js` 後跑 `PLAYWRIGHT_DIR=<playwright-core 目錄> node scripts/run-browser-checks.js [檔名片段]`,6 支一次跑,任一支失敗就 exit 1。**直接 `node scripts/validate-xxx.js` 跑這 6 支會 exit 0 但什麼都沒測**;它們不在 CI。
 - Playwright CLI run-code 於 127.0.0.1:18441，scripts/validate-{workspace-display,condition-preview,reader-resilience,language-render,study-preview,preshift-return-ui}.js。前 3 支於同步前驗證 19 路由 × 5 寬 × 2 語言、切卡、離線已載入內容、延遲 800 ms、長字、合成警示缺譯、觸控模擬、Tab、列印事件與 CSS 2 倍。後 3 支於同步後驗證 17 組語言與讀取狀態、CH A 304/304 對 305 卡、C 181/181 含蠲痹湯、理學檢查 50 張、自測、兩條關聯路徑、合成新複診。正式登入、實機與實體列印未測。
 - 診前從已選病人按最近用穴或追問各一次，無手動捲動。390/1280 原追問底端距卡頂 1593/1392 px，新增原方藥連結後 1792/1450 px。查穴一次加返回一次，原版退回速查，現於五尺寸詳情與展開狀態保留，偏移 0 px。關聯方藥只限已解析結構化 ID，Esc 返回。Public EN 已載入合成資料仍顯示計數與最近病例，是否改權限請 Ting / Claude 裁定。未載入改顯示未知，未改存取規則。
 - `git diff --check`、`node scripts/check-delivery-scope.js --strict codex/c5-ui-verification` HARD 0 / SOFT 10（病例顯示、測試腳本），`node scripts/validate-<name>.js` 的 ui-freeze、knowledge-explorer、symptom-standard、comparison-standard、interactions、content-junk、case-learning、import-receipt、preshift、preshift-export、learning-queue、school-exam-scope、knowledge-parts，以及 test-safety-direction-regressions、build-data、build-site 均 exit 0。160/62/222/45，學習佇列 61+1 失敗 → 62 通過，安全 26。症狀 154、鑑別 43、關係 6379（主線 +12），5 未解析、1 無直接關聯保留。CI 逐 SHA 查 GitHub。P09 接資料混語、警告原文，P11 接 17 類校內範圍。
 ## Codex｜Priority 0 單一審核版
+
+- `codex/p09-mobile-review`（同步 410eb27e）沿用 C11 的語言與原文標示，手機四個操作移至頁首，資料狀態改為頁內顯示。 validate-language-render passed，34 → 37 checks，writes 0。 待審，未部署。
 
 - [#140](https://github.com/guot-beep/acuting-os/pull/140) 沿用 `codex/learning-hub` 作交付分支，整合提交 `ed130a56` 的第一父為 C5 `e48dad30`（已包含 Hub `1f61ca03`），第二父為 main `5682e12d`。不再分別合併 C1–C5 或舊預覽。直達 `#ws/study`，正式導覽仍為 `#ws/learn`。待審，未部署。
 - 範圍 HARD 0、SOFT 9。臨床摘要只動顯示，八支腳本是唯讀報表或 UI 回歸。附錄 C 改驗 181 張，診前返回須等穴位頁真正掛載，原時間上限、狀態及位移檢查保留。P09、P11 另排。
@@ -180,6 +189,27 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 
 **同一輪另外核對了 Antigravity 夜間整理與 P22 重交稿**,結果在 `docs/ANTIGRAVITY_HANDOFF.md`「第十一輪」。**SOL／Ting 注意**:夜間整理的穴位矩陣把別穴的針法接到期門等穴上(寫成直刺,講義是斜刺),灸法矩陣漏掉 17 穴「不建議灸」的原文;兩份都不要拿來裁定。線上的卡沒有受影響。
 
+## 2026-12-25 Claude:線上西藥安全修正入庫(C3 85 條、C2 145 條,45 張藥卡)
+
+- SOL 逐條裁定,Ting 2026-12-25「西藥修正上線，排程繼續」。入庫 commit `608e6e20`,核准檔與回滾檔在 `data/ingest/approvals/`、`data/ingest/audit/`。
+- 退回:`node scripts/knowledge-ingest.js rollback <稽核檔>`,先退 C2 再退 C3,然後 build-data。
+- 還沒做:rivaroxaban 主標籤換成 XARELTO;atropine 3 條等針劑與眼藥水分開。
+
+## 2026-12-24 Claude:審核佇列第十四輪,線上西藥修正稿(已入庫,見上一段)
+
+- 分支 `claude/c3-live-drug-safety-20261224` @ `2f740a77`:C3 85 條加 C2 143 條,改 45 張線上藥卡,其中 36 張有 SOL 標成 P0 的句子。正式資料還沒動,沒有核准檔。
+- 兩份一起模擬寫入最新 main:228 條全部寫入,6 項檢查全過,缺陷數沒有變多;印出 6 張卡讀過。
+- 還沒完:14 條「監測補充」的英文與 ticagrelor 一處黑框誤標沒給 SOL 看過;rivaroxaban 主標籤還沒換成 XARELTO;atropine 3 條暫停。
+- 新登記欄位 `monitoring_note_en`(中文欄的英文對側,畫面本來就會印)。
+- P12 新卡:36 條來源缺口已裁並套進稿件;上線前要先登記 152 張的 DailyMed 與 MedlinePlus。
+
+## 2026-12-24 Claude:審核佇列第十三輪與 SOL 直接送審
+
+- Ting 12/24 授權 Claude 直接把 C1–C5 交給 ChatGPT SOL,不再人工轉貼。送審包與裁定原文都放 `docs/research_packs/sol_batches_20261224/`。C4、C5 就是 SOL 已裁過的 P20 第一批 21 張,不重問,由 P20 複審涵蓋。
+- 佇列 44 包,待核准 3,843 → 3,864、退件 101 → 80。正式醫學資料 0 筆變動,網站不變。
+- **線上 65 張西藥的禁忌欄全部對過標籤禁忌節**:6 張少列標籤明列的禁忌(heparin 缺 HIT 病史、carvedilol 缺嚴重肝功能不全與過敏史、phenytoin 缺肝毒性病史與 delavirdine、carbamazepine 缺 nefazodone、propranolol 與 diltiazem 缺過敏),已補進 C3(Q7)送審。黑框沒有整個主題缺漏。
+- Antigravity 重交結果見 `docs/ANTIGRAVITY_HANDOFF.md`「第十三輪」。
+
 ## 2026-12-24 Claude:審核佇列第十二輪(P12 西藥、P21 與 R4 重交)
 
 - 佇列 44 包,待核准 3,831 → 3,843、退件 113 → 101。正式醫學資料 0 筆變動,網站不變。
@@ -226,7 +256,7 @@ C6 量了 15 個主題的「症狀→病症→檢查」,C7 量了斷鏈與同名
 - **Codex**:照契約 §7 用虛構資料做畫面原型,留在自己的分支。不併 main、不接真實病例;Mode B 預設不出現。
 - **SOL 要審**:DEC_05 補洞後的 Rev 8、P0 七條安全內容、4 個收下的 safety token 各自擋什麼、兩張新卡(`data/staging/package08/r4_cards/`)。
 - **Ting 已授權**(2026-12-22):P08 研究與 staging 解除暫停,R4 可動工;正式上線繼續暫停。
-- **Ting 要裁**:D41。
+- **Ting 已核准**(2026-12-24):D41,只含架構。正式開放與 Mode B 另外裁。
 - **引擎修正**:`knowledge-ingest` 新增症狀卡時,`taxonomy_ids` 改對分類詞彙表。以前任何新症狀卡都會被誤擋。
 - **已知問題(現行 `js/avs.js`,這次沒動)**:`normalizeSafetyFlags` 不認否定句與過去式。「not pregnant」「無糖尿病」「warfarin stopped 2024」「aspirin allergy」都會被當成「有」;
   反過來,SOAP 表單提示文字教人填的 `safety.anticoagulant_use` 對不上任何建議規則,抗凝血提醒不會出現。`findBannedTokens` 也不擋 `herb.`、`formula.`、`note.`、`case.` 代碼。
@@ -679,14 +709,14 @@ ChatGPT 讀完後，先用三句話說你理解的分工，再等 Ting 給一位
 **`acuting-preshift-export-v1` 的 data 形狀**(每位病人一筆,照 picks 順序;找不到 / 重複勾的列在 `skipped`):
 `{ schema, date, generatedAt, notice, patients: [{ time, identity: { patientCode, caseId, displayCode, sexAge, caseTitle }, chiefComplaint,
 diagnosis: { western, tcmDisease, tcmPattern: { items, source: "recorded", field }, lastRecordedPattern: { text, visitDate, provider, source } | null },
-safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family }], interactionChecked, problems: [{ level, text, source }] },
+safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family }], interactionChecked, interactionNote, problems: [{ level, text, source }] },
 lastTreatment: { visitDate, daysSince, provider, pattern, treatmentPrinciple, pathomechanism, sets: [{ head, items }], method, herbs: { issued, notConfirmed } } | null,
 recentPoints: [≤3 { visitDate, provider, sets }], outcomes: [≤5 { visitDate, outcomes, verdict, prePost, metrics }], ask: [{ text, source }], learning: [...], redactedLines }], skipped: [{ caseId, reason }], redactedLines }`
 - 切面 = 診前單的 `before`:**今天與之後的就診不進來**(含當天的學習項目)。初診 → `lastTreatment: null`,Markdown 寫「初診」。
 - 每個欄位都是 `build()` / `summarizeCase()` 已經算好的,或原欄位照搬:`sets` = `summary.quick.treatment.sets`、`ask` = `summary.quick.ask`、`attention` / `problems` = summarizeCase 的、方藥開立狀態 = build 的 `rx` / `unverifiedRx`。治則、病機用原欄位全文(summarizeCase 的 `principle` 會截在 80 字)。
 - 學習層只帶 `review` 是 `reviewed` / `confirmed_by_preceptor` 的;**沒標 review 的一律不帶**(D39 預設就是 unreviewed)。不帶 `author` / `createdAt`。
 - 自由文字裡含計費碼(規則同格式閘門)/ 電話 / email / 生日 / 保險字樣的**那一行整行拿掉**,只記行數 `redactedLines`,Markdown 開頭寫「另有 N 行…已整行拿掉」。同一行的臨床字也會一起拿掉 —— 這是刻意的(寧可少,不外流)。
-- `interactionChecked: false`(模組或知識庫沒載入)→ Markdown 寫「沒有跑,不代表沒有交互作用」。
+- `interactionChecked: false` = 沒有真的比到(模組或知識庫沒載入 / 用藥清單沒有西藥 / 上次沒有處方可比);`interactionNote` 寫是哪一種,Markdown 照印。`true` 但有幾項沒比到時也寫在 note。
 - 產生時間由呼叫端傳(`preshiftExport` 預設 `new Date().toISOString()`);模組本身不讀時鐘,同一個輸入逐字相同。
 
 **收據的對應規則**(六種狀態外不加新狀態):

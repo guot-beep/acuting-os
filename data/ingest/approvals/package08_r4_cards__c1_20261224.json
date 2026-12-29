@@ -1,0 +1,17 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package08",
+  "batch": "r4_cards",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-24",
+  "basis": {
+    "ting": "Ting 2026-12-24 原話:「入庫並上線」(回答「要讓肌肉痠痛和橫紋肌溶解症這兩張卡入庫並上線嗎?」)",
+    "sol_and_clinical_safety": "SOL 2026-12-24 覆審 revision 3 原文:「CARD|sym.myalgia|內容:APPROVE|臨床安全:APPROVE|6/6條全部雙項核准,允許正式知識庫入庫」;「CARD|cond.rhabdomyolysis|內容:REVISE|臨床安全:APPROVE|…僅須完成C1-15第1項文字及標籤修正,確認變更符合定稿後即可入庫,無須重新送審其餘條目」。該項已照定稿改在 revision 4,12 項逐字比對不合 0。全文 docs/research_packs/sol_batches_20261224/sol_verdict_c1_rev3_20261224.md",
+    "architecture": "2026-12-22 R4 Rev 2 架構裁定與 2026-12-23 C9:只建這兩張卡,不建 cond.doms"
+  },
+  "scope_limit": "只核准這兩張卡。edu.post_exercise_soreness 與其他衛教模組不在內",
+  "approvals": {
+    "package08.r4_cards.sym.myalgia": { "architecture": "approved", "ting": "approved", "sol": "approved", "clinical_safety": "approved" },
+    "package08.r4_cards.cond.rhabdomyolysis": { "architecture": "approved", "ting": "approved", "sol": "approved", "clinical_safety": "approved" }
+  }
+}

@@ -183,7 +183,7 @@ function runContract(b) {
     A.removeKey("k.hist"); A.removeKey("k.prune");
   }
 
-  console.log("\nT5 投影(35 張表)");
+  console.log("\nT5 投影(38 張表)");
   {
     S.load();
     S.save(FIXTURE);
@@ -201,8 +201,8 @@ function runContract(b) {
     assert.strictEqual(svc.store.get(KEYS.STORAGE), bytes, "投影重建不得動到正本");
     ok("重建投影後正本位元組不變");
     const tables = svc.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'clinical_%'").get().n;
-    assert.strictEqual(tables, 35, `投影表應 35 張,實際 ${tables}`);
-    ok("schema.sql 的 35 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary;12/01 加 visit_exam_findings、visit_referral_decisions;12/02 Phase B2 加 visit_prepost_scores),與 clinical_* 三張並存");
+    assert.strictEqual(tables, 38, `投影表應 38 張,實際 ${tables}`);
+    ok("schema.sql 的 38 張表都在(D34 加 case_icpc_chapters、case_care_contexts;11/02 加 case_category_secondary;12/01 加 visit_exam_findings、visit_referral_decisions;12/02 Phase B2 加 visit_prepost_scores;12/22 衛教契約 §4 加 case_clinical_states、case_thermal_sensation、case_food_preferences),與 clinical_* 三張並存");
 
     // Phase B2:同一診治療前 / 後分數有去處;'' = 沒量 → NULL,0 = 量了 0 分 → 0(D4 不合併)
     {

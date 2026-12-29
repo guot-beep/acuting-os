@@ -29,11 +29,11 @@ function makeDocument(withMeta) {
     set innerHTML(html) {
       this.children = []; this.text = "";
       const stack = [this];
-      for (const m of html.matchAll(/<(\/?)([a-z0-9]+)((?:\s+[a-z-]+(?:="[^"]*")?)*)\s*>|([^<]+)/g)) {
+      for (const m of html.matchAll(/<(\/?)([a-z0-9]+)((?:\s+[a-z0-9-]+(?:="[^"]*")?)*)\s*>|([^<]+)/g)) {
         if (m[4]) { const t = new El("#text"); t.text = m[4]; stack[stack.length - 1].appendChild(t); continue; }
         if (m[1]) { assert.strictEqual(stack.pop().tag, m[2], "HTML 標籤沒有成對"); continue; }
         const e = new El(m[2]);
-        for (const a of m[3].matchAll(/([a-z-]+)(?:="([^"]*)")?/g)) e.attrs[a[1]] = a[2] || "";
+        for (const a of m[3].matchAll(/([a-z0-9-]+)(?:="([^"]*)")?/g)) e.attrs[a[1]] = a[2] || "";
         stack[stack.length - 1].appendChild(e);
         if (!["input", "br"].includes(m[2])) stack.push(e);
       }
@@ -66,6 +66,7 @@ function makeDocument(withMeta) {
     querySelector: (s) => html.querySelector(s),
     addEventListener: (t, fn) => listeners.push([t, fn]),
     removeEventListener: (t, fn) => { const i = listeners.findIndex((l) => l[0] === t && l[1] === fn); if (i >= 0) listeners.splice(i, 1); },
+    emit(t) { listeners.filter((l) => l[0] === t).forEach((l) => l[1]({})); },
     press(key, extra) {
       const ev = { key, prevented: false, stopped: false, preventDefault() { this.prevented = true; }, stopPropagation() { this.stopped = true; }, ...extra };
       listeners.filter((l) => l[0] === "keydown").forEach((l) => l[1](ev));
@@ -85,8 +86,8 @@ function appBootSource(app) {
     "\nglobalThis.appBoot = { cases: clinicalCases, lock: () => clinicalStoreIntegrityError, persist: persistClinicalCases };";
 }
 
-function boot(src, { setup = false, reply = null, sabotage = null } = {}) {
-  const doc = makeDocument(true), calls = [], ls = new Map();
+function boot(src, { setup = false, reply = null, sabotage = null, english = false } = {}) {
+  const doc = makeDocument(true), calls = [], ls = new Map(english ? [[MODE_KEY, "english"]] : []);
   const g = {
     document: doc, console: { error() {}, log() {}, warn() {} }, JSON, Map, Set, Date, Object, Array, String, Number, Error, Promise,
     location: { hostname: "acuting-os.guotingru.workers.dev", reloads: 0, reload() { this.reloads++; } },
@@ -111,6 +112,7 @@ function boot(src, { setup = false, reply = null, sabotage = null } = {}) {
   return { g, doc, calls, ls, alerts };
 }
 
+const MODE_KEY = "acuting-content-mode-v1";
 const PROMPT = "acuting-passphrase-prompt", BADGE = "acuting-sqlite-badge", BAR = "acuting-clinical-lock-bar";
 
 function runAll(src, app = APP_SRC) {
@@ -172,6 +174,21 @@ function runAll(src, app = APP_SRC) {
       assert(prompt(w).querySelectorAll("input").every((i) => i.value === ""), "留著打到一半的字");
     });
   }
+  // ── 語言(2026-12-25):英文模式的框、徽章、橫條、錯誤訊息都不准夾中文;切換語言時徽章與橫條跟著換 ──
+  const HAN = /[\u3400-\u9fff]/;
+  const words = (el) => [el, ...el.walk()].map((e) => e.text + (e.attrs.placeholder || "")).join(" ");
+  for (const setup of [false, true]) check((setup ? "[第一次設定框] " : "[輸入框] ") + "英文模式整框是英文,切回中文時徽章與橫條跟著換", () => {
+    const w = boot(src, { setup, english: true }), p = w.doc.getElementById(PROMPT);
+    assert(/case passcode/.test(p.textContent), "框不是英文"); assert(!HAN.test(words(p)), "框裡還有中文:" + words(p));
+    const form = p.querySelector("form"), err = p.querySelector("[data-err]"), inputs = p.querySelectorAll("input");
+    form.fire("submit"); assert(err.textContent && !HAN.test(err.textContent), "空送出的訊息:" + err.textContent);
+    inputs.forEach((i) => { i.value = "fake-wrong"; }); form.fire("submit"); assert(err.textContent && !HAN.test(words(p)), "打錯的訊息:" + words(p));
+    w.doc.press("Escape");
+    const hosts = [BADGE, BAR].map((id) => w.doc.getElementById(id));
+    hosts.forEach((h) => assert(/locked|No passcode/.test(words(h)) && !HAN.test(words(h)), "入口不是英文:" + words(h)));
+    w.ls.set(MODE_KEY, "bilingual"); w.doc.emit("acuting:content-mode");
+    hosts.forEach((h) => assert(/病例/.test(words(h)) && !/Enter|Set a/.test(words(h)), "切回中文沒有跟著換:" + words(h)));
+  });
   check("送出仍照舊:錯的留在框裡、對的才存通行證並重新載入", () => {
     const w = boot(src), p = w.doc.getElementById(PROMPT), input = p.querySelector("input"), form = p.querySelector("form");
     input.value = "fake-wrong"; form.fire("submit");
@@ -225,7 +242,7 @@ passed.forEach((n) => console.log("PASS", n));
 
 // ── 負控 ────────────────────────────────────────────────────────────────
 const MUTANTS = [
-  ["兩個框都拿掉「先看知識庫」按鈕", (s) => s.split("      DISMISS_BUTTON +\n").join("")],
+  ["兩個框都拿掉「先看知識庫」按鈕", (s) => s.split("      dismissButton() +\n").join("")],
   ["按鈕還在但按了沒反應", (s) => s.replace('.addEventListener("click", close);', '.addEventListener("dblclick", close);')],
   ["Esc 沒接上", (s) => s.replace('d.addEventListener("keydown", onKey, true);', "")],
   ["關框後沒拆掉 Esc 監聽", (s) => s.replace('d.removeEventListener("keydown", onKey, true);', "")],
@@ -235,6 +252,8 @@ const MUTANTS = [
   ["沒有再叫出來的入口", (s) => s.replace("renderLockEntry(needsSetup, openPrompt);", "")],
   ["徽章只有字、按了沒反應", (s) => s.replace('b.addEventListener("click", open);', "")],
   ["橫條漏掉病例頁", (s) => s.replace('CLINICAL_WORKSPACES = ["cases", ', "CLINICAL_WORKSPACES = [")],
+  ["語言設定沒讀(永遠中文)", (s) => s.replace('=== "english" ? en : zh', '=== "english" ? zh : zh')],
+  ["切換語言時入口不重寫", (s) => s.replace('d.addEventListener("acuting:content-mode"', 'd.addEventListener("never"')],
   ["設定狀態跳成登入框", (s) => s.replace("(needsSetup ? renderSetupPrompt : renderPassphrasePrompt)", "(renderPassphrasePrompt)")],
 ];
 const APP_MUTANTS = [

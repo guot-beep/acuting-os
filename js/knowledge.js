@@ -3970,6 +3970,17 @@
      * precautions 用警示樣式且排在 can_treat 前面:讀的人要先知道什麼不能碰。
      * 長段落(西醫病理/脈絡)收在 <details> 裡,免得把卡片撐爆 —— 但預設收合的是
      * 敘述性內容,安全相關的一律攤開。 */
+    /* 標題的第二道判斷(2026-12-25 修 bug,Ting 核准):句子先講限制,標題就是限制。
+     * canIsExclusion 只認得十幾個固定說法,「針灸無法治療或縮小動脈瘤」「不可用於急性產後出血」
+     * 「疑似GCA屬於轉診」都漏掉,照樣印在「針灸可作為」底下(中文 108 張、英文 131 張)。
+     * 比的是先後,不是有沒有否定字:「可作為輔助照護,不可取代藥物」先講用途,標題不變;
+     * 「無進行性缺損者,可作為…」的「無」是條件,所以不認單獨的「無、非、未」。 */
+    const SCOPE_LIMIT = /不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
+    const SCOPE_ROLE = /(?:^|[^不])可(?!能傷及|逆|疑)|輔助|支持|偶用於|改善眼位|\badjunct|\bsupport|\b(?:may|can|could) (?!not\b|injure|puncture)|\bhelp(?:s|ing)?\b|\b(?:commonly|occasionally|often) used\b|\breport some\b/i;
+    const opensWithLimit = (t) => {
+      const limit = t.search(SCOPE_LIMIT), role = t.search(SCOPE_ROLE);
+      return limit >= 0 && (role < 0 || limit < role);
+    };
     const scopeBlock = (c) => {
       const s = (contentMode === "english" ? c.acupuncture_scope_en : c.acupuncture_scope_zh)
         || c.acupuncture_scope_zh || c.acupuncture_scope_en;
@@ -3983,11 +3994,14 @@
        * 而打架的方向剛好是危險的那一邊。標題跟著內容走,不要假設欄位語氣。 */
       const canText = usableText(s.can_treat);
       const canIsExclusion = /不適用|不屬|不得|絕不應|不應以|須立即|not applicable|outside (routine|the scope)|should never|is an emergency|requires emergency/i.test(canText);
+      const canIsLimit = canIsExclusion || opensWithLimit(canText);
+      // 這類句子後半常接「至多可輔助…」,英文印 Out of scope 會變成另一種相反,所以分開。
+      const limitEn = canIsExclusion ? "⚠️ Out of scope" : "⚠️ Acupuncture scope limits";
       const body = [
         row(modeText("⚠️ 不可單獨處理 / 注意", "⚠️ Precautions"), s.precautions, "k-scope-precaution"),
-        row(canIsExclusion ? modeText("⚠️ 針灸範圍限制", "⚠️ Out of scope")
-                           : modeText("針灸可作為", "Acupuncture may serve as"),
-            s.can_treat, canIsExclusion ? "k-scope-precaution" : "k-scope-can"),
+        row(canIsLimit ? modeText("⚠️ 針灸範圍限制", limitEn)
+                       : modeText("針灸可作為", "Acupuncture may serve as"),
+            s.can_treat, canIsLimit ? "k-scope-precaution" : "k-scope-can"),
         row(modeText("共同照護", "Co-management"), s.co_management, "k-scope-co"),
       ].join("");
       if (!body) return "";
@@ -3995,10 +4009,11 @@
        * 我自己差點重蹈覆轍:把 Cochrane 的引用與「HG 專屬證據不足」寫進 note,
        * 寫完才發現畫面不讀這個欄位,等於寫進一個看不見的抽屜。 */
       const note = usableText(s.note);
+      /* 沒有來源也要說出來(2026-12-24 Ting 核准):以前空著就整行不印,讀的人分不出「沒查過」和「漏印」。 */
       return `<div class="k-condition-scope"><strong>${esc(modeText("針灸範圍 Scope", "Acupuncture scope"))}</strong>
         ${body}
         ${note ? `<p class="k-scope-note">${esc(note)}</p>` : ""}
-        ${usableText(s.source) ? `<small>${esc(modeText("來源:", "Source: "))}${esc(readerSource(usableText(s.source)))}</small>` : ""}</div>`;
+        <small class="k-scope-source">${esc(modeText("來源:", "Source: "))}${esc(usableText(s.source) ? readerSource(usableText(s.source)) : modeText("未載明", "not recorded"))}</small></div>`;
     };
 
     const riskBlock = (c) => {
@@ -4057,6 +4072,8 @@
       ["sensory_loss_safety_zh", "感覺缺失時的針刺／施灸安全", "Needling and heat safety with sensory loss"],
       ["local_needling_contraindications_zh", "患部局部施術禁忌", "Local needling contraindications"],
     ];
+    /* 資料裡的 **重點** 印成粗體,不印星號。只吃已經 esc() 過的字。 */
+    const boldMarks = (escaped) => { return escaped.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"); };
     const protocolEvidenceBlock = (c) => {
       const ev = c && c.acupoint_protocol_evidence;
       if (!ev || !ev.protocol_status) return "";
@@ -4064,7 +4081,8 @@
       if (!L) return "";
       const [zh, en, fg, bg] = L;
       const sourceLine = value => /[\u3400-\u9fff]/.test(value) ? modeText(value, "Original text: Chinese · " + value) : value;
-      const note = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
+      const noteZh = usableText(ev.evidence_note_zh), noteEn = usableText(ev.evidence_note_en);
+      const note = contentMode === "english" && noteEn ? "" : noteZh;      // 英文模式有譯文就不再印中文
       const rationale = contentMode === "english"
         ? (usableText(ev.point_rationale_en) || usableText(ev.point_rationale_zh))
         : usableText(ev.point_rationale_zh);
@@ -4073,8 +4091,8 @@
       return `<div class="k-protocol-evidence" style="background:${bg};color:${fg};padding:8px 12px;border-radius:6px;margin:6px 0;font-size:0.92em;">
         <strong>${esc(modeText(zh, en))}</strong>
         ${rationale ? `<p style="margin:4px 0 0;">${esc(sourceLine(rationale))}</p>` : ""}
-        ${note ? `<p style="margin:4px 0 0;">${esc(sourceLine(note))}</p>` : ""}
-        ${noteEn && noteEn !== note ? `<p lang="en">${esc(sourceLine(noteEn))}</p>` : ""}
+        ${note ? `<p style="margin:4px 0 0;">${boldMarks(esc(sourceLine(note)))}</p>` : ""}
+        ${noteEn && noteEn !== note ? `<p lang="en" style="margin:4px 0 0;">${boldMarks(esc(sourceLine(noteEn)))}</p>` : ""}
         ${conflict ? `<p style="margin:4px 0 0;"><strong>${esc(modeText("與現有卡片說法衝突", "Conflicts with the existing card"))}：</strong>${esc(
             sourceLine([conflict.existing_says, conflict.source_says].filter(Boolean).join(" ／ ")))}</p>` : ""}
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
@@ -4178,11 +4196,11 @@
     const longTextBlock = (c, labelZh, labelEn, zhKey, enKey) => {
       const text = usableText(contentMode === "english" ? (c[enKey] || c[zhKey]) : (c[zhKey] || c[enKey]));
       if (!text) return "";
-      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${esc(originalText(text)).replace(/\n/g, "<br>")}</p></details>`;
+      return `<details class="k-condition-related"><summary>${esc(modeText(labelZh, labelEn))}</summary><p>${boldMarks(esc(originalText(text))).replace(/\n/g, "<br>")}</p></details>`;
     };
 
     /* 名稱歷史(D38 第 8 點):病名會改(PCOS → PMOS,Lancet 2026-05-12),代碼不改。
-       正本是 name_history;每一列都畫出狀態、日期與出處連結。沒有出處的列照畫,但標「⃠ 沒有來源」——
+       正本是 name_history;每一列都畫出狀態、日期與出處連結。沒有出處的列照畫,但標「⊘ 沒有來源」——
        不靜默丟掉(validate-name-history.js 本來就不准沒來源的列進庫,這裡是第二道)。 */
     const sourceLabel = (url) => {
       const m = String(url || "").match(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/);
@@ -4191,7 +4209,7 @@
     };
     const sourceAnchor = (url) => (/^https?:\/\//.test(String(url || ""))
       ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel(url))} ↗</a>`
-      : `<span class="k-muted">${esc(modeText("⃠ 沒有來源", "⃠ no source"))}</span>`);
+      : `<span class="k-muted">${esc(modeText("⊘ 沒有來源", "⊘ no source"))}</span>`);
     const nameHistoryBlock = (c) => {
       const rows = asList(c.name_history).filter((h) => h && h.name_en);
       if (!rows.length) return "";

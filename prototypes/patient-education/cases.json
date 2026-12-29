@@ -1,0 +1,327 @@
+{
+ "note": "全部虛構,不是任何病人。警訊文字取自 red_flag_registry.json。",
+ "cases": [
+  {
+   "id": "demo-neck",
+   "title": [
+    "肩頸痛:什麼都還沒問",
+    "Neck pain: nothing asked yet"
+   ],
+   "visitId": "v-demo-1",
+   "visitDate": "2026-12-24",
+   "soap": {
+    "westernConditionLinks": [
+     "cond.neck_pain_stiff"
+    ],
+    "tcmPatternSelections": [
+     {
+      "patternId": "pattern.blood_stasis",
+      "source": "ai_learning"
+     }
+    ],
+    "symptomLinks": [
+     "sym.neck_pain"
+    ]
+   },
+   "redFlagScreen": {
+    "status": "done",
+    "flags": []
+   },
+   "redFlagOptions": [
+    {
+     "red_flag_id": "rf.neck_pain_stiff.legacy01",
+     "escalation_level": "emergency",
+     "text": [
+      "發燒合併頸部僵硬、畏光 → 排除腦膜炎（急症）",
+      "Fever with neck stiffness and photophobia → rule out meningitis (emergency)"
+     ]
+    },
+    {
+     "red_flag_id": "rf.neck_pain_stiff.legacy02",
+     "escalation_level": "same_day",
+     "text": [
+      "外傷後頸痛 → 排除骨折或韌帶損傷，勿貿然活動",
+      "Neck pain after trauma → rule out fracture or ligament injury, do not force motion"
+     ]
+    },
+    {
+     "red_flag_id": "rf.neck_pain_stiff.legacy03",
+     "escalation_level": "routine_follow_up",
+     "text": [
+      "上肢放射麻木無力 → 考慮神經根病變",
+      "Radiating arm numbness/weakness → consider radiculopathy"
+     ]
+    }
+   ],
+   "clinicalStates": [],
+   "functionalStatus": {},
+   "handoutPreference": {
+    "language": ""
+   }
+  },
+  {
+   "id": "demo-back",
+   "title": [
+    "下背痛:吃抗凝血藥、腳部溫覺減退",
+    "Low back pain: on an anticoagulant, reduced foot sensation"
+   ],
+   "visitId": "v-demo-2",
+   "visitDate": "2026-12-24",
+   "soap": {
+    "westernConditionLinks": [
+     "cond.chronic_low_back_pain"
+    ],
+    "symptomLinks": [
+     "sym.low_back_pain"
+    ]
+   },
+   "redFlagScreen": {
+    "status": "done",
+    "flags": []
+   },
+   "redFlagOptions": [
+    {
+     "red_flag_id": "rf.chronic_low_back_pain.legacy01",
+     "escalation_level": "emergency",
+     "text": [
+      "鞍區麻木、大小便失禁 → 馬尾症候群，急診",
+      "Saddle anaesthesia, bowel/bladder incontinence → cauda equina, emergency"
+     ]
+    },
+    {
+     "red_flag_id": "rf.chronic_low_back_pain.legacy02",
+     "escalation_level": "same_day",
+     "text": [
+      "夜間痛、體重減輕、癌症病史 → 排除轉移或腫瘤",
+      "Night pain, weight loss, cancer history → rule out metastasis or tumour"
+     ]
+    },
+    {
+     "red_flag_id": "rf.chronic_low_back_pain.legacy03",
+     "escalation_level": "same_day",
+     "text": [
+      "發燒、靜脈藥癮、免疫低下 → 排除脊椎感染",
+      "Fever, IV drug use, immunosuppression → rule out spinal infection"
+     ]
+    },
+    {
+     "red_flag_id": "rf.chronic_low_back_pain.legacy04",
+     "escalation_level": "same_day",
+     "text": [
+      "重大外傷或骨鬆長者輕微外力後痛 → 排除壓迫性骨折",
+      "Major trauma, or minor force in osteoporotic elderly → rule out compression fracture"
+     ]
+    }
+   ],
+   "clinicalStates": [
+    {
+     "key": "safety.anticoagulant",
+     "state": "known_present",
+     "asOf": "2026-11-10",
+     "visitId": "v-demo-0",
+     "source": "recorded",
+     "confirmedBy": "",
+     "reason": ""
+    }
+   ],
+   "functionalStatus": {
+    "fallRisk": "present",
+    "thermalSensation": [
+     {
+      "site": "foot",
+      "state": "impaired",
+      "asOf": "2026-11-10"
+     }
+    ]
+   },
+   "handoutPreference": {
+    "language": "zh-Hant"
+   }
+  },
+  {
+   "id": "demo-migraine",
+   "title": [
+    "偏頭痛:出現急症警訊",
+    "Migraine: emergency warning sign"
+   ],
+   "visitId": "v-demo-3",
+   "visitDate": "2026-12-24",
+   "soap": {
+    "westernConditionLinks": [
+     "cond.migraine"
+    ],
+    "symptomLinks": [
+     "sym.headache"
+    ]
+   },
+   "redFlagScreen": {
+    "status": "done",
+    "flags": [
+     {
+      "red_flag_id": "rf.migraine.legacy01",
+      "escalation_level": "emergency"
+     }
+    ]
+   },
+   "redFlagOptions": [
+    {
+     "red_flag_id": "rf.migraine.legacy01",
+     "escalation_level": "emergency",
+     "text": [
+      "霹靂性頭痛 → 排除蛛網膜下腔出血（急症）",
+      "Thunderclap headache → rule out subarachnoid haemorrhage (emergency)"
+     ]
+    },
+    {
+     "red_flag_id": "rf.migraine.legacy02",
+     "escalation_level": "emergency",
+     "text": [
+      "頭痛型態明顯改變、進行性惡化、神經缺損持續 → 影像評估",
+      "Marked change in pattern, progressive worsening, persistent deficit → image"
+     ]
+    },
+    {
+     "red_flag_id": "rf.migraine.legacy03",
+     "escalation_level": "emergency",
+     "text": [
+      "發燒合併頸僵 → 排除腦膜炎",
+      "Fever with neck stiffness → rule out meningitis"
+     ]
+    },
+    {
+     "red_flag_id": "rf.migraine.legacy04",
+     "escalation_level": "",
+     "text": [
+      "先兆持續逾一小時或每次同側 → 需進一步評估",
+      "Aura lasting over an hour or always the same side → needs further assessment"
+     ]
+    }
+   ],
+   "clinicalStates": [],
+   "functionalStatus": {},
+   "handoutPreference": {
+    "language": "en"
+   }
+  },
+  {
+   "id": "demo-cramps",
+   "title": [
+    "經痛:警訊還沒問",
+    "Period pain: warning signs not asked"
+   ],
+   "visitId": "v-demo-4",
+   "visitDate": "2026-12-24",
+   "soap": {
+    "westernConditionLinks": [
+     "cond.primary_dysmenorrhea"
+    ],
+    "symptomLinks": [
+     "sym.dysmenorrhea"
+    ]
+   },
+   "redFlagScreen": {
+    "status": "not_done",
+    "flags": []
+   },
+   "redFlagOptions": [
+    {
+     "red_flag_id": "rf.primary_dysmenorrhea.legacy01",
+     "escalation_level": "routine_follow_up",
+     "text": [
+      "疼痛型態改變或成年後才新發之痛經應排除次發性病因（如內膜異位）",
+      "Change in pain pattern or new-onset dysmenorrhea in adulthood — rule out secondary causes (e.g., endometriosis)"
+     ]
+    },
+    {
+     "red_flag_id": "rf.primary_dysmenorrhea.legacy02",
+     "escalation_level": "same_day",
+     "text": [
+      "發燒、異常分泌物提示骨盆腔感染",
+      "Fever or abnormal discharge suggests pelvic infection"
+     ]
+    },
+    {
+     "red_flag_id": "rf.primary_dysmenorrhea.legacy03",
+     "escalation_level": "emergency",
+     "text": [
+      "疑似懷孕合併劇痛需排除異位妊娠",
+      "Possible pregnancy with severe pain — rule out ectopic pregnancy"
+     ]
+    },
+    {
+     "red_flag_id": "rf.primary_dysmenorrhea.legacy04",
+     "escalation_level": "same_day",
+     "text": [
+      "止痛無效且進行性加重需進一步影像評估",
+      "Pain unresponsive to analgesia and progressively worsening — pursue imaging"
+     ]
+    }
+   ],
+   "clinicalStates": [
+    {
+     "key": "safety.pregnancy",
+     "state": "known_absent",
+     "asOf": "2026-11-20",
+     "visitId": "v-demo-0",
+     "source": "recorded",
+     "confirmedBy": "",
+     "reason": ""
+    }
+   ],
+   "functionalStatus": {},
+   "handoutPreference": {
+    "language": "ja"
+   }
+  },
+  {
+   "id": "demo-layout",
+   "title": [
+    "排版測試:韓、日、俄文",
+    "Layout test: Korean, Japanese, Russian"
+   ],
+   "visitId": "v-demo-5",
+   "visitDate": "2026-12-24",
+   "soap": {
+    "symptomLinks": [
+     "sym.fatigue"
+    ]
+   },
+   "redFlagScreen": {
+    "status": "done",
+    "flags": []
+   },
+   "redFlagOptions": [],
+   "clinicalStates": [],
+   "functionalStatus": {},
+   "handoutPreference": {
+    "language": "ko"
+   }
+  }
+ ],
+ "keyNames": {
+  "site:posterior_neck_and_upper_trapezius": [
+   "後頸與上肩",
+   "Back of neck and upper shoulders"
+  ],
+  "site:affected_shoulder_joint": [
+   "患側肩關節",
+   "Affected shoulder"
+  ],
+  "site:lumbar_paraspinal_region": [
+   "下背兩側",
+   "Lower back"
+  ],
+  "site:forehead_and_temples": [
+   "額頭與太陽穴",
+   "Forehead and temples"
+  ],
+  "site:lower_abdomen": [
+   "下腹",
+   "Lower abdomen"
+  ],
+  "site:treated_acupuncture_or_moxibustion_site": [
+   "針灸或艾灸過的部位",
+   "Needled or moxa-treated area"
+  ]
+ }
+}

@@ -28416,6 +28416,148 @@
       "source_type": "source_assisted_draft_pending_ting_verification",
       "review_status": "draft",
       "authored_by": "model_draft"
+    },
+    {
+      "id": "sym.myalgia",
+      "name_zh": "肌肉痠痛",
+      "name_en": "Myalgia",
+      "pinyin": "ji rou suan tong",
+      "pinyin_toned": "jī ròu suān tòng",
+      "aliases_zh": [
+        "肌痛",
+        "肌肉痛"
+      ],
+      "aliases_en": [
+        "Muscle pain",
+        "Muscle aches"
+      ],
+      "taxonomy_ids": [
+        "sym.pain",
+        "sym.general_limb"
+      ],
+      "tradition": "both",
+      "observation_modes": [
+        "patient_reported"
+      ],
+      "primary_mode": "patient_reported",
+      "definition_zh": "肌肉的痠、痛或觸痛,可以是局部或全身。最常見的原因是緊繃、使用過度或受傷,也可能是感染、藥物或全身性疾病的表現。它是症狀,不是診斷;與陣發性強直收縮的肌肉抽筋不同。運動後延遲性痠痛是常見的一種,但橫紋肌溶解症也會在運動後數小時到數天才痛,不能只憑時間分辨。",
+      "definition_en": "Aching, pain or tenderness felt in muscle, local or widespread. Tension, overuse and injury are the most common causes, but it can also reflect infection, medicines or systemic disease. It is a symptom, not a diagnosis, and differs from a muscle cramp, which is a sudden sustained contraction. Delayed-onset soreness after exercise is a common form, but rhabdomyolysis can also start to hurt hours to days after exertion, so timing alone cannot tell them apart.",
+      "patient_words_zh": "「全身肌肉痠痛」「運動完隔天整個腿痠到不行」「一按就痛」",
+      "patient_words_en": "\"My muscles ache all over\", \"my legs were so sore the day after I worked out\", \"it hurts when I press on it\"",
+      "clinical_attributes": {
+        "location": {
+          "applicable": true,
+          "vocabulary": "symptom_taxonomy"
+        },
+        "quality": {
+          "applicable": true,
+          "vocabulary": "symptom_quality"
+        },
+        "laterality": {
+          "applicable": true,
+          "vocabulary": "symptom_laterality"
+        },
+        "timing": {
+          "applicable": true,
+          "vocabulary": "symptom_timing"
+        },
+        "severity": {
+          "applicable": false,
+          "why": "實例值，屬病例層（§8）"
+        },
+        "duration": {
+          "applicable": false,
+          "why": "實例值，屬病例層（§8）"
+        }
+      },
+      "inquiry_zh": [
+        {
+          "dimension": "部位",
+          "why": "局部痠痛可能與使用過度或受傷有關；全身痠痛須考慮感染、藥物或全身性疾病"
+        },
+        {
+          "dimension": "時間",
+          "why": "症狀可於活動當下或之後出現；延遲性肌肉痠痛通常於運動後48–72小時最明顯，但橫紋肌溶解症亦可於數小時至數天後發病，不能單憑時間排除"
+        },
+        {
+          "dimension": "誘因",
+          "why": "新的或過量的運動、高溫暴露、外傷、擠壓傷、長時間不動或手術、癲癇發作、近期感染、脫水、酒精或其他物質使用、近期開始或調整的藥物及可能的藥物交互作用、蜱蟲叮咬"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "疼痛是否超過預期、是否出現異常疲倦或實際肌力下降、深色尿、尿量減少、水腫、嘔吐、發燒、皮疹、呼吸或吞嚥困難"
+        },
+        {
+          "dimension": "病程",
+          "why": "無急症警訊但症狀持續超過3天者，應聯絡醫師；若出現紅旗警訊，不得等待滿3天"
+        }
+      ],
+      "inquiry_en": [
+        {
+          "dimension": "Location",
+          "why": "Localized muscle pain may be associated with overuse or injury; widespread pain warrants consideration of infection, medication effects, or systemic disease"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Symptoms may develop during or after activity. Delayed-onset muscle soreness typically peaks 48–72 hours after exercise, but rhabdomyolysis may also develop hours to days later; timing alone cannot exclude it"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "New or excessive exercise, heat exposure, trauma, crush injuries, prolonged immobilization or surgery, seizures, recent infection, dehydration, alcohol or other substance use, recently initiated or adjusted medications and potential drug interactions, and tick bites"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Pain greater than expected, unusual fatigue or actual loss of muscle strength, dark urine, reduced urine output, swelling, vomiting, fever, rash, and breathing or swallowing difficulties"
+        },
+        {
+          "dimension": "Course",
+          "why": "Contact a medical provider if symptoms persist beyond three days without emergency warning signs. Do not wait three days if red flags are present"
+        }
+      ],
+      "safety_review_status": "specific_red_flags_present",
+      "safety_review_sources": [
+        "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+        "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+        "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (reviewed 2025-04-01; read 2026-12-23)",
+        "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+        "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+        "Society for Vascular Surgery: Acute Limb Ischemia — https://vascular.org/patients-and-referring-physicians/conditions/acute-limb-ischemia (read 2026-12-24)",
+        "CDC: About Necrotizing Fasciitis — https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html (read 2026-12-24)"
+      ],
+      "safety_flags": [],
+      "red_flags_zh": [
+        "肌肉疼痛明顯超過活動量應有的程度、茶色或可樂色尿、異常疲倦而無法完成平常做得到的活動，任何一項出現時，應立即停止活動並前往急診評估是否為橫紋肌溶解症，包括抽血檢驗CK及必要的重複檢驗。尿色正常或早期CK正常不能排除本病。若出現肌肉無力或其他須呼叫急救的警訊，立即撥打911或當地急救電話。",
+        "肌肉痛合併無力、肢體不能動、尿量比平常少、突然體重增加或水腫、呼吸困難、吞嚥困難、嘔吐、頸部很僵硬或高燒 → 立即撥打 911 或當地急救電話",
+        "服用statin期間出現新發且原因不明、疑與藥物相關的肌肉疼痛或其他肌肉症狀，應暫停statin並於當日聯絡開藥醫師評估。若出現疑似橫紋肌溶解症或其他急症警訊，立即依警訊前往急診或撥打911，不得等待開藥醫師回覆。未經醫師評估，不自行恢復statin。若懷疑其他藥物引起肌肉疼痛，應於當日聯絡開藥醫師，依個別藥物及病情決定是否調整，急症處理優先。",
+        "原因不明的劇烈肌肉疼痛、突然發作或快速加重的劇痛、肢體突然蒼白冰冷或麻木、局部紅腫迅速擴散並伴隨劇痛，應立即前往急診。循環不良部位出現新的疼痛、局部紅熱腫痛、蜱蟲叮咬或皮疹，應於當日聯絡醫師評估。無其他警訊但肌肉疼痛超過3天者，應聯絡醫師。若合併須呼叫急救的警訊，立即撥打911或當地急救電話。"
+      ],
+      "red_flags_en": [
+        "Muscle pain substantially greater than expected for the activity, tea- or cola-colored urine, or unusual fatigue preventing completion of previously manageable activities warrants immediately stopping activity and going to an emergency department for evaluation of possible rhabdomyolysis, including CK testing and repeat testing when indicated. Normal urine color or an initially normal CK level does not exclude rhabdomyolysis. If muscle weakness or other emergency-service warning signs are present, call 911 or the local emergency number immediately.",
+        "Muscle pain with weakness, inability to move a body part, urinating less than usual, sudden weight gain or water retention, shortness of breath, difficulty swallowing, vomiting, a very stiff neck or high fever → call 911 or the local emergency number now",
+        "If new, unexplained muscle pain or other muscle symptoms potentially related to statin therapy develop, temporarily stop the statin and contact the prescriber for evaluation that day. If rhabdomyolysis or other emergency warning signs are suspected, immediately seek emergency department care or call 911 as appropriate; do not wait for the prescriber's response. Do not restart the statin without medical evaluation. If another medication is suspected of causing muscle pain, contact the prescriber that day for medication-specific guidance. Emergency care takes priority.",
+        "Severe unexplained muscle pain, sudden or rapidly worsening severe pain, sudden pallor, coldness or numbness of a limb, or rapidly spreading redness and swelling accompanied by severe pain requires immediate emergency department evaluation. New pain in an area with impaired circulation, localized redness, warmth and swelling, a tick bite, or a rash warrants contacting a medical provider that day. Contact a provider if muscle pain persists beyond three days without other warning signs. If emergency-service warning signs are present, call 911 or the local emergency number immediately."
+      ],
+      "supporting_measurements": [],
+      "sources": [
+        "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (reviewed 2025-04-01; read 2026-12-23)",
+        "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23)",
+        "CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23)",
+        "PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+        "PMID 19005354: Return to physical activity after exertional rhabdomyolysis (abstract; read 2026-12-23)",
+        "ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24)",
+        "DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24)",
+        "Society for Vascular Surgery: Acute Limb Ischemia — https://vascular.org/patients-and-referring-physicians/conditions/acute-limb-ischemia (read 2026-12-24)",
+        "CDC: About Necrotizing Fasciitis — https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html (read 2026-12-24)"
+      ],
+      "field_sources": {
+        "definition_zh/en": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (reviewed 2025-04-01; read 2026-12-23);CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23);PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23)",
+        "inquiry_zh/en": "MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (reviewed 2025-04-01; read 2026-12-23);CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23);CDC/NIOSH: Rhabdomyolysis and Work — https://www.cdc.gov/niosh/rhabdo/about/index.html (updated 2024-05-21; read 2026-12-23);PMID 30537791: Advances in Delayed-Onset Muscle Soreness Part I (abstract; read 2026-12-23);StatPearls NBK448168 / PMID 28846335: Rhabdomyolysis (abstract; read 2026-12-24)",
+        "red_flags_zh/en": "CDC/NIOSH: Signs and Symptoms of Rhabdomyolysis — https://www.cdc.gov/niosh/rhabdo/signs-symptoms/index.html (updated 2026-10-28; read 2026-12-23);MedlinePlus: Muscle aches — https://medlineplus.gov/ency/article/003178.htm (reviewed 2025-04-01; read 2026-12-23);ACC: Statin Intolerance Tool — https://tools.acc.org/LDL/StatinIntolerance/ (read 2026-12-24);DailyMed: LIPITOR (atorvastatin), section 5.1 — https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65 (label Jul 2026; read 2026-12-24);Society for Vascular Surgery: Acute Limb Ischemia — https://vascular.org/patients-and-referring-physicians/conditions/acute-limb-ischemia (read 2026-12-24);CDC: About Necrotizing Fasciitis — https://www.cdc.gov/group-a-strep/about/necrotizing-fasciitis.html (read 2026-12-24);分級與用語依 SOL C1 裁定(2026-12-24):docs/research_packs/sol_batches_20261224/sol_verdict_c1_20261224.md",
+        "differentiation": "未填 —— 中醫鑑別要有教材頁碼才寫"
+      },
+      "source_type": "government_health_reference",
+      "review_status": "draft",
+      "authored_by": "model_draft"
     }
   ]
 }

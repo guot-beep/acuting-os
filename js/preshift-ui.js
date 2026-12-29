@@ -138,7 +138,7 @@
         <button type="button" class="ghost" data-ps-open="${attr(c.id)}">${ui("打開病例 · Case","Open case")}</button>
       </div>`})}
       ${dayVisits.length ? `<h4 class="ps-current-visit">${ui("當日紀錄 · Selected-day visits","Selected-day visits")} · ${esc(date)}</h4>` : ""}
-      ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">${ui("前後分數 / 編輯","Pre/post scores · Edit")} ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button>`).join("")}
+      ${dayVisits.map((n) => `${window.AcuTingPrePostUI?.view(n) || ""}${AcuTingClinicalBriefUI.fullSource(n)}<button type="button" class="ghost" data-ps-edit-visit="${attr(n.id)}" data-ps-case="${attr(c.id)}">${ui("前後分數 / 編輯","Pre/post scores · Edit")} ${esc(n.visitDate)} SOAP${n.visitNumber ? ` #${esc(n.visitNumber)}` : ""}</button><button type="button" class="ps-noprint" data-ps-checkout="${attr(n.id)}" data-ps-case="${attr(c.id)}">${ui("結帳 · Checkout","Checkout")}</button>`).join("")}
       <div class="ps-actions">
         <button type="button" class="ghost" data-ps-togglenote="${attr(e.id)}" aria-expanded="${open}">${ui("心得","Notes")}${notes.length ? `(${notes.length})` : ""}</button>
         ${date === today() ? `<button type="button" class="ghost" data-ps-soap="${attr(c.id)}">${ui("新增 SOAP","Add SOAP")}</button>` : ""}
@@ -234,7 +234,7 @@
   }
   // ── 貼上排程(Claude 給的那一段)→ 預覽 → 加入 ──
   let importText = "", manageOpen = false, importOpen = false, preview = null;   // preview = {date, rows, errors}
-  function importHtml() {
+  function importHtml(first = false) {
     const P_ = preview && {...preview, rows:AcuTingClinicalBriefUI.resolveScheduleRows(preview.rows)};
     let body = "";
     if (P_) {
@@ -253,13 +253,14 @@
         ${P_.date && ok ? `<button type="button" id="psImpApply">加入 ${ok} 位到 ${esc(P_.date)}</button>` : ""}
       </div>`;
     }
-    return `<details class="ps-import ps-noprint" ${importOpen ? "open" : ""}>
+    return `<details class="ps-import ps-noprint" ${importOpen || first ? "open" : ""}>
       <summary>${ui("貼上排程(Claude 給的日期 + 時間 + 代號)","Paste schedule (date, time and code from Claude)")}</summary>
       <textarea id="psImpText" rows="5" ${uiAttr("aria-label","貼上排程","Paste schedule")} ${uiAttr("placeholder","2026-12-01\n09:30 XAA\n14:30 XBB\n(一行一位,時間在前在後都可以;已在名單上的只會更新時間)","2026-12-01\n09:30 XAA\n14:30 XBB\nOne per line. Time can come first or last. Existing entries only update the time.")}>${esc(importText)}</textarea>
       <button type="button" class="ghost" id="psImpPreview">${ui("預覽","Preview")}</button>
       ${body}
     </details>`;
   }
+  // 精簡流程(Ting 2026-12-24「整套上線」):這天還沒排人時,貼上排程直接攤開在外面;有人之後收回「班表工具」。
   function wireImport(el) {
     const manage = el.querySelector(".ps-manage");
     manage?.addEventListener("toggle", () => { manageOpen = manage.open; });
@@ -271,6 +272,8 @@
       preview = null;
       el.querySelector(".ps-imp-preview")?.remove();
     });
+    // 貼上就出預覽;要不要加入仍然自己按
+    ta?.addEventListener("paste", () => setTimeout(() => el.querySelector("#psImpPreview")?.click(), 0));
     el.querySelector("#psImpPreview")?.addEventListener("click", () => {
       importText = ta ? ta.value : importText;
       const parsed = P.parseSchedule(importText, date);
@@ -430,6 +433,8 @@
       <div class="ps-prep-tools ps-noprint">
         ${exportHtml(active)}
         ${reviewHtml(entries, flagged)}
+        <button type="button" class="ghost" data-ps-handoff>${ui("匯入就診交接 · Import","Import visits")}</button>
+        ${entries.length ? "" : importHtml(true)}
         <details class="ps-manage" ${manageOpen ? "open" : ""}>
           <summary>${ui("班表工具 · Tools","Tools")}</summary>
           <div class="ps-tool-options">
@@ -437,7 +442,7 @@
             ${AcuTingClinicalBriefUI.languageControl(AcuTingClinicalBriefUI.labelMode())}
             <small>${ui("儲存位置","Storage")} · ${storeLabel()}</small>
           </div>
-          ${pickerHtml()}${newPatientHtml()}${importHtml()}
+          ${pickerHtml()}${newPatientHtml()}${entries.length ? importHtml() : ""}
         </details>
       </div>
       <div class="ps-workspace">${rosterHtml(entries)}<div class="ps-list">
@@ -608,6 +613,13 @@
         document.querySelector(".soap-prepost")?.scrollIntoView({ block: "start" });
       }
     }));
+    el.querySelectorAll("[data-ps-checkout]").forEach((b) => b.addEventListener("click", () => openCheckout(b)));
+    el.querySelector("[data-ps-handoff]")?.addEventListener("click", () => {
+      const file = document.querySelector("#importHandoffFile");
+      if (!file) return;
+      file.addEventListener("change", () => { window.location.hash = "#ws/cases"; }, { once: true });   // 配對、備份、確認都在病例頁
+      file.click();
+    });
     // 「寫今天 SOAP」(2026-12-01 整合):直接開這位病人的新 SOAP(上次內容照樣帶入),不用先找病例再按「今天就診」
     el.querySelectorAll("[data-ps-soap]").forEach((b) => b.addEventListener("click", () => {
       if (date !== today()) return;
@@ -628,6 +640,61 @@
     window.location.hash = "#ws/cases";
     if (typeof renderClinicalCases === "function") renderClinicalCases();
     setTimeout(() => document.getElementById("caseDetail")?.scrollIntoView({ block: "start" }), 0);
+  }
+
+  // ── 診前單上直接結帳(Ting 2026-12-24)──
+  // 視窗、定稿、確認、存檔都是 app.js 原本那一套;這裡只管「從哪裡開」和「定稿真的存好之後」的打勾與列印。
+  let checkoutEntry = "", openedFinal = "";   // 從診前單開的是哪一位、打開當下已有的定稿版本
+  function finalId() {
+    const { kase, note } = avsCheckoutContext();
+    return (kase && note && AcuTingAVS.latestFinalized(note.avsSnapshots || [])?.id) || "";
+  }
+  function openCheckout(b) {
+    if (typeof openAvsCheckout !== "function") return;
+    checkoutEntry = b.closest("[data-ps-entry]")?.dataset.psEntry || "";
+    selectedCaseId = b.dataset.psCase;   // eslint-disable-line no-global-assign
+    renderClinicalCases();   // 病例頁跟著換到同一位,回頭看才不會是別人
+    openAvsCheckout(b.dataset.psCheckout);
+    openedFinal = finalId();
+  }
+  // 判準是「病例裡多了一個新的定稿版本」,不是「按過按鈕」:取消確認、存檔失敗、只是打開舊的來看,都不算。
+  function finalizeAndPrint() {
+    const before = finalId();
+    document.querySelector("#avsFinalizeBtn")?.click();
+    const id = finalId();
+    if (!id || id === before) return;
+    const print = document.querySelector(`#avsCheckoutBody [data-avs-print="${CSS.escape(id)}"]`);
+    if (!print) return;
+    // 確認視窗停超過 5 秒,瀏覽器會擋掉接著跳出的列印頁。那時不硬開,請她再按一下。
+    if (navigator.userActivation && !navigator.userActivation.isActive) {
+      print.insertAdjacentHTML("beforebegin", `<p class="avs-co-note" role="status" data-ps-print-again>${ui("已定稿並存好。瀏覽器擋住了自動列印,請按「列印 / 存 PDF」。","Finalized and saved. The browser blocked automatic printing. Press 列印 / 存 PDF (Print).")}</p>`);
+      print.focus();
+      return;
+    }
+    print.click();
+  }
+  function wireCheckout() {
+    const dialog = document.querySelector("#avsCheckoutDialog"), body = document.querySelector("#avsCheckoutBody");
+    if (!dialog || !body) return;
+    new MutationObserver(() => {
+      const fin = body.querySelector("#avsFinalizeBtn");
+      if (fin && !body.querySelector("[data-ps-finalize-print]")) {
+        fin.classList.add("ghost");
+        // 字直接放在按鈕上:手機版 .dialog-actions 會藏掉 span(那是排版用的空格)
+        fin.insertAdjacentHTML("afterend", `<button type="button" data-ps-finalize-print data-mode-text data-bilingual="定稿並列印 Finalize &amp; print" data-english="Finalize &amp; print">${esc(uiText("定稿並列印 Finalize & print","Finalize & print"))}</button>`);
+        fin.nextElementSibling.addEventListener("click", finalizeAndPrint);
+      }
+      if (!dialog.open || !checkoutEntry) return;
+      const id = finalId();
+      if (!id || id === openedFinal) return;
+      openedFinal = id;
+      const box = root()?.querySelector(`[data-ps-done="${CSS.escape(checkoutEntry)}"]`);
+      if (box && !box.checked && !box.disabled) box.click();
+    }).observe(body, { childList: true });
+    dialog.addEventListener("close", () => {
+      if (checkoutEntry) root()?.querySelector(`[data-ps-done="${CSS.escape(checkoutEntry)}"]`)?.focus();
+      checkoutEntry = openedFinal = "";
+    });
   }
 
   // ── 病例頁:最後面的心得(只讀)+ 「加入今天名單」 ──
@@ -675,6 +742,7 @@
   redrawHome();
   setTimeout(redrawHome, 1500);
   window.addEventListener("hashchange", () => { const h = window.location.hash; if (!h || h === "#ws/home") redrawHome(); });
+  wireCheckout();
   const onRoute = () => { if (window.location.hash === "#ws/preshift") { store.load(); render(); } };
   window.addEventListener("hashchange", onRoute);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onRoute); else onRoute();

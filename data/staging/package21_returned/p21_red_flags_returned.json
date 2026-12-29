@@ -3,111 +3,8 @@
   "reviewed_by": "Claude",
   "method_zh": "用 Europe PMC 取得引用文獻的全文(130 篇專書章節)或摘要,逐條紅旗找對應句子。只看「這份文獻有沒有講到」,沒有裁定紅旗本身對不對。",
   "rule_zh": "白名單以外的出處放 non_whitelist_evidence;填進 evidence 會被登記表驗證器擋(RF5),卡片也會少掉「查無官方出處」。",
-  "condition_sources_returned": [
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
-      "record_id": "cond.vocal_cord_dysfunction",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders."
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
-      "record_id": "cond.vocal_cord_dysfunction",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders."
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_en",
-      "record_id": "cond.anal_fistula",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?"
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_zh",
-      "record_id": "cond.anal_fistula",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?"
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
-      "record_id": "cond.genitourinary_syndrome_menopause",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。"
-    },
-    {
-      "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
-      "record_id": "cond.genitourinary_syndrome_menopause",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。"
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
-      "record_id": "cond.melasma",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma"
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_zh",
-      "record_id": "cond.melasma",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma"
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_en",
-      "record_id": "cond.dyshidrotic_eczema",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC)."
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
-      "record_id": "cond.dyshidrotic_eczema",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC)."
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
-      "record_id": "cond.excoriation_disorder",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review"
-    },
-    {
-      "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_zh",
-      "record_id": "cond.excoriation_disorder",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review"
-    },
-    {
-      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
-      "record_id": "cond.atrial_flutter",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter"
-    },
-    {
-      "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_zh",
-      "record_id": "cond.atrial_flutter",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter"
-    },
-    {
-      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_en",
-      "record_id": "cond.gestational_diabetes",
-      "field": "field_sources.red_flags_en",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes"
-    },
-    {
-      "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_zh",
-      "record_id": "cond.gestational_diabetes",
-      "field": "field_sources.red_flags_zh",
-      "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes"
-    }
-  ],
+  "condition_sources_returned": [],
   "registry_evidence_returned": [
-    {
-      "item_id": "package21_batch2.batch7.rf.endometriosis.legacy01.evidence",
-      "record_id": "rf.endometriosis.legacy01",
-      "field": "evidence",
-      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
-    },
     {
       "item_id": "package21_batch2.batch7.rf.female_infertility.legacy03.evidence",
       "record_id": "rf.female_infertility.legacy03",
@@ -127,20 +24,8 @@
       "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
     },
     {
-      "item_id": "package21_batch2.batch7.rf.secondary_dysmenorrhea.legacy04.evidence",
-      "record_id": "rf.secondary_dysmenorrhea.legacy04",
-      "field": "evidence",
-      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
-    },
-    {
       "item_id": "package21_batch2.batch7.rf.lateral_epicondylitis.legacy03.evidence",
       "record_id": "rf.lateral_epicondylitis.legacy03",
-      "field": "evidence",
-      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
-    },
-    {
-      "item_id": "package21_batch2.batch7.rf.carpal_tunnel.legacy03.evidence",
-      "record_id": "rf.carpal_tunnel.legacy03",
       "field": "evidence",
       "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
     },
@@ -191,12 +76,6 @@
       "record_id": "rf.migraine.legacy04",
       "field": "evidence",
       "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到"
-    },
-    {
-      "item_id": "package21_batch2.batch9.rf.uterine_fibroids.legacy03.evidence",
-      "record_id": "rf.uterine_fibroids.legacy03",
-      "field": "evidence",
-      "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到 12/24 重交(PMID 42942324)仍退:引句講近停經期快速長大;「停經後仍長大」只有一個個案,而且那位不是肉瘤。同一篇還寫快速長大的證據不一致,交件沒有提。"
     },
     {
       "item_id": "package21_batch2.batch9.rf.diminished_ovarian_reserve.legacy02.evidence",
@@ -349,20 +228,6 @@
         "page_title": "De Quervain Tenosynovitis",
         "section": "Differential Diagnosis",
         "quote_en": "Sensory branch of radial nerve neuritis (Wartenberg's syndrome)",
-        "retrieved_at": "2026-12-24"
-      }
-    },
-    {
-      "item_id": "package21_batch2.batch9.rf.meniscus_injury.legacy01.evidence",
-      "record_id": "rf.meniscus_injury.legacy01",
-      "field": "evidence",
-      "reason_zh": "只找到一部分依據(只寫鎖住,沒提桶柄狀撕裂)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
-      "partial_evidence": {
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/41401258/",
-        "source_org": "PubMed",
-        "page_title": "Bucket-Handle Meniscus Tears: Epidemiology, Diagnosis, Management, and Outcomes",
-        "section": "Abstract",
-        "quote_en": "often cause mechanical symptoms such as locking, restricted motion, and pain",
         "retrieved_at": "2026-12-24"
       }
     }
@@ -586,6 +451,182 @@
           "retrieved_at": "2026-12-24"
         },
         "list": "registry_evidence_returned"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+        "record_id": "cond.genitourinary_syndrome_menopause",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+        "record_id": "cond.genitourinary_syndrome_menopause",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:32644723 Genitourinary Syndrome of Menopause 12/24 重交(PMID 35576939)仍退:期刊寫成 Medicina,其實是 RBGO Gynecology & Obstetrics;文中只說「使用陰道雌激素期間出現停經後出血要評估」,沒講排除子宮內膜或子宮頸病變,也沒講分泌物;第 2、3 條找不到。",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_en",
+        "record_id": "cond.gestational_diabetes",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_zh",
+        "record_id": "cond.gestational_diabetes",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:31424780 Gestational Diabetes",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch9.rf.uterine_fibroids.legacy03.evidence",
+        "record_id": "rf.uterine_fibroids.legacy03",
+        "field": "evidence",
+        "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到 12/24 重交(PMID 42942324)仍退:引句講近停經期快速長大;「停經後仍長大」只有一個個案,而且那位不是肉瘤。同一篇還寫快速長大的證據不一致,交件沒有提。",
+        "list": "registry_evidence_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_en",
+        "record_id": "cond.anal_fistula",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_zh",
+        "record_id": "cond.anal_fistula",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到(這篇連摘要都沒有,無從核對)。引用:43114038 Management of Fistula in Ano-Can We Optimise Management?",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
+        "record_id": "cond.atrial_flutter",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_zh",
+        "record_id": "cond.atrial_flutter",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:37603670 Electrophysiology Study and Ablation of Atrial Flutter",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+        "record_id": "cond.vocal_cord_dysfunction",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders.",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+        "record_id": "cond.vocal_cord_dysfunction",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:42715799 Neurogenic Paradoxical Vocal Fold Motion: A Systematic Review of Central and Pheripheral Nervous System Disorders.",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+        "record_id": "cond.dyshidrotic_eczema",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC).",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+        "record_id": "cond.dyshidrotic_eczema",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "2 條紅旗在引用的文獻裡一條都找不到。引用:42144272 Epidemiological, Clinical and Allergic Profile of Patients With Dyshidrotic Eczema (Acute and Recurrent Vesicular Dermatitis): Evaluation of the Spanish Registry of Research in Contact Dermatitis and Cutaneous Allergy (REIDAC).",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
+        "record_id": "cond.melasma",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_zh",
+        "record_id": "cond.melasma",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "3 條紅旗在引用的文獻裡一條都找不到。引用:29083744 Melasma",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
+        "record_id": "cond.excoriation_disorder",
+        "field": "field_sources.red_flags_en",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_zh",
+        "record_id": "cond.excoriation_disorder",
+        "field": "field_sources.red_flags_zh",
+        "reason_zh": "4 條紅旗在引用的文獻裡一條都找不到。引用:42858128 Excoriation (Skin-Picking) Disorder: A Comprehensive Review",
+        "list": "condition_sources_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch9.rf.meniscus_injury.legacy01.evidence",
+        "record_id": "rf.meniscus_injury.legacy01",
+        "field": "evidence",
+        "reason_zh": "只找到一部分依據(只寫鎖住,沒提桶柄狀撕裂)。補上去卡片會拿掉「查無官方出處」,等於說整條都有依據;要另一份把整條寫完整的出處",
+        "partial_evidence": {
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/41401258/",
+          "source_org": "PubMed",
+          "page_title": "Bucket-Handle Meniscus Tears: Epidemiology, Diagnosis, Management, and Outcomes",
+          "section": "Abstract",
+          "quote_en": "often cause mechanical symptoms such as locking, restricted motion, and pain",
+          "retrieved_at": "2026-12-24"
+        },
+        "list": "registry_evidence_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch7.rf.endometriosis.legacy01.evidence",
+        "record_id": "rf.endometriosis.legacy01",
+        "field": "evidence",
+        "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+        "list": "registry_evidence_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch7.rf.carpal_tunnel.legacy03.evidence",
+        "record_id": "rf.carpal_tunnel.legacy03",
+        "field": "evidence",
+        "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+        "list": "registry_evidence_returned",
+        "recovered_from": "e3b403dc"
+      },
+      {
+        "item_id": "package21_batch2.batch7.rf.secondary_dysmenorrhea.legacy04.evidence",
+        "record_id": "rf.secondary_dysmenorrhea.legacy04",
+        "field": "evidence",
+        "reason_zh": "引句是疾病定義,沒有講到這個紅旗;全文(或摘要)也找不到",
+        "list": "registry_evidence_returned",
+        "recovered_from": "e3b403dc"
       }
     ]
   }
