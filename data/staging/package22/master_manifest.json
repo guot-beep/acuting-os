@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p22-swcs-clinical-integration-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "created_at": "2026-12-23",
   "non_duplication_check": "Verified zero overlap with Package 05 (50 canonical exams) and Package 06 (B/C/D landed conditions & Track A/E).",
   "deliverables": [
@@ -39,7 +39,7 @@
     "batch2_new_10_exams_status": "held_pending_ting_exam_scope_decision (per data/staging/package22_returned/p22_returned.json; Lachman & Thessaly accuracy discrepancies noted for rewrite if Ting approves expansion)",
     "track_e_added": "data/staging/package22/track_e_unmapped_6_exams_and_5_missing_entities.json (inaccurate 50/50 forced bridge withdrawn; 6/50 true unmapped preserved; 5 missing knee/ITB entities verified 0 canonical duplicates)"
   },
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "d42_two_tier_repair_20261228": {
     "governance_basis": "Ting D42 approval (2026-12-25, registered 2026-12-27 in commit 9ff81b3f): Core Exam = 50 (untouched) + Clinical Extension = 10 (independent tier, never mixed with Core 50).",
     "mode": "REVIEW_ONLY",
@@ -163,6 +163,22 @@
         "updated": "2026",
         "url": "https://pubmed.ncbi.nlm.nih.gov/42928304/",
         "retrieved_at": "2026-12-28"
+      },
+      "pm_lameire2026": {
+        "org": "Arthroscopy Techniques / PubMed 41834844",
+        "title": "Assessment of Laxity in Multiligamentous Knee Injuries Using Stress Radiographs: A Simple Technique for a Busy Clinic",
+        "authors": "Lameire et al.",
+        "updated": "2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41834844/",
+        "retrieved_at": "2026-12-29"
+      },
+      "pm_bmi_knee2021": {
+        "org": "PubMed 34993555",
+        "title": "The impact of body mass index on the accuracy of the physical examination of the knee",
+        "authors": "BMI knee physical examination accuracy authors",
+        "updated": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34993555/",
+        "retrieved_at": "2026-12-29"
       }
     }
   },
@@ -188,5 +204,25 @@
       "data/staging/package22/d42_claude_implementation_spec.md"
     ],
     "production_authorization": "NOT_GRANTED"
+  },
+  "round17_quote_returns_repaired_20261229": {
+    "review_ref": "cfc20c8c (Claude Round-17 audit)",
+    "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+    "fixes_applied": 3,
+    "details": [
+      "exam.lachman_test (rev 3): added verified primary source PMID 41834844 (pm_lameire2026) to sources[] in batch2_new_swcs_exams.patch.json, p22_swcs_extension_9_sol_review_packet.json, and proposed_new_sources_registry.",
+      "exam.thessaly_test (rev 3): added verified primary source PMID 34993555 (pm_bmi_knee2021) to sources[] in batch2_new_swcs_exams.patch.json, p22_swcs_extension_9_sol_review_packet.json, and proposed_new_sources_registry.",
+      "exam.monofilament_10g (rev 3): restored explicit omission ellipsis (\"...\") in field_sources.limitations_en[0].quote_en (PMID 37989346, 37 words <= 60-word validator cap) so omitted PPV/NPV/LR clauses are explicitly marked rather than silently deleted."
+    ]
+  },
+  "priority2_swcs_learning_gaps_20261229": {
+    "file": "data/staging/package22/swcs_learning_gaps_remediation_plan_20261229.json",
+    "swcs1_staged_groups_referenced_from_p06": 15,
+    "swcs3_staged_families_referenced_from_p06": 9,
+    "thoracic_spine_core_exams_current": 0,
+    "unlinked_core_exams_total": 12,
+    "linked_core_exams_missing_symptom_path": 8,
+    "core_exam_50_untouched": true,
+    "no_fabricated_curriculum": true
   }
 }

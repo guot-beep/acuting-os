@@ -3,7 +3,7 @@
   "package_id": "package22_swcs_clinical_integration",
   "batch": "batch2_new_exams",
   "branch": "antigravity/p22-swcs-clinical-integration-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "scope": "P22 D42 Clinical Extension — 9 net-new exams after SOL-approved Spurling deduplication (Core Exam remains fixed at 50 including exam.cervical_compression; exam.spurling_test dropped). All 9 cards carry tier='clinical_extension', curriculum_refs=[], verbatim <=60-word field_sources, source-verified accuracy with populations/conditions, cleaned Lachman/Thessaly condition links, if_positive=null.",
   "items": [
     {
@@ -254,7 +254,7 @@
     },
     {
       "item_id": "package22.batch2.exam.lachman_test",
-      "revision": 2,
+      "revision": 3,
       "op": "add_record",
       "record_id": "exam.lachman_test",
       "record": {
@@ -327,12 +327,17 @@
           "type": "pubmed",
           "id": "32119302",
           "locator": "StatPearls NBK554415 — Lachman Test (2023)"
+        },
+        {
+          "type": "pubmed",
+          "id": "41834844",
+          "locator": "Lameire et al. (2026) — Assessment of Laxity in Multiligamentous Knee Injuries Using Stress Radiographs: A Simple Technique for a Busy Clinic"
         }
       ]
     },
     {
       "item_id": "package22.batch2.exam.thessaly_test",
-      "revision": 2,
+      "revision": 3,
       "op": "add_record",
       "record_id": "exam.thessaly_test",
       "record": {
@@ -407,6 +412,11 @@
           "type": "pubmed",
           "id": "34404437",
           "locator": "PubMed PMID 34404437 (2021) — physiological medial meniscal extrusion in 60 healthy knees during Thessaly loading"
+        },
+        {
+          "type": "pubmed",
+          "id": "34993555",
+          "locator": "PubMed PMID 34993555 (2021) — The impact of body mass index on the accuracy of the physical examination of the knee"
         }
       ]
     },
@@ -584,7 +594,7 @@
     },
     {
       "item_id": "package22.batch2.exam.monofilament_10g",
-      "revision": 2,
+      "revision": 3,
       "op": "add_record",
       "record_id": "exam.monofilament_10g",
       "record": {
@@ -640,7 +650,7 @@
           "limitations_en": [
             {
               "source": "pm_dunker2023",
-              "quote_en": "Global sensitivity was 0.60 (95% CI 0.55, 0.66), specificity 0.82 (95% CI 0.75, 0.87). The SWME was less sensitive in females (0.43), had lower specificity in patients with NP (0.56), and performed worse in patients >=50 years."
+              "quote_en": "Global sensitivity was 0.60 (95% CI 0.55, 0.66), specificity 0.82 (95% CI 0.75, 0.87) ... The SWME was less sensitive in females (0.43), had lower specificity in patients with NP (0.56), and performed worse in patients >=50 years."
             }
           ],
           "cautions_en": [

@@ -1,0 +1,454 @@
+{
+  "artifact_id": "swcs_learning_gaps_remediation_plan_20261229",
+  "package_id": "package22_swcs_clinical_integration",
+  "dispatch_ref": "SOL Dispatch 2026-12-29 Priority 2 — SWCS 1 / SWCS 3 / Thoracic / Unlinked Exams Learning Gap Inventory & Prioritized Remediation List",
+  "branch": "antigravity/p22-swcs-clinical-integration-20261223",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_INVENTORY_AND_REMEDIATION_PLAN",
+  "production_authorization": "NOT_GRANTED",
+  "governance_invariants": {
+    "core_exam_50_untouched": true,
+    "no_fabricated_curriculum": true,
+    "no_duplicate_knowledge_base": true,
+    "existing_registered_scope_only": "Aligned strictly to P22 (package22), P06 Track E (package06), P11 (school_exam_scope.json), and D42 two-tier architecture."
+  },
+  "verified_local_curriculum_sources": [
+    "curriculum/conditions/Charting Normal PE.md (Bastyr normal PE charting reference — 20 body-system sections)",
+    "curriculum/board/January 2026 BIO Exam Content Outline with Bibliography-2.md (NCBAHM BIO Section I.B Physical Examination 14%, Section I.C Diagnostic Studies — imaging & lab tests; Bates 13th ed., Magee 7th ed.)",
+    "data/curriculum/school_exam_scope.json (cee.swcs1_skills, cee.physical_exam [Core 50], cee.swcs3_labs)",
+    "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json (15 SWCS 1 skill groups + 9 SWCS 3 diagnostic lab families already staged — NOT duplicated here)"
+  ],
+  "honest_local_curriculum_absence_note": "No standalone Bastyr SWCS 1/2/3 syllabus PDFs or dedicated thoracic-spine lecture slides are checked into curriculum/western/ (currently .gitkeep only). All items below are strictly grounded in school_exam_scope.json, Charting Normal PE.md, NCBAHM BIO Jan 2026 outline, and existing P06 Track E / P22 records; zero course syllabi were fabricated.",
+  "bucket_1_swcs1_physical_skills": {
+    "domain_id": "cee.swcs1_skills",
+    "canonical_count_on_71124ab9": 0,
+    "staged_in_p06_track_e_count": 15,
+    "bastyr_pe_charting_alignment": "Verified locally in curriculum/conditions/Charting Normal PE.md (20 charting sections: Vitals, Impression, Head, Eye, Ear, Nose, Mouth, Neck, Lungs, Cardiovascular, Breasts, Abdomen, Anorectal, Male GU, Female GU, Lymphatic, Musculoskeletal, Skin, Neuro, Psych).",
+    "inventory": [
+      {
+        "rank": 1,
+        "id": "swcs1_1",
+        "name_zh": "生命徵象",
+        "name_en": "Vitals",
+        "priority": "P0_FOUNDATIONAL_CLINIC_SAFETY",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 2,
+        "id": "swcs1_2",
+        "name_zh": "頭部（毛髮、頭皮、顱骨）",
+        "name_en": "Head",
+        "priority": "P0_FOUNDATIONAL_CLINIC_SAFETY",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 3,
+        "id": "swcs1_3",
+        "name_zh": "眼部檢查 1（結膜鞏膜與眼外肌運動）",
+        "name_en": "Eyes 1",
+        "priority": "P0_FOUNDATIONAL_CLINIC_SAFETY",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 4,
+        "id": "swcs1_4",
+        "name_zh": "眼部檢查 2（角膜光反射、瞳孔對光反射與日蝕徵象）",
+        "name_en": "Eyes 2",
+        "priority": "P0_FOUNDATIONAL_CLINIC_SAFETY",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 5,
+        "id": "swcs1_5",
+        "name_zh": "頸部（甲狀腺與頸部淋巴結觸診）",
+        "name_en": "Neck",
+        "priority": "P0_FOUNDATIONAL_CLINIC_SAFETY",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 6,
+        "id": "swcs1_6",
+        "name_zh": "耳部檢查 1（外耳、乳突觸診與耳道視診）",
+        "name_en": "Ears 1",
+        "priority": "P1_CORE_SYSTEM_EXAM",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 7,
+        "id": "swcs1_7",
+        "name_zh": "耳部檢查 2（鼓膜視診與粗略聽力篩檢）",
+        "name_en": "Ears 2",
+        "priority": "P1_CORE_SYSTEM_EXAM",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 8,
+        "id": "swcs1_8",
+        "name_zh": "鼻部與副鼻竇檢查",
+        "name_en": "Nose",
+        "priority": "P1_CORE_SYSTEM_EXAM",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 9,
+        "id": "swcs1_9",
+        "name_zh": "口腔與咽喉檢查",
+        "name_en": "Mouth / Throat",
+        "priority": "P1_CORE_SYSTEM_EXAM",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 10,
+        "id": "swcs1_10",
+        "name_zh": "肺部檢查 1（視診呼吸型態、膚色指端與觸覺震顫）",
+        "name_en": "Lungs 1",
+        "priority": "P1_CORE_SYSTEM_EXAM",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 11,
+        "id": "swcs1_11",
+        "name_zh": "肺部檢查 2（胸廓叩診與肺部聽診）",
+        "name_en": "Lungs 2",
+        "priority": "P2_SPECIALTY_COMPLETENESS",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 12,
+        "id": "swcs1_12",
+        "name_zh": "心血管檢查 1（心音聽診與頸動脈雜音）",
+        "name_en": "Cardiovascular 1",
+        "priority": "P2_SPECIALTY_COMPLETENESS",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 13,
+        "id": "swcs1_13",
+        "name_zh": "心血管檢查 2（腹主動脈寬度評估與足背／脛後動脈脈搏）",
+        "name_en": "Cardiovascular 2",
+        "priority": "P2_SPECIALTY_COMPLETENESS",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 14,
+        "id": "swcs1_14",
+        "name_zh": "心血管檢查 3（下肢凹陷性水腫與雙側小腿圍測量）",
+        "name_en": "Cardiovascular 3",
+        "priority": "P2_SPECIALTY_COMPLETENESS",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      },
+      {
+        "rank": 15,
+        "id": "swcs1_15",
+        "name_zh": "皮膚病灶形態學描述與紅旗辨識",
+        "name_en": "Dermatology",
+        "priority": "P2_SPECIALTY_COMPLETENESS",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Convert existing P06 Track E draft to contract add_record patch (tier=\"clinical_extension\" or dedicated swcs1 exam_type after Claude D42 schema lands) with verbatim Bates/StatPearls field_sources; do NOT create a parallel KB or mix into Core 50."
+      }
+    ]
+  },
+  "bucket_2_swcs3_lab_interpretation": {
+    "domain_id": "cee.swcs3_labs",
+    "canonical_count_on_71124ab9": 0,
+    "staged_in_p06_track_e_count": 9,
+    "ncbahm_bio_alignment": "NCBAHM BIO Jan 2026 Section I.C.3-4 (Indications & clinical significance of common laboratory tests: CBC, BMP/CMP, urinalysis, lipid panel, thyroid, HbA1c, coagulation, inflammatory/autoimmune, hepatic/renal).",
+    "inventory": [
+      {
+        "rank": 1,
+        "id": "swcs3_1",
+        "name_zh": "全血球計數與白血球分類（CBC w/ diff）",
+        "name_en": "Complete Blood Count (CBC with Differential)",
+        "priority": "P0_HIGH_SAFETY_CRITICAL_VALUES",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 2,
+        "id": "swcs3_2",
+        "name_zh": "鐵質代謝檢查（鐵蛋白、血清鐵、總鐵結合力、運鐵蛋白飽和度）",
+        "name_en": "Iron Studies",
+        "priority": "P0_HIGH_SAFETY_CRITICAL_VALUES",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 3,
+        "id": "swcs3_3",
+        "name_zh": "基礎與全面代謝套組（BMP／CMP）",
+        "name_en": "Basic / Comprehensive Metabolic Panel (BMP / CMP)",
+        "priority": "P0_HIGH_SAFETY_CRITICAL_VALUES",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 4,
+        "id": "swcs3_4",
+        "name_zh": "肝功能與膽道酵素檢查（LFTs）",
+        "name_en": "Liver Function / Hepatic Panel",
+        "priority": "P0_HIGH_SAFETY_CRITICAL_VALUES",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 5,
+        "id": "swcs3_5",
+        "name_zh": "腎功能與尿液檢查（肌酸酐、eGFR、尿白蛋白／肌酸酐比值、尿液分析）",
+        "name_en": "Renal & Urinary Diagnostics",
+        "priority": "P1_HIGH_YIELD_CLINIC_AND_BOARD",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 6,
+        "id": "swcs3_6",
+        "name_zh": "內分泌與代謝檢驗（甲狀腺軸 TSH/Free T4 與血糖 HbA1c／空腹血糖）",
+        "name_en": "Endocrine & Metabolic Panel (Thyroid & Glycemic)",
+        "priority": "P1_HIGH_YIELD_CLINIC_AND_BOARD",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 7,
+        "id": "swcs3_7",
+        "name_zh": "發炎指標（C-反應蛋白 CRP 與紅血球沉降速率 ESR）",
+        "name_en": "Inflammatory Markers (CRP & ESR)",
+        "priority": "P1_HIGH_YIELD_CLINIC_AND_BOARD",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 8,
+        "id": "swcs3_8",
+        "name_zh": "心臟生物標記與凝血功能檢查（Troponin、BNP/NT-proBNP、PT/INR、aPTT）",
+        "name_en": "Cardiac Biomarkers & Coagulation Panel",
+        "priority": "P1_HIGH_YIELD_CLINIC_AND_BOARD",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      },
+      {
+        "rank": 9,
+        "id": "swcs3_9",
+        "name_zh": "生殖內分泌與妊娠檢測（hCG、FSH/LH、雌二醇、黃體素、泌乳素、AMH）",
+        "name_en": "Reproductive & Pregnancy Diagnostics",
+        "priority": "P1_HIGH_YIELD_CLINIC_AND_BOARD",
+        "already_staged_in": "origin/antigravity/p06-swcs-board-pack-20261216:data/staging/package06/track_e_swcs1_lab_and_swcs3_diagnostics.json",
+        "remediation_action": "Await Claude opening lab.* collection after first SOL-approved lab batch (per school_exam_scope.json cee.swcs3_labs policy). All numeric reference intervals & critical-value referral thresholds must carry named primary laboratory/guideline sources before ingestion."
+      }
+    ]
+  },
+  "bucket_3_thoracic_spine_exams": {
+    "canonical_core_50_thoracic_spine_count": 0,
+    "canonical_thoracic_outlet_count": 2,
+    "canonical_thoracic_related_conditions": [
+      "cond.thoracic_outlet_syndrome",
+      "cond.costochondritis"
+    ],
+    "curriculum_evidence_status": "HONEST_GAP — curriculum/western/ has no thoracic-spine lab handout; curriculum/conditions/cervical.md & LBP1.md cover cervical & lumbar regions; Charting Normal PE.md covers Lungs/Cardiovascular/Musculoskeletal spine inspection/palpation/ROM.",
+    "recommended_remediation_candidates_for_future_d42_extension_only": [
+      {
+        "priority": "P1_RED_FLAG_DIFFERENTIAL_SAFETY",
+        "candidate_concept_en": "Thoracic Spine Percussion & Midline Bony Tenderness Screen (compression fracture / osteomyelitis / malignancy screen)",
+        "candidate_concept_zh": "胸椎棘突叩痛與中線骨壓痛篩檢（壓迫性骨折／感染／腫瘤警訊）",
+        "clinical_rationale": "Thoracic back pain carries higher baseline suspicion for vertebral compression fracture, visceral referral (cardiac/aortic/biliary/pulmonary), and spinal malignancy than benign lumbar strain.",
+        "status": "CANDIDATE_LIST_ONLY_NOT_CREATED — requires Ting/SOL scope authorization & primary PubMed/StatPearls sourcing before drafting any card; Core 50 untouched."
+      },
+      {
+        "priority": "P1_RED_FLAG_DIFFERENTIAL_SAFETY",
+        "candidate_concept_en": "Costochondral / Chest-Wall Palpation Reproducibility (with mandatory cardiopulmonary exclusion caveat)",
+        "candidate_concept_zh": "肋軟骨交界觸診重現壓痛（須附排除心肺急症警語）",
+        "clinical_rationale": "Directly supports existing canonical card cond.costochondritis (currently 0 linked physical exams), with strict caveat that chest-wall tenderness does NOT exclude ACS/PE/pneumothorax.",
+        "status": "CANDIDATE_LIST_ONLY_NOT_CREATED"
+      },
+      {
+        "priority": "P2_ORTHOPEDIC_COMPLETENESS",
+        "candidate_concept_en": "Adam's Forward Bend Test (structural vs functional thoracic scoliosis screen)",
+        "candidate_concept_zh": "亞當氏前彎試驗（胸椎脊柱側彎篩檢）",
+        "clinical_rationale": "Standard primary-care/Bates thoracic spine structural screening test; pairs with future scoliosis/thoracic kyphosis entity if approved.",
+        "status": "CANDIDATE_LIST_ONLY_NOT_CREATED"
+      }
+    ]
+  },
+  "bucket_4_existing_exams_lacking_condition_links": {
+    "total_core_50_with_empty_supports_condition_ids": 12,
+    "total_core_50_linked_but_missing_symptom_entry_path": 8,
+    "group_a_ready_in_claude_p22_links_checked_5": [
+      {
+        "id": "exam.kernig_sign",
+        "name_en": "Kernig sign",
+        "region": "neurologic",
+        "status": "READY_IN_QUEUE_LIFT",
+        "resolution": "Already fixed in data/staging/queue_lift_20261223/p22_links_checked.patch.json (awaiting Claude landing after P13 ordering)."
+      },
+      {
+        "id": "exam.brudzinski_sign",
+        "name_en": "Brudzinski sign",
+        "region": "neurologic",
+        "status": "READY_IN_QUEUE_LIFT",
+        "resolution": "Already fixed in data/staging/queue_lift_20261223/p22_links_checked.patch.json (awaiting Claude landing after P13 ordering)."
+      },
+      {
+        "id": "exam.adson_test",
+        "name_en": "Adson’s Test",
+        "region": "thoracic_outlet",
+        "status": "READY_IN_QUEUE_LIFT",
+        "resolution": "Already fixed in data/staging/queue_lift_20261223/p22_links_checked.patch.json (awaiting Claude landing after P13 ordering)."
+      },
+      {
+        "id": "exam.wright_test",
+        "name_en": "Wright’s Test (Hyperabduction Test)",
+        "region": "thoracic_outlet",
+        "status": "READY_IN_QUEUE_LIFT",
+        "resolution": "Already fixed in data/staging/queue_lift_20261223/p22_links_checked.patch.json (awaiting Claude landing after P13 ordering)."
+      },
+      {
+        "id": "exam.morton_test",
+        "name_en": "Morton’s Test (Metatarsal Squeeze / Mulder’s Maneuver)",
+        "region": "ankle_foot",
+        "status": "READY_IN_QUEUE_LIFT",
+        "resolution": "Already fixed in data/staging/queue_lift_20261223/p22_links_checked.patch.json (awaiting Claude landing after P13 ordering)."
+      }
+    ],
+    "group_b_permanently_blocked_missing_achilles_rupture_card_1": [
+      {
+        "id": "exam.thompson_test",
+        "name_en": "Thompson test (calf squeeze)",
+        "region": "ankle_foot",
+        "status": "HOLD_MISSING_TARGET_CONDITION",
+        "resolution": "Positive Thompson test screens for Achilles tendon rupture (acute surgical/orthopedic referral). MUST NOT link to cond.achilles_tendinopathy (already removed in Round 10). Needs future canonical card cond.achilles_tendon_rupture if Ting approves."
+      }
+    ],
+    "group_c_honestly_unlinked_missing_5_knee_itb_condition_cards_6": [
+      {
+        "id": "exam.anterior_drawer_knee",
+        "name_en": "Anterior drawer test (knee)",
+        "region": "knee",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "ACL tear / injury (also unlocks Clinical Extension exam.lachman_test)"
+      },
+      {
+        "id": "exam.ober_test",
+        "name_en": "Ober’s Test",
+        "region": "hip_sacroiliac",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "Iliotibial band syndrome (ITBS)"
+      },
+      {
+        "id": "exam.valgus_stress_knee",
+        "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
+        "region": "knee",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "MCL sprain / tear"
+      },
+      {
+        "id": "exam.varus_stress_knee",
+        "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
+        "region": "knee",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "LCL sprain / tear"
+      },
+      {
+        "id": "exam.posterior_drawer_knee",
+        "name_en": "Posterior Drawer Test (PCL)",
+        "region": "knee",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "PCL tear / injury"
+      },
+      {
+        "id": "exam.knee_ml_stability",
+        "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
+        "region": "knee",
+        "status": "HOLD_MISSING_5_KNEE_ITB_CARDS",
+        "needed_canonical_condition": "ACL/PCL/MCL/LCL knee ligament injury cards"
+      }
+    ],
+    "group_d_linked_core_exams_missing_symptom_entry_path_8": [
+      {
+        "id": "exam.anterior_drawer_ankle",
+        "region": "ankle_foot",
+        "supports_condition_ids": [
+          "cond.ankle_sprain"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.cozen_test",
+        "region": "elbow",
+        "supports_condition_ids": [
+          "cond.lateral_epicondylitis"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.mills_test",
+        "region": "elbow",
+        "supports_condition_ids": [
+          "cond.lateral_epicondylitis"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.finkelstein_test",
+        "region": "wrist_hand",
+        "supports_condition_ids": [
+          "cond.de_quervain"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.faber_patrick",
+        "region": "hip_sacroiliac",
+        "supports_condition_ids": [
+          "cond.hip_osteoarthritis"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.scour_test",
+        "region": "hip_sacroiliac",
+        "supports_condition_ids": [
+          "cond.hip_osteoarthritis"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.patellar_grind",
+        "region": "knee",
+        "supports_condition_ids": [
+          "cond.patellofemoral_pain"
+        ],
+        "covered_by_p22_links_checked": true
+      },
+      {
+        "id": "exam.posterior_drawer_ankle",
+        "region": "ankle_foot",
+        "supports_condition_ids": [
+          "cond.ankle_sprain"
+        ],
+        "covered_by_p22_links_checked": true
+      }
+    ]
+  },
+  "prioritized_remediation_sequence": [
+    "Priority 0 (Immediate, 0 new entities needed): Claude lands data/staging/queue_lift_20261223/p22_links_checked.patch.json (after P13 ordering), immediately resolving 5/12 unlinked Core exams AND all 8 linked exams missing symptom entry paths (13/50 exams restored to full Symptom -> Condition -> Exam reachability).",
+    "Priority 1 (D42 Extension — already staged & Round-17 fixed): SOL reviews the 9 net-new Clinical Extension cards in p22_swcs_extension_9_sol_review_packet.json (after Claude D42 tier schema lands).",
+    "Priority 2 (SWCS 1 & SWCS 3 foundation — already inventoried in P06 Track E): After D42 & lab.* architecture readiness, convert top-priority SWCS 1 physical skills (P0: Vitals, Cardiac/BP, Pulmonary, Abdominal, Neuro/Mental Status) and P0 SWCS 3 critical-value lab panels (CBC, BMP/CMP, Coagulation/INR, Cardiac/D-dimer/Inflammatory) into sourced add_record batches.",
+    "Priority 3 (Missing target condition entities — requires Ting scope authorization): Approve 6 missing orthopedic condition cards (ACL tear, PCL tear, MCL sprain, LCL sprain, ITBS, Achilles tendon rupture) to cleanly connect the remaining 7 unlinked Core exams + Clinical Extension exam.lachman_test without any forced/wrong links.",
+    "Priority 4 (Thoracic spine extension): After Ting confirms scope, source 2–3 thoracic-spine red-flag/differential exams (thoracic percussion screen, costochondral palpation with cardiopulmonary exclusion, Adam's forward bend) under tier=\"clinical_extension\"."
+  ]
+}
