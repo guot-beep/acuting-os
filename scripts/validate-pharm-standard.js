@@ -97,6 +97,8 @@ const INTEGRATIVE_CLINICAL_FLAGS = new Set([
   'blood_pressure_medication',
   'hypercalcemia_risk',
   'vitamin_b12_lowering',
+  'nsaid',
+  'warfarin_inr_monitoring',
 ]);
 
 const VERIFICATION_STATUSES = new Set([

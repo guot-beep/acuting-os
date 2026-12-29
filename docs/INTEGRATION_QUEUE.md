@@ -1,7 +1,7 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `d42fa91b`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `981779c2`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
 共 53 包:待整合 26、等交件 0、已入庫 9、已取代 9、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
@@ -105,7 +105,7 @@
 - `claude/c8-rev2-rollback-20261224` @ `d13277a7`:退回用,不是候選
 - AcuTing Play:不在這次授權範圍
 - `antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:驗收通過,已併進 `claude/integration-controller-20261229`,等 Ting 同意上 main
-- `claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒草稿(鉀 × 消炎止痛藥、葉酸 × 苯妥英、維生素 C × 華法林),主線負責,等 Ting
+- `claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main
 - `claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責
 - `claude/arch-remediation-20261229` @ `f76abbd8`、`codex/sol-ui-c517` @ `73635d61`:架構與畫面整改,各由該視窗負責,都動 app.js,不能同時併
 
