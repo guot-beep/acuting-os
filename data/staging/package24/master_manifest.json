@@ -6,8 +6,8 @@
   "branch": "antigravity/p24-integration-readiness-20261224",
   "allowed_scope": "data/staging/package24/**",
   "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
-  "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
-  "revision": 5,
+  "base_main_sha": "098ef4e16f21886fd86c6efe6d8c2ddbf1d4b6d2",
+  "revision": 6,
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "mode_b": "DISABLED",
@@ -218,7 +218,7 @@
     "dispatch_id": "AG-20261229-AUTONOMOUS",
     "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
     "qa_fixes_branch": "antigravity/ag-20261229-autonomous-qa-fixes",
-    "qa_fixes_remote_sha": "f881ff93a3a50a6ac95694227b250f187df642b6",
+    "qa_fixes_remote_sha": "de87db0a3cde5a86f90bb4c9ec64fd165eba10ac",
     "verification_label": "LOCAL_TEST_VERIFIED",
     "mode": "REVIEW_ONLY",
     "production_authorization": "NOT_GRANTED",
@@ -239,8 +239,46 @@
       },
       {
         "file": "data/staging/package24/AG_20261229_AUTONOMOUS_HANDOFF.md",
-        "scope": "Single SOL/Claude/Codex-readable Markdown handoff for AG-20261229-AUTONOMOUS with exact SHAs, test counts, bug fixes, open SOL clinical items, and next-cycle tasks."
+        "scope": "Single SOL/Claude/Codex-readable Markdown handoff updated through P0-P4 verification (rebased on 7266d96d, live Chromium QA, P24 8-vs-28 governance audit, SWCS ef3215bf minimal checklist, P3 official agy CLI & single-controller protocol)."
       }
+    ]
+  },
+  "governance_authorization_audit_8_vs_28": {
+    "audited_at": "2026-12-29",
+    "base_main_sha": "098ef4e16f21886fd86c6efe6d8c2ddbf1d4b6d2",
+    "total_files_in_package24": 28,
+    "policy": "Zero existing artifacts deleted. Files beyond the 8 originally registered deliverables are explicitly listed below as PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION for Ting/Claude.",
+    "original_8_registered_deliverables": [
+      "master_manifest.json",
+      "merge_conflict_matrix.json",
+      "package_dependency_graph.json",
+      "superseded_candidates.json",
+      "ui_readiness_matrix.json",
+      "clinical_evidence_recovery.json",
+      "CLAUDE_INTEGRATION_HANDOFF.md",
+      "CODEX_NEXT_DISPATCH.md"
+    ],
+    "additional_20_files_pending_governance_confirmation": [
+      { "file": "bilingual_quality_audit_880_20261228.json", "origin": "Night Intensive 2026-12-28 P2", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "browser_qa_readonly_report_20261228.json", "origin": "Night Intensive 2026-12-28 P3", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "CLAUDE_2330_HANDOFF.md", "origin": "Night Intensive 2026-12-28 P5", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "CODEX_2330_HANDOFF.md", "origin": "Night Intensive 2026-12-28 P5", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "rendered_77_safety_gaps_audit_20261229.json", "origin": "SOL Dispatch 2026-12-29 P1", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "sol_review_packet_3_contradictory_herbs_20261229.json", "origin": "SOL Dispatch 2026-12-29 P1 (SUPERSEDED by Claude S1 landed on 7266d96d; kept for audit trail, DO NOT RESUBMIT)", "status": "SUPERSEDED_PENDING_ARCHIVE_CONFIRMATION" },
+      { "file": "rectification_p1_evidence_architecture_20261229.json", "origin": "Rectification Sprint 01 P1", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "rectification_p2_connectivity_5topics_20261229.json", "origin": "Rectification Sprint 01 P2", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "rectification_p3_learning_architecture_20261229.json", "origin": "Rectification Sprint 01 P3", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "rectification_p4_medical_content_quality_20261229.json", "origin": "Rectification Sprint 01 P4", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "p0_77_safety_gaps_repair_candidates_20261229.json", "origin": "Rectification Sprint 02 P0 (Round-19 self-harm fix applied; 77/77 still open on 7266d96d)", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "p1_swcs_9cards_s6_independent_audit_20261229.json", "origin": "Rectification Sprint 02 P1 (absorbed by Claude ef3215bf)", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "p2_5topics_connectivity_remediation_candidates_20261229.json", "origin": "Rectification Sprint 02 P2", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "p3_patient_education_codex_ui_data_spec_20261229.json", "origin": "Rectification Sprint 02 P3", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "p4_antigravity_5h_autodispatch_compatibility_20261229.json", "origin": "Rectification Sprint 02 P4", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "SOL_AND_CLAUDE_HANDOFF_20261229.md", "origin": "Sprint 01+02 Handoff", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "ag_20261229_task1_content_closeout.json", "origin": "AG-20261229-AUTONOMOUS Task 1", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "ag_20261229_task5_ux_rectification_audit.json", "origin": "AG-20261229-AUTONOMOUS Task 5", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "ag_20261229_task6_autonomous_rotation_queue.json", "origin": "AG-20261229-AUTONOMOUS Task 6", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" },
+      { "file": "AG_20261229_AUTONOMOUS_HANDOFF.md", "origin": "AG-20261229-AUTONOMOUS + P0-P4 Handoff", "status": "PENDING_GOVERNANCE_REGISTRATION_CONFIRMATION" }
     ]
   }
 }
