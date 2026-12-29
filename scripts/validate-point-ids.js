@@ -76,7 +76,7 @@ for (const f of FILES) {
  * the 203 Dr. Li-Chun Huang eLotus CORE points (commit 517ef5a) plus the GB93
  * index; update-point-manifest reported REMOVED: 0, so this is pure growth, not
  * a reshuffle. The guard still bites in the direction that matters — a shrink. */
-const EXPECT = { standard: 361, ex: 72, tung: 277, ear: 215 };
+const EXPECT = { standard: 361, ex: 73, tung: 277, ear: 215 };
 for (const k of Object.keys(EXPECT)) {
   // standard counts include the professional-file dupes that also equal code;
   // dedupe by counting distinct ids per namespace instead.

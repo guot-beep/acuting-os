@@ -106,6 +106,9 @@ check("華法林 + 大蒜補充劑:B 不重列同一組", !r3.tierB.some((b) => 
 // 兩張卡都標了高血鉀,就不准回「沒有命中」(2026-12-24 鉀卡入庫時量到的缺口)
 const r3k = IC.check(K, { exposures: [ex("drug.lisinopril"), ex("supp.potassium")] });
 check("lisinopril + 鉀補充劑:B 層高血鉀類命中,逐字引用鉀卡備註", r3k.tierB.some((b) => b.riskClassId === "high_potassium" && b.otherId === "supp.potassium" && b.otherQuotes.length > 0), r3k.tierB);
+// 纈草卡備註點名苯二氮平類、鴉片類;藥卡有鎮靜旗標,就不准回「沒有命中」(2026-12-28 入庫時量到)
+const r3v = IC.check(K, { exposures: [ex("drug.lorazepam"), ex("supp.valerian")] });
+check("lorazepam + 纈草補充劑:B 層鎮靜類命中,逐字引用纈草卡備註", r3v.tierB.some((b) => b.riskClassId === "sedation" && b.otherId === "supp.valerian" && b.otherQuotes.length > 0), r3v.tierB);
 const r3b = IC.check(K, { exposures: [ex("drug.sertraline"), ex("supp.st_johns_wort")] });
 check("sertraline + 聖約翰草補充劑:A 層命中", r3b.tierA.some((a) => a.otherId === "supp.st_johns_wort"), r3b.tierA);
 const r3c = IC.check(K, { exposures: [ex("drug.apixaban"), ex("supp.omega_3")] });

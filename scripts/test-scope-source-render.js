@@ -76,7 +76,7 @@ function audit(source) {
   return { bad, seen };
 }
 
-const LIMIT_CARDS = ["postpartum_hemorrhage", "aneurysm", "upper_gi_bleeding", "aortic_dissection", "giant_cell_arteritis", "pneumothorax", "type_1_diabetes", "bladder_stones", "dementia", "leukemia", "appendicitis"];
+const LIMIT_CARDS = ["postpartum_hemorrhage", "aneurysm", "upper_gi_bleeding", "aortic_dissection", "giant_cell_arteritis", "pneumothorax", "type_1_diabetes", "bladder_stones", "dementia", "leukemia", "appendicitis", "breast_lump"];
 const ROLE_CARDS = ["menieres", "chronic_low_back_pain", "lumbar_disc_herniation", "knee_osteoarthritis", "globus_pharyngitis", "celiac_disease", "occipital_neuralgia", "renal_cyst", "asthma", "hiv_infection"];
 const HEAD = { bilingual: { can: "針灸可作為", limit: ["⚠️ 針灸範圍限制"], neg: /^(?:針灸|針刺)?(?:並|亦|尚|目前)?(?:不|無|非|未|沒有|避免|禁)/ },
   english: { can: "Acupuncture may serve as", limit: ["⚠️ Out of scope", "⚠️ Acupuncture scope limits"], neg: /^(?:acupuncture )?(?:cannot|does not|do not|should not|must not|has no|is not|not|no|none|never|avoid)\b/i } };
