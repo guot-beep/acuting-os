@@ -2904,7 +2904,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "高齡糖尿病外耳劇痛伴肉芽／臉麻須急診排除惡性（壞死性）外耳炎；吸菸飲酒者持續耳鏡正常之單側耳痛須耳鼻喉內視鏡排除頭頸腫瘤；用藥史核對糖尿病控制、免疫抑制劑及近期耳滴劑過敏／游泳史。"
+          "why": "糖尿病或免疫低下患者出現劇烈耳痛、耳道肉芽或新發顏面神經異常時，須緊急接受耳鼻喉科或急診評估；突發疑似中風的神經缺損立即撥打 911。吸菸飲酒者持續耳鏡正常之單側耳痛須耳鼻喉內視鏡排除頭頸腫瘤；用藥史核對糖尿病控制、免疫抑制劑及近期耳滴劑過敏／游泳史。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.ear_pain while preserving all existing inquiry entries.",
@@ -2987,7 +2987,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Severe otalgia in older diabetic/immunocompromised patients requires urgent ENT for necrotizing otitis externa; persistent normal-exam unilateral otalgia in smokers warrants ENT endoscopy for head/neck malignancy; review diabetes and immunosuppressants."
+          "why": "In a patient with diabetes or a weakened immune system, severe ear pain, granulation tissue in the ear canal, or a new facial nerve abnormality needs urgent ENT or emergency department evaluation; for a sudden neurologic deficit suggesting stroke, call 911 immediately. Persistent normal-exam unilateral otalgia in smokers warrants ENT endoscopy for head/neck malignancy; review diabetes and immunosuppressants."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.ear_pain.",
@@ -4392,15 +4392,15 @@
         },
         {
           "dimension": "支持與反對鑑別線索",
-          "why": "區分「前鼻中隔出血」（Kiesselbach 叢，多單側、壓迫鼻翼 10–15 分鐘多可止血，常見於乾燥／挖鼻）與「後鼻腔出血」（雙側大量鮮血倒流咽喉、壓迫難止、常見於高齡高血壓或抗凝劑使用者——屬急診高危）；反覆伴牙齦出血或瘀斑須查凝血／血小板。"
+          "why": "鼻出血時先坐直、身體微向前傾，持續捏緊鼻翼軟部 10–15 分鐘；若出血量大、血液持續流入咽喉、呼吸困難或無法止血，須緊急就醫。反覆伴牙齦出血或瘀斑須查凝血／血小板。"
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "先測血壓與心率（排除休克或高血壓急症）、觀察口咽後壁有無持續鮮血下流（提示後鼻出血）、並查皮膚黏膜有無瘀點瘀斑；限制：活動性大量出血時應先坐直微前傾壓迫鼻翼軟部並評估送急診，切勿仰頭以免血液嗆入氣道。"
+          "why": "先測血壓與心率（排除休克或高血壓急症）、觀察口咽後壁有無持續鮮血下流（提示後鼻出血）、並查皮膚黏膜有無瘀點瘀斑；活動性鼻出血時坐直微前傾，持續捏緊鼻翼軟部，不可仰頭；若大量出血且無法控制，或伴呼吸困難、意識改變或休克徵象，立即撥打 911。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "止不住（持續 >15–20 分鐘壓迫）、頭暈休克或後鼻出血立即急診耳鼻喉填塞／燒灼；反覆自發鼻衄抽驗 CBC（血小板）、PT／INR、aPTT 與肝功能；用藥史必核對 warfarin、DOACs（apixaban／rivaroxaban／dabigatran）、aspirin／clopidogrel、鼻噴類固醇（噴向鼻中隔易破皮出血）及丹參／銀杏等活血草藥。"
+          "why": "持續正確壓迫鼻翼軟部 10–15 分鐘後仍未止血，或疑似後鼻腔大量出血，須立即急診；若伴昏厥、休克或嚴重呼吸困難，立即撥打 911。反覆自發鼻衄抽驗 CBC（血小板）、PT／INR、aPTT 與肝功能；用藥史必核對 warfarin、DOACs（apixaban／rivaroxaban／dabigatran）、aspirin／clopidogrel、鼻噴類固醇（噴向鼻中隔易破皮出血）及丹參／銀杏等活血草藥。"
         }
       ],
       "reason": "Add bespoke supporting/opposing clues, physical exam maneuvers/limitations, and diagnostic workup/culprit medication history for sym.epistaxis while preserving all existing inquiry entries.",
@@ -4475,15 +4475,15 @@
         },
         {
           "dimension": "Supporting vs opposing clues",
-          "why": "Distinguish anterior Kiesselbach bleed (usually unilateral, stops with 10–15 min firm nasal pinch) from posterior epistaxis (profuse bilateral/pharyngeal bleeding resistant to pressure, older hypertensive/anticoagulated patients — emergency!); recurrent bleeds with bruising/gum bleeding suggest coagulopathy."
+          "why": "For a nosebleed, first sit upright leaning slightly forward and pinch the soft part of the nose continuously for 10–15 minutes; heavy bleeding, blood continuously running into the throat, difficulty breathing, or bleeding that cannot be stopped needs urgent medical care. Recurrent bleeds with bruising/gum bleeding suggest coagulopathy."
         },
         {
           "dimension": "Physical exam focus & limitations",
-          "why": "Check BP and HR first (shock vs severe HTN), inspect posterior pharynx for ongoing dripping (posterior bleed), and check skin/mucosa for petechiae; limitation: active heavy bleeding requires sitting upright leaning forward with firm alar pinch — NEVER tilt head back."
+          "why": "Check BP and HR first (shock vs severe HTN), inspect posterior pharynx for ongoing dripping (posterior bleed), and check skin/mucosa for petechiae; during an active nosebleed, sit upright leaning slightly forward and keep pinching the soft part of the nose; do not tilt the head back; for heavy uncontrolled bleeding, or bleeding with difficulty breathing, altered consciousness, or signs of shock, call 911 immediately."
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Uncontrolled bleeding (>15–20 min pressure), lightheadedness, or posterior bleed requires immediate ED ENT care; recurrent spontaneous epistaxis warrants CBC, PT/INR, aPTT, and LFTs; audit warfarin, DOACs, antiplatelets, intranasal steroids (aimed at septum), and blood-invigorating herbs."
+          "why": "Bleeding that has not stopped after 10–15 minutes of continuous, correct pressure on the soft part of the nose, or suspected heavy posterior bleeding, needs immediate emergency department care; with fainting, shock, or severe difficulty breathing, call 911 immediately. Recurrent spontaneous epistaxis warrants CBC, PT/INR, aPTT, and LFTs; audit warfarin, DOACs, antiplatelets, intranasal steroids (aimed at septum), and blood-invigorating herbs."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.epistaxis.",

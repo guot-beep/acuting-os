@@ -72,7 +72,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "急腹症紅旗立即急診（驗孕、CBC、CMP、脂肪酶、乳酸、腹部超音波或 CT）；慢性腹痛依年齡與警訊評估幽門螺旋桿菌、糞便潛血／鈣衛蛋白與內視鏡；用藥史必核對 NSAIDs（潰瘍穿孔）、鴉片類、抗生素（C. diff）、雙磷酸鹽、metformin 與鐵劑。"
+          "why": "出現急腹症警訊須立即急診；若伴突發劇烈疼痛、腹肌僵硬、休克或意識改變，立即撥打 911，由急診團隊決定驗孕、血液檢驗及影像等評估。慢性腹痛依年齡與警訊評估幽門螺旋桿菌、糞便潛血／鈣衛蛋白與內視鏡；用藥史必核對 NSAIDs（潰瘍穿孔）、鴉片類、抗生素（C. diff）、雙磷酸鹽、metformin 與鐵劑。"
         }
       ],
       "reason": "Add bespoke supporting/opposing differential clues, physical exam focus/limitations, and workup/medication review for sym.abdominal_pain while preserving all existing inquiry entries.",
@@ -155,7 +155,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Acute red flags require immediate ED (urine pregnancy test, CBC, CMP, lipase, lactate, US/CT); chronic pain warrants H. pylori, stool studies, or endoscopy as indicated; audit NSAIDs (ulcer/perforation), opioids, antibiotics (C. diff), bisphosphonates, metformin, and iron."
+          "why": "Acute abdomen warning signs need immediate emergency department care; with sudden severe pain, a rigid abdomen, shock, or altered consciousness, call 911 immediately; the emergency department team decides on pregnancy testing, blood tests, and imaging. Chronic pain warrants H. pylori, stool studies, or endoscopy as indicated; audit NSAIDs (ulcer/perforation), opioids, antibiotics (C. diff), bisphosphonates, metformin, and iron."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.abdominal_pain.",
@@ -448,7 +448,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "發燒、黃疸、持續劇痛或右上腹腹膜炎立即急診驗 CBC、肝膽酵素（AST／ALT／ALP／GGT／膽紅素）、脂肪酶與右上腹超音波；用藥史必核對肝毒性藥物（acetaminophen 過量、statins、抗結核藥、何首烏／含柴胡複方）、雌激素（膽石風險）與抗凝藥。"
+          "why": "右上腹痛若伴發燒、黃疸、持續劇痛或腹膜刺激徵象，須立即急診，由接收醫療團隊決定肝膽功能、脂肪酶及影像檢查。用藥史必核對肝毒性藥物（acetaminophen 過量、statins、抗結核藥、何首烏／含柴胡複方）、雌激素（膽石風險）與抗凝藥。"
         }
       ],
       "reason": "Add bespoke supporting/opposing differential clues, physical exam focus/limitations, and workup/medication review for sym.hypochondriac_pain while preserving all existing inquiry entries.",
@@ -531,7 +531,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Fever, jaundice, persistent severe pain, or guarding requires urgent CBC, LFTs (AST/ALT/ALP/bilirubin), lipase, and RUQ ultrasound; audit hepatotoxins (acetaminophen, statins, isoniazid, He Shou Wu/Bupleurum products), estrogen (gallstones), and anticoagulants."
+          "why": "Right upper abdominal pain with fever, jaundice, persistent severe pain, or signs of peritoneal irritation needs immediate emergency department care; the receiving medical team decides on liver and gallbladder tests, lipase, and imaging. Audit hepatotoxins (acetaminophen, statins, isoniazid, He Shou Wu/Bupleurum products), estrogen (gallstones), and anticoagulants."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.hypochondriac_pain.",
@@ -808,7 +808,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "吐血、劇腹痛、無法補水 >24 小時、糖尿病高血糖或神智改變立即急診（驗孕、CMP 電解質／低血鉀／腎功能、CBC、脂肪酶、腹部影像）；用藥史必查 digoxin、鋰鹽、鴉片類、化療藥、GLP-1 促效劑、大麻長期使用（大麻素劇吐症候群熱水浴緩解！）與 NSAIDs。"
+          "why": "吐血、劇烈腹痛、持續嘔吐且無法維持水分攝取，或疑似糖尿病高血糖急症時須立即急診；若伴意識改變、休克或深快呼吸等危急症狀，立即撥打 911。用藥史必查 digoxin、鋰鹽、鴉片類、化療藥、GLP-1 促效劑、大麻長期使用（大麻素劇吐症候群熱水浴緩解！）與 NSAIDs。"
         }
       ],
       "reason": "Add bespoke supporting/opposing differential clues, physical exam focus/limitations, and workup/medication review for sym.vomiting while preserving all existing inquiry entries.",
@@ -891,7 +891,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Hematemesis, severe pain, inability to keep fluids >24h, diabetes/ketosis, or confusion mandates ED (pregnancy test, CMP/electrolytes, CBC, lipase, imaging); audit digoxin, lithium, opioids, chemo, GLP-1 agonists, chronic cannabis (hyperemesis relieved by hot showers!), and NSAIDs."
+          "why": "Vomiting blood, severe abdominal pain, persistent vomiting with inability to keep fluids down, or a suspected diabetic high-blood-sugar emergency needs immediate emergency department care; with critical signs such as altered consciousness, shock, or deep rapid breathing, call 911 immediately. Audit digoxin, lithium, opioids, chemo, GLP-1 agonists, chronic cannabis (hyperemesis relieved by hot showers!), and NSAIDs."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.vomiting.",
@@ -932,7 +932,7 @@
     },
     {
       "item_id": "package18.batch5.hematemesis.inquiry_zh",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.hematemesis",
       "field": "inquiry_zh",
       "expect": [
@@ -976,11 +976,11 @@
         },
         {
           "dimension": "病程",
-          "why": "首次發作與慢性潰瘍或肝硬化靜脈曲張反覆出血的評估與轉診急迫性完全不同——這一問決定要不要立即送急診"
+          "why": "首次或反覆吐血均須立即接受醫療評估；若有肝硬化、食道胃靜脈曲張病史或大量出血警訊，更須警覺重大消化道出血，必要時立即撥打 911。"
         },
         {
           "dimension": "支持與反對鑑別線索",
-          "why": "「吐鮮血或咖啡渣樣物一律屬急診等級！」首要區分真性上消化道出血（常伴黑便、噁心、酸性胃液）與「咳血」（咳嗽帶泡沫血痰）或鼻衄吞血後吐出；有肝硬化／酗酒史高度警示食道靜脈曲張破裂（致死率極高），服 NSAIDs／抗凝藥警示消化性潰瘍出血。"
+          "why": "吐鮮血或咖啡渣樣嘔吐物須立即急診；若伴重大出血、休克或呼吸困難，立即撥打 911，不得為了區分吐血、咳血或吞入鼻血而延誤轉診。有肝硬化／酗酒史高度警示食道靜脈曲張破裂（致死率極高），服 NSAIDs／抗凝藥警示消化性潰瘍出血。"
         },
         {
           "dimension": "理學檢查方向與限制",
@@ -988,7 +988,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "立即撥打 911 送急診建置雙靜脈管路、交叉配血、CBC、INR／aPTT、肝腎功能與緊急胃鏡止血（禁食禁水）；用藥史立即彙整給急診團隊：warfarin、DOACs（apixaban／rivaroxaban／dabigatran）、aspirin、clopidogrel、NSAIDs、類固醇、SSRI 及活血中藥（丹參／當歸／紅花）。"
+          "why": "疑似上消化道大量出血、持續吐血或休克時立即撥打 911，由急救與急診團隊負責復甦、相關檢驗及內視鏡止血評估。用藥史立即彙整給急診團隊：warfarin、DOACs（apixaban／rivaroxaban／dabigatran）、aspirin、clopidogrel、NSAIDs、類固醇、SSRI 及活血中藥（丹參／當歸／紅花）。"
         }
       ],
       "reason": "Add bespoke supporting/opposing differential clues, physical exam focus/limitations, and workup/medication review for sym.hematemesis while preserving all existing inquiry entries.",
@@ -1003,11 +1003,12 @@
           "id": "Maciocia-Diag-2e",
           "locator": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch5.hematemesis.inquiry_en",
-      "op": "deepen",
+      "op": "correct",
       "record_id": "sym.hematemesis",
       "field": "inquiry_en",
       "expect": [
@@ -1051,11 +1052,11 @@
         },
         {
           "dimension": "Course",
-          "why": "A first-ever episode versus recurrent bleeding from a known chronic ulcer or cirrhotic varices differ completely in urgency and referral — this question decides whether to send the patient to the emergency department immediately"
+          "why": "Vomiting blood, whether for the first time or again, always needs immediate medical evaluation; with cirrhosis, a history of esophageal or gastric varices, or warning signs of heavy bleeding, be especially alert for major GI bleeding and call 911 immediately when needed."
         },
         {
           "dimension": "Supporting vs opposing clues",
-          "why": "Hematemesis (bright red blood or coffee-ground emesis) is ALWAYS an ED emergency! Distinguish true upper GI bleed (often with melena/nausea) from hemoptysis (coughed frothy sputum) or swallowed epistaxis; cirrhosis flags lethal variceal hemorrhage; NSAIDs/anticoagulants flag peptic ulcer bleed."
+          "why": "Vomiting bright red blood or coffee-ground material needs immediate emergency department care; with major bleeding, shock, or difficulty breathing, call 911 immediately. Do not delay referral in order to distinguish vomited blood from coughed-up blood or a swallowed nosebleed. Cirrhosis flags lethal variceal hemorrhage; NSAIDs/anticoagulants flag peptic ulcer bleed."
         },
         {
           "dimension": "Physical exam focus & limitations",
@@ -1063,7 +1064,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Call 911 immediately (NPO, IV resuscitation, type & crossmatch, CBC, INR/aPTT, CMP, urgent endoscopy); hand off complete medication list to ED: warfarin, DOACs, antiplatelets, NSAIDs, steroids, SSRIs, and blood-invigorating herbs."
+          "why": "For suspected heavy upper GI bleeding, persistent vomiting of blood, or shock, call 911 immediately; the EMS and emergency department teams handle resuscitation, related tests, and evaluation for endoscopic hemostasis. Hand off complete medication list to ED: warfarin, DOACs, antiplatelets, NSAIDs, steroids, SSRIs, and blood-invigorating herbs."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.hematemesis.",
@@ -1078,7 +1079,8 @@
           "id": "Maciocia-Diag-2e",
           "locator": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)"
         }
-      ]
+      ],
+      "expect_basis": "main@fc0b0d54"
     },
     {
       "item_id": "package18.batch5.hematemesis.sources",
@@ -3476,7 +3478,7 @@
         },
         {
           "dimension": "檢驗與用藥史核對方向",
-          "why": "疑腸阻塞（劇痛、嘔吐、無法排氣排便）立即急診腹部 X 光／CT；慢性腸鳴伴腹瀉體重減輕轉介驗乳糜瀉抗體、糞便鈣衛蛋白、感染檢查與乳糖／飲食日記評估；用藥史核對滲透性瀉藥（PEG／lactulose）、metformin、acarbose、magnesium 製劑與近期抗生素。"
+          "why": "腹脹、嘔吐伴停止排便排氣時，須立即急診排除腸阻塞，由急診團隊決定適當影像檢查。慢性腸鳴伴腹瀉體重減輕轉介驗乳糜瀉抗體、糞便鈣衛蛋白、感染檢查與乳糖／飲食日記評估；用藥史核對滲透性瀉藥（PEG／lactulose）、metformin、acarbose、magnesium 製劑與近期抗生素。"
         }
       ],
       "reason": "Add bespoke supporting/opposing differential clues, physical exam focus/limitations, and workup/medication review for sym.borborygmus while preserving all existing inquiry entries.",
@@ -3559,7 +3561,7 @@
         },
         {
           "dimension": "Diagnostic workup & medication review",
-          "why": "Suspected obstruction requires emergency abdominal X-ray/CT; chronic borborygmi with diarrhea/weight loss warrants celiac serology, fecal calprotectin, stool pathogens, and diet log; review osmotic laxatives, metformin, acarbose, magnesium, and recent antibiotics."
+          "why": "Distension and vomiting with inability to pass stool or gas needs immediate emergency department care to rule out bowel obstruction; the emergency department team decides on appropriate imaging. Chronic borborygmi with diarrhea/weight loss warrants celiac serology, fecal calprotectin, stool pathogens, and diet log; review osmotic laxatives, metformin, acarbose, magnesium, and recent antibiotics."
         }
       ],
       "reason": "Bilingual English pair deepening inquiry_en for sym.borborygmus.",
@@ -4012,7 +4014,7 @@
         },
         {
           "dimension": "理學檢查方向與限制",
-          "why": "首要評估脫水與血流動力學（臥立位血壓心率、黏膜乾燥、少尿）、體溫、腹部壓痛與腹膜炎徵象；限制：感染性腸炎與發炎性腸道疾病於腹部觸診外觀常相似，膿血便、高燒或嚴重脫水須急診或當日就醫。"
+          "why": "首要評估脫水與血流動力學（臥立位血壓心率、黏膜乾燥、少尿）、體溫、腹部壓痛與腹膜炎徵象；血便、膿血便或高燒合併腹瀉須當日接受緊急醫療評估；若伴劇烈腹痛、明顯脫水或大量出血，立即急診，出現休克或意識改變則立即撥打 911。"
         },
         {
           "dimension": "檢驗與用藥史核對方向",
@@ -4087,7 +4089,7 @@
         },
         {
           "dimension": "Physical exam focus & limitations",
-          "why": "Prioritize hydration/hemodynamics (orthostatics, dry mucosa, oliguria), temperature, and abdominal tenderness/guarding; limitation: infectious colitis and IBD overlap on palpation — bloody stools, high fever, or severe dehydration require urgent care."
+          "why": "Prioritize hydration/hemodynamics (orthostatics, dry mucosa, oliguria), temperature, and abdominal tenderness/guarding; bloody stools, stools with pus and blood, or high fever with diarrhea needs same-day urgent medical evaluation; with severe abdominal pain, marked dehydration, or heavy bleeding, immediate emergency department care is needed, and for shock or altered consciousness, call 911 immediately."
         },
         {
           "dimension": "Diagnostic workup & medication review",

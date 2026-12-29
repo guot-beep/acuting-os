@@ -1,0 +1,1217 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_e4_live",
+  "batch": "live_red_flags_911",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "fc0b0d54",
+  "scope": "線上症狀卡危急紅旗的行動用字改成撥打 911,另改吐血卡一句問診",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_e4_live.ext.fever.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.fever",
+      "field": "red_flags_zh",
+      "expect": [
+        "發熱合併頸項僵硬、畏光、劇烈頭痛 → 排除腦膜炎／腦炎（急症）",
+        "發熱合併意識改變、譫妄或抽搐 → 立即送急診",
+        "發熱合併皮膚瘀點、瘀斑或紫斑 → 排除腦膜炎雙球菌敗血症（急症）",
+        "免疫低下、化療後、脾臟切除或長期類固醇使用者發熱 → 一律視為急症",
+        "發熱合併血壓下降、心跳過速、呼吸急促、尿量減少 → 疑敗血症，立即轉診",
+        "發熱持續逾三週原因不明，或反覆發熱伴體重減輕、盜汗 → 排除結核、淋巴瘤、感染性心內膜炎",
+        "三個月以下嬰兒發熱 → 不做針灸處置，立即轉診"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "發熱合併頸項僵硬、畏光、劇烈頭痛 → 排除腦膜炎／腦炎（急症）",
+        "發熱合併意識改變、譫妄或抽搐 → 立即送急診",
+        "發熱合併皮膚瘀點、瘀斑或紫斑 → 排除腦膜炎雙球菌敗血症（急症）",
+        "免疫低下、化療後、脾臟切除或長期類固醇使用者發熱 → 一律視為急症",
+        "發熱合併血壓下降、心跳過速、呼吸急促、尿量減少 → 疑敗血症，立即撥打 911",
+        "發熱持續逾三週原因不明，或反覆發熱伴體重減輕、盜汗 → 排除結核、淋巴瘤、感染性心內膜炎",
+        "三個月以下嬰兒發熱 → 不做針灸處置，立即轉診"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q3",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.fever.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.fever",
+      "field": "red_flags_en",
+      "expect": [
+        "Fever with neck stiffness, photophobia and severe headache → rule out meningitis/encephalitis (emergency)",
+        "Fever with altered consciousness, delirium or seizure → send to emergency immediately",
+        "Fever with petechiae, purpura or ecchymoses → rule out meningococcal sepsis (emergency)",
+        "Fever in anyone immunosuppressed, post-chemotherapy, asplenic or on long-term steroids → treat as an emergency without exception",
+        "Fever with falling blood pressure, tachycardia, tachypnoea or reduced urine output → suspected sepsis, refer immediately",
+        "Unexplained fever lasting more than three weeks, or recurrent fever with weight loss and night sweats → rule out tuberculosis, lymphoma, infective endocarditis",
+        "Fever in an infant under three months → no acupuncture treatment, refer immediately"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Fever with neck stiffness, photophobia and severe headache → rule out meningitis/encephalitis (emergency)",
+        "Fever with altered consciousness, delirium or seizure → send to emergency immediately",
+        "Fever with petechiae, purpura or ecchymoses → rule out meningococcal sepsis (emergency)",
+        "Fever in anyone immunosuppressed, post-chemotherapy, asplenic or on long-term steroids → treat as an emergency without exception",
+        "Fever with falling blood pressure, tachycardia, tachypnoea or reduced urine output → suspected sepsis, call 911 immediately",
+        "Unexplained fever lasting more than three weeks, or recurrent fever with weight loss and night sweats → rule out tuberculosis, lymphoma, infective endocarditis",
+        "Fever in an infant under three months → no acupuncture treatment, refer immediately"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q3",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.shoulder_pain.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.shoulder_pain",
+      "field": "red_flags_zh",
+      "expect": [
+        "肩痛(尤其左肩或雙肩)合併胸痛、胸悶、冒冷汗、呼吸困難或暈厥 → 排除急性冠心症候群，立即就醫",
+        "肩痛伴大重大外傷、明顯畸形或無法活動 → 排除骨折或脫臼",
+        "肩痛合併神經血管功能受損徵象(手部麻木發白、脈搏消失) → 需緊急評估"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "肩痛(尤其左肩或雙肩)合併胸痛、胸悶、冒冷汗、呼吸困難或暈厥 → 排除急性冠心症候群，立即撥打 911",
+        "肩痛伴大重大外傷、明顯畸形或無法活動 → 排除骨折或脫臼",
+        "肩痛合併神經血管功能受損徵象(手部麻木發白、脈搏消失) → 需緊急評估"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.shoulder_pain.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.shoulder_pain",
+      "field": "red_flags_en",
+      "expect": [
+        "Shoulder pain (especially left or bilateral) with chest pain, tightness, cold sweat, dyspnea or syncope → rule out acute coronary syndrome, seek care immediately",
+        "Shoulder pain with major trauma, visible deformity or inability to move the joint → rule out fracture or dislocation",
+        "Shoulder pain with signs of neurovascular compromise (pale numb hand, absent pulse) → needs urgent assessment"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Shoulder pain (especially left or bilateral) with chest pain, tightness, cold sweat, dyspnea or syncope → rule out acute coronary syndrome, call 911 immediately",
+        "Shoulder pain with major trauma, visible deformity or inability to move the joint → rule out fracture or dislocation",
+        "Shoulder pain with signs of neurovascular compromise (pale numb hand, absent pulse) → needs urgent assessment"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.palpitations.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.palpitations",
+      "field": "red_flags_zh",
+      "expect": [
+        "心悸合併暈厥或近乎暈厥 → 需緊急心臟科評估",
+        "心悸合併胸痛、嚴重呼吸困難 → 排除急性心臟事件，立即就醫",
+        "心悸合併持續性血流動力學不穩(冒冷汗、意識模糊、血壓下降) → 立即送急診",
+        "心悸合併已知心臟病史或明顯心律不規則且持續不緩解 → 需心臟科評估"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "心悸合併暈厥或近乎暈厥 → 立即撥打 911",
+        "心悸合併胸痛、嚴重呼吸困難 → 排除急性心臟事件，立即撥打 911",
+        "心悸合併持續性血流動力學不穩(冒冷汗、意識模糊、血壓下降) → 立即送急診",
+        "心悸合併已知心臟病史或明顯心律不規則且持續不緩解 → 需心臟科評估"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-2",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-2",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.palpitations.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.palpitations",
+      "field": "red_flags_en",
+      "expect": [
+        "Palpitations with syncope or near-syncope → needs urgent cardiology evaluation",
+        "Palpitations with chest pain or severe dyspnea → rule out acute cardiac event, seek care immediately",
+        "Palpitations with sustained hemodynamic instability (cold sweat, confusion, falling blood pressure) → send to emergency immediately",
+        "Palpitations with a known cardiac history, or a markedly irregular rhythm that does not settle → needs cardiology evaluation"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Palpitations with syncope or near-syncope → call 911 immediately",
+        "Palpitations with chest pain or severe dyspnea → rule out acute cardiac event, call 911 immediately",
+        "Palpitations with sustained hemodynamic instability (cold sweat, confusion, falling blood pressure) → send to emergency immediately",
+        "Palpitations with a known cardiac history, or a markedly irregular rhythm that does not settle → needs cardiology evaluation"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-2",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-2",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.shortness_of_breath.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.shortness_of_breath",
+      "field": "red_flags_zh",
+      "expect": [
+        "突發或嚴重呼吸困難、發紺、無法平躺或講不出完整句子 → 屬急診等級",
+        "呼吸困難合併胸痛、意識改變 → 立即就醫評估",
+        "夜間陣發性呼吸困難、端坐呼吸、下肢腫 → 排除心衰竭"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "突發或嚴重呼吸困難、發紺、無法平躺或講不出完整句子 → 屬急診等級",
+        "呼吸困難合併胸痛、意識改變 → 立即撥打 911",
+        "夜間陣發性呼吸困難、端坐呼吸、下肢腫 → 排除心衰竭"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-22",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-22",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.shortness_of_breath.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.shortness_of_breath",
+      "field": "red_flags_en",
+      "expect": [
+        "Sudden or severe breathing difficulty, cyanosis, inability to lie flat, or inability to speak in full sentences → emergency-level",
+        "Breathing difficulty with chest pain or altered mental status → immediate medical evaluation",
+        "Paroxysmal nocturnal dyspnea, orthopnea, and leg swelling → rule out heart failure"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Sudden or severe breathing difficulty, cyanosis, inability to lie flat, or inability to speak in full sentences → emergency-level",
+        "Breathing difficulty with chest pain or altered mental status → call 911 immediately",
+        "Paroxysmal nocturnal dyspnea, orthopnea, and leg swelling → rule out heart failure"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-22",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-22",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.heavy_menstrual_bleeding.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.heavy_menstrual_bleeding",
+      "field": "red_flags_zh",
+      "expect": [
+        "大量出血合併頭暈、暈厥或呼吸困難 → 需緊急醫療評估",
+        "浸透衛生用品每小時超過一片，持續數小時 → 需緊急處置",
+        "月經過多合併懷孕可能 → 需排除流產或其他妊娠相關病因"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "大量出血合併頭暈、暈厥或呼吸困難 → 立即撥打 911",
+        "浸透衛生用品每小時超過一片，持續數小時 → 需緊急處置",
+        "月經過多合併懷孕可能 → 需排除流產或其他妊娠相關病因"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q3-5",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q3-5",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.heavy_menstrual_bleeding.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.heavy_menstrual_bleeding",
+      "field": "red_flags_en",
+      "expect": [
+        "Heavy bleeding with dizziness, syncope, or breathing difficulty → urgent medical evaluation",
+        "Soaking more than one pad an hour for several hours running → urgent treatment needed",
+        "Heavy bleeding with possible pregnancy → rule out miscarriage or other pregnancy-related causes"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Heavy bleeding with dizziness, syncope, or breathing difficulty → call 911 immediately",
+        "Soaking more than one pad an hour for several hours running → urgent treatment needed",
+        "Heavy bleeding with possible pregnancy → rule out miscarriage or other pregnancy-related causes"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q3-5",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q3-5",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.dysmenorrhea.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.dysmenorrhea",
+      "field": "red_flags_zh",
+      "expect": [
+        "劇烈突發下腹痛合併懷孕可能 → 排除子宮外孕，需緊急就醫",
+        "痛經合併暈厥、發熱或大量出血 → 需醫療評估",
+        "痛經近年新發或進行性加重，尤其伴隨性交痛或不孕 → 需排除子宮內膜異位症等續發性病因"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "劇烈突發下腹痛合併懷孕可能 → 疑子宮外孕破裂，立即撥打 911",
+        "痛經合併暈厥、發熱或大量出血 → 需醫療評估",
+        "痛經近年新發或進行性加重，尤其伴隨性交痛或不孕 → 需排除子宮內膜異位症等續發性病因"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q3-1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q3-1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.dysmenorrhea.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.dysmenorrhea",
+      "field": "red_flags_en",
+      "expect": [
+        "Sudden severe lower abdominal pain with possible pregnancy → rule out ectopic pregnancy, urgent care needed",
+        "Dysmenorrhea with syncope, fever, or heavy bleeding → medical evaluation",
+        "New or progressively worsening dysmenorrhea, especially with pain on intercourse or infertility → rule out secondary causes such as endometriosis"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Sudden severe lower abdominal pain with possible pregnancy → possible ruptured ectopic pregnancy, call 911 immediately",
+        "Dysmenorrhea with syncope, fever, or heavy bleeding → medical evaluation",
+        "New or progressively worsening dysmenorrhea, especially with pain on intercourse or infertility → rule out secondary causes such as endometriosis"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q3-1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q3-1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.chest_tightness.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.chest_tightness",
+      "field": "red_flags_zh",
+      "expect": [
+        "新發胸悶合併冒冷汗、噁心、暈厥、氣促或輻射至手臂/下顎的不適 → 需視為潛在心臟急症，立即就醫",
+        "活動時誘發、休息可緩解的胸悶反覆發作 → 需醫療評估排除心絞痛",
+        "胸悶持續超過幾分鐘不緩解，尤其已知心臟病史者 → 需緊急就醫"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "新發胸悶合併冒冷汗、噁心、暈厥、氣促或輻射至手臂/下顎的不適 → 需視為潛在心臟急症，立即撥打 911",
+        "活動時誘發、休息可緩解的胸悶反覆發作 → 需醫療評估排除心絞痛",
+        "胸悶持續超過幾分鐘不緩解，尤其已知心臟病史者 → 需緊急就醫"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.chest_tightness.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.chest_tightness",
+      "field": "red_flags_en",
+      "expect": [
+        "New-onset chest tightness with cold sweating, nausea, syncope, breathlessness, or discomfort radiating to the arm/jaw → treat as a potential cardiac emergency, seek care immediately",
+        "Recurrent chest tightness provoked by exertion and relieved by rest → medical evaluation to rule out angina",
+        "Chest tightness persisting more than a few minutes without relief, especially with known heart disease → urgent medical care"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "New-onset chest tightness with cold sweating, nausea, syncope, breathlessness, or discomfort radiating to the arm/jaw → treat as a potential cardiac emergency, call 911 immediately",
+        "Recurrent chest tightness provoked by exertion and relieved by rest → medical evaluation to rule out angina",
+        "Chest tightness persisting more than a few minutes without relief, especially with known heart disease → urgent medical care"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.chest_pain.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.chest_pain",
+      "field": "red_flags_zh",
+      "expect": [
+        "新發、不明原因的胸痛或胸口壓迫感 → 立即就醫，需優先排除心肌梗塞",
+        "已知心絞痛病患，胸痛在休息 5 分鐘後仍未緩解，或使用硝酸甘油後未緩解 → 立即就醫",
+        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 需緊急評估主動脈剝離",
+        "胸痛合併呼吸急促、單側下肢腫脹或近期長途久坐/久站史 → 需緊急評估肺栓塞",
+        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即就醫，不可延遲"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "新發、不明原因的胸痛或胸口壓迫感 → 立即就醫，需優先排除心肌梗塞",
+        "已知心絞痛病患，胸痛在休息 5 分鐘後仍未緩解，或使用硝酸甘油後未緩解 → 立即撥打 911",
+        "胸痛呈撕裂樣並輻射至背部，尤其合併血壓不對稱 → 疑主動脈剝離，立即撥打 911",
+        "胸痛合併呼吸急促、單側下肢腫脹或近期長途久坐/久站史 → 疑肺栓塞，立即撥打 911",
+        "胸痛合併冒冷汗、噁心、暈厥或輻射至手臂/下顎 → 立即撥打 911，不可延遲"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-6、E3-Q1-20、E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-6、E3-Q1-20、E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.chest_pain.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.chest_pain",
+      "field": "red_flags_en",
+      "expect": [
+        "New, unexplained chest pain or chest pressure → seek care immediately; myocardial infarction must be ruled out first",
+        "In a known angina patient, chest pain not relieved after 5 minutes of rest or after nitroglycerin → seek care immediately",
+        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → urgent evaluation for aortic dissection",
+        "Chest pain with acute shortness of breath, unilateral leg swelling, or recent prolonged sitting/standing → urgent evaluation for pulmonary embolism",
+        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → seek care immediately, do not delay"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "New, unexplained chest pain or chest pressure → seek care immediately; myocardial infarction must be ruled out first",
+        "In a known angina patient, chest pain not relieved after 5 minutes of rest or after nitroglycerin → call 911 immediately",
+        "Tearing chest pain radiating to the back, especially with asymmetric blood pressure → possible aortic dissection, call 911 immediately",
+        "Chest pain with acute shortness of breath, unilateral leg swelling, or recent prolonged sitting/standing → possible pulmonary embolism, call 911 immediately",
+        "Chest pain with cold sweating, nausea, syncope, or radiation to the arm/jaw → call 911 immediately, do not delay"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-6、E3-Q1-20、E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-6、E3-Q1-20、E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.syncope.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.syncope",
+      "field": "red_flags_zh",
+      "expect": [
+        "暈厥發生於運動中或運動後 → 需緊急心臟評估排除致命性心律不整或結構性心臟病",
+        "暈厥合併胸痛、心悸、氣促 → 需緊急評估心因性暈厥",
+        "暈厥毫無預兆突然倒下（尤其合併外傷）或反覆發作 → 需醫療評估",
+        "暈厥合併家族年輕猝死病史 → 需心臟科評估",
+        "暈厥合併抽搐、舌咬傷、大小便失禁或發作後意識混亂延長 → 需神經科評估排除癲癇"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "暈厥發生於運動中或運動後 → 立即撥打 911，以排除致命性心律不整或結構性心臟病",
+        "暈厥合併胸痛、心悸、氣促 → 疑心因性暈厥，立即撥打 911",
+        "暈厥毫無預兆突然倒下（尤其合併外傷）或反覆發作 → 需醫療評估",
+        "暈厥合併家族年輕猝死病史 → 需心臟科評估",
+        "暈厥合併抽搐、舌咬傷、大小便失禁或發作後意識混亂延長 → 需神經科評估排除癲癇"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-3",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.syncope.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.syncope",
+      "field": "red_flags_en",
+      "expect": [
+        "Syncope occurring during or immediately after exercise → urgent cardiac evaluation to rule out life-threatening arrhythmia or structural heart disease",
+        "Syncope with chest pain, palpitations, breathlessness → urgent evaluation for cardiac syncope",
+        "Syncope with no warning at all (especially with injury from the fall) or recurrent episodes → medical evaluation needed",
+        "Syncope with a family history of sudden death at a young age → cardiology evaluation",
+        "Syncope with convulsions, tongue biting, incontinence, or prolonged post-episode confusion → neurology evaluation to rule out seizure"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Syncope occurring during or immediately after exercise → call 911 immediately to rule out life-threatening arrhythmia or structural heart disease",
+        "Syncope with chest pain, palpitations, breathlessness → possible cardiac syncope, call 911 immediately",
+        "Syncope with no warning at all (especially with injury from the fall) or recurrent episodes → medical evaluation needed",
+        "Syncope with a family history of sudden death at a young age → cardiology evaluation",
+        "Syncope with convulsions, tongue biting, incontinence, or prolonged post-episode confusion → neurology evaluation to rule out seizure"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-3",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-3",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hemoptysis.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.hemoptysis",
+      "field": "red_flags_zh",
+      "expect": [
+        "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
+        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，需立即就醫",
+        "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
+        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 需緊急評估肺栓塞"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "任何咳血或咳出帶血物質 → MedlinePlus 明確列為需立即至急診或撥打緊急電話評估的症狀",
+        "咳血合併大量出血（無法計量、持續不止） → 為呼吸道急症，立即撥打 911",
+        "咳血合併發熱、夜間盜汗、體重下降、慢性咳嗽 → 需醫療評估排除肺結核",
+        "咳血合併胸痛、急性呼吸困難、心跳過快、單側下肢腫脹 → 疑肺栓塞，立即撥打 911"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-7",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-7",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hemoptysis.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.hemoptysis",
+      "field": "red_flags_en",
+      "expect": [
+        "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
+        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency requiring immediate care",
+        "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
+        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → urgent evaluation for pulmonary embolism"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Any coughing up of blood or blood-tinged material → MedlinePlus explicitly lists this as a symptom requiring immediate emergency department or emergency call evaluation",
+        "Hemoptysis with a large, uncontrolled volume of blood → a respiratory emergency, call 911 immediately",
+        "Hemoptysis with fever, night sweats, weight loss, chronic cough → medical evaluation to rule out active tuberculosis",
+        "Hemoptysis with chest pain, acute dyspnea, tachycardia, unilateral leg swelling → possible pulmonary embolism, call 911 immediately"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-7",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-7",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.sore_throat.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.sore_throat",
+      "field": "red_flags_zh",
+      "expect": [
+        "合併呼吸困難 → 立即就醫",
+        "流口水、無法吞嚥口水、聲音悶濁（含物聲）→ 提示扁桃體周膿瘍",
+        "張口困難、單側劇痛、懸雍垂偏移 → 提示扁桃體周膿瘍",
+        "喘鳴聲、身體前傾（三腳架姿勢）、嚴重吞嚥困難但扁桃體未見明顯腫大 → 需視為會厭炎立即處理",
+        "頸部僵硬腫脹，或體溫超過 39°C",
+        "咽痛超過數日未緩解或反覆發作，合併頸部淋巴結腫大或皮疹"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "合併呼吸困難 → 立即撥打 911",
+        "流口水、無法吞嚥口水、聲音悶濁（含物聲）→ 提示扁桃體周膿瘍",
+        "張口困難、單側劇痛、懸雍垂偏移 → 提示扁桃體周膿瘍",
+        "喘鳴聲、身體前傾（三腳架姿勢）、嚴重吞嚥困難但扁桃體未見明顯腫大 → 需視為會厭炎立即處理",
+        "頸部僵硬腫脹，或體溫超過 39°C",
+        "咽痛超過數日未緩解或反覆發作，合併頸部淋巴結腫大或皮疹"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-26",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-26",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.sore_throat.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.sore_throat",
+      "field": "red_flags_en",
+      "expect": [
+        "Trouble breathing accompanying the sore throat → seek care immediately",
+        "Drooling, inability to swallow secretions, or a muffled \"hot potato\" voice → suggests peritonsillar abscess",
+        "Trismus (difficulty opening the jaw), severe unilateral throat pain, or uvula deviation → suggests peritonsillar abscess",
+        "Stridor, tripod positioning, severe dysphagia without obvious tonsillar swelling → treat as epiglottitis until proven otherwise",
+        "Neck stiffness or swelling, or fever above 39°C/102°F",
+        "Sore throat persisting beyond several days or recurring, with swollen neck lymph nodes or a rash"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Trouble breathing accompanying the sore throat → call 911 immediately",
+        "Drooling, inability to swallow secretions, or a muffled \"hot potato\" voice → suggests peritonsillar abscess",
+        "Trismus (difficulty opening the jaw), severe unilateral throat pain, or uvula deviation → suggests peritonsillar abscess",
+        "Stridor, tripod positioning, severe dysphagia without obvious tonsillar swelling → treat as epiglottitis until proven otherwise",
+        "Neck stiffness or swelling, or fever above 39°C/102°F",
+        "Sore throat persisting beyond several days or recurring, with swollen neck lymph nodes or a rash"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-26",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-26",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.throat_itching.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.throat_itching",
+      "field": "red_flags_zh",
+      "expect": [
+        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴 → 需視為過敏性休克前兆，立即就醫",
+        "合併新發發熱、明顯腫脹或皮疹",
+        "曾有嚴重（過敏性休克）過敏反應病史者，本次咽癢須提高警覺",
+        "持續超過一週未緩解或逐漸加重，儘管已嘗試居家緩解措施"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "咽癢進展為咽喉緊縮感、吞嚥困難或喘鳴 → 需視為過敏性休克前兆，立即撥打 911",
+        "合併新發發熱、明顯腫脹或皮疹",
+        "曾有嚴重（過敏性休克）過敏反應病史者，本次咽癢須提高警覺",
+        "持續超過一週未緩解或逐漸加重，儘管已嘗試居家緩解措施"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-9",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-9",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.throat_itching.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.throat_itching",
+      "field": "red_flags_en",
+      "expect": [
+        "Itching progresses to throat tightness, difficulty swallowing, or wheezing → treat as possible anaphylaxis and seek emergency care",
+        "New fever, significant swelling, or a rash accompanies the itch",
+        "History of a serious (anaphylactic) allergic reaction — treat a new throat itch with heightened caution",
+        "Persists beyond one week or worsens despite self-care"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Itching progresses to throat tightness, difficulty swallowing, or wheezing → treat as possible anaphylaxis and call 911 immediately",
+        "New fever, significant swelling, or a rash accompanies the itch",
+        "History of a serious (anaphylactic) allergic reaction — treat a new throat itch with heightened caution",
+        "Persists beyond one week or worsens despite self-care"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-9",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-9",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.altered_consciousness.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.altered_consciousness",
+      "field": "red_flags_zh",
+      "expect": [
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即就醫（排除中風）",
+        "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
+        "意識改變合併抽搐、胸痛或呼吸困難",
+        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 需緊急呼吸道處置",
+        "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
+        "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "突然意識混亂合併一側肢體無力、言語含糊或劇烈頭痛 → 立即撥打 911（排除中風）",
+        "意識改變合併高燒與頸部僵硬（排除腦膜炎）",
+        "意識改變合併抽搐、胸痛或呼吸困難",
+        "無法喚醒、不能保護呼吸道（如喪失嘔吐反射）→ 立即撥打 911，需緊急呼吸道處置",
+        "出現單側瞳孔放大且對光無反應，或血壓上升合併心跳變慢（庫欣氏反應）→ 提示腦疝迫近",
+        "突然定向力喪失、注意力渙散、行為異常（譫妄）本身即為醫療急症"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E2-Q1、共同安全規範",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E2-Q1、共同安全規範",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.altered_consciousness.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.altered_consciousness",
+      "field": "red_flags_en",
+      "expect": [
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → seek care immediately (rule out stroke)",
+        "Altered mental status with high fever and stiff neck (rule out meningitis)",
+        "Altered mental status with seizures, chest pain, or trouble breathing",
+        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → emergency airway management needed",
+        "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
+        "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Sudden confusion plus one-sided weakness, slurred speech, or severe headache → call 911 immediately (rule out stroke)",
+        "Altered mental status with high fever and stiff neck (rule out meningitis)",
+        "Altered mental status with seizures, chest pain, or trouble breathing",
+        "Cannot be roused, or cannot protect the airway (e.g. absent gag reflex) → call 911 immediately; emergency airway management needed",
+        "A unilateral dilated, non-reactive pupil, or rising blood pressure with falling heart rate (Cushing reflex) → suggests impending brain herniation",
+        "Sudden disorientation, distractibility, or unusual behaviour (delirium) is itself considered a medical emergency"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E2-Q1、共同安全規範",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E2-Q1、共同安全規範",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.excessive_sweating.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.excessive_sweating",
+      "field": "red_flags_zh",
+      "expect": [
+        "大量出汗合併胸悶、胸痛、冒冷汗、噁心或呼吸困難 → 立即排除急性冠心症候群(心肌梗塞)",
+        "夜間盜汗合併不明原因體重下降、持續發燒、淋巴結腫大 → 排除肺結核、淋巴瘤等慢性感染或惡性腫瘤",
+        "大量出汗合併心悸、手抖、心跳過速、體重減輕、怕熱 → 排除甲狀腺機能亢進",
+        "大量出汗合併飢餓感、心悸、手抖、意識混亂或頭暈，尤其糖尿病患者使用降血糖藥物時 → 立即測血糖，排除低血糖症",
+        "大量出汗合併發燒、心跳過速、意識改變、血壓下降或皮膚濕冷蒼白 → 排除敗血症或休克，需立即送醫",
+        "突發單側身體多汗或無汗(不對稱) → 提示自主神經病變、Horner氏症候群或中樞神經病灶，需神經科評估",
+        "近期新增藥物(如抗憂鬱藥、退燒藥、荷爾蒙製劑或部分降血糖藥)後出現明顯多汗 → 考慮藥物性多汗，評估是否需調整用藥"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "大量出汗合併胸悶、胸痛、冒冷汗、噁心或呼吸困難 → 立即排除急性冠心症候群(心肌梗塞)",
+        "夜間盜汗合併不明原因體重下降、持續發燒、淋巴結腫大 → 排除肺結核、淋巴瘤等慢性感染或惡性腫瘤",
+        "大量出汗合併心悸、手抖、心跳過速、體重減輕、怕熱 → 排除甲狀腺機能亢進",
+        "大量出汗合併飢餓感、心悸、手抖、意識混亂或頭暈，尤其糖尿病患者使用降血糖藥物時 → 立即測血糖，排除低血糖症",
+        "大量出汗合併發燒、心跳過速、意識改變、血壓下降或皮膚濕冷蒼白 → 排除敗血症或休克，立即撥打 911",
+        "突發單側身體多汗或無汗(不對稱) → 提示自主神經病變、Horner氏症候群或中樞神經病灶，需神經科評估",
+        "近期新增藥物(如抗憂鬱藥、退燒藥、荷爾蒙製劑或部分降血糖藥)後出現明顯多汗 → 考慮藥物性多汗，評估是否需調整用藥"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-8",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-8",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.excessive_sweating.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.excessive_sweating",
+      "field": "red_flags_en",
+      "expect": [
+        "Profuse sweating with chest tightness, chest pain, cold sweat, nausea or shortness of breath → rule out acute coronary syndrome (myocardial infarction) immediately",
+        "Night sweats with unexplained weight loss, persistent fever, or swollen lymph nodes → rule out tuberculosis, lymphoma or other chronic infection or malignancy",
+        "Profuse sweating with palpitations, hand tremor, tachycardia, weight loss, heat intolerance → rule out hyperthyroidism",
+        "Profuse sweating with hunger, palpitations, tremor, confusion or dizziness, especially in a diabetic patient on glucose-lowering medication → check blood glucose immediately, rule out hypoglycemia",
+        "Profuse sweating with fever, tachycardia, altered consciousness, low blood pressure or cold clammy pale skin → rule out sepsis or shock, seek emergency care",
+        "Sudden-onset asymmetric sweating or absent sweating on one side of the body → suggests autonomic neuropathy, Horner syndrome or a central nervous system lesion, needs neurological evaluation",
+        "Marked new-onset excessive sweating after starting a new medication (e.g. antidepressants, antipyretics, hormonal agents, some glucose-lowering drugs) → consider drug-induced sweating, assess whether the medication needs adjusting"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Profuse sweating with chest tightness, chest pain, cold sweat, nausea or shortness of breath → rule out acute coronary syndrome (myocardial infarction) immediately",
+        "Night sweats with unexplained weight loss, persistent fever, or swollen lymph nodes → rule out tuberculosis, lymphoma or other chronic infection or malignancy",
+        "Profuse sweating with palpitations, hand tremor, tachycardia, weight loss, heat intolerance → rule out hyperthyroidism",
+        "Profuse sweating with hunger, palpitations, tremor, confusion or dizziness, especially in a diabetic patient on glucose-lowering medication → check blood glucose immediately, rule out hypoglycemia",
+        "Profuse sweating with fever, tachycardia, altered consciousness, low blood pressure or cold clammy pale skin → rule out sepsis or shock, call 911 immediately",
+        "Sudden-onset asymmetric sweating or absent sweating on one side of the body → suggests autonomic neuropathy, Horner syndrome or a central nervous system lesion, needs neurological evaluation",
+        "Marked new-onset excessive sweating after starting a new medication (e.g. antidepressants, antipyretics, hormonal agents, some glucose-lowering drugs) → consider drug-induced sweating, assess whether the medication needs adjusting"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1-8",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1-8",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.unsteady_gait.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.unsteady_gait",
+      "field": "red_flags_zh",
+      "expect": [
+        "突然出現步態不穩、平衡或協調喪失，尤其合併臉部下垂、單側手臂無力、言語不清或視覺改變 → 依 BE-FAST 原則視為中風，立即送急診",
+        "步態不穩合併眩暈、噁心嘔吐、複視或嚴重頭痛，且為突然發作 → 小腦掌管平衡與協調，此組合提示小腦或後循環中風，需緊急神經學評估",
+        "老年人新發或惡化的步態不穩，或有跌倒史／跌倒風險徵象 → 建議依跌倒風險準則(如 NICE NG249)進行多面向跌倒風險評估",
+        "步態不穩合併尿失禁與認知功能減退(步態異常常是三主徵中最早、最主要的表現) → 提示常壓性腦積水，屬潛在可逆病因，惟即使符合完整三主徵，分流手術後也並非人人能完全恢復，建議神經影像評估"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "突然出現步態不穩、平衡或協調喪失，尤其合併臉部下垂、單側手臂無力、言語不清或視覺改變 → 依 BE-FAST 原則視為中風，立即撥打 911",
+        "步態不穩合併眩暈、噁心嘔吐、複視或嚴重頭痛，且為突然發作 → 小腦掌管平衡與協調，此組合提示小腦或後循環中風，立即撥打 911",
+        "老年人新發或惡化的步態不穩，或有跌倒史／跌倒風險徵象 → 建議依跌倒風險準則(如 NICE NG249)進行多面向跌倒風險評估",
+        "步態不穩合併尿失禁與認知功能減退(步態異常常是三主徵中最早、最主要的表現) → 提示常壓性腦積水，屬潛在可逆病因，惟即使符合完整三主徵，分流手術後也並非人人能完全恢復，建議神經影像評估"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E2-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E2-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.unsteady_gait.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.unsteady_gait",
+      "field": "red_flags_en",
+      "expect": [
+        "Sudden onset of unsteady gait with loss of balance or coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision change → treat as stroke per the BE-FAST protocol, seek emergency care immediately",
+        "Unsteady gait with vertigo, nausea/vomiting, double vision, or severe headache, especially with sudden onset → the cerebellum governs balance and coordination, so this combination suggests cerebellar or posterior-circulation stroke and needs urgent neurological evaluation",
+        "New or worsening unsteady gait in an older adult, or a history of falls / fall-risk signs → recommend a multifactorial falls-risk assessment per falls guidance such as NICE NG249",
+        "Unsteady gait with urinary incontinence and cognitive decline (gait disturbance is usually the earliest and most dominant of the three) → suggests normal pressure hydrocephalus, a potentially reversible cause — even among patients with the full triad, shunting does not fully resolve symptoms in everyone — recommend neuroimaging evaluation"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Sudden onset of unsteady gait with loss of balance or coordination, especially with facial drooping, one-sided arm weakness, slurred speech, or vision change → treat as stroke per the BE-FAST protocol, call 911 immediately",
+        "Unsteady gait with vertigo, nausea/vomiting, double vision, or severe headache, especially with sudden onset → the cerebellum governs balance and coordination, so this combination suggests cerebellar or posterior-circulation stroke; call 911 immediately",
+        "New or worsening unsteady gait in an older adult, or a history of falls / fall-risk signs → recommend a multifactorial falls-risk assessment per falls guidance such as NICE NG249",
+        "Unsteady gait with urinary incontinence and cognitive decline (gait disturbance is usually the earliest and most dominant of the three) → suggests normal pressure hydrocephalus, a potentially reversible cause — even among patients with the full triad, shunting does not fully resolve symptoms in everyone — recommend neuroimaging evaluation"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E2-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E2-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hematemesis.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.hematemesis",
+      "field": "red_flags_zh",
+      "expect": [
+        "吐血合併心跳加快、血壓下降、冒冷汗、意識改變 → 低血容量性休克徵象，需立即急診處置與輸液復甦",
+        "鮮紅色血液、量大且持續不止 → 提示活動性大出血，死亡率高，需緊急內視鏡止血評估",
+        "已知肝硬化病史者發生吐血 → 高度懷疑食道或胃靜脈曲張破裂出血，屬內科急症",
+        "吐血合併解黑便（柏油便） → 確認上消化道出血，需評估出血總量與是否持續",
+        "服用抗凝血劑、抗血小板藥物，或近期大量使用非類固醇消炎止痛藥（NSAID）者發生吐血 → 出血風險高，需立即醫療評估",
+        "劇烈嘔吐或乾嘔之後才出現吐血（尤其大量飲酒後） → 需考慮 Mallory-Weiss 撕裂傷",
+        "高齡、合併心血管疾病或腎功能不全者發生吐血 → 死亡風險顯著提高，應優先評估轉診"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "吐血合併心跳加快、血壓下降、冒冷汗、意識改變 → 低血容量性休克徵象，立即撥打 911",
+        "鮮紅色血液、量大且持續不止 → 提示活動性大出血，死亡率高，立即撥打 911",
+        "已知肝硬化病史者發生吐血 → 高度懷疑食道或胃靜脈曲張破裂出血，屬內科急症",
+        "吐血合併解黑便（柏油便） → 確認上消化道出血，需評估出血總量與是否持續",
+        "服用抗凝血劑、抗血小板藥物，或近期大量使用非類固醇消炎止痛藥（NSAID）者發生吐血 → 出血風險高，需立即醫療評估",
+        "劇烈嘔吐或乾嘔之後才出現吐血（尤其大量飲酒後） → 需考慮 Mallory-Weiss 撕裂傷",
+        "高齡、合併心血管疾病或腎功能不全者發生吐血 → 死亡風險顯著提高，應優先評估轉診"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q1-5",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q1-5",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hematemesis.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.hematemesis",
+      "field": "red_flags_en",
+      "expect": [
+        "Hematemesis with tachycardia, hypotension, cold sweating, or altered consciousness → signs of hypovolemic shock; requires immediate emergency management and fluid resuscitation",
+        "Bright red blood, large volume, and ongoing bleeding → suggests active major hemorrhage with high mortality; requires urgent endoscopic evaluation for hemostasis",
+        "Hematemesis in a patient with known cirrhosis → high suspicion for ruptured esophageal or gastric varices, a medical emergency",
+        "Hematemesis followed by melena (black, tarry stool) → confirms upper GI bleeding; assess total blood loss and whether bleeding is ongoing",
+        "Hematemesis in someone on anticoagulants, antiplatelet agents, or recent heavy NSAID use → high bleeding risk, requires immediate medical evaluation",
+        "Hematemesis appearing only after forceful vomiting or retching (especially after heavy alcohol use) → consider a Mallory-Weiss tear",
+        "Hematemesis in an elderly patient or one with cardiovascular disease or renal impairment → significantly higher mortality risk; prioritize evaluation and referral"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Hematemesis with tachycardia, hypotension, cold sweating, or altered consciousness → signs of hypovolemic shock; call 911 immediately",
+        "Bright red blood, large volume, and ongoing bleeding → suggests active major hemorrhage with high mortality; call 911 immediately",
+        "Hematemesis in a patient with known cirrhosis → high suspicion for ruptured esophageal or gastric varices, a medical emergency",
+        "Hematemesis followed by melena (black, tarry stool) → confirms upper GI bleeding; assess total blood loss and whether bleeding is ongoing",
+        "Hematemesis in someone on anticoagulants, antiplatelet agents, or recent heavy NSAID use → high bleeding risk, requires immediate medical evaluation",
+        "Hematemesis appearing only after forceful vomiting or retching (especially after heavy alcohol use) → consider a Mallory-Weiss tear",
+        "Hematemesis in an elderly patient or one with cardiovascular disease or renal impairment → significantly higher mortality risk; prioritize evaluation and referral"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E4-Q1-5",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q1-5",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hoarseness.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.hoarseness",
+      "field": "red_flags_zh",
+      "expect": [
+        "聲音嘶啞持續或未改善超過4週 → 建議喉鏡直接評估聲帶,尤其吸菸、飲酒者(若懷疑惡性腫瘤等嚴重病因,不論病程長短皆應立即評估,不受此時限限制)",
+        "聲嘶合併呼吸困難、喘鳴(stridor) → 屬呼吸道急症,需立即處理",
+        "聲嘶合併吞嚥困難、吞嚥疼痛、頸部可觸及腫塊或不明原因體重減輕 → 排除喉部或食道惡性腫瘤",
+        "聲嘶合併咯血 → 需耳鼻喉科評估",
+        "近期頸部/胸部手術、氣管插管或麻醉史後新發聲嘶 → 排除喉返神經損傷或聲帶麻痺",
+        "兒童急性聲嘶合併喘鳴、吸氣性呼吸困難、流涎 → 需警覺哮吼(croup)或會厭炎等急症,立即送醫"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "聲音嘶啞持續或未改善超過4週 → 建議喉鏡直接評估聲帶,尤其吸菸、飲酒者(若懷疑惡性腫瘤等嚴重病因,不論病程長短皆應立即評估,不受此時限限制)",
+        "聲嘶合併呼吸困難、喘鳴(stridor) → 屬呼吸道急症,立即撥打 911",
+        "聲嘶合併吞嚥困難、吞嚥疼痛、頸部可觸及腫塊或不明原因體重減輕 → 排除喉部或食道惡性腫瘤",
+        "聲嘶合併咯血 → 需耳鼻喉科評估",
+        "近期頸部/胸部手術、氣管插管或麻醉史後新發聲嘶 → 排除喉返神經損傷或聲帶麻痺",
+        "兒童急性聲嘶合併喘鳴、吸氣性呼吸困難、流涎 → 需警覺哮吼(croup)或會厭炎等急症,立即撥打 911"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q2-7、E3-Q1-26",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q2-7、E3-Q1-26",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.hoarseness.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.hoarseness",
+      "field": "red_flags_en",
+      "expect": [
+        "Hoarseness persisting or failing to improve beyond 4 weeks → laryngoscopic visualization of the vocal folds is recommended, especially in smokers and heavy drinkers (if a serious underlying cause such as malignancy is suspected, evaluate immediately regardless of duration)",
+        "Hoarseness with breathing difficulty or stridor → an airway emergency requiring immediate management",
+        "Hoarseness with dysphagia, odynophagia, a palpable neck mass, or unexplained weight loss → rule out laryngeal or esophageal malignancy",
+        "Hoarseness with hemoptysis → needs ENT evaluation",
+        "New hoarseness after recent neck/chest surgery, intubation, or anesthesia → rule out recurrent laryngeal nerve injury or vocal fold paralysis",
+        "In children, acute hoarseness with stridor, inspiratory distress, or drooling → raises concern for croup or epiglottitis and needs immediate emergency care"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Hoarseness persisting or failing to improve beyond 4 weeks → laryngoscopic visualization of the vocal folds is recommended, especially in smokers and heavy drinkers (if a serious underlying cause such as malignancy is suspected, evaluate immediately regardless of duration)",
+        "Hoarseness with breathing difficulty or stridor → an airway emergency; call 911 immediately",
+        "Hoarseness with dysphagia, odynophagia, a palpable neck mass, or unexplained weight loss → rule out laryngeal or esophageal malignancy",
+        "Hoarseness with hemoptysis → needs ENT evaluation",
+        "New hoarseness after recent neck/chest surgery, intubation, or anesthesia → rule out recurrent laryngeal nerve injury or vocal fold paralysis",
+        "In children, acute hoarseness with stridor, inspiratory distress, or drooling → raises concern for croup or epiglottitis; call 911 immediately"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q2-7、E3-Q1-26",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q2-7、E3-Q1-26",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.sighing.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.sighing",
+      "field": "red_flags_zh",
+      "expect": [
+        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 需緊急評估心肺急症，不可歸為單純情緒性嘆氣",
+        "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "善太息合併胸痛、冒冷汗、噁心、暈厥 → 疑心肺急症，立即撥打 911，不可歸為單純情緒性嘆氣",
+        "善太息合併明顯呼吸困難或缺氧徵象 → 需醫療評估"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.ext.sighing.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.sighing",
+      "field": "red_flags_en",
+      "expect": [
+        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → urgent evaluation for cardiopulmonary emergency; must not be dismissed as purely emotional sighing",
+        "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        "Frequent sighing with chest pain, cold sweating, nausea, or syncope → possible cardiopulmonary emergency, call 911 immediately; must not be dismissed as purely emotional sighing",
+        "Frequent sighing with marked dyspnea or signs of hypoxia → medical evaluation needed"
+      ],
+      "reason": "紅旗列只換行動用字,改成撥打 911。SOL 沒有逐句看過這一句,照通則延伸:E3-Q1",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E3-Q1",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.hematemesis.inquiry_zh",
+      "op": "correct",
+      "record_id": "sym.hematemesis",
+      "field": "inquiry_zh",
+      "expect": [
+        {
+          "dimension": "性質",
+          "why": "血色鮮紅、質稀多為活動性大出血；暗紅或咖啡渣樣、質稠夾食物殘渣，提示血液已與胃酸作用一段時間，出血速度較緩——是判斷出血是否仍在進行、危急程度的第一問"
+        },
+        {
+          "dimension": "時間",
+          "why": "空腹時或夜間發作提示消化性潰瘍；長期飲酒者急性大量發作、無明顯誘因，需優先考慮食道或胃靜脈曲張破裂"
+        },
+        {
+          "dimension": "誘因",
+          "why": "飲酒、辛辣飲食、非類固醇消炎止痛藥（NSAID）或抗凝血劑使用史、劇烈嘔吐或乾嘔之後（提示 Mallory-Weiss 撕裂）、已知肝硬化或潰瘍病史，都直接指向不同的出血來源"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "頭暈、心悸、冷汗、心跳加快提示低血容量性休克，紅旗都掛在這一問；隨後解黑便（柏油便）可確認上消化道持續出血；胸骨後灼熱痛或吞嚥困難則指向食道來源"
+        },
+        {
+          "dimension": "病程",
+          "why": "首次發作與慢性潰瘍或肝硬化靜脈曲張反覆出血的評估與轉診急迫性完全不同——這一問決定要不要立即送急診"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "性質",
+          "why": "血色鮮紅、質稀多為活動性大出血；暗紅或咖啡渣樣、質稠夾食物殘渣，提示血液已與胃酸作用一段時間，出血速度較緩——是判斷出血是否仍在進行、危急程度的第一問"
+        },
+        {
+          "dimension": "時間",
+          "why": "空腹時或夜間發作提示消化性潰瘍；長期飲酒者急性大量發作、無明顯誘因，需優先考慮食道或胃靜脈曲張破裂"
+        },
+        {
+          "dimension": "誘因",
+          "why": "飲酒、辛辣飲食、非類固醇消炎止痛藥（NSAID）或抗凝血劑使用史、劇烈嘔吐或乾嘔之後（提示 Mallory-Weiss 撕裂）、已知肝硬化或潰瘍病史，都直接指向不同的出血來源"
+        },
+        {
+          "dimension": "伴隨症",
+          "why": "頭暈、心悸、冷汗、心跳加快提示低血容量性休克，紅旗都掛在這一問；隨後解黑便（柏油便）可確認上消化道持續出血；胸骨後灼熱痛或吞嚥困難則指向食道來源"
+        },
+        {
+          "dimension": "病程",
+          "why": "首次或反覆吐血均須立即接受醫療評估；若有肝硬化、食道胃靜脈曲張病史或大量出血警訊，更須警覺重大消化道出血，必要時立即撥打 911。"
+        }
+      ],
+      "reason": "線上句子,SOL E4-Q1-13 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q1-13",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e4_live.hematemesis.inquiry_en",
+      "op": "correct",
+      "record_id": "sym.hematemesis",
+      "field": "inquiry_en",
+      "expect": [
+        {
+          "dimension": "Quality",
+          "why": "Bright red, thin blood usually means active brisk bleeding; dark red or coffee-ground, thicker vomitus mixed with food residue suggests the blood has reacted with gastric acid over time and bleeding has slowed — the first question for judging whether bleeding is ongoing and how urgent it is"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Onset on an empty stomach or at night points toward peptic ulcer disease; a sudden large-volume episode with no clear trigger in someone with a history of heavy drinking should raise concern for ruptured esophageal or gastric varices"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Alcohol, spicy food, NSAID or anticoagulant use, occurring right after forceful vomiting or retching (suggesting a Mallory-Weiss tear), known cirrhosis or ulcer history — each points toward a different bleeding source"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Dizziness, palpitations, cold sweating, and tachycardia suggest hypovolemic shock — most red flags hang off this question; passing black tarry stool (melena) afterward confirms ongoing upper GI bleeding; retrosternal burning pain or dysphagia points toward an esophageal source"
+        },
+        {
+          "dimension": "Course",
+          "why": "A first-ever episode versus recurrent bleeding from a known chronic ulcer or cirrhotic varices differ completely in urgency and referral — this question decides whether to send the patient to the emergency department immediately"
+        }
+      ],
+      "expect_basis": "main@fc0b0d54",
+      "value": [
+        {
+          "dimension": "Quality",
+          "why": "Bright red, thin blood usually means active brisk bleeding; dark red or coffee-ground, thicker vomitus mixed with food residue suggests the blood has reacted with gastric acid over time and bleeding has slowed — the first question for judging whether bleeding is ongoing and how urgent it is"
+        },
+        {
+          "dimension": "Timing",
+          "why": "Onset on an empty stomach or at night points toward peptic ulcer disease; a sudden large-volume episode with no clear trigger in someone with a history of heavy drinking should raise concern for ruptured esophageal or gastric varices"
+        },
+        {
+          "dimension": "Triggers",
+          "why": "Alcohol, spicy food, NSAID or anticoagulant use, occurring right after forceful vomiting or retching (suggesting a Mallory-Weiss tear), known cirrhosis or ulcer history — each points toward a different bleeding source"
+        },
+        {
+          "dimension": "Accompanying signs",
+          "why": "Dizziness, palpitations, cold sweating, and tachycardia suggest hypovolemic shock — most red flags hang off this question; passing black tarry stool (melena) afterward confirms ongoing upper GI bleeding; retrosternal burning pain or dysphagia points toward an esophageal source"
+        },
+        {
+          "dimension": "Course",
+          "why": "Vomiting blood, whether for the first time or again, always needs immediate medical evaluation; with cirrhosis, a history of esophageal or gastric varices, or warning signs of heavy bleeding, be especially alert for major GI bleeding and call 911 immediately when needed."
+        }
+      ],
+      "reason": "線上句子,SOL E4-Q1-13 逐句裁定改寫;中文逐字,英文由 Claude 對譯。",
+      "sources": [
+        {
+          "type": "url",
+          "title": "MedlinePlus — When to use the emergency room (adult);SOL 裁定引用",
+          "url": "https://medlineplus.gov/ency/article/001927.htm",
+          "locator": "SOL_VERDICT_E3_E5.md / E1_E2 E4-Q1-13",
+          "verified_at": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

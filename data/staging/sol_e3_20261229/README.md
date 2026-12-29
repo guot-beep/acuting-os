@@ -4,7 +4,7 @@
 裁定原文:`docs/research_packs/sol_batches_20261224/SOL_VERDICT_E3_E5.md`。逐句前後對照:`ledger.json`。
 
 - 59 句:56 句換成 SOL 定稿(中文逐字;英文由 Claude 對譯,SOL 沒看過),3 句照原稿(E3-Q1-5、Q3-1、Q3-7,SOL 沒有另改)。
-- 改在 `data/staging/queue_lift_20261223/`,接在 E1–E2 修正之後。E4(56 句)、E5 還沒改。
+- 改在 `data/staging/queue_lift_20261223/`,接在 E1–E2 修正之後。E4 見 `data/staging/sol_e4_20261229/`,E5 還沒改。
 - 8 條會換掉線上現有句子,`deepen` 改成 `correct` 並帶 `expect`(喘鳴、冷汗、蕁麻疹、寒戰,各中英)。
 - P18 第 2 批口眼歪斜、口齒不清、半身不遂 8 條的 `expect` 已重抓到 main `77b1e15a`。
 

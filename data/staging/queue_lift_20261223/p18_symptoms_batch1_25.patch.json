@@ -915,8 +915,8 @@
       "field": "red_flags_zh",
       "value": [
         "背痛或腿痛伴新發尿滯留、排尿感覺異常、大小便控制障礙、鞍區麻木或進展性雙下肢無力，須立即急診評估，由醫療團隊安排必要的緊急 MRI 及脊椎專科會診。",
-        "腰痠痛伴發燒、寒顫、肋脊角劇烈叩痛或排尿灼痛 → 疑似腎盂腎炎或脊椎硬膜外膿瘍，立即醫療評估！",
-        "高齡（>65 歲）吸菸男性突發劇烈腰背撕裂痛伴低血壓或腹部搏動感 → 立即撥打 911 排除腹主動脈瘤破裂！",
+        "腰背痛伴發燒、寒戰、側腰叩痛或泌尿道症狀，須當日接受醫療評估；若出現新發神經功能障礙、大小便控制異常或疑似嚴重感染，立即急診，病況不穩時撥打 911。",
+        "突發劇烈腹部或腰背痛，尤其伴低血壓、昏厥或循環不穩時，立即撥打 911 排除腹主動脈瘤破裂及其他危重病因。",
         "癌症病史、不明原因體重減輕、長期類固醇使用或輕微跌倒後新發劇烈壓痛（排除脊椎轉移或骨鬆壓迫性骨折） → 盡速專科影像檢查"
       ],
       "sources": [
@@ -948,8 +948,8 @@
       "field": "red_flags_en",
       "value": [
         "Back or leg pain with new urinary retention, altered urinary sensation, loss of bladder or bowel control, saddle numbness, or progressive weakness in both legs → immediate emergency department evaluation; the medical team arranges any necessary emergency MRI and spine specialist consultation.",
-        "Lumbar ache with fever, chills, marked CVA tenderness, or dysuria → rule out pyelonephritis or spinal epidural abscess urgently!",
-        "Sudden severe tearing back/flank pain in older smoker with hypotension or pulsatile abdominal mass → CALL 911 IMMEDIATELY to rule out ruptured AAA!",
+        "Low back pain with fever, chills, flank tenderness, or urinary symptoms needs same-day medical evaluation; new neurologic impairment, abnormal bowel or bladder control, or suspected serious infection needs immediate emergency department care, and if the patient is unstable, call 911.",
+        "Sudden severe abdominal, low back, or flank pain, especially with low blood pressure, fainting, or unstable circulation: call 911 immediately to rule out a ruptured abdominal aortic aneurysm and other critical causes.",
         "History of malignancy, unexplained weight loss, chronic steroid use, or focal percussion tenderness after minor trauma → prompt imaging to exclude vertebral metastasis or compression fracture"
       ],
       "sources": [
@@ -1256,7 +1256,7 @@
       "record_id": "sym.bitter_taste",
       "field": "red_flags_zh",
       "value": [
-        "口苦合併右上腹持續劇痛、發燒寒顫或眼睛皮膚發黃（黃疸） → 疑似急性膽囊炎或急性膽管炎，立即醫療／急診評估！",
+        "口苦若伴持續劇烈右上腹痛、發燒寒戰或黃疸，須立即接受急診評估；若伴低血壓或意識改變，立即撥打 911。",
         "口苦伴吞嚥困難、體重不明原因減輕、黑便或吐血 → 盡速轉診胃腸科排除上消化道器質病變",
         "口苦伴突發神經功能異常（單側無力、口齒不清或頑固單側顏面麻木） → 緊急神經學評估"
       ],
@@ -1288,7 +1288,7 @@
       "record_id": "sym.bitter_taste",
       "field": "red_flags_en",
       "value": [
-        "Bitter taste with persistent severe RUQ pain, fever/chills, or scleral/skin jaundice → urgent medical/ED evaluation for acute cholecystitis or cholangitis!",
+        "Bitter taste with persistent severe right upper abdominal pain, fever and chills, or jaundice needs immediate emergency department evaluation; with low blood pressure or altered consciousness, call 911 immediately.",
         "Bitter taste with progressive dysphagia, unexplained weight loss, melena, or hematemesis → prompt GI endoscopy workup",
         "New dysgeusia accompanied by focal neurological deficits (unilateral weakness, dysarthria, facial numbness) → urgent neurological evaluation"
       ],
@@ -6009,7 +6009,7 @@
         },
         {
           "dimension": "檢驗與急診檢查方向",
-          "why": "劇烈寒戰（rigors，牙關打顫蓋被不解）對菌血症具高度預測力！高熱寒戰或免疫低下／化療期病人須即刻急診檢驗血培養（2 套）、CBC 含分類、乳酸、代謝生化、尿液培養與胸部 X 光"
+          "why": "劇烈寒戰可能提示嚴重感染，尤其是免疫低下或化療期間患者，須立即接受醫療評估；若伴休克或意識改變，立即撥打 911，由醫療團隊依病情決定血培養及其他相關檢驗。"
         }
       ],
       "sources": [
@@ -6059,7 +6059,7 @@
         },
         {
           "dimension": "Diagnostic workup",
-          "why": "True shaking rigors strongly elevate likelihood of bacteremia! High-fever rigors or immunocompromised/chemotherapy patients require urgent ED blood cultures, CBC with diff, lactate, CMP, urinalysis/culture, and chest X-ray"
+          "why": "Severe shaking chills may signal serious infection, especially in immunocompromised patients or during chemotherapy, and need immediate medical evaluation; with shock or altered consciousness, call 911 immediately; the medical team decides on blood cultures and other tests according to the patient's condition."
         }
       ],
       "sources": [
