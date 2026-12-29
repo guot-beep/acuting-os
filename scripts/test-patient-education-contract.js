@@ -63,7 +63,7 @@ eq("requires:不認得的 key 擋", [req("functional.constructor")[1], req("life
 // --- D39
 eq("只讀結構化連結", C.collectTriggers({ westernConditionLinks: ["cond.migraine", "偏頭痛"], tcmPatternSelections: [{ patternId: "pattern.a" }, { patternId: "pattern.b", source: "ai_learning" }],
   assessment: "cond.insomnia", learning: [{ id: "cond.gerd" }] }), { candidateIds: ["pattern.a", "cond.migraine"], requiresClinicianConfirmation: true });
-const src = fs.readFileSync(path.join(__dirname, "patient-education-contract.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "js", "avs.js"), "utf8");
+const src = fs.readFileSync(path.join(__dirname, "patient-education-contract.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "js", "patient-education-contract.js"), "utf8") + fs.readFileSync(path.join(__dirname, "..", "js", "avs.js"), "utf8");
 eq("契約與 AVS 都沒有讀學習層", /acuting-case-learning|AcuTingCaseLearning|case-learning\.js/.test(src), false);
 
 // --- 模組

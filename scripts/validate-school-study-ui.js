@@ -49,6 +49,17 @@ assert.match(host.innerHTML,/依課件整理，非學校官方範圍/);
 assert.match(host.innerHTML,/Not the official school exam outline/);
 const domains = K.schoolExamScope.domains;
 assert.deepEqual(read("domain"),domains.map(d=>d.id));
+assert.equal((host.innerHTML.match(/class="cee-topic-heading"/g)||[]).length,4);
+for (const d of domains) {
+  const label = host.innerHTML.split('data-school-domain="'+d.id+'"')[1].split('</button>')[0];
+  if (!d.members) assert.match(label,/缺口|Gap/);
+  else if (d.members.channels) assert.ok(label.includes("<small>"+d.members.channels.length+" "));
+  else if (d.members.point_categories) {
+    const codes = new Set(ctx.ACUTING_POINTS_361.filter(r=>
+      r.point_categories?.some(k=>d.members.point_categories.includes(k))).map(r=>r.code));
+    assert.ok(label.includes("<small>"+codes.size+" "),d.id);
+  }
+}
 assert.equal(read("card").length,0);
 let gaps=0, groups=0, checked=0;
 for(const d of domains){

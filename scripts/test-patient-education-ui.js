@@ -7,14 +7,13 @@ const ROOT = path.join(__dirname, "..");
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const C = require("./patient-education-contract.js");
 const UI = require("../js/patient-education-ui.js");
-const Loader = require("../prototypes/patient-education/contract-loader.js");
 const drafts = JSON.parse(read("prototypes/patient-education/modules.json")).modules;
 const { cases, keyNames } = JSON.parse(read("prototypes/patient-education/cases.json"));
 const approved = drafts.map((m) => ({ ...m, review_status: "approved", review_due_at: "2099-12-31" }));
 let pass = 0;
 const fails = [];
 const ok = (name, cond) => { cond ? pass++ : fails.push(name); };
-const start = (caseId, modules = approved, uiLang = "bi") => { const m = UI.createModel({ contract: C, modules, cases, keyNames, uiLang }); m.dispatch("case", { value: caseId }); return m; };
+const start = (caseId, modules = approved, uiLang = "bi") => { const m = UI.createModel({ contract: C, illustrate: C.buildIllustrationPrompt, modules, cases, keyNames, uiLang }); m.dispatch("case", { value: caseId }); return m; };
 const html = (m) => UI.render(m.view(), keyNames);
 const pickAll = (m) => m.view().actions.forEach((a) => m.dispatch("select", { value: a.id }));
 
@@ -23,10 +22,18 @@ ok("fixture 有 17 個模組、5 個病例", drafts.length === 17 && cases.lengt
 const landed = JSON.parse(read("data/patient_education/modules.json")).records.filter((m) => m.review_status === "approved");
 ok("fixture 裡已核准的就是正式集合那幾個,內容相同", landed.length > 0 && JSON.stringify(drafts.filter((m) => m.review_status !== "draft")) === JSON.stringify(landed));
 
-// 瀏覽器載入器跑的是同一份契約
-for (const t of ["", "abc", "頸肩痛 ".repeat(40), "x".repeat(55), "x".repeat(56), "x".repeat(64)]) ok(`sha256 長度 ${t.length}`, Loader.sha256Hex(t) === crypto.createHash("sha256").update(t).digest("hex"));
-const B = Loader.build(read("scripts/patient-education-contract.js"), read("scripts/lib/knowledge-collections.js"));
-ok("載入器:17 個模組指紋與 Node 相同", drafts.every((m) => B.sourceHash(m) === C.sourceHash(m)));
+// 瀏覽器載入的判定檔:用沒有 require、沒有 module 的環境跑,結果跟 Node 相同
+const box = require("vm").createContext({ TextEncoder }); box.window = box;
+require("vm").runInContext(read("js/patient-education-contract.js"), box);
+const Core = box.AcuTingEducationContract;
+for (const t of ["", "abc", "頸肩痛 ".repeat(40), "x".repeat(55), "x".repeat(56), "x".repeat(64)]) ok(`sha256 長度 ${t.length}`, Core.sha256Hex(t) === crypto.createHash("sha256").update(t).digest("hex"));
+const nodeHash = (x) => crypto.createHash("sha256").update(x).digest("hex");
+ok("17 個模組指紋與 Node 的 crypto 相同", drafts.every((m) => Core.sourceHash(m) === nodeHash(JSON.stringify(C.patientStrings(m, "en"))).slice(0, 16)));
+ok("Node 那支用的就是同一份判定", ["resolveRequirement", "collectTriggers", "assessRedFlags", "localeDeliverable", "contentHash", "isCurrent"].every((k) => C[k] === require("../js/patient-education-contract.js")[k]));
+{
+  const m = landed[0], due = m.review_due_at;
+  ok("複審日當天還能發,隔天起不行", C.isCurrent(m, due) && !C.isCurrent(m, "2099-01-01") && !C.isCurrent({ ...m, review_due_at: "" }, due) && !C.isCurrent({ ...m, review_status: "draft" }, "2026-12-28") && !C.isCurrent(m, "") && !C.isCurrent(m));
+}
 
 // 急症與未確認:整塊不出現
 const closed = /data-act="(module|select|answer|primary|secondary|layout|copy|print|food)"|pe-prompt|data-handout/;
@@ -128,7 +135,17 @@ const ui = read("js/patient-education-ui.js");
 ok("畫面沒有接 Mode B", !/buildPosterDraftPrompt|Mode B/.test(ui));
 ok("畫面不存檔、不連網", !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|AcuTingCaseWrite/.test(ui));
 ok("畫面沒有核准能力", !/review_status\s*[:=]\s*["']approved/.test(ui));
-ok("正式站沒有載入", !/patient-education/.test(read("index.html")));
+{
+  // 正式站:載入的是判定、畫面、結帳三支;外部 AI 的函式不在任何一支裡;內容是核准紀錄對得上的那幾個
+  const page = read("index.html"), live = [...page.matchAll(/src="(js\/patient-education-[^"]+)"/g)].map((x) => x[1]);
+  ok("正式站載入三支,順序對,在 app.js 後面", live.join() === "js/patient-education-contract.js,js/patient-education-ui.js,js/patient-education-checkout.js" && page.indexOf('src="app.js"') < page.indexOf(live[0]));
+  ok("正式站的衛教檔沒有外部 AI", live.length === 3 && live.every((f) => !/buildPosterDraftPrompt|buildIllustrationPrompt/.test(read(f))));
+  ok("結帳那支不存檔、不連網", !/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|sendBeacon|AcuTingCaseWrite/.test(read("js/patient-education-checkout.js")));
+  const data = {}; new Function("globalThis", read("data/generated/patient_education.js"))(data);
+  const src = C.readLanded();
+  ok("正式站的內容 = 核准紀錄對得上的那幾個", data.ACUTING_PATIENT_EDUCATION.modules.length === landed.length && data.ACUTING_PATIENT_EDUCATION.modules.every((m) => m.review_status === "approved" && !C.checkLanded(m, src).length));
+  ok("沒給插圖函式就沒有插圖指令", (() => { const x = UI.createModel({ contract: C, modules: approved, cases, keyNames }); x.dispatch("case", { value: "demo-back" }); x.dispatch("module", { value: "edu.low_back_pain" }); return x.view().module && !x.view().image.ok; })());
+}
 
 // 英文介面
 for (const c of cases) {
@@ -138,5 +155,20 @@ for (const c of cases) {
   ok(`${c.id}:英文介面沒有中文`, !/[㐀-鿿]/.test(visible));
 }
 
+// 結帳用:放進別的視窗、由定稿紀錄重印
+{
+  const mod = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../data/patient_education/modules.json"), "utf8")).records.find((x) => x.id === "edu.headache_migraine");
+  const m = UI.createModel({ contract: C, modules: [mod], keyNames, layout: "a4", cases: [{ ...cases[0], redFlagScreen: null, soap: { westernConditionLinks: ["cond.migraine"] } }] });
+  const embed = () => UI.render(m.view(), keyNames, { embed: true });
+  ok("沒問警訊就沒有講義", !m.view().record && !/data-handout|data-act="select"/.test(embed()));
+  m.dispatch("screen", { screen: { status: "done", flags: [] } }); m.dispatch("module", { value: mod.id }); m.dispatch("select", { value: "edu.headache_migraine.trigger_diary" }); m.dispatch("primary", { value: "en" });
+  ok("嵌入版沒有病人清單、改字、插圖、列印鈕", !/pe-cases|pe-edit|pe-prompt|data-act="print"/.test(embed()) && /data-handout/.test(embed()));
+  const rec = m.view().record, again = (r, mods = [mod]) => UI.handoutFromRecord(r, { contract: C, modules: mods });
+  ok("由紀錄重印,跟畫面上那一頁一樣", again(rec).ok && embed().includes(again(rec).html));
+  ok("中文改過一個字就不重印", again(rec, [{ ...mod, title_zh: mod.title_zh + "x" }]).reason === "CONTENT_CHANGED");
+  ok("主題不在了就不重印", again(rec, []).reason === "MODULE_MISSING");
+  ok("沒審過的語言不重印", again({ ...rec, locales: ["ko"] }).reason === "RECORD_INCOMPLETE");
+  ok("急診警訊印在「上面任何一項急診警訊」那句前面", again(rec).html.indexOf("pe-tier--emergency") < again(rec).html.indexOf("pe-safety"));
+}
 console.log(fails.length ? `FAIL — ${fails.length} 條\n  ${fails.join("\n  ")}` : `PASS — ${pass} 條`);
 process.exit(fails.length ? 1 : 0);
