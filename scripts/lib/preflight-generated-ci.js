@@ -137,6 +137,7 @@ function buildDependencyGraph(root = path.resolve(__dirname, '../..'), extraEdge
   const buildDataOutputs = [
     'data/generated/app_data.js',
     'data/generated/cloudtcm_map.js',
+    'data/generated/patient_education.js',
     'data/generated/points_361.js',
     'data/generated/knowledge_core.js',
     'data/generated/knowledge_ref.js',
@@ -253,6 +254,7 @@ function auditRuntimeConsumptionGraph(root = path.resolve(__dirname, '../..')) {
   const generatedArtifacts = [
     'data/generated/app_data.js',
     'data/generated/cloudtcm_map.js',
+    'data/generated/patient_education.js',
     'data/generated/points_361.js',
     'data/generated/knowledge_core.js',
     'data/generated/knowledge_ref.js',
@@ -455,6 +457,7 @@ function auditDeterministicRebuild(root = path.resolve(__dirname, '../..')) {
     const files = [
       'data/generated/app_data.js',
       'data/generated/cloudtcm_map.js',
+      'data/generated/patient_education.js',
       'data/generated/points_361.js',
       'data/generated/knowledge_core.js',
       'data/generated/knowledge_ref.js',

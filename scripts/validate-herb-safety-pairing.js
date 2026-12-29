@@ -34,6 +34,10 @@
  *      (a) 不准有「跨層或不等長卻仍被括號配在一起」的句子;
  *      (b) 不准有任何英文安全句在畫面上看不到。兩者都必須是 0。
  *
+ * R3(2026-12-28)被蓋掉的那一層也要上畫面:safety_info 有值時,記錄頂層的同名清單曾經整份不顯示
+ *      (38 張卡,含川芎「出血性疾病患者禁用」)。這裡直接執行 knowledge.js 的 shadowedSafety,
+ *      逐子句確認頂層每一句都印在主清單、毒性說明或「另一份記載」裡,並確認兩個區塊真的有接上。
+ *
  * 用法:node scripts/validate-herb-safety-pairing.js [--self-test] [--worklist]
  */
 "use strict";
@@ -114,7 +118,35 @@ function checkRenderer(src) {
   return { failures, facts: { sameSource, equalLen } };
 }
 
+function checkShadowed(src, herbs) {
+  const failures = [];
+  let cards = 0, items = 0;
+  const body = functionBody(src, "shadowedSafety");
+  if (!body) return { failures: ["js/knowledge.js 抽不到 `const shadowedSafety = (` 的本體 —— 被 safety_info 蓋掉的安全句又會看不到"], cards, items };
+  const fn = new Function("rec", "field", "shownTexts", body);
+  for (const field of ["contraindications", "cautions"]) {
+    if (!src.includes(`\${shadowedBlock("${field}")}`)) failures.push(`${field} 區塊沒有接上 shadowedBlock`);
+  }
+  if (!/shadowedSafety\(record, field, safetyShown\)/.test(src)) failures.push("shadowedBlock 沒有呼叫 shadowedSafety");
+  const norm = (x) => String(x).replace(/[\s，。；、：:,.;（）()]/g, "");
+  for (const r of herbs) {
+    const s = r.safety_info || {};
+    const main = [...renderedSafety(r, "contraindications").items, ...renderedSafety(r, "cautions").items, s.toxicity_zh, s.toxicity_en].filter(Boolean);
+    const extra = ["contraindications", "cautions"].flatMap((f) => fn(r, f, main));
+    if (extra.length) { cards++; items += extra.length; }
+    const screen = [...main, ...extra].map(norm);
+    for (const key of ["contraindications_zh", "contraindications_en", "cautions_zh", "cautions_en"]) {
+      for (const item of cleanList(r[key])) for (const part of item.split(/[；;。]/).map(norm).filter(Boolean)) {
+        if (!screen.some((x) => x.includes(part))) failures.push(`${r.id} ${key}:畫面上看不到 —— 「${part.slice(0, 50)}」`);
+      }
+    }
+  }
+  return { failures, cards, items };
+}
+
 if (process.argv.includes("--self-test")) {
+  const realSrc = fs.readFileSync(path.join(root, "js/knowledge.js"), "utf8");
+  const shadowHerb = { id: "herb.t", contraindications_zh: ["甲禁用。", "乙禁用；甲禁用"], safety_info: { contraindications_zh: ["甲禁用"] } };
   const mk = (o) => Object.assign({ id: "herb.t", name_zh: "測試" }, o);
   const cases = [
     ["同層等長 → 配對成立",
@@ -145,7 +177,15 @@ if (process.argv.includes("--self-test")) {
     ["R1:抽不到函式要紅",
       checkRenderer("// 什麼都沒有").failures.some((f) => /抽 0 筆一律 FAIL/.test(f))],
     ["R1:舊的 pairEn 回來要紅",
-      checkRenderer("const safetyList = (field) => { if (zhSrc === enSrc && zh.length === en.length) return []; return []; };\nconst pairEn = (a,b) => a;").failures.some((f) => /pairEn/.test(f))]
+      checkRenderer("const safetyList = (field) => { if (zhSrc === enSrc && zh.length === en.length) return []; return []; };\nconst pairEn = (a,b) => a;").failures.some((f) => /pairEn/.test(f))],
+    ["R3:被蓋掉的句子要印,已經印過的不重複",
+      (() => { const r = checkShadowed(realSrc, [shadowHerb]); return !r.failures.length && r.items === 1; })()],
+    ["R3:函式不見要紅",
+      checkShadowed(realSrc.replace("const shadowedSafety = (", "const gone = ("), [shadowHerb]).failures.length > 0],
+    ["R3:函式改成永遠回空要紅",
+      checkShadowed(realSrc.replace("if (!parts.every(", "if (false && !parts.every("), [shadowHerb]).failures.some((f) => /看不到/.test(f))],
+    ["R3:禁忌區塊沒接上要紅",
+      checkShadowed(realSrc.replace('${shadowedBlock("contraindications")}', ""), [shadowHerb]).failures.some((f) => /沒有接上/.test(f))]
   ];
   let bad = 0;
   for (const [label, ok] of cases) { console.log(`  ${ok ? "✓" : "✗"} ${label}`); if (!ok) bad++; }
@@ -161,10 +201,12 @@ if (!herbs.length) { console.error("FAIL — 非退役中藥 0 味(抽 0 筆一�
 
 const r1 = checkRenderer(fs.readFileSync(path.join(root, "js/knowledge.js"), "utf8"));
 const r2 = checkData(herbs);
-const failures = [...r1.failures, ...r2.failures];
+const r3 = checkShadowed(fs.readFileSync(path.join(root, "js/knowledge.js"), "utf8"), herbs);
+const failures = [...r1.failures, ...r2.failures, ...r3.failures];
 
 console.log(`中藥安全欄中英配對:${herbs.length} 味 · 有內容的欄位 ${r2.fields} 個 · 逐索引配對 ${r2.pairedFields} 個` +
-  ` · 假配對 ${r2.falsePairs} · 看不到的英文句 ${r2.invisibleEn}`);
+  ` · 假配對 ${r2.falsePairs} · 看不到的英文句 ${r2.invisibleEn}` +
+  ` · 另一份記載補印 ${r3.items} 句(${r3.cards} 張卡)`);
 const show = process.argv.includes("--worklist") ? failures : failures.slice(0, 12);
 for (const f of show) console.log(`  ✗ ${f}`);
 if (failures.length > show.length) console.log(`  …另 ${failures.length - show.length} 條(加 --worklist 全列)`);

@@ -201,7 +201,21 @@
   }
   function schoolStudy() {
     const domains = schoolDomains();
-    const available = new Set(domains.filter(d=>schoolGroups(d).some(g=>g.rows.length)).map(d=>d.id));
+    // Count a card once within each topic, even if it belongs to two point groups.
+    const counts = new Map(domains.map(d=>{
+      const cards = new Set();
+      for (const {kind,rows} of schoolGroups(d)) {
+        for (const r of rows) cards.add(kind+"|"+(kind==="channel"||kind==="point" ? r.code : r.id));
+      }
+      return [d.id,cards.size];
+    }));
+    const available = new Set(domains.filter(d=>counts.get(d.id)).map(d=>d.id));
+    const headings = {
+      "cee.five_shu": ["特定穴","Special points"],
+      "cee.channels_primary": ["經絡與定位","Channels & location"],
+      "cee.cnt_safety": ["安全與理學檢查","Safety & physical examination"],
+      "cee.point_selection_ddx": ["臨床推理","Clinical reasoning"]
+    };
     return `<section class="cee">
       <h3>${pair("入診考","Clinic Entry Exam")}</h3>
       <p>${pair("依課件整理，非學校官方範圍","Based on coursework. Not the official school exam outline.")}</p>
@@ -215,10 +229,11 @@
         ${missed.size && !(round && round.index<round.questions.length) ? link("retry","重練錯題","Retry missed questions",String(missed.size)) : ""}
       </div>
       <p class="cee-key">${text("有卡片的課件類別","Topics with linked cards")} ${available.size} / ${domains.length} · ${text("缺口","Gaps")} ${domains.length-available.size}</p>
-      ${domains.map(d=>`<div class="cee-domain">
+      ${domains.map(d=>`${headings[d.id] ? `<h4 class="cee-topic-heading">${pair(...headings[d.id])}</h4>` : ""}
+      <div class="cee-domain">
         <button type="button" data-school-domain="${esc(d.id)}" aria-expanded="${school.domain===d.id}">
           <span>${pair(d.title_zh,d.title_en)}</span>
-          <small>${available.has(d.id) ? "" : text("缺口","Gap")} ${school.domain===d.id?"−":"+"}</small>
+          <small>${available.has(d.id) ? counts.get(d.id) : text("缺口","Gap")} ${school.domain===d.id?"−":"+"}</small>
         </button>${school.domain===d.id ? schoolDetail(d) : ""}
       </div>`).join("")}
     </section>`;

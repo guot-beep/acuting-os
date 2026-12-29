@@ -2378,6 +2378,30 @@
     };
     const contraList = safetyList("contraindications");
     const cautionList = safetyList("cautions");
+    /* 2026-12-28 修 bug:safety_info 有值時,記錄頂層的同名清單整份不顯示 —— 38 張卡因此
+       少印禁忌/慎用(川芎的「出血性疾病患者禁用」、車前子的「孕婦慎用」)。
+       兩份說法可能不同(延胡索一份寫慎用、一份寫禁用),所以不混進主清單、不替讀者選邊,
+       另列一段並標明。已經印過的句子不重複印。 */
+    const shadowedSafety = (rec, field, shownTexts) => {
+      const list = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+      const norm = (x) => x.replace(/[\s，。；、：:,.;（）()]/g, "");
+      const info = rec.safety_info || {};
+      const shown = shownTexts.map((x) => norm(String(x || "")));
+      const out = [];
+      for (const key of [field + "_zh", field + "_en"]) {
+        if (!list(info[key]).length) continue; // 沒被蓋掉,主清單已經印了
+        for (const item of list(rec[key])) {
+          const parts = item.split(/[；;。]/).map(norm).filter(Boolean);
+          if (!parts.every((p) => shown.some((s) => s.includes(p)))) out.push(item);
+        }
+      }
+      return out;
+    };
+    const safetyShown = [...contraList, ...cautionList, safety.toxicity_zh, safety.toxicity_en];
+    const shadowedBlock = (field) => {
+      const items = shadowedSafety(record, field, safetyShown);
+      return items.length ? `<p class="k-dose-note" style="margin:8px 0 2px;"><strong>${modeText("本卡另一份記載(與上列可能重複或不同,尚未統一)","Also recorded on this card (may overlap or differ; not yet reconciled)")}</strong></p><ul class="k-detail-list">${items.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : "";
+    };
 
     return [
       { 
@@ -2503,8 +2527,8 @@
         label: "毒性安全與來源 Safety & Sources", 
         content: `
           ${safety.toxicity_zh ? detailSection("毒性說明 (Toxicity)", "Toxicity review", `<p style="color:#b91c1c;font-weight:bold;">${esc(safety.toxicity_zh)}</p><p style="color:#7f1d1d;font-size:0.9em;">${esc(safety.toxicity_en || "")}</p>`) : ""}
-          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
-          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("contraindications")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("cautions")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
           ${detailSection("權威來源引用與圖像連結 (Sources & References)", "Referenced sources & external visual links", sourceLinks(record))}
         `
       },
@@ -4111,6 +4135,22 @@
       </div>`;
     };
 
+    /* 英文模式的穴位標籤:卡上只存中文名+代號,拼音由穴位庫查。
+     * 代號與穴名都對得上才用;對不上就回空字串,由呼叫端照印原文,不猜。
+     * 八髎是四穴合稱、阿是穴沒有代號,穴位庫都沒有單獨一筆,所以寫在這裡。 */
+    let tagPinyinByCode = null;
+    const pointTagPinyin = (p) => {
+      if (p.name_zh === "八髎" && p.code === "BL31,32,33,34") return "Baliao";
+      if (p.name_zh === "阿是穴" && p.code === "ASHI") return "Ashi";
+      if (!tagPinyinByCode) {
+        tagPinyinByCode = new Map([...(window.ACUTING_APP_DATA?.extraPoints || []), ...(window.ACUTING_POINTS_361 || [])]
+          .map((r) => [r.code, r]));
+      }
+      const hit = tagPinyinByCode.get(p.code);
+      const names = String(hit?.chinese || hit?.nameZh || "").split(/[（）()]/).map((n) => n.trim()).filter(Boolean);
+      return hit && names.includes(p.name_zh) && !/[\u3400-\u9fff]/.test(hit.pinyin || "") ? hit.pinyin || "" : "";
+    };
+
     const treatmentBlock = (c) => {
       const formulas = Array.isArray(c.herb_formulas) ? c.herb_formulas : [];
       const points = Array.isArray(c.acupoint_protocols) ? c.acupoint_protocols : [];
@@ -4140,6 +4180,8 @@
             "The point field currently holds the shared import default (ST36/LI4/SP6/CV12), identical on 67 cards — not a protocol for this condition."))}</p>`
         : `${protocolEvidenceBlock(c)}<p><strong>${esc(modeText("穴位", "Points"))}</strong> ${points.map((p) => {
             const code = typeof p === "string" ? p : (p.code || "");
+            const pinyin = isEnglishMode() && typeof p !== "string" ? pointTagPinyin(p) : "";
+            if (pinyin) return `<span class="k-tag">${esc(code === "ASHI" ? pinyin : `${pinyin} ${code}`)}</span>`;
             const name = typeof p === "string" ? "" : displayLabel(p.name_zh, p.name_en);
             return `<span class="k-tag">${esc([name, originalText(code)].filter(Boolean).join(" "))}</span>`;
           }).join("")}</p>`;
