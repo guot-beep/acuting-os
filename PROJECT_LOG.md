@@ -53,6 +53,7 @@
 - 新增 `js/clinical-safety-summary.js`(沒檢查/資料不足/已比對沒命中/有命中,不准合併),還沒接畫面。
 - `scripts/scan-unmerged-branches.js` 改成對照正式佇列分類分支。計畫與數字:`docs/ARCHITECTURE_REMEDIATION_PLAN_2026-12-29.md`。
 - 重現:`node scripts/test-unified-search.js`、`node scripts/test-clinical-safety-summary.js`。
+
 # 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
 
 - 稿子:`data/staging/needling_sol_20261227/hold_22_points.patch.json`,98 條,引擎擋下 0。17 個十四經穴(BL1、ST1、BL22、BL23、BL52、ST30、SP11、BL31–34、GB12、GB30、TE16、GV6–8)、5 個經外奇穴(EX-B2、B3、HN5、HN7、LE8)。

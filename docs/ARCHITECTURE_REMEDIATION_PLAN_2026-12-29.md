@@ -18,6 +18,7 @@
 重複的地方:
 - `esc`、`str`、`arr` 這類小函式在十幾個檔案各寫一份。
 - `learning-queue-ui`、`monthly-journal-ui`、`outreach-ui`、`preshift-ui`、`herb-inventory-ui` 各有一份 `openCase`、`cases`、`backend`;後四個另有一份存檔流程。
+- 首頁搜尋按 Enter 開卡時,「跳至章節」選單會自己攤開(改前就這樣)。未改,交給 UI 線。
 - `app.js` 有 6 份相同的 `formatCell`,而且正規式把 `\s+` 寫成 `s+`,對照表裡的穴位連結因此不會出現。未改,列第二輪。
 
 ## 2. 模組所有權與介面
