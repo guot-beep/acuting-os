@@ -1,0 +1,290 @@
+{
+  "schema": "acuting-ag-20261229-autonomous-task5-ux-audit-v1",
+  "dispatch_id": "AG-20261229-AUTONOMOUS",
+  "generated_at": "2026-12-29",
+  "author": "Antigravity (Independent Execution Mode)",
+  "baseline_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "design_lens": [
+    "Medical-grade clinical safety & zero-hallucination clarity",
+    "High-craft UI/UX hierarchy & low-friction ergonomics",
+    "ADHD-friendly working-memory preservation (progressive disclosure, single focal action, sticky context, zero silent resets)",
+    "Real-clinic efficiency across Desktop (1440px), Tablet (768px), and Mobile (390px)"
+  ],
+  "freeze_boundary": "Design-only blueprint for major IA/layout changes (owned by Codex/Ting). Zero unapproved UI restructuring committed; only reversible bilingual bug fixes applied on isolated branch.",
+  "workflows": [
+    {
+      "workflow_id": "WF-01",
+      "name": "Patient Initial Visit (病人初診)",
+      "current_steps": 9,
+      "current_path": [
+        "1. Open #ws/cases (or click FAB + New case)",
+        "2. Click #newCaseBtn -> modal opens with 20+ fields",
+        "3. Leave patientCode blank (auto-gen PT-) or enter displayCode",
+        "4. Fill chief complaint, onset, allergies, currentMeds (free text), menstrual/OB, lifestyle, HPI, PMH",
+        "5. Save case",
+        "6. Scroll case detail to Meds & Supplements panel",
+        "7. Click + Add (#addAgentExposureInline) to re-enter structured western drugs/supplements",
+        "8. Click + Visit (#addSoapInline) to open SOAP modal",
+        "9. Fill initial SOAP + save"
+      ],
+      "redundant_actions": [
+        "Medications must be entered twice: once in free-text currentMeds inside case intake, and again as structured agentExposures so D38 interaction check can run.",
+        "Saving a new case returns to overview instead of offering a 1-click 'Save & Start First SOAP' transition."
+      ],
+      "unnecessary_page_switches": [
+        "Modal -> Case Detail -> Exposure Modal -> Case Detail -> SOAP Modal (3 modal cycles for one intake visit)."
+      ],
+      "ia_issues": [
+        "Intake form mixes mandatory safety anchors (allergy status, pregnancy/anticoagulant flags, structured meds) with optional narrative fields (lifestyle, occupation, previous treatment) at equal visual weight.",
+        "ADHD cognitive load: long vertical scroll inside dialog obscures which safety fields are still unconfirmed."
+      ],
+      "mobile_tablet_issues": [
+        "On 390px viewport, case creation modal exceeds 4 screen heights; sticky footer with Save/Cancel + section jump pills is needed.",
+        "Dropdown selects in #caseFilters wrap unevenly on narrow screens."
+      ],
+      "proposed_new_path": "3-step guided intake drawer: (1) Identity + Mandatory Safety Strip (Allergies, Pregnancy/Anticoagulant flags, Structured Meds picker inline) -> (2) Chief Complaint + Red-Flag Screen -> (3) 'Save & Open Visit 1 SOAP' single primary CTA. Total steps: 9 -> 4.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "Structured medication picker available directly inside New Case flow (0 duplicate med entry).",
+        "One-click 'Save & Start SOAP' transitions directly to Visit 1 SOAP with zero intermediate scroll.",
+        "Allergy status and pregnancy/anticoagulant flags visible above the fold on 390px & 768px.",
+        "All existing D39/PHI boundary validators remain 100% PASS."
+      ]
+    },
+    {
+      "workflow_id": "WF-02",
+      "name": "Patient Follow-Up Visit (病人複診)",
+      "current_steps": 6,
+      "current_path": [
+        "1. Open #ws/preshift (or #ws/cases)",
+        "2. Locate patient in roster or search by displayCode",
+        "3. Read clinical brief (Last treatment, Outcomes, Attention, Ask today)",
+        "4. Navigate/jump to #ws/cases for that patient",
+        "5. Click + Visit (with optional carry-forward of prior treatment)",
+        "6. Enter interval response, pre/post scores, updated points/herbs, save"
+      ],
+      "redundant_actions": [
+        "Pre-shift brief and Cases detail duplicate summary reading; switching from Pre-shift to Cases loses scroll position in the day's roster."
+      ],
+      "unnecessary_page_switches": [
+        "Pre-shift (#ws/preshift) -> Cases (#ws/cases) -> back to Pre-shift (#ws/preshift) between every follow-up patient."
+      ],
+      "ia_issues": [
+        "Interval change ('since last visit') and pre/post score delta are visually buried below full case metadata.",
+        "ADHD friction: clinician must remember 'Ask today' items from Pre-shift after opening SOAP modal."
+      ],
+      "mobile_tablet_issues": [
+        "On 768px tablet, split-pane case list + detail compresses clinical brief tables."
+      ],
+      "proposed_new_path": "Add a read-only collapsible 'Last Visit & Ask Today' sticky strip pinned at the top of the Follow-Up SOAP editor, plus a direct 'Start Today's SOAP' button on each Pre-shift roster card that returns to Pre-shift on save. Total steps: 6 -> 3.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "Direct 'Start Today's SOAP' action from Pre-shift card (preserves carry-forward scope: treatment only, never observations).",
+        "Collapsible 'Last Visit + Ask Today' strip visible inside SOAP editor without leaving modal.",
+        "Returning to Pre-shift preserves date and roster scroll position."
+      ]
+    },
+    {
+      "workflow_id": "WF-03",
+      "name": "SOAP Charting (SOAP 紀錄)",
+      "current_steps": 7,
+      "current_path": [
+        "1. Open SOAP editor from selected case",
+        "2. Fill Subjective & Objective (tongue/pulse/vitals)",
+        "3. Fill Assessment (pattern picker + pathomechanism + differential)",
+        "4. Fill Plan: enter free-text pointsUsed AND/OR pick acupointLinks",
+        "5. Pick formulaLinks / herbLinks + review live interaction box (#soapInteractionHits)",
+        "6. Enter pre/post scores and outcome verdict",
+        "7. Save SOAP"
+      ],
+      "redundant_actions": [
+        "Clinician types points/herbs in free text AND separately uses link pickers (even though auto-link runs on save, live interaction check requires picker links before save).",
+        "Multiple <details> drawers must be expanded/collapsed manually during rapid clinic charting."
+      ],
+      "unnecessary_page_switches": [
+        "Checking an acupoint's needling depth/caution or a formula's composition while mid-SOAP requires opening another tab or closing/scrolling away from the SOAP form."
+      ],
+      "ia_issues": [
+        "4-part S/O/A/P visual cadence lacks a sticky section progress pill bar (S · O · A · P · Safety · Outcomes).",
+        "Live interaction box (#soapInteractionHits) sits below Plan pickers; when a clinician picks an herb, alerts may render below the fold."
+      ],
+      "mobile_tablet_issues": [
+        "On 390px/768px, multi-token link pickers cause awkward keyboard jump and cramped chip wrapping."
+      ],
+      "proposed_new_path": "Add sticky S/O/A/P mini-jump tabs inside SOAP modal, inline non-destructive 'Detected links preview' badge (previewing auto-link before save without overwriting user text), and pinned safety-alert indicator chip in modal header that scrolls to #soapInteractionHits on click. Total steps: 7 -> 4.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "Sticky S/O/A/P jump bar works on Desktop, Tablet, and Mobile without losing unsaved input.",
+        "Live interaction badge updates immediately on linkpicker:change and highlights above the fold when Tier A/B hits exist.",
+        "Zero violation of validate-prepost.js, validate-carry-forward-scope.js, or validate-interaction-check.js."
+      ]
+    },
+    {
+      "workflow_id": "WF-04",
+      "name": "Red Flags & Safety Checks (紅旗與安全檢查)",
+      "current_steps": 5,
+      "current_path": [
+        "1. Review case safetyFlags & Pre-shift attention items",
+        "2. Open Condition or Symptom card to inspect red flags",
+        "3. Open Acupoint card to verify needling depth/pregnancy/pneumothorax cautions",
+        "4. Open SOAP or Checkout to run red-flag screening before education handout",
+        "5. Manually cross-check withheld-depth warnings across multiple points"
+      ],
+      "redundant_actions": [
+        "Safety signals are fragmented across 4 separate surfaces: Pre-shift attention, Case safety strip, Knowledge card red flags, and Checkout education red-flag gate."
+      ],
+      "unnecessary_page_switches": [
+        "Cases -> Conditions -> Acupoints -> Checkout (3 workspace switches to confirm safety for one visit)."
+      ],
+      "ia_issues": [
+        "Visual urgency tiers (911/Emergency vs Same-day vs Routine vs Clinical Caution) need a single unified color + icon + text grammar (never color-only, for accessibility & ADHD scanning).",
+        "Note: Claude's claude/arch-remediation-20261229 already created js/clinical-safety-summary.js as the contract foundation — Codex UI should consume that single source of truth."
+      ],
+      "mobile_tablet_issues": [
+        "Long warning lists push action buttons off-screen on 390px."
+      ],
+      "proposed_new_path": "Unified 'Visit Safety Summary' header card (consuming Claude's clinical-safety-summary.js contract) grouping: (1) Emergency/911 Red Flags (red banner), (2) Same-day Referral (amber), (3) Acupoint/Pregnancy/Anticoagulant Cautions, (4) Herb-Drug Tier A/B alerts. Total steps: 5 -> 2.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "Single visual urgency token system (icon + text + color) across Cases, Pre-shift, Knowledge, and Checkout.",
+        "Zero silent downgrade of emergency triggers; withheld needling depth guard untouched.",
+        "Consumes js/clinical-safety-summary.js without duplicating clinical rules."
+      ]
+    },
+    {
+      "workflow_id": "WF-05",
+      "name": "Herb-Drug-Supplement Interaction Lookup (中西藥交互作用查詢)",
+      "current_steps": 6,
+      "current_path": [
+        "1. Currently ONLY accessible inside a patient Case (#ws/cases -> open case -> Meds & Supplements + SOAP prescription)",
+        "2. To check a hypothetical Drug x Herb or Drug x Supplement pair quickly during clinic or study, clinician must either open the Drug card (#ws/pharm) and manually read text, OR create/edit a case",
+        "3. Open Drug card (#ws/pharm) -> scan herb_drug_interactions_graded & flags",
+        "4. Switch to Herb (#ws/herb) or Supplement (#ws/pharm supplements) -> read safety_flags",
+        "5. Mentally cross-match Tier B risk classes",
+        "6. Verify acupuncture_note separately"
+      ],
+      "redundant_actions": [
+        "No standalone zero-PHI 'Quick Interaction Checker' sandbox UI exists outside patient cases, even though js/interaction-check.js is already a pure zero-DOM function!"
+      ],
+      "unnecessary_page_switches": [
+        "Switching between #ws/pharm, #ws/herb, and #ws/formula to manually cross-check a pair."
+      ],
+      "ia_issues": [
+        "Supplements are currently unindexed in #homeSearch (found in Task 2/4 audit) so typing 'melatonin' or '5-HTP' from Home returns 0 hits.",
+        "Duplicate active exposures previously duplicated Tier A/B/C rows (fixed in js/interaction-check.js on this autonomous branch)."
+      ],
+      "mobile_tablet_issues": [
+        "Tier A/B/C/Gaps card inside Case Detail becomes dense on 390px when formulas expand to 10+ herbs."
+      ],
+      "proposed_new_path": "Add a zero-PHI standalone 'Quick Interaction Check' drawer/tool powered directly by js/interaction-check.js: pick 1+ Western drugs + 1+ Formulas/Herbs/Supplements (with ZH/EN/brand/pinyin search) -> instant Tier A / Tier B / Tier C + explicit 'Not Covered (Gaps)' display + DailyMed source links. Total steps: 6 -> 2.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "Standalone Quick Interaction Checker calls window.AcuTingInteractionCheck.check() directly (single source of truth).",
+        "Preserves all D38 wording invariants (never prints '無交互作用'/'no interaction'; always shows 'compared N rows; not assurance of safety' & gaps).",
+        "Supports brand, generic, ZH, and pinyin search once Claude wires search-core.js supplements + aliases."
+      ]
+    },
+    {
+      "workflow_id": "WF-06",
+      "name": "Acupoint & Treatment Knowledge Lookup (穴位與治療知識查詢)",
+      "current_steps": 5,
+      "current_path": [
+        "1. Type query into #homeSearch (or navigate to #ws/acu, #ws/condition, #ws/formula, #ws/herb)",
+        "2. Select result from #globalResults dropdown",
+        "3. Read detail card (#detailCard or #knowledgeDetailDialog)",
+        "4. Click related condition/pattern/formula/point chip",
+        "5. Press Back -> search query/filter context is often lost or jumps to top of workspace"
+      ],
+      "redundant_actions": [
+        "Typing hyphenated acupoint codes (LI-4, ST-36, SP-6, GB-21, GV-1) or legacy prefixes (DU1) in #homeSearch returns 0 results, forcing retyping without hyphens.",
+        "Typing supplement names (melatonin, 5-HTP) or exam names (Lachman, Hawkins-Kennedy) in #homeSearch misses those collections completely."
+      ],
+      "unnecessary_page_switches": [
+        "Opening a point from a condition card switches workspace to #ws/acu, losing the open condition card modal."
+      ],
+      "ia_issues": [
+        "Card detail dialogs have long vertical stacks; ADHD-friendly scannability needs a fixed 3-block top summary: (1) Quick ID & Exam Stars, (2) Safety / Contraindications / Needling Guard, (3) Actions & Links.",
+        "Back-navigation breadcrumb trail inside knowledge modals is missing."
+      ],
+      "mobile_tablet_issues": [
+        "On 390px, #cards 947-point grid + system tabs requires excessive vertical scrolling before reaching the detail card."
+      ],
+      "proposed_new_path": "Upgrade search-core.js (Claude-owned) to normalize hyphens + index supplements/exams/aliases; add a 1-line breadcrumb bar inside #knowledgeDetailDialog (e.g., Condition > Pattern > Formula > Herb) so Back pops the previous card without losing search state. Total steps: 5 -> 2.",
+      "priority": "HIGH",
+      "acceptance_criteria": [
+        "LI-4, ST-36, SP-6, GB-21, GV-1, DU1, melatonin, 5-HTP, Lachman all resolve in #homeSearch.",
+        "Modal breadcrumb stack preserves search input and scroll position on Back.",
+        "Needling depth safety guard and pregnancy warnings stay pinned at top of acupoint card."
+      ]
+    },
+    {
+      "workflow_id": "WF-07",
+      "name": "Study Hub & Exam Prep (Study Hub 學習及考試準備)",
+      "current_steps": 6,
+      "current_path": [
+        "1. Open #ws/study (Study Hub) or #ws/learn (Learning Queue)",
+        "2. Pick track (Clinic Entry Exam / SWCS / Board)",
+        "3. Browse or filter checklist items",
+        "4. Open linked knowledge card in modal",
+        "5. Close modal and manually navigate to #ws/learn to log a question or answer",
+        "6. Switch back to #ws/study to continue checklist"
+      ],
+      "redundant_actions": [
+        "Study Hub (#ws/study) and Learning Queue (#ws/learn) are separate workspaces with separate mental models, causing frequent back-and-forth during exam prep.",
+        "SWCS Core 50 vs Clinical Extension 9 (D42) need explicit non-mixed visual badges so learners never mistake unapproved extension cards for Core 50 exam scope."
+      ],
+      "unnecessary_page_switches": [
+        "#ws/study -> knowledge modal -> #ws/learn -> #ws/study."
+      ],
+      "ia_issues": [
+        "ADHD-friendly study sessions benefit from short bounded sprint blocks ('Next 5 weak items' / 'Today's 10-min drill') instead of huge flat tables.",
+        "Terminology note: index.html uses '學習佇列 Learning' for #ws/learn and '學習中心' for #ws/study — standardize English/Chinese labels consistently."
+      ],
+      "mobile_tablet_issues": [
+        "On 390px, Study Hub course tabs and CEE tables require horizontal scrolling or tight wrapping."
+      ],
+      "proposed_new_path": "Add D42 tier separation ('Core Exam 50' vs 'Clinical Extension — Pending Approval', never mixed), a 'Quick Add to Learning Queue' button inside every knowledge modal, and a 5-card focused review mode for ADHD-friendly sprints. Total steps: 6 -> 3.",
+      "priority": "MEDIUM",
+      "acceptance_criteria": [
+        "Core Exam count remains strictly 50; Clinical Extension cards carry clear separate tier badge.",
+        "Adding a learning question from a knowledge card takes 1 click without leaving #ws/study.",
+        "Zero horizontal overflow at 390px and 768px."
+      ]
+    },
+    {
+      "workflow_id": "WF-08",
+      "name": "Patient Education & Printing (衛教與列印)",
+      "current_steps": 7,
+      "current_path": [
+        "1. Open patient case -> select visit SOAP -> click Checkout (#avsCheckoutDialog)",
+        "2. Review AVS summary fields & exclude any internal/private notes",
+        "3. Expand section 7 ('衛教講義 Patient handout')",
+        "4. Confirm suggested topic or manually pick from approved modules",
+        "5. Complete mandatory Red-Flag Screen + Clinical States check",
+        "6. Choose handout language (EN / ZH-Hant / Bilingual)",
+        "7. Finalize snapshot & click Print"
+      ],
+      "redundant_actions": [
+        "Red-flag screen and clinical-state confirmation live inside an initially collapsed <details> block (section 7), easy to overlook during busy checkout.",
+        "If an earlier draft had an education module selected and the page reloads, clinician must re-confirm red flags without seeing a preview of what changed."
+      ],
+      "unnecessary_page_switches": [
+        "None (stays inside Checkout dialog), but print preview opens a separate popup window where layout issues aren't visible until print time."
+      ],
+      "ia_issues": [
+        "Handout output needs clear scannable patient-friendly hierarchy: (1) Today's Focus, (2) Approved Home Care & Activity/Rest, (3) Stop Conditions & When to Return, (4) Emergency Red Flags in high-contrast box (see p3_patient_education_codex_ui_data_spec_20261229.json).",
+        "Extra locales (ko, ja, ru, zh-Hans, es, vi) must remain visibly badged 'Not approved for patient output' until qualified translation + SOL approval (Mode B stays DISABLED)."
+      ],
+      "mobile_tablet_issues": [
+        "On 390px/768px, Checkout dialog has nested scrollable sections; print preview popup can be blocked by mobile browsers."
+      ],
+      "proposed_new_path": "Keep mandatory red-flag + clinical-state gate strict (never weakened!), add an inline 'Live Handout Preview' tab inside Checkout (avoiding popup blockers on tablet/mobile), and show clear locale approval badges (EN/ZH-Hant Ready vs KO/JA/RU Locked). Total steps: 7 -> 5 with zero safety shortcuts.",
+      "priority": "MEDIUM",
+      "acceptance_criteria": [
+        "Emergency/same_day red flag ALWAYS blocks lifestyle handout (100% contract compliance).",
+        "Zero PHI / zero internal IDs (`cond.*`, `rf.*`, `edu.*`) in printed or text handout output.",
+        "Inline print-preview renders cleanly on A4/Letter without popup-blocker failure; Mode B stays DISABLED."
+      ]
+    }
+  ]
+}

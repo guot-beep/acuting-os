@@ -1,0 +1,163 @@
+{
+  "schema": "acuting-ag-20261229-autonomous-task1-closeout-v1",
+  "dispatch_id": "AG-20261229-AUTONOMOUS",
+  "generated_at": "2026-12-29",
+  "author": "Antigravity (Independent Execution Mode)",
+  "baseline_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+  "governance_flags": {
+    "mode_b": "DISABLED",
+    "production_authorization": "NOT_GRANTED",
+    "acuting_play": "OUT_OF_SCOPE",
+    "content_approval_equals_landing": false,
+    "official_integration_controller": "Claude Code"
+  },
+  "active_peer_branches_verified_no_collision": {
+    "claude/integration-controller-20261229": {
+      "sha": "7563771ddd55048c6a697eb277b7e52a014b741f",
+      "scope": "INTEGRATION_QUEUE (52 packages), D42 exam tiers, SOL S3-S6 staged patches",
+      "staged_patch_counts": {
+        "needling_sol_20261229/b3_four_points.patch.json": 35,
+        "needling_sol_20261229/b3_high_risk.patch.json": 261,
+        "needling_sol_20261229/b3_ordinary.patch.json": 124,
+        "needling_sol_20261229/b3_pregnancy.patch.json": 52,
+        "needling_sol_20261229/live_compare_lines.patch.json": 9,
+        "sol_redflags_20261229/legacy24.patch.json": 88,
+        "sol_redflags_20261229/tdis_copies.patch.json": 8,
+        "package22_sol_s6_20261229/swcs_extension9.patch.json": 9
+      },
+      "antigravity_action": "CLAUDE_OWNED_DO_NOT_DUPLICATE"
+    },
+    "claude/sol-e3-fix-20261229": {
+      "sha": "15824a9f662dd0a2a17f00673bd7d2f6f3c36454",
+      "scope": "SOL S1/S2/K1-K4 staged patches, E1-E5 ledgers, P13/P14/P17/P18 queue_lift expect refresh, triage tier parity validator",
+      "staged_patch_counts": {
+        "sol_s1_live_20261229/herbs.patch.json": 19,
+        "sol_s1_live_20261229/points.patch.json": 171,
+        "sol_s1_live_20261229/red_flags.patch.json": 91
+      },
+      "antigravity_action": "CLAUDE_OWNED_DO_NOT_DUPLICATE"
+    },
+    "claude/arch-remediation-20261229": {
+      "sha": "f08df08e587fb25d9b45f3f24d4cbf82d26ae557",
+      "scope": "js/search-core.js, js/clinical-safety-summary.js, app.js, index.html, bench-ui.js",
+      "antigravity_action": "CLAUDE_OWNED_DO_NOT_COLLIDE"
+    },
+    "codex/sol-ui-c517": {
+      "sha": "73635d610c0075ca2a4a6f80acca0b576eb9aadf",
+      "scope": "app.js, js/knowledge-explorer.js, js/knowledge.js, js/study-cee.js, js/study-hub.js, styles.css",
+      "antigravity_action": "CODEX_OWNED_DO_NOT_COLLIDE"
+    }
+  },
+  "package_and_verdict_closeout_matrix": [
+    {
+      "id": "P20",
+      "owner": "CLAUDE_OWNED",
+      "status": "LANDED_34_OF_35_1_OBSTETRIC_GATE",
+      "verified_on_main": {
+        "landed_cards": 34,
+        "cond_labor_preparation_in_main": false,
+        "ex_ue18_manual_only_in_auto_link": true
+      },
+      "antigravity_action": "NONE_REQUIRED_DO_NOT_REDO",
+      "remaining_hold": [
+        "cond.labor_preparation (obstetric safety gate — awaits specialist/SOL/Ting sign-off)",
+        "ex.ue18 (SOL 2026-12-29 learning-card only; needling direction/depth/moxa HOLD; MANUAL_ONLY in js/auto-link.js)"
+      ]
+    },
+    {
+      "id": "P21_and_S5",
+      "owner": "ANTIGRAVITY_EVIDENCE_RECOVERY + CLAUDE_PATCH_STAGING",
+      "antigravity_branches": {
+        "p21_b1_gv1": "antigravity/p21-clinical-safety-evidence-20261223 @ 226dab089ee4124e3f64f85c801d75a583ee9c5a (HARD 0 / SOFT 0)",
+        "p21_b2_redflags": "antigravity/p21-batch2-remaining-red-flags-20261223 @ 8242af1c5c51d7060bf33691b46cbee0820ac686 (HARD 0 / SOFT 0)"
+      },
+      "claude_staged_s5": "origin/claude/integration-controller-20261229 @ 7563771d (sol_redflags_20261229/legacy24.patch.json: 88 items, tdis_copies.patch.json: 8 items)",
+      "status": "SOL_S5_RULED_CLAUDE_STAGED_AWAITING_TING_APPROVAL",
+      "remaining_hold": [
+        "rf.lateral_epicondylitis.legacy03 (C HOLD — unverified citation / awaits clinical wording)",
+        "GV1 (長強) needling direction & depth — HOLD pending Bastyr AP Point Book p.343 primary physical scan",
+        "Unverified attachment PMID 30608439 rejected by SOL S5 (must remain excluded)"
+      ]
+    },
+    {
+      "id": "P22_and_S6",
+      "owner": "ANTIGRAVITY_AUDIT + CLAUDE_D42_AND_PATCH_STAGING",
+      "antigravity_branch": "antigravity/p22-swcs-clinical-integration-20261223 @ bf4e7bc7e731d2cd3628aca02fb6d7006783825f (HARD 0 / SOFT 0)",
+      "antigravity_s6_independent_audit": "data/staging/package24/p1_swcs_9cards_s6_independent_audit_20261229.json (49 checks across 9 extension cards)",
+      "claude_staged_s6": "origin/claude/integration-controller-20261229 @ 7563771d (package22_sol_s6_20261229/swcs_extension9.patch.json: 9 items, Core 50 unchanged)",
+      "status": "SOL_S6_B_REVISIONS_REQUIRED_BEFORE_TING_APPROVAL",
+      "remaining_hold": [
+        "All 9 SWCS Clinical Extension cards require SOL S6 B-item text/citation revisions before Ting approval (0/9 landed; Core 50 preserved)",
+        "Spurling deduplicated into canonical exam.cervical_compression (no new exam.spurling_test)"
+      ]
+    },
+    {
+      "id": "S1_S2_K1_K4",
+      "owner": "CLAUDE_OWNED (staged on claude/sol-e3-fix-20261229 @ 15824a9f)",
+      "antigravity_complement": "data/staging/package24/p0_77_safety_gaps_repair_candidates_20261229.json (77 rendered-only EN translation candidates; 0 duplication of Claude's 3 herbs or 63 pregnancy points)",
+      "status": "CLAUDE_STAGED_AWAITING_TING_APPROVAL",
+      "remaining_hold": [
+        "SOL S1/S2 live patches (19 herbs incl. 浮小麥/桑寄生/知母, 171 points, 91 red flags) await Ting approval on claude/sol-e3-fix-20261229",
+        "77 rendered-only safety EN translation candidates (59 APE / 115 sub-bullets + 18 herb contraindications_en) await SOL/Claude review"
+      ]
+    },
+    {
+      "id": "S3_S4_N1_N6_P17",
+      "owner": "CLAUDE_OWNED (staged on claude/integration-controller-20261229 @ 7563771d & claude/sol-e3-fix-20261229 @ 15824a9f)",
+      "status": "CLAUDE_STAGED_481_ITEMS_AWAITING_TING_APPROVAL",
+      "remaining_hold": [
+        "Priority safety items awaiting Ting approval: LR14 (期門), ST12 (缺盆), SI15 (肩中俞), TE15 (天髎) still show perpendicular in live ZH",
+        "13 needling-depth HOLD points & 22 depth-locked points remain withheld by app.js needlingDepthConflict",
+        "pregnancy_en_20261223: 6 items await SOL supplemental ruling; BL31-BL34 (8 items) await Ting decision",
+        "P17 6 batches (97 cell overlaps with needling_sol_20261229) sequenced AFTER needling_sol_20261229"
+      ]
+    },
+    {
+      "id": "P12_Pharmacology",
+      "owner": "CLAUDE_OWNED (package12_atomic)",
+      "status": "ON_HOLD_PARTIAL_SUPERSEDED",
+      "remaining_hold": [
+        "P12 7 target questions, ketorolac, mycophenolate REMS, levonorgestrel split, and package07 atropine resubmission await SOL/Claude resolution",
+        "Legacy P12 batches 1-6 + taxonomy reconciliation + main65 ZH are SUPERSEDED by package12_atomic / C2 / C3"
+      ]
+    },
+    {
+      "id": "P13_Conditions",
+      "owner": "CLAUDE_LIFT_STAGED (queue_lift_20261223 on claude/sol-e3-fix-20261229)",
+      "status": "AWAITING_SOL_AND_TING_APPROVAL",
+      "remaining_hold": [
+        "P13 batch 1 (326), batch 2 (227; 12 approved / 15 revise), batch 3 (224) await SOL/Ting approval; codex/condition-safety-b1 remains ON_HOLD due to field overlap"
+      ]
+    },
+    {
+      "id": "P08_P23_Patient_Education",
+      "owner": "ANTIGRAVITY_RESEARCH + CODEX_UI",
+      "antigravity_branches": {
+        "p08": "antigravity/p08-patient-education-research-20261216 @ e8ea777e89825767e47b5d82614a7cfd00eae8bf (15/15 contract PASS, HARD 0 / SOFT 0)",
+        "p23": "antigravity/p23-personalized-patient-education-20261223 @ 25de13130a30311b116a8c03080378fbdf851ada (8/8 prompt PASS, HARD 0 / SOFT 0)"
+      },
+      "codex_spec": "data/staging/package24/p3_patient_education_codex_ui_data_spec_20261229.json",
+      "status": "MODE_A_READY_FOR_SOL_AND_CODEX_HANDOFF",
+      "remaining_hold": [
+        "Mode B remains DISABLED",
+        "Non-EN/ZH-Hant locales (ko, ja, ru, zh-Hans, es, vi) require qualified translator + SOL clinical review before patient output"
+      ]
+    }
+  ],
+  "newly_identified_clinical_items_for_sol_task2": [
+    {
+      "item_id": "SOL-IC-01",
+      "pair": "drug.phenelzine (MAOI) x supp.asian_ginseng (Asian Ginseng supplement)",
+      "live_main_behavior": "0 hits (Tier A = 0, Tier B mao_inhibitor = 0), whereas drug.phenelzine x herb.ren_shen triggers Tier B mao_inhibitor via herb.ren_shen safety_flags=['maoi_review']",
+      "root_cause": "supp.asian_ginseng key_safety_notes (NCCIH) list insomnia, blood sugar/anticoagulant, autoimmune, and pregnancy, without an MAOI interaction_flag.",
+      "requested_sol_ruling": "Confirm whether supp.asian_ginseng should carry an MAOI caution note + interaction_flag (with primary clinical source) to achieve safety parity with herb.ren_shen."
+    },
+    {
+      "item_id": "SOL-IC-02",
+      "pair": "drug.metformin / drug.insulin_glargine x herb.xi_yang_shen (American Ginseng / 西洋參)",
+      "live_main_behavior": "0 hits (Tier B glucose = 0), whereas herb.ren_shen and supp.asian_ginseng both trigger Tier B glucose.",
+      "root_cause": "herb.xi_yang_shen safety_flags=['hypertension_review','insomnia_review','pregnancy_review'] lacks 'blood_sugar_review'.",
+      "requested_sol_ruling": "Confirm whether herb.xi_yang_shen should add a sourced blood-glucose monitoring caution and safety_flags='blood_sugar_review'."
+    }
+  ]
+}

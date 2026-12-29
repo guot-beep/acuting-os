@@ -7,7 +7,7 @@
   "allowed_scope": "data/staging/package24/**",
   "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
   "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
-  "revision": 4,
+  "revision": 5,
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "mode_b": "DISABLED",
@@ -211,6 +211,35 @@
       {
         "file": "data/staging/package24/SOL_AND_CLAUDE_HANDOFF_20261229.md",
         "scope": "Single SOL & Claude readable Markdown handoff summarizing Sprint 01 + Sprint 02 deliverables, remote SHAs, verification results, and open SOL/Ting adjudication questions."
+      }
+    ]
+  },
+  "autonomous_20261229_deliverables": {
+    "dispatch_id": "AG-20261229-AUTONOMOUS",
+    "base_main_sha": "5ef76f1ebc9f8b41d496926c36aa276a39797a85",
+    "qa_fixes_branch": "antigravity/ag-20261229-autonomous-qa-fixes",
+    "qa_fixes_remote_sha": "f881ff93a3a50a6ac95694227b250f187df642b6",
+    "verification_label": "LOCAL_TEST_VERIFIED",
+    "mode": "REVIEW_ONLY",
+    "production_authorization": "NOT_GRANTED",
+    "mode_b_status": "DISABLED",
+    "acuting_play_scope": "OUT_OF_SCOPE",
+    "files_added": [
+      {
+        "file": "data/staging/package24/ag_20261229_task1_content_closeout.json",
+        "scope": "Task 1: Programmatic medical content closeout & verification matrix across P12/P13/P20/P21/P22/S1-S6/K1-K4, ownership locks, and consolidated HOLD registry."
+      },
+      {
+        "file": "data/staging/package24/ag_20261229_task5_ux_rectification_audit.json",
+        "scope": "Task 5: 8-workflow clinical UI/UX & ADHD-friendly rectification audit (WF-01..WF-08) with current step counts, redundancies, page switches, mobile/tablet issues, proposed paths, priorities, and acceptance criteria."
+      },
+      {
+        "file": "data/staging/package24/ag_20261229_task6_autonomous_rotation_queue.json",
+        "scope": "Task 6: Machine-readable 5-hour autonomous rotation queue (10 required fields per task + 7 autonomous execution rules; zero competing controller or Windows scheduler)."
+      },
+      {
+        "file": "data/staging/package24/AG_20261229_AUTONOMOUS_HANDOFF.md",
+        "scope": "Single SOL/Claude/Codex-readable Markdown handoff for AG-20261229-AUTONOMOUS with exact SHAs, test counts, bug fixes, open SOL clinical items, and next-cycle tasks."
       }
     ]
   }

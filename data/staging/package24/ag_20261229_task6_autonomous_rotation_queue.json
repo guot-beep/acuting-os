@@ -1,0 +1,181 @@
+{
+  "schema": "acuting-autonomous-rotation-queue-v1",
+  "dispatch_id": "AG-20261229-AUTONOMOUS",
+  "generated_at": "2026-12-29",
+  "author": "Antigravity (Independent Execution Mode)",
+  "governance_compliance": {
+    "replaces_integration_queue": false,
+    "canonical_integration_queue": "docs/INTEGRATION_QUEUE.md (CLAUDE_OWNED)",
+    "windows_task_scheduler_registered": false,
+    "competing_controller_created": false,
+    "gui_or_credential_automation": false,
+    "paid_api_enabled": false,
+    "mode_b": "DISABLED",
+    "production_authorization": "NOT_GRANTED",
+    "acuting_play": "OUT_OF_SCOPE"
+  },
+  "cycle_policy": {
+    "cycle_duration_hours": 5,
+    "progress_checkpoint_hours": 2,
+    "autonomous_execution_rules": [
+      "1. Run automated verification immediately after completing any task.",
+      "2. Update task status only after verification passes (LOCAL_TEST_VERIFIED; never LIVE_VERIFIED).",
+      "3. Automatically select the next task with zero unmet dependencies and zero active owner/branch conflicts.",
+      "4. If a task requires SOL clinical ruling or Ting governance/landing approval, mark status='HOLD', record exact blocker, and skip to the next eligible task.",
+      "5. Never stall an entire 5-hour cycle on a single blocked task.",
+      "6. Never spawn unbounded background daemons or infinite polling loops.",
+      "7. Stop at the 5-hour boundary, verify clean worktrees, push remote staging/QA branches, and emit one consolidated handoff report."
+    ],
+    "antigravity_automation_compatibility": {
+      "official_cli_in_path": "UNSUPPORTED (agy CLI not installed in PATH on current Windows host; verified read-only 2026-12-29)",
+      "non_interactive_dispatch": "PARTIAL (triggered via IDE chat session / prompt dispatch; no unattended daemon)",
+      "recommended_minimal_integration": "Claude/Ting handoff reads this machine-readable queue JSON from data/staging/package24/ at cycle start and end; human or approved orchestrator dispatches next eligible task_id."
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "AG-AUTO-01-CONTENT-CLOSEOUT",
+      "owner": "antigravity",
+      "workspace": "data/staging/package24",
+      "branch": "antigravity/p24-integration-readiness-20261224",
+      "priority": "P1",
+      "status": "DONE_LOCAL_VERIFIED",
+      "dependencies": [],
+      "blockers": [],
+      "acceptance_criteria": [
+        "All P12/P13/P20/P21/P22/S1-S6/K1-K4 statuses verified against origin/main (5ef76f1e) and Claude branches (7563771d, 15824a9f)",
+        "Zero duplication of Claude-staged patches; cond.labor_preparation & ex.ue18 locks verified intact",
+        "check-delivery-scope.js --strict reports HARD 0 / SOFT 0"
+      ],
+      "next_action": "Claude reviews ag_20261229_task1_content_closeout.json during next Integration Queue sync"
+    },
+    {
+      "task_id": "AG-AUTO-02-SAFETY-REGRESSION-AND-IC-DEDUP",
+      "owner": "antigravity",
+      "workspace": "js/interaction-check.js + scripts/test-autonomous-safety-regression.js",
+      "branch": "antigravity/ag-20261229-autonomous-qa-fixes",
+      "priority": "P1",
+      "status": "DONE_LOCAL_VERIFIED",
+      "dependencies": [],
+      "blockers": [],
+      "acceptance_criteria": [
+        "Duplicate active exposures in js/interaction-check.js no longer duplicate tierA/B/C/gaps or double-count comparedA",
+        "scripts/test-autonomous-safety-regression.js passes 100% (MAOI x Ma Huang/Ren Shen, Thyroid x Ca/Fe, Sedatives x Melatonin, Antidiabetics x Ginseng, Red flags, Pregnancy/Depth/EX-UE18/labor_preparation locks, ZH/EN/brand parity)",
+        "scripts/validate-interaction-check.js passes 324/324"
+      ],
+      "next_action": "Claude cherry-picks or merges antigravity/ag-20261229-autonomous-qa-fixes after independent review"
+    },
+    {
+      "task_id": "AG-AUTO-03-BILINGUAL-UI-CASE-FILTERS-AND-COMPARE",
+      "owner": "antigravity",
+      "workspace": "js/router.js + js/case-compare-ui.js + scripts/test-bilingual-ui-and-links-regression.js",
+      "branch": "antigravity/ag-20261229-autonomous-qa-fixes",
+      "priority": "P1",
+      "status": "DONE_LOCAL_VERIFIED",
+      "dependencies": [],
+      "blockers": [],
+      "acceptance_criteria": [
+        "Zero Chinese chrome leaks in English mode inside #caseFilters (33 controls/options) and #caseComparePanel (11 controls + dynamic results/comparison table)",
+        "Bilingual mode remains byte-identical; live acuting:content-mode switch preserves user inputs",
+        "Zero file overlap with codex/sol-ui-c517 or claude/arch-remediation-20261229",
+        "scripts/test-bilingual-ui-and-links-regression.js and scripts/validate-phase-c.js pass 100%"
+      ],
+      "next_action": "Claude/Codex verify clean merge with zero conflicts against sol-ui-c517 and arch-remediation-20261229"
+    },
+    {
+      "task_id": "AG-AUTO-04-SEARCH-CORE-SUPPLEMENTS-AND-HYPHENS",
+      "owner": "claude",
+      "workspace": "js/search-core.js + scripts/test-unified-search.js",
+      "branch": "claude/arch-remediation-20261229",
+      "priority": "P1",
+      "status": "READY_FOR_CLAUDE_NEXT_CYCLE",
+      "dependencies": ["AG-AUTO-02-SAFETY-REGRESSION-AND-IC-DEDUP"],
+      "blockers": ["Claude Code quota exhausted until next cycle; js/search-core.js is CLAUDE_OWNED"],
+      "acceptance_criteria": [
+        "Index supplementRecords (53 cards) and clinicalExams (50 cards) in js/search-core.js so melatonin/5-HTP/Lachman resolve in #homeSearch",
+        "Normalize hyphens in squash() so LI-4, ST-36, SP-6, GB-21, GV-1, EXUE12 match canonical acupoints",
+        "Normalize legacy meridian prefixes (DU/UB/REN/LIV/P/SJ/TB) and index drug class/MAOI keywords",
+        "Add regression assertions to scripts/test-unified-search.js"
+      ],
+      "next_action": "Claude applies minimal patch in claude/arch-remediation-20261229:js/search-core.js and runs test-unified-search.js"
+    },
+    {
+      "task_id": "AG-AUTO-05-CLINICAL-UX-RECTIFICATION-BLUEPRINT",
+      "owner": "antigravity",
+      "workspace": "data/staging/package24/ag_20261229_task5_ux_rectification_audit.json",
+      "branch": "antigravity/p24-integration-readiness-20261224",
+      "priority": "P2",
+      "status": "DONE_LOCAL_VERIFIED",
+      "dependencies": [],
+      "blockers": [],
+      "acceptance_criteria": [
+        "All 8 clinical workflows documented with step counts, redundant actions, page switches, IA/ADHD analysis, mobile/tablet issues, proposed path, priority, and acceptance criteria",
+        "Respects W1-4 UI freeze (no unapproved layout refactors committed)"
+      ],
+      "next_action": "Ting/SOL prioritize WF-01..WF-08 backlog items for Codex post-freeze sprint"
+    },
+    {
+      "task_id": "SOL-HOLD-01-NEEDLING-AND-REDFLAGS-APPROVAL",
+      "owner": "ting_and_sol",
+      "workspace": "data/staging/needling_sol_20261229 + data/staging/sol_redflags_20261229 + data/staging/sol_s1_live_20261229",
+      "branch": "claude/integration-controller-20261229 + claude/sol-e3-fix-20261229",
+      "priority": "P0_CLINICAL_SAFETY",
+      "status": "HOLD",
+      "dependencies": [],
+      "blockers": ["Requires Ting formal landing approval (data/ingest/approvals/) — Production Authorization = NOT_GRANTED"],
+      "acceptance_criteria": [
+        "Ting signs off priority live safety fixes (LR14/ST12/SI15/TE15 ZH needling direction, S1 live herbs/points/red flags, S5 legacy24 red flags)",
+        "Claude executes knowledge-ingest.js apply and rebuilds data/generated/**"
+      ],
+      "next_action": "Present staged approval batch to Ting when ready for landing"
+    },
+    {
+      "task_id": "SOL-HOLD-02-INTERACTION-COVERAGE-GAPS",
+      "owner": "sol",
+      "workspace": "data/supplements/supplements.json + data/herbs/herb_canon_shortlist.json",
+      "branch": "TBD_AFTER_SOL_RULING",
+      "priority": "P1_CLINICAL_SAFETY",
+      "status": "HOLD",
+      "dependencies": [],
+      "blockers": ["Requires SOL clinical ruling on SOL-IC-01 (phenelzine x supp.asian_ginseng) and SOL-IC-02 (antidiabetics x herb.xi_yang_shen)"],
+      "acceptance_criteria": [
+        "SOL rules whether supp.asian_ginseng should carry sourced MAOI caution + interaction_flag",
+        "SOL rules whether herb.xi_yang_shen should carry sourced blood_sugar_review caution + flag"
+      ],
+      "next_action": "Route SOL-IC-01 and SOL-IC-02 from AG_20261229_AUTONOMOUS_HANDOFF.md to SOL"
+    },
+    {
+      "task_id": "SOL-HOLD-03-SWCS-EXT9-B-REVISIONS-AND-GV1",
+      "owner": "sol_and_claude",
+      "workspace": "data/staging/package22_sol_s6_20261229 + data/staging/package21",
+      "branch": "claude/integration-controller-20261229 + antigravity/p21-clinical-safety-evidence-20261223",
+      "priority": "P1",
+      "status": "HOLD",
+      "dependencies": [],
+      "blockers": [
+        "SWCS 9 Clinical Extension cards require SOL S6 B-item text/citation revisions before Ting approval",
+        "GV1 (長強) needling direction & depth awaits physical scan of Bastyr AP Point Book p.343"
+      ],
+      "acceptance_criteria": [
+        "All 9 SWCS cards resolve audit items in p1_swcs_9cards_s6_independent_audit_20261229.json",
+        "Core 50 remains unchanged; GV1 primary textbook scan verified before unlocking"
+      ],
+      "next_action": "Claude applies SOL S6 B-revisions on package22_sol_s6_20261229; Ting supplies Bastyr p.343 scan for GV1"
+    },
+    {
+      "task_id": "CODEX-NEXT-01-UI-INTEGRATION-AND-BROWSER-QA",
+      "owner": "codex",
+      "workspace": "js/knowledge.js + js/knowledge-explorer.js + js/study-hub.js + js/study-cee.js + styles.css",
+      "branch": "codex/sol-ui-c517",
+      "priority": "P1",
+      "status": "READY_FOR_CODEX_NEXT_CYCLE",
+      "dependencies": ["AG-AUTO-03-BILINGUAL-UI-CASE-FILTERS-AND-COMPARE"],
+      "blockers": ["Codex quota exhausted until next cycle; coordinate app.js ownership with Claude arch-remediation-20261229"],
+      "acceptance_criteria": [
+        "Rebase or integrate codex/sol-ui-c517 cleanly with Claude arch-remediation-20261229 and Antigravity QA fixes",
+        "Run scripts/run-browser-checks.js, scripts/validate-language-render.js, and scripts/validate-education-roundtrip.js across 1440/768/390px"
+      ],
+      "next_action": "Codex coordinates app.js merge order with Claude and executes full Playwright QA suite"
+    }
+  ]
+}
