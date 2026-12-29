@@ -56,6 +56,14 @@ for (const r of records) {
     failures.push(`${label}: advice_zh contains banned token "${b}" (patient text must be diagnosis-free)`);
   }
 
+  // 英文版(Ting 2026-12-29):每一條都要有,且沒有中文、沒有內部代碼。少一條,英文摘要就會夾一段中文。
+  const en = String(r.advice_en || "");
+  if (r.active !== false && !en.trim()) failures.push(`${label}: active record with empty advice_en`);
+  if (/[\u3400-\u9fff]/.test(en)) failures.push(`${label}: advice_en contains Chinese`);
+  for (const b of AVS.findBannedTokens(en)) failures.push(`${label}: advice_en contains banned token "${b}"`);
+  const nums = (s) => (s.replace(/晚上 (\d+) 點/g, "$1").match(/\d+/g) || []).sort().join();
+  if (en && nums(text) !== nums(en)) failures.push(`${label}: advice_en numbers differ from advice_zh (${nums(text)} / ${nums(en)})`);
+
   const t = r.triggers || {};
   for (const p of t.patterns || []) {
     if (!/^pattern\./.test(p)) failures.push(`${label}: trigger "${p}" outside pattern.* namespace`);

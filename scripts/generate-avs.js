@@ -22,7 +22,7 @@ const path = require("path");
 const args = process.argv.slice(2);
 const file = args[0];
 const arg = (n, d) => { const i = args.indexOf(n); return i > -1 && args[i + 1] ? args[i + 1] : d; };
-if (!file || !arg("--case")) { console.log("usage: node scripts/generate-avs.js <cases.json> --case <id> [--visit latest] [--out avs.html] [--skip a,b]"); process.exit(2); }
+if (!file || !arg("--case")) { console.log("usage: node scripts/generate-avs.js <cases.json> --case <id> [--visit latest] [--out avs.html] [--skip a,b] [--lang zh|en]"); process.exit(2); }
 const skip = new Set((arg("--skip", "") || "").split(",").map((s) => s.trim()).filter(Boolean));
 
 let data = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -51,11 +51,21 @@ const nameOfAgent = (id) => {
   return null;
 };
 
+const nameOfAgentEn = (id) => {
+  for (const pool of K && id ? [K.formulas, K.supplementRecords, K.pharmDrugs, K.medications] : []) {
+    const r = ((pool && pool.records) || []).find((x) => x.id === id);
+    if (r) return AVS.englishMedName(r);
+  }
+  return "";
+};
+const lang = arg("--lang");
+if (lang && !/^(zh|en)$/.test(lang)) { console.error("--lang 只收 zh 或 en"); process.exit(2); }
+
 require(path.join(__dirname, "..", "js", "avs.js"));
 const AVS = globalThis.AcuTingAVS;
 const drugs = (K && K.pharmDrugs && K.pharmDrugs.records) || [];
 const draft = AVS.buildDraftSnapshot({
-  kase, note, library, drugs, nameOfAgent,
+  kase, note, library, drugs, nameOfAgent, nameOfAgentEn, language: lang || AVS.defaultLanguage(kase),
   clinic: config("clinic_profile.json") || {},
   modalityVocabulary: (config("modality_vocabulary.json") || {}).records || [],
   outcomeMetricDefs: []

@@ -13722,7 +13722,8 @@ function avsDraftFromScreen(body) {
   return {
     ...avsWorkingDraft,
     renderedAdvice: avsWorkingDraft.renderedAdvice.map((a, i) => ({ ...a, selected: body.querySelector(`[data-avs-sel="${i}"]`)?.checked ?? a.selected, text_zh: val(`[data-avs-text="${i}"]`, a.text_zh) })),
-    clinicianAddedAdvice: avsWorkingDraft.clinicianAddedAdvice.map((a, i) => ({ category: val(`[data-avs-custom-cat="${i}"]`, a.category), text_zh: val(`[data-avs-custom-text="${i}"]`, a.text_zh) }))
+    clinicianAddedAdvice: avsWorkingDraft.clinicianAddedAdvice.map((a, i) => ({ category: val(`[data-avs-custom-cat="${i}"]`, a.category), text_zh: val(`[data-avs-custom-text="${i}"]`, a.text_zh) })),
+    followUpSnapshot: val("[data-avs-followup]", avsWorkingDraft.followUpSnapshot)
   };
 }
 
@@ -13738,14 +13739,18 @@ function avsAgentNameOf(agentId) {
   return null;
 }
 
-// 只給醫師端畫面(英文模式)。病人文件照舊用 avsAgentNameOf。
+// 英文名稱:結帳畫面的英文模式,和英文的診後摘要。中文摘要照舊用 avsAgentNameOf。
 function avsAgentNameEn(agentId) {
   const k = globalThis.ACUTING_KNOWLEDGE || {};
   for (const pool of [k.formulas, k.supplementRecords, k.pharmDrugs, k.medications]) {
     const rec = agentId && ((pool && pool.records) || []).find((r) => r.id === agentId);
-    if (rec) return rec.name_en || rec.generic_name_en || "";
+    if (rec) return AcuTingAVS.englishMedName(rec);
   }
   return "";
+}
+// 自我觀察題目的英文(只換顯示,草稿存的字不變;題目不印給病人)。
+function avsPromptEn(text) {
+  return (globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || []).find((r) => r.patient_prompt_zh === text)?.patient_prompt_en || text;
 }
 // 療法名稱的英文(只給醫師端畫面;病人文件印的是中文)。
 function avsCareNameEn(name) {
@@ -13762,6 +13767,8 @@ function buildAvsDraftFor(kase, note, version) {
     modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
     outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
     nameOfAgent: avsAgentNameOf,
+    nameOfAgentEn: avsAgentNameEn,
+    language: AcuTingAVS.defaultLanguage(kase),
     drugs: avsDrugRecords(),
     version
   });
@@ -13904,7 +13911,7 @@ function renderAvsCheckout() {
     body.innerHTML = `
       <div class="avs-co-meta">Visit ${escapeHtml(note.visitDate || "")} · ${escapeHtml(kase.patientCode || "")}</div>
       <section class="avs-co-section">
-        <h3>${modeText("AVS 已定稿", "AVS finalized")} v${escapeHtml(String(finalized.version))}</h3>
+        <h3>${modeText("AVS 已定稿", "AVS finalized")} v${escapeHtml(String(finalized.version))}${AcuTingAVS.languageOf(finalized) === "en" ? modeText(" · 英文版", " · in English") : ""}</h3>
         <p class="avs-co-final-time">${modeText("定稿時間:", "Finalized: ")}${escapeHtml(finalized.finalizedAt || "")}</p>
         <div class="avs-co-actions-row">
           <button type="button" data-avs-view="${escapeAttribute(finalized.id)}">${modeText("檢視 View", "View")}</button>
@@ -13956,10 +13963,10 @@ function renderAvsCheckout() {
       : "";
     body.innerHTML = `
       <div class="avs-co-meta">Visit ${escapeHtml(note.visitDate || "")} · ${escapeHtml(kase.patientCode || "")} · ${modeText("草稿", "Draft")} v${escapeHtml(String(d.version))}${finalized ? ` (${modeText("更正", "corrects")} v${escapeHtml(String(finalized.version))})` : ""}</div>
-      ${modeText("", `<p class="avs-co-note" data-avs-paper-language>The visit summary prints in Chinese. The text in the boxes below is exactly what the patient will get.</p>`)}
+      <div class="avs-co-note" data-avs-paper-language><label>${modeText("給病人的摘要語言 Summary language:", "Summary language for the patient: ")}<select data-avs-language ${d.otherLanguage ? "" : "disabled"}><option value="zh" ${AcuTingAVS.languageOf(d) === "zh" ? "selected" : ""}>${modeText("中文 Chinese", "Chinese")}</option><option value="en" ${AcuTingAVS.languageOf(d) === "en" ? "selected" : ""}>${modeText("英文 English", "English")}</option></select></label> ${d.otherLanguage ? modeText("下面框裡的字就是病人會拿到的字。", "The text in the boxes below is exactly what the patient will get.") : modeText("這份草稿要換語言,請先按「重新產生」。", "To change the language of this draft, press Regenerate first.")}</div>
       <section class="avs-co-section">
         <h3>${modeText("1 · 今天 Today", "1 · Today")}</h3>
-        ${d.todayCare.length ? `<p>${modeText(d.todayCare.map(escapeHtml).join("、"), d.todayCare.map((x) => escapeHtml(avsCareNameEn(x))).join(", "))}</p>` : `<p class="avs-co-empty">${modeText("無療法記錄", "No treatment recorded")}</p>`}
+        ${d.todayCare.length ? `<p>${AcuTingAVS.languageOf(d) === "en" ? d.todayCare.map(escapeHtml).join(", ") : modeText(d.todayCare.map(escapeHtml).join("、"), d.todayCare.map((x) => escapeHtml(avsCareNameEn(x))).join(", "))}</p>` : `<p class="avs-co-empty">${modeText("無療法記錄", "No treatment recorded")}</p>`}
         ${sourceNote}
       </section>
       ${renderAvsSafetyReview(kase, note)}
@@ -13988,7 +13995,7 @@ function renderAvsCheckout() {
       </section>
       <section class="avs-co-section">
         <h3>${modeText("6 · 自我觀察 What to watch", "6 · What to watch")}</h3>
-        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(p)}</label>`).join("") : `<p class="avs-co-empty">${modeText("此病例尚無追蹤指標題面。", "No tracking questions for this case yet.")}</p>`}
+        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(modeText(p, avsPromptEn(p)))}</label>`).join("") : `<p class="avs-co-empty">${modeText("此病例尚無追蹤指標題面。", "No tracking questions for this case yet.")}</p>`}
         <p class="avs-co-note">${modeText("通用警示(症狀加重/發燒/過敏反應等就醫指引)一律自動附在文件中。", "General warnings (when to seek care for worsening symptoms, fever or allergic reactions) are always added to the sheet.")}</p>
       </section>
       ${historyHtml}
@@ -14050,9 +14057,17 @@ function wireAvsCheckoutEvents() {
   if (!avsWorkingDraft) return;   // 以下皆 draft 編輯模式
 
   const warnBox = body.querySelector("#avsDraftWarnings");
-  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text]").forEach((el) => el.addEventListener("change", () => {
+  body.querySelectorAll("[data-avs-sel],[data-avs-text],[data-avs-custom-cat],[data-avs-custom-text],[data-avs-followup]").forEach((el) => el.addEventListener("change", () => {
     if (warnBox) warnBox.innerHTML = avsDraftWarningsHtml(avsDraftFromScreen(body));
   }));
+
+  const languageSelect = body.querySelector("[data-avs-language]");
+  if (languageSelect) languageSelect.addEventListener("change", () => {
+    collectAvsDraftFromDom();
+    avsWorkingDraft = AcuTingAVS.setDraftLanguage(avsWorkingDraft, languageSelect.value);
+    renderAvsCheckout();
+    document.querySelector("#avsCheckoutBody [data-avs-language]")?.focus();
+  });
 
   const addCustomBtn = body.querySelector("#avsAddCustomBtn");
   if (addCustomBtn) addCustomBtn.addEventListener("click", () => {
@@ -14081,7 +14096,7 @@ function wireAvsCheckoutEvents() {
   if (regenBtn) regenBtn.addEventListener("click", () => {
     if (!confirm(modeText("重新產生會重算媒合建議,勾選與建議文字的編輯會被重置(自訂指示與回診欄保留)。continue?", "Regenerating rebuilds the suggestions and resets your ticks and edits to them. Custom instructions and follow-up are kept. Continue?"))) return;
     collectAvsDraftFromDom();
-    const regenerated = buildAvsDraftFor(kase, note, avsWorkingDraft.version);
+    const regenerated = AcuTingAVS.setDraftLanguage(buildAvsDraftFor(kase, note, avsWorkingDraft.version), AcuTingAVS.languageOf(avsWorkingDraft));
     regenerated.clinicianAddedAdvice = avsWorkingDraft.clinicianAddedAdvice;
     regenerated.followUpSnapshot = avsWorkingDraft.followUpSnapshot;
     avsWorkingDraft = regenerated;
@@ -14127,6 +14142,8 @@ function wireAvsCheckoutEvents() {
     const fin = nextSnaps.find((s) => s.id === avsWorkingDraft.id);
     const html = avsRenderChecked(fin, kase, note);
     if (!html) return;   // 零診斷自檢未過,不定稿
+    const stillChinese = AcuTingAVS.draftWarnings(avsWorkingDraft).find((w) => w.code === "chinese_in_english_summary");
+    if (stillChinese && !confirm(modeText(`${stillChinese.message_zh}\n仍要定稿?`, `${stillChinese.message_en}\nFinalize anyway?`))) return;
     if (!confirm(modeText(`定稿 AVS v${fin.version}?定稿後文件不可修改;之後的更正會建立新版本,舊版標記 superseded。`, `Finalize AVS v${fin.version}? It cannot be changed afterwards. Corrections create a new version and mark this one superseded.`))) return;
     if (!persistAvsSnapshots(nextSnaps)) return;
     avsWorkingDraft = null;
