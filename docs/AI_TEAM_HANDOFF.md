@@ -43,7 +43,7 @@
 | Core 的分母、進度、題庫 | 維持現在的 `exams`(第 33 行靠 `curriculum_refs` 過濾,延伸卡天然進不來)。不要改成 `records.length` |
 | 延伸卡的進度 | 自己計數,不加進 Core,也不混進同一個百分比 |
 | `js/study-cee.js` 題庫 | 不收延伸卡 |
-| 首頁全站搜尋 | `app.js` 的 `unifiedSearch` 沒有檢查卡這一組,搜「Spurling」找不到。要加一組,比對名稱與 `aliases`;檢查卡頁自己的搜尋已修好 |
+| 首頁全站搜尋 | `app.js` 的 `unifiedSearch` 沒有檢查卡這一組,搜「Spurling」找不到。要加一組,比對名稱與 `aliases`;檢查卡頁自己的搜尋已修好。`claude/arch-remediation-20261229` 併入 main 之後,比對與分組改在 `js/search-core.js`,`app.js` 只補開卡那段;動手前先看那條分支併了沒 |
 | P24 找到的 QA-UI-01、QA-UI-02 | 見分支 `antigravity/p24-*` @ `3a2f850c` 的 `data/staging/package24/CODEX_2330_HANDOFF.md` |
 
 - 不要動:`needlingDepthConflict`、`withholdDepth`、`clinical_exams.json`、`validate-exam-standard.js`。
