@@ -21,6 +21,12 @@
 - 英文模式的介面另補兩處(C11 找到):用藥帳只連藥卡時的藥名、自我觀察題目。
 - 命令列:`generate-avs.js --lang en`。重現:`node scripts/test-c8-rc-integration.js`、`node scripts/validate-avs-library.js`。
 
+## 2026-12-29 — SOAP 存檔前列出跟上次一樣的欄位(Claude;Ting「開始做」,凍結例外)
+
+- 新增一診會自動帶入 24 個欄位,其中 20 個看不出是上次的。現在按儲存時會列出還跟上次一樣的項目,按「看過了,儲存」就照存;點一行會跳到那一格。
+- 只提醒,不改病歷內容,不記錄按過;編輯既有的一診、第一診都不提醒。提醒出錯時照常存檔。
+- 重現:`node scripts/test-clinical-safety-summary.js`(35 條)。
+
 ## 2026-12-29 — 911 用字 54 條與針刺三項入庫(Claude;Ting「911 和針刺都核准，寫核准檔並推上 main」)
 
 - **911 用字**:線上 22 張症狀卡、54 條,危急情況原本寫「立即就醫／轉診／送急診」等較弱說法,改成「撥打 911」。10 條是 SOL 逐句定稿(E3、E4),44 條(item_id 帶 `.ext.`)是 Claude 依 SOL 通則延伸,SOL 沒有逐句看過;英文都是 Claude 對譯。

@@ -9299,6 +9299,13 @@ details.case-analysis[open] > summary { margin-bottom: 0.6rem; padding-bottom: 0
 .home-learning span { display: grid; gap: .25rem; }
 .home-learning small { color: var(--muted); }
 .home-learning b { white-space: nowrap; font-size: .9rem; }
+.soap-carry-review { margin: .8rem 1rem; padding: .8rem 1rem; border: 1px solid #d8c48f; border-left: 4px solid #b7791f; background: #fdf6e3; color: #3f3413; line-height: 1.6; }
+.soap-carry-review p { margin: 0 0 .5rem; }
+.soap-carry-review ul { list-style: none; margin: 0 0 .7rem; padding: 0; }
+.soap-carry-review li button { display: flex; flex-wrap: wrap; gap: .1rem .7rem; width: 100%; min-height: 44px; align-items: center; padding: .35rem .2rem; border: 0; border-bottom: 1px solid #eadfbf; border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; box-shadow: none; }
+.soap-carry-review li button strong { flex: 0 0 8.5em; }
+.soap-carry-review li button span { flex: 1 1 14em; overflow-wrap: anywhere; }
+.soap-carry-review li button em { flex: 1 0 100%; font-style: normal; font-size: .85em; color: #7a4b00; }
 .soap-carry-notice { margin: 0; padding: .8rem 1rem; border-left: 3px solid var(--accent); background: var(--surface-2); line-height: 1.6; color: var(--ink); }
 details.soap-previous-visit { display: block; }
 .soap-previous-visit > summary { cursor: pointer; padding: .5rem 0; font-weight: 600; }
