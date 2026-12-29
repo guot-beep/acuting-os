@@ -89,7 +89,7 @@
         {
           "type": "url",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
-          "locator": "SOL S6 標示已核對"
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
         },
         {
           "type": "url",
@@ -186,7 +186,12 @@
         {
           "type": "url",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
-          "locator": "SOL S6 標示已核對"
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html",
+          "locator": "Shoulder Exam — Hawkins"
         },
         {
           "type": "internal",
@@ -253,6 +258,10 @@
             {
               "source": "pm_jobe2023",
               "quote_en": "The Jobe test, either single- or double-arm, had low accuracy and diagnostic value in diagnosing FT SSP tear."
+            },
+            {
+              "source": "pm_jobe2023",
+              "quote_en": "Double-arm testing with pain had the highest accuracy (60%), with the highest positive likelihood ratio (1.5)."
             }
           ],
           "cautions_en": [
@@ -283,7 +292,7 @@
         {
           "type": "url",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
-          "locator": "SOL S6 標示已核對"
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
         },
         {
           "type": "internal",
@@ -350,6 +359,14 @@
           ],
           "cautions_en": [
             {
+              "source": "sp_lachman",
+              "quote_en": "false-positive Lachman tests can be associated with isolated posterior cruciate ligament injury and should be interpreted with caution in patients with suspected posterior cruciate ligament (PCL) injury diagnosed with either a positive posterior drawer sign or positive posterior sag sign."
+            },
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Patients requiring urgent referral generally have severe pain, immediate swelling, and instability or inability to bear weight in association with acute trauma, which suggests fracture, dislocation, or tendon or ligamentous rupture."
+            },
+            {
               "source": "pm_lameire2026",
               "quote_en": "Multiligamentous knee injuries are complex, with highly individualized treatment plans based on patient and injury-specific factors."
             }
@@ -382,6 +399,11 @@
           "type": "url",
           "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries/",
           "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "pubmed",
+          "id": "41834844",
+          "locator": "Multiligamentous knee injuries, stress radiographs (2026) — abstract"
         },
         {
           "type": "internal",
@@ -446,12 +468,20 @@
             {
               "source": "pm_thessaly_us2021",
               "quote_en": "Physiological MME does exist and should not be defaulted to pathologic meniscus as previously described."
+            },
+            {
+              "source": "pm_bmi_knee2021",
+              "quote_en": "The physician should take into consideration the impact of patient BMI on the accuracy of their physical examination of the knee to optimize treatment decision-making."
             }
           ],
           "cautions_en": [
             {
-              "source": "pm_bmi_knee2021",
-              "quote_en": "The physician should take into consideration the impact of patient BMI on the accuracy of their physical examination of the knee to optimize treatment decision-making."
+              "source": "aafp_knee2018",
+              "quote_en": "Thessaly may be difficult to perform in an acute setting because of pain and feeling of instability."
+            },
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Patients requiring urgent referral generally have severe pain, immediate swelling, and instability or inability to bear weight in association with acute trauma, which suggests fracture, dislocation, or tendon or ligamentous rupture."
             }
           ]
         },
@@ -472,6 +502,11 @@
           "type": "url",
           "url": "https://www.aafp.org/afp/2018/1101/p576",
           "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "pubmed",
+          "id": "34993555",
+          "locator": "BMI and accuracy of knee physical examination, 210 arthroscopy patients — abstract"
         },
         {
           "type": "internal",
@@ -537,9 +572,7 @@
             {
               "source": "pm_dabbagh2023",
               "quote_en": "Clinicians should combine provocative maneuvers with sensorimotor tests, hand diagrams, and diagnostic questionnaires to achieve better overall diagnostic accuracy rather than relying on individual clinical tests."
-            }
-          ],
-          "cautions_en": [
+            },
             {
               "source": "pm_dabbagh2023",
               "quote_en": "Evidence of unclear and high ROB do not support the use of any single provocative maneuver for the diagnosis of CTS."
@@ -738,6 +771,10 @@
           ],
           "positive_finding_en": [
             {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Protective sensation is: present at each site if the patient correctly answers on two out of three applications; absent with two out of three incorrect answers."
+            },
+            {
               "source": "pm_monofilament_cal2024",
               "quote_en": "The resulting reduction in protective sensitivity in the plantar region requires early detection to prevent ulceration and ultimately amputation."
             }
@@ -745,10 +782,14 @@
           "limitations_en": [
             {
               "source": "pm_dunker2023",
-              "quote_en": "Global sensitivity was 0.60 (95% CI 0.55, 0.66), specificity 0.82 (95% CI 0.75, 0.87). The SWME was less sensitive in females (0.43), had lower specificity in patients with NP (0.56), and performed worse in patients >=50 years."
+              "quote_en": "Global sensitivity was 0.60 (95% CI 0.55, 0.66), specificity 0.82 (95% CI 0.75, 0.87) ... The SWME was less sensitive in females (0.43), had lower specificity in patients with NP (0.56), and performed worse in patients ≥50 years."
             }
           ],
           "cautions_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Do not apply the filament directly on an ulcer, callus, scar or necrotic tissue."
+            },
             {
               "source": "pm_monofilament_cal2024",
               "quote_en": "However, the lack of calibration in existing devices often introduces decision errors due to unreliable feedback."
@@ -840,11 +881,15 @@
           ],
           "positive_finding_en": [
             {
-              "source": "pm_ttf2024",
-              "quote_en": "Using the VPT findings as a reference, a timed tuning fork cut-off of 4.8 s was 76% sensitive and 77% specific in diagnosing mild neuropathy while absent tuning fork sensation demonstrated 70% sensitivity and 90% specificity in detecting severe neuropathy."
+              "source": "iwgdf_practical2023",
+              "quote_en": "The test is positive if the patient correctly answers at least two out of three applications, and negative if two out of three answers are incorrect."
             }
           ],
           "limitations_en": [
+            {
+              "source": "pm_ttf2024",
+              "quote_en": "Using the VPT findings as a reference, a timed tuning fork cut-off of 4.8 s was 76% sensitive and 77% specific in diagnosing mild neuropathy while absent tuning fork sensation demonstrated 70% sensitivity and 90% specificity in detecting severe neuropathy."
+            },
             {
               "source": "pm_dspn_consensus2026",
               "quote_en": "Assessment should include multiple bedside tests to evaluate small- and large-fiber function and loss of protective sensation."
