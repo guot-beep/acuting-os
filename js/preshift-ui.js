@@ -667,7 +667,7 @@
     if (!print) return;
     // 確認視窗停超過 5 秒,瀏覽器會擋掉接著跳出的列印頁。那時不硬開,請她再按一下。
     if (navigator.userActivation && !navigator.userActivation.isActive) {
-      print.insertAdjacentHTML("beforebegin", `<p class="avs-co-note" role="status" data-ps-print-again>${ui("已定稿並存好。瀏覽器擋住了自動列印,請按「列印 / 存 PDF」。","Finalized and saved. The browser blocked automatic printing. Press 列印 / 存 PDF (Print).")}</p>`);
+      print.insertAdjacentHTML("beforebegin", `<p class="avs-co-note" role="status" data-ps-print-again>${ui("已定稿並存好。瀏覽器擋住了自動列印,請按「列印 / 存 PDF」。","Finalized and saved. The browser blocked automatic printing. Press “Print / save PDF”.")}</p>`);
       print.focus();
       return;
     }

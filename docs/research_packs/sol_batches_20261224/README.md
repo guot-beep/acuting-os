@@ -31,6 +31,10 @@ Ting 12/24 授權 Claude 直接向 ChatGPT SOL 提交 C1–C5,不再人工轉貼
 
 裁定原文存進本資料夾;一般建議不等於入庫授權,仍走 data/ingest/approvals。
 
+## N、E 題已裁定(2026-12-27)
+
+51 題都回來了:[N1–N3](SOL_VERDICT_N1_N3.md)、[N4–N6](SOL_VERDICT_N4_N6.md)、[E1–E2](SOL_VERDICT_E1_E2.md)、[E3–E5](SOL_VERDICT_E3_E5.md)。不要重送。
+
 ## 收到回覆以後
 
 - 題號對應哪些條目，查 [index.json](index.json)。N 題只裁刺向、深度和表裡列的那句警告；同一條的其他警告文字還要另外看。
