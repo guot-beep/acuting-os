@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "created_at": "2026-12-23",
   "cumulative_p21a_progress": {
     "initial_flagged_unverified_conditions": 111,
@@ -423,7 +423,7 @@
       "items": 12
     }
   ],
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "track_a_round10_recovery_20261224": {
     "status": "REVIEW_ONLY_STAGING",
     "production_authorization": "NOT_GRANTED",
@@ -566,9 +566,9 @@
       "rf.fibromyalgia.legacy03 (ACR/AAPT PMID 43088800 + PMID 42940523)"
     ],
     "strengthened_emergency_and_safety_entries": [
-      "rf.whiplash.legacy03 (added CeAD dysphagia/dysphonia/CN IX-XII PMID 36819003 + 39030970 + 41281093)",
+      "rf.whiplash.legacy03 (added CeAD dysphagia/dysphonia/CN IX-XII PMID 36819003 [C2a] + PMID 39030970 [C2b]; PMID 41281093 removed in Round-17 fix)",
       "rf.breech_presentation.legacy04 (added RCOG 20a PMID 28299867 + emergency cesarean PMID 20092630)",
-      "rf.de_quervain.legacy02 (added dQT + Wartenberg SRN compression PMID 36125831 + 39878795)",
+      "rf.de_quervain.legacy02 (added dQT + Wartenberg SRN compression PMID 36125831; PMID 39878795 & 26675521 removed in Round-17 fix)",
       "rf.pmdd.legacy03 & rf.pms.legacy03 (added PMDD suicidality SR PMID 42045645 + impairment meta-analysis PMID 40785087)",
       "rf.acute_lumbar_sprain.legacy03 (added vertebral fracture red-flag SR PMID 30337350 + 18177783)"
     ],
@@ -582,5 +582,14 @@
       "forced_approvals": 0,
       "red_flags_deleted": 0
     }
+  },
+  "round17_quote_returns_repaired_20261229": {
+    "review_ref": "cfc20c8c (Claude Round-17 audit)",
+    "fixes_applied": 3,
+    "details": [
+      "rf.female_infertility.legacy03 C2: restored exact verbatim PMC13155800 / PMID 42110678 sentence preserving \"may be used to guide\" and the explicit limitation clause (\"but clinical decisions should always integrate ovarian reserve markers, reproductive history, and patient preferences\").",
+      "rf.whiplash.legacy03 C2: split concatenated two-paper quote into C2a (PMID 36819003 verbatim) and C2b (PMID 39030970 verbatim with full Collet-Sicard syndrome ending); removed PMID 41281093 from C2 because it does not contain either sentence.",
+      "rf.de_quervain.legacy02 C1: restored full verbatim ending \", 'Wartenberg's syndrome.'\" with explicit \"...\" between non-adjacent sentences from PMID 36125831; removed unsupported PMID 39878795 and PMID 26675521 from C1."
+    ]
   }
 }

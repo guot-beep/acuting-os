@@ -2,8 +2,8 @@
   "artifact_id": "p21_24_rf_clause_split_evidence_matrix_20261228",
   "package_id": "package21_batch2",
   "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
-  "updated_at": "2026-12-28",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "safety_invariants": {
@@ -17,7 +17,7 @@
     "p0_emergency_obstetric_neurovascular_psychiatric": 8,
     "p1_msk_trauma_tumor_infection": 10,
     "p2_reproductive_endocrine_differential": 6,
-    "total_atomic_sub_clauses": 53,
+    "total_atomic_sub_clauses": 54,
     "classification_counts": {
       "Verified": 0,
       "Partially supported": 23,
@@ -306,12 +306,20 @@
           "quote_en": "Headache is the most common inaugural symptom of CeAD, occurring in approximately two-thirds of patients, and may precede focal neurological deficits by hours to days."
         },
         {
-          "clause_id": "C2",
-          "clause_en": "Dysphagia (swallowing difficulty) or dysphonia (voice change) after neck trauma can signal lower cranial nerve (IX-XII) palsy from cervical artery dissection",
-          "clause_zh": "頸部外傷後出現吞嚥困難或聲音改變，可能提示頸動脈剝離壓迫或影響下組腦神經（IX–XII）麻痺",
+          "clause_id": "C2a",
+          "clause_en": "Post-traumatic neck pain with dysphonia and dysphagia is a documented emergency presentation of cervical artery dissection following neck/head trauma",
+          "clause_zh": "頸部外傷後出現頸痛合併聲音改變（發聲困難）與吞嚥困難，屬頸動脈剝離之臨床急診表現（個案報告佐證）",
           "status": "supported_by_non_whitelist_abstract",
-          "source": "PMID 36819003 (https://pubmed.ncbi.nlm.nih.gov/36819003/) & PMID 39030970 (https://pubmed.ncbi.nlm.nih.gov/39030970/) & PMID 41281093",
-          "quote_en": "A 34-year-old female presented to the emergency department with neck pain, dysphonia and dysphagia ten days after a fall from an electric scooter. Cervical artery dissection (CAD) represents a leading cause of unilateral lower cranial nerve IX-XII palsy."
+          "source": "PMID 36819003 (https://pubmed.ncbi.nlm.nih.gov/36819003/)",
+          "quote_en": "A 34-year-old female presented to the emergency department with neck pain, dysphonia and dysphagia ten days after a fall from an electric scooter."
+        },
+        {
+          "clause_id": "C2b",
+          "clause_en": "Cervical artery dissection is a leading cause of unilateral lower cranial nerve IX-XII palsy (Collet-Sicard syndrome), explaining post-traumatic dysphagia and dysphonia",
+          "clause_zh": "頸動脈剝離為單側下組腦神經（IX–XII）麻痺（Collet-Sicard 症候群）之主要原因，可導致吞嚥與發聲異常",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 39030970 (https://pubmed.ncbi.nlm.nih.gov/39030970/)",
+          "quote_en": "Cervical artery dissection (CAD) represents a leading cause of unilateral lower cranial nerve IX-XII palsy, known as Collet-Sicard syndrome (CSS)."
         },
         {
           "clause_id": "C3",
@@ -705,8 +713,8 @@
           "clause_en": "de Quervain tenosynovitis can coexist with or mimic superficial radial nerve compression (Wartenberg syndrome), causing tingling, numbness, and dysesthesia over the dorsoradial hand",
           "clause_zh": "狄奎凡氏症可與表淺橈神經壓迫（Wartenberg 症候群）並存或混淆，導致腕橈背側麻木與異常感覺",
           "status": "supported_by_non_whitelist_abstract",
-          "source": "PMID 36125831 (https://pubmed.ncbi.nlm.nih.gov/36125831/) & PMID 39878795 & PMID 26675521",
-          "quote_en": "Sometimes, dQT may coexist with superficial radial nerve (SRN) compression, widely known as 'Wartenberg's syndrome'. Swollen first extensor wrist compartment compressing the SRN led to tingling and dysesthesia."
+          "source": "PMID 36125831 (https://pubmed.ncbi.nlm.nih.gov/36125831/)",
+          "quote_en": "Sometimes, dQT may coexist with superficial radial nerve (SRN) compression, widely known as 'Wartenberg's syndrome'. ... Swollen first extensor wrist compartment compressing the SRN led to tingling and dysesthesia, 'Wartenberg's syndrome.'"
         },
         {
           "clause_id": "C2",
@@ -721,7 +729,7 @@
         "candidate_en": "Numbness, tingling, or dysesthesia over the dorsoradial wrist/thumb is atypical for isolated de Quervain tenosynovitis and warrants medical/neurologic evaluation for superficial radial nerve entrapment (Wartenberg syndrome) or cervical radiculopathy.",
         "candidate_zh": "腕橈背側或拇指背側出現麻木或異常感覺非單純狄奎凡氏症典型表現，應評估是否合併表淺橈神經壓迫（Wartenberg 症候群）或頸神經根病變。",
         "urgency_preserved": true,
-        "sol_decision_needed": "Confirm whether PMID 36125831 + 39878795 suffice as non-whitelist clinical evidence while retaining provenance_status='not_found'."
+        "sol_decision_needed": "Confirm whether PMID 36125831 suffices as non-whitelist clinical evidence (PMID 39878795 and PMID 26675521 removed from C1 in Round-17 fix) while retaining provenance_status='not_found'."
       },
       "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
     },
@@ -822,11 +830,11 @@
         },
         {
           "clause_id": "C2",
-          "clause_en": "Severe endometriosis associated with infertility warrants structured specialist reproductive-medicine / ART referral timing (e.g., Endometriosis Fertility Index)",
-          "clause_zh": "重度子宮內膜異位症合併不孕須由生殖醫學專科評估輔助生殖（ART）轉介時機",
+          "clause_en": "Severe endometriosis associated with infertility may use the Endometriosis Fertility Index to guide postoperative counseling and ART referral timing, with the explicit clinical caveat that decisions must always integrate ovarian reserve markers, reproductive history, and patient preferences",
+          "clause_zh": "子宮內膜異位症相關不孕可以 Endometriosis Fertility Index 作為術後衛教與輔助生殖（ART）轉介時機之參考工具，但原文明確限定臨床決策仍須整合卵巢儲備指標、生殖史與病人意願",
           "status": "supported_by_non_whitelist_fulltext",
-          "source": "PMC13155800 (RBGO 2026)",
-          "quote_en": "Endometriosis Fertility Index guides ART referral timing in endometriosis-associated infertility."
+          "source": "PMC13155800 / PMID 42110678 (RBGO 2026)",
+          "quote_en": "The Endometriosis Fertility Index may be used to guide postoperative counseling and timing of referral to assisted reproductive technologies, but clinical decisions should always integrate ovarian reserve markers, reproductive history, and patient preferences."
         },
         {
           "clause_id": "C3",
@@ -917,5 +925,14 @@
       },
       "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
     }
-  ]
+  ],
+  "round17_quote_returns_repaired_20261229": {
+    "review_ref": "cfc20c8c (Claude Round-17 audit)",
+    "fixes_applied": 3,
+    "details": [
+      "rf.female_infertility.legacy03 C2: restored exact verbatim PMC13155800 / PMID 42110678 sentence preserving \"may be used to guide\" and the explicit limitation clause (\"but clinical decisions should always integrate ovarian reserve markers, reproductive history, and patient preferences\").",
+      "rf.whiplash.legacy03 C2: split concatenated two-paper quote into C2a (PMID 36819003 verbatim) and C2b (PMID 39030970 verbatim with full Collet-Sicard syndrome ending); removed PMID 41281093 from C2 because it does not contain either sentence.",
+      "rf.de_quervain.legacy02 C1: restored full verbatim ending \", 'Wartenberg's syndrome.'\" with explicit \"...\" between non-adjacent sentences from PMID 36125831; removed unsupported PMID 39878795 and PMID 26675521 from C1."
+    ]
+  }
 }
