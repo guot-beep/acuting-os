@@ -31,3 +31,18 @@ Production Authorization = NOT_GRANTED。這裡只改待審稿,正式資料 0 �
 - 有 8 條改字後不再含關鍵字,閘門自動把 SOL/臨床安全的要求拿掉(眩暈背景、中風病因、HPA 摘要、多夢問診,各中英)。內容仍是醫學內容,核准時照四道登記。
 - HOLD:何首烏孕哺禁忌、柴胡減量、方劑加減規則、褪黑激素過量致惡夢,原主張都已從稿子拿掉。
 - 已核對來源:RCW 18.06.140、PMID 15238367、PMID 31455262。其他指引由 SOL 自列,沒有逐一打開。
+
+## 急迫分級用詞對照(E1–E2 實際用字,E3–E5 可照用)
+
+| SOL 代號 | 中文 | 英文 |
+|---|---|---|
+| EMS_911 | 立即撥打 911 | call 911 immediately |
+| ED_IMMEDIATE | 須立即急診(評估) | needs immediate emergency department evaluation / care |
+| URGENT_SAME_DAY | 須當日接受醫療評估 | needs same-day medical evaluation |
+| (儘速,SOL 沒給代號) | 須儘速接受醫療評估 | needs prompt medical evaluation |
+| CRISIS_988 | 可撥打 988 尋求危機支援(無立即人身危險時) | call 988 for crisis support |
+| PRESCRIBER_REVIEW | 由開藥醫師評估 | the prescriber evaluates |
+
+中文照 SOL 定稿逐字,不為了統一而改;這張表是給新寫的句子和英文對譯用的。
+
+HOLD 五句(E1-Q2-2、Q3-1、Q3-2、Q3-3、Q4-2):稿子放的是 SOL 給的保守替代文案,不是 HOLD 的原主張;不可標成已核實,核准時要單獨看。
