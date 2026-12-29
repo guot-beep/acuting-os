@@ -1,0 +1,921 @@
+{
+  "artifact_id": "p21_24_rf_clause_split_evidence_matrix_20261228",
+  "package_id": "package21_batch2",
+  "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "updated_at": "2026-12-28",
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "safety_invariants": {
+    "urgency_downgrades": 0,
+    "provenance_status_changes": 0,
+    "forced_approvals": 0,
+    "red_flags_deleted": 0
+  },
+  "totals": {
+    "total_entries": 24,
+    "p0_emergency_obstetric_neurovascular_psychiatric": 8,
+    "p1_msk_trauma_tumor_infection": 10,
+    "p2_reproductive_endocrine_differential": 6,
+    "total_atomic_sub_clauses": 53,
+    "classification_counts": {
+      "Verified": 0,
+      "Partially supported": 23,
+      "Sources disagree": 0,
+      "Unverified": 1
+    },
+    "already_sourced_online_excluded": 3
+  },
+  "entries": [
+    {
+      "record_id": "rf.breech_presentation.legacy04",
+      "entity_id": "cond.breech_presentation",
+      "priority": "P0_OBSTETRIC_SAFETY",
+      "clinical_domain": "obstetric_procedure_safety",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Any external cephalic version must be performed by an obstetrician under monitoring",
+      "original_trigger_zh": "任何外轉術均應由產科醫師於監測下執行",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "ACOG recommends offering external cephalic version (ECV) near term for breech presentation (reaffirmed 2026) and RCOG Green-top Guideline No. 20a governs obstetric ECV practice",
+          "clause_zh": "ACOG（2026 年重申）與 RCOG 20a 指引建議足月前臀位無禁忌者可由產科評估執行外轉術（ECV）",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 29494082 (StatPearls ECV), PMID 32332409 (ACOG PB 221 Summary), PMID 28299867 (RCOG Green-top 20a), PMID 40114619",
+          "quote_en": "The American College of Obstetricians and Gynecologists (ACOG) recommends offering an ECV attempt to all patients near term with a breech presentation when no contraindications exist. ACOG reaffirmed this guidance in 2026."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "ECV carries a risk of unanticipated emergency cesarean delivery and is performed by obstetricians in hospital labor-ward settings",
+          "clause_zh": "外轉術具突發緊急剖腹產風險，應由產科醫師於具備產房與剖腹產條件之醫療機構執行",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 20092630 (https://pubmed.ncbi.nlm.nih.gov/20092630/) & PMID 33147532",
+          "quote_en": "probabilities based on analysis of published literature of successful ECV trial, spontaneous reversion, mode of delivery, and need for unanticipated emergency cesarean delivery."
+        },
+        {
+          "clause_id": "C3",
+          "clause_en": "Verbatim ACOG Practice Bulletin 221 / RCOG 20a full-text mandate on continuous fetal heart rate monitoring",
+          "clause_zh": "ACOG PB 221 / RCOG 20a 付費全文中關於胎心監測之原文逐字條文",
+          "status": "hold_awaiting_paywalled_cpg_fulltext",
+          "source": "HOLD — paywalled ACOG PB 221 / RCOG 20a full text required before changing provenance_status."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_OBSTETRIC_SAFETY_RULE_UNCHANGED",
+        "candidate_en": "External cephalic version (ECV) is an obstetric procedure that must only be performed by an obstetrician in a facility equipped for fetal monitoring and emergency cesarean delivery; acupuncture/moxibustion clinicians must never attempt manual fetal turning.",
+        "candidate_zh": "胎兒外轉術（ECV）屬產科醫療處置，僅可由產科醫師於具備胎心監測與緊急剖腹產條件之醫療機構執行；針灸師絕不可自行嘗試徒手轉胎。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm obstetric safety wording and whether SOL can supply ACOG PB 221 / RCOG 20a full-text quote to resolve provenance_status='not_found'."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.migraine.legacy04",
+      "entity_id": "cond.migraine",
+      "priority": "P0_NEUROVASCULAR_EMERGENCY",
+      "clinical_domain": "neurovascular_stroke_mimic",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Aura lasting over an hour or always the same side → needs further assessment",
+      "original_trigger_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Aura lasting >60 minutes may indicate migrainous infarction or mimic cerebral ischemia and warrants neuroimaging (MRI) evaluation",
+          "clause_zh": "預兆持續超過 60 分鐘可能類似腦缺血或為偏頭痛性腦梗塞，須接受神經影像（MRI）評估",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 37368851 (https://pubmed.ncbi.nlm.nih.gov/37368851/) & PMID 42931151 (https://pubmed.ncbi.nlm.nih.gov/42931151/) & PMID 30587518 (SNNOOP10)",
+          "quote_en": "An aura that is similar to previous auras but lasts longer than 60 minutes, along with evidence of acute ischemia on MRI, are diagnostic of migrainous infarction."
+        },
+        {
+          "clause_en": "Aura always occurring on the same side (side-locked aura) as an independent trigger for neuroimaging",
+          "clause_zh": "預兆始終固定發生於同側作為獨立影像評估觸發條件",
+          "status": "unverified_gap",
+          "evidence": "Verified PubMed abstracts cover prolonged aura >60 min and SNNOOP10 neurologic deficit / atypical presentation (#3, #10), but do not contain a verbatim rule specifically naming side-locked aura."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_PROLONGED_AURA_GT60M_FROM_SIDELOCKED_AURA",
+        "candidate_en": "[Split A — Supported] Migraine aura lasting >60 minutes (prolonged aura): urgent medical/neurologic evaluation and neuroimaging (MRI) to exclude cerebral ischemia or migrainous infarction (PMID 37368851, PMID 42931151, SNNOOP10 PMID 30587518). [Split B — HOLD] Aura always occurring on the same side (side-locked): retain clinical evaluation prompt pending primary guideline citation.",
+        "candidate_zh": "【拆條 A — 有文獻佐證】偏頭痛預兆持續超過 60 分鐘：須緊急神經科／西醫評估與腦部影像（MRI）以排除腦缺血或偏頭痛性腦梗塞（PMID 37368851、42931151、SNNOOP10）。【拆條 B — HOLD】預兆始終固定於同側：保留進一步評估提醒，待官方指引全文佐證。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve 2-clause split separating prolonged aura (>60 min, directly supported) from side-locked aura (HOLD)."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.myofascial_pain.legacy03",
+      "entity_id": "cond.myofascial_pain",
+      "priority": "P0_NEUROLOGICAL_EMERGENCY",
+      "clinical_domain": "neurologic_myelopathy",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
+      "original_trigger_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Progressive neurological symptoms warranting urgent/emergency referral & MRI to exclude myelopathy/radiculopathy",
+          "clause_zh": "進行性神經症狀須緊急／當日轉介與 MRI 排除脊髓或神經根病變",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 cites Canadian guideline MRI indication for \"major or progressive neurologic deficit\"; PMC11618059 / PMID 39639931 specifies urgent referral for suspected myelopathy with long-lasting symptoms and emergency referral for new-onset neurological signs/symptoms."
+        },
+        {
+          "clause_en": "Dedicated myofascial-pain-specific guideline explicitly pairing radiculopathy + myelopathy",
+          "clause_zh": "肌筋膜痛專屬指引同時涵蓋神經根與脊髓病變",
+          "status": "unverified_gap",
+          "evidence": "Derived from spine/neck CPG reviews rather than a myofascial-pain-specific guideline."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_PROGRESSIVE_NEURO_URGENT_ED",
+        "candidate_en": "Progressive limb weakness, dermatomal sensory loss, hyperreflexia, gait instability, or bowel/bladder changes: immediate emergency or urgent specialist evaluation and MRI to exclude radiculopathy or myelopathy.",
+        "candidate_zh": "出現進行性肢體無力、皮節感覺喪失、反射亢進、步態不穩或大小便異常：須立即急診或緊急專科評估並安排 MRI，以排除神經根壓迫或脊髓病變。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm applying general spinal-myelopathy CPG provenance to myofascial-pain differential red flag."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.pmdd.legacy03",
+      "entity_id": "cond.pmdd",
+      "priority": "P0_PSYCHIATRIC_SAFETY",
+      "clinical_domain": "psychiatric_suicidality",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Rapid worsening affecting safety",
+      "original_trigger_zh": "症狀急遽惡化影響安全",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "PMDD is associated with elevated risk of suicidal ideation and suicidality requiring immediate safety crisis escalation (911/988)",
+          "clause_zh": "經前不悅症（PMDD）與自殺意念及自殺風險上升相關，出現安全風險須立即啟動危機處置（911／988）",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 42045645 (https://pubmed.ncbi.nlm.nih.gov/42045645/)",
+          "quote_en": "Previous evidence has suggested an association between PMDD and suicidality. We set out to systematically review the most up-to-date evidence on prevalence, risk factors, and treatments for suicidality in people living with PMDD."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Core premenstrual disorders (PMS/PMDD) cause significant functional impairment requiring timely psychiatric/medical care when rapidly worsening",
+          "clause_zh": "核心經前障礙（PMS／PMDD）可造成顯著功能受損，急速惡化時須儘速轉介精神科／西醫評估",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 40785087 (https://pubmed.ncbi.nlm.nih.gov/40785087/)",
+          "quote_en": "Core premenstrual disorders (PMDs), including premenstrual syndrome (PMS) and premenstrual dysphoric disorder, can cause significant impairment."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_SUICIDALITY_911_988_FROM_FUNCTIONAL_WORSENING",
+        "candidate_en": "[Split A — Crisis] Suicidal ideation, self-harm intent, or immediate safety risk: call 911 immediately (or 988 Suicide & Crisis Lifeline if no immediate physical danger). [Split B — Urgent medical/psychiatric] Rapid worsening of mood symptoms causing severe functional impairment: prompt psychiatric/medical evaluation.",
+        "candidate_zh": "【拆條 A — 危機】出現自殺意念、自傷意圖或立即人身安全風險：立即撥打 911（無立即人身危險時撥打 988 危機專線）。【拆條 B — 儘速醫療】情緒症狀急速惡化並嚴重影響日常功能：須儘速接受精神科／西醫評估。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve splitting immediate suicide crisis (911/988) from functional worsening (prompt psychiatric evaluation) consistent with E1-E2 urgency wording."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.pms.legacy03",
+      "entity_id": "cond.pms",
+      "priority": "P0_PSYCHIATRIC_SAFETY",
+      "clinical_domain": "psychiatric_suicidality",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Rapid worsening affecting safety or function",
+      "original_trigger_zh": "症狀急遽惡化影響安全或工作能力",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Severe premenstrual mood symptoms with suicidal ideation or self-harm risk require immediate crisis escalation (911/988)",
+          "clause_zh": "嚴重經前情緒症狀合併自殺意念或自傷風險，須立即啟動危機處置（911／988）",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 42045645 (PMDD suicidality systematic review)",
+          "quote_en": "Previous evidence has suggested an association between PMDD and suicidality."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Core premenstrual disorders (PMS/PMDD) can cause significant functional/occupational impairment warranting medical evaluation to screen for PMDD or primary mood disorder",
+          "clause_zh": "經前症候群若急速惡化並明顯影響工作或生活功能，應接受西醫／精神科評估以鑑別 PMDD 或原發情緒障礙",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 40785087 (https://pubmed.ncbi.nlm.nih.gov/40785087/)",
+          "quote_en": "Core premenstrual disorders (PMDs), including premenstrual syndrome (PMS) and premenstrual dysphoric disorder, can cause significant impairment."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_SUICIDALITY_911_988_FROM_FUNCTIONAL_WORSENING",
+        "candidate_en": "[Split A — Crisis] Suicidal thoughts, self-harm risk, or acute safety concern: call 911 immediately (or 988 if no immediate physical danger). [Split B — Medical evaluation] Rapidly worsening premenstrual mood symptoms impairing work or daily functioning: refer for medical/psychiatric evaluation (rule out PMDD or depressive disorder).",
+        "candidate_zh": "【拆條 A — 危機】出現自殺念頭、自傷風險或急性安全疑慮：立即撥打 911（無立即危險時撥打 988）。【拆條 B — 西醫評估】經前情緒症狀急速惡化且影響工作或生活功能：轉介西醫／精神科評估（排除 PMDD 或憂鬱症）。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve two-clause split aligning PMS with PMDD and E1-E2 crisis wording."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.tmd.legacy03",
+      "entity_id": "cond.tmd",
+      "priority": "P0_NEUROLOGICAL_MALIGNANCY",
+      "clinical_domain": "cranial_nerve_malignancy",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
+      "original_trigger_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Progressive facial numbness / cranial nerve dysfunction warrants urgent neurological assessment and neuroimaging",
+          "clause_zh": "進行性面部麻木／顱神經功能異常須緊急神經學評估與影像檢查",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC13719273 / PMID 42758912 (Rambam Maimonides Med J 2026) verbatim: \"Urgent neurological assessment and neuroimaging are required when facial pain is accompanied by acute focal neurological deficits... progressive cranial nerve dysfunction\"; PMC13706627 / PMID 42930803 (J Pers Med 2026 TMD Clinical Framework): \"paresthesia, sensory loss... cranial nerve signs... should prompt diagnostic caution and referral or co-management.\""
+        },
+        {
+          "clause_en": "Unilateral facial pain + facial numbness / cranial nerve deficits pointing to underlying head-and-neck malignancy",
+          "clause_zh": "單側臉痛合併面部麻木與顱神經缺損提示頭頸部腫瘤",
+          "status": "supported_by_case_report_only",
+          "evidence": "PMC13220590 / PMID 41998601 (BMC Oral Health 2026, case report): refractory unilateral facial pain + facial numbness + late-onset cranial nerve deficits pointed to nasopharyngeal carcinoma. Whitelist society guideline (e.g., AAOP/NICE) not yet open-access verified."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_CN_DEFICIT_URGENT_FROM_MALIGNANCY_CASE_REPORT",
+        "candidate_en": "Unilateral facial pain accompanied by progressive facial numbness, cranial nerve deficits, or unexplained trismus/mass: urgent medical/neurologic evaluation and neuroimaging to rule out cranial neuropathy or head-and-neck neoplasm.",
+        "candidate_zh": "單側面部疼痛合併進行性面部麻木、腦神經缺損或不明原因張口困難／腫塊：須緊急西醫／神經科評估與影像檢查，以排除腦神經病變或頭頸部腫瘤。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm cranial-nerve numbness urgent referral clause vs malignancy case-report caveat."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.whiplash.legacy02",
+      "entity_id": "cond.whiplash",
+      "priority": "P0_NEUROLOGICAL_EMERGENCY",
+      "clinical_domain": "neurologic_myelopathy",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
+      "original_trigger_zh": "進行性神經症狀 → 神經外科評估",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Progressive neurological symptoms / suspected myelopathy -> urgent or emergency specialist referral & MRI",
+          "clause_zh": "進行性神經症狀／疑似脊髓病變 → 緊急或當日專科轉介與 MRI",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC11618059 / PMID 39639931 (Arch Physiother 2024 Neck Pain CPG Systematic Review) verbatim: \"urgent referral in patients with some concerning features – such as suspected myelopathy with long-lasting symptoms; or emergency referral... such as suspected myelopathy with new-onset neurological signs or symptoms\"; PMC12195327 / PMID 40572690 cites Canadian guideline MRI indication for \"major or progressive neurologic deficit\"."
+        },
+        {
+          "clause_en": "Specifically requiring \"neurosurgical assessment\" in all progressive whiplash neurological cases",
+          "clause_zh": "特定指明「神經外科評估」",
+          "status": "unverified_gap",
+          "evidence": "Neck pain CPGs specify urgent/emergency specialist evaluation and MRI rather than exclusively neurosurgical referral in every presentation."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "BROADEN_NEUROSURGICAL_TO_SPECIALIST_ED_AND_MRI",
+        "candidate_en": "Progressive limb weakness, numbness, gait instability, or bowel/bladder dysfunction after whiplash trauma: immediate emergency department evaluation and urgent MRI/spine specialist assessment to rule out cervical myelopathy or spinal cord injury.",
+        "candidate_zh": "揮鞭傷後出現進行性肢體無力、麻木、步態不穩或大小便異常：須立即急診評估並安排緊急 MRI／脊椎專科評估，以排除頸脊髓病變或脊髓損傷。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm replacing 'neurosurgical assessment' with 'emergency/spine specialist assessment + urgent MRI' (matches cervical myelopathy CPGs)."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.whiplash.legacy03",
+      "entity_id": "cond.whiplash",
+      "priority": "P0_NEUROVASCULAR_EMERGENCY",
+      "clinical_domain": "neurovascular_emergency",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
+      "original_trigger_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "New or unusual severe headache or neck pain after neck trauma raises suspicion for cervical artery dissection (CeAD)",
+          "clause_zh": "頸部外傷後出現新發或異常劇烈頭痛或頸痛，須高度警惕頸動脈或椎動脈剝離（CeAD）",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 43178884 (https://pubmed.ncbi.nlm.nih.gov/43178884/)",
+          "quote_en": "Headache is the most common inaugural symptom of CeAD, occurring in approximately two-thirds of patients, and may precede focal neurological deficits by hours to days."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Dysphagia (swallowing difficulty) or dysphonia (voice change) after neck trauma can signal lower cranial nerve (IX-XII) palsy from cervical artery dissection",
+          "clause_zh": "頸部外傷後出現吞嚥困難或聲音改變，可能提示頸動脈剝離壓迫或影響下組腦神經（IX–XII）麻痺",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 36819003 (https://pubmed.ncbi.nlm.nih.gov/36819003/) & PMID 39030970 (https://pubmed.ncbi.nlm.nih.gov/39030970/) & PMID 41281093",
+          "quote_en": "A 34-year-old female presented to the emergency department with neck pain, dysphonia and dysphagia ten days after a fall from an electric scooter. Cervical artery dissection (CAD) represents a leading cause of unilateral lower cranial nerve IX-XII palsy."
+        },
+        {
+          "clause_id": "C3",
+          "clause_en": "Official whitelisted CPG verbatim quote (e.g., IFOMPT Cervical Vascular Framework primary table) specifying unified urgency tier",
+          "clause_zh": "尚缺白名單官方臨床指引（如 IFOMPT 原始框架全文表）對急迫分級之逐字規範",
+          "status": "hold_awaiting_whitelist_cpg",
+          "source": "HOLD — non-whitelist case reports & review verify both symptom clusters; primary IFOMPT full text still needed for official whitelist provenance."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_URGENCY_AND_SPLIT_OR_KEEP_COMBINED",
+        "candidate_en": "New severe/unusual headache or neck pain, dysphagia (difficulty swallowing), or dysphonia (voice change) after neck trauma: suspect cervical artery dissection and initiate immediate emergency department evaluation (call 911 if acute neurologic deficits).",
+        "candidate_zh": "頸部外傷後出現新發劇烈或異常頭痛／頸痛、吞嚥困難或聲音改變：須高度警惕頸動脈／椎動脈剝離，立即啟動急診評估（合併急性神經缺損立即撥打 911）。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve retaining combined neurovascular emergency red flag backed by PMID 43178884 + 36819003 + 39030970, or supply IFOMPT primary full-text quote to upgrade provenance_status."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.acute_lumbar_sprain.legacy03",
+      "entity_id": "cond.acute_lumbar_sprain",
+      "priority": "P1_MSK_TRAUMA_FRACTURE",
+      "clinical_domain": "spinal_trauma",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Severe pain unable to bear weight after trauma → rule out fracture",
+      "original_trigger_zh": "外傷後劇痛無法負重 → 排除骨折",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Significant trauma in low back pain is a guideline-endorsed red flag to screen for vertebral fracture",
+          "clause_zh": "下背痛伴顯著外傷為各國臨床指引公認篩檢脊椎骨折之紅旗",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 30337350 (https://pubmed.ncbi.nlm.nih.gov/30337350/) & PMID 18177783",
+          "quote_en": "Evaluate agreement between guidelines... the precise wording of endorsed red flag for vertebral fracture, recommendations for diagnostic workup."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Inability to bear weight specifically after acute lumbar trauma as a combined fracture/emergency trigger",
+          "clause_zh": "外傷後無法負重合併劇痛作為急診排除脊椎骨折之複合觸發條文",
+          "status": "hold_awaiting_whitelist_cpg",
+          "source": "HOLD — trauma red flag verified in LBP guidelines (PMID 30337350, 18177783); 'inability to bear weight' phrase lacks verbatim LBP-guideline citation."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_TRAUMA_FRACTURE_FROM_WEIGHT_BEARING",
+        "candidate_en": "Severe low back pain following significant trauma (or minor trauma in older adults / osteoporosis) — especially with inability to bear weight or stand — requires urgent/emergency medical evaluation and spinal imaging to rule out vertebral fracture.",
+        "candidate_zh": "顯著外傷後（或高齡／骨質疏鬆者輕微外傷後）出現劇烈下背痛，尤其伴無法負重或站立時，須緊急醫療評估與脊椎影像檢查以排除脊椎骨折。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm whether to split trauma-fracture screening (supported) from inability-to-bear-weight phrase, keeping urgent/ED escalation intact."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.de_quervain.legacy03",
+      "entity_id": "cond.de_quervain",
+      "priority": "P1_MSK_TRAUMA_FRACTURE",
+      "clinical_domain": "wrist_trauma",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Severe pain after trauma → rule out radial styloid fracture",
+      "original_trigger_zh": "外傷後劇痛 → 排除橈骨莖突骨折",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Radial styloid fracture is a key differential diagnosis of radial-sided wrist pain",
+          "clause_zh": "橈骨莖突骨折為橈側腕痛之重要鑑別診斷",
+          "status": "supported_by_prior_differential",
+          "evidence": "Prior returned source listed radial styloid fracture as a differential diagnosis of de Quervain tenosynovitis."
+        },
+        {
+          "clause_en": "Severe pain specifically after acute trauma triggering fracture exclusion",
+          "clause_zh": "外傷後劇痛觸發排除橈骨莖突骨折",
+          "status": "unverified_gap",
+          "evidence": "Prior source did not specify severe post-traumatic pain as the trigger; requires acute wrist trauma / ACR appropriateness or orthopedic guideline."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_POST_TRAUMA_RADIAL_WRIST_FRACTURE_FLAG",
+        "candidate_en": "Severe radial-sided wrist pain, swelling, or anatomic snuffbox tenderness following acute trauma: urgent medical evaluation and radiographs to rule out radial styloid or scaphoid fracture.",
+        "candidate_zh": "急性外傷後出現腕橈側劇痛、腫脹或解剖鼻煙盒壓痛：須緊急西醫評估並安排 X 光以排除橈骨莖突或舟狀骨骨折。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm broadening trauma fracture exclusion to radial styloid / scaphoid fracture."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.frozen_shoulder.legacy02",
+      "entity_id": "cond.frozen_shoulder",
+      "priority": "P1_MSK_TUMOR_INFECTION",
+      "clinical_domain": "malignancy_infection",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Night pain with weight loss or fever → rule out infection or tumour",
+      "original_trigger_zh": "夜間痛合併體重減輕或發燒 → 排除感染或腫瘤",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Weight loss -> rule out primary or metastatic bone tumour",
+          "clause_zh": "體重減輕 → 排除原發或轉移性骨腫瘤",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC9730981 / PMID 36505665 (J Family Med Prim Care 2022) verbatim: \"If the patient has lost significant weight and looks like he is suffering, we must exclude the possibility of a primary or a metastatic bone tumor.\""
+        },
+        {
+          "clause_en": "Fever (with local inflammatory signs) -> rule out infection",
+          "clause_zh": "發燒（合併局部紅腫熱痛）→ 排除感染",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC9730981 / PMID 36505665 verbatim: \"Pain and loss of range of movement that is accompanied by local signs of infection such as redness, heat, and swelling together with fever may indicate the presence of an infection.\""
+        },
+        {
+          "clause_en": "Night pain combined with weight loss or fever specifically tied to tumour/infection",
+          "clause_zh": "夜間痛合併體重減輕或發燒專指感染或腫瘤",
+          "status": "unverified_gap",
+          "evidence": "PMC9730981 associates acute night pain with calcifying tendinitis rather than linking night pain directly to tumour/infection; requires dedicated shoulder red-flag guideline."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_TUMOR_WEIGHT_LOSS_FEVER_INFECTION_AND_NIGHT_PAIN",
+        "candidate_en": "[Split A — Weight loss / cancer history] Shoulder pain with unexplained weight loss or history of malignancy -> prompt medical evaluation/imaging to exclude bone or metastatic tumor. [Split B — Fever / local erythema] Shoulder pain with fever or warm erythematous joint -> same-day/ED evaluation to exclude septic arthritis/infection. [Split C — HOLD] Isolated night pain is common in frozen shoulder itself and only raises tumor suspicion when combined with systemic red flags.",
+        "candidate_zh": "【拆條 A — 體重減輕／癌症史】肩痛合併不明原因體重減輕或癌症病史 → 儘速西醫影像評估排除骨腫瘤或轉移。【拆條 B — 發燒／局部紅熱】肩痛合併發燒或關節紅腫熱痛 → 當日／急診評估排除化膿性關節炎或感染。【拆條 C — HOLD】單純夜間痛在五十肩本身極常見，僅合併全身警訊時提升腫瘤懷疑。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve splitting tumor (weight loss) vs infection (fever) and clarifying that isolated night pain is common in frozen shoulder."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.hip_osteoarthritis.legacy01",
+      "entity_id": "cond.hip_osteoarthritis",
+      "priority": "P1_MSK_TUMOR_INFECTION",
+      "clinical_domain": "malignancy_infection",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
+      "original_trigger_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Rest pain, night pain, and unexplained weight loss as MSK CPG red flags for malignancy or infection",
+          "clause_zh": "休息痛、夜間痛與體重減輕為骨骼肌肉指引之腫瘤或感染紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional Weight loss, Increasing Pain at night, Continuous Pain at rest; Infection = Intense night pain and rest pain. PMC12565147 / PMID 41156041 (2025): clustering red flags such as cancer history + unexplained weight loss substantially raises diagnostic accuracy (LR+ = 10.25)."
+        },
+        {
+          "clause_en": "Hip-OA-specific guideline (e.g., NICE NG226 / AAOS Hip OA) specifying urgency tier and referral pathway",
+          "clause_zh": "髖關節退化專屬指引與轉介急迫分級",
+          "status": "unverified_gap",
+          "evidence": "Current verified full texts are general MSK/spinal CPG reviews rather than hip-OA-specific CPGs."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "APPLY_MSK_CPG_REST_NIGHT_WEIGHT_LOSS_RED_FLAG",
+        "candidate_en": "Unrelenting rest pain or night pain accompanied by unexplained weight loss, fever, or history of malignancy: prompt medical evaluation and imaging to exclude occult tumor, fracture, or joint infection.",
+        "candidate_zh": "持續休息痛或夜間痛合併不明原因體重減輕、發燒或惡性腫瘤病史：須儘速接受西醫與影像評估以排除腫瘤、骨折或關節感染。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm whether general MSK CPG malignancy/infection provenance satisfies hip OA red flag pending NICE NG226 full-text check."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.lateral_epicondylitis.legacy03",
+      "entity_id": "cond.lateral_epicondylitis",
+      "priority": "P1_MSK_TRAUMA_FRACTURE",
+      "clinical_domain": "elbow_trauma",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Unverified",
+      "original_trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "original_trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Severe acute elbow pain after trauma requires radiograph/medical evaluation to exclude elbow fracture or avulsion injury",
+          "clause_zh": "肘部外傷後出現劇痛須西醫評估與 X 光檢查以排除骨折或撕脫性骨折",
+          "status": "unverified_gap",
+          "source": "HOLD — no direct open-access adult lateral-epicondylitis CPG found explicitly stating 'severe pain after trauma -> rule out avulsion fracture' (lateral epicondyle avulsion mainly reported in pediatric elbow trauma, PMID 27012086)."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "HOLD_PROVENANCE_RETAIN_TRAUMA_SAFETY_FLAG",
+        "candidate_en": "Severe acute lateral elbow pain, deformity, or inability to move the elbow following trauma: refer for urgent medical evaluation and radiographs to exclude elbow fracture (including radial head or epicondylar avulsion fracture).",
+        "candidate_zh": "外傷後出現肘外側劇痛、變形或無法活動肘關節：須緊急西醫評估並安排 X 光以排除肘部骨折（含橈骨頭或上髁撕脫骨折）。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "HONEST HOLD: adult lateral epicondylitis CPG does not specifically cite avulsion fracture; ask SOL whether to broaden wording to 'elbow fracture (including radial head/epicondylar fracture)' or retain provenance_status='not_found'."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.medial_epicondylitis.legacy03",
+      "entity_id": "cond.medial_epicondylitis",
+      "priority": "P1_MSK_TRAUMA_FRACTURE",
+      "clinical_domain": "elbow_trauma",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "original_trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Medial epicondyle avulsion fracture is a differential diagnosis of medial elbow pain",
+          "clause_zh": "內上髁撕脫性骨折為內側肘痛之鑑別診斷",
+          "status": "supported_by_prior_differential",
+          "evidence": "Prior returned source listed avulsion fracture in the differential."
+        },
+        {
+          "clause_en": "Severe pain immediately after trauma triggering fracture exclusion",
+          "clause_zh": "外傷後劇痛觸發排除撕脫性骨折",
+          "status": "unverified_gap",
+          "evidence": "Prior source did not verify acute post-traumatic severe pain as the specific trigger (note medial epicondyle avulsion occurs predominantly in skeletally immature adolescents/throwing athletes)."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_POST_TRAUMA_MEDIAL_ELBOW_FRACTURE_FLAG",
+        "candidate_en": "Severe acute medial elbow pain, swelling, instability, or popping sensation immediately after trauma or throwing injury: urgent medical evaluation and radiographs to exclude medial epicondyle avulsion fracture or UCL tear.",
+        "candidate_zh": "外傷或投擲傷害後立即出現肘內側劇痛、腫脹、不穩定或彈響感：須緊急西醫評估與 X 光檢查，以排除內上髁撕脫骨折或尺側副韌帶撕裂。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm acute post-trauma medial elbow fracture/avulsion wording and provenance status."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.myofascial_pain.legacy02",
+      "entity_id": "cond.myofascial_pain",
+      "priority": "P1_MSK_TUMOR_INFECTION",
+      "clinical_domain": "infection_malignancy",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Fever, weight loss → rule out infection or tumour",
+      "original_trigger_zh": "發燒、體重減輕 → 排除感染或腫瘤",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Fever and unexplained weight loss as MSK/spinal CPG red flags for infection or malignancy",
+          "clause_zh": "發燒與不明原因體重減輕為骨骼肌肉／脊椎指引之感染或腫瘤紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional weight loss, Fever; Infection = Fever >=38°C. PMC11618059 / PMID 39639931 (2024): all neck CPGs citing cancer list unexplained weight loss; 75% citing spinal infection list fever."
+        },
+        {
+          "clause_en": "Myofascial-pain-specific clinical guideline specifying exact urgency tier and referral action",
+          "clause_zh": "肌筋膜疼痛專屬臨床指引與急迫分級",
+          "status": "unverified_gap",
+          "evidence": "Evidence is derived from spine/neck MSK CPG reviews rather than a dedicated myofascial pain syndrome CPG."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "APPLY_GENERAL_MSK_INFECTION_MALIGNANCY_RED_FLAG",
+        "candidate_en": "Fever, chills, night sweats, or unexplained weight loss accompanying musculoskeletal pain: prompt medical evaluation to exclude systemic infection or malignancy.",
+        "candidate_zh": "肌肉骨骼疼痛合併發燒、寒顫、盜汗或不明原因體重減輕：須儘速接受西醫評估以排除系統性感染或惡性腫瘤。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm general MSK CPG systemic red-flag provenance for myofascial pain card."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.piriformis_syndrome.legacy03",
+      "entity_id": "cond.piriformis_syndrome",
+      "priority": "P1_MSK_TUMOR_INFECTION",
+      "clinical_domain": "malignancy_red_flag",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Night pain, weight loss → rule out pelvic tumour",
+      "original_trigger_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Night pain + unexplained weight loss as general MSK CPG malignancy red flags",
+          "clause_zh": "夜間痛合併體重減輕為一般骨骼肌肉惡性腫瘤紅旗",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12195327 / PMID 40572690 (2025 MSK CPG Review): Malignancy = Unexplained/unintentional Weight loss, Increasing Pain at night."
+        },
+        {
+          "clause_en": "Specific piriformis-syndrome guideline tying night pain + weight loss to \"pelvic tumour\" with urgency tier",
+          "clause_zh": "梨狀肌症候群專屬指引指明排除骨盆腫瘤與急迫分級",
+          "status": "unverified_gap",
+          "evidence": "No dedicated piriformis/deep gluteal syndrome guideline verified linking this exact pair to pelvic tumour triage."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "BROADEN_PELVIC_TUMOR_TO_MALIGNANCY_RED_FLAG",
+        "candidate_en": "Unrelenting night pain or unexplained weight loss (especially with cancer history) presenting as deep gluteal/sciatic pain: prompt medical evaluation and pelvic/spinal imaging to exclude underlying malignancy.",
+        "candidate_zh": "深臀或坐骨神經痛合併持續夜間痛或不明原因體重減輕（尤具癌症病史者）：須儘速接受西醫與骨盆／脊椎影像評估以排除惡性腫瘤。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm using general MSK malignancy CPG provenance and clarifying pelvic/spinal malignancy rather than piriformis-specific guideline."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.plantar_fasciitis.legacy01",
+      "entity_id": "cond.plantar_fasciitis",
+      "priority": "P1_MSK_TRAUMA_FRACTURE",
+      "clinical_domain": "stress_fracture",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Night or rest pain, or inability to bear weight after trauma → rule out calcaneal stress fracture",
+      "original_trigger_zh": "夜間痛或休息痛、外傷後無法負重 → 排除跟骨應力性骨折",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Calcaneal stress fracture mimics plantar fasciitis / heel pain and can be missed on initial radiograph",
+          "clause_zh": "跟骨應力性骨折可模擬足底筋膜炎並延誤診斷",
+          "status": "supported_by_non_whitelist_fulltext",
+          "evidence": "PMC12121967 / PMID 40443585 (Cureus 2025) notes calcaneal stress fractures elude initial diagnosis in patients presenting with heel pain."
+        },
+        {
+          "clause_en": "Night or rest pain as specific trigger for calcaneal stress fracture",
+          "clause_zh": "夜間痛或休息痛作為跟骨應力性骨折觸發條件",
+          "status": "unverified_gap",
+          "evidence": "Prior returned source omitted night/rest pain."
+        },
+        {
+          "clause_en": "Inability to bear weight after trauma -> rule out calcaneal stress fracture",
+          "clause_zh": "外傷後無法負重 → 排除跟骨應力性骨折",
+          "status": "unverified_gap",
+          "evidence": "Note clinical nuance: inability to bear weight after acute trauma typically screens for acute calcaneal fracture (Ottawa ankle/foot rules) rather than overuse stress fracture; needs SOL clinical wording check."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_WEIGHT_BEARING_TRAUMA_FROM_NIGHT_REST_PAIN",
+        "candidate_en": "[Split A — Trauma / inability to bear weight] Acute heel pain after trauma or inability to bear weight -> urgent medical evaluation and radiographs to rule out calcaneal fracture/stress fracture. [Split B — HOLD] Persistent rest or night heel pain -> medical evaluation to rule out calcaneal stress fracture, inflammatory enthesopathy, or neoplasm.",
+        "candidate_zh": "【拆條 A — 外傷／無法負重】外傷後急性足跟痛或無法負重 → 緊急西醫評估與 X 光排除跟骨骨折或疲勞性骨折。【拆條 B — HOLD】持續休息痛或夜間足跟痛 → 西醫評估排除跟骨疲勞性骨折、發炎性肌腱端病變或腫瘤。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve splitting post-trauma non-weight-bearing (urgent radiograph) from rest/night pain differential."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.trigger_finger.legacy02",
+      "entity_id": "cond.trigger_finger",
+      "priority": "P1_MSK_TRAUMA_TENDON",
+      "clinical_domain": "hand_trauma",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Locking after trauma → rule out tendon rupture or foreign body",
+      "original_trigger_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Locking after hand trauma can be caused by a partial/neglected flexor tendon rupture requiring surgical exploration/repair",
+          "clause_zh": "手部外傷後出現板機指卡鎖可能源自忽略的部分屈肌腱斷裂，需評估探查與修補",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 30608439 (https://pubmed.ncbi.nlm.nih.gov/30608439/)",
+          "quote_en": "Secondary trigger finger caused by trauma to the hand, especially associated with partial flexor tendon rupture, is not a common condition."
+        },
+        {
+          "clause_en": "Hand trauma and foreign body localization are emergency hand-surgery evaluation targets (e.g., POCUS / surgical workup)",
+          "clause_zh": "手部外傷與異物定位屬手外科急症評估目標",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 33832787 (https://pubmed.ncbi.nlm.nih.gov/33832787/)",
+          "quote_en": "its use in emergencies such as trauma, infections, and foreign body localization"
+        },
+        {
+          "clause_en": "Unified official CPG pairing post-traumatic locking -> both tendon rupture & foreign body with explicit urgency/referral tier",
+          "clause_zh": "尚缺將外傷後卡鎖同時對應肌腱斷裂與異物排除之單一官方臨床指引分級條文",
+          "status": "unverified_gap",
+          "evidence": "Case series (6 patients) + hand-surgery POCUS review support both individual mechanisms, but no single whitelisted official CPG states the combined rule and urgency tier."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_FLEXOR_TENDON_RUPTURE_AND_FOREIGN_BODY",
+        "candidate_en": "[Split A — Supported, PMID 30608439] Finger locking or inability to flex following hand trauma: urgent hand-surgery/medical evaluation to exclude partial or complete flexor tendon rupture. [Split B — Supported, PMID 33832787] Locking after penetrating hand injury: urgent medical/ultrasound evaluation to exclude retained foreign body or infection.",
+        "candidate_zh": "【拆條 A — 有文獻佐證，PMID 30608439】手部外傷後出現手指卡鎖或無法屈曲：須緊急西醫／手外科評估以排除部分或完全屈肌腱斷裂。【拆條 B — 有文獻佐證，PMID 33832787】穿刺外傷後手指卡鎖：須緊急西醫／超音波評估排除異物殘留或感染。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve two-clause split backed by PMID 30608439 & PMID 33832787 while keeping provenance_status='not_found' until official hand-surgery CPG verified."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.de_quervain.legacy02",
+      "entity_id": "cond.de_quervain",
+      "priority": "P2_MSK_NERVE_DIFFERENTIAL",
+      "clinical_domain": "peripheral_nerve",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "With numbness → rule out superficial radial nerve irritation",
+      "original_trigger_zh": "合併麻木 → 排除橈神經淺支刺激",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "de Quervain tenosynovitis can coexist with or mimic superficial radial nerve compression (Wartenberg syndrome), causing tingling, numbness, and dysesthesia over the dorsoradial hand",
+          "clause_zh": "狄奎凡氏症可與表淺橈神經壓迫（Wartenberg 症候群）並存或混淆，導致腕橈背側麻木與異常感覺",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 36125831 (https://pubmed.ncbi.nlm.nih.gov/36125831/) & PMID 39878795 & PMID 26675521",
+          "quote_en": "Sometimes, dQT may coexist with superficial radial nerve (SRN) compression, widely known as 'Wartenberg's syndrome'. Swollen first extensor wrist compartment compressing the SRN led to tingling and dysesthesia."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Official whitelisted CPG specifying formal urgency/referral tier for dorsoradial numbness during suspected de Quervain presentation",
+          "clause_zh": "白名單官方指引對狄奎凡氏症合併麻木之正式急迫分級條文",
+          "status": "hold_awaiting_whitelist_cpg",
+          "source": "HOLD — case/review literature verifies clinical mechanism; official whitelisted CPG urgency tier not yet verified."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_PERIPHERAL_NERVE_DIFFERENTIAL_FLAG",
+        "candidate_en": "Numbness, tingling, or dysesthesia over the dorsoradial wrist/thumb is atypical for isolated de Quervain tenosynovitis and warrants medical/neurologic evaluation for superficial radial nerve entrapment (Wartenberg syndrome) or cervical radiculopathy.",
+        "candidate_zh": "腕橈背側或拇指背側出現麻木或異常感覺非單純狄奎凡氏症典型表現，應評估是否合併表淺橈神經壓迫（Wartenberg 症候群）或頸神經根病變。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm whether PMID 36125831 + 39878795 suffice as non-whitelist clinical evidence while retaining provenance_status='not_found'."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge; do NOT approve whole sentence on partial sub-clause evidence."
+    },
+    {
+      "record_id": "rf.diminished_ovarian_reserve.legacy02",
+      "entity_id": "cond.diminished_ovarian_reserve",
+      "priority": "P2_REPRODUCTIVE_SPECIALIST",
+      "clinical_domain": "reproductive_medicine",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
+      "original_trigger_zh": "計畫生育者宜及早轉介生殖專科討論時效性",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Ovarian reserve markers predict controlled ovarian stimulation/ART oocyte yield, while age-related decline in oocyte quantity and quality limits reproductive window",
+          "clause_zh": "卵巢儲備指標主要預測輔助生殖取卵反應，而年齡相關卵子數量與品質下降會縮短生育時間窗",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 33280722 (ASRM Committee Opinion, https://pubmed.ncbi.nlm.nih.gov/33280722/) & PMID 43188236",
+          "quote_en": "These markers can be useful as predictors of oocyte yield following controlled ovarian stimulation and oocyte retrieval. However, they are poor predictors of reproductive potential independently from age."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Low AMH alone does not reliably predict natural fecundability independently of age; early reproductive-medicine consultation should be framed around maternal age + fertility goals",
+          "clause_zh": "單獨低 AMH 無法脫離年齡可靠預測自然受孕力，應結合年齡與生育計畫及早諮詢生殖醫學專科",
+          "status": "hold_needs_sol_wording_calibration",
+          "source": "PMID 43168512 (2026) & PMID 33280722 (ASRM)",
+          "quote_en": "low AMH does not reliably predict fecundability."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "CALIBRATE_WORDING_TO_ASRM_GUIDANCE",
+        "candidate_en": "If pregnancy is desired—particularly with advancing maternal age or confirmed diminished ovarian reserve—promptly consult a reproductive endocrinology specialist to discuss time-sensitive fertility options (note: ovarian reserve markers alone do not independently predict natural conception without considering age).",
+        "candidate_zh": "若有懷孕計畫（尤其伴隨年齡增長或經檢驗確認卵巢儲備下降者），應及早諮詢生殖醫學專科討論具時間敏感性之生育方案（註：單獨卵巢儲備指標須結合年齡判讀，不可單獨斷言自然受孕機率）。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Approve ASRM-calibrated wording (PMID 33280722) emphasizing age + DOR early specialist consultation without overclaiming low AMH alone."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.diminished_ovarian_reserve.legacy03",
+      "entity_id": "cond.diminished_ovarian_reserve",
+      "priority": "P2_ENDOCRINE_QOL",
+      "clinical_domain": "menopausal_symptoms",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Menopausal symptoms affecting quality of life",
+      "original_trigger_zh": "合併停經症狀影響生活品質",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Symptomatic menopausal manifestations (vasomotor symptoms, sleep/mood disturbances, GSM, bone/cardiovascular risk) markedly impair quality of life and warrant medical evaluation for evidence-based therapies including MHT",
+          "clause_zh": "影響生活品質之更年期症狀（潮熱、睡眠／情緒障礙、泌尿生殖道症候群及骨質／心血管風險）應接受西醫評估含荷爾蒙療法在內之實證治療",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 43242877 (SIGiTE/SIM/SIGO MHT Position Statement, https://pubmed.ncbi.nlm.nih.gov/43242877/)",
+          "quote_en": "Menopause is a critical period for most women due to the possibility of being accompanied by several negative consequences for overall health, such as increased cardiovascular risk, bone and muscle loss, mood and sexual dysfunctions and genitourinary syndrome of menopause (GSM), all of which markedly affect quality of life."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Distinction between DOR (preserved cyclicity) vs premature ovarian insufficiency (POI) / early menopause requiring medical estrogen-deficiency workup",
+          "clause_zh": "區分單純卵巢儲備下降與早發性卵巢功能不全（POI）／提早停經所需之內分泌與骨質評估",
+          "status": "hold_awaiting_poi_cpg",
+          "source": "HOLD — verify ESHRE POI guideline full text for under-40 hypoestrogenism referral."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "CLARIFY_MEDICAL_EVALUATION_FOR_HYPOESTROGENISM_AND_QOL",
+        "candidate_en": "Menopausal or hypoestrogenic symptoms (e.g., vasomotor symptoms, sleep/mood disturbance, genitourinary symptoms, or amenorrhea before age 40 suggesting premature ovarian insufficiency) that affect quality of life warrant medical/gynecologic evaluation for bone, cardiovascular, and hormone-therapy options.",
+        "candidate_zh": "出現影響生活品質之更年期或低雌激素症狀（如潮熱、睡眠／情緒困擾、泌尿生殖道不適，或 40 歲前停經疑早發性卵巢功能不全），應轉介婦產科／西醫評估骨質、心血管風險及荷爾蒙治療選項。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm whether to keep as routine medical-evaluation flag on DOR card (distinguishing POI/early menopause) with SIGO/ESHRE provenance."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.female_infertility.legacy03",
+      "entity_id": "cond.female_infertility",
+      "priority": "P2_REPRODUCTIVE_SPECIALIST",
+      "clinical_domain": "reproductive_medicine",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Known tubal disease, severe endometriosis, or azoospermia needs specialist care",
+      "original_trigger_zh": "已知輸卵管病變、重度內膜異位或無精症需專科處理",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Azoospermia and severe oligozoospermia require specialized male reproductive urology/fertility workup (genetic testing and micro-TESE for nonobstructive azoospermia)",
+          "clause_zh": "無精症或重度寡精症須轉介生殖泌尿專科進行基因檢測與顯微取精等評估",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 43147214 (https://pubmed.ncbi.nlm.nih.gov/43147214/)",
+          "quote_en": "Both guidelines agree on key recommendations including the World Health Organization 2021 semen parameters, genetic testing for severe oligozoospermia and azoospermia, varicocelectomy indications, and microdissection testicular sperm extraction for nonobstructive azoospermia."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Severe endometriosis associated with infertility warrants structured specialist reproductive-medicine / ART referral timing (e.g., Endometriosis Fertility Index)",
+          "clause_zh": "重度子宮內膜異位症合併不孕須由生殖醫學專科評估輔助生殖（ART）轉介時機",
+          "status": "supported_by_non_whitelist_fulltext",
+          "source": "PMC13155800 (RBGO 2026)",
+          "quote_en": "Endometriosis Fertility Index guides ART referral timing in endometriosis-associated infertility."
+        },
+        {
+          "clause_id": "C3",
+          "clause_en": "Known tubal disease requiring immediate reproductive endocrinology / IVF specialist referral (single society CPG uniting tubal + severe endometriosis + azoospermia)",
+          "clause_zh": "已知輸卵管病變與三項並列之單一官方指引（ASRM / NICE CG156）全文逐字條文",
+          "status": "hold_awaiting_whitelist_cpg",
+          "source": "HOLD — requires primary NICE CG156 / ASRM Fertility Evaluation full-text citation for tubal disease."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "SPLIT_INTO_3_ATOMIC_SPECIALIST_TRIGGERS_OR_KEEP_GROUPED",
+        "candidate_en": "Known tubal obstruction/disease, moderate-to-severe endometriosis, or male azoospermia requires timely referral to a reproductive endocrinology / fertility specialist (and reproductive urologist for azoospermia) rather than delaying medical evaluation with acupuncture alone.",
+        "candidate_zh": "已知輸卵管病變、中重度子宮內膜異位症或男性無精症，應及早轉介生殖醫學專科（無精症併轉生殖泌尿科）評估治療，不可因單獨針灸延誤專科處置。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Decide whether to split into 3 separate specialist-referral triggers (tubal, severe endometriosis, azoospermia) or retain grouped with ASRM / NICE CG156 full-text citation."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.fibromyalgia.legacy03",
+      "entity_id": "cond.fibromyalgia",
+      "priority": "P2_MSK_DIFFERENTIAL",
+      "clinical_domain": "structural_differential",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Fixed focal pain rather than widespread → reconsider a structural cause",
+      "original_trigger_zh": "局部固定痛而非廣泛痛 → 重新考慮結構性病因",
+      "atomic_sub_clauses": [
+        {
+          "clause_id": "C1",
+          "clause_en": "Fibromyalgia classification (2016 ACR / 2019 AAPT criteria) is defined by chronic widespread pain and frequently coexists with or overlaps alternative rheumatic and musculoskeletal disorders requiring careful differential evaluation",
+          "clause_zh": "纖維肌痛症（2016 ACR / 2019 AAPT 準則）以慢性廣泛性疼痛為核心特徵，常與其他風濕或局部肌肉骨骼結構病變重疊，須仔細鑑別",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 43088800 (https://pubmed.ncbi.nlm.nih.gov/43088800/) & PMID 42940523 (https://pubmed.ncbi.nlm.nih.gov/42940523/)",
+          "quote_en": "Fibromyalgia (FM) is a complex and disabling condition characterized by chronic widespread pain, fatigue and multiple somatic symptoms, often overlapping with rheumatic (RMD) and non-rheumatic diseases. Since objective biomarkers are lacking, diagnosis relies on validated criteria and careful clinical assessment."
+        },
+        {
+          "clause_id": "C2",
+          "clause_en": "Explicit guideline rule stating 'fixed focal pain rather than widespread -> reconsider a structural cause'",
+          "clause_zh": "單一官方指引原文明確將「固定局部痛而非廣泛痛」列為結構性病變紅旗之條文",
+          "status": "hold_clinical_reasoning_principle",
+          "source": "HOLD — clinically sound diagnostic-criteria converse (ACR widespread requirement), but lacks verbatim red-flag phrasing in an official whitelisted CPG."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_AS_DIFFERENTIAL_RED_FLAG_HOLD_PROVENANCE",
+        "candidate_en": "Persistent fixed focal pain (rather than chronic widespread pain), new joint swelling, or progressive localized neurologic/structural signs warrants medical re-evaluation to exclude an alternative structural, inflammatory, or rheumatic cause.",
+        "candidate_zh": "持續固定局部疼痛（非慢性廣泛性疼痛）、新發關節腫脹或局部結構／神經徵象，應請西醫重新評估以排除局部結構性、發炎性或風濕性疾病。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm retaining as clinical differential-safety flag grounded in 2016 ACR / 2019 AAPT widespread-pain criteria (PMID 43088800, 42940523)."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    },
+    {
+      "record_id": "rf.thin_endometrium.legacy02",
+      "entity_id": "cond.thin_endometrium",
+      "priority": "P2_REPRODUCTIVE_SPECIALIST",
+      "clinical_domain": "reproductive_medicine",
+      "current_provenance_status": "not_found",
+      "provenance_status_modified": false,
+      "urgency_downgraded": false,
+      "classification": "Partially supported",
+      "original_trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
+      "original_trigger_zh": "反覆著床失敗需生殖專科評估",
+      "atomic_sub_clauses": [
+        {
+          "clause_en": "Recurrent implantation failure (RIF) requires structured specialist reproductive-medicine investigation (e.g., ESHRE 2023 RIF criteria & workup for intrauterine adhesion or chronic endometritis)",
+          "clause_zh": "反覆著床失敗（RIF）須依 ESHRE 2023 建議由生殖醫學專科評估宮腔沾黏、慢性子宮內膜炎等可治療因子",
+          "status": "supported_by_non_whitelist_abstract",
+          "source": "PMID 42908593 (https://pubmed.ncbi.nlm.nih.gov/42908593/) & PMID 41579604 (https://pubmed.ncbi.nlm.nih.gov/41579604/)",
+          "quote_en": "Based on ESHRE recommendations for RIF investigation, no significant causative or contributory factors were identified, apart from mild intrauterine adhesion or chronic endometritis, treated before embryo transfer."
+        },
+        {
+          "clause_en": "Direct open-access primary ESHRE 2023 full-text guideline wording & acupuncturist referral threshold",
+          "clause_zh": "尚缺直接開源取得之 ESHRE 2023 原始指引全文轉診條文",
+          "status": "unverified_gap",
+          "evidence": "2025-2026 PubMed reviews cite ESHRE 2023 RIF definitions/investigation recommendations, but direct ESHRE 2023 guideline full-text verbatim wording requires verification."
+        }
+      ],
+      "candidate_bilingual_final": {
+        "recommendation": "RETAIN_SPECIALIST_REI_REFERRAL_ESHRE_2023",
+        "candidate_en": "Recurrent implantation failure (RIF) during fertility treatment: refer to a reproductive endocrinology / IVF specialist for structured ESHRE-guided evaluation (e.g., intrauterine adhesions, chronic endometritis, uterine cavity factors).",
+        "candidate_zh": "備孕或試管療程出現反覆著床失敗（RIF）：應轉介生殖醫學專科依 ESHRE 建議進行系統性評估（如宮腔沾黏、慢性子宮內膜炎及宮腔因素）。",
+        "urgency_preserved": true,
+        "sol_decision_needed": "Confirm ESHRE 2023 RIF specialist-investigation framing (PMID 42908593, 41579604) pending direct ESHRE full-text citation."
+      },
+      "safety_governance_action": "RETAIN red flag and unverified badge unchanged; do NOT delete red flag or downgrade urgency."
+    }
+  ]
+}

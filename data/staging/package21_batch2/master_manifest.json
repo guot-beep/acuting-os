@@ -548,5 +548,39 @@
       "forced_approvals": 0,
       "red_flags_deleted": 0
     }
+  },
+  "night_intensive_p0_20261228": {
+    "total_remaining_rf_audited": 24,
+    "already_sourced_online_excluded": 3,
+    "total_queue_returned_accounted": 27,
+    "classification_counts_after_night_intensive": {
+      "Verified": 0,
+      "Partially supported": 23,
+      "Sources disagree": 0,
+      "Unverified": 1
+    },
+    "upgraded_unverified_to_partial_4": [
+      "rf.female_infertility.legacy03 (PMID 43147214 + PMC13155800)",
+      "rf.diminished_ovarian_reserve.legacy02 (ASRM PMID 33280722 + PMID 43168512 + PMID 43188236)",
+      "rf.diminished_ovarian_reserve.legacy03 (SIGO/SIM MHT PMID 43242877)",
+      "rf.fibromyalgia.legacy03 (ACR/AAPT PMID 43088800 + PMID 42940523)"
+    ],
+    "strengthened_emergency_and_safety_entries": [
+      "rf.whiplash.legacy03 (added CeAD dysphagia/dysphonia/CN IX-XII PMID 36819003 + 39030970 + 41281093)",
+      "rf.breech_presentation.legacy04 (added RCOG 20a PMID 28299867 + emergency cesarean PMID 20092630)",
+      "rf.de_quervain.legacy02 (added dQT + Wartenberg SRN compression PMID 36125831 + 39878795)",
+      "rf.pmdd.legacy03 & rf.pms.legacy03 (added PMDD suicidality SR PMID 42045645 + impairment meta-analysis PMID 40785087)",
+      "rf.acute_lumbar_sprain.legacy03 (added vertebral fracture red-flag SR PMID 30337350 + 18177783)"
+    ],
+    "honest_unverified_hold_1": [
+      "rf.lateral_epicondylitis.legacy03"
+    ],
+    "companion_clause_split_matrix": "data/staging/package21_batch2/p21_24_rf_clause_split_evidence_matrix_20261228.json",
+    "safety_invariants": {
+      "urgency_downgrades": 0,
+      "provenance_status_changes": 0,
+      "forced_approvals": 0,
+      "red_flags_deleted": 0
+    }
   }
 }
