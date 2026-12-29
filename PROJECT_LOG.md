@@ -15,6 +15,13 @@
 - 重現:`node scripts/build-integration-queue.js --check`、`node scripts/knowledge-ingest.js queue --check`。
 
 
+## 2026-12-28 — 22 穴針法修正稿:SOL 沒核准深度的穴只留警告(待 Ting 核准,未入庫)(Claude)
+
+- 稿子:`data/staging/needling_sol_20261227/hold_22_points.patch.json`,98 條,引擎擋下 0。17 個十四經穴(BL1、ST1、BL22、BL23、BL52、ST30、SP11、BL31–34、GB12、GB30、TE16、GV6–8)、5 個經外奇穴(EX-B2、B3、HN5、HN7、LE8)。
+- 主針法換成 SOL N1–N6 定稿;教材數字移到標明「未核准為臨床安全範圍」的註記行,課件頁碼逐穴核對過。原文都在 expect。
+- 與 `n4_12_points`(12 穴,76 條)一起在副本模擬入庫,9 支檢查全過。正式資料 0 筆變動。
+- 入庫後,P17 有 17 條要換成新的現值(12 穴稿另有 9 條);C7-T/P17 的 GV6–8 `needling` 與本稿重複,以本稿為準。
+
 ## 2026-12-25 — 認得 ASA、DOAC、NOAC、LMWH 縮寫(Claude;Ting「補上 ASA、DOAC 縮寫辨識」,修 bug)
 
 - 共用藥名對照(`js/avs.js`)加四個縮寫,診前單、結帳、命令列同時生效。ASA 對到 aspirin;其他三個只提醒「抗凝血」類別,不猜是哪個藥。
@@ -230,6 +237,12 @@
 - 「胸痛、咳血或單側肢體腫脹」→ 保留 NIAMS(靜脈血栓),加上 NHS 症狀頁(2023-04-06 審閱):胸部劇痛、咳血列在動脈瘤破裂的症狀,單腿腫脹列在深部靜脈血栓。
 - 待 SOL:NHS 對動脈瘤破裂的症狀是要人直接打急救電話,卡上標 urgent,等級要不要調高。
 - 待處理:「男性可能有較嚴重病程」前面印「↑」,容易讀成男性較易得病;StatPearls 寫兩性發生率相當,男性是病程較重。
+
+## Codex · p09-mobile-review
+- 沿用 C11 的語言與原文標示，手機四個操作移至頁首，資料狀態改為頁內顯示。
+- validate-language-render passed，34 → 37 checks，writes 0。
+- 同步基準 410eb27e，data 差異 0。不併主線、不部署。
+- 待 GitHub CI 與審核。
 
 # 2026-12-24 — 修 bug:學習筆記掛不回病歷時,學習佇列會說出來
 
