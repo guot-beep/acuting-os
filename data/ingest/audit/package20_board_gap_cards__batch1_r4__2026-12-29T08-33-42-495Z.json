@@ -1,0 +1,982 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch1_r4",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "a29837b0",
+  "applied_at": "2026-12-29T08:33:42.497Z",
+  "files": [
+    "data/pathology/condition_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "package20.batch1.cond.foodborne_illness",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.foodborne_illness",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.foodborne_illness",
+        "entity_type": "biomedical_condition",
+        "name_zh": "食源性疾病（食物中毒）",
+        "name_en": "Foodborne Illness",
+        "category": "gi",
+        "icd_hint": "A05.9",
+        "review_status": "draft",
+        "aliases_zh": [
+          "食物中毒",
+          "急性食源性胃腸炎"
+        ],
+        "aliases_en": [
+          "Food poisoning",
+          "Foodborne gastroenteritis"
+        ],
+        "summary_zh": "食源性疾病是因攝入受病毒、細菌、寄生蟲或其毒素污染的食物或飲水而引起的急性胃腸道或全身性疾病，包括感染及毒素所致中毒。多數輕症可自行緩解，但部分病例可能造成嚴重脫水、神經系統併發症或侵襲性感染。血便、高燒、嚴重脫水、孕婦李斯特菌感染及溶血性尿毒症候群須緊急轉診。",
+        "summary_en": "Foodborne illness is acute gastrointestinal or systemic disease caused by consuming food or water contaminated with viruses, bacteria, parasites, or their toxins, including both infections and toxin-mediated intoxications. Most mild illnesses resolve spontaneously, but some cases cause severe dehydration, neurological complications, or invasive infection. Bloody stools, high fever, severe dehydration, pregnancy-associated listeriosis, and hemolytic uremic syndrome require urgent medical referral.",
+        "etiology_zh": "美國常見病原包括諾羅病毒（最常見，群聚爆發力強）、非傷寒沙門氏菌（生蛋／禽肉）、空腸彎曲桿菌（未熟禽肉，可併發格林－巴利症候群）、產志賀毒素大腸桿菌（STEC，如 O157:H7，未熟牛肉／生菜，可併發溶血性尿毒症候群）、單核球增多性李斯特菌（軟質未殺菌乳酪／熟食冷肉，對孕婦胎兒與免疫低下者極危險）、以及肉毒桿菌。金黃色葡萄球菌食物中毒與蠟樣芽孢桿菌嘔吐型中毒可因預先形成之毒素而快速發作；蠟樣芽孢桿菌另有潛伏期較長的腹瀉型。",
+        "etiology_en": "Major U.S. pathogens include norovirus (most common cause, high outbreak transmissibility), non-typhoidal Salmonella (raw eggs/poultry), Campylobacter jejuni (undercooked poultry; Guillain-Barre syndrome trigger), Shiga toxin-producing E. coli (STEC/O157:H7, undercooked beef/produce; hemolytic uremic syndrome risk), Listeria monocytogenes (unpasteurized dairy/deli meats; severe risk in pregnancy and immunocompromised hosts), staphylococcal food poisoning and the emetic form of Bacillus cereus illness (preformed toxins with rapid onset; B. cereus also causes a diarrheal syndrome with a longer incubation period), and Clostridium botulinum.",
+        "western_pathology_zh": "依機制分為三類：預先形成毒素直接刺激腸神經與嘔吐中樞（發作極快）、非侵襲性腸毒素引起水樣分泌性腹瀉（如產腸毒素大腸桿菌），以及侵襲性／細胞毒性病原破壞腸黏膜引起發炎性血便、菌血症或系統性器官損傷（如志賀毒素傷害腎絲球內皮致微血管溶血性貧血、血小板低下與急性腎損傷之 HUS）。",
+        "western_pathology_en": "Pathogenic mechanisms include preformed enterotoxins triggering rapid emesis, noninvasive enterotoxins causing watery secretory diarrhea, and invasive or cytotoxic pathogens causing mucosal destruction, inflammatory bloody diarrhea, bacteremia, or systemic complications (such as Shiga toxin-mediated endothelial injury producing microangiopathic hemolytic anemia, thrombocytopenia, and acute kidney injury in HUS).",
+        "western_context_zh": "臨床表現與理學檢查：噁心、嘔吐、腹部絞痛、水樣或血性腹瀉及發燒；理學檢查重點為生命徵象（姿態性低血壓、心搏過速）、脫水徵象（黏膜乾燥、皮膚彈性減退、尿量減少）、腹部壓痛排除急腹症，以及神經學檢查（對稱性下行性無力／視力模糊警覺肉毒桿菌中毒）。\n\n鑑別診斷：病毒性胃腸炎、急性闌尾炎、發炎性腸道疾病發作、缺血性結腸炎、藥物相關腹瀉（艱難梭菌）、膽囊炎與異位妊娠。\n\n治療與安全注意：輕症以口服補液鹽（ORS）補水與電解質為核心。疑似或確診產志賀毒素大腸桿菌（STEC）感染時，原則上應避免使用抗生素及抑制腸蠕動的止瀉藥，以降低溶血性尿毒症候群（HUS）風險，並由醫療人員評估適當處置。患者不得自行開始或停止處方抗生素。血性腹瀉或高燒時亦不應自行使用止瀉藥。其他病原所致感染是否需要抗生素，應由醫師依病原、病情及個人風險決定。疑似群聚疫情或法定病原（沙門氏菌、STEC、李斯特菌、肉毒桿菌）須依公衛規定通報。",
+        "western_context_en": "Clinical presentation & exam: Nausea, vomiting, abdominal cramping, watery or bloody diarrhea, and fever. Physical exam focuses on vitals (orthostasis, tachycardia), hydration status (dry mucosa, poor skin turgor, oliguria), abdominal exam to exclude surgical emergencies, and neurologic screening (descending symmetric weakness/diplopia for botulism).\n\nDifferential diagnosis: Viral gastroenteritis, acute appendicitis, IBD flare, ischemic colitis, Clostridioides difficile diarrhea, cholecystitis, and ectopic pregnancy.\n\nManagement & safety: Oral rehydration therapy is the cornerstone for mild cases. Antibiotics and antimotility antidiarrheal medications should generally be avoided in suspected or confirmed Shiga toxin-producing E. coli (STEC) infection because of the risk of hemolytic uremic syndrome (HUS). Management requires medical assessment. Patients must not independently start or discontinue prescribed antibiotics. Antidiarrheal medications should not be self-administered in the presence of bloody diarrhea or high fever. Antibiotic indications for other pathogens depend on the organism, disease severity, and individual risk and must be determined by a medical clinician. Outbreaks and reportable pathogens (Salmonella, STEC, Listeria, botulism) require public-health reporting.",
+        "risk_factors_zh": [
+          {
+            "factor": "攝食未充分加熱之禽肉、絞肉、生蛋、生鮮海產或未經巴氏殺菌之乳品",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC Food Safety"
+          },
+          {
+            "factor": "懷孕、高齡（>=65 歲）、5 歲以下幼童或免疫功能低下（重症與李斯特菌高風險）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "CDC Food Safety"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Consumption of undercooked poultry, ground meat, raw eggs, raw shellfish, or unpasteurized dairy",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC Food Safety"
+          },
+          {
+            "factor": "Pregnancy, age >=65 years, age <5 years, or immunocompromise (high risk of severe disease and listeriosis)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "CDC Food Safety"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "血便、腹瀉超過三日、體溫高於約 38.9°C、反覆嘔吐而無法留住液體或出現脫水徵象；孕婦疑似食源性感染後出現發燒或類流感症狀",
+            "urgency_level": "urgent",
+            "recommended_action": "血便、腹瀉超過三日、體溫高於約 38.9°C、反覆嘔吐而無法留住液體或出現脫水徵象者，應儘速接受醫療評估。若出現意識改變、休克徵象或嚴重脫水，立即轉急診。孕婦疑似食源性感染後出現發燒或類流感症狀，即使腹瀉輕微或未出現腹瀉，亦應儘速聯繫產科醫療人員。",
+            "rationale": "提示侵襲性細菌感染、顯著脫水風險或需針對特定病原評估（含孕婦暴露於李斯特菌風險）",
+            "source": "美國疾管署食物中毒症狀；美國疾管署李斯特菌症狀；美國疾管署大腸桿菌臨床指引"
+          },
+          {
+            "finding": "昏厥、意識改變、嚴重脫水、疑似溶血性尿毒症候群（HUS，如少尿、蒼白、瘀青）、吞嚥困難、呼吸困難或疑似肉毒桿菌神經症狀（複視、眼瞼下垂、下行性無力）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即撥打 911 送急診進行氣道呼吸支持、靜脈補液、腎功能監測或抗毒素處置",
+            "rationale": "急性循環衰竭、溶血性尿毒症候群與肉毒桿菌中毒均具高度致死與呼吸衰竭風險",
+            "source": "美國疾管署食物中毒症狀；美國疾管署大腸桿菌臨床指引；美國疾管署肉毒桿菌中毒症狀"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Bloody diarrhea, diarrhea lasting more than three days, fever above approximately 38.9°C (102°F), repeated vomiting preventing fluid retention, or signs of dehydration; fever or flu-like symptoms in a pregnant patient with suspected foodborne illness",
+            "urgency_level": "urgent",
+            "recommended_action": "Bloody diarrhea, diarrhea lasting more than three days, fever above approximately 38.9°C (102°F), repeated vomiting preventing fluid retention, or signs of dehydration require prompt medical assessment. Altered mental status, signs of shock, or severe dehydration require immediate ED referral. Pregnant patients with suspected foodborne illness who develop fever or flu-like symptoms should promptly contact their obstetric clinician, even when diarrhea is mild or absent.",
+            "rationale": "Indicates invasive bacterial illness, dehydration risk, or high-risk pathogen exposure (including listeriosis risk in pregnancy)",
+            "source": "CDC Food Poisoning Symptoms; CDC Listeria Symptoms; CDC E. coli Clinical Guidance"
+          },
+          {
+            "finding": "Syncope, altered mental status, severe dehydration, suspected hemolytic uremic syndrome (HUS; e.g., oliguria, pallor, or bruising), dysphagia, respiratory difficulty, or suspected botulism neurologic signs (diplopia, ptosis, descending weakness)",
+            "urgency_level": "emergency",
+            "recommended_action": "Call 911 immediately for emergency airway/respiratory support, IV resuscitation, renal monitoring, or antitoxin therapy",
+            "rationale": "Hypovolemic shock, HUS, and botulism carry high risks of respiratory failure and mortality",
+            "source": "CDC Food Poisoning Symptoms; CDC E. coli Clinical Guidance; CDC Botulism Symptoms"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "急性感染期以補水與醫療分流為主；僅於排除紅旗與高風險宿主後，針灸可作為輕度非併發性噁心或恢復期腸胃不適之輔助支持",
+          "precautions": "活動期嘔吐、腹瀉且疑具傳染性時暫緩非必要面對面針灸治療；依病原及診所感染控制規範決定恢復門診時間（諾羅病毒具高度環境耐受性，需落實肥皂洗手與含氯消毒）。",
+          "co_management": "與西醫協調糞便檢測、靜脈補液及法定傳染病通報；高風險族群優先西醫評估",
+          "evidence": "clinical_judgment",
+          "source": "CDC Food Safety；CDC Norovirus Prevention"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Acute management centers on hydration and medical triage; only after excluding red flags and high-risk hosts may acupuncture serve as supportive adjunct care for mild nausea or post-infectious GI recovery",
+          "precautions": "Defer nonessential in-person acupuncture during potentially contagious vomiting or diarrhea. Resume routine care in accordance with pathogen-specific and clinic infection-control requirements (norovirus requires soap-and-water handwashing and bleach-based disinfection).",
+          "co_management": "Coordinate with medical providers for stool diagnostics, IV rehydration, and public-health outbreak reporting",
+          "evidence": "clinical_judgment",
+          "source": "CDC Food Safety; CDC Norovirus Prevention"
+        },
+        "sign_symptom_ids": [
+          "sym.diarrhea",
+          "sym.nausea",
+          "sym.vomiting",
+          "sym.abdominal_pain",
+          "sym.fever"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Foodborne illness",
+          "CDC — Food Safety Overview: https://www.cdc.gov/food-safety/about/index.html",
+          "CDC — Food Poisoning Signs and Symptoms: https://www.cdc.gov/food-safety/signs-symptoms/index.html",
+          "CDC — Listeria Signs and Symptoms: https://www.cdc.gov/listeria/signs-symptoms/index.html",
+          "CDC — E. coli Clinical Guidance: https://www.cdc.gov/ecoli/hcp/guidance/index.html",
+          "CDC — E. coli Treatment: https://www.cdc.gov/ecoli/treatment/index.html",
+          "CDC — Botulism Signs and Symptoms: https://www.cdc.gov/botulism/signs-symptoms/index.html",
+          "CDC — Norovirus Prevention: https://www.cdc.gov/norovirus/prevention/index.html"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "CDC Food Safety",
+            "CDC Food Poisoning Symptoms"
+          ],
+          "summary_en": [
+            "CDC Food Safety",
+            "CDC Food Poisoning Symptoms"
+          ],
+          "etiology_zh": [
+            "CDC Food Safety",
+            "CDC E. coli Clinical Guidance",
+            "CDC Listeria Symptoms",
+            "CDC Botulism Symptoms"
+          ],
+          "etiology_en": [
+            "CDC Food Safety",
+            "CDC E. coli Clinical Guidance",
+            "CDC Listeria Symptoms",
+            "CDC Botulism Symptoms"
+          ],
+          "western_pathology_zh": [
+            "CDC Food Safety",
+            "CDC E. coli Clinical Guidance",
+            "CDC Botulism Symptoms"
+          ],
+          "western_pathology_en": [
+            "CDC Food Safety",
+            "CDC E. coli Clinical Guidance",
+            "CDC Botulism Symptoms"
+          ],
+          "western_context_zh": [
+            "CDC Food Poisoning Symptoms",
+            "CDC E. coli Clinical Guidance",
+            "CDC E. coli Treatment",
+            "CDC Botulism Symptoms"
+          ],
+          "western_context_en": [
+            "CDC Food Poisoning Symptoms",
+            "CDC E. coli Clinical Guidance",
+            "CDC E. coli Treatment",
+            "CDC Botulism Symptoms"
+          ],
+          "red_flags_zh": [
+            "CDC Food Poisoning Symptoms",
+            "CDC Listeria Symptoms",
+            "CDC E. coli Clinical Guidance",
+            "CDC Botulism Symptoms"
+          ],
+          "red_flags_en": [
+            "CDC Food Poisoning Symptoms",
+            "CDC Listeria Symptoms",
+            "CDC E. coli Clinical Guidance",
+            "CDC Botulism Symptoms"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC Food Safety",
+            "CDC Norovirus Prevention"
+          ],
+          "acupuncture_scope_en": [
+            "CDC Food Safety",
+            "CDC Norovirus Prevention"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.opioid_use_disorder",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.opioid_use_disorder",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.opioid_use_disorder",
+        "entity_type": "biomedical_condition",
+        "name_zh": "鴉片類藥物使用障礙",
+        "name_en": "Opioid Use Disorder",
+        "category": "psych_sleep",
+        "icd_hint": "F11.20",
+        "review_status": "draft",
+        "aliases_zh": [
+          "阿片類物質使用障礙",
+          "鴉片類依賴",
+          "鴉片類成癮"
+        ],
+        "aliases_en": [
+          "OUD",
+          "Opioid dependence",
+          "Opioid addiction"
+        ],
+        "summary_zh": "鴉片類藥物使用障礙（OUD）為慢性可治療之腦部疾病，標準一線實證治療為鴉片類藥物使用障礙藥物治療（MOUD：buprenorphine、methadone、長效 naltrexone）。耳針等針灸介入缺乏確立 OUD 戒治療效之實證，絕不可取代 MOUD 或標準成癮醫療。",
+        "summary_en": "Opioid use disorder (OUD) is a chronic treatable medical condition whose evidence-based first-line management is medications for OUD (MOUD: buprenorphine, methadone, extended-release naltrexone). Auricular acupuncture lacks established efficacy for OUD treatment and must never replace MOUD or standard addiction care.",
+        "etiology_zh": "鴉片類藥物使用障礙可涉及處方鴉片類止痛藥或非法鴉片類藥物，例如非法製造的芬太尼及海洛因，並受生理、心理與社會因素共同影響。相關因素包括遺傳易感性、慢性疼痛、精神共病（憂鬱、創傷後壓力症）及社會環境壓力。",
+        "etiology_en": "Opioid use disorder may involve prescription opioid analgesics or illicit opioids, including illicitly manufactured fentanyl and heroin, and is influenced by biological, psychological, and social factors. Contributing factors include genetic vulnerability, chronic pain, psychiatric comorbidities (depression, PTSD), and environmental stressors.",
+        "western_pathology_zh": "持續活化中樞 mu 鴉片受體促使中腦邊緣多巴胺獎賞迴路神經適應、受體去敏（耐受性）與藍斑核正腎上腺素系統反彈過度活化（戒斷症狀）；過量時強力抑制延髓呼吸中樞對二氧化碳的化學感受反應，導致致命性呼吸停止與缺氧性腦傷。",
+        "western_pathology_en": "Chronic mu-opioid receptor activation induces mesolimbic reward neuroadaptation, tolerance, and locus coeruleus noradrenergic rebound during withdrawal. Overdose suppresses medullary respiratory center chemosensitivity to hypercapnia, precipitating fatal respiratory arrest and hypoxic brain injury.",
+        "western_context_zh": "臨床與治療核心：Buprenorphine、methadone 及 naltrexone 為美國核准用於鴉片類藥物使用障礙的藥物治療選項。藥物治療可改善治療結果，其中 methadone 與 buprenorphine 具有支持降低過量死亡風險的充分證據。治療不得自行停藥、改變劑量或中斷；耐受性降低後重新使用鴉片類藥物可能造成致命過量。Naltrexone 開始治療及停藥後的過量風險須由開藥醫師專門評估。患者與照護者宜接受 naloxone 使用及過量緊急處置教育。naltrexone 啟用前之無鴉片間隔期必須由開藥醫師依先前用藥與產品標籤判定，針灸師不得自行安排病人停藥或脫毒。不得要求病人自行停用、減少或跳過 MOUD；單獨脫毒而缺乏後續藥物治療會增加復用、過量及死亡風險，任何減量或停藥須由成癮醫療團隊與病人共同決策。\n\n中醫／耳針證據現況：本卡所核對的資料不足以確立針灸對鴉片類藥物使用障礙、復用預防或過量死亡的獨立治療效果。針灸僅可在成癮治療團隊知情及患者病情穩定的前提下，作為個別症狀的輔助照護，不得替代藥物治療、過量處置或心理社會支持。",
+        "western_context_en": "Clinical management: Buprenorphine, methadone, and naltrexone are U.S.-approved medication treatment options for opioid use disorder. Medication treatment improves treatment outcomes, with strong evidence supporting reduced overdose mortality for methadone and buprenorphine. Patients must not independently discontinue, adjust, or interrupt treatment. Resuming opioid use after loss of tolerance can cause fatal overdose. Naltrexone initiation and overdose risk following discontinuation require specific prescriber assessment. Patients and caregivers should receive education on naloxone and emergency overdose response. Any opioid-free interval prior to naltrexone initiation must be determined by the prescribing clinician according to prior opioid exposure and product labeling—never directed by an acupuncturist. Do not advise patients to independently discontinue, reduce, or skip MOUD; detoxification without ongoing medication treatment increases the risk of return to opioid use, overdose, and death, and any taper or discontinuation requires shared decision-making with the addiction-treatment team.\n\nAcupuncture evidence limits: The evidence reviewed for this card is insufficient to establish independent efficacy of acupuncture for opioid use disorder, prevention of return to opioid use, or overdose mortality. Acupuncture may be considered only as adjunctive symptom support in medically stable patients with the addiction-treatment team's knowledge and must not replace medication treatment, overdose management, or psychosocial support.",
+        "risk_factors_zh": [
+          {
+            "factor": "鴉片類藥物過量風險因子：併用苯二氮平類、酒精或其他中樞神經抑制劑，以及耐受性下降後重新使用鴉片類藥物。",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls 鴉片類中毒 PMID 29262202 (2025)；美國疾管署鴉片類使用疾患治療；美國疾管署 naloxone 臨床人員說明 (2024)"
+          },
+          {
+            "factor": "共病慢性疼痛、憂鬱症、創傷後壓力症候群或接觸高強度合成鴉片（芬太尼）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 31985959 (2024)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Opioid overdose risk factors include concurrent use of benzodiazepines, alcohol, or other CNS depressants and resumption of opioid use after loss of tolerance.",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls Opioid Toxicity PMID 29262202 (2025); CDC OUD Treatment; CDC Naloxone Fact Sheet for Clinicians (2024)"
+          },
+          {
+            "factor": "Comorbid chronic pain, depression, PTSD, or exposure to potent synthetic opioids (fentanyl)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 31985959 (2024)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "疑似鴉片類藥物過量且出現叫不醒、正常呼吸停止或明顯呼吸抑制（不需等待針尖樣瞳孔或全部典型三徵出現）",
+            "urgency_level": "emergency",
+            "recommended_action": "立即啟動 EMS（911）並依產品指示給予 naloxone。若正常呼吸未恢復，在 2–3 分鐘後依產品標籤重複給藥。依 CPR 訓練及急救調度指示提供必要呼吸與循環支持；naloxone 作用時間比許多鴉片類短，即使患者恢復意識仍可能再次呼吸抑制，須持續陪伴、觀察並等待 EMS 接手。",
+            "rationale": "呼吸抑制可於數分鐘內導致缺氧腦傷與心跳停止；naloxone 藥效消退後可能再度發生呼吸抑制",
+            "source": "美國疾管署 naloxone 與過量處置；美國疾管署鴉片類使用疾患治療"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Suspected opioid overdose with unresponsiveness, absent normal breathing, or significant respiratory depression (do not wait for pinpoint pupils or all three classic signs)",
+            "urgency_level": "emergency",
+            "recommended_action": "Activate EMS (911) and administer naloxone according to product instructions. If normal breathing has not returned after two to three minutes, repeat administration per product labeling. Provide respiratory and circulatory support per CPR training and dispatch instructions; because naloxone acts for a shorter duration than many opioids, recurrent respiratory depression can occur even after consciousness returns—remain with the patient until EMS takes over.",
+            "rationale": "Opioid-induced respiratory depression rapidly causes hypoxic brain injury and cardiac arrest, and renarcotization may occur as naloxone wears off",
+            "source": "CDC Naloxone & Overdose Response; CDC OUD Treatment"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "本卡所核對的資料不足以確立針灸對鴉片類藥物使用障礙、復用預防或過量死亡的獨立治療效果。針灸僅可在成癮治療團隊知情及患者病情穩定的前提下，作為個別症狀的輔助照護，不得替代藥物治療、過量處置或心理社會支持。",
+          "precautions": "不得要求病人自行停用、減少或跳過 MOUD；單獨脫毒缺乏持續藥物治療會增加復用、過量與死亡風險。合併鎮靜安神中藥須警惕與 methadone／buprenorphine 之中樞抑制疊加。",
+          "co_management": "由成癮專科或基層醫療團隊主導 MOUD、naltrexone 啟用評估、過量衛教與 naloxone 配備；任何減量或停藥均須先諮詢成癮醫療團隊，並由團隊與病人共同決策",
+          "evidence": "clinical_judgment",
+          "source": "美國疾管署鴉片類使用疾患治療；美國疾管署 naloxone"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "The evidence reviewed for this card is insufficient to establish independent efficacy of acupuncture for opioid use disorder, prevention of return to opioid use, or overdose mortality. Acupuncture may be considered only as adjunctive symptom support in medically stable patients with the addiction-treatment team's knowledge and must not replace medication treatment, overdose management, or psychosocial support.",
+          "precautions": "Do not advise patients to independently discontinue, reduce, or skip MOUD; detoxification without ongoing medication treatment increases the risk of return to use, overdose, and death. Screen sedating herbs for additive CNS depression with methadone or buprenorphine.",
+          "co_management": "Addiction-medicine team leads MOUD, prescriber-directed naltrexone initiation intervals, overdose education, and naloxone access; any taper or discontinuation requires consultation and shared decision-making with the addiction-treatment team",
+          "evidence": "clinical_judgment",
+          "source": "CDC OUD Treatment; CDC Naloxone"
+        },
+        "sign_symptom_ids": [
+          "sym.anxiety",
+          "sym.low_mood",
+          "sym.nausea",
+          "sym.diarrhea"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Substance use disorder (opioids)",
+          "StatPearls — Opioid Use Disorder: Evaluation and Management (2024): https://pubmed.ncbi.nlm.nih.gov/31985959/",
+          "StatPearls — Opioid Withdrawal (2023): https://pubmed.ncbi.nlm.nih.gov/30252268/",
+          "StatPearls — Opioid Toxicity (2025): https://pubmed.ncbi.nlm.nih.gov/29262202/",
+          "CDC — Opioid Use Disorder: Treating: https://www.cdc.gov/overdose-prevention/hcp/clinical-care/opioid-use-disorder-treating.html",
+          "CDC — Lifesaving Naloxone: https://www.cdc.gov/stop-overdose/caring/naloxone.html",
+          "DailyMed (FDA SPL) — Naltrexone: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cd11c435-b0f0-4bb9-ae78-60f101f3703f",
+          "CDC — Naloxone Fact Sheet for Clinicians (2024): https://www.cdc.gov/overdose-prevention/media/pdfs/2024/04/Naloxone-Fact-Sheet_Clinician_4_11_2024.pdf"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 31985959 (2024)",
+            "CDC OUD Treatment"
+          ],
+          "summary_en": [
+            "StatPearls PMID 31985959 (2024)",
+            "CDC OUD Treatment"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 31985959 (2024)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 31985959 (2024)"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 31985959 (2024)",
+            "StatPearls Opioid Withdrawal PMID 30252268 (2023)",
+            "StatPearls Opioid Toxicity PMID 29262202 (2025)"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 31985959 (2024)",
+            "StatPearls Opioid Withdrawal PMID 30252268 (2023)",
+            "StatPearls Opioid Toxicity PMID 29262202 (2025)"
+          ],
+          "western_context_zh": [
+            "CDC OUD Treatment",
+            "CDC Naloxone",
+            "DailyMed Naltrexone label"
+          ],
+          "western_context_en": [
+            "CDC OUD Treatment",
+            "CDC Naloxone",
+            "DailyMed Naltrexone label"
+          ],
+          "red_flags_zh": [
+            "CDC Naloxone",
+            "StatPearls Opioid Toxicity PMID 29262202 (2025)"
+          ],
+          "red_flags_en": [
+            "CDC Naloxone",
+            "StatPearls Opioid Toxicity PMID 29262202 (2025)"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC OUD Treatment",
+            "CDC Naloxone"
+          ],
+          "acupuncture_scope_en": [
+            "CDC OUD Treatment",
+            "CDC Naloxone"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.measles",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.measles",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.measles",
+        "entity_type": "biomedical_condition",
+        "name_zh": "麻疹",
+        "name_en": "Measles (Rubeola)",
+        "category": "immune_misc",
+        "icd_hint": "B05",
+        "review_status": "draft",
+        "aliases_zh": [
+          "痳疹",
+          "麻疹病毒感染"
+        ],
+        "aliases_en": [
+          "Rubeola",
+          "Measles virus infection"
+        ],
+        "related_eastern_diseases": [
+          "tdis.ma_zhen"
+        ],
+        "summary_zh": "麻疹是由高度傳染性麻疹病毒經空氣氣溶膠傳播的法定通報急性發疹性傳染病，可由 MMR 疫苗有效預防；重症併發症包括肺炎、急性腦炎與罕見致命之亞急性硬化性全腦炎（SSPE），門診遇疑似個案須立即啟動空氣隔離並通報公衛單位。",
+        "summary_en": "Measles (rubeola) is an extremely contagious airborne, nationally notifiable viral exanthem preventable by the MMR vaccine; serious complications include pneumonia, acute encephalitis, and rare fatal subacute sclerosing panencephalitis (SSPE), requiring immediate airborne isolation and public-health notification upon clinic suspicion.",
+        "etiology_zh": "由副黏液病毒科麻疹病毒（Measles morbillivirus）引起，經空氣飛沫核與直接接觸呼吸道分泌物傳播，傳染力極高。一般傳染期為出疹前四日至出疹後四日，以出疹當日為第零日；免疫功能低下患者可能持續排出病毒，須於整個病程維持空氣傳播隔離。",
+        "etiology_en": "Caused by Measles morbillivirus (Paramyxoviridae), transmitted via airborne droplet nuclei and respiratory secretions with extreme contagiousness. Measles is usually infectious from four days before through four days after rash onset, with rash onset designated day zero; immunocompromised patients may shed virus longer and require airborne precautions throughout the illness.",
+        "western_pathology_zh": "麻疹病毒先感染免疫細胞，經淋巴組織及病毒血症播散，之後感染上皮組織。感染可能削弱既有免疫記憶，使患者康復後仍較易罹患其他感染。常見併發症包括中耳炎，嚴重併發症包括肺炎、急性腦炎及延遲發作的亞急性硬化性全腦炎（SSPE）。",
+        "western_pathology_en": "Measles virus infects immune cells and disseminates through lymphoid tissues and viremia before infecting epithelial tissues. Infection may impair preexisting immune memory and increase susceptibility to subsequent infections after recovery. Common complications include otitis media; serious complications include pneumonia, acute encephalitis, and delayed subacute sclerosing panencephalitis (SSPE).",
+        "western_context_zh": "臨床表現與潛伏期：暴露至前驅症狀（高燒、咳嗽、鼻炎流涕、結膜炎及具特異性之柯氏斑）平均約 11–12 日，至出疹（頭向足蔓延之紅斑丘疹）平均約 14 日，出疹時間可介於暴露後 7–21 日。曾接種疫苗或免疫功能低下者可能表現不典型，不可因缺少典型皮疹而排除麻疹。\n\n預防與暴露後預防（PEP）：兩劑 MMR 疫苗預防麻疹的效力約為 97%。所有麻疹暴露者須立即由公衛單位評估免疫狀態及暴露後預防（PEP）適應症。無禁忌的易感接觸者可於首次暴露後 72 小時內接種 MMR。具適應症者可於首次暴露後六日內接受免疫球蛋白（IG）。未滿六個月嬰兒、無麻疹免疫證據的孕婦及嚴重免疫抑制者應評估 IG；嚴重免疫抑制者不因既往接種疫苗而排除 IG。部分其他易感接觸者亦可依公衛指引考慮 IG。不得為等待檢驗而延誤適用的 PEP。\n\n門診空氣隔離與法定通報：麻疹為美國全國性通報疾病，疑似病例應立即通知當地公衛單位，不等待實驗室確診（華盛頓州要求醫療人員立即通報）。疑似麻疹患者應立即安排負壓空氣隔離病房（AIIR）；若診所沒有 AIIR，應暫時安排獨立關門房間並預先聯絡接收醫療機構。所有進入隔離空間的醫護人員，不論免疫狀態，均應使用經密合度測試的 N95 或更高防護等級呼吸防護具。病人離開後，依換氣率及感染控制規範決定空置時間；換氣條件不明時採兩小時保守原則。患者僅在能安全耐受且不妨礙呼吸或急救時配戴醫用口罩；不得因感染控制流程延誤緊急救護。",
+        "western_context_en": "Clinical presentation & incubation: Prodromal symptoms (high fever, cough, coryza, conjunctivitis, and pathognomonic Koplik spots) develop after approximately 11–12 days on average, and cephalocaudal maculopapular rash appears around day 14 (possible range 7–21 days after exposure). Previously vaccinated or immunocompromised patients may have atypical presentations; absence of classic rash does not exclude measles.\n\nPrevention & PEP: Two doses of MMR vaccine are approximately 97% effective against measles. All exposed individuals require prompt public-health assessment of immunity and eligibility for postexposure prophylaxis (PEP). Eligible susceptible contacts may receive MMR within 72 hours of initial exposure. Immune globulin (IG) may be administered within six days when indicated. Infants younger than six months, pregnant patients without evidence of immunity, and severely immunocompromised contacts require assessment for IG; severely immunocompromised contacts should receive indicated IG regardless of previous measles vaccination. Other susceptible contacts may also qualify under public-health guidance. Do not delay indicated PEP while awaiting laboratory results.\n\nClinic airborne isolation & reporting: Measles is nationally notifiable in the United States; report suspected cases immediately to local public-health authorities without awaiting laboratory confirmation (Washington State specifically requires immediate reporting). Immediately isolate suspected cases in an airborne infection isolation room (AIIR), or temporarily use a private closed room while arranging transfer with advance notification. All healthcare personnel entering the isolation space should wear a fit-tested N95 or higher-level respirator regardless of immune status. After departure, determine room clearance time per ventilation and infection-control guidance, using a conservative two-hour interval when ventilation is unknown. Apply a medical mask only when safely tolerated and when it does not interfere with breathing or emergency care; infection-control procedures must not delay emergency treatment.",
+        "risk_factors_zh": [
+          {
+            "factor": "未接種或未完整接種 MMR 疫苗（可預防之主要風險因子）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "美國疾管署麻疹臨床指引與疫苗手冊第 13 章"
+          },
+          {
+            "factor": "維生素 A 缺乏（增加重症與併發症風險；須依醫師指徵與年齡評估補充）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "美國疾管署麻疹臨床指引"
+          },
+          {
+            "factor": "年齡（未滿五歲幼童及二十歲以上成人）、懷孕及免疫功能低下（不可改變之重症風險因子）",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "美國疾管署麻疹臨床指引"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Unvaccinated or under-vaccinated MMR status (primary modifiable risk factor)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC Measles Clinical Overview & Pink Book Ch. 13"
+          },
+          {
+            "factor": "Vitamin A deficiency (elevates severity and complication risk; physician-directed age-appropriate dosing only)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CDC Measles Clinical Overview"
+          },
+          {
+            "factor": "Age (<5 years or adults >=20 years), pregnancy, and immunocompromise (non-modifiable severe-disease risk factors)",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "CDC Measles Clinical Overview"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "疑似或確診麻疹患者出現低血氧、呼吸困難、意識改變、嚴重嗜睡或癲癇發作（包括免疫功能低下或曾接種疫苗患者的不典型表現）。",
+            "urgency_level": "emergency",
+            "recommended_action": "立即啟動 EMS（911），評估呼吸與循環並提供必要急救，同時採取空氣傳播防護措施。患者能安全耐受且不妨礙呼吸或急救時，才配戴醫用口罩。提前通知救護人員、接收急診及公衛單位疑似麻疹暴露風險；不得因隔離或配戴口罩延誤緊急救護。",
+            "rationale": "可能提示麻疹肺炎、急性腦炎或其他危及生命的呼吸與神經系統併發症，且具有高度空氣傳染性。",
+            "source": "美國疾管署麻疹臨床與感染控制指引"
+          },
+          {
+            "finding": "門診發現疑似麻疹病例，包括典型發燒、呼吸道症狀及皮疹，或具有暴露史及不典型表現，但目前無立即危及生命的急症徵象。",
+            "urgency_level": "urgent",
+            "recommended_action": "立即採取空氣傳播隔離措施；患者能安全耐受時配戴醫用口罩，安排 AIIR 或暫時使用獨立關門房間，並預先通知接收醫療機構。所有進入人員須配戴經密合度測試的 N95 或更高等級呼吸防護具。立即通報當地公衛單位，不等待確診；患者離開後依換氣率決定房間空置時間，換氣條件不明時採兩小時保守原則。若出現急診紅旗，立即啟動 EMS（911），不得因隔離延誤急救。",
+            "rationale": "極高空氣傳播力危及候診區孕婦、嬰幼兒及免疫低下者，且接觸者需於 72 小時／6 日內評估 PEP",
+            "source": "美國疾管署麻疹感染控制指引；華盛頓州衛生廳指引"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Suspected or confirmed measles with hypoxemia, respiratory distress, altered consciousness, severe lethargy, or seizures, including atypical presentations in immunocompromised or previously vaccinated patients.",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediately activate EMS (911), assess breathing and circulation, provide necessary emergency care, and implement airborne precautions. Apply a medical mask only when safely tolerated and when it does not interfere with breathing or emergency care. Notify EMS, the receiving emergency department, and public health of the suspected measles exposure risk in advance. Do not delay emergency care for masking or isolation.",
+            "rationale": "May indicate measles pneumonia, acute encephalitis, or other potentially life-threatening respiratory or neurological complications, with substantial airborne transmission risk.",
+            "source": "CDC Measles Clinical Overview; CDC Infection Control Measles"
+          },
+          {
+            "finding": "Suspected measles identified in a clinical setting, including typical fever, respiratory symptoms and rash, or exposure history and atypical presentation, without immediately life-threatening emergency features.",
+            "urgency_level": "urgent",
+            "recommended_action": "Immediately implement airborne precautions. Provide a medical mask when safely tolerated, place the patient in an AIIR or temporarily in a private room with the door closed, and notify the receiving facility in advance. All entering personnel must wear a fit-tested N95 or higher-level respirator. Notify local public health immediately without waiting for confirmation. After departure, determine room clearance time according to ventilation, using a conservative two-hour interval when ventilation is unknown. If emergency red flags develop, activate EMS (911) immediately without delaying emergency care for isolation.",
+            "rationale": "Extreme airborne transmissibility endangers pregnant, infant, and immunocompromised contacts and requires time-critical PEP evaluation (72 hr MMR / 6 day IG)",
+            "source": "CDC Infection Control Measles; WA DOH Measles Guideline"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "不適用——疑似或確診急性麻疹嚴禁在常規針灸門診治療，必須立即隔離、通報並轉交西醫與公衛體系處置",
+          "precautions": "切勿將疑似麻疹留置候診室或進行常規針灸；立即以 AIIR／獨立關門房間隔離、全體進入人員配戴經密合度測試之 N95 以上呼吸防護具、依換氣率或保守兩小時空置房間並通報公衛單位。患者僅在能安全耐受且不妨礙呼吸或急救時配戴醫用口罩；不得因感染控制流程延誤緊急救護。",
+          "co_management": "立即通報公衛單位並由西醫主導確診、支持療法與接觸者 PEP；維生素 A 須由醫師按指徵及年齡給予，不可自行高劑量補充或取代 MMR 疫苗。",
+          "evidence": "guideline",
+          "source": "CDC 麻疹臨床指引、醫療機構麻疹感染控制指引、麻疹監測手冊第七章及華盛頓州麻疹通報與調查指引"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Not applicable — suspected or confirmed acute measles must never be treated in an outpatient acupuncture clinic; immediate isolation, reporting, and medical transfer are required",
+          "precautions": "Never keep a suspected measles patient in a shared waiting area or perform routine acupuncture; enforce immediate AIIR/private closed room isolation, fit-tested N95 or higher respirators for all entering personnel regardless of immune status, ventilation-based clearance (conservative two-hour vacancy if unknown), and immediate public-health reporting. Apply a medical mask only when safely tolerated and when it does not interfere with breathing or emergency care; infection-control procedures must not delay emergency treatment.",
+          "co_management": "Immediate public-health notification and medical management for confirmation, supportive care, and contact PEP; vitamin A is administered only by a clinician according to age and clinical indication and must never be self-dosed at high levels or substituted for MMR vaccination.",
+          "evidence": "guideline",
+          "source": "CDC Measles Clinical Overview; CDC Measles Infection Control Guidance; CDC Surveillance Manual Chapter 7; Washington State Measles Reporting and Investigation Guidelines"
+        },
+        "sign_symptom_ids": [
+          "sym.fever",
+          "sym.cough",
+          "sym.rash"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Viral infections (measles)",
+          "CDC — Measles Clinical Overview: https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+          "CDC — Infection Control in Healthcare Personnel (Measles / N95 / AIIR): https://www.cdc.gov/infection-control/hcp/measles/index.html",
+          "CDC — Measles: If You Are Sick or Exposed: https://www.cdc.gov/measles/if-sick-exposed/index.html",
+          "CDC — Surveillance Manual Chapter 7 (Measles PEP): https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-7-measles.html",
+          "CDC — Measles Vaccine Considerations: https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html",
+          "CDC — Pink Book Chapter 13 (Measles): https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html",
+          "Washington State DOH — Measles Reporting & Investigation Guideline: https://doh.wa.gov/sites/default/files/2025-08/420-063-Guideline-Measles.pdf",
+          "Science (2019) — Measles virus infection diminishes preexisting antibodies (immune amnesia): https://pubmed.ncbi.nlm.nih.gov/31672891/",
+          "CDC — First Aid for Seizures: https://www.cdc.gov/epilepsy/first-aid-for-seizures/",
+          "Washington State DOH — Measles (Rubeola) Notifiable Condition: https://doh.wa.gov/public-health-provider-resources/notifiable-conditions/measles"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "CDC Measles",
+            "CDC Pink Book Ch. 13"
+          ],
+          "summary_en": [
+            "CDC Measles",
+            "CDC Pink Book Ch. 13"
+          ],
+          "etiology_zh": [
+            "CDC Measles",
+            "CDC Measles Infection Control"
+          ],
+          "etiology_en": [
+            "CDC Measles",
+            "CDC Measles Infection Control"
+          ],
+          "western_pathology_zh": [
+            "CDC Measles",
+            "CDC Pink Book Ch. 13",
+            "PMID 31672891 (2019)"
+          ],
+          "western_pathology_en": [
+            "CDC Measles",
+            "CDC Pink Book Ch. 13",
+            "PMID 31672891 (2019)"
+          ],
+          "western_context_zh": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC Surveillance Manual Ch. 7",
+            "CDC Measles Vaccine Considerations",
+            "CDC Pink Book Ch. 13",
+            "Washington State DOH Measles Guideline"
+          ],
+          "western_context_en": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC Surveillance Manual Ch. 7",
+            "CDC Measles Vaccine Considerations",
+            "CDC Pink Book Ch. 13",
+            "Washington State DOH Measles Guideline"
+          ],
+          "red_flags_zh": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC If You Are Sick or Exposed (Measles)",
+            "Washington State DOH Measles Guideline"
+          ],
+          "red_flags_en": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC If You Are Sick or Exposed (Measles)",
+            "Washington State DOH Measles Guideline"
+          ],
+          "acupuncture_scope_zh": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC Surveillance Manual Ch. 7",
+            "Washington State DOH Measles Guideline"
+          ],
+          "acupuncture_scope_en": [
+            "CDC Measles",
+            "CDC Measles Infection Control",
+            "CDC Surveillance Manual Ch. 7",
+            "Washington State DOH Measles Guideline"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.breast_lump",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.breast_lump",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.breast_lump",
+        "entity_type": "biomedical_condition",
+        "name_zh": "乳房腫塊",
+        "name_en": "Breast Lump (Palpable Breast Mass)",
+        "category": "gyn_fertility",
+        "icd_hint": "N63",
+        "review_status": "draft",
+        "aliases_zh": [
+          "可觸及乳房腫塊",
+          "乳腺腫塊",
+          "乳房結節"
+        ],
+        "aliases_en": [
+          "Palpable breast mass",
+          "Breast mass",
+          "Breast nodule"
+        ],
+        "summary_zh": "乳房腫塊涵蓋纖維腺瘤、單純囊腫、纖維囊腫變化、乳腺炎膿瘍與乳癌等良惡性鑑別；任何新發或持續可觸及腫塊均不可僅憑觸診判定良性，必須轉診西醫進行臨床理學檢查、影像（超音波／乳房攝影）與必要組織切片之「三合一評估」。",
+        "summary_en": "A palpable breast lump encompasses benign lesions (fibroadenoma, simple cyst, fibrocystic changes, mastitis/abscess) and breast malignancy; no new or persistent mass can be declared benign by palpation alone and all require medical 'triple assessment' (clinical exam, targeted imaging, and tissue sampling when indicated).",
+        "etiology_zh": "良性常見原因為纖維腺瘤（年輕女性多見，圓滑有彈性可移動）、單純乳房囊腫、荷爾蒙週期相關纖維囊腫變化、脂肪壞死與哺乳期乳腺炎／膿瘍；惡性原因主要為侵襲性乳腺管癌、小葉癌及炎性乳癌。",
+        "etiology_en": "Common benign etiologies include fibroadenoma (younger women; smooth, rubbery, mobile), simple cysts, hormonally responsive fibrocystic changes, fat necrosis, and lactational mastitis/abscess; malignant etiologies include invasive ductal carcinoma, lobular carcinoma, and inflammatory breast cancer.",
+        "western_pathology_zh": "纖維腺瘤為終末導管小葉單位之良性間質與上皮增生；纖維囊腫變化反映雌激素／黃體素波動所致導管擴張、囊泡形成與間質纖維化；惡性腫瘤則為上皮細胞克隆性異常增生，突破基底膜浸潤周圍實質，並可經淋巴管轉移至腋下淋巴結。侵襲性乳癌可侵犯周圍乳房組織，腫瘤侵犯或周圍纖維化造成的 Cooper 韌帶牽拉可能形成皮膚凹陷。乳頭內縮、皮膚變化及腋下淋巴結腫大亦可能是乳癌警訊，但均須結合影像與必要組織檢查判斷。",
+        "western_pathology_en": "Fibroadenomas represent benign fibroepithelial proliferation of the terminal duct lobular unit; fibrocystic change reflects hormonal ductal dilation, cyst formation, and stromal fibrosis. Malignancy arises from clonal epithelial proliferation invading stroma, with possible lymphatic spread to axillary nodes. Invasive breast cancer may infiltrate surrounding breast tissue. Tumor involvement or surrounding fibrosis causing traction on Cooper ligaments may produce skin dimpling. Nipple retraction, skin changes, and axillary lymphadenopathy may also be warning signs of breast cancer and require assessment with appropriate imaging and tissue sampling when indicated.",
+        "western_context_zh": "三合一評估與年齡影像分流（ACR Appropriateness Criteria）：未滿 30 歲女性通常先行靶向乳房超音波；30–39 歲可依臨床情況選用超音波、診斷性乳房攝影或乳房斷層合成攝影（DBT）；40 歲以上通常先行診斷性乳房攝影或斷層合成攝影，必要時加做超音波。孕期、哺乳期及男性乳房腫塊須依適用指南個別評估。\n\n切片指徵與陰性影像限制：任何新發或持續可觸及的乳房腫塊，即使柔軟、可移動或無痛，也須安排及時診斷性評估。影像可疑、臨床高度可疑或臨床與影像結果不一致時，須由乳房專科評估是否進行組織切片；陰性影像不能單獨排除高度可疑的可觸及腫塊。",
+        "western_context_en": "Triple assessment & age-stratified imaging (ACR Appropriateness Criteria): Targeted ultrasound is generally the initial test for women younger than 30; for ages 30–39, ultrasound, diagnostic mammography, or digital breast tomosynthesis (DBT) may be appropriate; at age 40 or older, diagnostic mammography or tomosynthesis is generally the initial study with ultrasound as indicated. Pregnancy, lactation, and male breast masses require population-specific assessment.\n\nBiopsy & negative-imaging caveat: Any new or persistent palpable breast mass warrants timely diagnostic evaluation, even if soft, mobile, or painless. Suspicious imaging, strongly suspicious examination findings, or clinical-imaging discordance requires specialist assessment for tissue biopsy; negative imaging alone does not exclude a clinically suspicious palpable mass.",
+        "risk_factors_zh": [
+          {
+            "factor": "年齡增長、乳癌個人或家族史、BRCA1/BRCA2 基因突變或既往胸部放射治療",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 32809592 (2025)"
+          },
+          {
+            "factor": "停經後肥胖、飲酒或長期合併荷爾蒙替代療法（惡性風險因子）",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 32809592 (2025)"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Advancing age, personal or family history of breast cancer, BRCA1/BRCA2 mutation, or prior chest radiation",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "StatPearls PMID 32809592 (2025)"
+          },
+          {
+            "factor": "Postmenopausal obesity, alcohol use, or prolonged combined hormone replacement therapy (malignancy risk factors)",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "StatPearls PMID 32809592 (2025)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "任何新發或持續可觸及的乳房腫塊（即使柔軟、可移動或無痛），或出現質硬固定、皮膚凹陷／橘皮樣變化、乳頭內縮、單側血性乳頭分泌物或腋下淋巴結腫大",
+            "urgency_level": "urgent",
+            "recommended_action": "儘速轉介醫療／乳房專科接受適齡影像檢查；臨床高度可疑或與影像不一致時由專科評估組織切片（陰性影像不可單獨排除惡性）",
+            "rationale": "需及時鑑別乳癌、發炎性乳癌及其他乳房病變，不可憑觸診柔軟或單次陰性影像延誤評估",
+            "source": "美國放射學會適當性準則：可觸及乳房腫塊 (PMID 37236740)"
+          },
+          {
+            "finding": "疑似乳房感染／乳腺炎合併發燒、紅腫擴大或波動性膿瘍",
+            "urgency_level": "urgent",
+            "recommended_action": "當日醫療評估抗菌治療、超音波檢查或引流，並於治療後追蹤排除發炎性乳癌",
+            "rationale": "疑似乳房膿瘍須及時接受醫療評估，確診膿瘍通常需要適當引流，並依臨床情況決定抗菌治療。乳房發炎不一定皆為細菌感染。持續、進展或治療後未改善的乳房紅腫，須儘速接受乳房專科評估，以排除發炎性乳癌等其他病因。",
+            "source": "ABM Protocol #36（乳腺炎譜系；適用哺乳族群）"
+          },
+          {
+            "finding": "疑似乳房感染合併意識改變、循環不穩定、呼吸急促或其他敗血症警訊",
+            "urgency_level": "emergency",
+            "recommended_action": "立即啟動 EMS（911）或轉送急診進行敗血症急救與靜脈抗生素治療",
+            "rationale": "乳腺感染併發全身性敗血症具生命危險",
+            "source": "美國疾管署敗血症"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Any new or persistent palpable breast mass (even if soft, mobile, or painless), or firm/fixed mass, skin dimpling/peau d'orange, nipple retraction, unilateral bloody nipple discharge, or axillary lymphadenopathy",
+            "urgency_level": "urgent",
+            "recommended_action": "Prompt referral for age-appropriate diagnostic breast imaging; suspicious imaging, strong clinical suspicion, or clinical-imaging discordance requires specialist biopsy assessment (negative imaging alone does not exclude malignancy)",
+            "rationale": "Timely evaluation is required to detect breast cancer and inflammatory breast cancer without false reassurance from benign palpation features or negative imaging alone",
+            "source": "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)"
+          },
+          {
+            "finding": "Suspected breast infection/mastitis with fever, spreading erythema, or fluctuant abscess",
+            "urgency_level": "urgent",
+            "recommended_action": "Same-day medical evaluation for antimicrobial therapy, ultrasound/drainage, and follow-up to exclude inflammatory breast cancer if erythema persists",
+            "rationale": "Suspected breast abscess requires timely medical assessment. Confirmed abscess generally requires appropriate drainage, with antimicrobial treatment determined by the clinical circumstances. Breast inflammation is not invariably bacterial. Persistent, progressive, or treatment-resistant breast erythema or swelling requires prompt breast-specialist evaluation to exclude inflammatory breast cancer and other causes.",
+            "source": "ABM Protocol #36 — Mastitis Spectrum (applies to lactating patients)"
+          },
+          {
+            "finding": "Suspected breast infection accompanied by altered mental status, hemodynamic instability, tachypnea, or other signs of sepsis",
+            "urgency_level": "emergency",
+            "recommended_action": "Immediate EMS/ED evaluation for sepsis resuscitation and intravenous antimicrobial therapy",
+            "rationale": "Systemic sepsis secondary to breast infection is life-threatening",
+            "source": "CDC Sepsis"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "未確診乳房腫塊嚴禁作為針灸治療對象；僅於西醫完成三合一評估確診為良性纖維囊腫變化之週期性脹痛，或確診乳癌正規治療期間之症狀支持（如化療噁心、潮熱）時，方可考量遠端輔助照護",
+          "precautions": "絕不直接針刺乳房腫塊、乳腺實質、可疑病灶或腋下淋巴結；切勿因中醫疏肝理氣調理而延誤任何乳房影像或切片檢查；胸壁進針另須防範氣胸",
+          "co_management": "所有新發或持續可觸及乳房腫塊一律先轉診西醫完成三合一診斷，確診後依專科計畫決定是否合用輔助症狀照護",
+          "evidence": "clinical_judgment",
+          "source": "StatPearls PMID 32809592 (2025)"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "Undiagnosed breast lumps must never be treated with acupuncture; adjunctive distal care may be considered only after triple assessment confirms benign cyclic mastalgia or for oncology symptom support during formal cancer treatment",
+          "precautions": "Never needle directly into a breast lump, breast parenchyma, suspicious skin change, or axillary lymph nodes; never delay diagnostic imaging or biopsy; observe thoracic pneumothorax precautions",
+          "co_management": "Refer all new or persistent palpable breast lumps for medical triple assessment first; coordinate any subsequent supportive care with primary care or oncology",
+          "evidence": "clinical_judgment",
+          "source": "StatPearls PMID 32809592 (2025)"
+        },
+        "sign_symptom_ids": [
+          "sym.fever"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Breast conditions (lumps)",
+          "StatPearls — New Palpable Breast Mass (2025): https://pubmed.ncbi.nlm.nih.gov/32809592/",
+          "ACR Appropriateness Criteria (2022 Update, J Am Coll Radiol 2023) — Palpable Breast Masses: https://pubmed.ncbi.nlm.nih.gov/37236740/",
+          "Academy of Breastfeeding Medicine — Clinical Protocol #36: The Mastitis Spectrum (lactating patients): https://www.bfmed.org/assets/ABM%20Protocol%20%2336.pdf",
+          "CDC — About Sepsis: https://www.cdc.gov/sepsis/about/index.html",
+          "The Pushing Sign for Early Skin Tethering in Breast Cancer (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8682950/",
+          "NCI — Signs and Symptoms of Breast Cancer: https://www.cancer.gov/types/breast/symptoms"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "StatPearls PMID 32809592 (2025)",
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)"
+          ],
+          "summary_en": [
+            "StatPearls PMID 32809592 (2025)",
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)"
+          ],
+          "etiology_zh": [
+            "StatPearls PMID 32809592 (2025)"
+          ],
+          "etiology_en": [
+            "StatPearls PMID 32809592 (2025)"
+          ],
+          "western_pathology_zh": [
+            "StatPearls PMID 32809592 (2025)",
+            "PMC8682950 (2021)",
+            "NCI Breast Cancer Symptoms"
+          ],
+          "western_pathology_en": [
+            "StatPearls PMID 32809592 (2025)",
+            "PMC8682950 (2021)",
+            "NCI Breast Cancer Symptoms"
+          ],
+          "western_context_zh": [
+            "StatPearls PMID 32809592 (2025)",
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)"
+          ],
+          "western_context_en": [
+            "StatPearls PMID 32809592 (2025)",
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)"
+          ],
+          "red_flags_zh": [
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)",
+            "ABM Protocol #36 — Mastitis Spectrum (applies to lactating patients)",
+            "CDC Sepsis"
+          ],
+          "red_flags_en": [
+            "ACR Appropriateness Criteria — Palpable Breast Masses (PMID 37236740)",
+            "ABM Protocol #36 — Mastitis Spectrum (applies to lactating patients)",
+            "CDC Sepsis"
+          ],
+          "acupuncture_scope_zh": [
+            "StatPearls PMID 32809592 (2025)"
+          ],
+          "acupuncture_scope_en": [
+            "StatPearls PMID 32809592 (2025)"
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "package20.batch1.cond.implanted_devices",
+      "op": "add_record",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.implanted_devices",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "cond.implanted_devices",
+        "entity_type": "biomedical_condition",
+        "name_zh": "體內植入裝置與醫療填充物安全",
+        "name_en": "Implanted Medical Devices & Aesthetic Enhancements",
+        "category": "immune_misc",
+        "icd_hint": "Z95.0 (pacemaker only; select device-specific Z95/Z96/Z98 codes per actual implant)",
+        "review_status": "draft",
+        "aliases_zh": [
+          "心律調節器與除顫器",
+          "乳房植入物",
+          "人工關節置換物",
+          "醫美填充物與肉毒桿菌注射後"
+        ],
+        "aliases_en": [
+          "Pacemakers and ICDs",
+          "Breast implants",
+          "Prosthetic joints",
+          "Dermal fillers and botulinum toxin"
+        ],
+        "summary_zh": "本卡涵蓋多類體內植入裝置（心律調節器、植入式去顫器 ICD、神經刺激器、乳房植入物、人工關節）及醫美處置（填充物、埋線、肉毒桿菌毒素注射）之針灸操作安全。常規門診對心律調節器、ICD 及植入式電子刺激裝置患者應全身避免電針（包含遠端肢體）；各類裝置須依實際裝置選碼並遵循對應安全證據層級。",
+        "summary_en": "This card covers acupuncture safety considerations across multiple implanted devices (pacemakers, ICDs, neurostimulators, breast implants, prosthetic joints) and cosmetic procedures (dermal fillers, embedded threads, botulinum toxin). Routine electroacupuncture should be avoided anywhere on the body—including distal limbs—in patients with pacemakers, ICDs, or other implanted electronic stimulators; diagnosis codes and evidence tiers must match the specific device.",
+        "etiology_zh": "體內植入物與醫美介入屬異物與醫療處置狀態，分為心臟電子裝置（心律調節器、ICD）、非心臟植入式電子神經刺激器（深腦／脊髓／迷走神經刺激器）、構造性假體（人工關節、乳房植入物）及皮膚軟組織醫美材料（玻尿酸等填充物、埋線、肉毒桿菌毒素注射）。",
+        "etiology_en": "Implanted devices and cosmetic interventions span distinct categories: cardiac electronic devices (pacemakers, ICDs), non-cardiac implanted electronic neurostimulators (deep brain, spinal cord, vagus nerve stimulators), structural prostheses (arthroplasties, breast implants), and soft-tissue cosmetic interventions (dermal fillers, embedded threads, botulinum toxin).",
+        "western_pathology_zh": "植入式電子裝置具電磁干擾（EMI）潛在風險；乳房植入物周圍直接穿刺或接觸植入物存在損傷與感染風險（胸壁操作另具氣胸風險，而直接針灸導致莢膜攣縮之因果證據尚未確立）；人工關節腔穿透或鄰近組織針刺可致嚴重假體周圍感染；填充物注射可能造成血管阻塞、組織缺血及視力嚴重損害；埋入式金屬針體已有移位病例報告。針灸直接穿刺既有填充物或埋線的特定併發症發生率與因果證據仍不足，基於保守安全原則應避免直接穿刺。尚無充分直接證據確立針灸對肉毒桿菌毒素擴散之影響或統一安全等待期限。",
+        "western_pathology_en": "Implanted electronic devices carry potential electromagnetic interference (EMI) risks. Direct penetration or needling contacting a breast implant carries implant-damage and infection risks (thoracic needling also carries pneumothorax risk; a causal link between acupuncture and capsular contracture has not been established). Prosthetic joint penetration or adjacent needling risks periprosthetic joint infection. Dermal filler injections can cause vascular occlusion, tissue ischemia, and severe visual injury. Migration of embedded metallic acupuncture fragments has been documented in case reports. Evidence defining the incidence and causality of complications from needling through existing filler deposits or threads is insufficient; direct penetration should be avoided as a conservative safety precaution. Direct evidence establishing acupuncture-related botulinum toxin diffusion or a universal waiting interval is insufficient.",
+        "western_context_zh": "逐類操作安全與證據層級：\n- 心律調節器、ICD 及植入式電子刺激裝置（CNT 指引）：具植入式心臟電子裝置者須避免軀幹電針。具心律調節器、ICD 或其他植入式電子刺激裝置者，常規針灸門診應避免全身電針，包括遠端肢體。特殊治療需求須由相關專科與裝置管理團隊個別評估；此評估不代表已解除 CNT 的安全限制。（CCAHM《潔針技術手冊》第 7 版第 47 頁）2026 年 11 人永久雙腔心律調節器前導研究（PMC13299824）未觀察到干擾，但不能推論 ICD 或其他刺激裝置安全。\n- 乳房植入物（FDA 安全資訊；CNT 氣胸防護）：乳房植入物周圍應避免直接穿刺及可能接觸植入物的操作，以降低理論上的植入物損傷及感染風險；胸壁操作另具氣胸風險。疑似植入物破裂應轉整形外科評估。\n- 人工關節（病例報告 PMID 42077234）：人工關節患者不得穿刺人工關節腔或假體；鄰近組織的針刺仍有感染風險，即使遵守潔針技術亦不能保證消除風險。近期手術、未癒合傷口、疑似感染或不明原因關節痛者，應暫停局部治療並轉骨科評估。\n- 填充物、埋線與肉毒桿菌毒素（FDA 仿單／病例報告 PMID 39699410；保守臨床建議）：記錄種類、部位與日期，避免直接穿刺填充物或埋線，近期注射區域依原處置醫師指示保守避讓。注射後出現異常疼痛（不需達到劇烈程度）、視力改變、注射部位附近皮膚蒼白、灰色或藍色變化、中風徵象、吞嚥困難、全身肌無力或呼吸困難時，須立即啟動緊急醫療處置。",
+        "western_context_en": "Device-by-device safety & evidence tiers:\n- Pacemakers, ICDs & implanted electronic stimulators (CNT guideline): Avoid electroacupuncture on the trunk in patients with implanted cardiac devices. Routine outpatient electroacupuncture should be avoided anywhere on the body, including distal limbs, in patients with pacemakers, ICDs, or other implanted electronic stimulators. Exceptional treatment considerations require individualized specialist and device-management assessment; such assessment does not override CNT safety restrictions. (CCAHM Clean Needle Technique Manual 7th ed., p. 47) The 2026 11-patient dual-chamber permanent pacemaker pilot (PMC13299824) observed no EMI under controlled conditions, but cannot be extrapolated to ICDs or other stimulators.\n- Breast implants (FDA safety info; CNT pneumothorax section): Avoid direct penetration or needling that could contact a breast implant due to potential implant damage and infection; thoracic needling also carries pneumothorax risk. Refer suspected rupture to plastic surgery.\n- Prosthetic joints (case-report evidence PMID 42077234): Do not penetrate a prosthetic joint or implant. Needling adjacent tissues still carries infection risk despite appropriate Clean Needle Technique. Defer local treatment and seek orthopedic assessment for recent surgery, unhealed wounds, suspected infection, or unexplained joint pain.\n- Dermal fillers, threads & botulinum toxin (FDA labeling / case report PMID 39699410; conservative clinical recommendation): Document type, location, and date; avoid direct penetration of filler deposits or threads and follow the treating clinician's precautions for recently injected areas. Unusual pain (it need not be severe), visual changes, white, gray or blue skin discoloration near an injection site, stroke symptoms, dysphagia, generalized weakness, or respiratory difficulty after these procedures requires immediate emergency care.",
+        "risk_factors_zh": [
+          {
+            "factor": "未於初診完整詢問體內電子裝置、義乳、人工關節或近期醫美注射史",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CCAHM 潔針技術手冊（第 7 版）"
+          },
+          {
+            "factor": "糖尿病及免疫抑制與人工關節周圍感染風險增加相關",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "PMID 25575769（2015，系統性回顧）"
+          },
+          {
+            "factor": "未經充分風險評估即在人工關節鄰近組織進行針刺，或未遵守潔針技術，屬應避免的操作風險。現有病例報告不足以量化針灸相關人工關節周圍感染的發生率。",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CCAHM 潔針技術手冊（第 7 版）；PMID 42077234（2026，病例報告）"
+          }
+        ],
+        "risk_factors_en": [
+          {
+            "factor": "Incomplete intake screening for implanted electronic devices, breast implants, arthroplasties, or recent aesthetic injections",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CCAHM Clean Needle Technique Manual (7th ed.)"
+          },
+          {
+            "factor": "Diabetes and immunosuppression are associated with increased risk of periprosthetic joint infection",
+            "direction": "increases",
+            "modifiable": false,
+            "source": "PMID 25575769 (2015, systematic review)"
+          },
+          {
+            "factor": "Needling adjacent to prosthetic joints without adequate risk assessment, or failure to adhere to Clean Needle Technique, represents an avoidable procedural risk. Existing case reports are insufficient to quantify the incidence of acupuncture-related periprosthetic joint infection.",
+            "direction": "increases",
+            "modifiable": true,
+            "source": "CCAHM Clean Needle Technique Manual (7th ed.); PMID 42077234 (2026, case report)"
+          }
+        ],
+        "red_flags_zh": [
+          {
+            "finding": "胸痛、呼吸困難、昏厥、疑似氣胸、持續心律異常、疑似 ICD 異常放電；或醫美注射後出現異常疼痛、視力改變、注射部位附近皮膚蒼白、灰色或藍色變化、中風徵象、吞嚥困難、全身肌無力或呼吸困難。",
+            "urgency_level": "emergency",
+            "recommended_action": "立即停止治療並啟動 EMS（911），評估呼吸與循環並採取適當急救措施。不得強制所有患者平臥或因起針而延誤急救；若失去反應且無正常呼吸，應開始 CPR 並使用 AED。",
+            "rationale": "心臟電子裝置異常、氣胸、血管栓塞缺血或肉毒桿菌毒素遠端擴散均屬立即危及生命或視力之急症",
+            "source": "CCAHM 潔針技術手冊（第 7 版）第 45–47、10–12 頁；美國食藥署真皮填充物；美國食藥署 BOTOX 仿單"
+          },
+          {
+            "finding": "假體或植入物鄰近區域出現局部紅腫熱痛、滲液、不明原因人工關節痛或疑似植入物破裂，且無急診紅旗",
+            "urgency_level": "urgent",
+            "recommended_action": "立即暫停局部針灸並安排當日緊急醫療評估。若合併發燒、寒顫等可能的全身性感染徵象，須立即接受醫療評估；若疑似敗血症、出現低血壓、意識改變或呼吸循環不穩，立即啟動 EMS（911），不得等待原手術醫師門診。",
+            "rationale": "人工關節周圍感染與植入物感染須及時醫療／專科評估，進展為敗血症時屬急診適應症",
+            "source": "PMID 42077234（2026，病例報告）；美國食藥署乳房植入物風險；美國疾管署敗血症"
+          }
+        ],
+        "red_flags_en": [
+          {
+            "finding": "Chest pain, respiratory distress, syncope, suspected pneumothorax, persistent arrhythmia, or suspected inappropriate ICD discharge; or unusual pain, visual changes, white, gray or blue skin discoloration near an injection site, stroke symptoms, dysphagia, generalized weakness, or respiratory difficulty following an aesthetic injection.",
+            "urgency_level": "emergency",
+            "recommended_action": "Stop treatment and activate EMS (911); assess breathing and circulation and provide appropriate emergency care. Do not mandate a supine position or delay emergency response for needle removal. Initiate CPR and use an AED if the patient is unresponsive and not breathing normally.",
+            "rationale": "Cardiac device malfunction, pneumothorax, vascular occlusion, or distant botulinum toxin spread are immediate life- or vision-threatening emergencies",
+            "source": "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax); FDA Dermal Fillers; FDA BOTOX Label"
+          },
+          {
+            "finding": "Localized redness, swelling, warmth, pain or drainage near an implant or prosthesis, unexplained prosthetic joint pain, or suspected implant rupture without emergency red flags",
+            "urgency_level": "urgent",
+            "recommended_action": "Defer local acupuncture and arrange same-day urgent medical evaluation. Fever, chills, or other possible signs of systemic infection require immediate medical assessment. Activate EMS (911) immediately for suspected sepsis, hypotension, altered mental status, or respiratory or circulatory instability; do not wait for an appointment with the original surgeon.",
+            "rationale": "Periprosthetic and implant infections require prompt evaluation and escalate to emergency care if systemic sepsis signs appear",
+            "source": "PMID 42077234 (2026, case report); FDA Breast Implant Risks; CDC Sepsis"
+          }
+        ],
+        "acupuncture_scope_zh": {
+          "can_treat": "本卡為多類植入裝置及醫美處置的操作安全集合；植入物本身非針灸治療對象，具植入裝置者須依個別裝置規範決定是否適合徒手遠端針灸",
+          "precautions": "具植入式心臟電子裝置者須避免軀幹電針。具心律調節器、ICD 或其他植入式電子刺激裝置者，常規針灸門診應避免全身電針，包括遠端肢體。特殊治療需求須由相關專科與裝置管理團隊個別評估；此評估不代表已解除 CNT 的安全限制。禁止穿刺乳房植入物、人工關節腔、填充物或埋線；鄰近人工關節針刺即使遵守潔針技術仍具感染風險；近期肉毒桿菌毒素／填充物注射區保守避讓。",
+          "co_management": "特殊電針需求須由相關專科及裝置管理團隊個別評估。無急症徵象的疑似植入物感染或破裂應安排當日醫療評估；任何急診紅旗均須立即啟動緊急醫療處置，不得僅因血流動力學穩定而降低轉介急迫程度。",
+          "evidence": "clinical_judgment",
+          "source": "電針安全依 CCAHM CNT Manual 第 7 版；假體／埋線含病例報告（PMID 42077234、39699410）；填充物與肉毒桿菌避讓屬保守臨床建議"
+        },
+        "acupuncture_scope_en": {
+          "can_treat": "This card covers safety considerations across multiple implants and cosmetic procedures; implants themselves are not treated with acupuncture, and suitability for manual distal acupuncture depends on device-specific precautions",
+          "precautions": "Avoid electroacupuncture on the trunk in patients with implanted cardiac devices. Routine outpatient electroacupuncture should be avoided anywhere on the body, including distal limbs, in patients with pacemakers, ICDs, or other implanted electronic stimulators. Exceptional treatment considerations require individualized specialist and device-management assessment; such assessment does not override CNT safety restrictions. Never penetrate breast implants, prosthetic joints, dermal fillers, or embedded threads; adjacent needling near prosthetic joints still carries infection risk despite CNT; conservatively avoid recently injected filler/botulinum sites.",
+          "co_management": "Any exceptional consideration of electroacupuncture requires individualized assessment by the relevant specialist and device-management team. Suspected implant infection or rupture without emergency features requires same-day medical assessment. Any emergency red flag requires immediate emergency management, regardless of hemodynamic stability.",
+          "evidence": "clinical_judgment",
+          "source": "Electroacupuncture per CCAHM CNT Manual 7th ed.; prosthetic/thread risks include case reports (PMID 42077234, 39699410); filler/botulinum precautions are conservative clinical recommendations"
+        },
+        "sign_symptom_ids": [
+          "sym.chest_pain",
+          "sym.palpitations",
+          "sym.dizziness",
+          "sym.joint_swelling",
+          "sym.fever"
+        ],
+        "sources": [
+          "NCBAHM 2026 BIO Exam Content Outline Appendix A: Implants (pacemakers, breasts, enhancements, Botox)",
+          "CCAHM — Clean Needle Technique Manual (7th ed., electroacupuncture pp. 45–47; pneumothorax pp. 10–12): https://www.ccahm.org/Document.asp?DocID=10950",
+          "FDA — Risks and Complications of Breast Implants: https://www.fda.gov/medical-devices/breast-implants/risks-and-complications-breast-implants",
+          "FDA — Dermal Fillers (Soft Tissue Fillers): https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/dermal-fillers-soft-tissue-fillers",
+          "FDA Labeling — BOTOX Cosmetic (onabotulinumtoxinA) Prescribing Information, October 2024: https://www.accessdata.fda.gov/drugsatfda_docs/Label/2024/103000s5316s5319s5323s5326s5331lbl.pdf",
+          "Europace (2026) — 11-patient permanent dual-chamber pacemaker pilot (no EMI observed; cannot be extrapolated to ICDs): https://pmc.ncbi.nlm.nih.gov/articles/PMC13299824/",
+          "Europace (2005) — Acupuncture triggering inappropriate ICD shocks: case report: https://pubmed.ncbi.nlm.nih.gov/15670973/",
+          "Case Rep Orthop (2026) — Periprosthetic Joint Infection Following Acupuncture (case report): https://pubmed.ncbi.nlm.nih.gov/42077234/",
+          "J Hosp Infect (2015) — Risk factors for periprosthetic joint infection: systematic review and meta-analysis: https://pubmed.ncbi.nlm.nih.gov/25575769/",
+          "Einstein (Sao Paulo) (2024) — Migration of metallic acupuncture threads from breast to right ventricle (case report): https://pubmed.ncbi.nlm.nih.gov/39699410/",
+          "CDC — About Sepsis: https://www.cdc.gov/sepsis/about/index.html"
+        ],
+        "field_sources": {
+          "summary_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)"
+          ],
+          "summary_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)"
+          ],
+          "etiology_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)"
+          ],
+          "etiology_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)"
+          ],
+          "western_pathology_zh": [
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers"
+          ],
+          "western_pathology_en": [
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers"
+          ],
+          "western_context_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers",
+            "FDA BOTOX Label",
+            "PMID 15670973 (2005, case report)"
+          ],
+          "western_context_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers",
+            "FDA BOTOX Label",
+            "PMID 15670973 (2005, case report)"
+          ],
+          "red_flags_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMID 42077234 (2026, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers",
+            "FDA BOTOX Label",
+            "CDC Sepsis"
+          ],
+          "red_flags_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMID 42077234 (2026, case report)",
+            "FDA Breast Implant Risks",
+            "FDA Dermal Fillers",
+            "FDA BOTOX Label",
+            "CDC Sepsis"
+          ],
+          "acupuncture_scope_zh": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Dermal Fillers"
+          ],
+          "acupuncture_scope_en": [
+            "CCAHM Clean Needle Technique Manual (7th ed.), pp. 45–47 (electroacupuncture), 10–12 (pneumothorax)",
+            "PMC13299824 (2026)",
+            "PMID 42077234 (2026, case report)",
+            "PMID 39699410 (2024, case report)",
+            "FDA Dermal Fillers"
+          ]
+        }
+      }
+    }
+  ]
+}

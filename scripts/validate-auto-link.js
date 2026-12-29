@@ -198,6 +198,7 @@ check("A7:補就診日期面板只列、只開原本的編輯框,不自己填日
   check("真的索引:表上每一列只寫代號(含補零)都連得到(一碼兩卡的除外)", offRows.length === 0, offRows);
   check("真的索引:一碼兩卡(M-HN-20)只寫代號不猜", lp("M-HN-20").codes.length === 0 && lp("M-HN-20").ambiguous.length === 1);
   check("真的索引:沒來源的 M-UE-48 / 肩前 照舊列為對不到", lp("M-UE-48 / 肩前").codes.length === 0 && lp("M-UE-48 / 肩前").unmatched.length === 2, lp("M-UE-48 / 肩前"));
+  check("真的索引:肩前(EX-UE18)只能手動選 —— 中文名、拼音、別名、代號都不自動連(SOL 2026-12-29 自動選穴禁止)", ["肩前", "肩前穴", "肩內陵", "Jianqian", "EX-UE18"].every((x) => !lp(x).codes.includes("EX-UE18")) && !pIdx.codes.has("EX-UE18"), ["肩前", "Jianqian", "EX-UE18"].map(lp));
   check("真的索引:代號跟名字對到不同卡 → 不連、列出來", lp("M-HN-06 / 太陽").codes.length === 0 && lp("M-HN-06 / 太陽").ambiguous.length === 1, lp("M-HN-06 / 太陽"));
   check("真的索引:「M 代號 / 另一個代號」兩個都列,不吞掉另一個(畫面上因此不判成單一穴)", (() => { const x = lp("M-HN-06 / ST2"); return x.codes.join() === "EX-HN4,ST2"; })(), lp("M-HN-06 / ST2"));
   check("真的索引:一個 token 裡混經穴與 M 代號,依出現順序都連;沒來源的 M 代號列出來", (() => { const x = lp("ST4 ST6 M-HN-06(Yuyao) M-UE-48(Jianqian)"); return x.codes.join() === "ST4,ST6,EX-HN4" && x.unmatched.includes("M-UE-48"); })(),

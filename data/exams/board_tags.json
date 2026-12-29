@@ -41,22 +41,22 @@
     },
     "ACPL Appendix A": {
       "entries": 28,
-      "matched": 27,
-      "unmatched": 1
+      "matched": 28,
+      "unmatched": 0
     },
     "BIO Appendix A": {
       "entries": 118,
-      "matched": 69,
-      "unmatched": 49,
+      "matched": 73,
+      "unmatched": 45,
       "examples": 110,
-      "examples_matched": 85
+      "examples_matched": 87
     },
     "BIO Appendix C": {
       "entries": 14,
       "matched": 0,
       "unmatched": 14,
       "examples": 35,
-      "examples_matched": 28
+      "examples_matched": 32
     }
   },
   "topic_map": {
@@ -118,12 +118,6 @@
   ],
   "unmatched": [
     {
-      "exam": "ACPL",
-      "node": "ACPL Appendix A",
-      "entry": "Jianqian/Jianneiling",
-      "heading_unmatched": true
-    },
-    {
       "exam": "BIO",
       "node": "BIO Appendix A",
       "entry": "Arrhythmia (e.g., atrial fibrillation, premature ventricular contraction, tachycardia)",
@@ -136,12 +130,6 @@
       "exam": "BIO",
       "node": "BIO Appendix A",
       "entry": "Blood pressure disorders (e.g., hypertension, hypotension)",
-      "heading_unmatched": true
-    },
-    {
-      "exam": "BIO",
-      "node": "BIO Appendix A",
-      "entry": "Burns",
       "heading_unmatched": true
     },
     {
@@ -203,12 +191,6 @@
     {
       "exam": "BIO",
       "node": "BIO Appendix A",
-      "entry": "Peritonitis",
-      "heading_unmatched": true
-    },
-    {
-      "exam": "BIO",
-      "node": "BIO Appendix A",
       "entry": "Bleeding and coagulation disorders (e.g., pulmonary embolism)",
       "heading_unmatched": true
     },
@@ -237,15 +219,8 @@
       "heading_unmatched": true,
       "examples_unmatched": [
         "E. coli",
-        "strep",
-        "MRSA"
+        "strep"
       ]
-    },
-    {
-      "exam": "BIO",
-      "node": "BIO Appendix A",
-      "entry": "Foodborne illness",
-      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -265,7 +240,6 @@
       "entry": "Viral infections (e.g., shingles, measles, influenza, post-viral illness)",
       "heading_unmatched": true,
       "examples_unmatched": [
-        "measles",
         "post-viral illness"
       ]
     },
@@ -288,12 +262,6 @@
       "examples_unmatched": [
         "opioids"
       ]
-    },
-    {
-      "exam": "BIO",
-      "node": "BIO Appendix A",
-      "entry": "Suicidal ideation",
-      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -519,10 +487,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Energy support (e.g., ashwagandha, guarana)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "guarana"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -540,19 +505,13 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Homeopathic remedies (e.g., arnica, nux vomica)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "arnica"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "DHEA"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -564,10 +523,7 @@
       "exam": "BIO",
       "node": "BIO Appendix C",
       "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
-      "heading_unmatched": true,
-      "examples_unmatched": [
-        "5-HTP"
-      ]
+      "heading_unmatched": true
     },
     {
       "exam": "BIO",
@@ -952,6 +908,18 @@
           "entry": "Prostate conditions (e.g., benign prostatic hyperplasia (BPH), prostatitis)",
           "basis": "appendix_listed",
           "example_of": "benign prostatic hyperplasia (BPH)",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.burns",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Burns",
+          "basis": "appendix_listed",
           "match": "name"
         }
       ]
@@ -1422,6 +1390,18 @@
       ]
     },
     {
+      "id": "cond.foodborne_illness",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Foodborne illness",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "cond.frozen_shoulder",
       "tags": [
         {
@@ -1793,6 +1773,19 @@
       ]
     },
     {
+      "id": "cond.measles",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Viral infections (e.g., shingles, measles, influenza, post-viral illness)",
+          "basis": "appendix_listed",
+          "example_of": "measles",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "cond.meniscus_injury",
       "tags": [
         {
@@ -1829,6 +1822,19 @@
           "basis": "appendix_listed",
           "match": "alias",
           "alias_basis": "考綱類別名;壓力性/急迫性/混合性尿失禁卡"
+        }
+      ]
+    },
+    {
+      "id": "cond.mrsa_infection",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Bacterial infections (e.g., E. coli, strep, MRSA, impetigo)",
+          "basis": "appendix_listed",
+          "example_of": "MRSA",
+          "match": "name"
         }
       ]
     },
@@ -2050,6 +2056,18 @@
           "basis": "appendix_listed",
           "match": "alias",
           "alias_basis": "單複數"
+        }
+      ]
+    },
+    {
+      "id": "cond.peritonitis",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Peritonitis",
+          "basis": "appendix_listed",
+          "match": "name"
         }
       ]
     },
@@ -2474,6 +2492,18 @@
           "exam": "BIO",
           "node": "BIO Appendix A",
           "entry": "Substance use disorder (e.g., alcohol, opioids, nicotine)",
+          "basis": "appendix_listed",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "cond.suicidal_ideation",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix A",
+          "entry": "Suicidal ideation",
           "basis": "appendix_listed",
           "match": "name"
         }
@@ -3034,6 +3064,18 @@
           "exam": "ACPL",
           "node": "ACPL Appendix A",
           "entry": "Shixuan",
+          "basis": "appendix_listed",
+          "match": "pinyin"
+        }
+      ]
+    },
+    {
+      "id": "ex.ue18",
+      "tags": [
+        {
+          "exam": "ACPL",
+          "node": "ACPL Appendix A",
+          "entry": "Jianqian/Jianneiling",
           "basis": "appendix_listed",
           "match": "pinyin"
         }
@@ -8928,6 +8970,19 @@
       ]
     },
     {
+      "id": "supp.arnica_homeopathic",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Homeopathic remedies (e.g., arnica, nux vomica)",
+          "basis": "appendix_listed",
+          "example_of": "arnica",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.ashwagandha",
       "tags": [
         {
@@ -9034,6 +9089,32 @@
       ]
     },
     {
+      "id": "supp.dhea",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Hormonal support (e.g., melatonin, wild yam, DHEA)",
+          "basis": "appendix_listed",
+          "example_of": "DHEA",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.five_htp",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Mood support (e.g., St. John's Wort, SAMe, 5-HTP)",
+          "basis": "appendix_listed",
+          "example_of": "5-HTP",
+          "match": "name"
+        }
+      ]
+    },
+    {
       "id": "supp.glucosamine",
       "tags": [
         {
@@ -9042,6 +9123,19 @@
           "entry": "Bone/Joint health (e.g., glucosamine, collagen)",
           "basis": "appendix_listed",
           "example_of": "glucosamine",
+          "match": "name"
+        }
+      ]
+    },
+    {
+      "id": "supp.guarana",
+      "tags": [
+        {
+          "exam": "BIO",
+          "node": "BIO Appendix C",
+          "entry": "Energy support (e.g., ashwagandha, guarana)",
+          "basis": "appendix_listed",
+          "example_of": "guarana",
           "match": "name"
         }
       ]

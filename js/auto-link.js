@@ -24,13 +24,17 @@
   const PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
   const STD_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\.?\d)/gi;
 
+  // 只能手動選的穴:EX-UE18 肩前。SOL 2026-12-29 裁定只核准當學習卡(針刺方向與深度、艾灸 HOLD,自動選穴禁止),
+  // 所以不進索引:病歷寫「肩前」照樣顯示原文、列為對不到,要連由人在穴位選單自己選。解除要有新的臨床安全裁定。
+  const MANUAL_ONLY = new Set(["EX-UE18"]);
+
   /** points: [{code, nameZh, pinyin, review_status}] —— app.js 的 points(含董氏 T77.17、經外奇穴、耳穴) */
   function buildPointIndex(points) {
     const codes = new Set();
     const byName = new Map();   // key → Set(code)
     const add = (k, code) => { if (!k) return; if (!byName.has(k)) byName.set(k, new Set()); byName.get(k).add(code); };
     for (const p of arr(points)) {
-      if (!p || !p.code || p.review_status === "deprecated") continue;
+      if (!p || !p.code || p.review_status === "deprecated" || MANUAL_ONLY.has(p.code)) continue;
       codes.add(p.code);
       const zh = str(p.nameZh || p.name_zh);
       add("zh:" + zhKey(zh), p.code);
@@ -44,7 +48,7 @@
   // 每一列都要有 repo 內來源:EX 卡自己的 pointIdentityZh 寫了這個 M 代號;pdf = 課件
   // curriculum/acupoints/Techniques 3 points.pdf#p<頁>(也列這個代號的才填)。
   // scripts/validate-auto-link.js 逐列核對來源真的這樣寫,並反掃卡上宣告的 M 代號沒有漏列。
-  // 沒有來源的不列、不猜:M-UE-48 肩前(庫裡沒有卡)、M-LE-*(下肢奇穴卡沒寫 M 代號)照舊列為對不到。
+  // 沒有來源的不列、不猜:M-UE-48 肩前(卡是 EX-UE18,只能手動選,見 MANUAL_ONLY)、M-LE-*(下肢奇穴卡沒寫 M 代號)照舊列為對不到。
   // names = 來源寫在這個 M 代號旁的別名(卡名以外,例 M-HN-14 鼻通 = 上迎香);
   //         只在同一行寫了這個 M 代號時才認,單獨寫「鼻通」不連。
   const M_CODE_ALIASES = [
