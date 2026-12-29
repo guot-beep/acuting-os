@@ -490,6 +490,18 @@ fs.writeFileSync(
 );
 console.log("Built data/generated/cloudtcm_map.js (" + Object.keys(cloudtcm.points).length + " points)");
 
+// ---- 病人衛教:結帳視窗用。只放已核准、而且核准紀錄對得上內容的;對不上的不放,不讓畫面自己判斷 ----
+const education = require(path.join(ROOT, "scripts/patient-education-contract.js"));
+const landedEducation = education.readLanded(ROOT);
+const educationModules = landedEducation.modules.filter((m) => m.review_status === "approved" && !education.checkLanded(m, landedEducation).length);
+fs.writeFileSync(
+  path.join(ROOT, "data/generated/patient_education.js"),
+  "// GENERATED FILE - DO NOT EDIT. Built by scripts/build-data.js\n" +
+  "// Source: data/patient_education/modules.json + data/ingest/approvals/\n" +
+  "globalThis.ACUTING_PATIENT_EDUCATION = " + JSON.stringify({ modules: educationModules }) + ";\n"
+);
+console.log(`Built data/generated/patient_education.js (${educationModules.length}/${landedEducation.modules.length} modules)`);
+
 // ---- 361 standard acupoint layer (Phase 2 runtime adapter) -----------------
 const points361 = readJson("data/acupoints/361.json");
 fs.writeFileSync(

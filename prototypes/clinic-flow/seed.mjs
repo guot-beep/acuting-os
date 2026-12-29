@@ -23,8 +23,8 @@ export function cases({ todayVisits = true } = {}) {
     { id: "demo-new", patientCode: "PRACTICE-04", displayCode: "ZZD", sex: "M", birthYear: 1988, caseTitle: "Low back pain", chiefComplaint: "Low back pain for 2 weeks after shoveling", historyPresent: "No leg pain. No numbness.", soapNotes: [] },
   ];
   if (todayVisits) for (const c of list) {
-    const last = c.soapNotes[0];
-    c.soapNotes.unshift(note(`${c.id}-today`, 0, c.soapNotes.length + 1, { subjective: `Practice visit for ${c.caseTitle.toLowerCase()}. Better since the last visit.`, objective: "Practice findings.", tcmPattern: last?.tcmPattern || "Qi and Blood stagnation", pointsUsed: last?.pointsUsed || "BL23 B, BL40 B", modalitiesPerformed: ["modality.acupuncture"],
+    const last = c.soapNotes[0], linked = { "demo-headache": ["cond.migraine"], "demo-new": ["cond.acute_lumbar_sprain"] }[c.id];
+    c.soapNotes.unshift(note(`${c.id}-today`, 0, c.soapNotes.length + 1, { subjective: `Practice visit for ${c.caseTitle.toLowerCase()}. Better since the last visit.`, objective: "Practice findings.", tcmPattern: last?.tcmPattern || "Qi and Blood stagnation", pointsUsed: last?.pointsUsed || "BL23 B, BL40 B", modalitiesPerformed: ["modality.acupuncture"], ...(linked ? { westernConditionLinks: linked } : {}),
       assessment: "Practice assessment.", plan: "Weekly.", advice: "Keep warm. Rest today.", followUp: "Return in one week.", outcomes: "Practice outcome" }));
   }
   return list;

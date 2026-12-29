@@ -1,3 +1,14 @@
+## 2026-12-28 — 結帳時選衛教並一起列印,做進正式網站(Claude;Ting 12/28「做進正式網站」)
+
+- **畫面**:結帳視窗第 7 段。先問警訊 → 選主題 → 答目前狀態 → 選建議 → 選語言與版面;跟診後摘要一起列印,從新的一頁開始。`app.js`、`js/avs.js` 沒動。
+- **Ting 核准的兩件事**:病歷沒連診斷時可以自己挑主題(不寫進病歷);警訊與狀態的回答先不存進病例,重新整理要重問。
+- **擋下**:有急症或當天就醫的警訊、沒問警訊、狀態沒問、沒核准、過了複審日(新加,C9 指出)、警訊清單沒載到。內容改過版的舊講義不重印,會說明原因。
+- **檔案**:判定搬到 `js/patient-education-contract.js`(`scripts/` 那支改成引用它,外部 AI 的函式留在 `scripts/`);畫面 `js/patient-education-ui.js`、`js/patient-education-checkout.js`;樣式 `patient-education.css`;內容 `data/generated/patient_education.js`,由 build-data 產生,只放核准紀錄對得上的(現在 4 個)。
+- **判定收緊**(C8 寫好的版本):帳上有不認得的安全項目時,不當成「沒有」;翻譯多出欄位或帶內部代碼就不能用。
+- **檢查改寫**:「正式站沒有載入衛教」改成「正式站沒有外部 AI 插圖與 Mode B」,`rev2_contract.json` 記了原因。Mode B 維持關閉。
+- **修正**:講義的警訊改印在「請停止」前面,因為核准的文字寫「上面任何一項急診警訊」。
+- 重現:`node scripts/test-patient-education-ui.js`(CI)、`node scripts/validate-education-checkout.js`(要瀏覽器)。
+
 # 2026-12-28 — P13 第 2 批兩條被擋的出處改好(Claude;Ting「修 P13 第 2 批那 2 條被擋的出處」;正式醫學資料 0 筆變動)
 
 - 攝護腺肥大、勃起功能障礙的 `sources`:保留線上原有兩筆(含 PMID 28376120、42364146),新指引(PMID 34384237、29746858)加在後面。四個 PMID 的標題都對過 PubMed。
