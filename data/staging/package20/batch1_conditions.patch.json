@@ -73,7 +73,7 @@
             "source": "StatPearls PMID 28613524 (2023)；StatPearls 熱燒傷 PMID 28613481 (2023)"
           },
           {
-            "finding": "部分皮層燒傷達 10% 體表面積（TBSA）或以上（表淺一度不計入）、任何全層燒傷、臉／手／足／生殖器／會陰／大關節深部燒傷、環狀燒傷、化學灼傷、高壓電擊或雷擊，或伴有重要共病、合併創傷、疼痛控制不佳",
+            "finding": "部分皮層燒傷達 10% 體表面積（TBSA）或以上（表淺一度不計入）、任何全層燒傷、臉／手／足／生殖器／會陰／大關節深部燒傷、頸部、胸部或四肢深部環狀燒傷、或伴有呼吸受限、遠端肢體灌流異常的環狀燒傷、化學灼傷、高壓電擊或雷擊，或伴有重要共病、合併創傷、疼痛控制不佳",
             "urgency_level": "emergency",
             "recommended_action": "部分皮層燒傷達 10% TBSA 或以上、任何全層燒傷、臉部、手、足、生殖器、會陰或關節處的深部部分皮層或全層燒傷，以及伴有重要共病、合併創傷、疼痛控制不佳、疑似吸入性損傷、化學灼傷、高壓電傷或雷擊者，須立即諮詢燒傷中心並考慮轉送。任何可能的深部燒傷、低於 10% TBSA 的部分皮層燒傷及低壓電傷亦應依燒傷中心指引安排諮詢。兒童燒傷可能因疼痛照護、換藥、復健及其他安全考量而受益於燒傷中心轉介。若疑似呼吸道損傷、生命徵象不穩定或肢體灌流受損，立即啟動緊急醫療服務。頸部、胸部或四肢深部環狀燒傷須立即接受緊急醫療評估；如出現呼吸受限或遠端肢體灌流異常，應立即啟動緊急醫療服務。",
             "rationale": "大面積、特殊解剖部位、化學與電擊燒傷具休克、腔室症候群、深層持續壞死、功能喪失與敗血症高風險",
@@ -89,7 +89,7 @@
             "source": "StatPearls PMID 28613524 (2023); StatPearls Acute and Chronic Thermal Burn PMID 28613481 (2023)"
           },
           {
-            "finding": "Partial-thickness burns >=10% TBSA (excluding superficial first-degree burns), any full-thickness burn, deep partial- or full-thickness burns of face/hands/feet/genitalia/perineum/major joints, circumferential burns, chemical burns, high-voltage electrical injuries, or lightning injuries, or burns with significant comorbidities, concomitant trauma, or poorly controlled pain",
+            "finding": "Partial-thickness burns >=10% TBSA (excluding superficial first-degree burns), any full-thickness burn, deep partial- or full-thickness burns of face/hands/feet/genitalia/perineum/major joints, deep circumferential burns of the neck, chest, or extremities, or circumferential burns associated with respiratory compromise or impaired distal limb perfusion, chemical burns, high-voltage electrical injuries, or lightning injuries, or burns with significant comorbidities, concomitant trauma, or poorly controlled pain",
             "urgency_level": "emergency",
             "recommended_action": "Immediate burn-center consultation with consideration for transfer is indicated for partial-thickness burns involving at least 10% TBSA, any full-thickness burn, deep partial- or full-thickness burns involving the face, hands, feet, genitalia, perineum, or joints, burns with significant comorbidities or concomitant trauma, poorly controlled pain, suspected inhalation injury, chemical injuries, high-voltage electrical injuries, or lightning injuries. Consultation is also recommended for potentially deep burns of any size, partial-thickness burns involving less than 10% TBSA, and low-voltage electrical injuries. Pediatric burns may benefit from burn-center referral for pain management, dressing changes, rehabilitation, and other safety considerations. Activate EMS immediately for suspected airway injury, hemodynamic instability, or threatened limb perfusion. Deep circumferential burns of the neck, chest, or extremities require immediate emergency assessment. Activate emergency medical services immediately if respiratory compromise or impaired distal limb perfusion develops.",
             "rationale": "Major, high-risk anatomic, chemical, and electrical burns carry high risks of shock, compartment syndrome, progressive tissue necrosis, functional loss, and sepsis",
@@ -125,7 +125,8 @@
           "Case Report — Moxibustion thermal burn hazard (case-report evidence only; incidence not inferred): https://pubmed.ncbi.nlm.nih.gov/42272806/",
           "StatPearls — Staphylococcal Scalded Skin Syndrome: https://www.ncbi.nlm.nih.gov/books/NBK448135/",
           "Update on Stevens-Johnson Syndrome and Toxic Epidermal Necrolysis: Diagnosis and Management (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11511757/",
-          "Atlas of Surgical Techniques in Trauma — Escharotomy in Burns (Chapter 48): https://www.cambridge.org/core/books/abs/atlas-of-surgical-techniques-in-trauma/escharotomy-in-burns/A634846A1210D4D56182D0020D5BEEA3"
+          "Atlas of Surgical Techniques in Trauma — Escharotomy in Burns (Chapter 48): https://www.cambridge.org/core/books/abs/atlas-of-surgical-techniques-in-trauma/escharotomy-in-burns/A634846A1210D4D56182D0020D5BEEA3",
+          "Guidelines for the management of burns, second edition (J Dermatol 2020): https://doi.org/10.1111/1346-8138.15335"
         ],
         "field_sources": {
           "summary_zh": [
@@ -238,7 +239,7 @@
           "locator": "Case Report — Moxibustion thermal burn hazard (case-report evidence only; incidence not inferred)"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.post_bariatric_surgery",
@@ -319,16 +320,16 @@
             "source": "減重手術門診指引 PMC9516804 (2022)"
           },
           {
-            "finding": "術後反覆或持續嘔吐、無法維持足夠飲食與液體攝取",
+            "finding": "術後反覆或持續嘔吐、飲食攝取不足，但仍能維持補水且尚無急症警訊。",
             "urgency_level": "urgent",
-            "recommended_action": "須當日聯絡減重手術團隊或接受緊急醫療評估，立即評估硫胺（維生素 B1）缺乏並視臨床需要不等待檢驗結果即開始補充治療",
+            "recommended_action": "須於當日聯繫減重手術團隊或接受緊急醫療評估，並立即評估硫胺素缺乏；懷疑缺乏時不得等待檢驗結果才開始適當補充治療。若無法維持補水或出現其他急症警訊，須立即轉急診。",
             "rationale": "減重術後持續嘔吐可於短時間內耗盡體內硫胺儲備，不可等待神經症狀出現才介入預防韋尼克腦病變",
             "source": "英國減重代謝外科學會指引 PMID 32743907 (2020)"
           },
           {
             "finding": "無法維持補水、嚴重腹痛、意識改變、步態不穩或眼球運動異常（眼球震顫／複視）",
             "urgency_level": "emergency",
-            "recommended_action": "疑似硫胺素缺乏或 Wernicke 腦病時，應立即轉急診接受非口服硫胺素治療；可行時應在葡萄糖給予前或同時補充硫胺素，但不得因此延誤嚴重低血糖的緊急葡萄糖治療。疑似硫胺素缺乏者不應持續接受未伴隨硫胺素補充的葡萄糖輸液。同時評估吻合口滲漏、內疝氣與嚴重脫水。",
+            "recommended_action": "出現上述任何急症警訊時，均須立即接受急診評估，不以是否懷疑硫胺素缺乏作為轉診前提。疑似硫胺素缺乏或 Wernicke 腦病時，應立即轉急診接受非口服硫胺素治療；可行時應在葡萄糖給予前或同時補充硫胺素，但不得因此延誤嚴重低血糖的緊急葡萄糖治療。疑似硫胺素缺乏者不應持續接受未伴隨硫胺素補充的葡萄糖輸液。同時評估吻合口滲漏、內疝氣與嚴重脫水。",
             "rationale": "延誤治療可致不可逆神經損傷、敗血症或腸壞死",
             "source": "英國減重代謝外科學會指引 PMID 32743907 (2020)；急診醫學期刊 PMID 22104258 (2012)"
           }
@@ -342,16 +343,16 @@
             "source": "OBA Guidelines PMC9516804 (2022)"
           },
           {
-            "finding": "Persistent or recurrent postoperative vomiting or inadequate oral intake",
+            "finding": "Recurrent or persistent postoperative vomiting or inadequate dietary intake, with hydration maintained and no emergency warning signs.",
             "urgency_level": "urgent",
-            "recommended_action": "Contact the bariatric surgery team or obtain same-day urgent medical assessment, including prompt evaluation and treatment of suspected thiamine deficiency without waiting for laboratory confirmation",
+            "recommended_action": "Contact the bariatric surgical team or obtain same-day urgent medical assessment, including prompt evaluation for thiamine deficiency. When deficiency is suspected, appropriate replacement must not be delayed pending laboratory confirmation. Inability to maintain hydration or other emergency warning signs requires immediate ED referral.",
             "rationale": "Persistent postoperative vomiting rapidly depletes thiamine stores; intervention must not be delayed until neurologic deficits develop",
             "source": "BOMSS PMID 32743907 (2020)"
           },
           {
             "finding": "Inability to maintain hydration, severe abdominal pain, altered mental status, ataxia, or abnormal eye movements (nystagmus/diplopia)",
             "urgency_level": "emergency",
-            "recommended_action": "Suspected thiamine deficiency or Wernicke encephalopathy requires immediate ED referral for parenteral thiamine treatment. Thiamine should be administered before or concurrently with glucose when feasible, but emergency glucose treatment for severe hypoglycemia must not be delayed. Continued glucose administration without thiamine replacement should be avoided when thiamine deficiency is suspected. Also assess for anastomotic leak, internal hernia, and severe dehydration.",
+            "recommended_action": "Any of the above emergency warning signs warrants immediate ED assessment, regardless of whether thiamine deficiency is suspected. Suspected thiamine deficiency or Wernicke encephalopathy requires immediate ED referral for parenteral thiamine treatment. Thiamine should be administered before or concurrently with glucose when feasible, but emergency glucose treatment for severe hypoglycemia must not be delayed. Continued glucose administration without thiamine replacement should be avoided when thiamine deficiency is suspected. Also assess for anastomotic leak, internal hernia, and severe dehydration.",
             "rationale": "Delayed emergency management risks irreversible neurologic injury, sepsis, or bowel necrosis",
             "source": "BOMSS PMID 32743907 (2020); J Emerg Med PMID 22104258 (2012)"
           }
@@ -388,7 +389,8 @@
           "BOMSS (2020) — journal page: https://doi.org/10.1111/obr.13087",
           "J Emerg Med (2012) — Glucose before thiamine: https://pubmed.ncbi.nlm.nih.gov/22104258/",
           "Perioperative Support of Patients Undergoing Bariatric Procedures — 2019 Update (Obesity 2020): https://doi.org/10.1002/oby.22719",
-          "CCAHM — Clean Needle Technique Manual (7th ed.): https://www.ccahm.org/Document.asp?DocID=10950"
+          "CCAHM — Clean Needle Technique Manual (7th ed.): https://www.ccahm.org/Document.asp?DocID=10950",
+          "BOMSS (2020) — full text (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC7583474/"
         ],
         "field_sources": {
           "summary_zh": [
@@ -497,7 +499,7 @@
           "locator": "J Emerg Med (2012) — Glucose before thiamine"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.peritonitis",
@@ -527,8 +529,8 @@
         "etiology_en": "Spontaneous bacterial peritonitis commonly occurs in patients with cirrhosis and ascites, without an identifiable intra-abdominal source requiring surgical treatment. Secondary peritonitis commonly results from gastrointestinal perforation, intra-abdominal infection, or other intra-abdominal pathology. Peritoneal dialysis-associated peritonitis is a distinct clinical category requiring separate evaluation and may result from touch contamination, catheter-related infection, or an intra-abdominal source.",
         "western_pathology_zh": "腹膜受到感染或化學性刺激（如胃酸、膽汁、腸內容物）可引發局部及全身性發炎。嚴重腹膜炎，尤其胃腸道穿孔所致的續發性腹膜炎，可伴隨腸麻痺、腹腔及腸道內液體滯留、循環血容量下降，並可能進展為敗血症、休克或多重器官功能障礙。",
         "western_pathology_en": "Infectious or chemical irritation (e.g., gastric acid, bile, or enteric contents) of the peritoneum can trigger local and systemic inflammation. Severe peritonitis, particularly secondary peritonitis caused by gastrointestinal perforation, may result in ileus, intra-abdominal and intestinal fluid sequestration, reduced circulating volume, sepsis, shock, or multiorgan dysfunction.",
-        "western_context_zh": "臨床表現與理學檢查：劇烈彌漫或局部腹痛（咳嗽、震動或移動時加重，病人常靜臥不動）、發燒、噁心嘔吐、腸音減弱或消失；典型腹膜刺激徵象包括腹肌防衛（guarding）、板狀腹（board-like rigidity）與反彈痛（rebound tenderness）。肝硬化自發性腹膜炎可能僅表現為腹水惡化、發燒、腎功能惡化或肝性腦病變；腹膜透析病人常見透析液混濁與腹痛。\n\n鑑別診斷：急性闌尾炎、急性膽囊炎、急性胰臟炎、腸阻塞、異位妊娠破裂、骨盆腔發炎、主動脈瘤破裂與下葉肺炎（轉移性腹痛）。\n\n診斷與處置：疑似腹膜炎須立即接受醫療評估，並由醫療團隊依病因、循環狀態及感染嚴重程度決定靜脈輸液、血液培養、腹水或透析液檢驗及腹部影像等處置。腹水 PMN >=250/mm3 提示自發性腹膜炎；立位胸腹 X 光或腹部 CT 可查游離氣體與穿孔源。續發性腹膜炎通常需全身性抗生素及感染源控制；自發性細菌性腹膜炎須由肝病醫療團隊處理；腹膜透析相關腹膜炎通常優先採腹腔內抗生素，合併全身性敗血症時須評估全身性給藥與急救。",
-        "western_context_en": "Clinical presentation & exam: Severe diffuse or focal abdominal pain worsened by coughing or movement (patient lies still), fever, nausea/vomiting, hypoactive or absent bowel sounds, involuntary guarding, board-like rigidity, and rebound tenderness. Cirrhotic SBP may present subtly with worsening ascites, fever, renal injury, or hepatic encephalopathy; peritoneal dialysis patients classically present with cloudy effluent and abdominal pain.\n\nDifferential diagnosis: Acute appendicitis, cholecystitis, acute pancreatitis, bowel obstruction, ruptured ectopic pregnancy, pelvic inflammatory disease, ruptured abdominal aortic aneurysm, and lower-lobe pneumonia.\n\nWorkup & management: Suspected peritonitis requires immediate medical assessment. Intravenous fluids, blood cultures, ascitic or dialysis-effluent testing, and abdominal imaging are determined by the medical team according to the underlying cause, circulatory status, and infection severity. An ascitic PMN count >=250/mm3 suggests SBP; upright radiograph or abdominal CT can detect pneumoperitoneum and the perforation source. Secondary peritonitis generally requires systemic antibiotics and source control; spontaneous bacterial peritonitis requires medical management; peritoneal dialysis-associated peritonitis generally prefers intraperitoneal antibiotics unless systemic sepsis or other circumstances necessitate systemic therapy.",
+        "western_context_zh": "臨床表現與理學檢查：劇烈彌漫或局部腹痛（咳嗽、震動或移動時加重，病人常靜臥不動）、發燒、噁心嘔吐、腸音減弱或消失；典型腹膜刺激徵象包括腹肌防衛（guarding）、板狀腹（board-like rigidity）與反彈痛（rebound tenderness）。肝硬化自發性腹膜炎可能僅表現為腹水惡化、發燒、腎功能惡化或肝性腦病變；腹膜透析病人常見透析液混濁與腹痛。\n\n鑑別診斷：急性闌尾炎、急性膽囊炎、急性胰臟炎、腸阻塞、異位妊娠破裂、骨盆腔發炎、主動脈瘤破裂與下葉肺炎（轉移性腹痛）。\n\n診斷與處置：疑似腹膜炎須立即接受醫療評估，並由醫療團隊依病因、循環狀態及感染嚴重程度決定靜脈輸液、血液培養、腹水或透析液檢驗及腹部影像等處置。肝硬化合併腹水患者的腹水嗜中性球（PMN）計數達 250 cells/mm³ 或以上時，須高度警覺自發性細菌性腹膜炎，並評估是否存在續發性腹膜炎的感染來源。立位胸腹部 X 光可協助辨識腹腔游離氣體，腹部 CT 更有助於評估穿孔位置、感染來源及其他腹腔內病變；陰性 X 光不能排除胃腸道穿孔。續發性腹膜炎通常需全身性抗生素及感染源控制；自發性細菌性腹膜炎須由肝病醫療團隊處理；腹膜透析相關腹膜炎通常優先採腹腔內抗生素，合併全身性敗血症時須評估全身性給藥與急救。",
+        "western_context_en": "Clinical presentation & exam: Severe diffuse or focal abdominal pain worsened by coughing or movement (patient lies still), fever, nausea/vomiting, hypoactive or absent bowel sounds, involuntary guarding, board-like rigidity, and rebound tenderness. Cirrhotic SBP may present subtly with worsening ascites, fever, renal injury, or hepatic encephalopathy; peritoneal dialysis patients classically present with cloudy effluent and abdominal pain.\n\nDifferential diagnosis: Acute appendicitis, cholecystitis, acute pancreatitis, bowel obstruction, ruptured ectopic pregnancy, pelvic inflammatory disease, ruptured abdominal aortic aneurysm, and lower-lobe pneumonia.\n\nWorkup & management: Suspected peritonitis requires immediate medical assessment. Intravenous fluids, blood cultures, ascitic or dialysis-effluent testing, and abdominal imaging are determined by the medical team according to the underlying cause, circulatory status, and infection severity. An ascitic polymorphonuclear leukocyte (PMN) count of at least 250 cells/mm³ in a patient with cirrhosis and ascites raises strong concern for spontaneous bacterial peritonitis, while a secondary intra-abdominal source must also be considered. Upright chest or abdominal radiographs may identify free intraperitoneal air, whereas abdominal CT better assists in localizing perforation, identifying infection sources, and evaluating other intra-abdominal pathology. A negative radiograph does not exclude gastrointestinal perforation. Secondary peritonitis generally requires systemic antibiotics and source control; spontaneous bacterial peritonitis requires medical management; peritoneal dialysis-associated peritonitis generally prefers intraperitoneal antibiotics unless systemic sepsis or other circumstances necessitate systemic therapy.",
         "risk_factors_zh": [
           {
             "factor": "肝硬化合併腹水或既往自發性細菌性腹膜炎病史",
@@ -616,7 +618,8 @@
           "ISPD (2022) — journal page: https://doi.org/10.1177/08968608221080586",
           "AASLD (2021) — Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome Practice Guidance: https://doi.org/10.1002/hep.31884",
           "Cochrane Database Syst Rev (2011) — Analgesia in Patients with Acute Abdominal Pain: https://pubmed.ncbi.nlm.nih.gov/21249672/",
-          "Anesthetic management for patients with perforation peritonitis (2013): https://pmc.ncbi.nlm.nih.gov/articles/PMC3819835/"
+          "Anesthetic management for patients with perforation peritonitis (2013): https://pmc.ncbi.nlm.nih.gov/articles/PMC3819835/",
+          "WSES guideline — Perforated and bleeding peptic ulcer (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC6947898/"
         ],
         "field_sources": {
           "summary_zh": [
@@ -653,13 +656,15 @@
             "StatPearls Septic Peritonitis PMID 30252385 (2022)",
             "StatPearls SBP PMID 28846337 (2023)",
             "ISPD PMID 35264029 (2022)",
-            "AASLD Guidance doi 10.1002/hep.31884"
+            "AASLD Guidance doi 10.1002/hep.31884",
+            "WSES PMC6947898 (2020)"
           ],
           "western_context_en": [
             "StatPearls Septic Peritonitis PMID 30252385 (2022)",
             "StatPearls SBP PMID 28846337 (2023)",
             "ISPD PMID 35264029 (2022)",
-            "AASLD Guidance doi 10.1002/hep.31884"
+            "AASLD Guidance doi 10.1002/hep.31884",
+            "WSES PMC6947898 (2020)"
           ],
           "red_flags_zh": [
             "StatPearls Septic Peritonitis PMID 30252385 (2022)",
@@ -722,7 +727,7 @@
           "locator": "Cochrane Database Syst Rev (2011) — Analgesia in Patients with Acute Abdominal Pain"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.foodborne_illness",
@@ -1400,7 +1405,7 @@
             "source": "美國疾管署性傳染病指引：骨盆腔發炎"
           },
           {
-            "finding": "疑似骨盆腔發炎，包括新發或持續下腹／骨盆疼痛，即使症狀輕微，仍須當日接受醫療評估。可伴異常陰道分泌物或子宮頸舉痛。",
+            "finding": "疑似骨盆腔發炎，包括新發或持續下腹／骨盆疼痛，即使症狀輕微，但尚無急症警訊。可伴隨異常陰道分泌物或子宮頸舉痛。",
             "urgency_level": "urgent",
             "recommended_action": "於當日接受醫療評估。若出現劇烈疼痛、高燒、嚴重嘔吐、懷孕或疑似異位妊娠、生命徵象不穩定或無法排除外科急症，應立即轉急診。",
             "rationale": "延誤治療骨盆腔發炎會增加輸卵管卵巢膿瘍與永久不孕風險",
@@ -1423,7 +1428,7 @@
             "source": "CDC STI Guidelines — PID"
           },
           {
-            "finding": "Suspected pelvic inflammatory disease, including new or persistent lower abdominal or pelvic pain, requires same-day medical assessment even when symptoms are mild. Abnormal vaginal discharge or cervical motion tenderness may be present.",
+            "finding": "Suspected pelvic inflammatory disease, including new or persistent lower abdominal or pelvic pain, even when mild, without emergency warning signs. Abnormal vaginal discharge or cervical motion tenderness may be present.",
             "urgency_level": "urgent",
             "recommended_action": "Obtain same-day medical assessment. Severe pain, high fever, severe vomiting, pregnancy or suspected ectopic pregnancy, unstable vital signs, or inability to exclude a surgical emergency requires immediate ED referral.",
             "rationale": "Delayed PID therapy increases risks of tubo-ovarian abscess and tubal infertility",
@@ -1546,7 +1551,7 @@
           "locator": "StatPearls — Testicular Torsion (2023)"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.gonorrhea",
@@ -1594,9 +1599,9 @@
         ],
         "red_flags_zh": [
           {
-            "finding": "急性紅腫熱痛關節或疑似感染性關節炎（即使沒有發燒）、游走性多關節痛／腱鞘炎／肢端膿皰皮疹（疑播散性淋病）、疑似敗血症，或劇烈骨盆痛伴發燒（疑嚴重骨盆腔發炎）",
+            "finding": "急性紅腫熱痛關節或疑似感染性關節炎（即使沒有發燒）、游走性多關節痛／腱鞘炎／肢端膿皰皮疹（疑播散性淋病）、疑似敗血症，或疑似骨盆腔發炎合併劇烈疼痛、高燒、嚴重嘔吐、懷孕或疑似異位妊娠、生命徵象不穩定或無法排除外科急症。",
             "urgency_level": "emergency",
-            "recommended_action": "急性紅腫熱痛關節、疑似感染性關節炎、播散性淋病感染或敗血症者，即使沒有發燒，仍須立即接受急診評估。嚴重骨盆腔發炎者亦應立即轉急診。醫療團隊應依臨床情況安排血液、關節液及相關部位檢驗，並決定抗菌藥物種類、給藥途徑及住院需要；不可將所有疑似病例一律指定為接受關節液培養及靜脈抗菌治療。",
+            "recommended_action": "急性紅腫熱痛關節、疑似感染性關節炎、播散性淋病感染或敗血症者，即使沒有發燒，仍須立即接受急診評估。疑似骨盆腔發炎合併上述任何急症警訊時，亦須立即轉急診。醫療團隊應依臨床情況安排血液、關節液及相關部位檢驗，並決定抗菌藥物種類、給藥途徑及住院需要；不可將所有疑似病例一律指定為接受關節液培養及靜脈抗菌治療。",
             "rationale": "化膿性關節炎可迅速破壞關節軟骨，播散性淋病可能併發心內膜炎或腦膜炎",
             "source": "美國疾管署性傳染病指引：成人淋菌感染；美國疾管署性傳染病指引：骨盆腔發炎；自體關節感染性關節炎指引 PMC9901514 (2023)"
           },
@@ -1617,9 +1622,9 @@
         ],
         "red_flags_en": [
           {
-            "finding": "Acutely inflamed painful joint or suspected septic arthritis (even without fever), migratory polyarthralgia/tenosynovitis/pustular rash (suspected DGI), suspected sepsis, or severe pelvic pain with fever (suspected severe PID)",
+            "finding": "Acutely inflamed painful joint or suspected septic arthritis (even without fever), migratory polyarthralgia/tenosynovitis/pustular rash (suspected DGI), suspected sepsis, or suspected pelvic inflammatory disease accompanied by severe pain, high fever, severe vomiting, pregnancy or suspected ectopic pregnancy, unstable vital signs, or inability to exclude a surgical emergency.",
             "urgency_level": "emergency",
-            "recommended_action": "An acutely inflamed painful joint, suspected septic arthritis, disseminated gonococcal infection, or sepsis warrants immediate ED evaluation, even in the absence of fever. Severe pelvic inflammatory disease also requires immediate ED referral. Blood, synovial-fluid, and relevant site testing, antimicrobial selection and route, and the need for hospitalization are determined by the medical team according to clinical indications.",
+            "recommended_action": "An acutely inflamed painful joint, suspected septic arthritis, disseminated gonococcal infection, or sepsis warrants immediate ED evaluation, even in the absence of fever. Suspected pelvic inflammatory disease accompanied by any of the above emergency warning signs also requires immediate ED referral. Blood, synovial-fluid, and relevant site testing, antimicrobial selection and route, and the need for hospitalization are determined by the medical team according to clinical indications.",
             "rationale": "Septic arthritis rapidly destroys joint cartilage and DGI can progress to endocarditis or meningitis",
             "source": "CDC STI Guidelines — Gonococcal Infections Adults; CDC STI Guidelines — PID; SANJO Guideline PMC9901514 (2023)"
           },
@@ -1640,17 +1645,17 @@
         ],
         "acupuncture_scope_zh": {
           "can_treat": "不適用——淋病與播散性淋病須由西醫以具抗菌活性之處方抗生素治療，嚴禁以針灸處理疑似化膿性關節炎或活動期感染",
-          "precautions": "遇年輕成人急性紅腫熱痛關節炎、腱鞘炎伴皮疹或膿性生殖道分泌物時，切勿當作一般筋骨扭傷針刺，應立即轉診西醫",
+          "precautions": "疑似感染性關節炎或播散性淋病感染，包括急性紅腫熱痛關節或腱鞘炎伴膿皰性皮疹，即使沒有發燒，仍須立即轉急診，不得以針灸處理。單純膿性生殖道分泌物而無急症警訊者，須儘速接受性傳染病檢測及醫療評估。",
           "co_management": "轉診基層醫療、急診或公衛診所執行 NAAT／培養、ceftriaxone 注射治療、法定通報與性伴侶同步治療",
           "evidence": "clinical_judgment",
-          "source": "美國疾管署性傳染病指引：成人淋菌感染"
+          "source": "美國疾管署性傳染病指引：成人淋菌感染；自體關節感染性關節炎指引 PMC9901514 (2023)"
         },
         "acupuncture_scope_en": {
           "can_treat": "Not applicable — gonorrhea and DGI require active physician-prescribed antibiotic therapy; never needle a suspected septic joint or active gonococcal infection",
-          "precautions": "Do not mistake acute warm/swollen monoarthritis or tenosynovitis with pustular rash in sexually active adults for routine musculoskeletal strain; refer urgently",
+          "precautions": "Suspected septic arthritis or disseminated gonococcal infection, including an acutely inflamed painful joint or tenosynovitis with a pustular rash, requires immediate ED referral even without fever and must not be treated with acupuncture. Purulent genital discharge without emergency warning signs warrants prompt STI testing and medical assessment.",
           "co_management": "Refer to primary care, ED, or public health clinic for NAAT/culture, ceftriaxone therapy, mandatory reporting, and partner treatment",
           "evidence": "clinical_judgment",
-          "source": "CDC STI Guidelines — Gonococcal Infections Adults"
+          "source": "CDC STI Guidelines — Gonococcal Infections Adults; SANJO Guideline PMC9901514 (2023)"
         },
         "sign_symptom_ids": [
           "sym.vaginal_discharge",
@@ -1710,10 +1715,12 @@
             "SANJO Guideline PMC9901514 (2023)"
           ],
           "acupuncture_scope_zh": [
-            "CDC STI Guidelines — Gonococcal Infections Adults"
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "SANJO Guideline PMC9901514 (2023)"
           ],
           "acupuncture_scope_en": [
-            "CDC STI Guidelines — Gonococcal Infections Adults"
+            "CDC STI Guidelines — Gonococcal Infections Adults",
+            "SANJO Guideline PMC9901514 (2023)"
           ]
         }
       },
@@ -1739,7 +1746,7 @@
           "locator": "CDC STI Treatment Guidelines — Pelvic Inflammatory Disease"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.suicidal_ideation",
@@ -1769,8 +1776,8 @@
         "etiology_en": "Multifactorial biopsychosocial etiology commonly associated with major depressive disorder, bipolar disorder, psychotic disorders, PTSD, substance use disorder, severe chronic pain, severe insomnia, acute interpersonal loss, and social isolation. Post-traumatic stress disorder (PTSD) may be associated with elevated suicide risk, which is also influenced by comorbid depression, substance use disorders, and other psychosocial factors.",
         "western_pathology_zh": "研究發現自殺風險可能與壓力反應系統、情緒調節及認知控制功能變化有關，但目前不存在可單獨診斷或可靠預測個人急性自殺危機的神經生物標記；臨床評估須以完整結構化自殺風險與安全評估為核心。",
         "western_pathology_en": "Research suggests associations between suicidal risk and alterations in stress-response, emotional regulation, and cognitive-control systems, but no neurobiological marker independently diagnoses or reliably predicts an individual's acute suicide risk; structured clinical safety assessment remains essential.",
-        "western_context_zh": "臨床辨識與問診原則：直接且不帶批判地詢問病人近期是否出現不想活或傷害自己的想法；研究一致確認直接詢問不會誘發或增加自殺風險，反而提供求援通道。結構化評估可區分被動意念與具主動意圖、時間感或準備行為之高急迫危機（本卡不列任何具體方法細節）。\n\n理學與精神狀態觀察：觀察情緒絕望、明顯激躁、精神病性症狀（幻聽／妄想）及酒精或藥物中毒狀態。極端情緒變化，包括從明顯痛苦或悲傷突然轉為異常平靜，以及交代後事、贈送重要物品或向親友道別，均可能是自殺風險警訊，須結合整體情況評估。鑑別重度憂鬱發作、雙極性混合發作、譫妄、物質中毒戒斷與藥物不良反應（如部分抗憂鬱藥初期激躁）。\n\n針灸師專業邊界與轉介流程：針灸師不具危機精神醫療處置權責，不可承諾保密而不通報迫切自傷危險，亦不可單靠針灸或簽署無實證效力之「不自殺契約」放行高危病人。患者出現當下主動自殺意念、明確自殺意圖、近期自殺行為、無法維持自身安全或無法確定是否存在迫切危險時，應立即安排緊急專業評估。安全可行時安排人員陪伴，不讓患者自行離開或自行駕車，必要時啟動緊急醫療服務。經合格專業人員確認無迫切危險者，仍須安排及時心理或精神醫療評估、協作式安全計畫及後續追蹤。危機專線可以提供輔助支持，但不可替代迫切危險時的緊急醫療處置。\n\n病歷紀錄要點：客觀逐字記錄病人原話、詢問內容、風險分級評估、當下安全處置、啟動之危機資源（988／911／急診）、通知對象與轉介追蹤時間，並遵循執業地強制通報與保密例外法規。",
-        "western_context_en": "Clinical recognition & inquiry: Ask directly and nonjudgmentally whether the patient has thoughts of not wanting to live or harming themselves; evidence consistently confirms that asking directly does not implant ideas or increase suicide risk and opens a pathway to care. Structured screening distinguishes passive ideation from active intent, urgency, or preparatory behavior (no method details are recorded here).\n\nMental status assessment & differential: Note severe hopelessness, acute agitation, psychosis (command hallucinations), or intoxication. Extreme mood changes, including a sudden shift from marked distress or sadness to unusual calmness, as well as putting affairs in order, giving away important possessions, or saying goodbye to others, may indicate elevated suicide risk and require assessment in context. Consider major depression, bipolar mixed states, delirium, substance intoxication/withdrawal, and medication-emergent agitation.\n\nScope of practice & referral protocol: Acupuncturists do not independently treat acute suicide risk, must not promise unconditional confidentiality when imminent danger exists, and must never rely on acupuncture or unproven 'no-harm contracts' to discharge an acutely unsafe patient. Current active suicidal thoughts, suicidal intent, recent suicidal behavior, inability to maintain personal safety, or uncertainty about imminent danger requires immediate professional emergency assessment. When safe and feasible, arrange supportive supervision, avoid unaccompanied departure or self-driving, and activate EMS when necessary. Patients assessed by qualified professionals as not being in imminent danger still require timely behavioral-health evaluation, collaborative safety planning, and follow-up. Crisis-line support may supplement, but must not replace, emergency medical intervention for imminent danger.\n\nDocumentation standards: Objectively document verbatim patient statements, screening questions asked, immediate safety actions taken, crisis resources contacted (988/911/ED), warm-handoff referrals, and legal/reporting steps followed per state regulations.",
+        "western_context_zh": "臨床辨識與問診原則：直接且不帶批判地詢問病人近期是否出現不想活或傷害自己的想法；研究一致確認直接詢問不會誘發或增加自殺風險，反而提供求援通道。結構化評估可區分被動意念與具主動意圖、時間感或準備行為之高急迫危機（本卡不列任何具體方法細節）。\n\n理學與精神狀態觀察：觀察情緒絕望、明顯激躁、精神病性症狀（幻聽／妄想）及酒精或藥物中毒狀態。極端情緒變化，包括從明顯痛苦或悲傷突然轉為異常平靜，以及交代後事、贈送重要物品或向親友道別，均可能是自殺風險警訊，須結合整體情況評估。鑑別重度憂鬱發作、雙極性混合發作、譫妄、物質中毒戒斷與藥物不良反應（如部分抗憂鬱藥初期激躁）。\n\n針灸師專業邊界與轉介流程：針灸師不具危機精神醫療處置權責，不可承諾保密而不通報迫切自傷危險，亦不可單靠針灸或簽署無實證效力之「不自殺契約」放行高危病人。患者出現當下主動自殺意念、明確自殺意圖、近期自殺行為、無法維持自身安全或無法確定是否存在迫切危險時，應立即安排緊急專業評估。在安全可行的情況下，鼓勵患者留在安全場所接受陪伴及專業評估，避免自行駕車或無人陪同離開。若患者欲離開而安全性仍無法確認，應立即啟動診所緊急處置流程及緊急醫療服務，不得以自行強制拘留取代專業危機處置。經合格專業人員確認無迫切危險者，仍須安排及時心理或精神醫療評估、協作式安全計畫及後續追蹤。危機專線可以提供輔助支持，但不可替代迫切危險時的緊急醫療處置。\n\n病歷紀錄要點：客觀逐字記錄病人原話、詢問內容、風險分級評估、當下安全處置、啟動之危機資源（988／911／急診）、通知對象與轉介追蹤時間，並遵循執業地強制通報與保密例外法規。",
+        "western_context_en": "Clinical recognition & inquiry: Ask directly and nonjudgmentally whether the patient has thoughts of not wanting to live or harming themselves; evidence consistently confirms that asking directly does not implant ideas or increase suicide risk and opens a pathway to care. Structured screening distinguishes passive ideation from active intent, urgency, or preparatory behavior (no method details are recorded here).\n\nMental status assessment & differential: Note severe hopelessness, acute agitation, psychosis (command hallucinations), or intoxication. Extreme mood changes, including a sudden shift from marked distress or sadness to unusual calmness, as well as putting affairs in order, giving away important possessions, or saying goodbye to others, may indicate elevated suicide risk and require assessment in context. Consider major depression, bipolar mixed states, delirium, substance intoxication/withdrawal, and medication-emergent agitation.\n\nScope of practice & referral protocol: Acupuncturists do not independently treat acute suicide risk, must not promise unconditional confidentiality when imminent danger exists, and must never rely on acupuncture or unproven 'no-harm contracts' to discharge an acutely unsafe patient. Current active suicidal thoughts, suicidal intent, recent suicidal behavior, inability to maintain personal safety, or uncertainty about imminent danger requires immediate professional emergency assessment. When safe and feasible, encourage the patient to remain in a safe setting with supportive supervision while awaiting professional assessment, avoiding self-driving or unaccompanied departure. If the patient wishes to leave and safety cannot be established, activate the clinic emergency protocol and emergency medical services immediately. Independent forced detention must not substitute for professional crisis intervention. Patients assessed by qualified professionals as not being in imminent danger still require timely behavioral-health evaluation, collaborative safety planning, and follow-up. Crisis-line support may supplement, but must not replace, emergency medical intervention for imminent danger.\n\nDocumentation standards: Objectively document verbatim patient statements, screening questions asked, immediate safety actions taken, crisis resources contacted (988/911/ED), warm-handoff referrals, and legal/reporting steps followed per state regulations.",
         "risk_factors_zh": [
           {
             "factor": "既往自殺企圖史（重要風險因子，須結合目前意念、精神狀態、物質使用、社會支持及安全能力綜合評估）",
@@ -1820,9 +1827,9 @@
             "source": "美國國家精神衛生研究院五步驟；美國國家精神衛生研究院成人門診簡短自殺安全評估指引（供受訓臨床人員）"
           },
           {
-            "finding": "被動死亡念頭合併嚴重絕望、激躁或剛開始／調整精神科藥物後情緒急劇惡化",
+            "finding": "被動死亡意念，即使未合併嚴重絕望或激躁；或出現明顯情緒惡化及其他自殺風險警訊，但尚未辨識出迫切危險。",
             "urgency_level": "urgent",
-            "recommended_action": "被動死亡意念、嚴重絕望、明顯情緒惡化或其他自殺風險警訊均應受到重視，並安排及時專業評估；嚴重困擾者應安排當日評估。如無法確認安全性，應依緊急危機處置流程處理，不得僅依患者口頭承諾判斷安全。可協助聯繫美國 988 危機專線。",
+            "recommended_action": "應於當日協助患者取得合格專業人員的自殺風險與安全評估，並依評估結果安排後續照護及協作式安全計畫。若無法確認患者安全、出現主動自殺意念或其他急症警訊，須立即啟動緊急危機處置流程。可協助聯繫美國 988 危機專線；不得僅依患者口頭承諾判斷安全。",
             "rationale": "被動意念可迅速演變為主動危機，需即時專業風險評估與安全計畫建立",
             "source": "美國國家精神衛生研究院成人門診簡短自殺安全評估指引（供受訓臨床人員）；美國國家精神衛生研究院自殺警訊"
           }
@@ -1836,9 +1843,9 @@
             "source": "NIMH 5 Action Steps; NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians)"
           },
           {
-            "finding": "Passive thoughts of death with severe hopelessness, agitation, or abrupt mood worsening after psychiatric medication changes",
+            "finding": "Passive death wishes, even without severe hopelessness or agitation, or marked emotional deterioration and other suicide-risk warning signs, without identified imminent danger.",
             "urgency_level": "urgent",
-            "recommended_action": "Passive death wishes, severe hopelessness, marked emotional deterioration, or other suicide-risk warning signs require serious attention and timely professional assessment. Severe distress warrants same-day assessment. If safety cannot be established, follow the emergency crisis pathway. A patient's verbal promise alone must not be used to establish safety. Help connect the patient with the 988 Suicide & Crisis Lifeline.",
+            "recommended_action": "Facilitate same-day suicide-risk and safety assessment by a qualified professional, followed by appropriate care and collaborative safety planning based on that assessment. If safety cannot be established, or active suicidal ideation or other emergency warning signs emerge, activate the emergency crisis-response pathway immediately. Help connect the patient with the 988 Suicide & Crisis Lifeline. A patient's verbal promise alone must not be used to establish safety.",
             "rationale": "Passive ideation can escalate rapidly; timely behavioral-health evaluation and formal safety planning are required",
             "source": "NIMH ASQ Adult Outpatient BSSA Guide (for trained clinicians); NIMH Warning Signs of Suicide"
           }
@@ -1962,7 +1969,7 @@
           "locator": "CDC — Risk and Protective Factors for Suicide"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.opioid_use_disorder",
@@ -2270,17 +2277,17 @@
         ],
         "acupuncture_scope_zh": {
           "can_treat": "不適用——活動期蝨病屬傳染性寄生蟲感染。應先依蝨病種類完成適當的醫療處理及傳播控制，包括需要時的滅蝨藥物或衛生措施。針灸不能消除蝨蟲感染，且不得造成診間交叉傳播。",
-          "precautions": "活動期感染暫緩常規門診針灸並隔離高溫處理接觸過之布單枕套；絕不在抓破感染皮膚下針；發現體蝨發燒立即急診、陰蝨建議 STI 篩檢",
+          "precautions": "活動期感染暫緩常規門診針灸並隔離高溫處理接觸過之布單枕套；絕不在抓破感染皮膚下針；體蝨感染合併發燒或疑似蝨媒全身性感染者，應依本卡緊急轉診流程立即接受急診評估；陰蝨建議 STI 篩檢",
           "co_management": "轉診基層醫療或皮膚科，評估滅蝨藥物的適應症、繼發感染與陰蝨伴隨的 STI 篩檢。依美國 CDC 指引，陰蝨患者應通知過去一個月內的性伴侶接受適當評估及治療，並於患者與相關伴侶完成治療、必要衣物寢具清潔及確認無持續感染後，方可恢復性接觸。滅蝨藥物應依蝨病種類及適應症使用，體蝨主要採取衛生及衣物寢具處理措施。",
           "evidence": "clinical_judgment",
-          "source": "美國疾管署性傳染病指引：體外寄生蟲；美國疾管署體蝨；美國疾管署頭蝨臨床照護；美國疾管署陰蝨治療"
+          "source": "美國疾管署性傳染病指引：體外寄生蟲；美國疾管署體蝨；美國疾管署頭蝨臨床照護；美國疾管署陰蝨治療；美國疾管署流行性斑疹傷寒"
         },
         "acupuncture_scope_en": {
           "can_treat": "Not applicable — active pediculosis is a contagious infestation. Appropriate medical management and transmission-control measures must be completed according to the type of lice infestation, including pediculicides when indicated or hygiene measures. Acupuncture does not eradicate lice and must not contribute to cross-transmission in the clinical setting.",
-          "precautions": "Defer routine acupuncture during active infestation, launder/sanitize exposed clinic linens at high heat, never needle excoriated/infected skin, refer febrile body-lice cases urgently, and advise STI screening for pubic lice",
+          "precautions": "Defer routine acupuncture during active infestation, launder/sanitize exposed clinic linens at high heat, never needle excoriated/infected skin, and advise STI screening for pubic lice. Patients with body lice accompanied by fever or suspected systemic louse-borne infection require immediate ED assessment under this card's emergency referral pathway.",
           "co_management": "Refer to primary care or dermatology to assess the indication for pediculicides, secondary infection, and STI screening when pubic lice are present. Under U.S. CDC guidance, sexual partners from the preceding month should receive appropriate evaluation and treatment. Sexual contact should be avoided until both the patient and relevant partners have completed treatment, necessary laundering and decontamination, and assessment for persistent infestation. Pediculicides should be used according to the lice type and clinical indication; body lice are primarily managed through hygiene and clothing and bedding measures.",
           "evidence": "clinical_judgment",
-          "source": "CDC STI Ectoparasitic Infections; CDC Body Lice; CDC Head Lice Clinical Care; CDC Pubic Lice Treatment"
+          "source": "CDC STI Ectoparasitic Infections; CDC Body Lice; CDC Head Lice Clinical Care; CDC Pubic Lice Treatment; CDC Epidemic Typhus"
         },
         "sign_symptom_ids": [
           "sym.pruritus",
@@ -2299,7 +2306,9 @@
           "CDC DPDx — Pediculosis: https://www.cdc.gov/dpdx/pediculosis/",
           "CDC — About Lice: https://www.cdc.gov/lice/about/index.html",
           "CDC — Treatment of Pubic Lice: https://www.cdc.gov/lice/treatment/pubic-lice.html",
-          "European guideline for the management of pediculosis pubis (2017): https://pubmed.ncbi.nlm.nih.gov/28714128/"
+          "European guideline for the management of pediculosis pubis (2017): https://pubmed.ncbi.nlm.nih.gov/28714128/",
+          "CDC — About Epidemic Typhus: https://www.cdc.gov/typhus/about/epidemic.html",
+          "European guideline for the management of pediculosis pubis (2017, IUSTI PDF): https://iusti.org/wp-content/uploads/2026/03/PPubis.pdf"
         ],
         "field_sources": {
           "summary_zh": [
@@ -2367,12 +2376,14 @@
           "acupuncture_scope_zh": [
             "CDC STI Ectoparasitic Infections",
             "CDC Body Lice",
-            "CDC Head Lice Clinical Care"
+            "CDC Head Lice Clinical Care",
+            "CDC Epidemic Typhus"
           ],
           "acupuncture_scope_en": [
             "CDC STI Ectoparasitic Infections",
             "CDC Body Lice",
-            "CDC Head Lice Clinical Care"
+            "CDC Head Lice Clinical Care",
+            "CDC Epidemic Typhus"
           ]
         }
       },
@@ -2418,7 +2429,7 @@
           "locator": "CDC STI Treatment Guidelines — Ectoparasitic Infections (Pediculosis Pubis)"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.melanocytic_nevus",
@@ -2933,7 +2944,7 @@
           {
             "finding": "快速擴散之蜂窩性組織炎、高燒寒顫、低血壓／心搏過速（敗血症）、劇痛與皮膚外觀不成比例／血泡／撚髮音（疑壞死性筋膜炎），疑似感染性關節炎，或臉部感染伴快速擴散、眼眶受累、神經學異常或全身性重症徵象",
             "urgency_level": "emergency",
-            "recommended_action": "疑似壞死性軟組織感染、敗血症、感染性關節炎或快速進展的重症感染，應立即轉急診。臉部感染若伴隨快速擴散、眼眶受累、神經學異常或全身性重症徵象，亦須立即接受急診評估。不得因等待培養結果或進行針灸而延誤處置。急診將安排緊急外科評估及由醫療團隊決定的廣效經驗性抗菌治療；無法安全自行就醫者啟動緊急醫療服務（911）。",
+            "recommended_action": "疑似壞死性軟組織感染、敗血症、感染性關節炎或快速進展的重症感染，應立即轉急診。臉部感染若伴隨快速擴散、眼眶受累、神經學異常或全身性重症徵象，亦須立即接受急診評估。不得因等待培養結果或進行針灸而延誤處置。疑似壞死性軟組織感染須接受緊急外科評估與適當的廣效經驗性抗菌治療；其他重症感染則由醫療團隊依感染部位、嚴重程度及臨床指徵決定外科介入與抗菌治療。生命徵象不穩定或無法安全轉送者，應立即啟動緊急醫療服務（911）。",
             "rationale": "侵襲性 MRSA 與壞死性軟組織感染進展極快，可迅速惡化為敗血性休克與器官衰竭",
             "source": "美國感染症學會指引 PMID 24973422 (2014)；StatPearls PMID 29489200 (2025)；自體關節感染性關節炎指引 PMC9901514 (2023)"
           },
@@ -2949,7 +2960,7 @@
           {
             "finding": "Rapidly spreading cellulitis, high fever/chills, hypotension/tachycardia (sepsis), severe pain out of proportion/hemorrhagic bullae/crepitus (suspected necrotizing fasciitis), suspected septic arthritis, or facial infection with rapid progression, orbital involvement, neurologic abnormalities, or signs of systemic severe illness",
             "urgency_level": "emergency",
-            "recommended_action": "Suspected necrotizing soft-tissue infection, sepsis, septic arthritis, or rapidly progressive severe infection requires immediate ED referral. Facial infections accompanied by rapid progression, orbital involvement, neurologic abnormalities, or signs of systemic severe illness also require emergency assessment. Treatment must not be delayed while awaiting culture results or providing acupuncture. Emergency care includes urgent surgical assessment and broad empiric antimicrobial treatment as determined by the medical team; activate EMS (911) when safe transport is not otherwise possible.",
+            "recommended_action": "Suspected necrotizing soft-tissue infection, sepsis, septic arthritis, or rapidly progressive severe infection requires immediate ED referral. Facial infections accompanied by rapid progression, orbital involvement, neurologic abnormalities, or signs of systemic severe illness also require emergency assessment. Treatment must not be delayed while awaiting culture results or providing acupuncture. Suspected necrotizing soft-tissue infection requires urgent surgical assessment and appropriate broad empiric antimicrobial therapy. For other severe infections, surgical intervention and antimicrobial therapy are determined by the medical team according to the infection site, severity, and clinical indications. Activate EMS (911) immediately when vital signs are unstable or safe transport is otherwise unavailable.",
             "rationale": "Invasive MRSA and necrotizing soft-tissue infections progress rapidly to septic shock and organ failure",
             "source": "IDSA PMID 24973422 (2014); StatPearls PMID 29489200 (2025); SANJO Guideline PMC9901514 (2023)"
           },
@@ -3091,7 +3102,7 @@
           "locator": "Case Report — Moxibustion burns leading to disseminated MRSA (case-report evidence only)"
         }
       ],
-      "revision": 5
+      "revision": 6
     },
     {
       "item_id": "package20.batch1.cond.breast_lump",

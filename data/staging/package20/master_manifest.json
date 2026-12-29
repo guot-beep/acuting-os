@@ -973,5 +973,71 @@
     "chinese_for_english_only_fields": {
       "supp.arnica_homeopathic interaction_focus.classes.{immunosuppressant,thyroid}.note_en": "目前資料不足以確立山金車製品與免疫抑制劑或甲狀腺藥物的特定臨床交互作用；不得據此推論所有山金車製品均可安全併用。"
     }
+  },
+  "sol_round5_edits_20261229": {
+    "basis": "SOL 2026-12-29 第四輪裁定,8 張 10 項;由 Claude 改(Ting 2026-12-28「P20 你改」)",
+    "base": "2298f927",
+    "already_ingested": "第四輪雙項核准 12 張,另支入庫",
+    "required_edits": 10,
+    "cards": [
+      {
+        "id": "cond.burns",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.post_bariatric_surgery",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.peritonitis",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.chlamydia",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.gonorrhea",
+        "required": 2,
+        "made": 2,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.suicidal_ideation",
+        "required": 2,
+        "made": 2,
+        "revision": 6,
+        "also": [
+          "red_flags[1] 保留原卡的 988 與「口頭承諾不算安全」"
+        ]
+      },
+      {
+        "id": "cond.pediculosis",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      },
+      {
+        "id": "cond.mrsa_infection",
+        "required": 1,
+        "made": 1,
+        "revision": 6,
+        "also": []
+      }
+    ]
   }
 }
