@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p22-swcs-clinical-integration-20261223",
-  "base_main_sha": "290f89e5",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
   "created_at": "2026-12-23",
   "non_duplication_check": "Verified zero overlap with Package 05 (50 canonical exams) and Package 06 (B/C/D landed conditions & Track A/E).",
   "deliverables": [
@@ -38,5 +38,132 @@
     },
     "batch2_new_10_exams_status": "held_pending_ting_exam_scope_decision (per data/staging/package22_returned/p22_returned.json; Lachman & Thessaly accuracy discrepancies noted for rewrite if Ting approves expansion)",
     "track_e_added": "data/staging/package22/track_e_unmapped_6_exams_and_5_missing_entities.json (inaccurate 50/50 forced bridge withdrawn; 6/50 true unmapped preserved; 5 missing knee/ITB entities verified 0 canonical duplicates)"
+  },
+  "updated_at": "2026-12-28",
+  "d42_two_tier_repair_20261228": {
+    "governance_basis": "Ting D42 approval (2026-12-25, registered 2026-12-27 in commit 9ff81b3f): Core Exam = 50 (untouched) + Clinical Extension = 10 (independent tier, never mixed with Core 50).",
+    "mode": "REVIEW_ONLY",
+    "production_authorization": "NOT_GRANTED",
+    "core_exam_50_untouched": true,
+    "batch1_27_links_status": "Identical to origin/main:data/staging/queue_lift_20261223/p22_links_checked.patch.json (27 checked links; Thompson->Achilles tendinopathy & 13 unsupported symptom links already removed; NOT re-submitted).",
+    "batch2_10_extension_cards_repairs": [
+      "Removed swcs2_lab#* curriculum_refs from all 10 cards (curriculum_refs: []) and added tier: 'clinical_extension' so none can be counted into Core Exam 50.",
+      "Converted field_sources on all 10 cards (procedure_en, positive_finding_en, limitations_en, cautions_en) to exact <=60-word verbatim English quotes directly verified from PubMed / StatPearls.",
+      "Re-verified diagnostic accuracy numbers, target populations, test conditions, and verbatim accuracy.quote_en across the 6 flagged exams (Spurling, Lachman, Thessaly, Phalen, Wrist Tinel, 10-g Monofilament) AND upgraded the other 4 exams (Neer, Hawkins-Kennedy, Empty Can/Jobe, 128-Hz Tuning Fork).",
+      "Removed inappropriate cond.meniscus_injury and cond.knee_osteoarthritis links from exam.lachman_test (supports_condition_ids: [], awaiting future ACL condition card per Track E).",
+      "Audited all remaining cards for similar link errors and removed inappropriate cond.knee_osteoarthritis link from exam.thessaly_test (kept cond.meniscus_injury only; knee OA is a confounder, not target pathology).",
+      "Replaced unsourced if_positive objects with null across all 10 cards and removed forbidden zh substrings ('確診'/'診斷為') so all 10 cards satisfy validate-exam-standard.js rules (except the D42 curriculum_refs Core-50 check, which Claude will extend for tier='clinical_extension' before landing)."
+    ],
+    "sol_deduplication_question": {
+      "exam_id": "exam.spurling_test",
+      "overlaps_core_exam_id": "exam.cervical_compression",
+      "detail": "Core Exam 50 already contains exam.cervical_compression (swcs2_lab#13, name_en: 'Cervical Compression Test (Spurling’s Test)', aliases: ['Spurling\\'s test', 'Spurling test']). Recommend SOL & Claude decide whether to drop exam.spurling_test from Clinical Extension (net-new = 9) or retain as distinct extension entry."
+    },
+    "proposed_new_sources_registry": {
+      "pm_jobe2023": {
+        "org": "Orthopaedic Journal of Sports Medicine (PubMed 37547080)",
+        "title": "Reliability of the Single-Arm and Double-Arm Jobe Test for the Diagnosis of Full-Thickness Supraspinatus Tendon Tear",
+        "authors": "Single-arm vs double-arm Jobe cohort authors",
+        "updated": "2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37547080/",
+        "retrieved_at": "2026-12-28"
+      },
+      "sp_lachman": {
+        "org": "StatPearls (NCBI Bookshelf / PubMed 32119302)",
+        "title": "Lachman Test (NBK554415)",
+        "authors": "Coffey R, Bordoni B",
+        "updated": "2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32119302/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_sokal2022": {
+        "org": "Knee Surgery, Sports Traumatology, Arthroscopy (PubMed 35150292)",
+        "title": "The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis",
+        "authors": "Sokal PA, Norris R, Maddox TW, Oldershaw RA",
+        "updated": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35150292/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_thessaly2020": {
+        "org": "Journal of Clinical Orthopaedics and Trauma / PubMed 32983383",
+        "title": "Comparison of Thessaly Test with Joint Line Tenderness and McMurray Test in the Diagnosis of Meniscal Tears",
+        "authors": "Koganti et al. / outpatient university cohort",
+        "updated": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32983383/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_thessaly_us2021": {
+        "org": "PubMed 34404437",
+        "title": "Sonographic evaluation of the degree of medial meniscal extrusion during Thessaly test in healthy knees",
+        "authors": "Healthy-knee Thessaly sonography authors",
+        "updated": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34404437/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_cts_meta2023": {
+        "org": "PubMed 37621797",
+        "title": "Sensitivity and Specificity of Examination Maneuvers for Carpal Tunnel Syndrome: A Meta-Analysis",
+        "authors": "CTS examination maneuvers meta-analysis authors",
+        "updated": "2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37621797/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_tinel_ncs2025": {
+        "org": "PubMed 41133630",
+        "title": "Correlations of Tinel and Phalen Signs with Nerve Conduction Studies in Carpal Tunnel Syndrome",
+        "authors": "CTS clinical-neurophysiology correlation authors",
+        "updated": "2025",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41133630/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_tinel_meta2026": {
+        "org": "PubMed 42254332",
+        "title": "Diagnostic accuracy of the Hoffmann-Tinel sign for carpal tunnel syndrome: A systematic review and meta-analysis with comparison of techniques",
+        "authors": "Hoffmann-Tinel systematic review authors (PROSPERO CRD420251238061)",
+        "updated": "2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42254332/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_wang2017": {
+        "org": "Journal of Diabetes Research / PubMed 29119118",
+        "title": "Diagnostic Accuracy of Monofilament Tests for Detecting Diabetic Peripheral Neuropathy: A Systematic Review and Meta-Analysis",
+        "authors": "Wang F, Zhang J, Yu J, et al.",
+        "updated": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29119118/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_dunker2023": {
+        "org": "BMJ Open Diabetes Research & Care (PubMed 37989346)",
+        "title": "Diagnostic accuracy of the 5.07 monofilament test for diabetes polyneuropathy: influence of age, sex, neuropathic pain and neuropathy severity",
+        "authors": "Dunker Ø, et al.",
+        "updated": "2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37989346/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_monofilament_cal2024": {
+        "org": "PubMed 39329628",
+        "title": "Calibration and Modeling of the Semmes-Weinstein Monofilament for Diabetic Foot Management",
+        "authors": "Semmes-Weinstein metrological calibration authors",
+        "updated": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39329628/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_ttf2024": {
+        "org": "PubMed 38862223",
+        "title": "Can the 128-Hz tuning fork be an alternative to the biothesiometer for diabetic peripheral neuropathy screening? A cross-sectional study in a tertiary hospital in East India",
+        "authors": "Timed 128-Hz tuning fork cross-sectional study authors",
+        "updated": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38862223/",
+        "retrieved_at": "2026-12-28"
+      },
+      "pm_dspn_consensus2026": {
+        "org": "PubMed 42928304",
+        "title": "A Malaysian Expert Consensus on The Identification, Evaluation, and Pharmacological Management of Diabetic Sensorimotor Polyneuropathy",
+        "authors": "Malaysian DSPN Expert Consensus Panel",
+        "updated": "2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42928304/",
+        "retrieved_at": "2026-12-28"
+      }
+    }
   }
 }
