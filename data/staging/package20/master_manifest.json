@@ -802,5 +802,176 @@
         "interaction_focus.focus_note_en": "應優先審核抗凝血藥、抗血小板藥、tamoxifen、fulvestrant、芳香環酶抑制劑、雌激素、睪固酮、抗憂鬱藥、triazolam 及可能受 CYP3A4 影響的藥物。亦應核對其他補充劑及可能增加出血風險的草藥。交互作用的重要性取決於特定藥物與個人狀況，不能將潛在交互作用全部視為已確認的臨床藥物交互作用。"
       }
     }
+  },
+  "sol_round4_edits_20261229": {
+    "basis": "SOL 2026-12-28 第三輪裁定,20 張 36 項;由 Claude 改(Ting 2026-12-28「P20 你改」)",
+    "base": "613087a9",
+    "already_ingested": "第三輪雙項核准 11 張,main fc0b0d54",
+    "required_edits": 36,
+    "cards": [
+      {
+        "id": "cond.burns",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": [
+          "環狀燒傷句同步放進 western_context 的轉診段"
+        ]
+      },
+      {
+        "id": "cond.post_bariatric_surgery",
+        "required": 3,
+        "made": 3,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "cond.peritonitis",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": [
+          "western_pathology 第一句保留原有的「如胃酸、膽汁、腸內容物」;western_context 保留 PMN >=250/mm3 與影像用途"
+        ]
+      },
+      {
+        "id": "cond.foodborne_illness",
+        "required": 1,
+        "made": 1,
+        "revision": 5,
+        "also": [
+          "照建議:英文紅旗補上中文已有的 HUS 警訊(少尿、蒼白、瘀青)"
+        ]
+      },
+      {
+        "id": "cond.chlamydia",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": [
+          "輕症條目保留原有的分泌物、子宮頸舉痛體徵;原處置句依急迫程度拆到兩條"
+        ]
+      },
+      {
+        "id": "cond.gonorrhea",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "cond.suicidal_ideation",
+        "required": 3,
+        "made": 3,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "cond.opioid_use_disorder",
+        "required": 1,
+        "made": 1,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "cond.pediculosis",
+        "required": 3,
+        "made": 3,
+        "revision": 5,
+        "also": [
+          "SOL 給的 iusti.org PDF 是 404,改掛同一份指引的 PubMed"
+        ]
+      },
+      {
+        "id": "cond.mrsa_infection",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": [
+          "red_flags[0].finding 的臉部與關節範圍照處置句收窄;原處置裡的外科評估、經驗性抗菌與 EMS 保留"
+        ]
+      },
+      {
+        "id": "cond.breast_lump",
+        "required": 1,
+        "made": 1,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "supp.digestive_enzymes",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "supp.arnica_homeopathic",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": [
+          "note_en 是單語欄,只放英文;SOL 中文句記在 manifest"
+        ]
+      },
+      {
+        "id": "supp.dhea",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": [
+          "甘草句同時放進 key_safety_notes[0] 中英:focus_note_en 只有英文,而病例頁印的是 key_safety_notes"
+        ]
+      },
+      {
+        "id": "supp.guarana",
+        "required": 2,
+        "made": 2,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "supp.five_htp",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "supp.yohimbine",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": []
+      },
+      {
+        "id": "cond.measles",
+        "required": 2,
+        "made": 2,
+        "revision": 5,
+        "also": []
+      },
+      {
+        "id": "cond.implanted_devices",
+        "required": 4,
+        "made": 4,
+        "revision": 5,
+        "also": [
+          "照建議:BOTOX Cosmetic 仿單名稱寫精確"
+        ]
+      },
+      {
+        "id": "ex.ue18",
+        "required": 1,
+        "made": 1,
+        "revision": 4,
+        "also": [
+          "定位文獻只登記在 field_sources,不放前端來源連結(文獻內含未審核的操作方法)"
+        ]
+      }
+    ],
+    "chinese_for_english_only_fields": {
+      "supp.arnica_homeopathic interaction_focus.classes.{immunosuppressant,thyroid}.note_en": "目前資料不足以確立山金車製品與免疫抑制劑或甲狀腺藥物的特定臨床交互作用；不得據此推論所有山金車製品均可安全併用。"
+    }
   }
 }
