@@ -1,3 +1,5 @@
+> 2026-12-29 已入庫(Ting「核准,推上 main」)。下面是入庫前的說明。
+
 # sol_redflags_20261229（REVIEW_ONLY，Ting 還沒核准）
 
 SOL S4、S5（2026-12-29）逐字套用：24 條紅旗，B 改字 24、HOLD 0。原文在 `docs/research_packs/sol_batches_20261229/`。

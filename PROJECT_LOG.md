@@ -21,6 +21,14 @@
 - 英文模式的介面另補兩處(C11 找到):用藥帳只連藥卡時的藥名、自我觀察題目。
 - 命令列:`generate-avs.js --lang en`。重現:`node scripts/test-c8-rc-integration.js`、`node scripts/validate-avs-library.js`。
 
+## 2026-12-29 — 針刺 481 條、紅旗 96 格入庫(Claude 整合視窗;Ting「核准,推上 main」)
+
+- **針刺**:93 穴 481 條換成 SOL 定稿。期門、缺盆、肩中俞、天髎的中文不再寫直刺;教材深度移到標明「未核准為臨床安全範圍」的註記。
+- **紅旗**:24 條「查無官方出處」的舊句換成 SOL S4、S5 定稿,登記檔 48、病症卡 40、病名卡 8。`provenance_status` 不變。
+- 病名卡 8 格引擎會擋(原有來源字串含內部檔名),由 Claude 直接套用:expect 逐條相符、來源字串未變,前後值在 `data/staging/sol_redflags_20261229/tdis_copies.manual_apply_2026-12-29.json`。
+- SOL 沒逐字看過、已向 Ting 說明:英文注意事項補譯、病名卡短句與急迫欄。
+- 沒入庫:臨床延伸檢查 9 張(Phalen 注意欄缺來源)。待問 SOL:BL45 配穴欄位置錯、SP6 宮縮因果句。
+
 ## 2026-12-29 — 911 用字 54 條與針刺三項入庫(Claude;Ting「911 和針刺都核准，寫核准檔並推上 main」)
 
 - **911 用字**:線上 22 張症狀卡、54 條,危急情況原本寫「立即就醫／轉診／送急診」等較弱說法,改成「撥打 911」。10 條是 SOL 逐句定稿(E3、E4),44 條(item_id 帶 `.ext.`)是 Claude 依 SOL 通則延伸,SOL 沒有逐句看過;英文都是 Claude 對譯。
