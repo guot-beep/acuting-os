@@ -70,6 +70,14 @@
 - C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
+<a id="sol-c517"></a>
+## 2026-12-29 Codex｜SOL UI/UX Integration Readiness
+
+- 只取 `codex/sol-ui-c517`，由 Claude 統一整合。舊版 sol-ui-readiness 和 sol-ui-readiness-isolated 不重複取用。已將功能移至 5ef76f1e，保留主線安全記載 shadowedBlock 及 C8 改動。未修改 canonical、正式衛教接線或 AcuTing Play。
+- 五組引用缺卡保留原 ID，有 herb_id 不再改用拼音猜藥。腰痠和 sym.myalgia 已有卡、無直接關聯。路徑檢查 72,052。P24 缺譯標示與原文並列，浮小麥禁忌英文仍缺，Losartan 四條警告已有中英，耳穴定位只顯示欄位自帶的英文區名。
+- Core 限 1–50，排除 clinical_extension。已學沿用裝置進度，本次答題計數重載清除。延伸 10 未開放，不載入課程或考題。Mode B 關閉。
+- 設定 PLAYWRIGHT_DIR、CHROMIUM_EXE 後執行 node scripts/validate-sol-ui.js。SOL_BASE_SHA 設為目前分支的產品修改前 SHA 可產生前測。只在測試回應移除正式衛教腳本，既有原型以合成資料獨立驗收。請勿將此測試解讀為正式衛教已停用。另跑 validate-study-preview.js、validate-education-roundtrip.js。藥卡隔離測試增載 translationStatus，保留既有判準與負控。
+
 ## 2026-12-24 Codex｜P11 入診考學習預覽
 
 - `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。
