@@ -288,7 +288,7 @@
     for (const e of kase.agentExposures || []) {
       const status = String(e.status || "").trim().toLowerCase(), name = String(e.nameText || ""), byId = drugById(e.agentId, drugs);
       const raw = [name.trim() || (byId ? drugLabel(byId.drugIds[0], drugs) : ""), e.doseText, e.frequencyText].filter(Boolean).join(" "), hits = byId ? [byId] : findDrugMentions(name.normalize("NFKC"));
-      const extra = { exposureId: e.id || "", status, stopApprox: e.stopApprox || "" };
+      const extra = { ...(!name.trim() && byId ? { fromCard: true } : {}), exposureId: e.id || "", status, stopApprox: e.stopApprox || "" };
       for (const h of hits) {
         if (!byId && e.agentId) push("ledger", raw, h, "unknown", "id_name_mismatch", extra);            // 連到別的藥,名稱卻寫抗凝血藥
         else if (h.kind === "umbrella") push("ledger", raw, h, "present", "class_unconfirmed", extra);
@@ -412,7 +412,8 @@
   const PHASE_EN = { active: "treatment under way", post_treatment: "treatment ended or was given in the past; not in active treatment. Please confirm whether later effects such as blood counts, infection or bleeding need follow-up. The record does not say the patient has these problems", not_started: "not started; not in active treatment. Please confirm whether it is scheduled", uncertain: "treatment status unclear. Please confirm whether it is under way, finished or not started" };
   function describeSafetyEn(a) {
     const drug = (label) => String(label || "").replace(/^([^\u3400-\u9fff]*[A-Za-z][^\u3400-\u9fff]*?)\s*[\u3400-\u9fff].*$/, "$1");   // 藥物庫的名稱是「英文 中文」;只有中文名時照留
-    const src = (r) => `${SOURCE_EN[r.source] || r.source} “${r.raw}”: ${REASON_EN[r.reason] || r.reason}${r.source === "ledger" && r.state === "discontinued" ? ` (stopped: ${r.stopApprox || "date not entered"})` : ""}`;
+    const src = (r) => `${SOURCE_EN[r.source] || r.source} “${r.fromCard ? r.raw.replace(drugNameHan, "") : r.raw}”: ${REASON_EN[r.reason] || r.reason}${r.source === "ledger" && r.state === "discontinued" ? ` (stopped: ${r.stopApprox || "date not entered"})` : ""}`;
+    const drugNameHan = /\s*[\u3400-\u9fff]+/;   // fromCard:帳上只連藥卡、沒打字,原文那格是系統帶出的「英文 中文」藥名,只去掉中文名,用量照留
     const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     const title = (it) => { const cls = it.tokens.map((t) => TOKEN_EN[t] || t).join(" or "); return it.label ? `${drug(it.label)} (${cls})` : upper(cls); };
     const line = (it, tone, lead) => ({ tone, text: `${title(it)}: ${lead}`, sources: it.evidence.map(src) });

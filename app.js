@@ -13742,6 +13742,10 @@ function avsAgentNameEn(agentId) {
   }
   return "";
 }
+// 自我觀察題目的英文(只換顯示,草稿存的字不變;題目不印給病人)。
+function avsPromptEn(text) {
+  return (globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || []).find((r) => r.patient_prompt_zh === text)?.patient_prompt_en || text;
+}
 // 療法名稱的英文(只給醫師端畫面;病人文件印的是中文)。
 function avsCareNameEn(name) {
   const rec = (globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || []).find((r) => r.name_zh === name || r.patient_name_zh === name);
@@ -13985,7 +13989,7 @@ function renderAvsCheckout() {
       </section>
       <section class="avs-co-section">
         <h3>${modeText("6 · 自我觀察 What to watch", "6 · What to watch")}</h3>
-        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(p)}</label>`).join("") : `<p class="avs-co-empty">${modeText("此病例尚無追蹤指標題面。", "No tracking questions for this case yet.")}</p>`}
+        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(modeText(p, avsPromptEn(p)))}</label>`).join("") : `<p class="avs-co-empty">${modeText("此病例尚無追蹤指標題面。", "No tracking questions for this case yet.")}</p>`}
         <p class="avs-co-note">${modeText("通用警示(症狀加重/發燒/過敏反應等就醫指引)一律自動附在文件中。", "General warnings (when to seek care for worsening symptoms, fever or allergic reactions) are always added to the sheet.")}</p>
       </section>
       ${historyHtml}
