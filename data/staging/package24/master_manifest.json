@@ -1,0 +1,131 @@
+{
+  "package_id": "package24",
+  "dispatch_ref": "SOL Master Dispatch 2026-12-28 / Ting 2026-12-25 & 2026-12-28 Governance Confirmation",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "registration_status": "REGISTERED_IN_ANTIGRAVITY_HANDOFF_AND_REVIEW_QUEUE",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "allowed_scope": "data/staging/package24/**",
+  "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mode_b": "DISABLED",
+  "acuting_play_excluded": true,
+  "production_mutation_count": 0,
+  "updated_at": "2026-12-28",
+  "verification_label": "LOCAL_TEST_VERIFIED",
+  "governance_note": "Self-declared statuses in research artifacts do not constitute SOL, Clinical Safety, or Ting approval. Canonical integration order and readiness are governed solely by docs/INTEGRATION_QUEUE.md and data/ingest/review_queue.json.",
+  "deliverables_8": [
+    {
+      "file": "master_manifest.json",
+      "basis": "Reconciled against origin/main 5a040260, governance commit 9ff81b3f, docs/ANTIGRAVITY_HANDOFF.md, docs/INTEGRATION_QUEUE.md, and data/ingest/review_queue.json (1d2c103b)."
+    },
+    {
+      "file": "merge_conflict_matrix.json",
+      "basis": "Preserved cross-package field-overlap audit updated to origin/main 5a040260 and reconciled with docs/INTEGRATION_QUEUE.md conflict table (including P13_batch2 x main fix on 2026-12-28 and P20 claude/p20-r4-edits-20261228 @ 613087a9)."
+    },
+    {
+      "file": "package_dependency_graph.json",
+      "basis": "Dependency edges aligned with docs/INTEGRATION_QUEUE.md (no competing merge queue created); lists delta observations post-1d2c103b."
+    },
+    {
+      "file": "superseded_candidates.json",
+      "basis": "Reconciled against docs/INTEGRATION_QUEUE.md SUPERSEDED & Already Integrated tables plus 2026-12-28 Claude P20 R4 (613087a9), SOL Needling (eaf88150), and SOL E1-E2 (4928b74d) branches."
+    },
+    {
+      "file": "ui_readiness_matrix.json",
+      "basis": "Freshly re-executed local validation scripts on origin/main 5a040260 (all local runs tagged LOCAL_TEST_VERIFIED; Playwright browser tests tagged NOT_TESTED)."
+    },
+    {
+      "file": "clinical_evidence_recovery.json",
+      "basis": "Tracks completed and open recovery evidence across Track C (10 moxa points), P21 (10 point returns & 27 rf.* returns), and P08 R4 wording fixes without duplicating branch files."
+    },
+    {
+      "file": "CLAUDE_INTEGRATION_HANDOFF.md",
+      "basis": "Concise integration delta report for Claude Code (sole integration owner) referencing docs/INTEGRATION_QUEUE.md as single source of truth."
+    },
+    {
+      "file": "CODEX_NEXT_DISPATCH.md",
+      "basis": "Executable UI/UX follow-up checklist grounded in fresh 5a040260 local checks (excluding AcuTing Play; respecting D42 Core 50 vs Extension 10 and Mode B OFF)."
+    }
+  ],
+  "review_queue_canonical_snapshot": {
+    "source_file": "data/ingest/review_queue.json",
+    "updated_at": "2026-12-27",
+    "queue_main_sha": "1d2c103b",
+    "totals": {
+      "packages": 47,
+      "with_contract_patch": 28,
+      "superseded": 7,
+      "legacy_or_research": 12,
+      "ready": 0,
+      "needs_approval": 3792,
+      "blocked": 0,
+      "awaiting": {
+        "ting": 1295,
+        "sol": 1743,
+        "clinical_safety": 1743
+      },
+      "no_sol_or_ting_gate": 1593,
+      "superseded_items": 127,
+      "returned_by_review": 55,
+      "by_class": {
+        "A_architecture_only": 0,
+        "B_shape_or_evidence_returned": 57,
+        "C_clinical_safety": 1743,
+        "D_ting": 2047,
+        "E_superseded": 127
+      }
+    }
+  },
+  "differences_vs_canonical_integration_queue": [
+    {
+      "item": "origin/main advanced",
+      "canonical_queue_value": "1d2c103b (2026-12-27)",
+      "observed_2026_12_28": "5a040260 (includes 964990cf checkout patient education UI, 36a63977 PR #142 codex/p11-course-review, ee721362 checkout current-meds text parsing, ff6e5076 HK aspirin spelling fix)"
+    },
+    {
+      "item": "package20 ownership & edits",
+      "canonical_queue_value": "Awaiting Antigravity 31 cards / 80 edits from claude/p20-r3-fixes-20261224 @ 4e20c086",
+      "observed_2026_12_28": "origin/claude/p20-r4-edits-20261228 @ 613087a9 committed 2026-12-28 18:40 by Claude under Ting instruction 'P20 你改' (31/31 cards, 80/80 required edits, REVIEW_ONLY, blocked=0). Do NOT create competing edits."
+    },
+    {
+      "item": "codex/p11-course-review",
+      "canonical_queue_value": "Listed under 'Branches outside queue' (4f4b16d6)",
+      "observed_2026_12_28": "Merged into origin/main via PR #142 at 36a63977."
+    },
+    {
+      "item": "Claude SOL verdict branches (2026-12-27 / 2026-12-28)",
+      "canonical_queue_value": "Not yet indexed in 2026-12-27 review_queue.json",
+      "observed_2026_12_28": "origin/claude/sol-needling-verdict-20261227 @ eaf88150 (n4_12_points + hold_22_points); origin/claude/sol-e1-e2-fix-20261228 @ 4928b74d (E1-E2 94 sentences + live_stroke_wording.patch.json)."
+    },
+    {
+      "item": "Patient Education UI & generated bundle",
+      "canonical_queue_value": "Earlier P24 draft recorded NOT_CONNECTED",
+      "observed_2026_12_28": "index.html now loads js/patient-education-contract.js, js/patient-education-ui.js, js/patient-education-checkout.js (commit 964990cf); build-data.js emits data/generated/patient_education.js (0/0 approved modules). Mode B remains DISABLED."
+    },
+    {
+      "item": "Render translation gaps",
+      "canonical_queue_value": "881 rows at f93e6e04",
+      "observed_2026_12_28": "880 rows at 5a040260 (drug gaps reduced 34 -> 33)."
+    }
+  ],
+  "key_metrics_5a040260": {
+    "canonical_review_queue_packages": 47,
+    "canonical_needs_approval": 3792,
+    "canonical_blocked": 0,
+    "canonical_returned_by_review": 55,
+    "canonical_superseded_items": 127,
+    "render_translation_gaps_live_rows": 880,
+    "knowledge_explorer_unresolved_pairs": 5,
+    "knowledge_explorer_zero_link_symptoms": 2,
+    "swcs_core_exam_fixed": 50,
+    "swcs_clinical_extension_approved_tier_d42": 10,
+    "patient_education_landed_modules": {
+      "total": 0,
+      "approved": 0,
+      "ids": []
+    }
+  }
+}

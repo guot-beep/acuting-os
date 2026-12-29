@@ -1,0 +1,91 @@
+{
+  "package_id": "package24",
+  "artifact": "ui_readiness_matrix",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mode_b": "DISABLED",
+  "acuting_play_excluded": true,
+  "updated_at": "2026-12-28",
+  "verification_policy": "All local Node checks executed on origin/main 5a040260 are tagged LOCAL_TEST_VERIFIED. Browser Playwright checks are tagged NOT_TESTED because Playwright is unavailable in this Windows host environment. Zero items are tagged LIVE_VERIFIED.",
+  "translation_gap_report_live_count": {
+    "measured_at_sha": "5a040260",
+    "verification_status": "LOCAL_TEST_VERIFIED",
+    "total_rows": 880,
+    "by_collection_prefix": {
+      "cond": 2,
+      "drug": 33,
+      "ear": 174,
+      "ex": 1,
+      "formula": 8,
+      "herb": 610,
+      "pattern": 2,
+      "sym": 9,
+      "tdis": 41
+    }
+  },
+  "checks_10_matrix": [
+    {
+      "id": "UI-01",
+      "check": "Canonical -> generated -> runtime -> UI dataflow",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "scripts/build-data.js builds supplements, schoolExamScope, boardTags, clinicalExams, redFlagRegistry, and data/generated/patient_education.js (0/0 approved modules from data/patient_education/modules.json); index.html loads js/knowledge-explorer.js, js/study-cee.js, js/patient-education-contract.js, js/patient-education-ui.js, and js/patient-education-checkout.js (commit 964990cf)."
+    },
+    {
+      "id": "UI-02",
+      "check": "Bilingual EN/ZH field completeness",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/validate-language-render.js EXIT 0 on 5a040260; node scripts/report-render-translation-gaps.js reports 880 rows (cond:2, drug:33, ear:174, ex:1, formula:8, herb:610, pattern:2, sym:9, tdis:41)."
+    },
+    {
+      "id": "UI-03",
+      "check": "English mode unexpected Chinese leakage",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/validate-language-render.js EXIT 0 on 5a040260. Live browser visual rendering remains NOT_TESTED in this session."
+    },
+    {
+      "id": "UI-04",
+      "check": "Safety warnings rendered on cards",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/test-point-condition-links.js PASS (2868 items; 361 points, 3384 bilingual links, 680 rendered, 1322 pattern tags); online moxa disagreement badges (03e1d73b) and 21 drug risk flags (31d5752c) present in main."
+    },
+    {
+      "id": "UI-05",
+      "check": "New knowledge cards search, category, and relational links",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/test-unified-search.js PASS (20 seed queries + 12 unit assertions + 935 point aliases). node scripts/validate-knowledge-explorer.js PASS (155/155 symptoms, 43/43 comparisons, 6379 direct pairs, 71382 symptom path links) with 5 unresolved pairs (4 missing Lin formulas + deprecated herb.qing_mu_xiang) and 2 zero-link symptoms (sym.lumbar_soreness, sym.myalgia). Remaining 31+1 P20 cards and 10 P22 extension exams remain STAGING_ONLY."
+    },
+    {
+      "id": "UI-06",
+      "check": "SWCS examination, symptom, condition links (D42 Core 50 vs Extension 10)",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/validate-study-cee.js PASS (2906 items; question bank 739: cat 144, course 33, loc 361, exam 50, pattern 151). Core Exam denominator remains locked at N=50. D42 approved Core 50 + Clinical Extension 10; Claude tier schema & UI separation required before any Extension cards land."
+    },
+    {
+      "id": "UI-07",
+      "check": "Board Exam learning taxonomy & schoolExamScope separation",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "node scripts/validate-school-study-ui.js PASS ({ domains: 17, gaps: 5, groups: 28, checked: 1001 }) after PR #142 merge (36a63977)."
+    },
+    {
+      "id": "UI-08",
+      "check": "Patient education checkout wiring, contract & data-layer gates",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "index.html loads patient-education-{contract,ui,checkout}.js (964990cf). Local unit tests on 5a040260: test-patient-education-ui.js PASS 167, test-patient-education-contract.js PASS 112, test-education-data-layer.js PASS 13/13. Modules in data/patient_education/modules.json: 0/0 approved. R4 15 staged modules remain unapproved; Mode B remains DISABLED."
+    },
+    {
+      "id": "UI-09",
+      "check": "Personalized education prompt input contract (Mode A PHI-free, Mode B OFF)",
+      "status": "LOCAL_TEST_VERIFIED",
+      "evidence": "Contract tests (112/112 PASS on 5a040260) enforce Mode A default and Mode B DISABLED. P08 R4 (1cf9e82f) and P23 (aa7a6105) remain STAGING_ONLY awaiting SOL + Clinical Safety + Ting approval."
+    },
+    {
+      "id": "UI-10",
+      "check": "Interaction audit & browser responsive layout testing",
+      "status": "NOT_TESTED",
+      "evidence": "Headless static audit node scripts/validate-interactions.js PASS (13 internalHashLinks, 225 ids, 0 warnings, 0 failures, LOCAL_TEST_VERIFIED). Full Playwright browser responsive/roundtrip tests (validate-education-roundtrip.js, run-browser-checks.js) are NOT_TESTED in this session (Playwright not installed in workspace host)."
+    }
+  ]
+}

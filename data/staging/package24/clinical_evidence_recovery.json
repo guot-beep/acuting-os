@@ -1,0 +1,46 @@
+{
+  "package_id": "package24",
+  "artifact": "clinical_evidence_recovery",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "verification_label": "LOCAL_TEST_VERIFIED",
+  "updated_at": "2026-12-28",
+  "no_duplication_policy": "Tracks recovery status across existing authorized staging branches without duplicating patch payloads.",
+  "tracks": {
+    "track_c_10_moxa_points": {
+      "status": "ALREADY_COMPLETED_AND_PUSHED",
+      "branch": "antigravity/overnight-consolidation-20261223",
+      "latest_branch_head_sha": "c8e1cec7",
+      "file": "data/staging/overnight_20261223/track_c_moxibustion_strict_41.json",
+      "note": "10 AP Point Book verbatim page citations completed (0 placeholders); online canonical 03e1d73b already marks all 17 points accurately, so research record only."
+    },
+    "p21_acupoint_returns_10": {
+      "status": "GOVERNANCE_TRIAGED_AWAITING_SOL_N1_N5",
+      "branch": "antigravity/p21-clinical-safety-evidence-20261223",
+      "current_branch_head_sha": "09c54297",
+      "source_return_file": "data/staging/package21_returned/p21_points_returned.json",
+      "breakdown": {
+        "st28_cautions_en_1_item": "SUPERSEDED_BY_MAIN_STAGING (data/staging/pregnancy_en_20261223/course_10.patch.json)",
+        "st26_st27_st28_contraind_st29_7_items": "AWAITING_SOL_N5 (pregnancy contraindication evidence missing CNT manual page citations; queued under SOL batch N5)",
+        "cv14_gv1_contraind_2_items": "AWAITING_SOL_N1_N4 (conflicting needling direction sources; queued under SOL batches N1-N4)"
+      }
+    },
+    "p21_batch2_rf_registry_returns_27": {
+      "status": "PARTIAL_EVIDENCE_DOCUMENTED_NO_FORCED_APPROVAL",
+      "branch": "antigravity/p21-batch2-remaining-red-flags-20261223",
+      "current_branch_head_sha": "9f206897",
+      "source_return_file": "data/staging/package21_returned/p21_red_flags_returned.json",
+      "governance_matrix_file": "data/staging/package21_batch2/p21_remaining_24_rf_governance_matrix.json",
+      "round15_claude_audit": "Accepted as research record: 13 PMIDs/PMCs verified, 9 verbatim quotes verified; 0 force-approved items, 0 provenance_status changes, 0 urgency downgrades. 27 returned rf.* entries retain unverified official-source disclosure until official whitelist sources or SOL partial-clause splits are adjudicated."
+    },
+    "p08_r4_wording_and_urgency": {
+      "status": "WORDING_FIXED_AWAITING_R1_R5_SOL_SYNC",
+      "branch": "antigravity/p08-patient-education-research-20261216",
+      "latest_branch_head_sha": "1cf9e82f",
+      "note": "Round 15 verified 16 fixes on 1cf9e82f. Round 16 recorded SOL R1-R5 urgency verbatim finals in docs/research_packs/sol_batches_20261224/SOL_VERDICT_R4_URGENCY.md (not in current dispatch scope; Mode B remains DISABLED)."
+    }
+  }
+}

@@ -1,0 +1,1302 @@
+{
+  "package_id": "package24",
+  "artifact": "merge_conflict_matrix",
+  "canonical_queue_ref": "docs/INTEGRATION_QUEUE.md (single authoritative integration queue)",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "verification_label": "LOCAL_TEST_VERIFIED",
+  "generated_at": "2026-12-24",
+  "updated_at": "2026-12-28",
+  "canonical_queue_conflict_summary": [
+    {
+      "packages": [
+        "package13",
+        "package13_batch2",
+        "package22"
+      ],
+      "finding": "6 張病症卡的 sign_symptom_ids 兩包都寫(2 張一樣、4 張不同)。P13 用 fill,只收空欄位",
+      "resolution": "先 P13 後 P22。反過來 P13 會被擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過"
+    },
+    {
+      "packages": [
+        "package13_batch2",
+        "main"
+      ],
+      "finding": "攝護腺肥大、勃起功能障礙的 sources 原稿會洗掉 12/24 上線的兩筆針灸出處",
+      "resolution": "2026-12-28 已改:保留線上原有的,再加新指引一筆;閘門擋下 0"
+    },
+    {
+      "packages": [
+        "package13(三批)",
+        "codex/condition-safety-b1"
+      ],
+      "finding": "12/23 量到 198 條兩份稿;分支落後 main 1,786 個 commit,正式資料檔有衝突",
+      "resolution": "不整包併。逐欄選一份,選之前兩邊都不套"
+    },
+    {
+      "packages": [
+        "package12_atomic"
+      ],
+      "finding": "藥卡單獨檢查會擋 111 張(分類 id 還不存在);先套分類就是 0 擋下",
+      "resolution": "固定順序:分類 → 藥卡"
+    },
+    {
+      "packages": [
+        "其他待審稿"
+      ],
+      "finding": "33 份 patch、3,780 個不同欄位兩兩比對,同一格被兩包改的只有上面 6 格;另有 21 張卡被兩包改到,但欄位不同",
+      "resolution": "照上表順序,一包套完重跑下一包的 check"
+    }
+  ],
+  "live_checks_historical_snapshot": {
+    "p07_herbal": {
+      "ok": true,
+      "summary": "package07/native_safety_9_records:37 條 — ready 0、已套用 0、待核准 37、擋下 0"
+    },
+    "p12_atomic_drugs": {
+      "ok": true,
+      "summary": "package12_atomic/drugs:152 條 — ready 0、已套用 0、待核准 41、擋下 111"
+    },
+    "p12_main65_returned28": {
+      "ok": true,
+      "summary": "package12_main_safety_zh/main65_returned_28_bilingual_fix:56 條 — ready 0、已套用 0、待核准 56、擋下 0"
+    }
+  },
+  "totals_summary": {
+    "scanned_patch_files": 50,
+    "total_staged_items_scanned": 4265,
+    "unique_records_touched": 1044,
+    "true_cross_package_field_overlaps": 7,
+    "true_cross_package_divergent": 5,
+    "true_cross_package_identical": 2,
+    "intra_package_old_vs_new_overlaps": 19,
+    "superseded_branch_vs_main_lift_overlaps": 366,
+    "source_vs_body_split_cards": 14,
+    "duplicate_new_record_ids": 0
+  },
+  "classification_by_package": [
+    {
+      "package": "main:pregnancy_en_20261223/course_10.patch.json",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "FIELD_OVERLAP",
+      "detail": "Conflicts with obsolete branch:p21-b1 ST28.cautions_en (do NOT apply p21-b1 ST28); otherwise clean APPROVAL_REQUIRED (14 items)."
+    },
+    {
+      "package": "main:queue_lift_20261223/p22_links_checked.patch.json",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "FIELD_OVERLAP",
+      "detail": "6 sign_symptom_ids overlaps with P13 (4 divergent: cond.diabetic_neuropathy, cond.de_quervain, cond.ankle_sprain, cond.thoracic_outlet_syndrome; 2 identical: cond.patellofemoral_pain, cond.plantar_fasciitis). Submit exact field-by-field diff for review — do NOT blindly union."
+    },
+    {
+      "package": "main:queue_lift_20261223/p13_batch1..3",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "FIELD_OVERLAP",
+      "detail": "Shares 6 sign_symptom_ids with P22 (P13 must precede P22 per docs/INTEGRATION_QUEUE.md; 4 divergent symptom lists require review, no blind union) and 14 source-vs-body split condition cards with P21/P22. Note: P13_batch2 x main sources conflict was resolved by Claude on 2026-12-28 (0 blocked)."
+    },
+    {
+      "package": "main:queue_lift_20261223/p14_batch1..2",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "APPROVAL_REQUIRED",
+      "detail": "NO_CONFLICT across 970 items; awaiting SOL/Ting approvals."
+    },
+    {
+      "package": "main:queue_lift_20261223/p17_batch1..6 + urgent_sibling",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "APPROVAL_REQUIRED",
+      "detail": "NO_CONFLICT on main lift copy (687 items); old branch:p17-b1 @ d753ecfc is SUPERSEDED_CANDIDATE."
+    },
+    {
+      "package": "main:queue_lift_20261223/p18_symptoms_batch2..6",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "APPROVAL_REQUIRED",
+      "detail": "NO_CONFLICT across 509 symptom items; awaiting approvals."
+    },
+    {
+      "package": "main:package12_main_safety_zh_c9/p12_main_safety_zh_67.patch.json",
+      "ref": "origin/main",
+      "sha": "769ffad1",
+      "status": "SUPERSEDED_BY_C2_C3_MAIN_608e6e20",
+      "detail": "Superseded per docs/INTEGRATION_QUEUE.md by c2_live_drug_monitoring_20261224 and c3_live_drug_safety_20261224 (landed in main 608e6e20). Do NOT re-apply."
+    },
+    {
+      "package": "branch:p12-main65 @ 387e9213",
+      "ref": "antigravity/p12-main65-safety-zh-translation-20261221",
+      "sha": "387e9213",
+      "status": "SUPERSEDED_BY_C2_C3_MAIN_608e6e20",
+      "detail": "Superseded per docs/INTEGRATION_QUEUE.md by c2_live_drug_monitoring_20261224 and c3_live_drug_safety_20261224 (landed in main 608e6e20). Do NOT re-apply."
+    },
+    {
+      "package": "branch:p20-board-gap @ b719c5b3",
+      "ref": "antigravity/p20-board-gap-cards-20261223",
+      "sha": "b719c5b3",
+      "status": "CLAUDE_OWNED_R4_20261228",
+      "detail": "3 cards landed in main 0674374a (supp.potassium, supp.l_glutamine, supp.l_lysine); Claude completed all 31 cards / 80 SOL R2 edits on origin/claude/p20-r4-edits-20261228 @ 613087a9 (Ting 2026-12-28 'P20 你改', REVIEW_ONLY). Do NOT reprocess or fork old Antigravity draft b719c5b3."
+    },
+    {
+      "package": "branch:p21-b2 @ 9f206897",
+      "ref": "antigravity/p21-batch2-remaining-red-flags-20261223",
+      "sha": "9f206897",
+      "status": "APPROVAL_REQUIRED",
+      "detail": "Use ONLY p21_r12_recovery.patch.json (21 items, 0 blocked) + p21_remaining_24_rf_governance_matrix.json; legacy batch4/5/6 files on branch are SUPERSEDED_CANDIDATE by main:queue_lift_20261223/p21_red_flag_sources + p21_returned_recovery."
+    },
+    {
+      "package": "branch:p07-herbal @ 2491dd49",
+      "ref": "antigravity/p07-herbal-safety-native-patch-20261221",
+      "sha": "2491dd49",
+      "status": "STALE_BASE",
+      "detail": "98 commits behind main; live ingest check on p07_herbal_safety_9_records: package07/native_safety_9_records:37 條 — ready 0、已套用 0、待核准 37、擋下 0. Only the 4 Atropine IV fixes in p07_pharm_8_drugs_split are delta over main:queue_lift_20261223/p07_pharm_8_drugs_split."
+    },
+    {
+      "package": "claude:p12-atomic @ 133e2db7",
+      "ref": "claude/p12-atomic-staging-20261221",
+      "sha": "133e2db7",
+      "status": "STALE_BASE",
+      "detail": "283 commits behind main (Claude-owned; do NOT touch); live ingest check: package12_atomic/drugs:152 條 — ready 0、已套用 0、待核准 41、擋下 111."
+    },
+    {
+      "package": "claude:c9-r4-cards @ 960a9aaf",
+      "ref": "claude/c9-r4-cards-landing-20261223",
+      "sha": "960a9aaf",
+      "status": "ALREADY_LANDED_IN_MAIN",
+      "detail": "sym.myalgia and cond.rhabdomyolysis ALREADY LANDED in origin/main 0674374a — do NOT re-merge! R4 r4_modules_15.json now passes 15/15 against canonical main."
+    },
+    {
+      "package": "branch:p08-r4 @ 1cf9e82f & branch:p23 @ aa7a6105",
+      "ref": "antigravity/p08-patient-education-research-20261216",
+      "sha": "1cf9e82f",
+      "status": "DEPENDENCY_BLOCKED",
+      "detail": "Canonical sym.myalgia dependency RESOLVED (15/15 PASS against main 0674374a); remaining gates are SOL + Clinical Safety content double approval, same-commit SAFETY_COLLECTIONS registration, and Ting production release."
+    }
+  ],
+  "true_cross_package_field_overlaps": [
+    {
+      "record_id": "cond.patellofemoral_pain",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": true,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch1_25_conditions.patch.json",
+          "item_id": "package13.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "cond.plantar_fasciitis",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": true,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch1_25_conditions.patch.json",
+          "item_id": "package13.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch1_25_conditions.patch.json",
+          "item_id": "package13.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "cond.de_quervain",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json",
+          "item_id": "package13.batch2.de_quervain.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.de_quervain.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.de_quervain.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "cond.ankle_sprain",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json",
+          "item_id": "package13.batch2.ankle_sprain.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.ankle_sprain.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.ankle_sprain.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "cond.thoracic_outlet_syndrome",
+      "field": "sign_symptom_ids",
+      "touch_count": 3,
+      "distinct_files_count": 3,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json",
+          "item_id": "package13.batch2.thoracic_outlet_syndrome.sign_symptom_ids",
+          "op": "fill"
+        },
+        {
+          "source": "main:queue_lift_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
+          "item_id": "package22_lift.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+          "op": "add_relation"
+        },
+        {
+          "source": "branch:p22-swcs",
+          "sha": "65f8f540",
+          "file": "data/staging/package22/batch1_exam_condition_symptom_links.patch.json",
+          "item_id": "package22_lift.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+          "op": "add_relation"
+        }
+      ],
+      "package_families": [
+        "P13",
+        "P22"
+      ]
+    },
+    {
+      "record_id": "ST28",
+      "field": "cautions_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "main:pregnancy_en_20261223",
+          "sha": "769ffad1",
+          "file": "data/staging/pregnancy_en_20261223/course_10.patch.json",
+          "item_id": "pregnancy_en_20261223.course_10.ST28.cautions_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b1",
+          "sha": "09c54297",
+          "file": "data/staging/package21/batch2_acupoint_safety_candidates.patch.json",
+          "item_id": "package21.batch2.ST28.cautions_en",
+          "op": "correct"
+        }
+      ],
+      "package_families": [
+        "PREGNANCY_EN_10",
+        "P21"
+      ]
+    }
+  ],
+  "intra_package_overlaps": [
+    {
+      "record_id": "drug.warfarin",
+      "field": "pregnancy_lactation_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_returned_28_bilingual_fix.patch.json",
+          "item_id": "package12_main_safety_zh.c9_ret13.warfarin.pregnancy_lactation_zh",
+          "op": "fill"
+        },
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+          "item_id": "package12.main65_safety_zh.warfarin.pregnancy_lactation_zh",
+          "op": "fill"
+        }
+      ],
+      "package_family": "P12"
+    },
+    {
+      "record_id": "drug.lisinopril",
+      "field": "pregnancy_lactation_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_returned_28_bilingual_fix.patch.json",
+          "item_id": "package12_main_safety_zh.c9_ret13.lisinopril.pregnancy_lactation_zh",
+          "op": "fill"
+        },
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+          "item_id": "package12.main65_safety_zh.lisinopril.pregnancy_lactation_zh",
+          "op": "fill"
+        }
+      ],
+      "package_family": "P12"
+    },
+    {
+      "record_id": "drug.metoprolol",
+      "field": "pregnancy_lactation_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_returned_28_bilingual_fix.patch.json",
+          "item_id": "package12_main_safety_zh.c9_ret13.metoprolol.pregnancy_lactation_zh",
+          "op": "fill"
+        },
+        {
+          "source": "branch:p12-main65",
+          "sha": "387e9213",
+          "file": "data/staging/package12_main_safety_zh/p12_main65_safety_zh_immediate_7.patch.json",
+          "item_id": "package12.main65_safety_zh.metoprolol.pregnancy_lactation_zh",
+          "op": "fill"
+        }
+      ],
+      "package_family": "P12"
+    },
+    {
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b1",
+          "sha": "09c54297",
+          "file": "data/staging/package21/batch1_condition_red_flags.patch.json",
+          "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.atrial_flutter.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.atrial_flutter",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b1",
+          "sha": "09c54297",
+          "file": "data/staging/package21/batch1_condition_red_flags.patch.json",
+          "item_id": "package21.batch1.cond.atrial_flutter.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.atrial_flutter.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b1",
+          "sha": "09c54297",
+          "file": "data/staging/package21/batch1_condition_red_flags.patch.json",
+          "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.gestational_diabetes.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.gestational_diabetes",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b1",
+          "sha": "09c54297",
+          "file": "data/staging/package21/batch1_condition_red_flags.patch.json",
+          "item_id": "package21.batch1.cond.gestational_diabetes.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.gestational_diabetes.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.vocal_cord_dysfunction.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.vocal_cord_dysfunction",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.vocal_cord_dysfunction.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.anal_fistula.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.anal_fistula",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.anal_fistula.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.anal_fistula.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.genitourinary_syndrome_menopause.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.genitourinary_syndrome_menopause",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch4_red_flags_neuro_resp_gi_gyn.patch.json",
+          "item_id": "package21_batch2.batch4_neuro_resp_gi_gyn.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.genitourinary_syndrome_menopause.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.melasma.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.melasma",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.melasma.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.melasma.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.dyshidrotic_eczema.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.dyshidrotic_eczema",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.dyshidrotic_eczema.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_en",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_en",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.excoriation_disorder.field_sources.red_flags_en",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    },
+    {
+      "record_id": "cond.excoriation_disorder",
+      "field": "field_sources.red_flags_zh",
+      "touch_count": 2,
+      "distinct_files_count": 2,
+      "values_identical": false,
+      "touches": [
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/batch6_red_flags_derm_ent_psych.patch.json",
+          "item_id": "package21_batch2.batch6_derm_ent_psych.cond.excoriation_disorder.field_sources.red_flags_zh",
+          "op": "correct"
+        },
+        {
+          "source": "branch:p21-b2",
+          "sha": "9f206897",
+          "file": "data/staging/package21_batch2/p21_r12_recovery.patch.json",
+          "item_id": "package21_batch2.r12_recovery.cond.excoriation_disorder.field_sources.red_flags_zh",
+          "op": "correct"
+        }
+      ],
+      "package_family": "P21"
+    }
+  ],
+  "source_vs_body_split_cards": [
+    {
+      "record_id": "cond.patellofemoral_pain",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "fields": [
+        "western_pathology_en",
+        "western_pathology_zh",
+        "etiology_en",
+        "etiology_zh",
+        "risk_factors_en",
+        "risk_factors_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "field_sources.western_pathology_en",
+        "field_sources.etiology_en",
+        "field_sources.risk_factors_en",
+        "field_sources.acupuncture_scope_en",
+        "field_sources.sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.plantar_fasciitis",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "fields": [
+        "western_pathology_en",
+        "western_pathology_zh",
+        "etiology_en",
+        "etiology_zh",
+        "risk_factors_en",
+        "risk_factors_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "field_sources.western_pathology_en",
+        "field_sources.etiology_en",
+        "field_sources.risk_factors_en",
+        "field_sources.acupuncture_scope_en",
+        "field_sources.sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.diabetic_neuropathy",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "fields": [
+        "summary_en",
+        "summary_zh",
+        "western_context_en",
+        "western_context_zh",
+        "risk_factors_en",
+        "risk_factors_zh",
+        "red_flags_en",
+        "red_flags_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "field_sources.summary_en",
+        "field_sources.western_context_en",
+        "field_sources.risk_factors_en",
+        "field_sources.red_flags_en",
+        "field_sources.acupuncture_scope_en",
+        "field_sources.sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.acute_ischemic_stroke",
+      "body_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b1"
+      ],
+      "fields": [
+        "etiology_en",
+        "etiology_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "sources",
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh"
+      ]
+    },
+    {
+      "record_id": "cond.crps",
+      "body_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "etiology_en",
+        "etiology_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "sources",
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh"
+      ]
+    },
+    {
+      "record_id": "cond.medication_overuse_headache",
+      "body_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "etiology_en",
+        "etiology_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "sources",
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh"
+      ]
+    },
+    {
+      "record_id": "cond.sibo",
+      "body_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b1"
+      ],
+      "fields": [
+        "etiology_en",
+        "etiology_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "sources",
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh"
+      ]
+    },
+    {
+      "record_id": "cond.primary_biliary_cholangitis",
+      "body_sources": [
+        "main:queue_lift_20261223"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b1"
+      ],
+      "fields": [
+        "etiology_en",
+        "etiology_zh",
+        "acupuncture_scope_en",
+        "acupuncture_scope_zh",
+        "sign_symptom_ids",
+        "sources",
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh"
+      ]
+    },
+    {
+      "record_id": "cond.cubital_tunnel_syndrome",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.peroneal_nerve_entrapment",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.radial_nerve_palsy",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.subacromial_impingement",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.shoulder_instability",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    },
+    {
+      "record_id": "cond.patellar_tendinopathy",
+      "body_sources": [
+        "main:queue_lift_20261223",
+        "branch:p22-swcs"
+      ],
+      "field_source_sources": [
+        "main:queue_lift_20261223",
+        "branch:p21-b2"
+      ],
+      "fields": [
+        "field_sources.red_flags_en",
+        "field_sources.red_flags_zh",
+        "sign_symptom_ids"
+      ]
+    }
+  ],
+  "p13_x_p22_exact_field_diffs_for_review": [
+    {
+      "record_id": "cond.patellofemoral_pain",
+      "field": "sign_symptom_ids",
+      "identical": true,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+      "p13_value": [
+        "sym.knee_pain"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.patellofemoral_pain.sign_symptom_ids",
+      "p22_value": [
+        "sym.knee_pain"
+      ],
+      "shared_in_both_proposals": [
+        "sym.knee_pain"
+      ],
+      "only_in_p13": [],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    },
+    {
+      "record_id": "cond.thoracic_outlet_syndrome",
+      "field": "sign_symptom_ids",
+      "identical": false,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch2.thoracic_outlet_syndrome.sign_symptom_ids",
+      "p13_value": [
+        "sym.neck_pain",
+        "sym.shoulder_pain",
+        "sym.numbness",
+        "sym.weakness"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.thoracic_outlet_syndrome.sign_symptom_ids",
+      "p22_value": [
+        "sym.numbness"
+      ],
+      "shared_in_both_proposals": [
+        "sym.numbness"
+      ],
+      "only_in_p13": [
+        "sym.neck_pain",
+        "sym.shoulder_pain",
+        "sym.weakness"
+      ],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    },
+    {
+      "record_id": "cond.de_quervain",
+      "field": "sign_symptom_ids",
+      "identical": false,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch2.de_quervain.sign_symptom_ids",
+      "p13_value": [
+        "sym.wrist_hand_pain",
+        "sym.joint_swelling"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.de_quervain.sign_symptom_ids",
+      "p22_value": [
+        "sym.wrist_hand_pain"
+      ],
+      "shared_in_both_proposals": [
+        "sym.wrist_hand_pain"
+      ],
+      "only_in_p13": [
+        "sym.joint_swelling"
+      ],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    },
+    {
+      "record_id": "cond.ankle_sprain",
+      "field": "sign_symptom_ids",
+      "identical": false,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch2.ankle_sprain.sign_symptom_ids",
+      "p13_value": [
+        "sym.ankle_foot_pain",
+        "sym.joint_swelling",
+        "sym.unsteady_gait"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.ankle_sprain.sign_symptom_ids",
+      "p22_value": [
+        "sym.ankle_foot_pain",
+        "sym.joint_swelling"
+      ],
+      "shared_in_both_proposals": [
+        "sym.ankle_foot_pain",
+        "sym.joint_swelling"
+      ],
+      "only_in_p13": [
+        "sym.unsteady_gait"
+      ],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    },
+    {
+      "record_id": "cond.plantar_fasciitis",
+      "field": "sign_symptom_ids",
+      "identical": true,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+      "p13_value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.plantar_fasciitis.sign_symptom_ids",
+      "p22_value": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "shared_in_both_proposals": [
+        "sym.heel_pain",
+        "sym.ankle_foot_pain"
+      ],
+      "only_in_p13": [],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    },
+    {
+      "record_id": "cond.diabetic_neuropathy",
+      "field": "sign_symptom_ids",
+      "identical": false,
+      "canonical_main_0674374a": [],
+      "p13_item_id": "package13.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+      "p13_value": [
+        "sym.numbness",
+        "sym.ankle_foot_pain",
+        "sym.weakness"
+      ],
+      "p22_item_id": "package22_lift.batch1.cond.diabetic_neuropathy.sign_symptom_ids",
+      "p22_value": [
+        "sym.numbness"
+      ],
+      "shared_in_both_proposals": [
+        "sym.numbness"
+      ],
+      "only_in_p13": [
+        "sym.ankle_foot_pain",
+        "sym.weakness"
+      ],
+      "only_in_p22": [],
+      "governance_note": "Do NOT blindly union arrays as final content; submit exact field-by-field diff to SOL/Ting for clinical review."
+    }
+  ],
+  "status_updates_20261228": {
+    "governance_commit_9ff81b3f": "Package 24 registered; SWCS D42 two-tier approved (Core 50 + Extension 10); Mode B remains DISABLED; docs/INTEGRATION_QUEUE.md established as sole integration queue.",
+    "p13_batch2_x_main_sources": "Fixed by Claude on 2026-12-28 (preserves 2 existing online acupuncture sources on BPH and ED, appends new guideline; blocked = 0).",
+    "p20_claude_r4_613087a9": "Claude completed 31 cards / 80 edits on origin/claude/p20-r4-edits-20261228 @ 613087a9 under Ting's 2026-12-28 instruction; cond.labor_preparation remains obstetric-gated; ex.ue18 remains safety-locked.",
+    "claude_sol_verdict_branches_20261228": "origin/claude/sol-needling-verdict-20261227 @ eaf88150 (N4 12 pts + HOLD 22 pts) and origin/claude/sol-e1-e2-fix-20261228 @ 4928b74d (E1-E2 94 sentences + live_stroke_wording) must be checked before any overlapping P17/P18/P21 edits."
+  }
+}

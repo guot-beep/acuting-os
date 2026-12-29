@@ -1,0 +1,77 @@
+{
+  "package_id": "package24",
+  "artifact": "package_dependency_graph",
+  "canonical_queue_ref": "docs/INTEGRATION_QUEUE.md (sole authoritative merge order; this graph does not establish a competing queue)",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "updated_at": "2026-12-28",
+  "edges": [
+    {
+      "from": "needling_direction_20261222 (queue order 10)",
+      "to": "package17 (30), package17_batch5 (34), package21 (55)",
+      "type": "CANONICAL_QUEUE_DEPENDENCY",
+      "reason": "Online English needling direction fixes (SOL N1) precede P17 and P21 acupoint patches."
+    },
+    {
+      "from": "package17 (queue order 30)",
+      "to": "package17_batch2..6 (orders 31-35)",
+      "type": "CANONICAL_QUEUE_DEPENDENCY",
+      "reason": "Shared file data/acupoints/361.json; batch2 shares 7 points (distinct fields) with batch1."
+    },
+    {
+      "from": "package13 (50) + package13_batch2 (51) + package13_batch3 (52)",
+      "to": "package21 (55) -> package21_batch2 (56)",
+      "type": "ATOMIC_CONSISTENCY",
+      "reason": "P13 modifies condition body fields while P21 updates red-flag field_sources; P21_batch2 depends on P21."
+    },
+    {
+      "from": "package13 (50) + package13_batch2 (51)",
+      "to": "package22 (80, p22_links_checked)",
+      "type": "FIELD_ORDER_DEPENDENCY",
+      "reason": "6 overlapping sign_symptom_ids (2 identical, 4 divergent). P13 uses fill (empty-only) so P13 must precede P22; 4 divergent symptom entries require explicit review before applying (NO blind union)."
+    },
+    {
+      "from": "package12_atomic taxonomy",
+      "to": "package12_atomic drugs (152 cards, order 90)",
+      "type": "SCHEMA_DEPENDENCY",
+      "reason": "111 drug cards reference new taxonomy IDs; applying taxonomy first drops blocked from 111 to 0."
+    },
+    {
+      "from": "D42 architecture approval (9ff81b3f) + P22 repair of 10 Clinical Extension cards",
+      "to": "SOL clinical content/safety review -> Claude tier schema & Core-50 denominator isolation",
+      "type": "TWO_TIER_EXTENSION_GATE",
+      "reason": "Core Exam locked at N=50; 10 Clinical Extension cards require curriculum_refs removal, verbatim field_sources, verified diagnostic accuracy, and Lachman link cleanup before SOL review, plus Claude tier schema support before landing."
+    },
+    {
+      "from": "origin/claude/p20-r4-edits-20261228 @ 613087a9 (31 cards / 80 edits, CLAUDE_OWNED)",
+      "to": "SOL Round 3 review -> build-data.js + build-board-tags.js",
+      "type": "SOL_RE_REVIEW_GATE",
+      "reason": "3 supplements already landed in 0674374a; cond.labor_preparation remains obstetric-gated; ex.ue18 remains safety-locked."
+    },
+    {
+      "from": "RESOLVED: package08_r4_cards (sym.myalgia + cond.rhabdomyolysis landed 89b4416a)",
+      "to": "P08 R4 15 modules (1cf9e82f) + P23 (aa7a6105)",
+      "type": "RESOLVED_CARD_DEPENDENCY_CONTENT_STILL_GATED",
+      "reason": "Card dependency resolved; checkout UI landed in 964990cf (4 modules in modules.json, approved subset built to patient_education.js), while R4 15 modules still await SOL content/safety approval, Mode B stays DISABLED."
+    }
+  ],
+  "canonical_merge_order_pointer": {
+    "source": "docs/INTEGRATION_QUEUE.md",
+    "order_summary": [
+      "10: needling_direction_20261222",
+      "11: pregnancy_en_20261223",
+      "20: package07",
+      "30-35: package17 (batch1..6)",
+      "40-45: package18_symptoms (batch1..6)",
+      "50-52: package13 (batch1..3)",
+      "55-56: package21 -> package21_batch2",
+      "60-61: package14 (batch1..2)",
+      "70: package20 (now superseded to origin/claude/p20-r4-edits-20261228 @ 613087a9)",
+      "80: package22 (27 checked links + D42 10 Clinical Extension cards post-repair & SOL)",
+      "90: package12_atomic (taxonomy -> drugs)"
+    ]
+  }
+}

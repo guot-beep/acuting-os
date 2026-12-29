@@ -1,0 +1,83 @@
+{
+  "package_id": "package24",
+  "artifact": "superseded_candidates",
+  "canonical_queue_ref": "docs/INTEGRATION_QUEUE.md (SUPERSEDED & Already Integrated sections)",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "governance_registration_commit": "9ff81b3fd055fa599056f649c12b46f33d1ce94b",
+  "revision": 3,
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "updated_at": "2026-12-28",
+  "canonical_superseded_list": [
+    {
+      "what": "P07、P13、P14、P17、P18(第 2–6 批)、P21 在 Antigravity 分支上的原始 patch",
+      "superseded_by": "main 上的修正稿 `data/staging/queue_lift_20261223/`(各包 `claude_lift`)。P07 的中藥那份、P17 第 2 批的緊急更正沒有修正稿,仍用分支上的"
+    },
+    {
+      "what": "P17 分支上的 `p17_urgent_sibling_safety_corrections.patch.json`(現在會被擋 8 條)",
+      "superseded_by": "main 同名檔 `queue_lift_20261223/`(擋下 0)"
+    },
+    {
+      "what": "`data/staging/queue_lift_20261222/` 全部 3 份",
+      "superseded_by": "`queue_lift_20261223/`"
+    },
+    {
+      "what": "P12 退回的 8 張重交稿(`antigravity/p12-b123-…` 裡的 `p12_atomic_8_rejected_drugs_repaired`,`35b3e82a`)",
+      "superseded_by": "`package12_atomic` 已讀過並處理;`9f3cb39f` 之後的差異還沒複審"
+    },
+    {
+      "what": "P12 中文安全欄 28 條重交稿與 28 對審查包(`facb34ab`、`387e9213`)",
+      "superseded_by": "C3 送審包(`c3_live_drug_safety_20261224`,已入庫)"
+    },
+    {
+      "what": "P20 `antigravity/p20-board-gap-cards-20261223` @ `b719c5b3`",
+      "superseded_by": "`claude/p20-r3-fixes-20261224` @ `4e20c086`(包含前者;Antigravity 從這裡接著改)"
+    },
+    {
+      "what": "`claude/p20-approved-3-000225`、`-000924`、`-001322`",
+      "superseded_by": "`claude/p20-approved-3-001757`(已入 main `0674374a`)"
+    },
+    {
+      "what": "`claude/p20-r2-edit-list-080722`、`-081101`",
+      "superseded_by": "`claude/p20-r2-edit-list-081511`(已入 main `0dfc3b2a`)"
+    },
+    {
+      "what": "`claude/c9-r4-cards-landing-20261223` @ `960a9aaf`",
+      "superseded_by": "`claude/sol-c1-verdict-20261224`(兩張新卡已入庫)"
+    }
+  ],
+  "canonical_already_integrated_list": [
+    "P20 三張補充劑(鉀、左旋麩醯胺酸、左旋離胺酸):`0674374a`",
+    "P08 衛教模組 4 個進資料庫,沒有接畫面:`c609e3cb`、`c3366eb4`",
+    "P21 灸法 54 條:線上已有(`03e1d73b`),不採用",
+    "21 張藥卡風險旗標、carbamazepine 新版標籤:`31d5752c`",
+    "C1 兩張新卡、C2 145 條、C3 85 條就是上面三個已入庫的包;C4、C5 是 P20 第一輪題組,SOL 已裁,後續看 `package20`"
+  ],
+  "additional_2026_12_28_observations": [
+    {
+      "target": "origin/antigravity/p20-board-gap-cards-20261223 @ b719c5b3 and origin/claude/p20-r3-fixes-20261224 @ 4e20c086",
+      "status": "SUPERSEDED_BY_CLAUDE_R4_20261228",
+      "replaced_by": "origin/claude/p20-r4-edits-20261228 @ 613087a9 (Ting 2026-12-28 'P20 你改', 31 cards / 80 SOL R2 edits completed, REVIEW_ONLY)"
+    },
+    {
+      "target": "codex/p11-course-review @ 4f4b16d6",
+      "status": "ALREADY_MERGED_IN_MAIN",
+      "replaced_by": "origin/main @ 36a63977 (PR #142)"
+    },
+    {
+      "target": "package21.batch2.ST28.cautions_en on branch antigravity/p21-clinical-safety-evidence-20261223 @ 09c54297",
+      "status": "SUPERSEDED_BY_MAIN_STAGING",
+      "replaced_by": "origin/main:data/staging/pregnancy_en_20261223/course_10.patch.json"
+    },
+    {
+      "target": "package21.batch3 54 moxa items on branch antigravity/p21-clinical-safety-evidence-20261223 @ 09c54297",
+      "status": "NOT_ADOPTED_ONLINE_ALREADY_COMPLETE",
+      "replaced_by": "origin/main canonical acupoints @ 03e1d73b (already lists both conflicting course sources)"
+    },
+    {
+      "target": "package12_main_safety_zh (67-item + 28-returned bilingual drafts @ 387e9213 / c5619cae)",
+      "status": "SUPERSEDED_BY_LANDED_C2_C3",
+      "replaced_by": "c2_live_drug_monitoring_20261224 & c3_live_drug_safety_20261224 (landed in main 608e6e20)"
+    }
+  ]
+}
