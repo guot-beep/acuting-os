@@ -1,0 +1,132 @@
+{
+  "artifact_id": "swcs_123_knowledge_gap_audit_20261228",
+  "package_id": "package22_swcs_clinical_integration",
+  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "updated_at": "2026-12-28",
+  "mode": "READ_ONLY_AUDIT",
+  "production_authorization": "NOT_GRANTED",
+  "swcs1_physical_exam_skills": {
+    "domain_id": "cee.swcs1_skills",
+    "canonical_card_count": 0,
+    "status": "GAP_UNPOPULATED",
+    "school_scope_note_zh": "15 組在 package06 Track E,照契約「檢驗與檢查」一節轉 add_record",
+    "action_needed": "15 physical exam skill groups exist in package06 Track E; require contract add_record conversion and SOL review before landing."
+  },
+  "swcs2_physical_exams": {
+    "domain_id": "cee.physical_exam",
+    "core_exam_count": 50,
+    "clinical_extension_staged_net_new": 9,
+    "core_exams_by_region": {
+      "neurologic": 6,
+      "lumbar": 4,
+      "lower_leg": 1,
+      "ankle_foot": 4,
+      "knee": 9,
+      "cranial_nerves": 6,
+      "cervical": 2,
+      "thoracic_outlet": 2,
+      "shoulder": 6,
+      "elbow": 3,
+      "wrist_hand": 2,
+      "hip_sacroiliac": 5
+    },
+    "missing_regions": [
+      "thoracic_spine (0 core exams in clinical_exams.json)"
+    ],
+    "anatomy_layer_cards": 0,
+    "unlinked_core_exams_total": 12,
+    "unlinked_core_exams_breakdown": {
+      "resolved_by_staged_p22_links_checked_5": [
+        "exam.kernig_sign",
+        "exam.brudzinski_sign",
+        "exam.adson_test",
+        "exam.wright_test",
+        "exam.morton_test"
+      ],
+      "permanently_held_missing_achilles_rupture_card_1": [
+        "exam.thompson_test (positive = Achilles tendon rupture; MUST NOT link to cond.achilles_tendinopathy)"
+      ],
+      "honestly_unlinked_missing_5_knee_itb_condition_cards_6": [
+        "exam.anterior_drawer_knee",
+        "exam.posterior_drawer_knee",
+        "exam.valgus_stress_knee",
+        "exam.varus_stress_knee",
+        "exam.knee_ml_stability",
+        "exam.ober_test"
+      ],
+      "missing_condition_entities_requirements_only_5": [
+        "ACL tear / injury (also affects Clinical Extension exam.lachman_test)",
+        "PCL tear / injury",
+        "MCL sprain / tear",
+        "LCL sprain / tear",
+        "Iliotibial band syndrome (ITBS)"
+      ]
+    },
+    "linked_core_exams_without_symptom_entry_path_8": [
+      {
+        "id": "exam.anterior_drawer_ankle",
+        "region": "ankle_foot",
+        "supports_condition_ids": [
+          "cond.ankle_sprain"
+        ]
+      },
+      {
+        "id": "exam.cozen_test",
+        "region": "elbow",
+        "supports_condition_ids": [
+          "cond.lateral_epicondylitis"
+        ]
+      },
+      {
+        "id": "exam.mills_test",
+        "region": "elbow",
+        "supports_condition_ids": [
+          "cond.lateral_epicondylitis"
+        ]
+      },
+      {
+        "id": "exam.finkelstein_test",
+        "region": "wrist_hand",
+        "supports_condition_ids": [
+          "cond.de_quervain"
+        ]
+      },
+      {
+        "id": "exam.faber_patrick",
+        "region": "hip_sacroiliac",
+        "supports_condition_ids": [
+          "cond.hip_osteoarthritis"
+        ]
+      },
+      {
+        "id": "exam.scour_test",
+        "region": "hip_sacroiliac",
+        "supports_condition_ids": [
+          "cond.hip_osteoarthritis"
+        ]
+      },
+      {
+        "id": "exam.patellar_grind",
+        "region": "knee",
+        "supports_condition_ids": [
+          "cond.patellofemoral_pain"
+        ]
+      },
+      {
+        "id": "exam.posterior_drawer_ankle",
+        "region": "ankle_foot",
+        "supports_condition_ids": [
+          "cond.ankle_sprain"
+        ]
+      }
+    ],
+    "linked_no_sym_path_resolution": "All 5 conditions behind those 8 exams (cond.ankle_sprain, cond.lateral_epicondylitis, cond.de_quervain, cond.hip_osteoarthritis, cond.patellofemoral_pain) are covered by the 27 checked links in data/staging/queue_lift_20261223/p22_links_checked.patch.json (pending P13-first ordering and 4-card sign_symptom_ids diff review)."
+  },
+  "swcs3_laboratory_interpretation": {
+    "domain_id": "cee.swcs3_labs",
+    "canonical_card_count": 0,
+    "status": "GAP_UNPOPULATED",
+    "school_scope_note_zh": "9 類在 package06 Track E,等第一批 lab.* 核准後開集合",
+    "action_needed": "9 lab interpretation domains exist in package06 Track E; await lab.* collection creation by Claude after first approved lab batch."
+  }
+}

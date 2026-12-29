@@ -4,7 +4,7 @@
   "batch": "batch2_new_exams",
   "branch": "antigravity/p22-swcs-clinical-integration-20261223",
   "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
-  "scope": "P22 D42 Clinical Extension (10 exams, strictly separated from Core Exam 50): removed Core-50 curriculum_refs, converted all 4 field_sources per card to verbatim <=60-word quotes, verified diagnostic accuracy with populations/conditions/sources across all 10 cards, removed inappropriate meniscus/knee-OA links on Lachman and knee-OA link on Thessaly, zero forbidden zh diagnosis phrasing, if_positive set to null pending sourced referral rules.",
+  "scope": "P22 D42 Clinical Extension — 9 net-new exams after SOL-approved Spurling deduplication (Core Exam remains fixed at 50 including exam.cervical_compression; exam.spurling_test dropped). All 9 cards carry tier='clinical_extension', curriculum_refs=[], verbatim <=60-word field_sources, source-verified accuracy with populations/conditions, cleaned Lachman/Thessaly condition links, if_positive=null.",
   "items": [
     {
       "item_id": "package22.batch2.exam.neer_impingement",
@@ -249,88 +249,6 @@
           "type": "pubmed",
           "id": "28722874",
           "locator": "StatPearls NBK441844 — Anatomy, Shoulder and Upper Limb, Rotator Cuff"
-        }
-      ]
-    },
-    {
-      "item_id": "package22.batch2.exam.spurling_test",
-      "revision": 2,
-      "op": "add_record",
-      "record_id": "exam.spurling_test",
-      "record": {
-        "id": "exam.spurling_test",
-        "tier": "clinical_extension",
-        "exam_type": "physical_test",
-        "region": "cervical",
-        "name_en": "Spurling Test (Foraminal Compression Test)",
-        "name_zh": "史柏林試驗（Spurling Test／頸椎神經孔壓迫試驗）",
-        "aliases": [
-          "Spurling maneuver",
-          "Cervical foraminal compression test"
-        ],
-        "curriculum_refs": [],
-        "screens_for_en": "Cervical nerve root compression / painful cervical radiculopathy via foraminal narrowing",
-        "screens_for_zh": "頸椎神經孔狹窄所致之頸神經根壓迫與疼痛性神經根病變",
-        "supports_condition_ids": [
-          "cond.radiculopathy",
-          "cond.cervical_spondylosis"
-        ],
-        "procedure_en": "Patient seated upright. Passively or actively extend and laterally flex (with optional ipsilateral rotation depending on variant) the cervical spine toward the symptomatic side, then apply gentle controlled axial downward compression on the crown of the head.",
-        "procedure_zh": "病人端坐。將頸椎向患側微伸展並側屈（依變體可加同側旋轉），再於頭頂施加溫和受控之垂直軸向壓力（嚴禁猛力按壓）。",
-        "positive_finding_en": "Reproduction of radicular pain, burning, or paresthesia radiating down the ipsilateral upper extremity in a dermatomal distribution (isolated local neck pain is not radicular positivity). A negative test does NOT exclude cervical radiculopathy given wide sensitivity variability.",
-        "positive_finding_zh": "誘發同側上肢沿皮節放射之疼痛、灼熱或麻刺感（單純局部頸痛不算神經根陽性）。因敏感度變異極大且偏低，陰性結果絕不可排除頸神經根病變。",
-        "limitations_en": "A 2026 systematic review update (Thoomes et al., PMID 41680685; 5 studies using varied Spurling versions) found high specificity 0.84 to 1.00 (95% CI range 0.56–1.00) but wide sensitivity 0.38 to 0.98 (95% CI range 0.22–0.99). StatPearls (PMID 29630204) notes that a study reporting 95% sensitivity and 94% specificity enrolled only patients with unilateral cervical radiculopathy lasting >=4 weeks, excluding confounders; consensus remains high specificity with mild-to-moderate overall sensitivity, so it must not be used as the sole screening tool.",
-        "limitations_zh": "2026 年系統性回顧更新（Thoomes 等，PMID 41680685；5 篇採不同變體研究）顯示特異度高（0.84–1.00），但敏感度變異極大（0.38–0.98）。StatPearls（PMID 29630204）亦指出曾有單一研究報出 95%／94%，但僅納入試驗前單側神經根症狀 >=4 週者且排除混淆診斷；目前共識仍為高特異度、低至中等整體敏感度，不可作為唯一篩檢工具，應結合病史與其他神經檢查。",
-        "cautions_en": "Contraindicated in suspected cervical fracture or trauma, spinal/atlantoaxial instability, cervical myelopathy, vertebral artery insufficiency, or spinal malignancy; stop immediately if electric-shock sensations or dizziness occur, and consider imaging when red flags are present.",
-        "cautions_zh": "疑似頸椎外傷骨折、寰樞椎不穩定、頸脊髓病變、椎動脈供血不足或脊椎腫瘤者禁止施測；若出現電擊感或頭暈立即停止，並依臨床徵象評估是否轉介影像檢查。",
-        "accuracy": {
-          "sensitivity": "0.38–0.98",
-          "specificity": "0.84–1.00",
-          "lr_positive": null,
-          "population_en": "5 studies of patients evaluated for painful cervical radiculopathy using slightly different Spurling test variants (2026 systematic review update, PMID 41680685)",
-          "population_zh": "5 篇以不同變體 Spurling 試驗評估疼痛性頸神經根病變之研究族群（2026 年系統性回顧更新，PMID 41680685）",
-          "source": "pm_thoomes2026",
-          "quote_en": "Slightly different versions of Spurling's test were assessed in five studies, with a reported high specificity ranging from 0.84 to 1.00 (95% CI range: 0.56-1.00) and sensitivity values ranging from 0.38 to 0.98 (95%CI range: 0.22-0.99)."
-        },
-        "if_positive": null,
-        "field_sources": {
-          "procedure_en": [
-            {
-              "source": "sp_spurling",
-              "quote_en": "The Spurling test is one of the best-known and most widely used provocative tests for assessing the cervical spine. The test has also been referred to as the Foraminal Compression Test, Neck Compression Test, or Quadrant Test."
-            }
-          ],
-          "positive_finding_en": [
-            {
-              "source": "sp_spurling",
-              "quote_en": "In short, although study results have been conflicting, the current consensus remains that the Spurling test is highly specific, with only mild to moderate overall sensitivity."
-            }
-          ],
-          "limitations_en": [
-            {
-              "source": "sp_spurling",
-              "quote_en": "Because of its relatively low sensitivity, the Spurling test should not be used as the only screening tool. It is best used combined with other specialized examination tests to increase overall screening sensitivity, and should always be accompanied by a thorough patient history."
-            }
-          ],
-          "cautions_en": [
-            {
-              "source": "sp_spurling",
-              "quote_en": "A variety of physical examination tests can help determine the source of pathology and the need for additional imaging."
-            }
-          ]
-        },
-        "review_status": "draft"
-      },
-      "sources": [
-        {
-          "type": "pubmed",
-          "id": "41680685",
-          "locator": "Thoomes et al. (2026) Eur Spine J — 5 studies: specificity 0.84–1.00, sensitivity 0.38–0.98"
-        },
-        {
-          "type": "pubmed",
-          "id": "29630204",
-          "locator": "StatPearls NBK493152 — Spurling Test (2023)"
         }
       ]
     },

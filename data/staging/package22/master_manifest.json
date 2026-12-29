@@ -165,5 +165,28 @@
         "retrieved_at": "2026-12-28"
       }
     }
+  },
+  "night_intensive_p1_20261228": {
+    "spurling_deduplication_applied": true,
+    "batch2_count_before": 10,
+    "batch2_count_after": 9,
+    "dropped_id": "exam.spurling_test (Core 50 retains exam.cervical_compression)",
+    "net_new_extension_ids": [
+      "exam.neer_impingement",
+      "exam.hawkins_kennedy",
+      "exam.empty_can_jobe",
+      "exam.lachman_test",
+      "exam.thessaly_test",
+      "exam.phalen_test",
+      "exam.tinel_wrist",
+      "exam.monofilament_10g",
+      "exam.tuning_fork_128hz"
+    ],
+    "new_deliverables": [
+      "data/staging/package22/p22_swcs_extension_9_sol_review_packet.json",
+      "data/staging/package22/swcs_123_knowledge_gap_audit_20261228.json",
+      "data/staging/package22/d42_claude_implementation_spec.md"
+    ],
+    "production_authorization": "NOT_GRANTED"
   }
 }
