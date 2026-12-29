@@ -1782,7 +1782,7 @@
       "touches_outside_staging": false,
       "architecture_review": "partial",
       "blockers": [
-        "SOL 2026-12-28 第三輪(claude/p20-r4-edits-20261228 @ 613087a9):雙項核准 11 張已入庫,累計 14 張;20 張還有 36 項必改,由 Claude 改(Ting「P20 你改」),原文 data/staging/package20/sol_verdict_r3_batch1_20261228.md、sol_verdict_r3_batch2_20261228.md",
+        "SOL 2026-12-29 第四、五輪雙項核准 20 張已入庫,累計 34 張;只剩 cond.labor_preparation 等產科審核者",
         "cond.labor_preparation:SOL 要求先由具產科背景的臨床審核者確認,再複審",
         "ex.ue18:針刺方向與深度沒有合格來源,SOL 不准上操作數字"
       ],
@@ -1795,16 +1795,16 @@
           "batch3_extra_point.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 21,
+        "needs_approval": 1,
         "blocked": 0,
         "awaiting": {
-          "architecture": 21,
+          "architecture": 1,
           "ting": 0,
-          "sol": 21,
-          "clinical_safety": 21
+          "sol": 1,
+          "clinical_safety": 1
         },
         "no_sol_or_ting_gate": 0,
-        "applied": 14
+        "applied": 34
       },
       "architecture_review_note": "2026-12-23 C9:EX-UE18 原本被引擎誤擋(新卡沒把已登記的考點中英欄當成一對),已修引擎,沒有替單一 id 開例外。模擬入庫 35 條,29 支驗證器 28 支過,唯一紅的是上面 4 張 category。",
       "sol_review_note": "2026-12-24 SOL 分兩批裁完 35 張,雙項核准 0。第一批 21 張(@afbdcf1d):修正後複審 16、退件 5。第二批 14 張(@00acc1cc):修正後複審 13、退件 1(ex.ue18);supp.choline 只有臨床安全一項核准。原文 data/staging/package20/sol_verdict_20261224.md、sol_verdict_batch2_20261224.md。",
@@ -1817,8 +1817,8 @@
           "data/pathology/condition_canon_shortlist.json",
           "data/supplements/supplements.json"
         ],
-        "next": "Claude 改 20 張 36 項,送 SOL 局部覆核;臨產準備等產科審核者",
-        "source": "`claude/p20-r4-edits-20261228` @ `613087a9`"
+        "next": "臨產準備等產科審核者;其餘已入庫",
+        "source": "`claude/p20-r5-edits-20261229` @ `2cc29d28`"
       }
     },
     {

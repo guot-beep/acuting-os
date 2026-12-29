@@ -1,0 +1,119 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch3_r4",
+  "branch": "antigravity/p20-board-gap-cards-20261223",
+  "base_main_sha": "a29837b0",
+  "applied_at": "2026-12-29T08:33:43.216Z",
+  "files": [
+    "data/acupoints/extra_points.json"
+  ],
+  "entries": [
+    {
+      "item_id": "package20.batch3.ex.ue18",
+      "op": "add_record",
+      "file": "data/acupoints/extra_points.json",
+      "record_id": "ex.ue18",
+      "path": null,
+      "before": null,
+      "after": {
+        "id": "ex.ue18",
+        "code": "EX-UE18",
+        "display_code": "EX-UE18（本庫自編碼）",
+        "nameZh": "肩前（肩內陵）",
+        "nameEn": "Jianqian (Jianneiling)",
+        "pinyin": "Jianqian",
+        "meridian": "Extra Points / 經外奇穴",
+        "region": "上肢部 / Upper Extremity",
+        "location": "上臂自然下垂時，肩前穴位於腋前皺襞上端與肩髃穴（LI15）連線的中點。",
+        "locationEn": "With the arm resting naturally at the side, Jianqian is located midway between the upper end of the anterior axillary fold and Jianyu (LI15).",
+        "cunMeasurement": "上臂自然下垂，先定腋前紋頭（腋前皺襞端）與肩髃穴（LI15），取兩點連線中點。",
+        "anatomyZh": "位於肩關節前方、鄰近腋部重要神經血管束與胸壁區域。本庫目前沒有經合格解剖與針灸教材核實之逐層安全深度數據。",
+        "anatomyEn": "Lies over the anterior aspect of the shoulder joint adjacent to major axillary neurovascular structures and the thoracic wall. Verified layer-by-layer safe depth data from qualified anatomical and acupuncture textbooks are not currently available.",
+        "needling": "目前沒有找到可靠的進針方向與安全深度來源，不得以本條目作為進針操作依據。應避免朝向胸腔或重要神經血管結構深刺；若出現尖銳或持續放射性電擊樣痛，應立即停止操作並評估。針刺後出現胸痛、呼吸困難或新發咳嗽時，須警惕氣胸並立即啟動急診評估。",
+        "needlingEn": "Reliable point-specific insertion direction and safe depth sources are not currently available; do not use this entry as procedural guidance. Avoid deep insertion toward thoracic or major neurovascular structures. Stop and assess immediately if sharp or persistent radiating electric pain occurs. Post-needling chest pain, dyspnea, or new cough warrants immediate emergency assessment for pneumothorax.",
+        "acumethodZh": "目前沒有找到可靠的進針方向與安全深度來源，不得以本條目作為進針操作依據。應避免朝向胸腔或重要神經血管結構深刺；若出現尖銳或持續放射性電擊樣痛，應立即停止操作並評估。針刺後出現胸痛、呼吸困難或新發咳嗽時，須警惕氣胸並立即啟動急診評估。",
+        "acumethodEn": "Reliable point-specific insertion direction and safe depth sources are not currently available; do not use this entry as procedural guidance. Avoid deep insertion toward thoracic or major neurovascular structures. Stop and assess immediately if sharp or persistent radiating electric pain occurs. Post-needling chest pain, dyspnea, or new cough warrants immediate emergency assessment for pneumothorax.",
+        "moxaZh": "目前沒有合格的穴位專屬灸法來源，本條目不提供艾灸劑量或操作建議。",
+        "moxaEn": "No qualified point-specific moxibustion source is available; this entry does not provide moxibustion dosing or procedural guidance.",
+        "techniqueNotes": "目前沒有找到可靠的進針方向與安全深度來源，不得以本條目作為進針操作依據。應避免朝向胸腔或重要神經血管結構深刺；若出現尖銳或持續放射性電擊樣痛，應立即停止操作並評估。針刺後出現胸痛、呼吸困難或新發咳嗽時，須警惕氣胸並立即啟動急診評估。\nReliable point-specific insertion direction and safe depth sources are not currently available; do not use this entry as procedural guidance. Avoid deep insertion toward thoracic or major neurovascular structures. Stop and assess immediately if sharp or persistent radiating electric pain occurs. Post-needling chest pain, dyspnea, or new cough warrants immediate emergency assessment for pneumothorax.",
+        "functions": "",
+        "functionsEn": "",
+        "functionsZhList": [],
+        "functionsEnList": [],
+        "patterns": [
+          "傳統文獻記載肩前穴用於肩部及上臂疼痛、肩部活動不利等情況。"
+        ],
+        "patternsEn": [
+          "Traditional acupuncture literature describes Jianqian in the context of shoulder or upper-arm pain and restricted shoulder movement."
+        ],
+        "cautions": "目前沒有找到可靠的進針方向與安全深度來源，不得以本條目作為進針操作依據。應避免朝向胸腔或重要神經血管結構深刺；若出現尖銳或持續放射性電擊樣痛，應立即停止操作並評估。針刺後出現胸痛、呼吸困難或新發咳嗽時，須警惕氣胸並立即啟動急診評估。",
+        "cautionsEn": [
+          "Reliable point-specific insertion direction and safe depth sources are not currently available; do not use this entry as procedural guidance.",
+          "Avoid deep insertion toward thoracic or major axillary neurovascular structures; stop and assess immediately if sharp or persistent radiating electric pain occurs.",
+          "Post-needling chest pain, dyspnea, or new cough warrants immediate emergency assessment for pneumothorax (CCAHM CNT Manual 7th ed.)."
+        ],
+        "evidence": "肩前（肩內陵）為 NCBAHM 2026 ACPL Appendix A 所列經外奇穴，考綱名稱為 Jianqian/Jianneiling。本庫 EX-UE18 為自編識別碼，非 WHO 標準穴位代碼。垂臂時，取腋前皺襞上端與肩髃（LI15）之連線中點。本卡限於考綱識別、體表定位與安全教育，不提供針刺操作或臨床配穴指引。",
+        "acuTags": [
+          "肩部",
+          "上肢",
+          "經外奇穴"
+        ],
+        "combinePointsZh": "傳統文獻記載肩前穴用於肩部及上臂疼痛、肩部活動不利等情況。具體配穴及疾病專屬治療方案須待合格教材原文核實後另行審核，本卡不提供臨床配穴處方。",
+        "combinePointsEn": "Traditional acupuncture literature describes Jianqian in the context of shoulder or upper-arm pain and restricted shoulder movement. Disease-specific point combinations and treatment protocols require verification against qualified teaching materials and separate review. This card does not provide clinical point-prescription guidance.",
+        "pointIdentityZh": [
+          "肩前（肩內陵）為 NCBAHM 2026 ACPL Appendix A 所列經外奇穴，考綱名稱為 Jianqian/Jianneiling。",
+          "本庫 EX-UE18 為自編識別碼，非 WHO 標準穴位代碼。"
+        ],
+        "pointIdentityEn": [
+          "Jianqian (Jianneiling) is an extra point listed in Appendix A of the 2026 NCBAHM ACPL Content Outline.",
+          "EX-UE18 is a local database identifier, not a WHO-standard point code."
+        ],
+        "exam_star": 0,
+        "exam_importance": "肩前（肩內陵）為 NCBAHM 2026 ACPL Appendix A 所列經外奇穴，考綱名稱為 Jianqian/Jianneiling。",
+        "exam_importance_en": "Jianqian (Jianneiling) is an extra point listed in Appendix A of the 2026 NCBAHM ACPL Content Outline.",
+        "exam_pearl": "垂臂時，取腋前皺襞上端與肩髃（LI15）之連線中點。本卡限於考綱識別、體表定位與安全教育，不提供針刺操作或臨床配穴指引。",
+        "exam_pearl_en": "With the arm resting at the side, the point is located midway between the upper end of the anterior axillary fold and Jianyu (LI15). This card is limited to examination identification, surface localization, and safety education; it does not provide procedural needling or clinical point-prescription guidance.",
+        "action_tags_zh": [],
+        "action_tags_en": [],
+        "disease_tags_zh": [],
+        "disease_tags_en": [],
+        "nameIntroZh": "肩前（肩內陵）為 NCBAHM 2026 ACPL Appendix A 所列經外奇穴，考綱名稱為 Jianqian/Jianneiling。本庫 EX-UE18 為自編識別碼，非 WHO 標準穴位代碼。",
+        "nameIntroEn": "Jianqian (Jianneiling) is an extra point listed in Appendix A of the 2026 NCBAHM ACPL Content Outline. EX-UE18 is a local database identifier, not a WHO-standard point code.",
+        "otherNamesZh": [
+          "肩內陵",
+          "肩前穴"
+        ],
+        "otherNamesEn": [
+          "Jianneiling"
+        ],
+        "reviewStatus": "draft",
+        "review_status": "draft",
+        "sources": [
+          "https://www.ncbahm.org/wp-content/uploads/pdf/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf",
+          "https://www.ccahm.org/Document.asp?DocID=10950",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5911139/"
+        ],
+        "visualLinks": [],
+        "x": 112,
+        "y": 238,
+        "field_sources": {
+          "board_scope": "https://www.ncbahm.org/wp-content/uploads/pdf/NCBAHM_ACPL_Exam_Content_Outline-w-Bibliography_Jan_2026.pdf (Appendix A: Jianqian/Jianneiling)",
+          "curriculum": "Not used on card; internal lead recorded in manifest",
+          "elotus": "Not used",
+          "american_dragon": "Not used",
+          "location": "Legge D. Upper Limb Notes (2017), p. 3 — surface location: https://www.chinesemedicineeducation.com/wp-content/uploads/2018/02/LEGGE-2017-Upper-Limb-NOTES.pdf#page=3 ; Journal of Chinese Medicine No. 24 (1987), printed p. 5 (publisher PDF redirects to a login page; checked by SOL through the search index)",
+          "anatomy": "No verified layer-by-layer depth source; regional proximity statement only",
+          "technique": "No qualified procedural source; depth, angle and sensation values withheld",
+          "moxibustion": "No qualified point-specific moxibustion source available",
+          "functions": "",
+          "indications": "Journal of Chinese Medicine (1987), shoulder chapter — shoulder and upper-arm use (checked in SOL Round 2 review)",
+          "combinations": "",
+          "cautions": "https://www.ccahm.org/Document.asp?DocID=10950 (CCAHM CNT Manual 7th ed., shoulder/thoracic pneumothorax protection); https://pmc.ncbi.nlm.nih.gov/articles/PMC5911139/",
+          "nomenclature": "NCBAHM 2026 ACPL Appendix A (Jianqian/Jianneiling); local sequential code EX-UE18 (not a WHO standard code)",
+          "link_check": "HTTP 200 verified 2026-12-24 for CCAHM CNT Manual, NCBAHM ACPL Outline, and PMC5911139"
+        }
+      }
+    }
+  ]
+}

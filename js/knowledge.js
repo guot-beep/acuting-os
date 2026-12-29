@@ -3999,7 +3999,7 @@
      * 「疑似GCA屬於轉診」都漏掉,照樣印在「針灸可作為」底下(中文 108 張、英文 131 張)。
      * 比的是先後,不是有沒有否定字:「可作為輔助照護,不可取代藥物」先講用途,標題不變;
      * 「無進行性缺損者,可作為…」的「無」是條件,所以不認單獨的「無、非、未」。 */
-    const SCOPE_LIMIT = /不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
+    const SCOPE_LIMIT = /嚴禁|不(?:能|可|得|應|宜|建議|適[用合]|屬|以針|治療|作為|取代|具)|避免|無(?:法|證據|實證|直接|明確|任何|足夠|高品質|已建立|公認|適用|角色|矯正|治療)|沒有(?:直接|治療|效)|未查得|未找到|並非|非(?:本病主要|針灸)|屬於轉診|可能傷及|\b(?:cannot|(?:do|does) not|not(?! a reason)|no(?! treatment)|none|never|avoid|insufficient|is a referral|(?:can|may) (?:injure|puncture))\b/i;
     const SCOPE_ROLE = /(?:^|[^不])可(?!能傷及|逆|疑)|輔助|支持|偶用於|改善眼位|\badjunct|\bsupport|\b(?:may|can|could) (?!not\b|injure|puncture)|\bhelp(?:s|ing)?\b|\b(?:commonly|occasionally|often) used\b|\breport some\b/i;
     const opensWithLimit = (t) => {
       const limit = t.search(SCOPE_LIMIT), role = t.search(SCOPE_ROLE);

@@ -1,0 +1,46 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "package20_board_gap_cards",
+  "batch": "batch2_r4",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-29",
+  "reviewed_version": "claude/p20-r5-edits-20261229 @ 2298f927",
+  "basis": {
+    "ting": "Ting 2026-12-24 原話:「SOL 審完了，把核准的卡整合上線」;2026-12-28「P20 你改」",
+    "sol_and_clinical_safety": "SOL 2026-12-29 第四輪總表,A(內容)與 B(臨床安全)兩欄都是 APPROVE、必改 0:supp.digestive_enzymes、supp.arnica_homeopathic、supp.dhea、supp.guarana、supp.five_htp、supp.yohimbine。原話:第一批「本輪 6 張雙項 APPROVE 卡正式登記為 SOL_R4_APPROVED。」第二批「內容複審結案，不需要 R5。 六張卡片可進入既有入庫驗證程序。」全文 data/staging/package20/sol_verdict_r4_batch1_20261229.md、sol_verdict_r4_batch2_20261229.md",
+    "architecture": "沿用既有欄位格式,不新增欄位;先在分支入庫跑正式驗證器再落地"
+  },
+  "scope_limit": "只核准這幾張。同批其餘卡、cond.labor_preparation 不在內;Mode B 不在內",
+  "approvals": {
+    "package20.batch2.supp.digestive_enzymes": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.guarana": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.arnica_homeopathic": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.dhea": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.five_htp": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "package20.batch2.supp.yohimbine": {
+      "architecture": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}
