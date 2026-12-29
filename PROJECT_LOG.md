@@ -1,3 +1,9 @@
+# 2026-12-28 — P13 第 2 批兩條被擋的出處改好(Claude;Ting「修 P13 第 2 批那 2 條被擋的出處」;正式醫學資料 0 筆變動)
+
+- 攝護腺肥大、勃起功能障礙的 `sources`:保留線上原有兩筆(含 PMID 28376120、42364146),新指引(PMID 34384237、29746858)加在後面。四個 PMID 的標題都對過 PubMed。
+- 第 2 批:擋下 2 → 0,待核准 227 → 229。全佇列:擋下 0、待核准 3,792、可直接入庫 0。這是修稿,不是醫學核准。
+- 重現:`node scripts/knowledge-ingest.js check data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json`。
+
 # 2026-12-27 — Ting 12/25 治理裁定登記、統一整合佇列(Claude;正式醫學資料與畫面 0 筆變動)
 
 - **Package 24** 開派工單,只准推 `data/staging/package24/**`;Production Authorization = NOT_GRANTED。遠端還沒有這條分支。
