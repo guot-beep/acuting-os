@@ -83,6 +83,8 @@ manifest 照舊寫範圍、分母與來源說明。之後**不需要**每包自�
 
 - **檢查技能**(SWCS1 的 15 組:生命徵象、頭頸、眼、耳、鼻、口咽、肺、心、皮膚)= 人做的檢查 → `exams` 集合,`op: add_record`,id `exam.*`,
   欄位照現有 50 張;`curriculum_refs: ["swcs1_lab#N"]`。已有同一項檢查的卡就用 `deepen`,不建第二張。
+  **`tier` 必填(D42,2026-12-29)**:`core_exam` 只有 SWCS2 Lab 那 50 張(`curriculum_refs` 寫 `swcs2_lab#N`),不再增加;
+  `clinical_extension` 的 `curriculum_refs` 要是空陣列 `[]`。`swcs1_lab#N` 那 15 組還沒定層,驗證器現在不收,交件前先問 Claude。
 - **檢驗**(SWCS3 的 9 類 + package18_19 的 24 項)= 送驗的項目 → 新集合 `data/exams/lab_tests.json`,id `lab.*`。一項檢驗一張,
   「CBC」這種組合用 `panel_member_ids` 指到各項。兩包重複的項目只交一張。
   欄位:`name_en/zh`、`abbreviations[]`、`specimen`、`unit`、`purpose_en/zh`、`high_causes_en/zh[]`、`low_causes_en/zh[]`、`confounders_en/zh[]`、

@@ -199,7 +199,9 @@ for (const r of recs) {
     flag(r, `功效 ${nf} 條(上限 8,目標 4-6)`);
     if (isTemplate) errors.push(`A6 ${id}: functions_zh has ${nf} items — condense to the 8 key actions`);
   }
-  if (!neverNeedled && !/\d/.test(String(r.needling || "") + String(r.acumethod_zh || ""))) {
+  // SOL 鎖住深度的穴(LR12 急脈,N6-Q2):卡上明寫「針刺方向及深度尚待…審核」就是正確狀態,不逼它填數字。只認這一句,留空仍算缺。
+  const depthOnHold = /針刺方向及深度尚待[^。]*審核/.test(String(r.needling || ""));
+  if (!neverNeedled && !depthOnHold && !/\d/.test(String(r.needling || "") + String(r.acumethod_zh || ""))) {
     flag(r, "針法缺具體深度/角度數字");
     if (isTemplate) errors.push(`A7 ${id}: needling has no numeric depth/angle (safety-critical)`);
   }

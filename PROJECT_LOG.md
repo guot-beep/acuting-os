@@ -26,6 +26,14 @@
 - 英文模式的介面另補兩處(C11 找到):用藥帳只連藥卡時的藥名、自我觀察題目。
 - 命令列:`generate-avs.js --lang en`。重現:`node scripts/test-c8-rc-integration.js`、`node scripts/validate-avs-library.js`。
 
+## 2026-12-29 — 針刺 481 條、紅旗 96 格入庫(Claude 整合視窗;Ting「核准,推上 main」)
+
+- **針刺**:93 穴 481 條換成 SOL 定稿。期門、缺盆、肩中俞、天髎的中文不再寫直刺;教材深度移到標明「未核准為臨床安全範圍」的註記。
+- **紅旗**:24 條「查無官方出處」的舊句換成 SOL S4、S5 定稿,登記檔 48、病症卡 40、病名卡 8。`provenance_status` 不變。
+- 病名卡 8 格引擎會擋(原有來源字串含內部檔名),由 Claude 直接套用:expect 逐條相符、來源字串未變,前後值在 `data/staging/sol_redflags_20261229/tdis_copies.manual_apply_2026-12-29.json`。
+- SOL 沒逐字看過、已向 Ting 說明:英文注意事項補譯、病名卡短句與急迫欄。
+- 沒入庫:臨床延伸檢查 9 張(Phalen 注意欄缺來源)。待問 SOL:BL45 配穴欄位置錯、SP6 宮縮因果句。
+
 ## 2026-12-29 — 911 用字 54 條與針刺三項入庫(Claude;Ting「911 和針刺都核准，寫核准檔並推上 main」)
 
 - **911 用字**:線上 22 張症狀卡、54 條,危急情況原本寫「立即就醫／轉診／送急診」等較弱說法,改成「撥打 911」。10 條是 SOL 逐句定稿(E3、E4),44 條(item_id 帶 `.ext.`)是 Claude 依 SOL 通則延伸,SOL 沒有逐句看過;英文都是 Claude 對譯。
@@ -35,6 +43,11 @@
 - **內關補一句**(Ting「內關禁忌欄那句也一起改掉」):禁忌欄原本還寫「出現電擊樣針感屬正常反應」,跟新警訊相反,換成 SOL N4-Q5 的警訊句。`n4_pc6_contraindications`,1 條。
 - 還沒做:P17 有 26 條的 expect 要換成新現值,C7-T/P17 的 GV6–8 `needling` 作廢;P18 約 10 條同理。E1–E5 其餘修訂稿還沒給 SOL 覆審,不在這批。
 
+## 2026-12-29 — SOL S3–S6 裁回並成稿(Claude 整合視窗;未入庫)
+
+- 40 題:S3 A 1、B 6;S4 B 8;S5 B 16;S6 內容 B 9、臨床安全 A 1 B 8;HOLD 0。原文 `docs/research_packs/sol_batches_20261229/SOL_VERDICT_*.md`。
+- 成稿:針刺 93 穴 481 條、紅旗 24 條(96 格)、臨床延伸檢查 9 張。正式資料 0 筆變動,等 Ting 核准。
+- 紅旗入庫要連病症卡副本與兩支凍結檢查一起改,做法在 `data/staging/sol_redflags_20261229/README.md`。
 ## 2026-12-29 — 交互檢查補甲狀腺、鎮靜、血糖的補充劑提醒(Claude 主線)
 
 - 左旋甲狀腺素 × 鈣、鐵:藥卡新增 2 條標籤記載(DailyMed 交互作用段:碳酸鈣、硫酸亞鐵可能與它結合,間隔至少 4 小時)。
@@ -48,6 +61,15 @@
 - 切到英文模式時,結帳視窗的標題、按鈕、安全確認、提示和確認視窗都是英文。雙語模式一字不變。
 - 病人紙本不變,仍是中文;畫面上有一句說明。病歷原文、可編輯的病人文字、藥名表格照原樣顯示。
 - 重現:`node scripts/test-c8-rc-integration.js`。
+
+## 2026-12-29 — 整合佇列更新、D42 檢查卡分層、針刺第三批成稿、SOL 題組 S3–S6(Claude;Ting「SOL Dispatch — Integration Controller」;修 bug)
+
+- **佇列**(對照 main `6e5ce453`):51 包,待整合 26、已入庫 7、已取代 9、研究文件 9;待核准 4,198 條、擋下 0、可直接入庫 0。P20 34/35 張已入庫。P21、P22、P24 對到最新交付。第十七輪退 6 條引文。
+- **D42**:檢查卡 `tier` 必填,Core 50/50、臨床延伸 0;9 張候選沒有入庫。Spurling 併在 `exam.cervical_compression`。**修 bug**:檢查卡頁搜不到別名與含彎引號的字,現在 117 個別名都搜得到。CI 加 `node scripts/test-exam-tiers.js`。
+- **針刺第三批**(REVIEW_ONLY):84 穴 456 條,擋下 0。80 穴 433 條等 Ting;BL21、BL45、ST12、SP12 共 23 條先不入庫,因為守門一解除,同卡別欄的舊深度會重新印出來。副本模擬入庫 433 條,CI 的 15 支穴位相關檢查都過。
+- **驗證器**:`validate-acupoint-standard.js` 認得「針刺方向及深度尚待…審核」(LR12);`test-point-depth-dossier.js` 五穴改成對 SOL 裁定的上限檢查,負控抓得到。
+- **SOL 題組** S3–S6 在 `docs/research_packs/sol_batches_20261229/`,還沒送。延伸檢查 9 張的操作步驟都沒有來源支持。
+- 醫學正式資料 0 筆變動(檢查卡只加 `tier` 欄位)。
 
 ## 2026-12-29 — Package 20 第四、五輪:20 張新卡入庫(Claude;Ting「SOL 審完了，把核准的卡整合上線」「P20 你改」)
 

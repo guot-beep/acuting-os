@@ -493,6 +493,9 @@ jobs:
         run: node scripts/validate-exam-standard.js --self-test
       - name: exam cards (sourced procedure/positive, accuracy numbers match quotes, tier only from source wording)
         run: node scripts/validate-exam-standard.js
+      # D42:加臨床延伸卡後 Core 仍是 50,學習中心與題庫不變;檢查卡別名(含彎引號)搜得到。跑真的 app.js 與 study-hub.js。
+      - name: exam tiers (Core stays 50 with synthetic extension cards; aliases searchable)
+        run: node scripts/test-exam-tiers.js
       - name: red-flag patterns (negative controls first)
         run: node scripts/validate-red-flag-patterns.js --self-test
       - name: red-flag patterns (sourced tier, sym/cond ids exist, missing condition cards listed)
