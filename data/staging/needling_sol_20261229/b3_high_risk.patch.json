@@ -3,9 +3,9 @@
   "package_id": "needling_sol_20261229",
   "batch": "b3_high_risk",
   "branch": "claude/integration-controller-20261229",
-  "base_main_sha": "658d6727",
+  "base_main_sha": "6e5ce453",
   "status": "REVIEW_ONLY",
-  "scope": "53 個高風險穴(胸背、肋間、肩頸、督脈、腎區、腹部、腹股溝、腋窩):套 SOL N1–N6 定稿。HOLD 的穴只留警告,課件數字標明未核准。Ting 還沒核准。",
+  "scope": "49 個高風險穴(胸背、肋間、肩頸、督脈、腎區、腹部、腹股溝、腋窩):套 SOL N1–N6 定稿。HOLD 的穴只留警告,課件數字標明未核准。Ting 還沒核准。",
   "items": [
     {
       "item_id": "sol_needling_20261229.b3.BL11.needling",
@@ -1000,70 +1000,6 @@
       "expect": "斜刺 0.5-0.8 寸，不可深刺，以免傷及脾臟。"
     },
     {
-      "item_id": "sol_needling_20261229.b3.BL21.needling",
-      "op": "correct",
-      "record_id": "BL21",
-      "field": "needling",
-      "value": "一般操作採淺斜刺，教材參考深度 0.3–0.5 寸，依個別解剖及組織厚度調整，必要時更淺或不刺；避免垂直刺入及任何方向的深刺。\n\n教材註記：課件（AP Point Book p.165）記載斜刺 0.5–0.8 寸，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:主針法換成定稿,課件數字移到註記行",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
-        }
-      ],
-      "expect": "斜刺0.5-0.7寸"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL21.acumethod_zh",
-      "op": "correct",
-      "record_id": "BL21",
-      "field": "acumethod_zh",
-      "value": "一般操作採淺斜刺，教材參考深度 0.3–0.5 寸，依個別解剖及組織厚度調整，必要時更淺或不刺；避免垂直刺入及任何方向的深刺。\n\n教材註記：課件（AP Point Book p.165）記載斜刺 0.5–0.8 寸，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:同上;eLotus 對照行保留並標明是教材對照",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
-        }
-      ],
-      "expect": "斜刺0.5-0.7寸"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL21.acumethod_en",
-      "op": "correct",
-      "record_id": "BL21",
-      "field": "acumethod_en",
-      "value": "Use superficial oblique insertion, with 0.3–0.5 cun as a conservative reference range, adjusted to individual anatomy and tissue thickness. Shallower insertion or avoidance of needling may be necessary. CAUTION: Avoid perpendicular insertion and deep needling in any direction. Course reference (textbook only): oblique 0.5–0.8 cun; not an approved clinical safety range. Back-Shu of Stomach. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region.",
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:英文同步,禁止句前加 CAUTION 標籤,保留原卡的定位與特定穴敘述",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
-        }
-      ],
-      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. Back-Shu of Stomach. CAUTION: Deep perpendicular insertion risks pneumothorax in thoracic region."
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL21.cautions",
-      "op": "correct",
-      "record_id": "BL21",
-      "field": "cautions",
-      "value": "淺斜刺，參考深度 0.3–0.5 寸，不可深刺，以免傷及胃腸。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:拿掉與定稿衝突的舊深度",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
-        }
-      ],
-      "expect": "斜刺 0.5-0.8 寸，不可深刺，以免傷及胃腸。"
-    },
-    {
       "item_id": "sol_needling_20261229.b3.BL41.needling",
       "op": "correct",
       "record_id": "BL41",
@@ -1251,54 +1187,6 @@
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.184 \"Obliquely 0.3 - 0.5 cun\""
-        }
-      ],
-      "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax."
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL45.needling",
-      "op": "correct",
-      "record_id": "BL45",
-      "field": "needling",
-      "value": "一般操作採淺斜刺，參考深度 0.3–0.5 寸，依個別解剖調整；避免垂直刺入及深刺，以降低氣胸風險。\n\n教材註記：課件（AP Point Book p.184）記載向下斜刺 0.3–0.5 寸，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q2:主針法換成定稿,課件數字移到註記行",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
-        }
-      ],
-      "expect": "斜刺0.3-0.5寸"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL45.acumethod_zh",
-      "op": "correct",
-      "record_id": "BL45",
-      "field": "acumethod_zh",
-      "value": "一般操作採淺斜刺，參考深度 0.3–0.5 寸，依個別解剖調整；避免垂直刺入及深刺，以降低氣胸風險。\n\n教材註記：課件（AP Point Book p.184）記載向下斜刺 0.3–0.5 寸，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q2:同上;eLotus 對照行保留並標明是教材對照",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
-        }
-      ],
-      "expect": "斜刺0.3-0.5寸"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL45.acumethod_en",
-      "op": "correct",
-      "record_id": "BL45",
-      "field": "acumethod_en",
-      "value": "Use superficial oblique insertion, with 0.3–0.5 cun as a reference range adjusted to individual anatomy. CAUTION: Avoid perpendicular insertion and deep needling to reduce pneumothorax risk. Course reference (textbook only): oblique, directed inferiorly, 0.3–0.5 cun; not an approved clinical safety range. CAUTION: Deep perpendicular insertion risks pneumothorax.",
-      "reason": "SOL 2026-12-27 裁定 N1-Q2:英文同步,禁止句前加 CAUTION 標籤,保留原卡的定位與特定穴敘述",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
         }
       ],
       "expect": "Oblique insertion 0.5–0.8 cun toward the spine. CAUTION: Deep perpendicular insertion risks pneumothorax."
@@ -2535,140 +2423,6 @@
       ],
       "expect": [
         "6th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax/liver risk)."
-      ]
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.needling",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "needling",
-      "value": "本穴鄰近肺尖及鎖骨下血管，屬高風險穴位。一般操作優先考慮非侵入性替代方式；未確認安全解剖路徑前不得針刺。避免向下垂直進針、深刺及強烈提插。\n\n教材註記：課件（AP Point Book p.66）記載針刺 0.3–0.5 寸，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:主針法換成定稿,課件數字移到註記行",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.acumethod_zh",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "acumethod_zh",
-      "value": "本穴鄰近肺尖及鎖骨下血管，屬高風險穴位。一般操作優先考慮非侵入性替代方式；未確認安全解剖路徑前不得針刺。避免向下垂直進針、深刺及強烈提插。\n\n教材註記：課件（AP Point Book p.66）記載針刺 0.3–0.5 寸，未核准為臨床安全範圍。\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸（教材對照，未核准為臨床安全範圍）。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:同上;eLotus 對照行保留並標明是教材對照",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "直刺或斜刺0.3～0.5寸。穴下為肺尖，禁深刺、搗刺。\n\n課件：Perpendicularly 0.3-0.5 inch\n【eLotus/AD 對照】鎖骨上窩中點，直刺 0.3-0.5 寸。"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.acumethod_en",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "acumethod_en",
-      "value": "This is a high-risk point near the lung apex and subclavian vessels. Prefer non-invasive alternatives in routine practice. CAUTION: Do not needle unless a safe anatomical approach has been established. Avoid downward perpendicular insertion, deep needling, and vigorous lifting and thrusting. Course reference (textbook only): 0.3–0.5 cun; not an approved clinical safety range. Location: in midpoint of supraclavicular fossa. CAUTION: STRICTLY AVOID DEEP PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX.",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:英文同步,禁止句前加 CAUTION 標籤,保留原卡的定位與特定穴敘述",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "Perpendicular insertion 0.3–0.5 cun in midpoint of supraclavicular fossa. CAUTION: STRICTLY AVOID DEEP PERPENDICULAR INSERTION TO PREVENT PNEUMOTHORAX."
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.cautions",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "cautions",
-      "value": "避免向下垂直進針及深刺，深刺易傷及鎖骨下動靜脈及肺尖引起氣胸；未確認安全解剖路徑前不得針刺。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:拿掉與定稿衝突的舊深度",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "嚴禁直刺過深，宜直刺 0.3-0.5 寸，深刺易傷及鎖骨下動靜脈及肺尖引起氣胸。"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.cautions_zh",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "cautions_zh",
-      "value": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）；課件的 0.3–0.5 吋僅留考試註記，未核准為安全深度",
-        "避開鎖骨下動脈（課件明列 Avoid Artery）",
-        "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
-      ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:拿掉與定稿衝突的舊深度",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）—— 嚴格控制在 0.3–0.5 吋",
-        "避開鎖骨下動脈（課件明列 Avoid Artery）",
-        "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
-      ]
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.contraindications",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "contraindications",
-      "value": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）；課件的 0.3–0.5 吋僅留考試註記，未核准為安全深度",
-        "避開鎖骨下動脈（課件明列 Avoid Artery）",
-        "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
-      ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:拿掉與定稿衝突的舊深度",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）—— 嚴格控制在 0.3–0.5 吋",
-        "避開鎖骨下動脈（課件明列 Avoid Artery）",
-        "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
-      ]
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.cautions_en",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "cautions_en",
-      "value": [
-        "Supraclavicular fossa midpoint; needling depth not approved; follow the needling warning on this card. ⚠️ Deep needling can puncture the lung and cause pneumothorax (course text: \"Could puncture lung\"). The course figure of 0.3–0.5 inch is kept as an exam note only and is not approved as a safe depth.",
-        "Avoid the subclavian artery (course text: \"Avoid Artery\").",
-        "⚠️ Deep medial insertion contraindicated: it can puncture the lung apex and cause pneumothorax."
-      ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:英文注意事項的深度跟著定稿",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": [
-        "Supraclavicular fossa midpoint; perpendicular 0.3-0.5 cun. ⚠️ Deep insertion risks pneumothorax."
       ]
     },
     {
@@ -4016,104 +3770,6 @@
       ]
     },
     {
-      "item_id": "sol_needling_20261229.b3.SP12.needling",
-      "op": "correct",
-      "record_id": "SP12",
-      "field": "needling",
-      "value": "鄰近股動脈及股神經，針刺前必須確認重要神經血管構造及安全路徑；避免深刺。無法辨識安全路徑時不刺。禁用直接灸。\n\n教材註記：課件（AP Point Book p.106）記載 0.5–1.0 寸(直刺)，未核准為臨床安全範圍。",
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:主針法換成定稿,課件數字移到註記行",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
-        }
-      ],
-      "expect": "避開股動脈，刺入1～2寸。禁用直接灸\n\n課件：Perpendicular 0.5-1.0 inch"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.SP12.acumethod_zh",
-      "op": "correct",
-      "record_id": "SP12",
-      "field": "acumethod_zh",
-      "value": "鄰近股動脈及股神經，針刺前必須確認重要神經血管構造及安全路徑；避免深刺。無法辨識安全路徑時不刺。禁用直接灸。\n\n教材註記：課件（AP Point Book p.106）記載 0.5–1.0 寸(直刺)，未核准為臨床安全範圍。\n【eLotus/AD 對照】曲骨穴旁 3.5 寸，0.5-1.0 寸(直刺)（教材對照，未核准為臨床安全範圍）。",
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:同上;eLotus 對照行保留並標明是教材對照",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
-        }
-      ],
-      "expect": "避開股動脈，刺入1～2寸。禁用直接灸\n【eLotus/AD 對照】曲骨穴旁 3.5 寸，直刺 0.5-1.0 寸。"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.SP12.acumethod_en",
-      "op": "correct",
-      "record_id": "SP12",
-      "field": "acumethod_en",
-      "value": "This point is near the femoral artery and femoral nerve. Identify the relevant neurovascular structures and establish a safe approach before needling. CAUTION: Avoid deep needling. Do not needle if a safe path cannot be established. Course reference (textbook only): perpendicular 0.5–1.0 cun; not an approved clinical safety range. Location: 3.5 cun lateral to CV2 in groin area. CAUTION: Avoid femoral artery & vein.",
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:英文同步,禁止句前加 CAUTION 標籤,保留原卡的定位與特定穴敘述",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
-        }
-      ],
-      "expect": "Perpendicular insertion 0.5–1.0 cun 3.5 cun lateral to CV2 in groin area. CAUTION: Avoid femoral artery & vein."
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.SP12.contraindications",
-      "op": "correct",
-      "record_id": "SP12",
-      "field": "contraindications",
-      "value": [
-        "重要血管區，避開股動脈",
-        "孕期、腹股溝腫塊或血管病變需專業操作。",
-        "⚠️ 緊鄰髂外動脈搏動處 —— 課件明列 Avoid Artery，不可直刺搏動點；股動脈外側不是必然安全的區域，向外側深刺也可能損傷股神經",
-        "位於腹股溝，孕婦與腹部術後慎用",
-        "⚠️ 避開股靜脈與股動脈。"
-      ],
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:拿掉與定稿衝突的舊深度",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
-        }
-      ],
-      "expect": [
-        "重要血管區，避開股動脈",
-        "孕期、腹股溝腫塊或血管病變需專業操作。",
-        "⚠️ 緊鄰髂外動脈搏動處 —— 課件明列 Avoid Artery，取穴時先觸搏動再向外側取，不可直刺搏動點",
-        "位於腹股溝，孕婦與腹部術後慎用",
-        "⚠️ 避開股靜脈與股動脈。"
-      ]
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.SP12.cautions_en",
-      "op": "correct",
-      "record_id": "SP12",
-      "field": "cautions_en",
-      "value": [
-        "3.5 cun lateral to CV2; needling depth not approved; follow the needling warning on this card. Major vessel area; avoid the femoral artery.",
-        "Pregnancy, a groin mass or vascular disease requires a professional practitioner.",
-        "⚠️ Avoid the femoral vein and artery."
-      ],
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:英文注意事項的深度跟著定稿",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
-        }
-      ],
-      "expect": [
-        "3.5 cun lateral to CV2; perpendicular 0.5-1.0 cun. Avoid femoral vessels."
-      ]
-    },
-    {
       "item_id": "sol_needling_20261229.b3.SP20.needling",
       "op": "correct",
       "record_id": "SP20",
@@ -4584,38 +4240,6 @@
       ]
     },
     {
-      "item_id": "sol_needling_20261229.b3.ST12.exam_pearl",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "exam_pearl",
-      "value": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，課件這一段的針法數字是 0.3–0.5 吋；ST12 的刺向與深度未核准，未確認安全解剖路徑前不得針刺。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:考點不再把 0.3–0.5 吋斜刺寫成 ST12 的通用針法",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，這一段的針法一律 0.3–0.5 吋斜刺。"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.ST12.examPearl",
-      "op": "correct",
-      "record_id": "ST12",
-      "field": "examPearl",
-      "value": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，課件這一段的針法數字是 0.3–0.5 吋；ST12 的刺向與深度未核准，未確認安全解剖路徑前不得針刺。",
-      "reason": "SOL 2026-12-27 裁定 N1-Q5:考點不再把 0.3–0.5 吋斜刺寫成 ST12 的通用針法",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
-        }
-      ],
-      "expect": "缺盆是胃經氣胸風險的起點。從 ST12 到 ST18 全段課件都標「深刺可能刺穿肺」，這一段的針法一律 0.3–0.5 吋斜刺。"
-    },
-    {
       "item_id": "sol_needling_20261229.b3.CV14.danger",
       "op": "correct",
       "record_id": "CV14",
@@ -4702,72 +4326,6 @@
         }
       ],
       "expect": "在此穴道附近，可以找到陰部外動脈與靜脈的分支，還有腹壁下動脈與靜脈的恥骨分支。\n\n外側方向則有股靜脈經過。\n\n此區域有髂腹股溝神經分布。\n\n更深一層，則有來自閉孔神經的分支。"
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL21.clinical_pearls",
-      "op": "correct",
-      "record_id": "BL21",
-      "field": "clinical_pearls",
-      "value": [
-        "1. 胃俞穴配中脘穴：此為俞募配穴法。中脘穴位於腹部，為胃之募穴。俞穴(胃俞)主治臟腑背俞之病，募穴(中脘)主治臟腑募原之病。此配伍法通過調和臟腑氣機，達到理氣和胃之效。原理是利用胃俞穴調節胃之背俞之氣，中脘穴調節胃之募原之氣，雙管齊下，共同治療胃痛、嘔吐等症狀。",
-        "2. 胃俞穴配上巨虛穴、三陰交穴：此配伍具有健脾利濕的作用，適用於泄瀉、痢疾等症狀。上巨虛穴屬於足陽明胃經，三陰交穴屬於足太陰脾經，與胃俞穴共同作用，從脾胃入手調理水液代謝，健脾燥濕，從根本上治療泄瀉、痢疾。",
-        "3. 胃俞穴配內關穴、梁丘穴：此配伍具有寬中和胃止痛的作用，適用於胃痙攣、胰腺炎等症狀。內關穴屬手厥陰心包經，具有寧心安神、寬胸理氣的功效；梁丘穴屬足陽明胃經，具有疏通經絡、調和脾胃的作用。此配伍通過三穴共同作用，從心包、胃經以及膀胱經入手，以達到寬中和胃、止痛的效果。",
-        "刺灸法：寒則補之灸之，熱則瀉之。針刺方法採淺斜刺，參考深度 0.3–0.5 寸，避免垂直刺入及任何方向的深刺，局部酸脹感可擴散至腰部及腹部。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。",
-        "總之，胃俞穴因其與胃腑經絡的密切聯繫，配合其他穴位，可以治療多種胃部疾病。其配伍的原理在於根據病症的性質，選擇相應的經絡和穴位，通過協同作用，達到治療的目的。  需注意，以上僅為穴位配伍的基本原理，實際應用中需結合患者的具體病情，由專業醫師進行診斷和治療。"
-      ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:臨床要點裡的舊深度跟著定稿",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
-        }
-      ],
-      "expect": [
-        "1. 胃俞穴配中脘穴：此為俞募配穴法。中脘穴位於腹部，為胃之募穴。俞穴(胃俞)主治臟腑背俞之病，募穴(中脘)主治臟腑募原之病。此配伍法通過調和臟腑氣機，達到理氣和胃之效。原理是利用胃俞穴調節胃之背俞之氣，中脘穴調節胃之募原之氣，雙管齊下，共同治療胃痛、嘔吐等症狀。",
-        "2. 胃俞穴配上巨虛穴、三陰交穴：此配伍具有健脾利濕的作用，適用於泄瀉、痢疾等症狀。上巨虛穴屬於足陽明胃經，三陰交穴屬於足太陰脾經，與胃俞穴共同作用，從脾胃入手調理水液代謝，健脾燥濕，從根本上治療泄瀉、痢疾。",
-        "3. 胃俞穴配內關穴、梁丘穴：此配伍具有寬中和胃止痛的作用，適用於胃痙攣、胰腺炎等症狀。內關穴屬手厥陰心包經，具有寧心安神、寬胸理氣的功效；梁丘穴屬足陽明胃經，具有疏通經絡、調和脾胃的作用。此配伍通過三穴共同作用，從心包、胃經以及膀胱經入手，以達到寬中和胃、止痛的效果。",
-        "刺灸法：寒則補之灸之，熱則瀉之。針刺方法一般向椎體方向斜刺0.5～0.8寸，或直刺0.5～0.8寸，局部酸脹感可擴散至腰部及腹部。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。",
-        "總之，胃俞穴因其與胃腑經絡的密切聯繫，配合其他穴位，可以治療多種胃部疾病。其配伍的原理在於根據病症的性質，選擇相應的經絡和穴位，通過協同作用，達到治療的目的。  需注意，以上僅為穴位配伍的基本原理，實際應用中需結合患者的具體病情，由專業醫師進行診斷和治療。"
-      ]
-    },
-    {
-      "item_id": "sol_needling_20261229.b3.BL45.clinical_pearls",
-      "op": "correct",
-      "record_id": "BL45",
-      "field": "clinical_pearls",
-      "value": [
-        "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：",
-        "1. 配大椎、肩外俞穴治肩背痛：",
-        "原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。",
-        "2. 配定喘、膻中穴治咳嗽、氣喘：",
-        "原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。",
-        "3. 配大椎、外關穴治熱病、瘧疾：",
-        "原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。",
-        "刺灸法：",
-        "針刺：採淺斜刺，參考深度 0.3–0.5 寸，避免垂直刺入，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
-        "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
-      ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q2:臨床要點裡的舊深度跟著定稿",
-      "sources": [
-        {
-          "type": "curriculum",
-          "id": "curriculum/acupoints/AP Point Book (1).md",
-          "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
-        }
-      ],
-      "expect": [
-        "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：",
-        "1. 配大椎、肩外俞穴治肩背痛：",
-        "原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。",
-        "2. 配定喘、膻中穴治咳嗽、氣喘：",
-        "原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。",
-        "3. 配大椎、外關穴治熱病、瘧疾：",
-        "原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。",
-        "刺灸法：",
-        "針刺：一般向椎體方向斜刺0.5～0.8寸，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
-        "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
-      ]
     }
   ]
 }

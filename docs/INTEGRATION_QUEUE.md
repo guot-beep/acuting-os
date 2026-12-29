@@ -1,10 +1,10 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `658d6727`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `6e5ce453`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 51 包:待整合 26、等交件 0、已入庫 7、已取代 9、研究文件 9。待核准 4168 條、閘門擋下 44 條、退件 38 條、可直接入庫 0 條。
+共 51 包:待整合 26、等交件 0、已入庫 7、已取代 9、研究文件 9。待核准 4198 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
 
 ## 合併順序
 
@@ -12,19 +12,19 @@
 |---|---|---|---|---|---|---|---|
 | 10 | `needling_sol_20261229` | `claude/integration-controller-20261229` `data/staging/needling_sol_20261229/` | partial / partial / approved | — | `data/acupoints/361.json` | 456 | 等 Ting 核准。期門、缺盆、肩中俞、天髎中文仍寫直刺,最優先 |
 | 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
-| 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 49 | 等 SOL 與 Ting;阿托品重交稿待複審 |
-| 30 | `package17` | `antigravity/p17-b1-native-and-urgent-siblings-20261221` @ `d753ecfc` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 104 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 31 | `package17_batch2` | `antigravity/p17-acupoints-high-risk-batch2-20261216` @ `7e284db8` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 32 | `package17_batch3` | `antigravity/p17-acupoints-head-neck-extra-batch3-20261216` @ `ffa70495` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 106 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 33 | `package17_batch4` | `antigravity/p17-acupoints-extremities-extra-batch4-20261217` @ `40554dfe` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 124 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 34 | `package17_batch5` | `antigravity/p17-acupoints-batch5-20261221` @ `9d59e9e0` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 90 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 35 | `package17_batch6` | `antigravity/p17-acupoints-batch6-20261221` @ `74b13405` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 116 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 40 | `package18_symptoms` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 151 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 41 | `package18_batch2` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 123 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 42 | `package18_batch3` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 89 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 43 | `package18_batch4` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 93 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 44 | `package18_batch5` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 92 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 45 | `package18_batch6` | `claude/sol-e3-fix-20261229` @ `cfc20c8c` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 96 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
+| 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 107 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 32 | `package17_batch3` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 108 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 33 | `package17_batch4` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 130 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 34 | `package17_batch5` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 91 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 35 | `package17_batch6` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 119 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 40 | `package18_symptoms` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 151 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 41 | `package18_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 135 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 42 | `package18_batch3` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 89 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 43 | `package18_batch4` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 93 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 44 | `package18_batch5` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 94 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
+| 45 | `package18_batch6` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 98 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
 | 50 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `a9dfc8b4` | pending / pending / partial | — | `data/pathology/condition_canon_shortlist.json` | 326 | 等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定 |
 | 51 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 229 | 等 SOL 與 Ting |
 | 52 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `07de4f5f` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 224 | 等 SOL 與 Ting |
@@ -49,7 +49,7 @@
 - **package13(三批) × codex/condition-safety-b1**:12/23 量到 198 條兩份稿;分支落後 main 1,786 個 commit,正式資料檔有衝突 → 不整包併。逐欄選一份,選之前兩邊都不套
 - **package12_atomic**:藥卡單獨檢查會擋 111 張(分類 id 還不存在);先套分類就是 0 擋下 → 固定順序:分類 → 藥卡
 - **其他待審稿**:33 份 patch、3,780 個不同欄位兩兩比對,同一格被兩包改的只有上面 6 格;另有 21 張卡被兩包改到,但欄位不同 → 照上表順序,一包套完重跑下一包的 check
-- **needling_sol_20261229 × package17(六批)**:同一張穴位卡同一格 97 條兩包都改;另有 28 條 P17 稿在 34 穴入庫後被擋(25 條是現值已變) → 先 needling_sol_20261229,P17 換現值後重出。P17 舊稿不要單獨套
+- **needling_sol_20261229 × package17(六批)**:同一張穴位卡同一格 97 條兩包都改;P17 的 28 條過期 expect 已由主線視窗處理(分支 a766620a:換現值或撤下),現在擋下 0 → 先 needling_sol_20261229,再把這 97 條換現值。main 上的 P17 舊稿不要套,用 a766620a 的
 
 ## SUPERSEDED(不要再套、不要再併)
 
@@ -76,7 +76,7 @@
 | P20 第三輪與第四輪的各版修正稿分支(`claude/p20-r3-*`、`claude/p20-r4-*`) | 已入 main 的 34 張(`0674374a`、`fc0b0d54`、`15283399`) |
 | P21 退件的 ST28 孕期 1 條 | `pregnancy_en_20261223` |
 | P22 `exam.spurling_test` | 既有 `exam.cervical_compression`(加別名,不立新卡) |
-| main 上 `queue_lift_20261223/` 的 P18 第 2–6 批 | `claude/sol-e3-fix-20261229` @ `cfc20c8c` 的同名檔 |
+| main 上 `queue_lift_20261223/` 的 P18 第 2–6 批 | `claude/sol-e3-fix-20261229` @ `a766620a` 的同名檔 |
 
 ## 已入庫(不要重複合併)
 

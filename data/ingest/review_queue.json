@@ -14,19 +14,19 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "658d6727",
+  "main_sha": "6e5ce453",
   "totals": {
     "packages": 51,
     "with_contract_patch": 48,
     "superseded": 9,
     "legacy_or_research": 12,
     "ready": 0,
-    "needs_approval": 4168,
-    "blocked": 44,
+    "needs_approval": 4198,
+    "blocked": 0,
     "awaiting": {
-      "ting": 1690,
-      "sol": 2061,
-      "clinical_safety": 2061
+      "ting": 1720,
+      "sol": 2083,
+      "clinical_safety": 2083
     },
     "no_sol_or_ting_gate": 1593,
     "superseded_items": 142,
@@ -92,7 +92,7 @@
         "source recheck queue 不得在套用安全修正前清除或改 retrieved_date",
         "SOL、臨床安全、Ting 未核准",
         "2491dd49 帶了阿托品重交稿,還沒有複審;SOL 要求先把針劑與眼藥水分開(Q4-1 到 Q4-3)",
-        "中藥安全 9 味的稿隨 E 題組改好,在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "中藥安全 9 味的稿隨 E 題組改好,在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package07",
@@ -105,18 +105,19 @@
           "p07_pharm_8_drugs_split.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 49,
+        "needs_approval": 48,
         "blocked": 0,
         "awaiting": {
-          "architecture": 49,
+          "architecture": 48,
           "ting": 44,
-          "sol": 40,
-          "clinical_safety": 40
+          "sol": 39,
+          "clinical_safety": 39
         },
         "no_sol_or_ting_gate": 0,
         "superseded": 0,
         "returned_by_review": 4,
-        "note": "西藥那份以 claude_lift 為準;中藥 37 條用分支原檔"
+        "note": "兩份都以 a766620a 為準(桃仁旗標 1 條撤下,因為已入庫)",
+        "measured_on": "6e5ce453"
       },
       "research_branch": "antigravity/p07-academic-safety-research-20261216",
       "claude_lift": "data/staging/queue_lift_20261223/p07_pharm_8_drugs_split.patch.json",
@@ -937,7 +938,7 @@
         "LU1 的 5 條已被 sol_safety_20261221 取代(修正稿已拿掉其中 2 條,急修檔 3 條還在)",
         "來源作者寫錯:PMID 12924840(頭頸部解剖)是 Peuker & Cummings,不是 Gronemeyer(9 穴)",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 6 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 15 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -954,19 +955,19 @@
           "p17_urgent_sibling_safety_corrections.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 104,
-        "blocked": 6,
+        "needs_approval": 107,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 104,
-          "ting": 55,
-          "sol": 79,
-          "clinical_safety": 79
+          "architecture": 107,
+          "ting": 57,
+          "sol": 82,
+          "clinical_safety": 82
         },
         "no_sol_or_ting_gate": 25,
         "returned_by_review": 0,
         "superseded": 5,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的;急修檔的修正稿是同資料夾的 p17_urgent_sibling_safety_corrections.patch.json",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "research_branch": "antigravity/p17-acupoints-high-risk-batch1-20261216",
       "architecture_review_note": "2026-12-22 第三輪:來源欄 25 穴的 PMID 都存在、篇名對得上。  2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。 2026-12-23 第七輪:樣板英文逐行換成翻譯。 2026-12-24 第八輪:CV17 英文補上原警告。",
@@ -980,7 +981,8 @@
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -994,7 +996,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 1 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 8 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -1012,7 +1014,7 @@
         ],
         "ready": 0,
         "needs_approval": 131,
-        "blocked": 1,
+        "blocked": 0,
         "awaiting": {
           "architecture": 131,
           "ting": 62,
@@ -1023,7 +1025,7 @@
         "returned_by_review": 0,
         "superseded": 1,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 30 穴的 PMID 都存在、篇名與作者對得上。  2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。 2026-12-23 第七輪:樣板英文逐行換成翻譯。",
       "claude_lift": "data/staging/queue_lift_20261223/p17_batch2_thoracic_abdom_30.patch.json",
@@ -1037,7 +1039,8 @@
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1053,7 +1056,7 @@
         "來源作者寫錯:PMID 12924840(頭頸部解剖)是 Peuker & Cummings,不是 Gronemeyer(19 穴)",
         "BL40 中英刺深不一致(中文直刺 0.5–1 寸、英文 1.0–1.5 寸),加上血管警告後會被來源衝突檢查擋下:要一起交刺深更正",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 4 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 3 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -1069,18 +1072,18 @@
           "p17_batch3_head_neck_neurovascular_extra_30.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 106,
-        "blocked": 4,
+        "needs_approval": 108,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 106,
-          "ting": 55,
-          "sol": 76,
-          "clinical_safety": 76
+          "architecture": 108,
+          "ting": 57,
+          "sol": 78,
+          "clinical_safety": 78
         },
         "no_sol_or_ting_gate": 30,
         "returned_by_review": 0,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-22 第三輪:來源欄 30 穴的 PMID 都存在、篇名對得上。  2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。 2026-12-23 第七輪:樣板英文逐行換成翻譯。 2026-12-24 第八輪:GB2、GB19 中文替代句換成內容;TE17、GV14、LR3 英文補上原警告;HT1 英文不印比針法深的寸數。",
       "claude_lift": "data/staging/queue_lift_20261223/p17_batch3_head_neck_neurovascular_extra_30.patch.json",
@@ -1095,7 +1098,8 @@
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1109,7 +1113,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 6 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 5 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -1125,18 +1129,18 @@
           "p17_batch4_extremities_joints_extra_30.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 124,
-        "blocked": 6,
+        "needs_approval": 130,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 124,
-          "ting": 90,
-          "sol": 75,
-          "clinical_safety": 75
+          "architecture": 130,
+          "ting": 96,
+          "sol": 81,
+          "clinical_safety": 81
         },
         "no_sol_or_ting_gate": 15,
         "returned_by_review": 0,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 15 條讀過(5 穴來源、5 個經外奇穴解剖中英),沒有退件,等 Ting 點頭。  2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。 2026-12-23 第七輪:樣板英文逐行換成翻譯。 2026-12-24 第八輪:TE14 中文替代句換成內容;HT3 更正 popliteal;LI10、LI15、SP11、SI8 英文補句;GB30 拿掉較深的寸數。急脈、崑崙列 SOL N6。",
       "claude_lift": "data/staging/queue_lift_20261223/p17_batch4_extremities_joints_extra_30.patch.json",
@@ -1151,7 +1155,8 @@
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1202,8 +1207,7 @@
         "27 張都只寫同一串「Bates;MedlinePlus/NIH;Maciocia」,沒有章節或頁面",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)",
         "Ting 未核准 deepen",
-        "911 用字入庫後,main 上這份舊稿 12 條被擋;不要套舊稿",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "branch": "antigravity/p18-symptom-differential-chains-batch2-20261217",
@@ -1218,17 +1222,17 @@
           "p18_symptoms_batch2_27.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 123,
-        "blocked": 12,
+        "needs_approval": 135,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 123,
-          "ting": 121,
-          "sol": 38,
-          "clinical_safety": 38
+          "architecture": 135,
+          "ting": 133,
+          "sol": 48,
+          "clinical_safety": 48
         },
         "no_sol_or_ting_gate": 2,
         "note": "數字以 claude_lift 那份為準",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p18_symptoms_batch2_27.patch.json",
@@ -1240,7 +1244,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1256,7 +1260,7 @@
         "25 張都只寫同一串「Bates;MedlinePlus/NIH;Maciocia」,沒有章節或頁面,查不到哪一句出自哪裡",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)。惡寒用 qSOFA 篩敗血症、夜尿 33% 切點也請 SOL 看",
         "Ting 未核准 deepen",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "branch": "antigravity/p18-symptom-differential-chains-batch1-20261216",
@@ -1276,10 +1280,11 @@
         "awaiting": {
           "architecture": 151,
           "ting": 113,
-          "sol": 34,
-          "clinical_safety": 34
+          "sol": 32,
+          "clinical_safety": 32
         },
-        "no_sol_or_ting_gate": 22
+        "no_sol_or_ting_gate": 22,
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;前一輪退件都改好了;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "integration": {
@@ -1290,7 +1295,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1494,7 +1499,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 4 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 15 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -1511,18 +1516,18 @@
           "p17_batch5_30_torso_spine_vascular.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 90,
-        "blocked": 4,
+        "needs_approval": 91,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 90,
-          "ting": 61,
-          "sol": 90,
-          "clinical_safety": 90
+          "architecture": 91,
+          "ting": 62,
+          "sol": 91,
+          "clinical_safety": 91
         },
         "no_sol_or_ting_gate": 0,
         "returned_by_review": 0,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "claude_lift": "data/staging/queue_lift_20261223/p17_batch5_30_torso_spine_vascular.patch.json",
       "architecture_review_note": " 2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。",
@@ -1536,7 +1541,8 @@
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1548,7 +1554,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
-        "SOL N1–N6 已裁;針刺 34 穴入庫後 7 條現值已變、被擋,要換現值",
+        "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
         "跟 needling_sol_20261229 同一格 51 條:先套那包,再重出這包"
       ],
       "integration_commits": [],
@@ -1565,18 +1571,18 @@
           "p17_batch6_30_gb_repairs_and_extra.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 116,
-        "blocked": 7,
+        "needs_approval": 119,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 116,
-          "ting": 62,
-          "sol": 109,
-          "clinical_safety": 109
+          "architecture": 119,
+          "ting": 65,
+          "sol": 112,
+          "clinical_safety": 112
         },
         "no_sol_or_ting_gate": 6,
         "returned_by_review": 0,
         "note": "數字以 claude_lift 那份為準;returned_by_review 是引擎放行、讀過才退的",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-22 第三輪:只差架構核准的 6 條讀過,另 4 條等 Ting 點頭。  2026-12-23 第六輪:注意事項對齊 12/23 上線的灸法說明,修正稿在 claude_lift。 2026-12-24 第八輪:18 穴中文警告拿掉比課件深的寸數。",
       "claude_lift": "data/staging/queue_lift_20261223/p17_batch6_30_gb_repairs_and_extra.patch.json",
@@ -1591,7 +1597,8 @@
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting"
+        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1605,7 +1612,7 @@
         "整批共用的指引串 Claude 已拿掉,只把指引留給真的講那個症狀的 4 張(頸痛、肩痛、下背痛、腿部放射痛);其餘 21 張剩教科書,要補各自的來源",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)",
         "Ting 未核准 deepen",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch3",
@@ -1626,12 +1633,12 @@
         "awaiting": {
           "architecture": 89,
           "ting": 64,
-          "sol": 28,
-          "clinical_safety": 28
+          "sol": 24,
+          "clinical_safety": 24
         },
         "no_sol_or_ting_gate": 25,
         "note": "數字以 claude_lift 那份為準",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p18_symptoms_batch3_25.patch.json",
@@ -1643,7 +1650,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1657,7 +1664,7 @@
         "來源仍是 MedlinePlus 索引頁,Claude 已拿掉;25 張只剩教科書,要補各自的頁面或指引",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)",
         "Ting 未核准 deepen",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch4",
@@ -1683,7 +1690,7 @@
         },
         "no_sol_or_ting_gate": 25,
         "note": "數字以 claude_lift 那份為準",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p18_symptoms_batch4_25.patch.json",
@@ -1695,7 +1702,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1709,8 +1716,7 @@
         "整批共用的指引串 Claude 已拿掉,只留給真的講那個症狀的 4 張(胃食道逆流、反胃、便秘、大便乾硬);其餘 22 張要補各自的來源",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)",
         "Ting 未核准 deepen",
-        "911 用字入庫後,main 上這份舊稿 2 條被擋;不要套舊稿",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch5",
@@ -1726,17 +1732,17 @@
           "p18_symptoms_batch5_26.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 92,
-        "blocked": 2,
+        "needs_approval": 94,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 92,
-          "ting": 66,
-          "sol": 26,
-          "clinical_safety": 26
+          "architecture": 94,
+          "ting": 68,
+          "sol": 28,
+          "clinical_safety": 28
         },
         "no_sol_or_ting_gate": 26,
         "note": "數字以 claude_lift 那份為準",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p18_symptoms_batch5_26.patch.json",
@@ -1748,7 +1754,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -1763,8 +1769,7 @@
         "26 張仍是 4 組共用的指引串(例:勃起功能障礙指引掛在尿滯留、遺尿),一張卡只列它真的用到的",
         "SOL + 臨床安全:問診與鑑別夾帶急診、停藥或黑框指示(中英成對一起審)",
         "Ting 未核准 deepen",
-        "911 用字入庫後,main 上這份舊稿 2 條被擋;不要套舊稿",
-        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `cfc20c8c`,等 SOL 覆審"
+        "題組 E1–E5 已裁(19 題、266 句),改好的稿在 `claude/sol-e3-fix-20261229` @ `a766620a`,等 SOL 覆審"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/package18_batch6",
@@ -1780,17 +1785,17 @@
           "p18_symptoms_batch6_26.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 96,
-        "blocked": 2,
+        "needs_approval": 98,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 96,
-          "ting": 70,
-          "sol": 26,
-          "clinical_safety": 26
+          "architecture": 98,
+          "ting": 72,
+          "sol": 28,
+          "clinical_safety": 28
         },
         "no_sol_or_ting_gate": 26,
         "note": "數字以 claude_lift 那份為準",
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p18_symptoms_batch6_26.patch.json",
@@ -1802,7 +1807,7 @@
           "data/symptoms/symptoms.json"
         ],
         "next": "SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting",
-        "source": "`claude/sol-e3-fix-20261229` @ `cfc20c8c`"
+        "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
     {
@@ -2387,7 +2392,7 @@
           "sol": 398,
           "clinical_safety": 398
         },
-        "measured_on": "f365265e"
+        "measured_on": "6e5ce453"
       },
       "integration": {
         "state": "BLOCKED",
@@ -2446,8 +2451,8 @@
         "needling_sol_20261229",
         "package17(六批)"
       ],
-      "finding": "同一張穴位卡同一格 97 條兩包都改;另有 28 條 P17 稿在 34 穴入庫後被擋(25 條是現值已變)",
-      "resolution": "先 needling_sol_20261229,P17 換現值後重出。P17 舊稿不要單獨套"
+      "finding": "同一張穴位卡同一格 97 條兩包都改;P17 的 28 條過期 expect 已由主線視窗處理(分支 a766620a:換現值或撤下),現在擋下 0",
+      "resolution": "先 needling_sol_20261229,再把這 97 條換現值。main 上的 P17 舊稿不要套,用 a766620a 的"
     }
   ],
   "superseded_candidates": [
@@ -2501,7 +2506,7 @@
     },
     {
       "what": "main 上 `queue_lift_20261223/` 的 P18 第 2–6 批",
-      "superseded_by": "`claude/sol-e3-fix-20261229` @ `cfc20c8c` 的同名檔"
+      "superseded_by": "`claude/sol-e3-fix-20261229` @ `a766620a` 的同名檔"
     }
   ],
   "already_integrated": [
