@@ -1304,7 +1304,8 @@ document.querySelector("#modeBilingualBtn")?.addEventListener("click", () => set
 document.querySelector("#modeEnglishBtn")?.addEventListener("click", () => setContentMode("english"));
 document.querySelector("#homeSearchBtn").addEventListener("click", runHomeSearch);
 homeSearch.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") runHomeSearch();
+  // 要擋預設動作:補充劑、檢查卡一打開焦點就在「返回」鈕上,同一下 Enter 會接著按掉它(2026-12-29 瀏覽器實測抓到)
+  if (event.key === "Enter") { event.preventDefault(); runHomeSearch(); }
   if (event.key === "Escape") clearGlobalResults();
 });
 
@@ -1415,15 +1416,21 @@ function renderGlobalResults(rawQuery) {
   group("comparisons", modeText("辨證鑑別 Comparisons", "Comparisons"), res.comparisons, (cp) =>
     grItem("comparison", modeText("鑑別", "Compare"), "", `${cp.title_zh || cp.title_en || cp.id}`,
       cp.title_en || "", { id: cp.id }));
+  group("supplements", modeText("補充劑 Supplements", "Supplements"), res.supplements, (s) =>
+    grItem("supplement", modeText("補充劑", "Supplement"), "", modeText(s.name_zh || s.name_en, s.name_en || s.name_zh),
+      modeText(s.name_en || "", AcuTingSearch.txt(s.aliases)), { id: s.id }));
+  group("exams", modeText("理學檢查 Physical exams", "Physical exams"), res.exams, (x) =>
+    grItem("exam", modeText("檢查", "Exam"), "", modeText(x.name_zh || x.name_en, x.name_en || x.name_zh),
+      modeText(x.name_en || "", AcuTingSearch.txt(x.aliases)), { id: x.id }));
 
   if (!groups.length) {
     // 病例讀不到(例如還沒輸入通行碼)時沒有找過病例,不准說「找不到病例」
     globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(window.__acutingBootIntegrityError ? modeText(
-      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥或鑑別表。病例沒有載入,這次沒有搜尋病例。`,
-      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥、鑑別表、補充劑或理學檢查。病例沒有載入,這次沒有搜尋病例。`,
+      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, comparison tables, supplements, or physical exams found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
     ) : modeText(
-      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥或鑑別表。`,
-      `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”.`
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥、鑑別表、補充劑或理學檢查。`,
+      `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, comparison tables, supplements, or physical exams found for “${rawQuery.trim()}”.`
     ))}</p>`;
   } else {
     groups.sort((a, b) => a.best - b.best || a.order - b.order);
@@ -1536,6 +1543,14 @@ function openSearchTarget(kind, data) {
   if (kind === "pattern") {
     if (openKnowledgeRecord("pattern", data.id)) return;   // api.openPattern:證型大卡(modal)
     goToSection("ws/condition");                            // API 還沒載入時的退路:證型住在病症 workspace
+    return;
+  }
+  if (kind === "exam") {
+    globalThis.ACUTING_KNOWLEDGE_API?.openExam?.(data.id);
+    return;
+  }
+  if (kind === "supplement") {
+    globalThis.AcuTingSupplementCard?.open(data.id, modeText, contentMode === "english");
     return;
   }
   if (kind === "symptom" || kind === "comparison") {

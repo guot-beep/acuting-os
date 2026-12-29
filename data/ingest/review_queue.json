@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "981779c2",
+  "main_sha": "7e28ca4e",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -2597,6 +2597,6 @@
     "`antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:驗收通過,已併進 `claude/integration-controller-20261229`,等 Ting 同意上 main",
     "`claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main",
     "`claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責",
-    "`claude/arch-remediation-20261229` @ `f76abbd8`、`codex/sol-ui-c517` @ `73635d61`:架構與畫面整改,各由該視窗負責,都動 app.js,不能同時併"
+    "`claude/arch-remediation-20261229`:搜尋修正已上 main;`codex/sol-ui-c517` @ `73635d61`:畫面整改,由該視窗負責,動 app.js"
   ]
 }

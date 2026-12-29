@@ -15,8 +15,8 @@
   // 病症、症狀排在穴位前:打「感冒」是要看感冒這個病,不是董氏「感冒一穴」(兩邊都是 prefix,同分;審查 M1)。
   // 穴位代碼 / 穴名 exact 命中的查詢(LI4、合谷)不受影響,因為那時只有穴位是 0 分。
   // 證型(patterns)排在病症/症狀後、穴位前:「血虛」「肝鬱」這種辨證用語要開證型卡,不是標籤含它的穴位或方。
-  const GROUP_ORDER = ["conditions", "symptoms", "patterns", "points", "formulas", "herbs", "cases", "pharmDrugs", "comparisons"];
-  const KIND_BY_GROUP = { points: "point", formulas: "formula", herbs: "herb", conditions: "condition", cases: "case", symptoms: "symptom", patterns: "pattern", pharmDrugs: "pharm", comparisons: "comparison" };
+  const GROUP_ORDER = ["conditions", "symptoms", "patterns", "points", "formulas", "herbs", "cases", "pharmDrugs", "comparisons", "supplements", "exams"];
+  const KIND_BY_GROUP = { points: "point", formulas: "formula", herbs: "herb", conditions: "condition", cases: "case", symptoms: "symptom", patterns: "pattern", pharmDrugs: "pharm", comparisons: "comparison", supplements: "supplement", exams: "exam" };
   function groupOrder(key) {
     const order = GROUP_ORDER.indexOf(key);
     if (order < 0) throw new Error(`搜尋:分組 ${key} 沒登記在 GROUP_ORDER`);   // 漏登記會讓下拉第一列和 Enter 開的分岔(審查 M7)
@@ -29,6 +29,60 @@
     return v == null ? "" : String(v);
   }
   const squash = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+
+  /* ---- 穴位代碼的各種寫法 → 本庫代碼(2026-12-29)----
+   * 只在「整個查詢就是一個代碼」時才換,不碰一般文字;換出來的代碼不存在就等於沒換。
+   * 舊經絡前綴要跟 js/auto-link.js 的 PREFIX 說同一件事(scripts/test-unified-search.js 會對)。
+   * 不收單一字母 K、H:「K1」也是維生素 K1,猜錯比找不到糟。P 是心包經的通用舊寫法,照收。 */
+  const POINT_PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", TW: "TE", TH: "TE", DU: "GV", REN: "CV", RN: "CV", KD: "KI", KID: "KI" };
+  const POINT_RE = new RegExp(`^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|GB|LR|GV|CV|${Object.keys(POINT_PREFIX).join("|")})[\\s-]*0?(\\d{1,2})$`, "i");
+  function pointCode(query) {
+    const q = String(query || "").trim().replace(/[\u2010-\u2015\u2212]/g, "-");
+    const m = POINT_RE.exec(q);
+    if (m) { const p = m[1].toUpperCase(); return (POINT_PREFIX[p] || p) + Number(m[2]); }
+    const ex = /^EX[\s-]*(HN|CA|B|UE|LE)[\s-]*0?(\d{1,2})$/i.exec(q);
+    return ex ? `EX-${ex[1].toUpperCase()}${Number(ex[2])}` : "";
+  }
+
+  /* ---- 臨床縮寫 → 指定的卡 ----  0 = 當成這張卡的名字;1 = 列出來但讓真的叫這個名字的排前面。
+   * 整個查詢等於縮寫才算。指到的 id 不存在會讓測試紅。 */
+  const ABBREVIATIONS = {
+    lbp: { "sym.low_back_pain": 0, "cond.chronic_low_back_pain": 1 },
+    htn: { "cond.hypertension": 0 },
+    dm: { "cond.t2dm": 0, "cond.type_1_diabetes": 1 },
+    dm2: { "cond.t2dm": 0 },
+    cts: { "cond.carpal_tunnel": 0 },
+    uri: { "cond.common_cold": 0 },
+    sob: { "sym.shortness_of_breath": 0 },
+    tmj: { "cond.tmd": 1 },
+  };
+
+  /* ---- 藥物分類 ----  卡上的分類名、括號裡的縮寫(「…(MAOIs)」)、id 名,加上這幾個卡上沒寫的通稱。
+   * 只比開頭,不比中間:「Non-NSAID analgesic」不是 NSAID,「Nonbenzodiazepine」不是 benzodiazepine。 */
+  const CLASS_TERMS = {
+    "drugclass.beta1_selective_blockers": ["beta blockers", "beta-blockers"],
+    "drugclass.nonselective_beta_blockers": ["beta blockers", "beta-blockers"],
+    "drugclass.ace_inhibitors": ["ACEI"],
+    "drugclass.dhp_ccbs": ["calcium channel blockers", "CCBs"],
+    "drugclass.nondhp_ccbs": ["calcium channel blockers", "CCBs"],
+    "drugclass.vitamin_k_antagonists": ["anticoagulants", "抗凝血藥"],
+    "drugclass.factor_xa_inhibitors": ["anticoagulants", "抗凝血藥"],
+    "drugclass.direct_thrombin_inhibitors": ["anticoagulants", "抗凝血藥", "DOACs"],
+    "drugclass.heparins": ["anticoagulants", "抗凝血藥"],
+    "drugclass.p2y12_inhibitors": ["antiplatelets", "抗血小板藥"],
+    "drugclass.cox_antiplatelet": ["antiplatelets", "抗血小板藥"],
+    "drugclass.cox2_inhibitors": ["NSAIDs"],
+    "drugclass.full_opioid_agonists": ["opioids"],
+  };
+  function classTerms(c) {
+    const names = [c.name_en, c.name_zh].filter(Boolean);
+    const inside = names.flatMap((n) => [...n.matchAll(/[(（]([^()（）]+)[)）]/g)].map((m) => m[1]));
+    return [...new Set([...names, ...inside, idSlug(c.id), ...(CLASS_TERMS[c.id] || [])].map((s) => s.toLowerCase().replace(/^["“]|["”]$/g, "").trim()))];
+  }
+  function scoreClass(q, terms) {
+    if (!terms || q.length < 3) return -1;
+    return terms.some((x) => x.startsWith(q)) ? 1 : -1;   // 最好只給 1:「heparin」要開 heparin 本身,不是同類的 enoxaparin
+  }
 
   // 「cond.pcos」的身分也包括 pcos、「formula.gui_zhi_tang」也包括 gui zhi tang:
   // 第一個點號之後的全部(底線換空白)就是這筆的名字,打 PCOS 應該命中病症卡本身,
@@ -114,6 +168,12 @@
     comparisons: [
       (c) => [c.title_zh, c.title_en, c.id, idSlug(c.id)],
       (c) => [txt(c.compares)]],
+    supplements: [
+      (s) => [s.name_zh, s.name_en, s.id, idSlug(s.id), txt(s.aliases)],
+      (s) => [txt(s.common_forms_en), txt(s.common_forms_zh)]],
+    exams: [
+      (e) => [e.name_zh, e.name_en, e.id, idSlug(e.id), txt(e.aliases)],
+      (e) => [e.region, e.screens_for_en, e.screens_for_zh]],
     // 證型(2026-09-09 修正):搜尋框 placeholder 從 08-11 起就寫「例:血虛」,但證型從來不在搜尋範圍,
     // 「血虛」開的是內文含它的潤腸丸。patternLibrary 是證型大卡(openPattern)讀的那一份;patternRegistry 是 id 權威、
     // 但沒有卡可開,所以搜尋只走 patternLibrary。
@@ -122,28 +182,31 @@
       (p) => [txt(p.key_signs_zh), txt(p.treatment_principle_zh)]],
   };
   // 分組 → 知識庫的集合名。points 與 cases 由呼叫的人給。
-  const COLLECTION = { formulas: "formulas", herbs: "herbs", conditions: "conditionCanon", symptoms: "symptoms", pharmDrugs: "pharmDrugs", comparisons: "comparisons", patterns: "patternLibrary" };
-  const RESULT_KEYS = ["points", "formulas", "herbs", "conditions", "cases", "symptoms", "pharmDrugs", "comparisons", "patterns"];
+  const COLLECTION = { formulas: "formulas", herbs: "herbs", conditions: "conditionCanon", symptoms: "symptoms", pharmDrugs: "pharmDrugs", comparisons: "comparisons", patterns: "patternLibrary", supplements: "supplementRecords", exams: "clinicalExams" };
+  const RESULT_KEYS = ["points", "formulas", "herbs", "conditions", "cases", "symptoms", "pharmDrugs", "comparisons", "patterns", "supplements", "exams"];
 
   let built = new WeakMap();   // 陣列 → { size, deps, rows }
-  function buildRows(key, list, symptoms) {
+  // 病症要症狀名、西藥要分類名:另一個集合換了,索引也要重建
+  const DEPENDS = { conditions: "symptoms", pharmDrugs: "pharmDrugClasses" };
+  function buildRows(key, list, deps) {
     const [identity, body] = FIELDS[key];
-    const names = key === "conditions" ? new Map(symptoms.map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`])) : null;
+    const names = key === "conditions" ? new Map(deps.map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`])) : null;
+    const classes = key === "pharmDrugs" ? new Map(deps.map((c) => [c.id, classTerms(c)])) : null;
     const rows = [];
     for (const rec of list) {
       // 退役卡(review_status deprecated)不進搜尋:身分優先之後它們會用自己的名字排到第一名,
       // 列上又長得跟活卡一樣(「蘇子」開了退役的 herb.su_zi;審查 M2)。資料層不濾,這裡濾。
       if (rec && (rec.review_status === "deprecated" || rec.reviewStatus === "deprecated")) continue;
-      rows.push({ rec, p: prepare(identity(rec), body(rec, names)) });
+      rows.push({ rec, p: prepare(identity(rec), body(rec, names)), cls: classes && classes.get(rec.drugclass_id) });
     }
     return rows;
   }
-  function rowsFor(key, list, symptoms) {
-    if (key === "cases") return buildRows(key, list, symptoms);
+  function rowsFor(key, list, deps) {
+    if (key === "cases") return buildRows(key, list, deps);
     const hit = built.get(list);
-    if (hit && hit.size === list.length && (key !== "conditions" || hit.deps === symptoms)) return hit.rows;
-    const rows = buildRows(key, list, symptoms);
-    built.set(list, { size: list.length, deps: symptoms, rows });
+    if (hit && hit.size === list.length && hit.deps === deps) return hit.rows;
+    const rows = buildRows(key, list, deps);
+    built.set(list, { size: list.length, deps, rows });
     return rows;
   }
   const forget = (list) => { if (list) built.delete(list); else built = new WeakMap(); };
@@ -152,12 +215,16 @@
   function search(rawQuery, sources) {
     const q = String(rawQuery || "").trim().toLowerCase();
     if (q.length < 1) return null;
-    const sq = squash(q), symptoms = sources.records("symptoms"), out = {};
+    const sq = squash(q), code = pointCode(q), abbr = Object.hasOwn(ABBREVIATIONS, q) ? ABBREVIATIONS[q] : null, out = {};
     for (const key of RESULT_KEYS) {
       const list = key === "points" ? sources.points : key === "cases" ? sources.cases : sources.records(COLLECTION[key]);
       const scored = [];
-      for (const row of rowsFor(key, list, symptoms)) {
-        const s = scorePrepared(q, sq, row.p);
+      for (const row of rowsFor(key, list, DEPENDS[key] ? sources.records(DEPENDS[key]) : null)) {
+        // 三條新路只會讓一筆多一個更好的分數,不會讓原本找得到的變少
+        const extra = key === "points" ? (code && row.rec.code === code ? 0 : -1)
+          : row.cls ? scoreClass(q, row.cls) : abbr && Object.hasOwn(abbr, row.rec.id) ? abbr[row.rec.id] : -1;
+        const base = scorePrepared(q, sq, row.p);
+        const s = extra < 0 ? base : base < 0 ? extra : Math.min(base, extra);
         if (s >= 0) scored.push({ s, rec: row.rec });
       }
       scored.sort((a, b) => a.s - b.s);   // 穩定排序:同分保留資料順序
@@ -189,7 +256,7 @@
     return { id: rec.id };
   }
 
-  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget };
+  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, POINT_PREFIX, ABBREVIATIONS, CLASS_TERMS };
   global.AcuTingSearch = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
