@@ -115,13 +115,14 @@
    "path": "precautions",
    "file": "data/staging/queue_lift_20261223/p13_batch3_29_final_p1_conditions.patch.json",
    "zh_old": "關鍵肝毒性與凝血安全：嚴禁所有潛在肝毒性草藥（何首烏、黃藥子、白鮮皮、含吡咯里西啶生物鹼藥材或排毒茶），絕不可停用 UDCA；",
-   "zh_new": "原發性膽汁性膽管炎患者應避免已知具有肝毒性的草藥（例如何首烏、黃藥子、白鮮皮、含吡咯里西啶生物鹼的藥材如康復力、卡瓦、綠茶萃取物）及成分不明的排毒產品，所有新增草藥及保健品宜先由肝膽科評估；不得自行停用熊去氧膽酸（UDCA）。",
+   "zh_new": "原發性膽汁性膽管炎患者應避免口服具有已知或已有報告之肝損傷風險的草藥及保健品，例如何首烏、黃藥子、白鮮皮、卡瓦、綠茶萃取物，以及含肝毒性吡咯里西啶生物鹼的草藥（如康復力，又稱聚合草），並避免成分不明的排毒產品。所有新增草藥及保健品應先由肝膽科醫療團隊評估；不得自行停用熊去氧膽酸（UDCA）。",
    "en_old": "CRITICAL HEPATOTOXICITY & BLEEDING SAFETY: STRICTLY AVOID hepatotoxic herbs (He Shou Wu, kava, comfrey/pyrrolizidine alkaloids, Huang Yao Zi, green tea extract, unregulated detox blends!) and NEVER advise stopping UDCA;",
-   "en_new": "People with primary biliary cholangitis should avoid herbs with known hepatotoxicity (for example He Shou Wu, Huang Yao Zi, Bai Xian Pi, herbs containing pyrrolizidine alkaloids such as comfrey, kava, and green tea extract) and detox products of unknown composition; any new herb or supplement should first be reviewed by hepatology. Do not stop ursodeoxycholic acid (UDCA) on your own;",
+   "en_new": "People with primary biliary cholangitis should avoid taking oral herbs and supplements with known or reported risks of liver injury, including He Shou Wu, Huang Yao Zi, Bai Xian Pi, kava, green tea extract, and herbs containing hepatotoxic pyrrolizidine alkaloids, such as comfrey. Detox products of unknown composition should also be avoided. Consult the hepatology team before starting any new herb or supplement. Do not discontinue ursodeoxycholic acid (UDCA) without consulting the treating clinician.",
    "zh_sol": "原發性膽汁性膽管炎患者應避免已知具有肝毒性的草藥及成分不明的排毒產品，所有新增草藥及保健品宜先由肝膽科評估；不得自行停用熊去氧膽酸（UDCA）。",
    "en_sol": "People with primary biliary cholangitis should avoid herbs with known hepatotoxicity and detox products of unknown composition; any new herb or supplement should first be reviewed by hepatology. Do not stop ursodeoxycholic acid (UDCA) on your own;",
    "kept_specifics": "Ting 2026-12-29:留著,另外送 SOL 補審",
-   "kept_sol_status": "pending"
+   "kept_sol_status": "APPROVE_WITH_EDITS",
+   "kept_sol_ref": "SOL_VERDICT_K.md#K1"
   },
   {
    "q": "E1-Q1-10",
@@ -184,13 +185,14 @@
    "path": "precautions",
    "file": "data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json",
    "zh_old": "關鍵草藥與用藥安全：立即停用所有中草藥與保健品（含腎毒性草藥及高鉀濃煎湯劑，高血鉀可致猝死！），並提醒檢視非處方消炎止痛藥（NSAIDs）與三聯腎損用藥；",
-   "zh_new": "疑似急性腎損傷時須立即就醫，暫停非必要中草藥及保健品（尤其是含馬兜鈴酸等腎毒性草藥與高鉀濃煎湯劑，高血鉀可致命），避免自行使用 NSAIDs，並向醫療團隊完整提供用藥清單，特別是 NSAIDs、ACEI／ARB 與利尿劑的合併使用；處方藥由醫師決定是否調整。",
+   "zh_new": "疑似急性腎損傷時須立即就醫，暫停自行使用的非必要中草藥及保健品，避免使用含馬兜鈴酸等已知具有腎毒性的草藥。在醫療團隊評估血鉀前，勿自行補鉀或服用已知鉀含量高的中藥濃煎湯劑，因嚴重高血鉀可引起致命性心律不整。避免自行使用 NSAIDs，並向醫療團隊完整提供用藥清單，特別是 NSAIDs、ACEI／ARB 與利尿劑的合併使用；處方藥是否需要調整，須由醫療團隊決定。",
    "en_old": "CRITICAL HERB & MEDICATION SAFETY: Immediately halt ALL herbal supplements (especially aristolochia/nephrotoxic herbs, high-potassium herbal decoctions/teas -> life-threatening hyperkalemia!) and flag nephrotoxic OTC drugs (NSAIDs, triple-whammy combinations).",
-   "en_new": "Suspected acute kidney injury needs immediate medical care. Pause non-essential herbs and supplements (especially nephrotoxic herbs such as those containing aristolochic acid, and high-potassium concentrated decoctions, because hyperkalemia can be fatal), avoid self-directed NSAIDs, and give the medical team a complete medication list, especially combined use of NSAIDs, ACE inhibitors/ARBs, and diuretics; the physician decides whether prescription drugs are changed.",
+   "en_new": "Suspected acute kidney injury requires immediate medical evaluation. Temporarily stop non-essential, self-administered herbs and supplements, and avoid known nephrotoxic herbs, including those containing aristolochic acid. Until potassium levels have been assessed by the medical team, avoid self-directed potassium supplementation and concentrated herbal decoctions known to be high in potassium, as severe hyperkalemia can cause fatal cardiac arrhythmias. Avoid self-directed NSAID use and provide the medical team with a complete medication list, particularly concurrent use of NSAIDs, ACE inhibitors or ARBs, and diuretics. Any prescription medication changes must be determined by the medical team.",
    "zh_sol": "疑似急性腎損傷時須立即就醫，暫停非必要中草藥及保健品，避免自行使用 NSAIDs，並向醫療團隊完整提供用藥清單，特別是 NSAIDs、ACEI／ARB 與利尿劑的合併使用；處方藥由醫師決定是否調整。",
    "en_sol": "Suspected acute kidney injury needs immediate medical care. Pause non-essential herbs and supplements, avoid self-directed NSAIDs, and give the medical team a complete medication list, especially combined use of NSAIDs, ACE inhibitors/ARBs, and diuretics; the physician decides whether prescription drugs are changed.",
    "kept_specifics": "Ting 2026-12-29:留著,另外送 SOL 補審",
-   "kept_sol_status": "pending"
+   "kept_sol_status": "APPROVE_WITH_EDITS",
+   "kept_sol_ref": "SOL_VERDICT_K.md#K2"
   },
   {
    "q": "E1-Q2-5",
@@ -492,7 +494,8 @@
    "zh_sol": "HINTS 僅適用於具有眼震的急性持續性前庭症候群，須由具專門訓練的臨床醫師判讀；正常頭脈衝試驗、隨注視方向改變的眼震或眼球垂直偏斜均可提示中樞病因，新發單側聽力下降亦須提高對後循環中風的警覺。疑似中風或出現中樞危險徵時立即撥打 911，不得等待完成 HINTS。",
    "en_sol": "HINTS applies only to acute continuous vestibular syndrome with nystagmus and must be interpreted by a specially trained clinician. A normal head impulse test, direction-changing gaze-evoked nystagmus, or skew deviation can each point to a central cause, and new one-sided hearing loss should also raise concern for posterior circulation stroke. If stroke is suspected or a central danger sign is present, call 911 immediately; do not wait to complete HINTS.",
    "kept_specifics": "Ting 2026-12-29:留著,另外送 SOL 補審",
-   "kept_sol_status": "pending"
+   "kept_sol_status": "APPROVE",
+   "kept_sol_ref": "SOL_VERDICT_K.md#K3"
   },
   {
    "q": "E2-Q1-8",
@@ -1113,13 +1116,14 @@
    "path": "0",
    "file": "data/staging/queue_lift_20261223/p14_batch1_25_patterns.patch.json",
    "zh_old": "絕對禁用苦寒清熱瀉火藥（如白虎湯、黃連解毒湯）與寒涼瀉下——此為中醫史上最致命誤治禁區！同時禁止在休克、低血壓或敗血症病人延誤西醫急診搶救！",
-   "zh_new": "傳統中醫認為本證忌用苦寒清熱瀉火方（如白虎湯、黃連解毒湯）與寒涼瀉下。傳統方藥宜依辨證及個別安全性評估；若出現疑似休克、敗血症或其他生命危險警訊，須立即撥打 911，不得使用任何中藥或針灸取代緊急醫療處置。",
+   "zh_new": "依傳統中醫辨證理論，真寒假熱並非實熱證，不宜使用寒涼清熱方（如白虎湯、黃連解毒湯）或寒涼攻下法治療其假熱表現。傳統方藥宜依辨證及個別安全性評估；若出現疑似休克、敗血症或其他生命危險警訊，須立即撥打 911，不得使用任何中藥或針灸取代或延誤緊急醫療處置。",
    "en_old": "ABSOLUTELY CONTRAINDICATED: bitter-cold heat-clearing formulas or cold purgatives (classic fatal TCM error). Equally contraindicated: delaying 911/ED resuscitation in shock, hypotension, or sepsis!",
-   "en_new": "In traditional TCM theory this pattern contraindicates bitter-cold heat-clearing formulas (such as Bai Hu Tang and Huang Lian Jie Du Tang) and cold purgatives. Traditional formulas should be chosen by pattern differentiation and individual safety assessment; for possible shock, sepsis, or other life-threatening warning signs, call 911 immediately, and never use any herbal medicine or acupuncture in place of emergency medical care.",
+   "en_new": "According to traditional Chinese medicine pattern differentiation, true cold with false heat is not an excess-heat pattern. Cold-natured heat-clearing formulas, such as Bai Hu Tang and Huang Lian Jie Du Tang, and cold purgative methods are inappropriate for treating its apparent heat manifestations. Traditional herbal formulas should be selected according to pattern differentiation and individual safety assessment. If shock, sepsis, or other life-threatening warning signs are suspected, call 911 immediately. Herbal medicine and acupuncture must never replace or delay emergency medical care.",
    "zh_sol": "傳統方藥宜依辨證及個別安全性評估；若出現疑似休克、敗血症或其他生命危險警訊，須立即撥打 911，不得使用任何中藥或針灸取代緊急醫療處置。",
    "en_sol": "Traditional formulas should be chosen by pattern differentiation and individual safety assessment; for possible shock, sepsis, or other life-threatening warning signs, call 911 immediately, and never use any herbal medicine or acupuncture in place of emergency medical care.",
    "kept_specifics": "Ting 2026-12-29:留著,另外送 SOL 補審",
-   "kept_sol_status": "pending"
+   "kept_sol_status": "APPROVE_WITH_EDITS",
+   "kept_sol_ref": "SOL_VERDICT_K.md#K4"
   },
   {
    "q": "E2-Q3-10",
