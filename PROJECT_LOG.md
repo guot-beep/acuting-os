@@ -1,3 +1,9 @@
+## 2026-12-28 — 英文模式的穴位標籤改印拼音加代號(Claude;Ting「改成拼音，直接上線」,修 bug)
+
+- 病症卡「Recorded treatment content」的穴位標籤,英文模式從「Original text: Chinese · 膻中 CV17」改成「Danzhong CV17」,49 張、353 個。雙語模式照舊,卡片資料沒動。
+- 拼音由穴位庫查,代號與穴名都對得上才用,對不上就保留原文。八髎印「Baliao BL31,32,33,34」,阿是穴印「Ashi」。
+- 重現:`node scripts/test-scope-source-render.js`(S10,含 2 個負控)。
+
 ## 2026-12-28 — 結帳時選衛教並一起列印,做進正式網站(Claude;Ting 12/28「做進正式網站」)
 
 - **畫面**:結帳視窗第 7 段。先問警訊 → 選主題 → 答目前狀態 → 選建議 → 選語言與版面;跟診後摘要一起列印,從新的一頁開始。`app.js`、`js/avs.js` 沒動。

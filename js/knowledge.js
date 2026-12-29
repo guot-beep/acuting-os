@@ -4111,6 +4111,22 @@
       </div>`;
     };
 
+    /* 英文模式的穴位標籤:卡上只存中文名+代號,拼音由穴位庫查。
+     * 代號與穴名都對得上才用;對不上就回空字串,由呼叫端照印原文,不猜。
+     * 八髎是四穴合稱、阿是穴沒有代號,穴位庫都沒有單獨一筆,所以寫在這裡。 */
+    let tagPinyinByCode = null;
+    const pointTagPinyin = (p) => {
+      if (p.name_zh === "八髎" && p.code === "BL31,32,33,34") return "Baliao";
+      if (p.name_zh === "阿是穴" && p.code === "ASHI") return "Ashi";
+      if (!tagPinyinByCode) {
+        tagPinyinByCode = new Map([...(window.ACUTING_APP_DATA?.extraPoints || []), ...(window.ACUTING_POINTS_361 || [])]
+          .map((r) => [r.code, r]));
+      }
+      const hit = tagPinyinByCode.get(p.code);
+      const names = String(hit?.chinese || hit?.nameZh || "").split(/[（）()]/).map((n) => n.trim()).filter(Boolean);
+      return hit && names.includes(p.name_zh) && !/[\u3400-\u9fff]/.test(hit.pinyin || "") ? hit.pinyin || "" : "";
+    };
+
     const treatmentBlock = (c) => {
       const formulas = Array.isArray(c.herb_formulas) ? c.herb_formulas : [];
       const points = Array.isArray(c.acupoint_protocols) ? c.acupoint_protocols : [];
@@ -4140,6 +4156,8 @@
             "The point field currently holds the shared import default (ST36/LI4/SP6/CV12), identical on 67 cards — not a protocol for this condition."))}</p>`
         : `${protocolEvidenceBlock(c)}<p><strong>${esc(modeText("穴位", "Points"))}</strong> ${points.map((p) => {
             const code = typeof p === "string" ? p : (p.code || "");
+            const pinyin = isEnglishMode() && typeof p !== "string" ? pointTagPinyin(p) : "";
+            if (pinyin) return `<span class="k-tag">${esc(code === "ASHI" ? pinyin : `${pinyin} ${code}`)}</span>`;
             const name = typeof p === "string" ? "" : displayLabel(p.name_zh, p.name_en);
             return `<span class="k-tag">${esc([name, originalText(code)].filter(Boolean).join(" "))}</span>`;
           }).join("")}</p>`;
