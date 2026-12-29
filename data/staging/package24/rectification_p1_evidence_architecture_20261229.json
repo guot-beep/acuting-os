@@ -1,0 +1,566 @@
+{
+  "artifact_id": "rectification_p1_evidence_architecture_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "Ting System Rectification Plan (2026-12-29) — Priority 1: Evidence Architecture (7-Tier Source Taxonomy & Gap Analysis)",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_ANALYSIS",
+  "production_authorization": "NOT_GRANTED",
+  "design_principles": {
+    "seven_source_tiers": [
+      "Clinical Guidelines",
+      "Systematic Reviews",
+      "Clinical Studies",
+      "Textbooks",
+      "Classical Texts",
+      "Clinical Experience",
+      "Personal Notes"
+    ],
+    "strict_separation_rule": "source_type (the 7 evidence tiers) and review_status (draft / approved / pending / deprecated / provenance_status) are orthogonal axes and MUST NEVER be collapsed into a single field. A Clinical Guideline citation in a draft record is still unapproved; an approved Personal Note is still Tier 7 evidence.",
+    "proposed_schema_extension_for_claude": {
+      "note": "Read-only recommendation for Claude architecture review; zero canonical schema files modified here.",
+      "source_object_fields": {
+        "source_type": "enum: clinical_guideline | systematic_review | clinical_study | textbook | classical_text | clinical_experience | personal_note",
+        "review_status": "enum: draft | sol_reviewed | approved | hold | deprecated (kept strictly separate from source_type)",
+        "verification_status": "enum: verbatim_verified | metadata_only | unverified_gap"
+      }
+    }
+  },
+  "totals_across_13_canonical_collections": {
+    "total_active_records": 2416,
+    "tier_presence_counts_non_exclusive": {
+      "Clinical Guidelines": 843,
+      "Systematic Reviews": 54,
+      "Clinical Studies": 177,
+      "Textbooks": 1365,
+      "Classical Texts": 9,
+      "Clinical Experience": 394,
+      "Personal Notes": 1026,
+      "Unsourced": 40
+    },
+    "review_status_counts_separated": {
+      "draft": 2186,
+      "skeleton": 87,
+      "unspecified": 42,
+      "source_checked": 61,
+      "skeleton_unreviewed": 36,
+      "approved": 4
+    }
+  },
+  "by_collection": {
+    "conditionCanon": {
+      "active_records": 528,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 326,
+        "Systematic Reviews": 40,
+        "Clinical Studies": 143,
+        "Textbooks": 98,
+        "Classical Texts": 0,
+        "Clinical Experience": 2,
+        "Personal Notes": 215,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 326,
+        "Systematic Reviews": 15,
+        "Clinical Studies": 79,
+        "Textbooks": 49,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 59,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 526,
+        "skeleton": 2
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Guidelines": 325,
+          "Systematic Reviews": 15,
+          "Textbooks": 49,
+          "Clinical Studies": 78,
+          "Personal Notes": 59
+        },
+        "skeleton": {
+          "Clinical Guidelines": 1,
+          "Clinical Studies": 1
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 12
+    },
+    "redFlagRegistry": {
+      "active_records": 233,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 158,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 2,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 42,
+        "Unsourced": 37
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 158,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 2,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 36,
+        "Unsourced": 37
+      },
+      "review_status_breakdown_separated": {
+        "draft": 233
+      },
+      "provenance_status_breakdown_if_present": {
+        "supported": 151,
+        "not_found": 40
+      },
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Guidelines": 158,
+          "Personal Notes": 36,
+          "Unsourced": 37,
+          "Textbooks": 2
+        }
+      },
+      "unsourced_records": 37,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "clinicalExams": {
+      "active_records": 50,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 6,
+        "Clinical Studies": 4,
+        "Textbooks": 4,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 50,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 6,
+        "Clinical Studies": 4,
+        "Textbooks": 3,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 33,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 50
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Studies": 4,
+          "Personal Notes": 33,
+          "Textbooks": 3,
+          "Clinical Guidelines": 4,
+          "Systematic Reviews": 6
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "symptoms": {
+      "active_records": 155,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 135,
+        "Systematic Reviews": 1,
+        "Clinical Studies": 3,
+        "Textbooks": 36,
+        "Classical Texts": 2,
+        "Clinical Experience": 13,
+        "Personal Notes": 147,
+        "Unsourced": 2
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 135,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 10,
+        "Classical Texts": 1,
+        "Clinical Experience": 0,
+        "Personal Notes": 7,
+        "Unsourced": 2
+      },
+      "review_status_breakdown_separated": {
+        "draft": 155
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Textbooks": 10,
+          "Classical Texts": 1,
+          "Personal Notes": 7,
+          "Clinical Guidelines": 135,
+          "Unsourced": 2
+        }
+      },
+      "unsourced_records": 2,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "patternLibrary": {
+      "active_records": 151,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 6,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 136,
+        "Classical Texts": 1,
+        "Clinical Experience": 10,
+        "Personal Notes": 60,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 6,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 135,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 10,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 114,
+        "unspecified": 37
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Textbooks": 98,
+          "Personal Notes": 10,
+          "Clinical Guidelines": 6
+        },
+        "unspecified": {
+          "Textbooks": 37
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 8
+    },
+    "tdisRegistry": {
+      "active_records": 160,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 78,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 126,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 35,
+        "Unsourced": 1
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 78,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 81,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 1
+      },
+      "review_status_breakdown_separated": {
+        "draft": 75,
+        "skeleton": 85
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Guidelines": 45,
+          "Textbooks": 30
+        },
+        "skeleton": {
+          "Textbooks": 51,
+          "Clinical Guidelines": 33,
+          "Unsourced": 1
+        }
+      },
+      "unsourced_records": 1,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "herbs": {
+      "active_records": 360,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 1,
+        "Textbooks": 353,
+        "Classical Texts": 0,
+        "Clinical Experience": 2,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 1,
+        "Textbooks": 353,
+        "Classical Texts": 0,
+        "Clinical Experience": 2,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 316,
+        "source_checked": 39,
+        "unspecified": 5
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Textbooks": 310,
+          "Clinical Studies": 1,
+          "Clinical Guidelines": 3,
+          "Clinical Experience": 2
+        },
+        "source_checked": {
+          "Textbooks": 38,
+          "Clinical Guidelines": 1
+        },
+        "unspecified": {
+          "Textbooks": 5
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "formulas": {
+      "active_records": 223,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 0,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 1,
+        "Textbooks": 222,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 0,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 1,
+        "Textbooks": 222,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 223
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Textbooks": 222,
+          "Clinical Studies": 1
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "pharmDrugs": {
+      "active_records": 65,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 65,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 0,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 65,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 0,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 65
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Guidelines": 65
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "supplementRecords": {
+      "active_records": 53,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 14,
+        "Systematic Reviews": 6,
+        "Clinical Studies": 15,
+        "Textbooks": 2,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 47,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 14,
+        "Systematic Reviews": 1,
+        "Clinical Studies": 5,
+        "Textbooks": 0,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 33,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "skeleton_unreviewed": 36,
+        "draft": 17
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "skeleton_unreviewed": {
+          "Personal Notes": 33,
+          "Clinical Guidelines": 2,
+          "Clinical Studies": 1
+        },
+        "draft": {
+          "Clinical Guidelines": 12,
+          "Clinical Studies": 4,
+          "Systematic Reviews": 1
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "points_361": {
+      "active_records": 361,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 0,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 361,
+        "Classical Texts": 6,
+        "Clinical Experience": 321,
+        "Personal Notes": 357,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 0,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 361,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 361
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Textbooks": 361
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    },
+    "extraPoints": {
+      "active_records": 73,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 49,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 8,
+        "Textbooks": 25,
+        "Classical Texts": 0,
+        "Clinical Experience": 46,
+        "Personal Notes": 72,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 49,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 5,
+        "Textbooks": 10,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 9,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "draft": 51,
+        "source_checked": 22
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "draft": {
+          "Clinical Guidelines": 36,
+          "Textbooks": 10,
+          "Clinical Studies": 5
+        },
+        "source_checked": {
+          "Clinical Guidelines": 13,
+          "Personal Notes": 9
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 9
+    },
+    "patient_education_landed": {
+      "active_records": 4,
+      "records_with_tier_present": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 1,
+        "Clinical Studies": 2,
+        "Textbooks": 0,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 1,
+        "Unsourced": 0
+      },
+      "records_by_highest_evidence_tier": {
+        "Clinical Guidelines": 4,
+        "Systematic Reviews": 0,
+        "Clinical Studies": 0,
+        "Textbooks": 0,
+        "Classical Texts": 0,
+        "Clinical Experience": 0,
+        "Personal Notes": 0,
+        "Unsourced": 0
+      },
+      "review_status_breakdown_separated": {
+        "approved": 4
+      },
+      "provenance_status_breakdown_if_present": null,
+      "review_status_x_highest_source_tier": {
+        "approved": {
+          "Clinical Guidelines": 4
+        }
+      },
+      "unsourced_records": 0,
+      "personal_notes_or_cloudtcm_only_records": 0
+    }
+  },
+  "critical_evidence_gaps_identified": [
+    "redFlagRegistry: provenance_status=\"not_found\" remains on unverified legacy red flags (audited & clause-split in P21 Batch 2); Clinical Guideline full-text quotes still needed to clear not_found.",
+    "herbs & formulas: large share of caution/contraindication prose originates from CloudTCM scrapes (Tier 7 Personal Notes) rather than Taiwan Herbal Pharmacopoeia / Chenoweth / classical texts — directly caused the 3 contradictory herb cards (fu_xiao_mai, sang_ji_sheng, zhi_mu) escalated in Priority 1.",
+    "points_361 & extraPoints: many needling/caution fields mix Tier 4 Textbooks (Bastyr AP Point Book, WHO SAPL) with Tier 6 Clinical Experience (eLotus) and Tier 7 CloudTCM prose without explicit per-claim source_type separation.",
+    "patient_education_landed: 0 landed approved modules on main (15 staged draft modules in P08 R4 + 1 in P23 await SOL + Clinical Safety + Ting review).",
+    "symptoms & patternLibrary & tdisRegistry: heavily reliant on Tier 4 Textbooks and Tier 7 Personal Notes; explicit Tier 5 Classical Text citations and Tier 1/2 biomedical red-flag guideline links need structured source_type tags."
+  ]
+}

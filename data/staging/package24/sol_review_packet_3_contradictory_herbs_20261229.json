@@ -1,0 +1,268 @@
+{
+  "packet_id": "sol_review_packet_3_contradictory_herbs_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "SOL Dispatch 2026-12-29 Priority 1 — Standalone SOL Review Packet for 3 Contradictory Herb Cards",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "REVIEW_ONLY / HOLD_DO_NOT_BLINDLY_TRANSLATE",
+  "production_authorization": "NOT_GRANTED",
+  "governance_principle": "Never blindly translate clinically erroneous or self-contradictory Chinese source prose (CloudTCM AI-generated caution text) into English. Freeze translation and escalate verbatim contradictions + Bastyr/Taiwan Herbal Pharmacopoeia primary texts to SOL for adjudication.",
+  "herbs": [
+    {
+      "question_id": "HERB-CONTRA-Q1",
+      "record_id": "herb.fu_xiao_mai",
+      "name_zh": "浮小麥",
+      "name_en": "Floating Wheat",
+      "status": "HOLD_AWAITING_SOL_VERDICT",
+      "live_canonical_71124ab9": {
+        "category_zh": "收澀藥",
+        "functions_zh": [
+          "固表止汗",
+          "固澀收斂",
+          "補氣",
+          "滋陰",
+          "健脾和胃",
+          "清熱利溼"
+        ],
+        "actions_en": [
+          "Consolidates the exterior and stops sweating",
+          "Astringes and consolidates",
+          "Tonifies Qi",
+          "Nourishes Yin",
+          "Strengthens the Spleen and harmonizes the Stomach",
+          "Clears Heat and drains Dampness"
+        ],
+        "dosage": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用；無特殊禁忌\"\r\n}",
+        "contraindications_zh": [
+          "表尖無汗者忌服。"
+        ],
+        "contraindications_en": null,
+        "cautions_zh": [
+          "無汗煩躁者忌用：浮小麥具有發汗散熱的作用，對於沒有出汗卻感到煩躁的患者不宜使用，以免進一步加重煩躁症狀。",
+          "虛脫汗出者忌用：浮小麥能促進發汗，對於已經虛脫出汗的患者不宜使用，以免出汗過多導致脫水，加重虛脫症狀。"
+        ],
+        "cautions_en": [
+          "Contraindicated in restlessness without sweating — Fu Xiao Mai promotes sweating to dissipate Heat, and may aggravate restlessness if used without sweating.",
+          "Contraindicated in collapse with profuse sweating — Fu Xiao Mai promotes sweating and may cause excessive fluid loss, worsening dehydration and collapse."
+        ],
+        "field_sources_cautions": [
+          "https://cloudtcm.com/herb/1036"
+        ],
+        "field_sources_contraindications": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md"
+      },
+      "verified_curriculum_reference_verbatim": {
+        "source": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+        "excerpt": "Fú Xiǎo Mài (浮小麦) [Floating Little Wheat] Semen Tritici Aestivi Levis | Sweet, Cool [HT] | Augments qi & stops excessive sweating due to deficiency [many kinds of sweating due to deficiency, including spontaneous sweating due to qi deficiency & night sweats due to yin deficiency]; Augments Qi, clears heat & stops sweating; Nourishes HT & calms spirit | Dosage: Fu Xiao Mai: 15 – 30 g. (Category: [28] Stabilize & Bind)."
+      },
+      "identified_clinical_contradictions": [
+        "POLARITY REVERSAL (High Clinical Risk): Live cautions_zh/en (sourced from cloudtcm.com/herb/1036) falsely claim Fu Xiao Mai \"具有發汗散熱的作用 / promotes sweating to dissipate Heat\" and \"能促進發汗 / promotes sweating\" — the EXACT clinical opposite of its canonical Stabilize & Bind action (固表止汗 / stops deficiency sweating).",
+        "TYPO IN CONTRAINDICATIONS_ZH: contraindications_zh reads \"表尖無汗者忌服\" — \"表尖\" is an OCR/import typo for \"表實\" (\"表實無汗者忌服\" / contraindicated in exterior excess without sweating, or exterior pattern with excess sweating/no sweating depending on authoritative text).",
+        "INTERNAL CONTRADICTION WITH DOSAGE FIELD: dosage string states \"無特殊禁忌\" while contraindications_zh states \"表尖無汗者忌服\" and cautions_zh/en list 4 fabricated/inverted diaphoretic cautions.",
+        "MISSING EN CONTRAINDICATIONS: contraindications_en is absent (flagged in report-render-translation-gaps.js); translating the typo \"表尖\" or preserving the inverted \"promotes sweating\" cautions_en would perpetuate clinical error."
+      ],
+      "sol_adjudication_questions": [
+        "Confirm deleting/replacing the erroneous CloudTCM diaphoretic cautions (\"發汗散熱\" / \"促進發汗\") in cautions_zh and cautions_en.",
+        "Confirm authoritative contraindications_zh/en wording: correct \"表尖無汗者忌服\" to \"表實邪盛者忌服（或表邪未解者慎用）\" AND confirm whether gluten/wheat allergy precaution (Triticum aestivum) should be added per modern clinical safety."
+      ],
+      "candidate_replacement_pending_sol": {
+        "status": "CANDIDATE_ONLY_NOT_APPLIED",
+        "contraindications_zh": [
+          "表邪未解或表實邪盛者忌用；小麥／麩質過敏或乳糜瀉患者禁用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in unresolved exterior excess patterns; contraindicated in wheat/gluten allergy or celiac disease (Triticum aestivum)."
+        ],
+        "cautions_action": "Remove fabricated diaphoretic (\"promotes sweating\") cautions from cautions_zh and cautions_en."
+      }
+    },
+    {
+      "question_id": "HERB-CONTRA-Q2",
+      "record_id": "herb.sang_ji_sheng",
+      "name_zh": "桑寄生",
+      "name_en": "Taxillus",
+      "status": "HOLD_AWAITING_SOL_VERDICT",
+      "live_canonical_71124ab9": {
+        "category_zh": "祛風濕藥",
+        "functions_zh": [
+          "清熱瀉火",
+          "祛風除濕",
+          "止咳化痰",
+          "強筋骨",
+          "通經絡",
+          "補益肝腎",
+          "安胎",
+          "補腎"
+        ],
+        "actions_en": [
+          "Clears Heat and drains Fire",
+          "Dispels Wind and eliminates Dampness",
+          "Stops coughing and transforms Phlegm",
+          "Strengthens sinews and bones",
+          "Unblocks the channels and collaterals",
+          "Tonifies the Liver and Kidneys",
+          "Calms the fetus",
+          "Tonifies the Kidneys"
+        ],
+        "dosage": "{\r\n  \"一般建議\": \"9-15克\",\r\n  \"食療用量範圍\": \"10-30克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；孕婦可用於安胎\"\r\n}",
+        "contraindications_zh": [
+          "無特定禁忌。"
+        ],
+        "contraindications_en": [
+          "No specific contraindications."
+        ],
+        "cautions_zh": [
+          "孕婦禁用：桑寄生具一定藥性，孕期使用可能影響胎兒發育。",
+          "脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。",
+          "外感熱病患者禁用：桑寄生性溫熱，不宜使用於外感發熱等症狀。",
+          "肝腎不足者慎用：桑寄生滋陰，肝腎虛弱者使用需謹慎，以免造成負面影響。"
+        ],
+        "cautions_en": [
+          "Contraindicated in pregnancy — Sang Ji Sheng has notable pharmacological activity, and use during pregnancy may affect fetal development.",
+          "Contraindicated in Spleen deficiency with heavy Dampness — Sang Ji Sheng nourishes Yin and moistens Dryness, and use in Spleen-Stomach deficiency may worsen Dampness accumulation and aggravate Spleen deficiency with Dampness.",
+          "Contraindicated in externally-contracted febrile disease — Sang Ji Sheng is described as warm-hot in nature and is not suitable for exogenous fever presentations.",
+          "Use cautiously in Liver-Kidney insufficiency — Sang Ji Sheng nourishes Yin, and it should be used carefully in Liver-Kidney deficiency to avoid adverse effects."
+        ],
+        "field_sources_cautions": [
+          "https://cloudtcm.com/herb/1153"
+        ],
+        "field_sources_contraindications": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md"
+      },
+      "verified_curriculum_reference_verbatim": {
+        "source": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+        "excerpt": "Sang Ji Shēng (桑寄生) [Mulberry parasite plant] | Bitter, Sweet, Neutral [LV, KD] | • Tonifies LV & KD, Strengthens Sinews & Bones • Bi (Wind Cold Damp) [Lower Body, especially w/ LV & KD deficiency] • Chronic arthritis • Calms Fetus [Bleeding] • WM: ↓BP, Anticoagulant, CNS suppressant. Also under Restless fetus: \"Unstable fetus due to KD Xu: Sang Ji Sheng, Du Zhong\".",
+        "taiwan_pharmacopoeia_4th_ed": "Sang Ji Sheng (Chinese Taxillus Twig) — dried stem and branch with leaf of Taxillus chinensis (DC.) Danser (Fam. Loranthaceae)."
+      },
+      "identified_clinical_contradictions": [
+        "PREGNANCY POLARITY CONTRADICTION (High Clinical Risk): Live dosage field states \"孕婦可用於安胎\" and Chenoweth states \"Calms Fetus [Bleeding]\" (classic Shou Tai Wan chief/deputy), YET CloudTCM cautions_zh/en state \"孕婦禁用：桑寄生具有一定的活血作用，可能引起子宮收縮，導致流產 / Contraindicated in pregnancy — may cause uterine contractions and miscarriage\". (Note also Taiwan/modern host-plant safety caveat: verify Taxillus chinensis vs Viscum coloratum/toxic host-tree contamination rather than falsely claiming uterine-contraction abortifacient action!)",
+        "NATURE/TEMPERATURE CONTRADICTION: Live cautions_zh/en claim \"桑寄生性溫熱 / warm-hot in nature\", directly contradicting its canonical Neutral (平) nature in both tcm_properties and Chenoweth.",
+        "PATTERN CONTRADICTION: Live cautions_zh/en claim \"肝腎不足者慎用 / use cautiously in Liver and Kidney deficiency\", directly contradicting its primary canonical indication 補肝腎 (Tonifies Liver & Kidney)!"
+      ],
+      "sol_adjudication_questions": [
+        "Confirm purging the 3 false CloudTCM cautions_zh/en claims (\"孕婦禁用/子宮收縮\", \"性溫熱\", \"肝腎不足者慎用\").",
+        "Confirm pregnancy guidance consistent with Ting 2026-12-28 strict-pregnancy-warning principle (873bf733): retain classical 安胎 indication under practitioner supervision while noting authenticated Taxillus chinensis botanical identity (avoid toxic host plants such as oleander/coriaria) and hypotension/anticoagulant interaction awareness (per Chenoweth WM note)."
+      ],
+      "candidate_replacement_pending_sol": {
+        "status": "CANDIDATE_ONLY_NOT_APPLIED",
+        "contraindications_zh": [
+          "傳統無特定禁忌；臨床須確認基原為正品桑寄生（Taxillus chinensis）且非有毒寄主植物所採，孕期使用須由醫師辨證評估。"
+        ],
+        "contraindications_en": [
+          "No specific classical contraindication; verify authenticated Taxillus chinensis (avoid specimens harvested from toxic host plants), and use during pregnancy only under qualified practitioner supervision."
+        ],
+        "cautions_action": "Purge false CloudTCM claims (\"warm-hot nature\", \"caution in Liver/Kidney deficiency\", and erroneous \"uterine contraction abortifacient\" pregnancy contraindication)."
+      }
+    },
+    {
+      "question_id": "HERB-CONTRA-Q3",
+      "record_id": "herb.zhi_mu",
+      "name_zh": "知母",
+      "name_en": "Anemarrhena Rhizome",
+      "status": "HOLD_AWAITING_SOL_VERDICT",
+      "live_canonical_71124ab9": {
+        "category_zh": "清熱瀉火藥",
+        "tcm_properties": {
+          "four_natures_zh": "寒",
+          "four_natures_en": "Cold",
+          "five_flavors_zh": [
+            "苦",
+            "甘"
+          ],
+          "five_flavors_en": [
+            "Bitter",
+            "Sweet"
+          ],
+          "meridian_tropism_zh": [
+            "肺經",
+            "胃經",
+            "腎經"
+          ],
+          "meridian_tropism_en": [
+            "LU Lung",
+            "ST Stomach",
+            "KI Kidney"
+          ],
+          "part_used_zh": "乾燥根莖",
+          "part_used_en": "Rhizome"
+        },
+        "functions_zh": [
+          "清熱瀉火",
+          "滋陰",
+          "清肺熱利咽",
+          "止咳化痰",
+          "安胎",
+          "生津潤燥"
+        ],
+        "actions_en": [
+          "Clear Heat & Drain Fire",
+          "Nourish Yin",
+          "Clear Lung Heat & Benefit Throat",
+          "Relieve Cough & Transform Phlegm",
+          "Calm Fetus",
+          "Generate Fluids & Moisten Dryness"
+        ],
+        "dosage": "{\r\n  \"一般建議\": \"6-12克\",\r\n  \"食療用量範圍\": \"6-10克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；脾胃虛寒者慎用\"\r\n}",
+        "contraindications_zh": [
+          "脾胃虛寒便溏者禁用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in patients with Spleen-Stomach deficiency-cold and loose stools."
+        ],
+        "cautions_zh": [
+          "脾胃虛寒，大便溏洩者忌服。",
+          "《別錄》：多服令人洩。",
+          "《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。",
+          "《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。",
+          "《本經逢原》：外感表證未除、瀉痢燥渴忌之。",
+          "脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。",
+          "性寒質潤能滑腸，脾虛便溏者不宜。",
+          "孕婦忌用：知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用。",
+          "大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥，加重便祕。",
+          "脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。",
+          "結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。"
+        ],
+        "cautions_en": [
+          "Contraindicated in Spleen-Stomach Deficiency-Cold with loose stools.",
+          "*Bie Lu*: Excessive dosing causes diarrhea.",
+          "*Yi Xue Ru Men*: Contraindicated in Lung Cold cough, Kidney Qi collapse, absence of Fire signs with a faint chi (distal) pulse.",
+          "*Ben Cao Jing Shu*: Contraindicated in impotence with easy erection and loss of erection, diarrhea from Spleen weakness, indigestion, Stomach deficiency with poor appetite, and Kidney deficiency with loose stools.",
+          "*Ben Jing Feng Yuan*: Contraindicated when an unresolved exterior pattern remains, or in diarrhea/dysentery with Dryness and thirst.",
+          "Mistaken use in Spleen-Stomach deficiency-heat causes diarrhea and reduced appetite; therefore strongly contraindicated in deficiency-taxation disorders.",
+          "Cold and moistening in nature, it can loosen the bowels — not suitable in Spleen deficiency with loose stools.",
+          "Contraindicated in pregnancy — Zhi Mu is cool in nature with an astringent action that may readily affect normal fetal development.",
+          "Contraindicated in constipation — Zhi Mu's astringent action can dry the stool further and worsen constipation.",
+          "Use cautiously in Spleen deficiency with loose stools — Zhi Mu's cool nature can readily injure the Spleen and Stomach; improper use may cause diarrhea and other adverse reactions.",
+          "Use cautiously in patients with stones — Zhi Mu's diuretic action may promote stone formation; improper use may worsen the condition."
+        ],
+        "field_sources_cautions": [
+          "https://cloudtcm.com/herb/1245"
+        ],
+        "field_sources_contraindications": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md; Taiwan Herbal Pharmacopoeia 4th ed."
+      },
+      "verified_curriculum_reference_verbatim": {
+        "source": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+        "excerpt": "Zhī Mŭ (知母) [Anemarrhena rhiz.] | (Cold) Bitter [LU, ST, KD] | • Excess Lung & Stomach Heat (Bai Hu Tang) • Clears deficiency fire (menopause), nourishes yin (+ Huang Bai) • Generates fluids, quenches thirst (Xiao Ke) | WM: Antipyretic, antibiotic, antidiabetic.",
+        "taiwan_pharmacopoeia_4th_ed": "Zhi Mu (Anemarrhena Rhizome) — dried rhizome of Anemarrhena asphodeloides Bunge (Fam. Liliaceae)."
+      },
+      "identified_clinical_contradictions": [
+        "DIRECT SELF-CONTRADICTION IN BOWEL ACTION (High Clinical Risk): Live cautions_zh/en simultaneously state item 7 \"性寒質潤能滑腸，脾虛便溏者不宜 / Cold and moistening in nature, it can loosen the bowels — not suitable in Spleen deficiency with loose stools\" (CORRECT canonical action) AND item 9 \"大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥 / Contraindicated in constipation — Zhi Mu's astringent action can dry the stool further\" (FALSE — Zhi Mu moistens dryness 潤燥滑腸, it is NOT astringent!).",
+        "FABRICATED MECHANISM FOR PREGNANCY CAUTION: Live cautions_zh/en item 8 claims \"孕婦忌用：知母性寒涼，具有收斂作用，容易影響胎兒的正常發育 / cool in nature with an astringent action that may readily affect normal fetal development\" — false \"astringent\" mechanism; classical/TCM texts note bitter-cold caution in Spleen-deficiency pregnancy rather than \"astringent\" teratogenicity.",
+        "UNVERIFIED FABRICATED KIDNEY-STONE CLAIM: Live cautions_zh/en item 11 claims \"結石患者慎用：知母具有利尿作用，容易促進結石的形成 / diuretic action may promote stone formation\" — pharmacologically incoherent and unsourced CloudTCM AI-generated prose."
+      ],
+      "sol_adjudication_questions": [
+        "Confirm purging the 3 fabricated CloudTCM tail bullets in cautions_zh/en: (a) \"大便祕結者忌用／收斂作用\", (b) \"孕婦忌用／收斂作用影響胎兒發育\", and (c) \"結石患者慎用／利尿促進結石形成\".",
+        "Confirm retaining the canonical contraindication (\"脾胃虛寒便溏者禁用 / Contraindicated in Spleen-Stomach deficiency-cold with loose stools\") and classical Ben Cao quotes (Bie Lu, Yi Xue Ru Men, Ben Cao Jing Shu, Ben Jing Feng Yuan), and rule on whether any pregnancy caution should be kept under cautious-cold-herb framing (consistent with 873bf733)."
+      ],
+      "candidate_replacement_pending_sol": {
+        "status": "CANDIDATE_ONLY_NOT_APPLIED",
+        "contraindications_zh": [
+          "脾胃虛寒便溏者禁用。"
+        ],
+        "contraindications_en": [
+          "Contraindicated in patients with Spleen-Stomach deficiency-cold and loose stools."
+        ],
+        "cautions_action": "Retain verified classical citations and Spleen-deficiency loose-stool cautions; remove the 3 contradictory/fabricated CloudTCM tail bullets (constipation/astringent, pregnancy/astringent, diuretic/stones)."
+      }
+    }
+  ]
+}

@@ -6,14 +6,14 @@
   "branch": "antigravity/p24-integration-readiness-20261224",
   "allowed_scope": "data/staging/package24/**",
   "canonical_integration_queue_ref": "docs/INTEGRATION_QUEUE.md (backed by data/ingest/review_queue.json @ main 1d2c103b; sole integration owner: Claude Code)",
-  "base_main_sha": "5a0402604d14419d9199ca3d0f8a42a3ccdae6f5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "revision": 4,
   "mode": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "mode_b": "DISABLED",
   "acuting_play_excluded": true,
   "production_mutation_count": 0,
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "verification_label": "LOCAL_TEST_VERIFIED",
   "governance_note": "Self-declared statuses in research artifacts do not constitute SOL, Clinical Safety, or Ting approval. Canonical integration order and readiness are governed solely by docs/INTEGRATION_QUEUE.md and data/ingest/review_queue.json.",
   "deliverables_8": [
@@ -145,5 +145,38 @@
       "file": "CODEX_2330_HANDOFF.md",
       "basis": "P5 Night Intensive: 23:30 PST Codex UI/UX handoff with real Chromium QA results, reproducible issues (QA-UI-01/02/03), Study Hub D42 isolation plan, Patient Education checks, and 2-3 hour plan."
     }
-  ]
+  ],
+  "dispatch_20261229_and_rectification_deliverables": {
+    "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+    "mode": "REVIEW_ONLY / READ_ONLY_ANALYSIS",
+    "production_authorization": "NOT_GRANTED",
+    "mode_b_status": "DISABLED",
+    "acuting_play_scope": "OUT_OF_SCOPE",
+    "files_added_20261229": [
+      {
+        "file": "data/staging/package24/rendered_77_safety_gaps_audit_20261229.json",
+        "scope": "Priority 1 (12/29): Live 71124ab9 audit of all 77 rendered-only clinical safety translation gaps (6 herb P0/P1 safety omissions, 12 herb array parity gaps, 31 APE referral_red_flags, 26 APE condition_specific_cautions, 2 APE sensory_loss_safety) + Claude N1-N6 / E1-E5 / queue_lift overlap registry."
+      },
+      {
+        "file": "data/staging/package24/sol_review_packet_3_contradictory_herbs_20261229.json",
+        "scope": "Priority 1 (12/29): Standalone SOL review packet for herb.fu_xiao_mai, herb.sang_ji_sheng, herb.zhi_mu with verbatim live contradictions + Bastyr Chenoweth / Taiwan Herbal Pharmacopoeia 4th ed. excerpts (HOLD — do not blindly translate)."
+      },
+      {
+        "file": "data/staging/package24/rectification_p1_evidence_architecture_20261229.json",
+        "scope": "Rectification Priority 1: 7-tier Evidence Architecture classification & gap analysis across 13 canonical collections (2,416 active records), strictly separating source_type from review_status."
+      },
+      {
+        "file": "data/staging/package24/rectification_p2_connectivity_5topics_20261229.json",
+        "scope": "Rectification Priority 2: 9-hop Symptom-first Clinical Knowledge Connectivity audit across 5 demo topics (Shoulder Pain, Low Back Pain, Headache, Knee Pain, Dysmenorrhea) using existing canonical links only (0 forced links)."
+      },
+      {
+        "file": "data/staging/package24/rectification_p3_learning_architecture_20261229.json",
+        "scope": "Rectification Priority 3: Learning Architecture shared-knowledge inventory across SWCS 1-3, CEE, Board Exam, and Clinical Learning + 5 quantified duplicate-maintenance risks."
+      },
+      {
+        "file": "data/staging/package24/rectification_p4_medical_content_quality_20261229.json",
+        "scope": "Rectification Priority 4: High-risk user-visible bilingual medical content quality audit on 71124ab9 (60 acupoint EN pregnancy omissions, 14 herb pregnancy asymmetries, GV1 angle conflict, 17 condition RF numeric diffs, 359/315/134 garbled 361.json EN fields; 0 pharm/supplement/exam/911 gaps)."
+      }
+    ]
+  }
 }

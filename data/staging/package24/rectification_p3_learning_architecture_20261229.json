@@ -1,0 +1,282 @@
+{
+  "artifact_id": "rectification_p3_learning_architecture_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "Ting System Rectification Plan (2026-12-29) — Priority 3: Learning Architecture (SWCS / CEE / Board Exam / Clinical Learning Shared Knowledge Inventory)",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_ANALYSIS",
+  "production_authorization": "NOT_GRANTED",
+  "four_learning_surfaces": {
+    "swcs_1_2_3": {
+      "scope_source": "data/curriculum/school_exam_scope.json (cee.swcs1_skills, cee.physical_exam, cee.swcs3_labs) + data/exams/clinical_exams.json",
+      "current_canonical_records": {
+        "swcs1_skills": 0,
+        "swcs2_core_exams": 50,
+        "swcs2_staged_d42_extension": 9,
+        "swcs3_labs": 0
+      },
+      "primary_shared_entities": [
+        "clinicalExams",
+        "conditionCanon",
+        "symptoms",
+        "redFlagRegistry",
+        "pharmDrugs"
+      ]
+    },
+    "clinic_entry_exam_cee": {
+      "scope_source": "data/curriculum/school_exam_scope.json",
+      "total_domains": 17,
+      "domains_cross_linked_to_board_blueprint": 14,
+      "domains_with_structural_gaps": [
+        {
+          "id": "cee.command",
+          "title_en": "Command points",
+          "gap_zh": "point_category_members.json 還沒有總穴、四海、天窗穴這幾類"
+        },
+        {
+          "id": "cee.crossing",
+          "title_en": "Crossing points",
+          "gap_zh": "只有散文標註,沒有結構化名單"
+        },
+        {
+          "id": "cee.cnt_safety",
+          "title_en": "Clean needle technique and emergencies",
+          "gap_zh": "CNT 手冊原書未核對(SOURCE_PENDING),沒有結構化內容"
+        },
+        {
+          "id": "cee.swcs1_skills",
+          "title_en": "Physical exam skills (SWCS1)",
+          "gap_zh": "15 組在 package06 Track E,照契約「檢驗與檢查」一節轉 add_record"
+        },
+        {
+          "id": "cee.swcs3_labs",
+          "title_en": "Laboratory interpretation (SWCS3)",
+          "gap_zh": "9 類在 package06 Track E,等第一批 lab.* 核准後開集合"
+        }
+      ],
+      "primary_shared_entities": [
+        "points_361",
+        "extraPoints",
+        "channelsAndCharts",
+        "clinicalExams",
+        "herbs",
+        "formulas",
+        "patternLibrary",
+        "safetyFlags"
+      ]
+    },
+    "board_exam_ncbahm_nccaom": {
+      "scope_source": "board_tags.json + curriculum/board/ (FOM, ACPL, CH, BIO Jan 2026 outlines)",
+      "board_tags_top_keys": [
+        "dataset",
+        "contract",
+        "generated_by",
+        "do_not_edit",
+        "outline_version",
+        "outlines",
+        "exhaustive_note",
+        "coverage",
+        "topic_map",
+        "category_only",
+        "not_covered_yet",
+        "unmatched",
+        "records"
+      ],
+      "primary_shared_entities": [
+        "points_361",
+        "extraPoints",
+        "herbs",
+        "formulas",
+        "patternLibrary",
+        "tdisRegistry",
+        "conditionCanon",
+        "clinicalExams",
+        "pharmDrugs",
+        "supplementRecords",
+        "redFlagRegistry"
+      ]
+    },
+    "clinical_learning_and_soap": {
+      "scope_source": "Study Hub / Knowledge Explorer / Case Learning modules",
+      "js_modules_scanned": {
+        "js/case-compare-ui.js": {
+          "size_bytes": 6815,
+          "referenced_collections": [
+            "herbs",
+            "formulas"
+          ]
+        },
+        "js/case-compare.js": {
+          "size_bytes": 6849,
+          "referenced_collections": [
+            "herbs",
+            "formulas"
+          ]
+        },
+        "js/case-learning.js": {
+          "size_bytes": 21116,
+          "referenced_collections": []
+        },
+        "js/case-search.js": {
+          "size_bytes": 27004,
+          "referenced_collections": []
+        },
+        "js/deep-study.js": {
+          "size_bytes": 5693,
+          "referenced_collections": []
+        },
+        "js/exam-check.js": {
+          "size_bytes": 11760,
+          "referenced_collections": [
+            "clinicalExams",
+            "conditionCanon",
+            "symptoms"
+          ]
+        },
+        "js/learning-queue-ui.js": {
+          "size_bytes": 18716,
+          "referenced_collections": [
+            "herbs",
+            "formulas"
+          ]
+        },
+        "js/learning-queue.js": {
+          "size_bytes": 10159,
+          "referenced_collections": [
+            "herbs",
+            "formulas"
+          ]
+        },
+        "js/study-cee.js": {
+          "size_bytes": 41664,
+          "referenced_collections": [
+            "ACUTING_POINTS_361",
+            "extraPoints",
+            "schoolExamScope",
+            "conditionCanon",
+            "patternLibrary",
+            "symptoms"
+          ]
+        },
+        "js/study-course-lists.js": {
+          "size_bytes": 5882,
+          "referenced_collections": []
+        },
+        "js/study-hub.js": {
+          "size_bytes": 30740,
+          "referenced_collections": [
+            "ACUTING_POINTS_361",
+            "extraPoints",
+            "clinicalExams",
+            "schoolExamScope",
+            "boardTags",
+            "conditionCanon",
+            "patternLibrary",
+            "symptoms",
+            "supplementRecords",
+            "comparisons"
+          ]
+        }
+      },
+      "primary_shared_entities": [
+        "symptoms",
+        "conditionCanon",
+        "redFlagRegistry",
+        "clinicalExams",
+        "patternLibrary",
+        "points_361",
+        "herbs",
+        "formulas",
+        "pharmDrugs",
+        "supplementRecords",
+        "patient_education"
+      ]
+    }
+  },
+  "single_source_of_truth_sharing_matrix": [
+    {
+      "canonical_collection": "points_361 + extraPoints",
+      "shared_by_surfaces": [
+        "CEE",
+        "Board Exam (ACPL)",
+        "Clinical Learning"
+      ],
+      "binding_pattern": "Reference by immutable point code (e.g. GV1, LI4, ex.ue18) + point_categories taxonomy; never copy point location/needling text into study modules."
+    },
+    {
+      "canonical_collection": "clinicalExams (Core 50 + D42 Clinical Extension)",
+      "shared_by_surfaces": [
+        "SWCS 2",
+        "CEE (cee.physical_exam)",
+        "Board Exam (BIO I.B)",
+        "Clinical Learning"
+      ],
+      "binding_pattern": "Single clinical_exams.json filtered by tier (\"core_exam\" vs \"clinical_extension\") and curriculum_refs; Study Hub CEE view reads tier=\"core_exam\" (50) while Clinical Explorer & BIO review show both."
+    },
+    {
+      "canonical_collection": "conditionCanon + redFlagRegistry",
+      "shared_by_surfaces": [
+        "SWCS 1-3",
+        "Board Exam (BIO)",
+        "Clinical Learning / SOAP"
+      ],
+      "binding_pattern": "Single condition_canon_shortlist.json + red_flag_registry.json referenced by cond.* and rf.* IDs; Board BIO weight tags and SWCS differential trees must reference IDs only, never duplicate red-flag strings."
+    },
+    {
+      "canonical_collection": "herbs + formulas + pharmDrugs + supplementRecords",
+      "shared_by_surfaces": [
+        "CEE (Herbal CEE)",
+        "Board Exam (CH + BIO)",
+        "Clinical Learning / Safety Engine"
+      ],
+      "binding_pattern": "Single canonical herb.*/formula.*/drug.*/supp.* records drive BOTH Study Hub flashcards AND the clinical HDI/safety engine — guarantees exam study and clinic safety never drift."
+    },
+    {
+      "canonical_collection": "symptoms + patternLibrary + tdisRegistry",
+      "shared_by_surfaces": [
+        "CEE",
+        "Board Exam (FOM)",
+        "Clinical Learning"
+      ],
+      "binding_pattern": "Reference by sym.*/pattern.*/tdis.* IDs via relationRegistry edges; eliminate inline pre-id pattern/formula strings (D25)."
+    }
+  ],
+  "measured_duplicate_maintenance_risks_on_71124ab9": [
+    {
+      "risk_id": "DUP-1",
+      "severity": "HIGH_SAFETY_DRIFT",
+      "location": "herbs: top-level contraindications_zh/en vs safety_info.contraindications_zh/en vs cautions_zh/en",
+      "measured_count": "45 herbs have BOTH top-level contraindications_zh and safety_info.contraindications_zh; 362 herbs have BOTH cautions_zh and contraindications_zh",
+      "concrete_failure_observed": "Directly caused 18 rendered-only bilingual safety gaps (including missing pregnancy/menorrhagia warnings in EN on 6 herbs) and 3 contradictory herb cards (fu_xiao_mai, sang_ji_sheng, zhi_mu) where cautions_zh directly contradicts contraindications_zh/dosage."
+    },
+    {
+      "risk_id": "DUP-2",
+      "severity": "HIGH_SAFETY_DRIFT",
+      "location": "conditionCanon: inline red_flags_zh/en vs red_flag_registry.json (rf.*) vs acupoint_protocol_evidence.referral_red_flags_zh/en",
+      "measured_count": "82 conditions carry BOTH inline red_flags AND red_flag_record_ids; 31 conditions additionally carry acupoint_protocol_evidence.referral_red_flags_zh (0 with EN)",
+      "concrete_failure_observed": "Three separate places store red flags for the same condition — updating one leaves the other two stale or untranslated in English mode."
+    },
+    {
+      "risk_id": "DUP-3",
+      "severity": "MEDIUM_GRAPH_DRIFT",
+      "location": "conditionCanon: related_patterns (canonical IDs) vs tcm_patterns (720 pre-id inline objects) & herb_formulas (2,902 Chinese strings)",
+      "measured_count": "77 conditions carry BOTH related_patterns IDs and inline tcm_patterns objects",
+      "concrete_failure_observed": "Study/clinical views reading tcm_patterns see legacy CloudTCM formula/symptom lists that diverge from canonical patternLibrary & formulas."
+    },
+    {
+      "risk_id": "DUP-4",
+      "severity": "LOW_SCHEMA_BLOAT",
+      "location": "points_361: snake_case vs camelCase duplicated display fields",
+      "measured_count": "361/361 points duplicate exam_pearl & examPearl; 361/361 duplicate point_identity_zh & pointIdentityZh",
+      "concrete_failure_observed": "Editing one key without rebuilding risks stale Board/CEE study pearls."
+    },
+    {
+      "risk_id": "DUP-5",
+      "severity": "MEDIUM_TAXONOMY_GAP",
+      "location": "school_exam_scope.json domains missing canonical structured member sets",
+      "measured_count": "5/17 CEE domains have null members or explicit gap_zh (incl. cee.command, cee.crossing, cee.swcs1_skills, cee.swcs3_labs)",
+      "concrete_failure_observed": "CEE study lists cannot bind to canonical point/exam/lab registries until those canonical tags/collections exist."
+    }
+  ]
+}

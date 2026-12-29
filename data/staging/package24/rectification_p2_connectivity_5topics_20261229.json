@@ -1,0 +1,1034 @@
+{
+  "artifact_id": "rectification_p2_connectivity_5topics_20261229",
+  "package_id": "package24_integration_readiness",
+  "dispatch_ref": "Ting System Rectification Plan (2026-12-29) — Priority 2: 9-Hop Clinical Knowledge Connectivity (5 Demonstration Topics)",
+  "branch": "antigravity/p24-integration-readiness-20261224",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "READ_ONLY_ANALYSIS",
+  "production_authorization": "NOT_GRANTED",
+  "strict_connectivity_rule": "Uses ONLY existing canonical edges (relationRegistry: sign_symptom_ids, supports_condition_ids, related_patterns, typical_points/formulas, acupoint_protocols, herb_formulas, landed approved edu.*). Zero forced links created. Pre-ID string/object debt (D25) and unsourced red flags are reported explicitly.",
+  "topics": [
+    {
+      "topic_key": "shoulder_pain",
+      "name_en": "Shoulder Pain",
+      "name_zh": "肩痛",
+      "hop_1_symptoms": [
+        {
+          "id": "sym.shoulder_pain",
+          "name_en": "Shoulder pain",
+          "name_zh": "肩痛",
+          "review_status": "draft"
+        }
+      ],
+      "hop_2_red_flags": {
+        "symptom_has_red_flags": true,
+        "linked_red_flag_registry_count": 9,
+        "red_flag_registry_not_found_count": 1,
+        "red_flag_registry_not_found_ids": [
+          "rf.frozen_shoulder.legacy02"
+        ],
+        "conditions_missing_rf_field_sources": [
+          "cond.frozen_shoulder",
+          "cond.rotator_cuff",
+          "cond.tension_headache"
+        ]
+      },
+      "hop_3_differential_diagnosis": {
+        "symptom_has_differentiation": true,
+        "linked_conditions_with_differential_or_eastern_crosswalk": 4
+      },
+      "hop_4_physical_exams": {
+        "linked_core_50_exams_count": 6,
+        "linked_core_50_exam_ids": [
+          "exam.apley_scratch",
+          "exam.painful_arc",
+          "exam.drop_arm",
+          "exam.obrien_test",
+          "exam.speed_test",
+          "exam.yergason_test"
+        ],
+        "unlinked_region_core_exams": [],
+        "staged_d42_extension_note": "Staged P22 D42 Clinical Extension adds 3 shoulder exams (Neer, Hawkins-Kennedy, Empty Can/Jobe) pending SOL."
+      },
+      "hop_5_western_conditions": {
+        "symptom_reachable_conditions_count": 4,
+        "symptom_reachable_condition_ids": [
+          "cond.frozen_shoulder",
+          "cond.rotator_cuff",
+          "cond.tension_headache",
+          "cond.shoulder_labral_tear"
+        ],
+        "existing_domain_conditions_unlinked_from_symptom": [
+          {
+            "id": "cond.subacromial_impingement",
+            "name_en": "Subacromial Impingement Syndrome",
+            "name_zh": "肩峰下夾擠症候群",
+            "sign_symptom_ids": []
+          },
+          {
+            "id": "cond.shoulder_instability",
+            "name_en": "Shoulder Instability",
+            "name_zh": "肩關節不穩定",
+            "sign_symptom_ids": []
+          }
+        ]
+      },
+      "hop_6_tcm_patterns": {
+        "canonical_related_patterns_count": 17,
+        "canonical_related_pattern_ids": [
+          "pattern.wind_damp_bi",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.kidney_yang_deficiency",
+          "pattern.damp_heat",
+          "pattern.liver_kidney_yin_deficiency",
+          "pattern.wind_damp_exterior",
+          "pattern.liver_qi_stagnation",
+          "pattern.liver_yang_rising",
+          "pattern.spleen_qi_deficiency",
+          "pattern.blood_deficiency",
+          "pattern.kidney_qi_deficiency",
+          "pattern.qi_deficiency",
+          "pattern.phlegm_damp",
+          "pattern.wind_heat",
+          "pattern.wind_cold"
+        ],
+        "pre_id_tcm_patterns_inline_objects_count": 23,
+        "broken_pattern_refs": []
+      },
+      "hop_7_acupoints_herbs_formulas": {
+        "resolved_point_count": 74,
+        "unmapped_or_legacy_point_codes_count": 0,
+        "unmapped_or_legacy_point_codes_sample": [],
+        "resolved_formula_count": 68,
+        "pre_id_condition_formula_strings_count": 100,
+        "unmapped_formula_names_count": 40,
+        "unmapped_formula_names_sample": [
+          "理中湯",
+          "腎著湯",
+          "黃芩湯",
+          "當歸散",
+          "黃耆桂枝五物湯",
+          "桂枝加葛根湯",
+          "越婢湯",
+          "甘草湯",
+          "附子湯",
+          "桔梗湯"
+        ],
+        "resolved_herb_count": 131
+      },
+      "hop_8_safety_limits": {
+        "high_risk_points_in_chain_count": 62,
+        "high_risk_points_sample": [
+          {
+            "code": "LI4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LI11",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "GB34",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP9",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "ST36",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL17",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL20",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP10",
+            "has_danger": false,
+            "has_contraindications_en": true
+          }
+        ],
+        "herbs_with_safety_flags_or_contraindications_count": 131,
+        "conditions_missing_ape_safety_en": []
+      },
+      "hop_9_approved_patient_education": {
+        "landed_approved_direct_count": 0,
+        "landed_approved_direct_ids": [],
+        "staged_draft_p08_r4_candidates": [
+          {
+            "id": "edu.neck_shoulder_pain",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.neck_pain_stiff",
+              "cond.cervical_spondylosis",
+              "sym.neck_pain"
+            ]
+          },
+          {
+            "id": "edu.frozen_shoulder",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.frozen_shoulder",
+              "sym.shoulder_pain"
+            ]
+          },
+          {
+            "id": "edu.rotator_cuff",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.rotator_cuff",
+              "cond.subacromial_impingement",
+              "sym.shoulder_pain"
+            ]
+          }
+        ]
+      },
+      "broken_or_missing_hops_summary": [
+        "Hop 1->5 (Unlinked existing conditions): 2 canonical condition(s) lack sym.shoulder_pain in sign_symptom_ids (cond.subacromial_impingement, cond.shoulder_instability).",
+        "Hop 2 (Red Flags unsourced): 1 linked redFlagRegistry entries still provenance_status='not_found' (rf.frozen_shoulder.legacy02).",
+        "Hop 2 (Condition red_flags missing field_sources): 3 linked condition(s) (cond.frozen_shoulder, cond.rotator_cuff, cond.tension_headache).",
+        "Hop 7 (D25 Pre-ID Debt): 100 condition herb_formulas entries are raw Chinese strings instead of formula.* IDs (40 unmapped to canonical formulas); 0 unmapped/legacy point code(s) ().",
+        "Hop 9 (Approved Patient Education): 0 landed APPROVED direct edu.* modules on main (staged P08 R4 drafts: edu.neck_shoulder_pain, edu.frozen_shoulder, edu.rotator_cuff)."
+      ]
+    },
+    {
+      "topic_key": "low_back_pain",
+      "name_en": "Low Back Pain",
+      "name_zh": "腰痛／下背痛",
+      "hop_1_symptoms": [
+        {
+          "id": "sym.low_back_pain",
+          "name_en": "Low back pain",
+          "name_zh": "下背痛",
+          "review_status": "draft"
+        }
+      ],
+      "hop_2_red_flags": {
+        "symptom_has_red_flags": true,
+        "linked_red_flag_registry_count": 10,
+        "red_flag_registry_not_found_count": 1,
+        "red_flag_registry_not_found_ids": [
+          "rf.acute_lumbar_sprain.legacy03"
+        ],
+        "conditions_missing_rf_field_sources": [
+          "cond.chronic_low_back_pain",
+          "cond.acute_lumbar_sprain",
+          "cond.lumbar_disc_herniation",
+          "cond.cauda_equina_syndrome"
+        ]
+      },
+      "hop_3_differential_diagnosis": {
+        "symptom_has_differentiation": true,
+        "linked_conditions_with_differential_or_eastern_crosswalk": 8
+      },
+      "hop_4_physical_exams": {
+        "linked_core_50_exams_count": 6,
+        "linked_core_50_exam_ids": [
+          "exam.straight_leg_raise",
+          "exam.deep_tendon_reflexes",
+          "exam.gait_assessment",
+          "exam.slump_test",
+          "exam.minors_sign",
+          "exam.yeoman_test"
+        ],
+        "unlinked_region_core_exams": [],
+        "staged_d42_extension_note": "No dedicated D42 extension cards specifically for this topic."
+      },
+      "hop_5_western_conditions": {
+        "symptom_reachable_conditions_count": 8,
+        "symptom_reachable_condition_ids": [
+          "cond.chronic_low_back_pain",
+          "cond.acute_lumbar_sprain",
+          "cond.lumbar_disc_herniation",
+          "cond.osteoporosis",
+          "cond.nephrolithiasis",
+          "cond.pyelonephritis",
+          "cond.cauda_equina_syndrome",
+          "cond.lumbar_spinal_stenosis"
+        ],
+        "existing_domain_conditions_unlinked_from_symptom": [
+          {
+            "id": "cond.sciatica",
+            "name_en": "Sciatica",
+            "name_zh": "坐骨神經痛",
+            "sign_symptom_ids": [
+              "sym.numbness",
+              "sym.weakness"
+            ]
+          },
+          {
+            "id": "cond.piriformis_syndrome",
+            "name_en": "Piriformis Syndrome",
+            "name_zh": "梨狀肌症候群",
+            "sign_symptom_ids": [
+              "sym.numbness"
+            ]
+          },
+          {
+            "id": "cond.spondylolisthesis",
+            "name_en": "Spondylolisthesis",
+            "name_zh": "脊椎滑脫症",
+            "sign_symptom_ids": []
+          }
+        ]
+      },
+      "hop_6_tcm_patterns": {
+        "canonical_related_patterns_count": 16,
+        "canonical_related_pattern_ids": [
+          "pattern.kidney_yang_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.wind_damp_bi",
+          "pattern.blood_stasis",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.damp_heat_lower_burner",
+          "pattern.kidney_qi_deficiency",
+          "pattern.wind_cold",
+          "pattern.wind_damp_exterior",
+          "pattern.spleen_stomach_yang_deficiency",
+          "pattern.water_fluid_retention",
+          "pattern.liver_kidney_yin_deficiency",
+          "pattern.phlegm_stasis_binding",
+          "pattern.kidney_essence_deficiency",
+          "pattern.spleen_qi_deficiency",
+          "pattern.kidney_deficiency"
+        ],
+        "pre_id_tcm_patterns_inline_objects_count": 12,
+        "broken_pattern_refs": []
+      },
+      "hop_7_acupoints_herbs_formulas": {
+        "resolved_point_count": 56,
+        "unmapped_or_legacy_point_codes_count": 1,
+        "unmapped_or_legacy_point_codes_sample": [
+          "EX-UE7"
+        ],
+        "resolved_formula_count": 48,
+        "pre_id_condition_formula_strings_count": 50,
+        "unmapped_formula_names_count": 22,
+        "unmapped_formula_names_sample": [
+          "麻黃加朮湯",
+          "越婢湯",
+          "越婢加朮湯",
+          "麻黃附子細辛湯",
+          "桂枝麻黃各半湯",
+          "八味地黃丸",
+          "射干麻黃湯",
+          "三妙散",
+          "腎著湯",
+          "附子理中湯"
+        ],
+        "resolved_herb_count": 110
+      },
+      "hop_8_safety_limits": {
+        "high_risk_points_in_chain_count": 48,
+        "high_risk_points_sample": [
+          {
+            "code": "CV4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "KI3",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL23",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "KI6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LI4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LI11",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "GB34",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP9",
+            "has_danger": false,
+            "has_contraindications_en": true
+          }
+        ],
+        "herbs_with_safety_flags_or_contraindications_count": 110,
+        "conditions_missing_ape_safety_en": []
+      },
+      "hop_9_approved_patient_education": {
+        "landed_approved_direct_count": 1,
+        "landed_approved_direct_ids": [
+          "edu.low_back_pain"
+        ],
+        "staged_draft_p08_r4_candidates": [
+          {
+            "id": "edu.low_back_pain",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.chronic_low_back_pain",
+              "cond.acute_lumbar_sprain",
+              "sym.low_back_pain"
+            ]
+          },
+          {
+            "id": "edu.sciatica",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.sciatica",
+              "cond.lumbar_disc_herniation",
+              "sym.low_back_pain"
+            ]
+          }
+        ]
+      },
+      "broken_or_missing_hops_summary": [
+        "Hop 1->5 (Unlinked existing conditions): 3 canonical condition(s) lack sym.low_back_pain in sign_symptom_ids (cond.sciatica, cond.piriformis_syndrome, cond.spondylolisthesis).",
+        "Hop 2 (Red Flags unsourced): 1 linked redFlagRegistry entries still provenance_status='not_found' (rf.acute_lumbar_sprain.legacy03).",
+        "Hop 2 (Condition red_flags missing field_sources): 4 linked condition(s) (cond.chronic_low_back_pain, cond.acute_lumbar_sprain, cond.lumbar_disc_herniation, cond.cauda_equina_syndrome).",
+        "Hop 7 (D25 Pre-ID Debt): 50 condition herb_formulas entries are raw Chinese strings instead of formula.* IDs (22 unmapped to canonical formulas); 1 unmapped/legacy point code(s) (EX-UE7)."
+      ]
+    },
+    {
+      "topic_key": "headache",
+      "name_en": "Headache",
+      "name_zh": "頭痛",
+      "hop_1_symptoms": [
+        {
+          "id": "sym.headache",
+          "name_en": "Headache",
+          "name_zh": "頭痛",
+          "review_status": "draft"
+        }
+      ],
+      "hop_2_red_flags": {
+        "symptom_has_red_flags": true,
+        "linked_red_flag_registry_count": 10,
+        "red_flag_registry_not_found_count": 2,
+        "red_flag_registry_not_found_ids": [
+          "rf.migraine.legacy04",
+          "rf.cluster_headache.legacy01"
+        ],
+        "conditions_missing_rf_field_sources": [
+          "cond.tension_headache",
+          "cond.migraine",
+          "cond.preeclampsia"
+        ]
+      },
+      "hop_3_differential_diagnosis": {
+        "symptom_has_differentiation": true,
+        "linked_conditions_with_differential_or_eastern_crosswalk": 14
+      },
+      "hop_4_physical_exams": {
+        "linked_core_50_exams_count": 0,
+        "linked_core_50_exam_ids": [],
+        "unlinked_region_core_exams": [],
+        "staged_d42_extension_note": "No dedicated D42 extension cards specifically for this topic."
+      },
+      "hop_5_western_conditions": {
+        "symptom_reachable_conditions_count": 14,
+        "symptom_reachable_condition_ids": [
+          "cond.tension_headache",
+          "cond.migraine",
+          "cond.cluster_headache",
+          "cond.influenza",
+          "cond.sleep_apnea",
+          "cond.eye_strain",
+          "cond.anemia",
+          "cond.giant_cell_arteritis",
+          "cond.polycythemia_vera",
+          "cond.preeclampsia",
+          "cond.acute_angle_closure_glaucoma",
+          "cond.acute_bacterial_sinusitis",
+          "cond.cervicogenic_headache",
+          "cond.meningitis"
+        ],
+        "existing_domain_conditions_unlinked_from_symptom": [
+          {
+            "id": "cond.trigeminal_neuralgia",
+            "name_en": "Trigeminal Neuralgia",
+            "name_zh": "三叉神經痛",
+            "sign_symptom_ids": []
+          },
+          {
+            "id": "cond.migraine_vestibular",
+            "name_en": "Vestibular Migraine (context)",
+            "name_zh": "前庭性偏頭痛（文件情境）",
+            "sign_symptom_ids": []
+          },
+          {
+            "id": "cond.medication_overuse_headache",
+            "name_en": "Medication-Overuse Headache",
+            "name_zh": "藥物過度使用性頭痛",
+            "sign_symptom_ids": []
+          },
+          {
+            "id": "cond.menstrual_migraine",
+            "name_en": "Menstrual Migraine",
+            "name_zh": "月經性偏頭痛",
+            "sign_symptom_ids": []
+          }
+        ]
+      },
+      "hop_6_tcm_patterns": {
+        "canonical_related_patterns_count": 21,
+        "canonical_related_pattern_ids": [
+          "pattern.liver_qi_stagnation",
+          "pattern.qi_blood_deficiency",
+          "pattern.liver_yang_rising",
+          "pattern.spleen_qi_deficiency",
+          "pattern.blood_stasis",
+          "pattern.blood_deficiency",
+          "pattern.kidney_qi_deficiency",
+          "pattern.qi_deficiency",
+          "pattern.phlegm_damp",
+          "pattern.wind_heat",
+          "pattern.wind_cold",
+          "pattern.wind_damp_exterior",
+          "pattern.liver_fire",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.kidney_yang_deficiency",
+          "pattern.spleen_stomach_yang_deficiency",
+          "pattern.wind_heat_invading_lung",
+          "pattern.liver_blood_deficiency",
+          "pattern.kidney_yin_deficiency",
+          "pattern.heart_spleen_deficiency",
+          "pattern.liver_kidney_yin_deficiency"
+        ],
+        "pre_id_tcm_patterns_inline_objects_count": 39,
+        "broken_pattern_refs": []
+      },
+      "hop_7_acupoints_herbs_formulas": {
+        "resolved_point_count": 83,
+        "unmapped_or_legacy_point_codes_count": 0,
+        "unmapped_or_legacy_point_codes_sample": [],
+        "resolved_formula_count": 76,
+        "pre_id_condition_formula_strings_count": 177,
+        "unmapped_formula_names_count": 38,
+        "unmapped_formula_names_sample": [
+          "當歸四逆加吳茱萸生薑湯",
+          "小半夏湯",
+          "乾薑附子湯",
+          "射干麻黃湯",
+          "桂枝加芍藥湯",
+          "越婢加朮湯",
+          "黃耆桂枝五物湯",
+          "黃耆建中湯",
+          "桂枝加葛根湯",
+          "麻黃加朮湯"
+        ],
+        "resolved_herb_count": 129
+      },
+      "hop_8_safety_limits": {
+        "high_risk_points_in_chain_count": 68,
+        "high_risk_points_sample": [
+          {
+            "code": "LR3",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LR13",
+            "has_danger": true,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LR14",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "PC6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "ST36",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL17",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL20",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "GB20",
+            "has_danger": false,
+            "has_contraindications_en": true
+          }
+        ],
+        "herbs_with_safety_flags_or_contraindications_count": 129,
+        "conditions_missing_ape_safety_en": [
+          "cond.influenza",
+          "cond.sleep_apnea"
+        ]
+      },
+      "hop_9_approved_patient_education": {
+        "landed_approved_direct_count": 1,
+        "landed_approved_direct_ids": [
+          "edu.headache_migraine"
+        ],
+        "staged_draft_p08_r4_candidates": [
+          {
+            "id": "edu.headache_migraine",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.migraine",
+              "cond.tension_headache",
+              "sym.headache"
+            ]
+          }
+        ]
+      },
+      "broken_or_missing_hops_summary": [
+        "Hop 1->5 (Unlinked existing conditions): 4 canonical condition(s) lack sym.headache in sign_symptom_ids (cond.trigeminal_neuralgia, cond.migraine_vestibular, cond.medication_overuse_headache, cond.menstrual_migraine).",
+        "Hop 2 (Red Flags unsourced): 2 linked redFlagRegistry entries still provenance_status='not_found' (rf.migraine.legacy04, rf.cluster_headache.legacy01).",
+        "Hop 2 (Condition red_flags missing field_sources): 3 linked condition(s) (cond.tension_headache, cond.migraine, cond.preeclampsia).",
+        "Hop 4 (Physical Exams): 0 Core-50 exams linked to symptom-reachable conditions.",
+        "Hop 7 (D25 Pre-ID Debt): 177 condition herb_formulas entries are raw Chinese strings instead of formula.* IDs (38 unmapped to canonical formulas); 0 unmapped/legacy point code(s) ().",
+        "Hop 8 (Bilingual safety gap): 2 linked condition(s) missing EN acupoint_protocol_evidence safety fields (cond.influenza, cond.sleep_apnea)."
+      ]
+    },
+    {
+      "topic_key": "knee_pain",
+      "name_en": "Knee Pain",
+      "name_zh": "膝痛",
+      "hop_1_symptoms": [
+        {
+          "id": "sym.knee_pain",
+          "name_en": "Knee pain",
+          "name_zh": "膝痛",
+          "review_status": "draft"
+        }
+      ],
+      "hop_2_red_flags": {
+        "symptom_has_red_flags": true,
+        "linked_red_flag_registry_count": 6,
+        "red_flag_registry_not_found_count": 2,
+        "red_flag_registry_not_found_ids": [
+          "rf.meniscus_injury.legacy01",
+          "rf.meniscus_injury.legacy02"
+        ],
+        "conditions_missing_rf_field_sources": [
+          "cond.knee_osteoarthritis",
+          "cond.meniscus_injury"
+        ]
+      },
+      "hop_3_differential_diagnosis": {
+        "symptom_has_differentiation": true,
+        "linked_conditions_with_differential_or_eastern_crosswalk": 2
+      },
+      "hop_4_physical_exams": {
+        "linked_core_50_exams_count": 3,
+        "linked_core_50_exam_ids": [
+          "exam.mcmurray",
+          "exam.apley_compression",
+          "exam.apley_distraction"
+        ],
+        "unlinked_region_core_exams": [
+          {
+            "id": "exam.anterior_drawer_knee",
+            "name_en": "Anterior drawer test (knee)",
+            "region": "knee"
+          },
+          {
+            "id": "exam.valgus_stress_knee",
+            "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
+            "region": "knee"
+          },
+          {
+            "id": "exam.varus_stress_knee",
+            "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
+            "region": "knee"
+          },
+          {
+            "id": "exam.posterior_drawer_knee",
+            "name_en": "Posterior Drawer Test (PCL)",
+            "region": "knee"
+          },
+          {
+            "id": "exam.knee_ml_stability",
+            "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
+            "region": "knee"
+          }
+        ],
+        "staged_d42_extension_note": "Staged P22 D42 adds Thessaly (-> cond.meniscus_injury) & Lachman (unlinked until ACL card approved); 5 knee ligament Core exams await ACL/PCL/MCL/LCL/ITB cards."
+      },
+      "hop_5_western_conditions": {
+        "symptom_reachable_conditions_count": 2,
+        "symptom_reachable_condition_ids": [
+          "cond.knee_osteoarthritis",
+          "cond.meniscus_injury"
+        ],
+        "existing_domain_conditions_unlinked_from_symptom": [
+          {
+            "id": "cond.patellofemoral_pain",
+            "name_en": "Patellofemoral Pain Syndrome",
+            "name_zh": "髕股疼痛症候群",
+            "sign_symptom_ids": []
+          },
+          {
+            "id": "cond.patellar_tendinopathy",
+            "name_en": "Patellar Tendinopathy",
+            "name_zh": "髕腱病變",
+            "sign_symptom_ids": []
+          }
+        ]
+      },
+      "hop_6_tcm_patterns": {
+        "canonical_related_patterns_count": 11,
+        "canonical_related_pattern_ids": [
+          "pattern.wind_damp_bi",
+          "pattern.kidney_yang_deficiency",
+          "pattern.qi_blood_deficiency",
+          "pattern.blood_stasis",
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.damp_heat_lower_burner",
+          "pattern.liver_qi_stagnation",
+          "pattern.wind_cold_damp_bi",
+          "pattern.kidney_essence_deficiency",
+          "pattern.liver_kidney_yin_deficiency",
+          "pattern.wind_damp_exterior"
+        ],
+        "pre_id_tcm_patterns_inline_objects_count": 10,
+        "broken_pattern_refs": []
+      },
+      "hop_7_acupoints_herbs_formulas": {
+        "resolved_point_count": 51,
+        "unmapped_or_legacy_point_codes_count": 0,
+        "unmapped_or_legacy_point_codes_sample": [],
+        "resolved_formula_count": 39,
+        "pre_id_condition_formula_strings_count": 42,
+        "unmapped_formula_names_count": 16,
+        "unmapped_formula_names_sample": [
+          "越婢加朮湯",
+          "三妙散",
+          "麻黃加朮湯",
+          "八味地黃丸",
+          "腎著湯",
+          "桂枝加葛根湯",
+          "當歸四逆加吳茱萸生薑湯",
+          "斑龍丸",
+          "烏頭湯",
+          "疏經活血湯"
+        ],
+        "resolved_herb_count": 104
+      },
+      "hop_8_safety_limits": {
+        "high_risk_points_in_chain_count": 43,
+        "high_risk_points_sample": [
+          {
+            "code": "LI4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LI11",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "GB34",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP9",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "KI3",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL23",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "ST36",
+            "has_danger": false,
+            "has_contraindications_en": true
+          }
+        ],
+        "herbs_with_safety_flags_or_contraindications_count": 104,
+        "conditions_missing_ape_safety_en": []
+      },
+      "hop_9_approved_patient_education": {
+        "landed_approved_direct_count": 0,
+        "landed_approved_direct_ids": [],
+        "staged_draft_p08_r4_candidates": []
+      },
+      "broken_or_missing_hops_summary": [
+        "Hop 1->5 (Unlinked existing conditions): 2 canonical condition(s) lack sym.knee_pain in sign_symptom_ids (cond.patellofemoral_pain, cond.patellar_tendinopathy).",
+        "Hop 2 (Red Flags unsourced): 2 linked redFlagRegistry entries still provenance_status='not_found' (rf.meniscus_injury.legacy01, rf.meniscus_injury.legacy02).",
+        "Hop 2 (Condition red_flags missing field_sources): 2 linked condition(s) (cond.knee_osteoarthritis, cond.meniscus_injury).",
+        "Hop 4 (Unlinked Core Exams in knee): 5 exam(s) have empty supports_condition_ids (exam.anterior_drawer_knee, exam.valgus_stress_knee, exam.varus_stress_knee, exam.posterior_drawer_knee, exam.knee_ml_stability).",
+        "Hop 7 (D25 Pre-ID Debt): 42 condition herb_formulas entries are raw Chinese strings instead of formula.* IDs (16 unmapped to canonical formulas); 0 unmapped/legacy point code(s) ().",
+        "Hop 9 (Approved Patient Education): 0 landed APPROVED direct edu.* modules on main (staged P08 R4 drafts: NONE — Knee Pain has no module even in P08 R4 15!)."
+      ]
+    },
+    {
+      "topic_key": "dysmenorrhea",
+      "name_en": "Dysmenorrhea",
+      "name_zh": "痛經",
+      "hop_1_symptoms": [
+        {
+          "id": "sym.dysmenorrhea",
+          "name_en": "Dysmenorrhea",
+          "name_zh": "痛經",
+          "review_status": "draft"
+        }
+      ],
+      "hop_2_red_flags": {
+        "symptom_has_red_flags": true,
+        "linked_red_flag_registry_count": 16,
+        "red_flag_registry_not_found_count": 4,
+        "red_flag_registry_not_found_ids": [
+          "rf.endometriosis.legacy01",
+          "rf.endometriosis.legacy02",
+          "rf.female_infertility.legacy03",
+          "rf.secondary_dysmenorrhea.legacy04"
+        ],
+        "conditions_missing_rf_field_sources": [
+          "cond.secondary_dysmenorrhea"
+        ]
+      },
+      "hop_3_differential_diagnosis": {
+        "symptom_has_differentiation": true,
+        "linked_conditions_with_differential_or_eastern_crosswalk": 4
+      },
+      "hop_4_physical_exams": {
+        "linked_core_50_exams_count": 0,
+        "linked_core_50_exam_ids": [],
+        "unlinked_region_core_exams": [],
+        "staged_d42_extension_note": "No dedicated D42 extension cards specifically for this topic."
+      },
+      "hop_5_western_conditions": {
+        "symptom_reachable_conditions_count": 4,
+        "symptom_reachable_condition_ids": [
+          "cond.endometriosis",
+          "cond.primary_dysmenorrhea",
+          "cond.female_infertility",
+          "cond.secondary_dysmenorrhea"
+        ],
+        "existing_domain_conditions_unlinked_from_symptom": [
+          {
+            "id": "cond.uterine_fibroids",
+            "name_en": "Uterine Fibroids",
+            "name_zh": "子宮肌瘤",
+            "sign_symptom_ids": [
+              "sym.heavy_menstrual_bleeding"
+            ]
+          },
+          {
+            "id": "cond.adenomyosis",
+            "name_en": "Adenomyosis",
+            "name_zh": "子宮腺肌症",
+            "sign_symptom_ids": []
+          }
+        ]
+      },
+      "hop_6_tcm_patterns": {
+        "canonical_related_patterns_count": 14,
+        "canonical_related_pattern_ids": [
+          "pattern.qi_stagnation_blood_stasis",
+          "pattern.blood_stasis",
+          "pattern.kidney_yang_deficiency",
+          "pattern.heart_spleen_deficiency",
+          "pattern.liver_blood_deficiency",
+          "pattern.liver_qi_stagnation",
+          "pattern.kidney_yin_deficiency",
+          "pattern.spleen_kidney_yang_deficiency",
+          "pattern.qi_blood_deficiency",
+          "pattern.cold_stagnation_liver_channel",
+          "pattern.damp_heat_lower_burner",
+          "pattern.liver_spleen_disharmony",
+          "pattern.spleen_qi_deficiency",
+          "pattern.phlegm_damp"
+        ],
+        "pre_id_tcm_patterns_inline_objects_count": 36,
+        "broken_pattern_refs": []
+      },
+      "hop_7_acupoints_herbs_formulas": {
+        "resolved_point_count": 44,
+        "unmapped_or_legacy_point_codes_count": 0,
+        "unmapped_or_legacy_point_codes_sample": [],
+        "resolved_formula_count": 47,
+        "pre_id_condition_formula_strings_count": 150,
+        "unmapped_formula_names_count": 17,
+        "unmapped_formula_names_sample": [
+          "當歸散",
+          "附子理中湯",
+          "桂枝加芍藥湯",
+          "理中湯",
+          "三妙散",
+          "附子湯",
+          "還少丹",
+          "七寶美髯丹",
+          "白朮散",
+          "柴胡桂枝乾薑湯"
+        ],
+        "resolved_herb_count": 103
+      },
+      "hop_8_safety_limits": {
+        "high_risk_points_in_chain_count": 38,
+        "high_risk_points_sample": [
+          {
+            "code": "LR3",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "SP10",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "LI4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL17",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV4",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "KI3",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "BL23",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "CV6",
+            "has_danger": false,
+            "has_contraindications_en": true
+          },
+          {
+            "code": "HT7",
+            "has_danger": false,
+            "has_contraindications_en": true
+          }
+        ],
+        "herbs_with_safety_flags_or_contraindications_count": 103,
+        "conditions_missing_ape_safety_en": []
+      },
+      "hop_9_approved_patient_education": {
+        "landed_approved_direct_count": 1,
+        "landed_approved_direct_ids": [
+          "edu.dysmenorrhea"
+        ],
+        "staged_draft_p08_r4_candidates": [
+          {
+            "id": "edu.dysmenorrhea",
+            "review_status": "draft",
+            "trigger_refs": [
+              "cond.primary_dysmenorrhea",
+              "cond.secondary_dysmenorrhea",
+              "sym.dysmenorrhea"
+            ]
+          }
+        ]
+      },
+      "broken_or_missing_hops_summary": [
+        "Hop 1->5 (Unlinked existing conditions): 2 canonical condition(s) lack sym.dysmenorrhea in sign_symptom_ids (cond.uterine_fibroids, cond.adenomyosis).",
+        "Hop 2 (Red Flags unsourced): 4 linked redFlagRegistry entries still provenance_status='not_found' (rf.endometriosis.legacy01, rf.endometriosis.legacy02, rf.female_infertility.legacy03, rf.secondary_dysmenorrhea.legacy04).",
+        "Hop 2 (Condition red_flags missing field_sources): 1 linked condition(s) (cond.secondary_dysmenorrhea).",
+        "Hop 4 (Physical Exams): 0 Core-50 exams linked to symptom-reachable conditions.",
+        "Hop 7 (D25 Pre-ID Debt): 150 condition herb_formulas entries are raw Chinese strings instead of formula.* IDs (17 unmapped to canonical formulas); 0 unmapped/legacy point code(s) ()."
+      ]
+    }
+  ]
+}
