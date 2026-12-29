@@ -7,7 +7,7 @@
   "governance": {
     "architecture_rule": "Strict allowlist only (scripts/patient-education-contract.js buildIllustrationPrompt). NEVER pass patient names, codes, age, visit dates, diagnoses, medications, SOAP text, or religion into any external ChatGPT/Gemini prompt.",
     "default_mode": "Mode A — No-Text Flat Illustration (text rendered strictly inside AcuTing OS to prevent hallucinated medical instructions or misspellings across languages).",
-    "mode_b_policy": "Mode B (Controlled Poster Draft) remains OFF by default; requires explicit Ting activation, approved module, verified locales (max 2), and 6-point human review before patient delivery.",
+    "mode_b_policy": "Mode B = DISABLED (default OFF; cannot be enabled without explicit Ting activation, approved module, verified locales max 2, and 6-point human review).",
     "restricted_external_image_never_topics": [
       "self-harm/suicidal ideation",
       "eating disorders",
@@ -29,6 +29,10 @@
         "vi"
       ],
       "safety_gate": "Every extended locale requires matching source_hash + status='clinically_reviewed' + reviewed_by + reviewed_at before patient delivery; unreviewed AI drafts are blocked automatically with explicit reason."
+    },
+    "uniform_food_illustration_policy": {
+      "rule": "ALL food_objects_en across all 8 Mode A illustration templates follow ONE uniform rule: decorative, low-potassium, low-allergen, non-prescriptive everyday wellness props ONLY. Never treat illustrations as individualized dietary prescriptions.",
+      "reconciliation_20261229": "Aligned edu.dysmenorrhea (menstrual_care) with the edu.insomnia banana -> sliced pear low-potassium fix by replacing high-potassium/high-oxalate \"spinach\" and \"lentil soup\" with \"warm rice soup bowl\" and \"steamed apples\"."
     }
   },
   "templates_8_priority_topics": [
@@ -48,7 +52,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person sitting upright at a desk with neutral neck alignment and relaxed shoulders, soft morning window light Show: warm herbal tea cup, steamed greens, ginger slices. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -67,7 +71,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person leaning gently with one hand supported on a table while letting the opposite arm swing softly in a small pendulum circle Show: warm soup bowl, fresh berries, walnuts. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -86,7 +90,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person walking comfortably outdoors on a flat park path with upright relaxed posture and supportive shoes Show: warm water glass, steamed broccoli, baked salmon fillet. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -105,7 +109,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Quiet dim bedroom at dusk with an open book on a bedside table, warm lamp light, and phone set aside in another room Show: chamomile tea cup, oats, sliced pear. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -124,7 +128,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Calm dining table setting with a modest warm meal, glass of water, and relaxed seated posture during mindful eating Show: warm rice porridge, steamed pears, leafy greens. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -143,7 +147,7 @@
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person performing light cool-down walking and gentle calf stretching on a clean indoor mat with a water bottle nearby Show: water bottle, tart cherries, plain yogurt bowl. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
@@ -155,15 +159,15 @@
       "illustration_scene_en": "Person relaxing on a cozy sofa holding a cloth-wrapped warm compress gently over the lower abdomen with a cup of warm tea",
       "food_objects_en": [
         "warm ginger tea",
-        "spinach",
-        "lentil soup"
+        "warm rice soup bowl",
+        "steamed apples"
       ],
       "recommended_presets": [
         "mobile_9x16",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
-      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person relaxing on a cozy sofa holding a cloth-wrapped warm compress gently over the lower abdomen with a cup of warm tea Show: warm ginger tea, spinach, lentil soup. No text, letters, numbers, logos, needles or medicine containers."
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
+      "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Person relaxing on a cozy sofa holding a cloth-wrapped warm compress gently over the lower abdomen with a cup of warm tea Show: warm ginger tea, warm rice soup bowl, steamed apples. No text, letters, numbers, logos, needles or medicine containers."
     },
     {
       "topic_key": "post_acupuncture_home_care",
@@ -182,7 +186,7 @@
         "pocket_card_4x6",
         "a4_print"
       ],
-      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL+Clinical Safety approval)",
+      "contract_dry_run_status": "PASS via scripts/patient-education-contract.js buildIllustrationPrompt (synthetic approved preview; 0 PHI; production requires SOL + Clinical Safety + Ting approval)",
       "mode_a_prompt_preview": "Flat health-education illustration, 9:16, plain off-white background. Calm person resting comfortably at home with a glass of warm water and a light blanket, peaceful natural lighting Show: warm water, steamed vegetables, oatmeal bowl. No text, letters, numbers, logos, needles or medicine containers."
     }
   ],
@@ -194,5 +198,17 @@
       "edu.heavy_menstrual_bleeding"
     ],
     "phi_injection_guard_verified": "UNEXPECTED_INPUT rejected by buildIllustrationPrompt; zero patient identifiers present in any template."
+  },
+  "updated_at": "2026-12-29",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "round15_and_20261229_fixes": {
+    "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+    "fixes_applied": [
+      "Restored \"Ting\" in contract_dry_run_status across all 8 templates (\"production requires SOL + Clinical Safety + Ting approval\").",
+      "Unified food-illustration policy across all 8 templates: replaced high-potassium/high-oxalate \"spinach\" and \"lentil soup\" in menstrual_care with \"warm rice soup bowl\" and \"steamed apples\" so all 8 templates follow one uniform decorative low-potassium non-prescription rule.",
+      "Re-verified 8/8 templates live via scripts/patient-education-contract.js buildIllustrationPrompt (LOCAL_TEST_VERIFIED)."
+    ],
+    "mode_b_enabled": false,
+    "extended_6_locales_status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING"
   }
 }

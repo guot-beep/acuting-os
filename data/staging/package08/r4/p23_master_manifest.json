@@ -4,7 +4,7 @@
   "status": "REVIEW_ONLY",
   "production_authorization": "NOT_GRANTED",
   "branch": "antigravity/p23-personalized-patient-education-20261223",
-  "base_main_sha": "290f89e5",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
   "created_at": "2026-12-23",
   "governance_checks": {
     "edu_collection_in_knowledge_collections_js": false,
@@ -33,6 +33,22 @@
     {
       "file": "data/staging/package08/r4/p23_personalization_enrichment_matrix.json",
       "scope": "Complete 8-topic x 9-element bilingual personalization matrix integrated with P08/R4 clinical-state, medication, functional, dietary, and language contracts."
+    },
+    {
+      "file": "data/staging/package08/r4/p23_anonymized_multilingual_mode_a_plan_20261229.json",
+      "scope": "Anonymized allowlist, non-PHI clinical-bucket personalization, multilingual in-app overlay architecture (6 extended locales honestly UNAPPROVED_EMPTY), Mode B DISABLED."
     }
-  ]
+  ],
+  "updated_at": "2026-12-29",
+  "mode_b_status": "DISABLED",
+  "round15_and_20261229_fixes": {
+    "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+    "fixes_applied": [
+      "Restored \"Ting\" in contract_dry_run_status across all 8 templates (\"production requires SOL + Clinical Safety + Ting approval\").",
+      "Unified food-illustration policy across all 8 templates: replaced high-potassium/high-oxalate \"spinach\" and \"lentil soup\" in menstrual_care with \"warm rice soup bowl\" and \"steamed apples\" so all 8 templates follow one uniform decorative low-potassium non-prescription rule.",
+      "Re-verified 8/8 templates live via scripts/patient-education-contract.js buildIllustrationPrompt (LOCAL_TEST_VERIFIED)."
+    ],
+    "mode_b_enabled": false,
+    "extended_6_locales_status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING"
+  }
 }

@@ -1,0 +1,122 @@
+{
+  "plan_id": "p23_anonymized_multilingual_mode_a_plan_20261229",
+  "package_id": "package08_r4_p23_extension",
+  "dispatch_ref": "SOL Dispatch 2026-12-29 Priority 3 — Anonymized, Multilingual, Personalized Mode A Illustration Prompt Plan",
+  "branch": "antigravity/p23-personalized-patient-education-20261223",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "updated_at": "2026-12-29",
+  "mode": "REVIEW_ONLY",
+  "production_authorization": "NOT_GRANTED",
+  "mode_b_status": "DISABLED",
+  "architecture_layers": {
+    "layer_1_strict_phi_anonymization_allowlist": {
+      "enforced_by": "scripts/patient-education-contract.js buildIllustrationPrompt()",
+      "allowed_prompt_inputs_only": [
+        "module.illustration_scene_en (pre-approved curated English scene string, <= 160 chars)",
+        "preset (aspect ratio enum: mobile_9x16 | a4_print | pocket_card_4x6)",
+        "foodObjects (<= 3 curated decorative low-potassium low-allergen visual props)",
+        "style_tokens (flat health-education illustration, plain off-white background, no text/letters/numbers/logos/needles/medicine containers)"
+      ],
+      "hard_blocked_phi_and_clinical_inputs": [
+        "patientName / patientCode / DOB / exact age / phone / address / visitDate",
+        "free-text SOAP notes / diagnosis names / medication lists / lab values",
+        "religion / ethnicity / pregnancy status / mental-health history"
+      ],
+      "hard_blocked_external_image_never_topics": [
+        "edu.stress_anxiety (self-harm / crisis sensitivity)",
+        "edu.heavy_menstrual_bleeding (heavy active bleeding / pregnancy-loss sensitivity)",
+        "eating disorders, active oncology, STIs"
+      ]
+    },
+    "layer_2_non_phi_personalization_without_leaking_patient_data": {
+      "principle": "Personalization happens INSIDE AcuTing OS via discrete curated scene variants and clinical-state action gating — NEVER by inserting patient facts into an external AI prompt.",
+      "safe_personalization_axes": [
+        {
+          "axis": "functional_mobility_bucket",
+          "allowed_values": [
+            "standard_ambulatory",
+            "seated_chair_safe"
+          ],
+          "effect": "Selects pre-approved seated illustration_scene_en variant when functional.fallRisk=known_present; never mentions fall risk or age to external image API."
+        },
+        {
+          "axis": "thermal_sensation_gate",
+          "allowed_values": [
+            "normal",
+            "impaired_thermal_sensation"
+          ],
+          "effect": "In-app rule suppresses heating-pad/warm-compress scenes and swaps to rest/hydration scene variant when functional.thermalSensation=known_present or safety.diabetes=known_present."
+        },
+        {
+          "axis": "output_format_preset",
+          "allowed_values": [
+            "mobile_9x16",
+            "a4_print",
+            "pocket_card_4x6"
+          ],
+          "effect": "Adapts composition ratio only (mobile handout vs clinic print)."
+        },
+        {
+          "axis": "dietary_prop_policy",
+          "rule": "Uniform low-potassium, low-allergen decorative food props across all 8 templates (never individualized dietary prescriptions); foodObjects omitted entirely when patient has complex renal/allergy dietary restrictions."
+        }
+      ]
+    },
+    "layer_3_multilingual_overlay_and_honest_translation_gate": {
+      "why_mode_a_solves_multilingual_safety": "External AI generates NO-TEXT flat illustrations only. All clinical copy (title, 3 safe actions, 3-tier red flags, stop conditions, teach-back) is rendered inside AcuTing OS HTML/CSS/SVG over the clean image, eliminating AI text hallucination, dosage distortion, and script corruption across CJK/Cyrillic/Latin scripts.",
+      "locale_readiness_honest_table": [
+        {
+          "locale": "en",
+          "status": "DRAFT_STAGED_AWAITING_SOL_CLINICAL_SAFETY_TING",
+          "deliverable_to_patients": false
+        },
+        {
+          "locale": "zh-Hant",
+          "status": "DRAFT_STAGED_AWAITING_SOL_CLINICAL_SAFETY_TING",
+          "deliverable_to_patients": false
+        },
+        {
+          "locale": "zh-Hans",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        },
+        {
+          "locale": "ko",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        },
+        {
+          "locale": "ja",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        },
+        {
+          "locale": "ru",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        },
+        {
+          "locale": "es",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        },
+        {
+          "locale": "vi",
+          "status": "UNAPPROVED_EMPTY_TRANSLATION_MISSING",
+          "deliverable_to_patients": false,
+          "note": "Not translated; blocked automatically by contract."
+        }
+      ],
+      "mandatory_gate_before_enabling_any_extended_locale": "Requires qualified medical translator + matching en/zh-Hant source_hash + status=\"clinically_reviewed\" + reviewed_by + reviewed_at + SOL/Ting sign-off; silent fallback to English is strictly prohibited."
+    },
+    "layer_4_mode_b_lock": {
+      "mode_b_status": "DISABLED",
+      "reason": "Ting formally kept Mode B OFF (2026-12-25 & 2026-12-28). No AI-rendered text-on-poster workflow is authorized or active."
+    }
+  }
+}

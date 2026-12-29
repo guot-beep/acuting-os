@@ -63,7 +63,7 @@
       ],
       "module_location": "p08 branch @ 1cf9e82f (r4_modules_15.json)",
       "nine_element_audit": {
-        "1_patient_explanation_zh": "五十肩是肩關節囊發炎增厚與沾黏導致主動與被動活動同步受限的慢行過程，常經歷疼痛僵硬期、沾黏期與逐步解凍期。",
+        "1_patient_explanation_zh": "五十肩是肩關節囊發炎增厚與沾黏導致主動與被動活動同步受限的慢性過程，常經歷疼痛僵硬期、沾黏期與逐步解凍期。",
         "1_patient_explanation_en": "Frozen shoulder involves inflammation and thickening of the shoulder joint capsule restricting both active and passive motion across freezing, frozen, and gradual thawing phases.",
         "2_daily_adjustments_zh": "穿衣先穿患側、調整睡眠側臥以枕頭支撐患臂減少夜間拉扯痛。",
         "2_daily_adjustments_en": "Dress the affected arm first and support the arm with a pillow during sleep to reduce night pulling pain.",
@@ -285,5 +285,8 @@
     ],
     "fictional_patient_stress_tests": "8/8 PASS via scripts/patient-education-contract.js (see r4_integration_precheck.json on p08 @ 1cf9e82f)",
     "unreviewed_extended_locales_policy": "All 6 extended locales (zh-Hans, ko, ja, ru, es, vi) remain unavailable (TRANSLATION_MISSING); zero English fallback masquerading as translation."
-  }
+  },
+  "updated_at": "2026-12-29",
+  "base_main_sha": "71124ab9d19092246e4df0069740ff3c9d7f5178",
+  "round15_typo_fix_20261229": "Fixed 1 occurrence(s) of '慢行過程' -> '慢性過程' on frozen shoulder."
 }
