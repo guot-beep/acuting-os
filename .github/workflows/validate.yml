@@ -916,6 +916,9 @@ jobs:
       - name: AVS checkout engine E2E (incl. Codex NO-GO probes)
         run: node scripts/test-avs-checkout.js
 
+      - name: AVS checkout English (every safety line kept, falls back to Chinese)
+        run: node scripts/test-avs-checkout-english.js
+
       # C8 Rev 2(SOL 2026-12-23):命令列與網站印同一份、結帳畫面的安全確認、舊定稿重印不變。全部虛構資料。
       - name: C8 safety integration (CLI = website, SOL rulings on screen, finalized reprints unchanged)
         run: node scripts/test-c8-rc-integration.js

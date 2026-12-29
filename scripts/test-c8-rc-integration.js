@@ -20,12 +20,12 @@ const check = (id, fn) => { let r; try { r = fn(); } catch (e) { r = "丟例外:
 
 // app.js 真的函式 + 指定版本的引擎
 const site = (avsSrc, appSrc, names) => {
-  const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K });
+  const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K, contentMode: "bilingual" });
   vm.runInContext(avsSrc, box);
   vm.runInContext((/^const avsDrugRecords = /m.test(appSrc) ? extractConsts(appSrc, ["avsDrugRecords"]) : "") + extractFunctions(appSrc, names), box);
   return { box, alerts, AVS: box.AcuTingAVS };
 };
-const COMMON = ["avsAgentNameOf", "buildAvsDraftFor", "avsRenderChecked", "avsRenderTextChecked", "escapeHtml", "escapeAttribute", "renderAvsMedExclusions"];
+const COMMON = ["avsAgentNameOf", "buildAvsDraftFor", "avsRenderChecked", "avsRenderTextChecked", "escapeHtml", "escapeAttribute", "renderAvsMedExclusions", "modeText"];
 const NEW = site(read("js/avs.js"), read("app.js"), [...COMMON, "renderAvsSafetyReview", "avsDraftWarningsHtml"]), OLD = site(old("js/avs.js"), old("app.js"), COMMON);
 
 // ---- 虛構病例

@@ -1091,6 +1091,22 @@ const AVS_CATEGORY_LABELS = {
 };
 // §5 的證據等級類別(scripts/validate-avs-library.js 的 EVIDENCE_TYPES)。
 // 只用在「為什麼建議?」面板 —— 醫師端判斷輔助,不進病人文件。
+const AVS_CATEGORY_LABELS_EN = {
+  aftercare: "Aftercare",
+  lifestyle: "Daily routine",
+  diet: "Diet",
+  exercise: "Exercise",
+  special: "Special care",
+  herb_caution: "Herb & medicine caution"
+};
+const AVS_EVIDENCE_TYPE_LABELS_EN = {
+  clinical_safety: "Clinical safety",
+  regulatory_or_guideline: "Regulation / guideline",
+  evidence_informed: "Evidence informed",
+  practice_standard: "Practice standard",
+  traditional_tcm_lifestyle: "Traditional Chinese medicine lifestyle advice",
+  clinic_preference: "Clinic preference"
+};
 const AVS_EVIDENCE_TYPE_LABELS = {
   clinical_safety: "臨床安全",
   regulatory_or_guideline: "法規/指引",
@@ -13616,7 +13632,7 @@ let avsWorkingDraft = null;   // 編輯中 draft(in-memory;儲存草稿/定稿�
 function avsStatusBadge(note) {
   const snaps = note.avsSnapshots || [];
   if (!window.AcuTingAVS || !snaps.length) return "";
-  if (AcuTingAVS.currentDraft(snaps)) return `<span class="avs-badge avs-badge-draft">AVS 草稿</span>`;
+  if (AcuTingAVS.currentDraft(snaps)) return `<span class="avs-badge avs-badge-draft">${modeText("AVS 草稿", "AVS draft")}</span>`;
   if (AcuTingAVS.latestFinalized(snaps)) return `<span class="avs-badge avs-badge-final">AVS ✓</span>`;
   return "";
 }
@@ -13652,13 +13668,20 @@ function renderAvsMedExclusions(kase) {
   const rows = (kase && kase.agentExposures) || [];
   const isCurrent = (e) => e.status === "current" || e.status === "prn";
   const isStopped = (e) => /stopped|past/i.test(String(e.status || ""));
-  const label = (e) => avsAgentNameOf(e.agentId) || e.nameText || e.agentId || "(未命名)";
+  const label = (e) => avsAgentNameOf(e.agentId, contentMode === "english") || e.nameText || e.agentId || modeText("(未命名)", "(unnamed)");
 
   const unclearStatus = rows.filter((e) => !isCurrent(e) && !isStopped(e));
   const unnamed = rows.filter((e) => isCurrent(e) && !avsAgentNameOf(e.agentId) && !String(e.nameText || "").trim());
   const noDose = rows.filter((e) => isCurrent(e) && (avsAgentNameOf(e.agentId) || String(e.nameText || "").trim()) && !String(e.doseText || "").trim());
 
+  const names = (list) => list.map((e) => escapeHtml(label(e))).join(modeText("、", ", "));
   const blocks = [];
+  if (contentMode === "english") {
+    if (unclearStatus.length) blocks.push(`<p>⚠ Entries whose status is not "current" or "as needed" (unconfirmed or blank): ${unclearStatus.length}. They <strong>will not appear in the patient document</strong>: ${names(unclearStatus)}. To print them, set the status to current or PRN in the medication ledger first.</p>`);
+    if (unnamed.length) blocks.push(`<p>⚠ Entries in use with no name found: ${unnamed.length} (the agent id may be wrong, or the library has no such card). They <strong>will not appear in the patient document</strong>, because it never prints internal codes. Fill in the name in the medication ledger.</p>`);
+    if (noDose.length) blocks.push(`<p>⚠ Entries with no dose: ${noDose.length}. The dose column in the patient document will show "—": ${names(noDose)}. The system does not fill in "as directed"; nothing you did not say goes on the patient's page.</p>`);
+    return blocks.length ? `<div class="avs-co-warn avs-co-med-exclusions">${blocks.join("")}</div>` : "";
+  }
   if (unclearStatus.length) blocks.push(`<p>⚠ ${unclearStatus.length} 筆用藥的狀態不是「使用中/需要時」(而是未確定或空白),<strong>不會出現在病人文件</strong>:${unclearStatus.map((e) => escapeHtml(label(e))).join("、")}。要印給病人請先回用藥帳把狀態改成 current/prn。</p>`);
   if (unnamed.length) blocks.push(`<p>⚠ ${unnamed.length} 筆使用中的用藥解析不到名稱(agent id 可能打錯,或知識庫沒有這張卡),<strong>不會出現在病人文件</strong> —— 病人文件不印內部代碼。請回用藥帳補「名稱」欄。</p>`);
   if (noDose.length) blocks.push(`<p>⚠ ${noDose.length} 筆沒有劑量,病人文件的「用量」會印「—」:${noDose.map((e) => escapeHtml(label(e))).join("、")}。系統不會代填「依醫囑」——沒交代過的話不該印在病人紙上。</p>`);
@@ -13670,20 +13693,23 @@ function renderAvsMedExclusions(kase) {
  * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
 const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
 function renderAvsSafetyReview(kase, note) {
-  const tones = { conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" };
-  const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }));
-  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>來源:${escapeHtml(l.sources.join("、"))}</small></div>`;
+  const en = contentMode === "english" && globalThis.AcuTingAVSEnglish;
+  const tones = en ? { conflict: "⚠ Conflicting records", active: "● Present", review: "? Confirm", allergy: "Allergy", unresolved: "No matching rule", cleared: "No reminder" }
+    : { conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" };
+  const assessed = AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }), zhLines = AcuTingAVS.describeSafety(assessed);
+  const lines = en ? en.safetyLines(assessed, zhLines, avsDrugRecords()) : zhLines;
+  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>${en ? "Source: " : "來源:"}${escapeHtml(l.sources.join(en ? "; " : "、"))}</small></div>`;
   const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
   return `<section class="avs-co-section" id="avsSafetyReview">
-        <h3>安全確認 Safety check(僅醫師端,不印給病人)</h3>
-        ${shown.map(row).join("") || `<p class="avs-co-empty">安全旗標、用藥帳、目前用藥、本次西藥和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。</p>`}
-        ${cleared.length ? `<details><summary>判定不用提醒的 ${cleared.length} 項</summary>${cleared.map(row).join("")}</details>` : ""}
+        <h3>${en ? "Safety check (clinician only, not printed)" : "安全確認 Safety check(僅醫師端,不印給病人)"}</h3>
+        ${shown.map(row).join("") || `<p class="avs-co-empty">${en ? "Nothing to confirm in the safety flags, medication ledger, current medications, this visit's medications or allergies. This does not mean it is safe, only that nothing is written there." : "安全旗標、用藥帳、目前用藥、本次西藥和過敏欄裡,沒有要確認的項目。這不代表安全,只代表沒有寫。"}</p>`}
+        ${cleared.length ? `<details><summary>${en ? `Read as needing no reminder: ${cleared.length}` : `判定不用提醒的 ${cleared.length} 項`}</summary>${cleared.map(row).join("")}</details>` : ""}
       </section>`;
 }
 
 // 勾了中藥注意事項、卻沒有用藥列 → 提示可能漏填用藥(那幾句會單獨印)。讀畫面上現在的值,不動 avsWorkingDraft。
 function avsDraftWarningsHtml(draft) {
-  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
+  return AcuTingAVS.draftWarnings(draft).map((w) => `<p class="avs-co-warn">⚠ ${escapeHtml(contentMode === "english" && globalThis.AcuTingAVSEnglish ? AcuTingAVSEnglish.warning(w) : w.message_zh)}<br><small>${escapeHtml(w.texts.join(" / "))}</small></p>`).join("");
 }
 function avsDraftFromScreen(body) {
   const val = (sel, fallback) => { const el = body.querySelector(sel); return el ? el.value : fallback; };
@@ -13694,14 +13720,14 @@ function avsDraftFromScreen(body) {
   };
 }
 
-function avsAgentNameOf(agentId) {
+function avsAgentNameOf(agentId, englishFirst) {   // englishFirst 只給英文畫面的提示用;病人文件一律不帶
   if (!agentId) return null;
   const k = globalThis.ACUTING_KNOWLEDGE || {};
   for (const pool of [k.formulas, k.supplementRecords, k.pharmDrugs, k.medications]) {
     const rec = ((pool && pool.records) || []).find((r) => r.id === agentId);
     // med.* 的 12 張卡沒有 name_zh/name_en,名字在 generic_name_en ——
     // 少了這一段,每一筆西藥都會因為「解析不到名稱」而被踢出病人文件。
-    if (rec) return rec.name_zh || rec.name_en || rec.generic_name_en || null;
+    if (rec) return (englishFirst && (rec.name_en || rec.generic_name_en)) || rec.name_zh || rec.name_en || rec.generic_name_en || null;
   }
   return null;
 }
@@ -13721,7 +13747,7 @@ function buildAvsDraftFor(kase, note, version) {
 }
 
 function openAvsCheckout(noteId) {
-  if (!window.AcuTingAVS) { alert("AVS 引擎未載入(js/avs.js)。"); return; }
+  if (!window.AcuTingAVS) { alert(modeText("AVS 引擎未載入(js/avs.js)。", "The visit summary module did not load (js/avs.js).")); return; }
   avsCheckoutNoteId = noteId;
   const { kase, note } = avsCheckoutContext();
   if (!kase || !note) return;
@@ -13792,7 +13818,7 @@ function persistAvsSnapshots(nextSnaps) {
 
 function avsOpenWindow(html, autoPrint) {
   const w = window.open("", "_blank");
-  if (!w) { alert("瀏覽器阻擋了彈出視窗,請允許此網站的彈出視窗後再試。"); return; }
+  if (!w) { alert(modeText("瀏覽器阻擋了彈出視窗,請允許此網站的彈出視窗後再試。", "The browser blocked the pop-up window. Allow pop-ups for this site and try again.")); return; }
   w.document.open();
   w.document.write(html);
   w.document.close();
@@ -13804,7 +13830,7 @@ function avsRenderChecked(snapshot, kase, note) {
   const html = AcuTingAVS.renderPatientHtml(snapshot, { visitDate: note.visitDate || "" });
   const banned = AcuTingAVS.checkPatientOutputSafety(html, kase);
   if (banned.length) {
-    alert("SAFETY ABORT:病人輸出含內部代碼/禁用詞,已中止輸出。\n命中:" + banned.join(", ") + "\n請檢查建議文字或自訂指示內容。");
+    alert(modeText("SAFETY ABORT:病人輸出含內部代碼/禁用詞,已中止輸出。\n命中:", "SAFETY ABORT: the patient document contains internal codes or banned words, so nothing was output.\nFound: ") + banned.join(", ") + modeText("\n請檢查建議文字或自訂指示內容。", "\nCheck the suggested or custom instructions."));
     return null;
   }
   return html;
@@ -13815,7 +13841,7 @@ function avsRenderTextChecked(snapshot, kase, note) {
   const text = AcuTingAVS.renderPatientText(snapshot, { visitDate: note.visitDate || "" });
   const banned = AcuTingAVS.checkPatientOutputSafety(text, kase);
   if (banned.length) {
-    alert("SAFETY ABORT:病人輸出含內部代碼/禁用詞,已中止輸出。\n命中:" + banned.join(", ") + "\n請檢查建議文字或自訂指示內容。");
+    alert(modeText("SAFETY ABORT:病人輸出含內部代碼/禁用詞,已中止輸出。\n命中:", "SAFETY ABORT: the patient document contains internal codes or banned words, so nothing was output.\nFound: ") + banned.join(", ") + modeText("\n請檢查建議文字或自訂指示內容。", "\nCheck the suggested or custom instructions."));
     return null;
   }
   return text;
@@ -13827,12 +13853,12 @@ function avsRenderTextChecked(snapshot, kase, note) {
 function copyTextToClipboard(text, onDone) {
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(text).then(() => onDone(true)).catch(() => {
-      prompt("瀏覽器阻擋自動複製,請手動全選複製:", text);
+      prompt(modeText("瀏覽器阻擋自動複製,請手動全選複製:", "The browser blocked copying. Select all and copy:"), text);
       onDone(false);
     });
     return;
   }
-  prompt("瀏覽器不支援自動複製,請手動全選複製:", text);
+  prompt(modeText("瀏覽器不支援自動複製,請手動全選複製:", "This browser cannot copy automatically. Select all and copy:"), text);
   onDone(false);
 }
 
@@ -13845,11 +13871,12 @@ function renderAvsCheckout() {
   const superseded = snaps.filter((s) => s.status === "superseded").sort((a, b) => Number(b.version) - Number(a.version));
   const persistedDraft = AcuTingAVS.currentDraft(snaps);
 
+  const viewLabel = modeText("檢視 View", "View");
   const historyHtml = (finalized || superseded.length) ? `
     <section class="avs-co-section avs-co-history">
-      <h3>歷史版本 History</h3>
-      ${finalized ? `<div class="avs-co-history-row"><span>v${escapeHtml(String(finalized.version))} 定稿 ${escapeHtml(finalized.finalizedAt || "")}</span><button class="ghost" type="button" data-avs-view="${escapeAttribute(finalized.id)}">檢視 View</button></div>` : ""}
-      ${superseded.map((s) => `<div class="avs-co-history-row avs-co-superseded"><span>v${escapeHtml(String(s.version))} 已被取代(superseded)· 定稿於 ${escapeHtml(s.finalizedAt || "")}</span><button class="ghost" type="button" data-avs-view="${escapeAttribute(s.id)}">檢視 View</button></div>`).join("")}
+      <h3>${modeText("歷史版本 History", "History")}</h3>
+      ${finalized ? `<div class="avs-co-history-row"><span>v${escapeHtml(String(finalized.version))} ${modeText("定稿", "finalized")} ${escapeHtml(finalized.finalizedAt || "")}</span><button class="ghost" type="button" data-avs-view="${escapeAttribute(finalized.id)}">${viewLabel}</button></div>` : ""}
+      ${superseded.map((s) => `<div class="avs-co-history-row avs-co-superseded"><span>v${escapeHtml(String(s.version))} ${modeText("已被取代(superseded)· 定稿於", "superseded · finalized")} ${escapeHtml(s.finalizedAt || "")}</span><button class="ghost" type="button" data-avs-view="${escapeAttribute(s.id)}">${viewLabel}</button></div>`).join("")}
     </section>` : "";
 
   if (!avsWorkingDraft) {
@@ -13857,45 +13884,51 @@ function renderAvsCheckout() {
     body.innerHTML = `
       <div class="avs-co-meta">Visit ${escapeHtml(note.visitDate || "")} · ${escapeHtml(kase.patientCode || "")}</div>
       <section class="avs-co-section">
-        <h3>AVS 已定稿 v${escapeHtml(String(finalized.version))}</h3>
-        <p class="avs-co-final-time">定稿時間:${escapeHtml(finalized.finalizedAt || "")}</p>
+        <h3>${modeText("AVS 已定稿", "AVS finalized")} v${escapeHtml(String(finalized.version))}</h3>
+        <p class="avs-co-final-time">${modeText("定稿時間:", "Finalized at: ")}${escapeHtml(finalized.finalizedAt || "")}</p>
         <div class="avs-co-actions-row">
-          <button type="button" data-avs-view="${escapeAttribute(finalized.id)}">檢視 View</button>
-          <button type="button" data-avs-print="${escapeAttribute(finalized.id)}">列印 / 存 PDF</button>
-          <button type="button" data-avs-copy-text="${escapeAttribute(finalized.id)}">複製文字 Copy for email</button>
-          <button class="ghost" type="button" id="avsCorrectionBtn">建立更正版本 Create correction</button>
+          <button type="button" data-avs-view="${escapeAttribute(finalized.id)}">${viewLabel}</button>
+          <button type="button" data-avs-print="${escapeAttribute(finalized.id)}">${modeText("列印 / 存 PDF", "Print / Save PDF")}</button>
+          <button type="button" data-avs-copy-text="${escapeAttribute(finalized.id)}">${modeText("複製文字 Copy for email", "Copy for email")}</button>
+          <button class="ghost" type="button" id="avsCorrectionBtn">${modeText("建立更正版本 Create correction", "Create correction")}</button>
         </div>
-        <p class="avs-co-note">定稿文件不可修改;更正會建立 v${escapeHtml(String((Number(finalized.version) || 1) + 1))} 草稿,定稿後舊版標記為 superseded、永久保留可讀。</p>
+        <p class="avs-co-note">${contentMode === "english" ? `A finalized document cannot be changed. A correction starts a v${escapeHtml(String((Number(finalized.version) || 1) + 1))} draft; once that is finalized, the old version is marked superseded and stays readable.` : `定稿文件不可修改;更正會建立 v${escapeHtml(String((Number(finalized.version) || 1) + 1))} 草稿,定稿後舊版標記為 superseded、永久保留可讀。`}</p>
       </section>
       ${historyHtml}`;
   } else {
     const d = avsWorkingDraft;
+    const categoryLabels = modeText(AVS_CATEGORY_LABELS, AVS_CATEGORY_LABELS_EN), comma = modeText("、", ", ");
+    // 草稿存的是中文(病人文件印的就是它);英文畫面只把療法與觀察題換成資料裡現成的英文名,找不到就照原文。
+    const englishOf = (records, zh, en) => (text) => (contentMode === "english" && (records || []).find((r) => r[zh] === text)?.[en]) || text;
+    const careName = englishOf(globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records, "name_zh", "name_en");
+    const promptText = englishOf(globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records, "patient_prompt_zh", "patient_prompt_en");
+    const printsChinese = contentMode === "english" ? `<p class="avs-co-note">The patient document prints in Chinese. The Chinese text in the boxes below is exactly what will print.</p>` : "";
     const sourceNote = d.modalitySource === "inferred"
-      ? `<p class="avs-co-warn">⚠ 治療項目由舊病歷自由文字推斷(legacy fallback),定稿前請確認正確。要改為結構化記錄,請在 SOAP「治療項目 Modalities」勾選後重新產生。</p>`
-      : (d.modalitySource === "none" ? `<p class="avs-co-warn">⚠ 此診未找到任何療法記錄 —— 「今天做了什麼」會是空白。</p>` : "");
+      ? `<p class="avs-co-warn">${modeText("⚠ 治療項目由舊病歷自由文字推斷(legacy fallback),定稿前請確認正確。要改為結構化記錄,請在 SOAP「治療項目 Modalities」勾選後重新產生。", "⚠ Treatments were inferred from free text in the chart. Check them before finalizing. To record them properly, check them under Modalities in the SOAP note, then regenerate.")}</p>`
+      : (d.modalitySource === "none" ? `<p class="avs-co-warn">${modeText("⚠ 此診未找到任何療法記錄 —— 「今天做了什麼」會是空白。", "⚠ No treatment is recorded for this visit, so the section on what was done today will be blank.")}</p>` : "");
     const adviceRows = d.renderedAdvice.map((a, i) => `
       <div class="avs-co-advice-row">
         <label class="avs-co-advice-head">
           <input type="checkbox" data-avs-sel="${i}" ${a.selected !== false ? "checked" : ""} />
-          <span class="avs-co-cat">${escapeHtml(AVS_CATEGORY_LABELS[a.category] || a.category)}</span>
-          <button class="ghost avs-co-why-btn" type="button" data-avs-why="${i}">為什麼建議? Why?</button>
+          <span class="avs-co-cat">${escapeHtml(categoryLabels[a.category] || a.category)}</span>
+          <button class="ghost avs-co-why-btn" type="button" data-avs-why="${i}">${modeText("為什麼建議? Why?", "Why?")}</button>
         </label>
         <textarea data-avs-text="${i}" rows="2">${escapeHtml(a.text_zh)}</textarea>
         <div class="avs-co-why" data-avs-why-panel="${i}" hidden>
-          <small>Matched(僅醫師端,不進病人文件):${escapeHtml((a.matchedTriggers || []).join("、") || "—")}</small>
-          ${a.evidenceType ? `<small>證據等級:${escapeHtml(AVS_EVIDENCE_TYPE_LABELS[a.evidenceType] || a.evidenceType)}</small>` : ""}
-          ${(a.sourceRefs || []).length ? `<small class="avs-co-sources">來源:${a.sourceRefs.map((s) => s && s.url ? `<a href="${escapeAttribute(s.url)}" target="_blank" rel="noopener">${escapeHtml(shortCitation(s.name))}</a>` : escapeHtml(shortCitation(s && s.name))).join("、")}</small>` : ""}
+          <small>${modeText("Matched(僅醫師端,不進病人文件):", "Matched (clinician only, not printed): ")}${escapeHtml((a.matchedTriggers || []).join(comma) || "—")}</small>
+          ${a.evidenceType ? `<small>${modeText("證據等級:", "Evidence level: ")}${escapeHtml(modeText(AVS_EVIDENCE_TYPE_LABELS, AVS_EVIDENCE_TYPE_LABELS_EN)[a.evidenceType] || a.evidenceType)}</small>` : ""}
+          ${(a.sourceRefs || []).length ? `<small class="avs-co-sources">${modeText("來源:", "Sources: ")}${a.sourceRefs.map((s) => s && s.url ? `<a href="${escapeAttribute(s.url)}" target="_blank" rel="noopener">${escapeHtml(shortCitation(s.name))}</a>` : escapeHtml(shortCitation(s && s.name))).join(comma)}</small>` : ""}
         </div>
       </div>`).join("");
     const customRows = d.clinicianAddedAdvice.map((a, i) => `
       <div class="avs-co-advice-row avs-co-custom-row">
         <div class="avs-co-advice-head">
           <select data-avs-custom-cat="${i}">
-            ${Object.entries(AVS_CATEGORY_LABELS).map(([id, label]) => `<option value="${escapeAttribute(id)}" ${a.category === id ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
+            ${Object.entries(categoryLabels).map(([id, label]) => `<option value="${escapeAttribute(id)}" ${a.category === id ? "selected" : ""}>${escapeHtml(label)}</option>`).join("")}
           </select>
-          <button class="ghost" type="button" data-avs-custom-remove="${i}">移除 Remove</button>
+          <button class="ghost" type="button" data-avs-custom-remove="${i}">${modeText("移除 Remove", "Remove")}</button>
         </div>
-        <textarea data-avs-custom-text="${i}" rows="2" placeholder="病人語言,不放診斷詞與內部代碼">${escapeHtml(a.text_zh)}</textarea>
+        <textarea data-avs-custom-text="${i}" rows="2" placeholder="${modeText("病人語言,不放診斷詞與內部代碼", "Plain words for the patient; no diagnoses or internal codes. Prints exactly as typed.")}">${escapeHtml(a.text_zh)}</textarea>
       </div>`).join("");
     // SOAP「下次計畫」是內部盤算,引擎已不再預填進病人文件(js/avs.js
     // buildDraftSnapshot)。這裡把原文並排顯示成醫師端參考 + 一鍵沿用:
@@ -13903,54 +13936,55 @@ function renderAvsCheckout() {
     const internalFollowUp = String(note.followUp || "").trim();
     const internalFollowUpHtml = internalFollowUp
       ? `<div class="avs-co-why">
-          <small>SOAP 下次計畫(僅醫師端,不會自動進病人文件):${escapeHtml(internalFollowUp)}</small>
-          <button class="ghost avs-co-why-btn" type="button" id="avsFollowUpCopyBtn">沿用這段 Use this</button>
+          <small>${modeText("SOAP 下次計畫(僅醫師端,不會自動進病人文件):", "SOAP next plan (clinician only, not added automatically): ")}${escapeHtml(internalFollowUp)}</small>
+          <button class="ghost avs-co-why-btn" type="button" id="avsFollowUpCopyBtn">${modeText("沿用這段 Use this", "Use this")}</button>
         </div>`
       : "";
     body.innerHTML = `
-      <div class="avs-co-meta">Visit ${escapeHtml(note.visitDate || "")} · ${escapeHtml(kase.patientCode || "")} · 草稿 v${escapeHtml(String(d.version))}${finalized ? ` (更正 v${escapeHtml(String(finalized.version))})` : ""}</div>
+      <div class="avs-co-meta">Visit ${escapeHtml(note.visitDate || "")} · ${escapeHtml(kase.patientCode || "")} · ${modeText("草稿", "Draft")} v${escapeHtml(String(d.version))}${finalized ? ` (${modeText("更正", "corrects")} v${escapeHtml(String(finalized.version))})` : ""}</div>
       <section class="avs-co-section">
-        <h3>1 · 今天 Today</h3>
-        ${d.todayCare.length ? `<p>${d.todayCare.map(escapeHtml).join("、")}</p>` : `<p class="avs-co-empty">無療法記錄</p>`}
+        <h3>${modeText("1 · 今天 Today", "1 · Today")}</h3>
+        ${d.todayCare.length ? `<p>${d.todayCare.map((x) => escapeHtml(careName(x))).join(comma)}</p>` : `<p class="avs-co-empty">${modeText("無療法記錄", "No treatment recorded")}</p>`}
         ${sourceNote}
       </section>
       ${renderAvsSafetyReview(kase, note)}
       <section class="avs-co-section">
-        <h3>2 · 建議指示 Suggested instructions</h3>
-        ${adviceRows || `<p class="avs-co-empty">沒有符合的建議(可加自訂指示)。</p>`}
+        <h3>${modeText("2 · 建議指示 Suggested instructions", "2 · Suggested instructions")}</h3>
+        ${printsChinese}
+        ${adviceRows || `<p class="avs-co-empty">${modeText("沒有符合的建議(可加自訂指示)。", "No matching suggestions. You can add custom instructions.")}</p>`}
       </section>
       <section class="avs-co-section">
-        <h3>3 · 自訂指示 Custom instructions</h3>
+        <h3>${modeText("3 · 自訂指示 Custom instructions", "3 · Custom instructions")}</h3>
         ${customRows}
-        <button class="ghost" type="button" id="avsAddCustomBtn">+ 新增自訂指示 Add custom instruction</button>
+        <button class="ghost" type="button" id="avsAddCustomBtn">+ ${modeText("新增自訂指示 Add custom instruction", "Add custom instruction")}</button>
       </section>
       <section class="avs-co-section">
-        <h3>4 · 中藥/營養品 Medicines & herbs</h3>
-        ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>名稱</th><th>用量</th><th>頻率</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。</p>` : `<p class="avs-co-empty">目前沒有 active 的中藥/營養品。</p>`}
+        <h3>${modeText("4 · 中藥/營養品 Medicines & herbs", "4 · Medicines & herbs")}</h3>
+        ${d.medicationInstructionsSnapshot.length ? `<table class="avs-co-med-table"><tr><th>${modeText("名稱", "Name")}</th><th>${modeText("用量", "Dose")}</th><th>${modeText("頻率", "Frequency")}</th></tr>${d.medicationInstructionsSnapshot.map((r) => `<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.dose) || "—"}</td><td>${escapeHtml(r.freq) || "—"}</td></tr>`).join("")}</table><p class="avs-co-note">${modeText("來源:病例用藥帳(active);要調整請回 Meds & Supplements ledger 再重新產生。", "Source: active entries in the medication ledger, shown as they will print. To change them, edit the Meds & Supplements ledger, then regenerate.")}</p>` : `<p class="avs-co-empty">${modeText("目前沒有 active 的中藥/營養品。", "No active herbs or supplements.")}</p>`}
         ${renderAvsMedExclusions(kase)}
         <div id="avsDraftWarnings">${avsDraftWarningsHtml(d)}</div>
       </section>
       <section class="avs-co-section">
-        <h3>5 · 回診 Follow-up</h3>
-        <p class="avs-co-note">⚠ 這格文字會原文印在病人文件上——只寫病人看得懂的回診安排(例:兩週後回診),
+        <h3>${modeText("5 · 回診 Follow-up", "5 · Follow-up")}</h3>
+        <p class="avs-co-note">${contentMode === "english" ? "⚠ This text prints on the patient document exactly as typed. Write only the return visit in words the patient understands (for example: return in two weeks). Leave out clinical reasoning, formula names and plans meant for you; the SOAP follow-up field is not copied in automatically for that reason. Leave it blank to print nothing here." : `⚠ 這格文字會原文印在病人文件上——只寫病人看得懂的回診安排(例:兩週後回診),
           不要放臨床判斷、方名或「若無效就改方」這類只給自己看的內部規劃(SOAP 的回診欄位不會自動帶進來,
-          就是為了避免這個)。</p>
-        <input type="text" data-avs-followup value="${escapeAttribute(d.followUpSnapshot)}" placeholder="例:兩週後回診(留空則病人文件不印這一段)" />
+          就是為了避免這個)。`}</p>
+        <input type="text" data-avs-followup value="${escapeAttribute(d.followUpSnapshot)}" placeholder="${modeText("例:兩週後回診(留空則病人文件不印這一段)", "Return in two weeks")}" />
         ${internalFollowUpHtml}
       </section>
       <section class="avs-co-section">
-        <h3>6 · 自我觀察 What to watch</h3>
-        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(p)}</label>`).join("") : `<p class="avs-co-empty">此病例尚無追蹤指標題面。</p>`}
-        <p class="avs-co-note">通用警示(症狀加重/發燒/過敏反應等就醫指引)一律自動附在文件中。</p>
+        <h3>${modeText("6 · 自我觀察 What to watch", "6 · What to watch")}</h3>
+        ${d.patientObservationPromptsSnapshot.length ? d.patientObservationPromptsSnapshot.map((p, i) => `<label class="avs-co-watch-row"><input type="checkbox" data-avs-watch="${i}" checked />${escapeHtml(promptText(p))}</label>`).join("") : `<p class="avs-co-empty">${modeText("此病例尚無追蹤指標題面。", "This case has no tracking questions yet.")}</p>`}
+        <p class="avs-co-note">${modeText("通用警示(症狀加重/發燒/過敏反應等就醫指引)一律自動附在文件中。", "The general warning signs (worse symptoms, fever, allergic reaction and when to get care) are always added to the document.")}</p>
       </section>
       ${historyHtml}
       <div class="dialog-actions">
-        <button class="ghost" type="button" id="avsRegenBtn">重新產生 Regenerate</button>
-        ${persistedDraft ? `<button class="ghost" type="button" id="avsDiscardBtn">捨棄草稿 Discard draft</button>` : ""}
+        <button class="ghost" type="button" id="avsRegenBtn">${modeText("重新產生 Regenerate", "Regenerate")}</button>
+        ${persistedDraft ? `<button class="ghost" type="button" id="avsDiscardBtn">${modeText("捨棄草稿 Discard draft", "Discard draft")}</button>` : ""}
         <span></span>
-        <button class="ghost" type="button" id="avsSaveDraftBtn">儲存草稿 Save draft</button>
-        <button class="ghost" type="button" id="avsPreviewBtn">預覽 Preview</button>
-        <button type="button" id="avsFinalizeBtn">定稿 Finalize</button>
+        <button class="ghost" type="button" id="avsSaveDraftBtn">${modeText("儲存草稿 Save draft", "Save draft")}</button>
+        <button class="ghost" type="button" id="avsPreviewBtn">${modeText("預覽 Preview", "Preview")}</button>
+        <button type="button" id="avsFinalizeBtn">${modeText("定稿 Finalize", "Finalize")}</button>
       </div>`;
   }
   wireAvsCheckoutEvents();
@@ -14031,7 +14065,7 @@ function wireAvsCheckoutEvents() {
 
   const regenBtn = body.querySelector("#avsRegenBtn");
   if (regenBtn) regenBtn.addEventListener("click", () => {
-    if (!confirm("重新產生會重算媒合建議,勾選與建議文字的編輯會被重置(自訂指示與回診欄保留)。continue?")) return;
+    if (!confirm(modeText("重新產生會重算媒合建議,勾選與建議文字的編輯會被重置(自訂指示與回診欄保留)。continue?", "Regenerating recalculates the suggestions. Your checkboxes and edits to suggested text will be reset; custom instructions and follow-up are kept. Continue?"))) return;
     collectAvsDraftFromDom();
     const regenerated = buildAvsDraftFor(kase, note, avsWorkingDraft.version);
     regenerated.clinicianAddedAdvice = avsWorkingDraft.clinicianAddedAdvice;
@@ -14042,7 +14076,7 @@ function wireAvsCheckoutEvents() {
 
   const discardBtn = body.querySelector("#avsDiscardBtn");
   if (discardBtn) discardBtn.addEventListener("click", () => {
-    if (!confirm("捨棄已儲存的草稿?(已定稿的歷史版本不受影響)")) return;
+    if (!confirm(modeText("捨棄已儲存的草稿?(已定稿的歷史版本不受影響)", "Discard the saved draft? Finalized versions are not affected."))) return;
     if (!persistAvsSnapshots(snaps.filter((s) => s.status !== "draft"))) return;
     avsWorkingDraft = null;
     render();
@@ -14070,7 +14104,7 @@ function wireAvsCheckoutEvents() {
   if (finalizeBtn) finalizeBtn.addEventListener("click", () => {
     collectAvsDraftFromDom();
     if (avsWorkingDraft.modalitySource === "inferred") {
-      if (!confirm("⚠ 治療項目由舊自由文字推斷(非結構化記錄)。已確認「今天」區塊內容正確?")) return;
+      if (!confirm(modeText("⚠ 治療項目由舊自由文字推斷(非結構化記錄)。已確認「今天」區塊內容正確?", "⚠ Treatments were inferred from free text. Have you checked that the Today section is correct?"))) return;
     }
     let nextSnaps;
     try {
@@ -14079,7 +14113,7 @@ function wireAvsCheckoutEvents() {
     const fin = nextSnaps.find((s) => s.id === avsWorkingDraft.id);
     const html = avsRenderChecked(fin, kase, note);
     if (!html) return;   // 零診斷自檢未過,不定稿
-    if (!confirm(`定稿 AVS v${fin.version}?定稿後文件不可修改;之後的更正會建立新版本,舊版標記 superseded。`)) return;
+    if (!confirm(modeText(`定稿 AVS v${fin.version}?定稿後文件不可修改;之後的更正會建立新版本,舊版標記 superseded。`, `Finalize AVS v${fin.version}? It cannot be changed afterwards. Later corrections create a new version and mark this one superseded.`))) return;
     if (!persistAvsSnapshots(nextSnaps)) return;
     avsWorkingDraft = null;
     render();

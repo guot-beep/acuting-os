@@ -47,7 +47,7 @@
     return v;
   }
 
-  const WHY = { MODULE_MISSING: "這個主題已不在正式集合", CONTENT_CHANGED: "這個主題的內容改過版", RECORD_INCOMPLETE: "紀錄不完整" };
+  const WHY = { MODULE_MISSING: ["這個主題已不在正式集合", "this topic is no longer available"], CONTENT_CHANGED: ["這個主題的內容改過版", "the content of this topic has changed"], RECORD_INCOMPLETE: ["紀錄不完整", "the record is incomplete"] };
   const titleOf = (id) => { const m = modules.find((x) => x.id === id); return m ? [m.title_zh, m.title_en] : ["(主題已移除)", "(topic removed)"]; };
 
   function place() {
@@ -103,9 +103,9 @@
   function attach(snapshot, out, add) {
     if (!out || !snapshot?.education) return out;
     const h = UI.handoutFromRecord(snapshot.education, { contract: C, modules });
-    if (!h.ok) { alert(`衛教講義沒有印:${WHY[h.reason] || h.reason}。診後摘要照常。`); return out; }
+    if (!h.ok) { const why = WHY[h.reason] || [h.reason, h.reason]; alert(english() ? `The patient handout was not printed: ${why[1]}. The visit summary prints as usual.` : `衛教講義沒有印:${why[0]}。診後摘要照常。`); return out; }
     const banned = AcuTingAVS.findBannedTokens ? AcuTingAVS.findBannedTokens(h.html, "") : AcuTingAVS.checkPatientOutputSafety(h.html, {});
-    if (banned.length) { alert("衛教講義含內部代碼,沒有印。診後摘要照常。"); return out; }
+    if (banned.length) { alert(english() ? "The patient handout contains internal codes and was not printed. The visit summary prints as usual." : "衛教講義含內部代碼,沒有印。診後摘要照常。"); return out; }
     return add(h);
   }
   renderAvsCheckout = function () { plain(); place(); };   // eslint-disable-line no-global-assign

@@ -147,12 +147,43 @@ async function english(t) {
   ok("按鈕夠大", small === 0);
   await page.locator(act("select")).first().scrollIntoViewIfNeeded(); await t.shot("2-ready");
 }
+/* 整個結帳視窗的英文:草稿、確認視窗、定稿、更正。中文只准出現在會原樣印給病人的格子(建議文字、用藥名稱)。 */
+async function wholeEnglish(t) {
+  const { page, ok } = t;
+  const left = () => page.evaluate(() => { const e = document.querySelector("#avsCheckoutDialog").cloneNode(true); e.querySelectorAll("textarea, .avs-co-med-table td, .avs-co-sources a, [data-edu-app] option").forEach((x) => x.remove());
+    const attrs = [...e.querySelectorAll("[placeholder],[title],[aria-label]")].map((x) => [x.placeholder, x.title, x.getAttribute("aria-label")].join(" ")).join(" "); return ((e.textContent + " " + attrs).match(/.{0,20}[一-鿿]+.{0,10}/g) || []); });
+  const clean = async (what) => { const l = await left(); ok(what + "沒有中文", !l.length); if (l.length) console.log(what, l.slice(0, 12)); };
+  const said = []; page.on("dialog", (d) => said.push(d.message()));
+  await page.evaluate(() => { const c = clinicalCases.find((x) => x.id === "demo-shoulder"), n = c.soapNotes[0], row = (x) => ({ id: "e" + Math.random(), agentId: "", nameText: "", doseText: "", frequencyText: "", events: [], ...x });
+    c.safetyFlags = ["no anticoagulants", "something nobody has a rule for"]; c.allergies = "aspirin"; n.modalitiesPerformed = []; n.modalities = "cupping"; n.outcomeMetrics = [{ metricId: "metric.pain_score", value: 4 }];
+    c.agentExposures = [row({ agentId: "drug.warfarin", status: "current" }), row({ nameText: "Test herb", status: "unknown" }), row({ agentId: "herb.not_real", status: "current" })]; });
+  await t.open("demo-shoulder");
+  await clean("草稿");
+  const text = await page.textContent("#avsCheckoutBody");
+  ok("安全確認是英文,而且抗凝血的矛盾還在", /Conflicting records.{0,4}Warfarin \(anticoagulant\)/.test(text) && /Aspirin.*allergy on record/.test(text) && /No matching rule/.test(text));
+  ok("說明病人文件印中文", /patient document prints in Chinese/.test(text));
+  ok("療法與觀察題用英文", /Cupping/.test(text) && /inferred from free text/.test(text));
+  const zhCount = await page.evaluate(() => { const { kase, note } = avsCheckoutContext(); return [AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() })).length, document.querySelectorAll("[data-avs-safety]").length]; });
+  ok("安全確認一條不少", zhCount[0] > 2 && zhCount[0] === zhCount[1]);
+  ok("沒有橫向捲動", await page.evaluate(() => { const d = document.querySelector("#avsCheckoutDialog"); return d.scrollWidth <= d.clientWidth + 1; }));
+  await page.evaluate(() => { document.querySelector("#avsSafetyReview").scrollIntoView(); }); await t.shot("1-top");
+  await page.locator("[data-avs-followup]").scrollIntoViewIfNeeded(); await t.shot("2-lower");
+  await page.locator("#avsAddCustomBtn").click(); await clean("加自訂指示");
+  await page.locator("[data-avs-why]").first().click(); await clean("打開為什麼");
+  await page.locator("[data-avs-custom-remove]").click(); await page.locator("#avsRegenBtn").click();
+  await page.locator("#avsSaveDraftBtn").click(); await clean("存草稿後");
+  const doc = await t.print();
+  ok("病人文件仍是中文、一樣印得出來", /診後照護指示/.test(doc) && /拔罐/.test(doc) && !/Cupping|Conflicting/.test(doc));
+  await clean("定稿後"); await t.shot("3-final");
+  await page.locator("#avsCorrectionBtn").click(); await clean("更正草稿"); await page.locator("#avsDiscardBtn, #avsSaveDraftBtn").first().click();
+  ok("確認視窗都是英文", said.length >= 3 && !said.some((m) => /[一-鿿]/.test(m))); if (said.some((m) => /[一-鿿]/.test(m))) console.log(said);
+}
 (async () => {
   const S = await import("../prototypes/clinic-flow/server.mjs");
   const browser = await chromium.launch(process.env.CHROMIUM_EXE ? { executablePath: process.env.CHROMIUM_EXE } : {});
   try {
     const only = (process.env.ONLY || "").split(",").filter(Boolean);   // 電腦忙的時候可以分批
-    const flows = [[1280, "bilingual", headache, "headache"], [390, "bilingual", back, "back-phone"], [1280, "bilingual", manual, "manual"], [390, "english", english, "english-phone"], [1280, "bilingual", guards, "guards"]].filter((x) => !only.length || only.includes(x[3]));
+    const flows = [[1280, "bilingual", headache, "headache"], [390, "bilingual", back, "back-phone"], [1280, "bilingual", manual, "manual"], [390, "english", english, "english-phone"], [1280, "bilingual", guards, "guards"], [1280, "english", wholeEnglish, "whole-english"], [390, "english", wholeEnglish, "whole-english-phone"]].filter((x) => !only.length || only.includes(x[3]));
     await Promise.all([0, 1].map(async () => { while (flows.length) { const [w, m, run, n] = flows.shift(); await desk(browser, S, w, m, run, n); } }));
   } finally { await browser.close(); }
   const bad = results.filter((r) => !r[1]);

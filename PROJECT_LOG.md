@@ -1,3 +1,10 @@
+## 2026-12-29 — 結帳視窗英文版(Claude;Ting 12/29「開始做結帳英文版」)
+
+- **做了**:英文模式下,結帳視窗的標題、按鈕、說明、空白狀態、確認視窗與錯誤訊息都是英文(`app.js`)。雙語模式的字沒有改。
+- **安全確認的英文**在 `js/avs-checkout-english.js`:判讀照用 `js/avs.js`,只換文字。跟中文版逐條核對,缺翻譯或數量對不上就整段顯示中文。`js/avs.js` 沒動。
+- **病人文件不變**:仍印中文;英文畫面會註明「The patient document prints in Chinese」。13 條建議指示還沒有英文版,屬衛教內容,要 Ting 核准才能加。
+- 重現:`node scripts/test-avs-checkout-english.js`(CI)、`ONLY=whole-english,whole-english-phone node scripts/validate-education-checkout.js`(要瀏覽器)。
+
 ## 2026-12-29 — Package 20 第四、五輪:20 張新卡入庫(Claude;Ting「SOL 審完了，把核准的卡整合上線」「P20 你改」)
 
 - 病症 13(燒燙傷、減重手術術後、腹膜炎、披衣菌、淋病、自殺意念、蝨病、MRSA、食源性疾病、鴉片類使用障礙、乳房腫塊、麻疹、植入裝置)、補充劑 6(消化酵素、山金車、DHEA、瓜拿納、5-HTP、育亨賓)、經外奇穴 1(肩前)。P20 累計入庫 34 張,只剩 `cond.labor_preparation` 等產科審核者。
