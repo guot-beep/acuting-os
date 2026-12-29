@@ -97,6 +97,15 @@
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
 
+### ✅ 第二十輪:P24 重交 `7ec7abbd`(2026-12-29 下午,Claude)
+
+- **77 條英文警語:收,不用再改。** 跟上一版逐字比,只動了 10 張卡的自傷句;中文跟 main `d42fa91b` 逐字相同,英文欄都還是空的;病症 132 個行內來源編號都在卡上查得到。這類病症警語補齊後,只有中文的剩 0。
+- 那 10 句換字後文法不通,是第十九輪給的字不好,Claude 自己改,**不退回**。
+- **畫面問題:** 病症 59 條補了英文,英文畫面目前仍印中文(`js/knowledge.js` 的 `SAFETY_LISTS` 只讀中文欄)。入庫與畫面由整合視窗一起處理,**你不要動**。
+- P22 `pm_bmi_knee2021` 的作者已用 PMID 34993555 核對,正確,可以填進 P22 分支。
+- QA 分支 `de87db0a` 由整合視窗驗收。搜尋的 6 個缺口已派給架構視窗。兩件都不要重做。
+- 多出來的 20 個檔案要不要登記,由 Ting 決定;在那之前不要再新增檔案。
+
 ### 🔁 第十九輪:QA 修正分支 `f881ff93`(2026-12-29 下午,Claude)
 
 - **去重:收。** 同一個藥登錄兩筆(目前用藥+需要時服用)會重複提醒。65 張藥卡逐張量:修正前 37 張重複,修正後 0;`validate-interaction-check` 324/324、`test-c8-rc-integration` 226/226。兩筆查到的是同一張卡,不會少掉提醒。
