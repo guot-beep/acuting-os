@@ -172,6 +172,18 @@ async page => {
       if(drift===null||drift>60)throw Error(`Reading position lost on language change: ${width}px drift ${drift}`);
     }
     if (errors.length) throw Error("Uncaught browser errors: "+errors.join(", "));
-    return {checks:34,selected:before,state,matrix};
+    await routeTo("learn");
+    for (const width of [375,390,768]) {
+      await p.setViewportSize({width,height:820});
+      await p.waitForFunction(()=>document.querySelector(".fab-stack").nextElementSibling?.matches("main.layout"));
+      await p.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+      const ok=await p.evaluate(()=>{
+        const bar=document.querySelector(".fab-stack");
+        return getComputedStyle(bar).position==="sticky" && bar.getBoundingClientRect().bottom<=document.querySelector(".lq-tabs").getBoundingClientRect().top
+          && [...bar.querySelectorAll("button")].filter(b=>b.checkVisibility()).length===4;
+      });
+      if (!ok) throw Error("Toolbar overlaps filters at "+width);
+    }
+    return {checks:37,selected:before,state,matrix};
   } finally { await p.close(); }
 }
