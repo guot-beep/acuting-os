@@ -1749,14 +1749,19 @@
       "record_id": "TE14",
       "field": "cautions_en",
       "value": [
-        "Posterior-inferior to acromion; perpendicular 0.7-1.0 cun. Mind needle depth and angle and use aseptic technique; use with caution in pregnancy and in frail patients."
+        "Posterior-inferior to acromion; perpendicular 0.7-1.0 cun. Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
       ],
-      "reason": "SOL 2026-12-27 裁定 N6-Q4:英文注意事項的深度跟著定稿",
+      "reason": "SOL 2026-12-27 裁定 N6-Q4:英文注意事項的深度跟著定稿；SOL 2026-12-29 S1-G11-b:樣板句換成定稿",
       "sources": [
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.255 \"Perpendicularly 0.7 - 1.0 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S1.md",
+          "locator": "G11-b"
         }
       ],
       "expect": [
@@ -2024,14 +2029,19 @@
       "record_id": "TE14",
       "field": "cautions_zh",
       "value": [
-        "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。"
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
       ],
-      "reason": "SOL 2026-12-27 裁定 N6-Q4:補中文對側,跟英文一句對一句",
+      "reason": "SOL 2026-12-27 裁定 N6-Q4:補中文對側,跟英文一句對一句；SOL 2026-12-29 S1-G11-b:樣板句換成定稿",
       "sources": [
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.255 \"Perpendicularly 0.7 - 1.0 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S1.md",
+          "locator": "G11-b"
         }
       ]
     },
@@ -2076,6 +2086,27 @@
       "expect": [
         "課本 AP Point Book（PDF 第 286 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；GB 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
       ]
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.TE14.cautions",
+      "op": "correct",
+      "record_id": "TE14",
+      "field": "cautions",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL 2026-12-29 裁定 S1-G11-b:樣板句換成定稿",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.255 \"Perpendicularly 0.7 - 1.0 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S1.md",
+          "locator": "G11-b"
+        }
+      ],
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。"
     }
   ]
 }

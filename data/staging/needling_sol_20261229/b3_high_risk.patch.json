@@ -2546,14 +2546,24 @@
         "Highest point of shoulder; needling depth not approved; follow the needling warning on this card. The lung apex lies directly beneath; do not needle deeply, to avoid pneumothorax.",
         "⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
         "Overly deep perpendicular insertion can puncture the lung apex and cause pneumothorax.",
-        "Needling is strictly contraindicated in pregnancy (the point descends Qi; the card text warns of strong uterine contractions leading to miscarriage or preterm birth)."
+        "Contraindicated for needling during pregnancy. GB21 is traditionally listed as a forbidden acupuncture point during pregnancy, and this system maintains this pregnancy-related needling contraindication."
       ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q6:英文注意事項的深度跟著定稿",
+      "reason": "SOL 2026-12-27 裁定 N1-Q6:英文注意事項的深度跟著定稿；SOL 2026-12-29 B-1:同上",
       "sources": [
+        {
+          "type": "pubmed",
+          "id": "PMID:31871522",
+          "locator": "Levett 2019, forbidden points in pregnancy systematic narrative review"
+        },
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.280 \"Perpendicularly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "B-1"
         }
       ],
       "expect": [
@@ -4326,6 +4336,89 @@
         }
       ],
       "expect": "在此穴道附近，可以找到陰部外動脈與靜脈的分支，還有腹壁下動脈與靜脈的恥骨分支。\n\n外側方向則有股靜脈經過。\n\n此區域有髂腹股溝神經分布。\n\n更深一層，則有來自閉孔神經的分支。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.GB21.cautions",
+      "op": "correct",
+      "record_id": "GB21",
+      "field": "cautions",
+      "value": "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。",
+      "reason": "SOL 2026-12-29 裁定 B-1:移除未證實的因果句,禁針等級不變",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "PMID:31871522",
+          "locator": "Levett 2019, forbidden points in pregnancy systematic narrative review"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "B-1"
+        }
+      ],
+      "expect": "孕婦禁針！本穴降氣下行，易致流產。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.GB21.cautions_zh",
+      "op": "correct",
+      "record_id": "GB21",
+      "field": "cautions_zh",
+      "value": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。"
+      ],
+      "reason": "SOL 2026-12-29 裁定 B-1:移除未證實的因果句,禁針等級不變",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "PMID:31871522",
+          "locator": "Levett 2019, forbidden points in pregnancy systematic narrative review"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "B-1"
+        }
+      ],
+      "expect": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕婦嚴禁針刺（肩井穴降氣下行，針刺極易激發強烈宮縮致流產或早產）。"
+      ]
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.GB21.contraindications",
+      "op": "correct",
+      "record_id": "GB21",
+      "field": "contraindications",
+      "value": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。"
+      ],
+      "reason": "SOL 2026-12-29 裁定 B-1:移除未證實的因果句,禁針等級不變",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "PMID:31871522",
+          "locator": "Levett 2019, forbidden points in pregnancy systematic narrative review"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "B-1"
+        }
+      ],
+      "expect": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕婦嚴禁針刺（肩井穴降氣下行，針刺極易激發強烈宮縮致流產或早產）。"
+      ]
     }
   ]
 }

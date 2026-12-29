@@ -1,11 +1,11 @@
 {
   "contract": "acuting-knowledge-patch-v1",
   "package_id": "needling_sol_20261229",
-  "batch": "b3_wait_other_fields",
+  "batch": "b3_four_points",
   "branch": "claude/integration-controller-20261229",
   "base_main_sha": "6e5ce453",
   "status": "REVIEW_ONLY",
-  "scope": "4 穴先不要入庫:定稿一入庫,守門就會解除,同卡研究段或配穴欄的舊深度會重新印出來。等 SOL 裁那幾句(題組 S3-A)。",
+  "scope": "BL21、BL45、ST12、SP12:針法定稿(N1–N6)加上同卡其他欄的舊深度(S3 A-1 到 A-5)。要整份一起入庫,拆開會讓舊深度重新印出來。Ting 還沒核准。",
   "items": [
     {
       "item_id": "sol_needling_20261229.b3.BL21.needling",
@@ -274,8 +274,8 @@
       "op": "correct",
       "record_id": "SP12",
       "field": "acumethod_zh",
-      "value": "鄰近股動脈及股神經，針刺前必須確認重要神經血管構造及安全路徑；避免深刺。無法辨識安全路徑時不刺。禁用直接灸。\n\n教材註記：課件（AP Point Book p.106）記載 0.5–1.0 寸(直刺)，未核准為臨床安全範圍。\n【eLotus/AD 對照】曲骨穴旁 3.5 寸，0.5-1.0 寸(直刺)（教材對照，未核准為臨床安全範圍）。",
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:同上;eLotus 對照行保留並標明是教材對照",
+      "value": "鄰近股動脈及股神經，針刺前必須確認重要神經血管構造及安全路徑；避免深刺。無法辨識安全路徑時不刺。禁用直接灸。\n\n教材註記：課件（AP Point Book p.106）記載 0.5–1.0 寸(直刺)，未核准為臨床安全範圍。\n【eLotus/AD 對照】曲骨穴旁 3.5 寸，針法跟本卡定稿不同（較深或方向不同），未核准，不顯示。",
+      "reason": "SOL 2026-12-27 裁定 N3-Q5:同上;eLotus 對照行保留並標明是教材對照；SOL A-6:對照行不顯示",
       "sources": [
         {
           "type": "curriculum",
@@ -311,14 +311,30 @@
         "孕期、腹股溝腫塊或血管病變需專業操作。",
         "⚠️ 緊鄰髂外動脈搏動處 —— 課件明列 Avoid Artery，不可直刺搏動點；股動脈外側不是必然安全的區域，向外側深刺也可能損傷股神經",
         "位於腹股溝，孕婦與腹部術後慎用",
-        "⚠️ 避開股靜脈與股動脈。"
+        "⚠️ 避開股靜脈與股動脈。",
+        "疑似深靜脈血栓（DVT）時，暫停本次針灸治療，不得針刺疑似患側，應立即安排當日醫療評估。若無法及時取得當日評估，須立即前往急診。若出現呼吸困難、胸痛、咳血或暈厥等疑似肺栓塞症狀，須立即撥打 911。"
       ],
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:拿掉與定稿衝突的舊深度",
+      "reason": "SOL 2026-12-27 裁定 N3-Q5:拿掉與定稿衝突的舊深度；SOL 2026-12-29 A-5:新增 DVT／肺栓塞警示",
       "sources": [
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/blood-clots/about/",
+          "locator": "signs and symptoms of DVT and PE"
+        },
+        {
+          "type": "guideline",
+          "id": "https://www.nice.org.uk/guidance/ng158",
+          "locator": "NG158(SOL 開啟核對;Claude 沒有另外核對)"
+        },
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-5"
         }
       ],
       "expect": [
@@ -337,14 +353,30 @@
       "value": [
         "3.5 cun lateral to CV2; needling depth not approved; follow the needling warning on this card. Major vessel area; avoid the femoral artery.",
         "Pregnancy, a groin mass or vascular disease requires a professional practitioner.",
-        "⚠️ Avoid the femoral vein and artery."
+        "⚠️ Avoid the femoral vein and artery.",
+        "If deep vein thrombosis (DVT) is suspected, suspend the current acupuncture treatment, do not needle the suspected affected limb or area, and immediately arrange same-day medical assessment. If timely same-day assessment is unavailable, seek immediate emergency department evaluation. Call 911 immediately for symptoms suggesting pulmonary embolism, including difficulty breathing, chest pain, coughing up blood, or fainting."
       ],
-      "reason": "SOL 2026-12-27 裁定 N3-Q5:英文注意事項的深度跟著定稿",
+      "reason": "SOL 2026-12-27 裁定 N3-Q5:英文注意事項的深度跟著定稿；SOL 2026-12-29 A-5:新增 DVT／肺栓塞警示",
       "sources": [
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/blood-clots/about/",
+          "locator": "signs and symptoms of DVT and PE"
+        },
+        {
+          "type": "guideline",
+          "id": "https://www.nice.org.uk/guidance/ng158",
+          "locator": "NG158(SOL 開啟核對;Claude 沒有另外核對)"
+        },
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-5"
         }
       ],
       "expect": [
@@ -392,15 +424,20 @@
         "1. 胃俞穴配中脘穴：此為俞募配穴法。中脘穴位於腹部，為胃之募穴。俞穴(胃俞)主治臟腑背俞之病，募穴(中脘)主治臟腑募原之病。此配伍法通過調和臟腑氣機，達到理氣和胃之效。原理是利用胃俞穴調節胃之背俞之氣，中脘穴調節胃之募原之氣，雙管齊下，共同治療胃痛、嘔吐等症狀。",
         "2. 胃俞穴配上巨虛穴、三陰交穴：此配伍具有健脾利濕的作用，適用於泄瀉、痢疾等症狀。上巨虛穴屬於足陽明胃經，三陰交穴屬於足太陰脾經，與胃俞穴共同作用，從脾胃入手調理水液代謝，健脾燥濕，從根本上治療泄瀉、痢疾。",
         "3. 胃俞穴配內關穴、梁丘穴：此配伍具有寬中和胃止痛的作用，適用於胃痙攣、胰腺炎等症狀。內關穴屬手厥陰心包經，具有寧心安神、寬胸理氣的功效；梁丘穴屬足陽明胃經，具有疏通經絡、調和脾胃的作用。此配伍通過三穴共同作用，從心包、胃經以及膀胱經入手，以達到寬中和胃、止痛的效果。",
-        "刺灸法：寒則補之灸之，熱則瀉之。針刺方法採淺斜刺，參考深度 0.3–0.5 寸，避免垂直刺入及任何方向的深刺，局部酸脹感可擴散至腰部及腹部。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。",
+        "刺灸法：寒則補之灸之，熱則瀉之。本穴針刺須遵循本卡已裁定的針刺安全規範，不得依配穴欄另行增加進針深度或改變安全方向。無法確認安全解剖路徑時不得針刺。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。",
         "總之，胃俞穴因其與胃腑經絡的密切聯繫，配合其他穴位，可以治療多種胃部疾病。其配伍的原理在於根據病症的性質，選擇相應的經絡和穴位，通過協同作用，達到治療的目的。  需注意，以上僅為穴位配伍的基本原理，實際應用中需結合患者的具體病情，由專業醫師進行診斷和治療。"
       ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q1:臨床要點裡的舊深度跟著定稿",
+      "reason": "SOL 2026-12-27 裁定 N1-Q1:臨床要點裡的舊深度跟著定稿；SOL 2026-12-29 A-1:同一句的另一份副本",
       "sources": [
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-1"
         }
       ],
       "expect": [
@@ -425,15 +462,20 @@
         "3. 配大椎、外關穴治熱病、瘧疾：",
         "原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。",
         "刺灸法：",
-        "針刺：採淺斜刺，參考深度 0.3–0.5 寸，避免垂直刺入，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
+        "針刺：本穴具有氣胸風險。針刺須遵循本卡已裁定的針刺安全規範，不得加深進針；無法確認安全解剖路徑時不得針刺。",
         "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
       ],
-      "reason": "SOL 2026-12-27 裁定 N1-Q2:臨床要點裡的舊深度跟著定稿",
+      "reason": "SOL 2026-12-27 裁定 N1-Q2:臨床要點裡的舊深度跟著定稿；SOL 2026-12-29 A-2:同一句的另一份副本",
       "sources": [
         {
           "type": "curriculum",
           "id": "curriculum/acupoints/AP Point Book (1).md",
           "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-2"
         }
       ],
       "expect": [
@@ -447,6 +489,277 @@
         "刺灸法：",
         "針刺：一般向椎體方向斜刺0.5～0.8寸，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。",
         "艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
+      ]
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.BL21.combine_points_zh",
+      "op": "correct",
+      "record_id": "BL21",
+      "field": "combine_points_zh",
+      "value": "1. 胃俞穴配中脘穴：此為俞募配穴法。中脘穴位於腹部，為胃之募穴。俞穴(胃俞)主治臟腑背俞之病，募穴(中脘)主治臟腑募原之病。此配伍法通過調和臟腑氣機，達到理氣和胃之效。原理是利用胃俞穴調節胃之背俞之氣，中脘穴調節胃之募原之氣，雙管齊下，共同治療胃痛、嘔吐等症狀。\n\n2. 胃俞穴配上巨虛穴、三陰交穴：此配伍具有健脾利濕的作用，適用於泄瀉、痢疾等症狀。上巨虛穴屬於足陽明胃經，三陰交穴屬於足太陰脾經，與胃俞穴共同作用，從脾胃入手調理水液代謝，健脾燥濕，從根本上治療泄瀉、痢疾。\n\n3. 胃俞穴配內關穴、梁丘穴：此配伍具有寬中和胃止痛的作用，適用於胃痙攣、胰腺炎等症狀。內關穴屬手厥陰心包經，具有寧心安神、寬胸理氣的功效；梁丘穴屬足陽明胃經，具有疏通經絡、調和脾胃的作用。此配伍通過三穴共同作用，從心包、胃經以及膀胱經入手，以達到寬中和胃、止痛的效果。\n\n刺灸法：寒則補之灸之，熱則瀉之。本穴針刺須遵循本卡已裁定的針刺安全規範，不得依配穴欄另行增加進針深度或改變安全方向。無法確認安全解剖路徑時不得針刺。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。\n\n總之，胃俞穴因其與胃腑經絡的密切聯繫，配合其他穴位，可以治療多種胃部疾病。其配伍的原理在於根據病症的性質，選擇相應的經絡和穴位，通過協同作用，達到治療的目的。  需注意，以上僅為穴位配伍的基本原理，實際應用中需結合患者的具體病情，由專業醫師進行診斷和治療。",
+      "reason": "SOL 2026-12-29 裁定 A-1:配穴欄舊深度換成定稿",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.165 \"Obliquely 0.5-0.8 cun.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-1"
+        }
+      ],
+      "expect": "1. 胃俞穴配中脘穴：此為俞募配穴法。中脘穴位於腹部，為胃之募穴。俞穴(胃俞)主治臟腑背俞之病，募穴(中脘)主治臟腑募原之病。此配伍法通過調和臟腑氣機，達到理氣和胃之效。原理是利用胃俞穴調節胃之背俞之氣，中脘穴調節胃之募原之氣，雙管齊下，共同治療胃痛、嘔吐等症狀。\n\n2. 胃俞穴配上巨虛穴、三陰交穴：此配伍具有健脾利濕的作用，適用於泄瀉、痢疾等症狀。上巨虛穴屬於足陽明胃經，三陰交穴屬於足太陰脾經，與胃俞穴共同作用，從脾胃入手調理水液代謝，健脾燥濕，從根本上治療泄瀉、痢疾。\n\n3. 胃俞穴配內關穴、梁丘穴：此配伍具有寬中和胃止痛的作用，適用於胃痙攣、胰腺炎等症狀。內關穴屬手厥陰心包經，具有寧心安神、寬胸理氣的功效；梁丘穴屬足陽明胃經，具有疏通經絡、調和脾胃的作用。此配伍通過三穴共同作用，從心包、胃經以及膀胱經入手，以達到寬中和胃、止痛的效果。\n\n刺灸法：寒則補之灸之，熱則瀉之。針刺方法一般向椎體方向斜刺0.5～0.8寸，或直刺0.5～0.8寸，局部酸脹感可擴散至腰部及腹部。  此說明針灸手法需根據病症寒熱虛實辨證施治，並需注意針刺深度及方向，以達到最佳治療效果。\n\n總之，胃俞穴因其與胃腑經絡的密切聯繫，配合其他穴位，可以治療多種胃部疾病。其配伍的原理在於根據病症的性質，選擇相應的經絡和穴位，通過協同作用，達到治療的目的。  需注意，以上僅為穴位配伍的基本原理，實際應用中需結合患者的具體病情，由專業醫師進行診斷和治療。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.BL45.combine_points_zh",
+      "op": "correct",
+      "record_id": "BL45",
+      "field": "combine_points_zh",
+      "value": "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：\n\n1. 配大椎、肩外俞穴治肩背痛：\n\n原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。\n\n2. 配定喘、膻中穴治咳嗽、氣喘：\n\n原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。\n\n3. 配大椎、外關穴治熱病、瘧疾：\n\n原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。\n\n刺灸法：\n\n針刺：本穴具有氣胸風險。針刺須遵循本卡已裁定的針刺安全規範，不得加深進針；無法確認安全解剖路徑時不得針刺。\n\n艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。",
+      "reason": "SOL 2026-12-29 裁定 A-2:配穴欄舊深度換成定稿",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.184 \"Obliquely and inferiorly 0.3 - 0.5 cun\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-2"
+        }
+      ],
+      "expect": "譩譆穴，位於人體背部，第7頸椎棘突下，旁開1.5寸。其功效主要與肺、膀胱經相關，具有理氣寬胸、止咳平喘、解表清熱等作用。以下分析其常見配伍：\n\n1. 配大椎、肩外俞穴治肩背痛：\n\n原理：大椎穴為督脈穴位，總督一身之陽氣，具有疏通經絡、宣通氣血的作用；肩外俞穴位於膀胱經，主治肩背部疼痛。譩譆穴與肩背部肌肉筋膜關係密切，三穴合用，可有效疏通膀胱經及督脈，緩解肩背部肌肉緊張，消除疼痛。\n\n2. 配定喘、膻中穴治咳嗽、氣喘：\n\n原理：定喘穴、膻中穴皆為治療呼吸系統疾病的要穴，定喘穴屬手太陰肺經，膻中穴為任脈穴，為氣機樞紐。譩譆穴與肺經相通，三穴合用，可以宣通肺氣，理氣寬胸，從而達到止咳平喘的效果。\n\n3. 配大椎、外關穴治熱病、瘧疾：\n\n原理：大椎穴具有清熱解表的作用；外關穴屬於小腸經，具有清熱瀉火的功能。譩譆穴配合二穴，可增強清熱解表、截瘧之效，尤其適用於表邪兼有肺熱的熱病和瘧疾。\n\n刺灸法：\n\n針刺：一般向椎體方向斜刺0.5～0.8寸，局部酸脹感為佳。需注意避免深刺，以免造成氣胸。\n\n艾灸：艾炷灸3～5壯，艾條灸5～10分鐘。寒則補之灸之，熱則瀉之。  這與辨證論治的原則相符，根據患者體質寒熱虛實調整施治方法。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.ST12.evidence",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "evidence",
+      "value": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。",
+      "reason": "SOL 2026-12-29 裁定 A-3:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-3"
+        }
+      ],
+      "expect": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。\n\n現代研究發現，針刺治療面神經麻痹，主穴取患側缺盆，配以賂風、頰車、地倉、下關、四白等，先直刺或斜剌缺盆0.3~0.5寸，後刺配穴，得氣後施以平補平瀉手法，留針15分鐘，總有效率97.5%。\n\n針刺治療頑固性呃逆，取缺盆穴，毫針沿鎖骨後緣向下斜刺0.5~0.8寸，治療68例，在1~5次內均痊癒。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.ST12.cloudtcm_detail",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "cloudtcm_detail",
+      "value": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。",
+      "reason": "SOL 2026-12-29 裁定 A-3:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-3"
+        }
+      ],
+      "expect": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。\n\n現代研究發現，針刺治療面神經麻痹，主穴取患側缺盆，配以賂風、頰車、地倉、下關、四白等，先直刺或斜剌缺盆0.3~0.5寸，後刺配穴，得氣後施以平補平瀉手法，留針15分鐘，總有效率97.5%。\n\n針刺治療頑固性呃逆，取缺盆穴，毫針沿鎖骨後緣向下斜刺0.5~0.8寸，治療68例，在1~5次內均痊癒。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.ST12.modern_research_zh",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "modern_research_zh",
+      "value": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。",
+      "reason": "SOL 2026-12-29 裁定 A-3:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-3"
+        }
+      ],
+      "expect": "缺盆穴功效「宣散外邪、止咳定喘」。主治咳嗽、氣喘、咽喉腫痛、缺盆中痛、扁桃體炎、頸淋巴結核。\n\n現代研究發現，針刺治療面神經麻痹，主穴取患側缺盆，配以賂風、頰車、地倉、下關、四白等，先直刺或斜剌缺盆0.3~0.5寸，後刺配穴，得氣後施以平補平瀉手法，留針15分鐘，總有效率97.5%。\n\n針刺治療頑固性呃逆，取缺盆穴，毫針沿鎖骨後緣向下斜刺0.5~0.8寸，治療68例，在1~5次內均痊癒。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.ST12.modern_research_en",
+      "op": "correct",
+      "record_id": "ST12",
+      "field": "modern_research_en",
+      "value": "Actions: disperses external pathogens, relieves cough and calms wheezing. Main indications: cough, wheezing, sore throat, supraclavicular fossa pain, tonsillitis, cervical lymph node tuberculosis.",
+      "reason": "SOL 2026-12-29 裁定 A-3:原英文欄只剩標點與數字,改成留下那句中文的英譯(Claude 譯,SOL 沒看過)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.66 \"0.3 - 0.5 cun. Avoid puncturing the artery. Avoid deep insertion. Needle with extreme caution.\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-3"
+        }
+      ],
+      "expect": "「、」。、、、、、。\n\n，，，、、、、，0.3~0.5，，，15，97.5%。\n\n，，0.5~0.8，68，1~5。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.evidence",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "evidence",
+      "value": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。",
+      "reason": "SOL 2026-12-29 裁定 A-4:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-4"
+        }
+      ],
+      "expect": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。\n\n現代研究發現，針刺衝門等穴治療下肢深靜脈血栓，取患側衝門、急脈、箕門、血海等穴，穴位皆探刺 1 ~1.5 寸，效果顯效。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.cloudtcm_detail",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "cloudtcm_detail",
+      "value": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。",
+      "reason": "SOL 2026-12-29 裁定 A-4:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-4"
+        }
+      ],
+      "expect": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。\n\n現代研究發現，針刺衝門等穴治療下肢深靜脈血栓，取患側衝門、急脈、箕門、血海等穴，穴位皆探刺 1 ~1.5 寸，效果顯效。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.modern_research_zh",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "modern_research_zh",
+      "value": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。",
+      "reason": "SOL 2026-12-29 裁定 A-4:研究段整段撤下,只留功效主治;原文在 expect",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-4"
+        }
+      ],
+      "expect": "沖門穴功效「降逆利濕，理氣消痔」， 主治 腹痛、痔瘡、疝氣、小便不利，胎氣上衝。\n\n現代研究發現，針刺衝門等穴治療下肢深靜脈血栓，取患側衝門、急脈、箕門、血海等穴，穴位皆探刺 1 ~1.5 寸，效果顯效。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.modern_research_en",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "modern_research_en",
+      "value": "Actions: descends counterflow, drains dampness, regulates Qi and reduces hemorrhoids. Main indications: abdominal pain, hemorrhoids, hernia, difficult urination, upward-rushing fetal Qi.",
+      "reason": "SOL 2026-12-29 裁定 A-4:原英文欄只剩標點與數字,改成留下那句中文的英譯(Claude 譯,SOL 沒看過)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "curriculum/acupoints/AP Point Book (1).md",
+          "locator": "p.106 \"Perpendicularly 0.5 - 1.0 cun CAUTION: AVOID THE BLOOD VESSEL\""
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-4"
+        }
+      ],
+      "expect": "「，」，  、、、，。\n\n，，、、、， 1 ~1.5 ，。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.cautions",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "cautions",
+      "value": "重要血管區，避開股動脈\n孕期、腹股溝腫塊或血管病變需專業操作。\n⚠️ 避開股靜脈與股動脈。\n疑似深靜脈血栓（DVT）時，暫停本次針灸治療，不得針刺疑似患側，應立即安排當日醫療評估。若無法及時取得當日評估，須立即前往急診。若出現呼吸困難、胸痛、咳血或暈厥等疑似肺栓塞症狀，須立即撥打 911。",
+      "reason": "SOL 2026-12-29 裁定 A-5:新增 DVT／肺栓塞警示",
+      "sources": [
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/blood-clots/about/",
+          "locator": "signs and symptoms of DVT and PE"
+        },
+        {
+          "type": "guideline",
+          "id": "https://www.nice.org.uk/guidance/ng158",
+          "locator": "NG158(SOL 開啟核對;Claude 沒有另外核對)"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-5"
+        }
+      ],
+      "expect": "重要血管區，避開股動脈\n孕期、腹股溝腫塊或血管病變需專業操作。\n⚠️ 避開股靜脈與股動脈。"
+    },
+    {
+      "item_id": "sol_needling_20261229.b3.SP12.cautions_zh",
+      "op": "correct",
+      "record_id": "SP12",
+      "field": "cautions_zh",
+      "value": [
+        "重要血管區，避開股動脈",
+        "孕期、腹股溝腫塊或血管病變需專業操作。",
+        "⚠️ 避開股靜脈與股動脈。",
+        "疑似深靜脈血栓（DVT）時，暫停本次針灸治療，不得針刺疑似患側，應立即安排當日醫療評估。若無法及時取得當日評估，須立即前往急診。若出現呼吸困難、胸痛、咳血或暈厥等疑似肺栓塞症狀，須立即撥打 911。"
+      ],
+      "reason": "SOL 2026-12-29 裁定 A-5:新增 DVT／肺栓塞警示",
+      "sources": [
+        {
+          "type": "url",
+          "id": "https://www.cdc.gov/blood-clots/about/",
+          "locator": "signs and symptoms of DVT and PE"
+        },
+        {
+          "type": "guideline",
+          "id": "https://www.nice.org.uk/guidance/ng158",
+          "locator": "NG158(SOL 開啟核對;Claude 沒有另外核對)"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "A-5"
+        }
+      ],
+      "expect": [
+        "重要血管區，避開股動脈",
+        "孕期、腹股溝腫塊或血管病變需專業操作。",
+        "⚠️ 避開股靜脈與股動脈。"
       ]
     }
   ]
