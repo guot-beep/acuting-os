@@ -10,7 +10,7 @@ Production Authorization = NOT_GRANTED。這裡只改待審稿,正式資料 0 �
 
 ## 線上現在就有的句子
 
-`live_stroke_wording.patch.json`:3 張症狀卡 5 句,中英 8 條,只換中風警訊用字,可以單獨核准。
+`live_stroke_wording.patch.json`:3 張症狀卡 7 句,中英 12 條,只換中風警訊用字,可以單獨核准。其中 2 句(口眼歪斜、口齒不清的紅旗列「立即就醫」)SOL 沒逐句列到,是照 E2-Q1 通則延伸的(item_id 帶 `.ext.`)。
 先套它的話,P18 第 2 批那 8 條的 `expect` 要重抓。
 
 ## 跟「整句取代」不同的地方(2 處)

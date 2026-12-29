@@ -470,6 +470,190 @@
           "verified_at": "2026-12-18"
         }
       ]
+    },
+    {
+      "item_id": "sol_e1_e2_live.ext.facial_deviation.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.facial_deviation",
+      "field": "red_flags_zh",
+      "expect": [
+        "突然出現面部下垂 → 視為中風可能，立即就醫（醫療指引明確不建議自行分辨是貝爾氏麻痺或中風）",
+        "合併言語喪失（失語）",
+        "合併突發視力喪失或複視",
+        "合併突發平衡或協調喪失",
+        "合併劇烈頭痛、頸部僵硬、噁心嘔吐",
+        "合併抽搐、突發記憶喪失或人格／情緒改變",
+        "合併視覺、聽覺、嗅覺、味覺或觸覺任何一種突然喪失"
+      ],
+      "expect_basis": "main@8b110401",
+      "value": [
+        "突然出現面部下垂 → 視為中風可能，立即撥打 911（醫療指引明確不建議自行分辨是貝爾氏麻痺或中風）",
+        "合併言語喪失（失語）",
+        "合併突發視力喪失或複視",
+        "合併突發平衡或協調喪失",
+        "合併劇烈頭痛、頸部僵硬、噁心嘔吐",
+        "合併抽搐、突發記憶喪失或人格／情緒改變",
+        "合併視覺、聽覺、嗅覺、味覺或觸覺任何一種突然喪失"
+      ],
+      "reason": "延伸:SOL 沒有逐句列到這一句,照 E2-Q1 通則(疑似急性中風一律立即撥打 911)改,避免同一張卡前後不一致。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e1_e2_live.ext.facial_deviation.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.facial_deviation",
+      "field": "red_flags_en",
+      "expect": [
+        "Facial drooping appearing suddenly → treat as possible stroke, seek care immediately (guidance explicitly advises against trying to self-distinguish Bell's palsy from stroke)",
+        "Accompanying loss of speech (aphasia)",
+        "Accompanying sudden vision loss or double vision",
+        "Accompanying sudden loss of balance/coordination",
+        "Accompanying sudden severe headache, neck stiffness, nausea/vomiting",
+        "Accompanying seizures, sudden memory loss, or personality/emotional change",
+        "Sudden loss of any sense (vision, hearing, smell, taste, touch) alongside the facial asymmetry"
+      ],
+      "expect_basis": "main@8b110401",
+      "value": [
+        "Facial drooping appearing suddenly → treat as possible stroke, call 911 immediately (guidance explicitly advises against trying to self-distinguish Bell's palsy from stroke)",
+        "Accompanying loss of speech (aphasia)",
+        "Accompanying sudden vision loss or double vision",
+        "Accompanying sudden loss of balance/coordination",
+        "Accompanying sudden severe headache, neck stiffness, nausea/vomiting",
+        "Accompanying seizures, sudden memory loss, or personality/emotional change",
+        "Sudden loss of any sense (vision, hearing, smell, taste, touch) alongside the facial asymmetry"
+      ],
+      "reason": "延伸:SOL 沒有逐句列到這一句,照 E2-Q1 通則(疑似急性中風一律立即撥打 911)改,避免同一張卡前後不一致。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e1_e2_live.ext.slurred_speech.red_flags_zh",
+      "op": "correct",
+      "record_id": "sym.slurred_speech",
+      "field": "red_flags_zh",
+      "expect": [
+        "突發言語含糊 → 視為中風可能，立即就醫",
+        "合併一側臉部下垂",
+        "合併一側手臂或肢體無力，或雙臂上舉時單側下垂",
+        "合併突發意識混亂、視力改變或劇烈頭痛",
+        "合併肢體協調喪失或步態不穩",
+        "合併吞嚥困難、反覆嗆咳，有吸入性肺炎風險"
+      ],
+      "expect_basis": "main@8b110401",
+      "value": [
+        "突發言語含糊 → 視為中風可能，立即撥打 911",
+        "合併一側臉部下垂",
+        "合併一側手臂或肢體無力，或雙臂上舉時單側下垂",
+        "合併突發意識混亂、視力改變或劇烈頭痛",
+        "合併肢體協調喪失或步態不穩",
+        "合併吞嚥困難、反覆嗆咳，有吸入性肺炎風險"
+      ],
+      "reason": "延伸:SOL 沒有逐句列到這一句,照 E2-Q1 通則(疑似急性中風一律立即撥打 911)改,避免同一張卡前後不一致。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_e1_e2_live.ext.slurred_speech.red_flags_en",
+      "op": "correct",
+      "record_id": "sym.slurred_speech",
+      "field": "red_flags_en",
+      "expect": [
+        "Sudden onset of slurred speech → treat as possible stroke, seek care immediately",
+        "Accompanying one-sided facial drooping",
+        "Accompanying one-sided arm/limb weakness, or one arm drifting down when both are raised",
+        "Accompanying sudden confusion, vision changes, or severe headache",
+        "Accompanying sudden loss of coordination or unsteady gait",
+        "Accompanying swallowing difficulty or repeated coughing, raising aspiration pneumonia risk"
+      ],
+      "expect_basis": "main@8b110401",
+      "value": [
+        "Sudden onset of slurred speech → treat as possible stroke, call 911 immediately",
+        "Accompanying one-sided facial drooping",
+        "Accompanying one-sided arm/limb weakness, or one arm drifting down when both are raised",
+        "Accompanying sudden confusion, vision changes, or severe headache",
+        "Accompanying sudden loss of coordination or unsteady gait",
+        "Accompanying swallowing difficulty or repeated coughing, raising aspiration pneumonia risk"
+      ],
+      "reason": "延伸:SOL 沒有逐句列到這一句,照 E2-Q1 通則(疑似急性中風一律立即撥打 911)改,避免同一張卡前後不一致。",
+      "sources": [
+        {
+          "type": "textbook",
+          "title": "Bickley LS. Bates Guide to Physical Examination and History Taking (13th ed.)",
+          "locator": "Clinical Reasoning, History & Physical Exam",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "textbook",
+          "title": "Maciocia G. Diagnosis in Chinese Medicine (2nd ed.) & WHO International Standard Terminologies on TCM (2022)",
+          "locator": "Symptom Differentiation & Pattern Links",
+          "verified_at": "2026-12-18"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus Medical Encyclopedia — Symptom Triage & Warning Signs (NLM/NIH)",
+          "locator": "https://medlineplus.gov/symptoms.html",
+          "url": "https://medlineplus.gov/symptoms.html",
+          "verified_at": "2026-12-18"
+        }
+      ]
     }
   ]
 }
