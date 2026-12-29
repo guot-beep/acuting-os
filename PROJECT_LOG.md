@@ -29,6 +29,15 @@
 - 病人紙本不變,仍是中文;畫面上有一句說明。病歷原文、可編輯的病人文字、藥名表格照原樣顯示。
 - 重現:`node scripts/test-c8-rc-integration.js`。
 
+## 2026-12-29 — 整合佇列更新、D42 檢查卡分層、針刺第三批成稿、SOL 題組 S2–S5(Claude;Ting「SOL Dispatch — Integration Controller」;修 bug)
+
+- **佇列**(對照 main `6e5ce453`):51 包,待整合 26、已入庫 7、已取代 9、研究文件 9;待核准 4,198 條、擋下 0、可直接入庫 0。P20 34/35 張已入庫。P21、P22、P24 對到最新交付。第十七輪退 6 條引文。
+- **D42**:檢查卡 `tier` 必填,Core 50/50、臨床延伸 0;9 張候選沒有入庫。Spurling 併在 `exam.cervical_compression`。**修 bug**:檢查卡頁搜不到別名與含彎引號的字,現在 117 個別名都搜得到。CI 加 `node scripts/test-exam-tiers.js`。
+- **針刺第三批**(REVIEW_ONLY):84 穴 456 條,擋下 0。80 穴 433 條等 Ting;BL21、BL45、ST12、SP12 共 23 條先不入庫,因為守門一解除,同卡別欄的舊深度會重新印出來。副本模擬入庫 433 條,CI 的 15 支穴位相關檢查都過。
+- **驗證器**:`validate-acupoint-standard.js` 認得「針刺方向及深度尚待…審核」(LR12);`test-point-depth-dossier.js` 五穴改成對 SOL 裁定的上限檢查,負控抓得到。
+- **SOL 題組** S2–S5 在 `docs/research_packs/sol_batches_20261229/`,還沒送。延伸檢查 9 張的操作步驟都沒有來源支持。
+- 醫學正式資料 0 筆變動(檢查卡只加 `tier` 欄位)。
+
 ## 2026-12-29 — Package 20 第四、五輪:20 張新卡入庫(Claude;Ting「SOL 審完了，把核准的卡整合上線」「P20 你改」)
 
 - 病症 13(燒燙傷、減重手術術後、腹膜炎、披衣菌、淋病、自殺意念、蝨病、MRSA、食源性疾病、鴉片類使用障礙、乳房腫塊、麻疹、植入裝置)、補充劑 6(消化酵素、山金車、DHEA、瓜拿納、5-HTP、育亨賓)、經外奇穴 1(肩前)。P20 累計入庫 34 張,只剩 `cond.labor_preparation` 等產科審核者。

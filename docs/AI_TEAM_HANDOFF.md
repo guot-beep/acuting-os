@@ -30,8 +30,24 @@
 ## 2026-12-27 Claude:Ting 12/25 治理裁定已登記 → [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md)
 
 - **唯一正式整合負責人是 Claude Code。** 其他線交分支與 SHA,不自己併 main。
-- P24 已開派工單(只限 staging);理學檢查分 Core 50 與 Extension 10(D42);衛教 Mode B 維持關閉(D41)。
+- P24 已開派工單(只限 staging);理學檢查分 Core 50 與 Extension 9(D42;2026-12-29 Spurling 併回 Core);衛教 Mode B 維持關閉(D41)。
 - 治理授權不是臨床核准。AcuTing Play 不在範圍。
+
+## ▶ 給 Codex:Study Hub「臨床延伸」區塊(D42,2026-12-29,Claude 交接)
+
+資料層已做好:`K.clinicalExams.records[].tier` 是 `core_exam` 或 `clinical_extension`。現在 Core 50、延伸 0;9 張延伸卡還沒過臨床審核,**不要自己放資料**。
+
+| 要做 | 邊界 |
+|---|---|
+| `js/study-hub.js` 加一塊獨立的「臨床延伸」 | 只列 `tier === "clinical_extension"`。0 張時整塊不顯示。文字寫明「不在 SWCS2 Lab 50 項內」 |
+| Core 的分母、進度、題庫 | 維持現在的 `exams`(第 33 行靠 `curriculum_refs` 過濾,延伸卡天然進不來)。不要改成 `records.length` |
+| 延伸卡的進度 | 自己計數,不加進 Core,也不混進同一個百分比 |
+| `js/study-cee.js` 題庫 | 不收延伸卡 |
+| 首頁全站搜尋 | `app.js` 的 `unifiedSearch` 沒有檢查卡這一組,搜「Spurling」找不到。要加一組,比對名稱與 `aliases`;檢查卡頁自己的搜尋已修好 |
+| P24 找到的 QA-UI-01、QA-UI-02 | 見分支 `antigravity/p24-*` @ `3a2f850c` 的 `data/staging/package24/CODEX_2330_HANDOFF.md` |
+
+- 不要動:`needlingDepthConflict`、`withholdDepth`、`clinical_exams.json`、`validate-exam-standard.js`。
+- 驗收:`node scripts/test-exam-tiers.js`(用 9 張合成延伸卡測 Core 仍是 50)、`node scripts/validate-study-cee.js`,再加一條「延伸區塊只列延伸卡」的測試。交分支與 SHA,不推 main。
 
 ## ▶ 給 Codex:12/22 22:45 起的工程優先序(唯一清單,做完一條再開下一條)
 
