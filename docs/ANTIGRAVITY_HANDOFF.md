@@ -9,7 +9,7 @@
 
 ## 派工索引
 
-> 由 `data/ingest/review_queue.json` 產生(2026-12-27 治理登記,對照 main `1d2c103b`,47 包,**退件 55 條、閘門擋下 2 條**,待核准 3,790 條,可直接入庫 0 條;合併順序見 [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md))。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
+> 由 `data/ingest/review_queue.json` 產生(2026-12-27 治理登記,對照 main `1d2c103b`,47 包,**退件 55 條、閘門擋下 0 條**,待核准 3,792 條,可直接入庫 0 條;合併順序見 [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md))。「待核准」不等於可入庫;核准一律逐條寫在 `data/ingest/approvals/`。
 > P05(exams `d5e93161` · pharm `aee2669b` · clinical `5a6a44d8`)已落地 `66b404d2`,不在表內。
 
 | package_id | 分支 @ HEAD | 閘門(check 實測) | 狀態 |
@@ -77,7 +77,7 @@
   2. `field_sources` 改成原文引句格式。
   3. 六張的準確度照來源重抄:Spurling、Lachman、Thessaly、Phalen、腕部 Tinel、10 g 單絲。逐張理由在 `data/staging/package22_returned/p22_returned.json`。Lachman 另外不要連到半月板損傷與膝關節炎。
 - **R4 / P23**:Mode B 維持關閉。照第十五、十六輪改稿即可,這次裁定不是上線授權。
-- **P13 第 2 批**:攝護腺肥大、勃起功能障礙的 `sources` 要保留線上原有兩筆(含 12/24 補的針灸回顧),新的指引加在後面。這兩條由 Claude 改,不用重交。
+- **P13 第 2 批**:攝護腺肥大、勃起功能障礙的 `sources` 要保留線上原有兩筆(含 12/24 補的針灸回顧),新的指引加在後面。Claude 已於 2026-12-28 改好,不用重交。
 - **合併順序與已取代的舊稿**:看 [INTEGRATION_QUEUE](INTEGRATION_QUEUE.md)。列為 SUPERSEDED 的不要再重交。
 
 ### 📋 P21、P22、P23、夜間整理 Track A–F — 補登派工(2026-12-23,**只限研究與 staging**)

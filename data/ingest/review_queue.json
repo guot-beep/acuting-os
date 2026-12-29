@@ -21,8 +21,8 @@
     "superseded": 7,
     "legacy_or_research": 12,
     "ready": 0,
-    "needs_approval": 3790,
-    "blocked": 2,
+    "needs_approval": 3792,
+    "blocked": 0,
     "awaiting": {
       "ting": 1295,
       "sol": 1743,
@@ -687,7 +687,6 @@
       "architecture_review": "partial",
       "integration_readiness": "not_ready",
       "blockers": [
-        "2026-12-27 對 main f93e6e04 重跑,2 條擋下:攝護腺肥大與勃起功能障礙的 sources 會洗掉 12/24 補上的針灸系統性回顧(PMID 28376120、42364146)。要改成「原有兩筆 + 新的一筆」",
         "第一批請核名單:data/staging/p13_first_batch_20261222/approval_request.json(三批共 383 條、80 張卡),等 Ting 核准醫學內容",
         "風險因子的「可不可以介入」中英不同、一列混了兩種:Claude 三批共改判 25 列、拆列 26 列、移除 1 列,還沒有人複核,請 SOL 抽看",
         "來源曾印成「PMID:undefined」,Claude 已從英文側補回真的 PMID;54 條研究包自評的證據等級移到 author_note,不印在卡上",
@@ -706,18 +705,18 @@
           "p13_batch2_29_conditions.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 227,
-        "blocked": 2,
+        "needs_approval": 229,
+        "blocked": 0,
         "awaiting": {
-          "architecture": 227,
-          "ting": 25,
+          "architecture": 229,
+          "ting": 27,
           "sol": 58,
           "clinical_safety": 58
         },
         "no_sol_or_ting_gate": 144,
         "note": "數字以 claude_lift 那份為準"
       },
-      "architecture_review_note": "2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
+      "architecture_review_note": "2026-12-28:攝護腺肥大、勃起功能障礙的 sources 改成保留線上兩筆(含 PMID 28376120、42364146)再加新指引一筆,擋下 2 → 0。2026-12-23 第五輪:重交稿逐條對過舊版;修正稿在 claude_lift;11 包一起模擬入庫,病症/證型/症狀驗證器 0 缺陷、棘輪沒有退步。",
       "claude_lift": "data/staging/queue_lift_20261223/p13_batch2_29_conditions.patch.json",
       "integration": {
         "state": "BLOCKED",
@@ -728,7 +727,7 @@
         "owns": [
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "先修 2 條被擋的 sources,再等 SOL 與 Ting"
+        "next": "等 SOL 與 Ting"
       }
     },
     {
@@ -2211,8 +2210,8 @@
         "package13_batch2",
         "main"
       ],
-      "finding": "攝護腺肥大、勃起功能障礙的 sources 會洗掉 12/24 上線的兩筆針灸出處",
-      "resolution": "閘門已擋;改成保留原有兩筆再加新的一筆"
+      "finding": "攝護腺肥大、勃起功能障礙的 sources 原稿會洗掉 12/24 上線的兩筆針灸出處",
+      "resolution": "2026-12-28 已改:保留線上原有的,再加新指引一筆;閘門擋下 0"
     },
     {
       "packages": [
