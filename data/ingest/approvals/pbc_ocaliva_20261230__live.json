@@ -1,0 +1,38 @@
+{
+ "contract": "acuting-knowledge-approvals-v1",
+ "package_id": "pbc_ocaliva_20261230",
+ "batch": "live",
+ "registered_by": "Claude",
+ "registered_at": "2026-12-30",
+ "basis": {
+  "ting": "「核准，推上 main」(Ting 2026-12-30,回答「你核准這兩句中英文改法，並同意 CI 全綠後推上 main 嗎？」)",
+  "sol_and_clinical_safety": "SOL 沒有看過;核准前已向 Ting 說明,並說明先上線再補送 SOL。「仍在使用者應儘速聯絡肝膽專科，不可自行停藥或換藥」沒有直接出處,依處方藥通則撰寫,也已說明。",
+  "architecture": "既有欄位"
+ },
+ "approvals": {
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "not_reviewed",
+   "clinical_safety": "not_reviewed"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "not_reviewed",
+   "clinical_safety": "not_reviewed"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "not_reviewed",
+   "clinical_safety": "not_reviewed"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "not_reviewed",
+   "clinical_safety": "not_reviewed"
+  }
+ }
+}

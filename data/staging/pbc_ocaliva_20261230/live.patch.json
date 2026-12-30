@@ -1,0 +1,178 @@
+{
+ "contract": "acuting-knowledge-patch-v1",
+ "package_id": "pbc_ocaliva_20261230",
+ "batch": "live",
+ "branch": "claude/pbc-ocaliva-live-20261230",
+ "base_main_sha": "73a2549f",
+ "status": "REVIEW_ONLY",
+ "scope": "原發性膽汁性膽管炎卡 western_context 中英各一句:移除已撤市的 obeticholic acid 建議,並補出處。",
+ "created_at": "2026-12-30",
+ "items": [
+  {
+   "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "conditions",
+   "record_id": "cond.primary_biliary_cholangitis",
+   "field": "western_context_zh",
+   "expect": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對 UDCA 反應不佳者可考慮加用 obeticholic acid 等第二線藥物;長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。",
+   "expect_basis": "main@73a2549f",
+   "value": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對 UDCA 反應不佳或無法耐受者，由肝膽專科評估是否使用 elafibranor 或 seladelpar 等第二線藥物；obeticholic acid（Ocaliva）因嚴重肝損傷疑慮，已於 2025 年 9 月應 FDA 要求撤出美國市場，仍在使用者應儘速聯絡肝膽專科，不可自行停藥或換藥；長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。",
+   "reason": "obeticholic acid (Ocaliva) 2025-09 已應 FDA 要求在美國撤市;改列現行二線藥並提醒仍在使用者。只換這一句。",
+   "sources": [
+    {
+     "type": "guideline",
+     "url": "https://doi.org/10.1053/j.gastro.2026.08.025",
+     "locator": "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis. Gastroenterology 2026. PMID 42914292 (abstract read)",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d78aa14f-6ec1-4b1d-a4ae-e48658137a25",
+     "locator": "IQIRVO (elafibranor) US label 2026-08-11, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f79d98-135c-40b2-a585-6996c04e599c",
+     "locator": "LIVDELZI (seladelpar) US label 2026-02-03, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://www.hcplive.com/view/intercept-voluntarily-withdrawals-obeticholic-acid-ocaliva-for-pbc-from-us-market",
+     "locator": "HCPLive 2025-09-11: Ocaliva withdrawn from the US market after an FDA request",
+     "verified_at": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "conditions",
+   "record_id": "cond.primary_biliary_cholangitis",
+   "field": "field_sources.western_context_zh",
+   "expect": [
+    "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+   ],
+   "expect_basis": "main@73a2549f",
+   "value": [
+    "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+    "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+    "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+    "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
+   ],
+   "reason": "保留原出處,補上新句的來源。",
+   "sources": [
+    {
+     "type": "guideline",
+     "url": "https://doi.org/10.1053/j.gastro.2026.08.025",
+     "locator": "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis. Gastroenterology 2026. PMID 42914292 (abstract read)",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d78aa14f-6ec1-4b1d-a4ae-e48658137a25",
+     "locator": "IQIRVO (elafibranor) US label 2026-08-11, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f79d98-135c-40b2-a585-6996c04e599c",
+     "locator": "LIVDELZI (seladelpar) US label 2026-02-03, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://www.hcplive.com/view/intercept-voluntarily-withdrawals-obeticholic-acid-ocaliva-for-pbc-from-us-market",
+     "locator": "HCPLive 2025-09-11: Ocaliva withdrawn from the US market after an FDA request",
+     "verified_at": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_en",
+   "revision": 1,
+   "op": "correct",
+   "collection": "conditions",
+   "record_id": "cond.primary_biliary_cholangitis",
+   "field": "western_context_en",
+   "expect": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). Patients with inadequate UDCA response may be considered for second-line agents such as obeticholic acid. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction.",
+   "expect_basis": "main@73a2549f",
+   "value": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). For patients with an inadequate response to UDCA or who cannot tolerate it, a liver specialist evaluates second-line agents such as elafibranor or seladelpar. Obeticholic acid (Ocaliva) was withdrawn from the US market in September 2025 at the FDA's request because of concerns about serious liver injury; anyone still taking it should contact their liver specialist promptly and should not stop or switch medication on their own. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction.",
+   "reason": "obeticholic acid (Ocaliva) 2025-09 已應 FDA 要求在美國撤市;改列現行二線藥並提醒仍在使用者。只換這一句。",
+   "sources": [
+    {
+     "type": "guideline",
+     "url": "https://doi.org/10.1053/j.gastro.2026.08.025",
+     "locator": "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis. Gastroenterology 2026. PMID 42914292 (abstract read)",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d78aa14f-6ec1-4b1d-a4ae-e48658137a25",
+     "locator": "IQIRVO (elafibranor) US label 2026-08-11, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f79d98-135c-40b2-a585-6996c04e599c",
+     "locator": "LIVDELZI (seladelpar) US label 2026-02-03, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://www.hcplive.com/view/intercept-voluntarily-withdrawals-obeticholic-acid-ocaliva-for-pbc-from-us-market",
+     "locator": "HCPLive 2025-09-11: Ocaliva withdrawn from the US market after an FDA request",
+     "verified_at": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_en",
+   "revision": 1,
+   "op": "correct",
+   "collection": "conditions",
+   "record_id": "cond.primary_biliary_cholangitis",
+   "field": "field_sources.western_context_en",
+   "expect": [
+    "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+   ],
+   "expect_basis": "main@73a2549f",
+   "value": [
+    "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+    "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+    "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+    "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
+   ],
+   "reason": "保留原出處,補上新句的來源。",
+   "sources": [
+    {
+     "type": "guideline",
+     "url": "https://doi.org/10.1053/j.gastro.2026.08.025",
+     "locator": "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis. Gastroenterology 2026. PMID 42914292 (abstract read)",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d78aa14f-6ec1-4b1d-a4ae-e48658137a25",
+     "locator": "IQIRVO (elafibranor) US label 2026-08-11, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89f79d98-135c-40b2-a585-6996c04e599c",
+     "locator": "LIVDELZI (seladelpar) US label 2026-02-03, section 1",
+     "verified_at": "2026-12-30"
+    },
+    {
+     "type": "url",
+     "url": "https://www.hcplive.com/view/intercept-voluntarily-withdrawals-obeticholic-acid-ocaliva-for-pbc-from-us-market",
+     "locator": "HCPLive 2025-09-11: Ocaliva withdrawn from the US market after an FDA request",
+     "verified_at": "2026-12-30"
+    }
+   ]
+  }
+ ]
+}
