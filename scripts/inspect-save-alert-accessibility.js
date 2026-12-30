@@ -37,8 +37,13 @@ for(const f of ['case','soap']){
   observer.disconnect();return records;
  },f+'Form');
  assert.equal(await error.innerText(),message);
+ assert.deepEqual(mutations,[],f+" alert changed after identical invalid submit");
  await field.fill('Synthetic correction');
  assert.equal(await error.isVisible(),false);
+ await field.fill('');
+ await form.evaluate(n=>n.requestSubmit());
+ assert.match(await error.ariaSnapshot(),/alert/);
+ assert.equal(await error.innerText(),message);
  await page.locator('#'+f+'Dialog').evaluate(n=>n.close());
  results.push({form:f,ax:snap,repeatDomMutations:mutations,clearsOnInput:true});
 }

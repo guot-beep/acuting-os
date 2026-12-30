@@ -45,6 +45,8 @@ Keep existing Tier A/B/C and every warning verbatim. Group by existing clinical 
 
 ### A11Y-03 Chromium evidence on 97a4ce2f
 
+Follow-up on c517: the shared save-error renderer keeps an already-visible alert unchanged when its message is identical. SOAP pre/post validation uses that renderer and the existing static alert role. In the in-memory practice site, repeated native validation changes fell from one text mutation to zero in both forms. Correcting the field clears the alert and a later invalid submit can show it again. Narrator speech remains NOT_TESTED because system audio capture is unavailable to the active model.
+
 Run `node scripts/inspect-save-alert-accessibility.js` with local Playwright and Chromium. The script opens only the in-memory practice server and strips production education scripts from the test page. It records the two accessible alerts and the mutations after a repeated invalid submit in `tmp/a11y-save-alerts.json`.
 
 Case and SOAP forms each expose one alert in the Chromium accessibility tree. Correcting the invalid field hides the alert, and the synthetic case-store revision stays unchanged. Repeating the same invalid submit creates one `childList` mutation per alert even though its text is identical. Screen reader speech remains NOT_TESTED. The SOAP check sets the synthetic Subjective field to required in the browser to exercise native validation.

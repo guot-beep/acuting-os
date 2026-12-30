@@ -12271,7 +12271,15 @@ function renderDraftBanner(bannerEl, draft, onRestore, onDiscard) {
 // nothing visible happens. Report only the FIRST invalid field (by DOM
 // order) so a form with several bad fields doesn't thrash the scroll/message
 // on every one of them.
+function showSubmitFailure(errorEl, message) {
+  if (!errorEl) return;
+  // Keep the live region stable when an unchanged error is already visible.
+  if (errorEl.textContent !== message) errorEl.textContent = message;
+  if (errorEl.hidden) errorEl.hidden = false;
+}
+
 function wireSubmitFailureFeedback(form, errorEl) {
+  let clearPrevious;
   form.addEventListener("invalid", (event) => {
     // 只找真正的欄位::invalid 也會匹配包住欄位的 form/fieldset 祖先,
     // 那會讓 event.target !== firstInvalid 永遠成立而提前 return(實測抓到)。
@@ -12284,16 +12292,15 @@ function wireSubmitFailureFeedback(form, errorEl) {
       ? [...labelEl.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent.trim()).filter(Boolean).join(" ")
       : "";
     const fieldName = labelText || firstInvalid.name || firstInvalid.id || "此欄位";
-    if (errorEl) {
-      errorEl.hidden = false;
-      errorEl.textContent = `有欄位格式不正確：${fieldName} — ${firstInvalid.validationMessage}`;
-    }
+    showSubmitFailure(errorEl, `有欄位格式不正確：${fieldName} — ${firstInvalid.validationMessage}`);
+    clearPrevious?.();
     const clear = () => {
       firstInvalid.classList.remove("field-invalid");
       if (errorEl) { errorEl.hidden = true; errorEl.textContent = ""; }
       firstInvalid.removeEventListener("input", clear);
     };
-    firstInvalid.addEventListener("input", clear);
+    firstInvalid.addEventListener("input", clear, { once: true });
+    clearPrevious = () => firstInvalid.removeEventListener("input", clear);
   }, true);
 }
 
@@ -13409,9 +13416,7 @@ function saveSoapFromForm(event) {
   const prePostScores = window.AcuTingPrePostUI?.collect() ?? current?.prePostScores ?? [];
   const prePostError = window.AcuTingPrePostUI?.validate(prePostScores);
   if (prePostError) {
-    soapSaveError.textContent = prePostError;
-    soapSaveError.hidden = false;
-    soapSaveError.setAttribute("role", "alert");
+    showSubmitFailure(soapSaveError, prePostError);
     soapForm.querySelector(".soap-prepost")?.scrollIntoView({ block: "start" });
     return;
   }
