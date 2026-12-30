@@ -377,6 +377,9 @@ jobs:
       # 安全摘要契約(2026-12-29):沒檢查、資料不足、已比對沒命中不准合併;SOAP 沿用標記不疊加。跑真的知識庫。
       - name: clinical safety summary contract and carried-forward SOAP marker
         run: node scripts/test-clinical-safety-summary.js
+      # SOL S9(2026-12-30):過敏判讀與交互檢查狀態只留一份,病例頁、結帳、診前單、匯出說法一致;含逐一弄壞的負控。
+      - name: S9 shared safety judgement (allergy wording, interaction states, negative controls)
+        run: node scripts/test-s9-safety-judgement.js && node scripts/test-s9-safety-judgement.js --self-test
       - name: branch scanner classification self-test
         run: node scripts/scan-unmerged-branches.js --self-test
       # 穴位卡的關聯病症只能列病症卡自己還列著的;撤掉的樣板與整頁匯入不能從穴位卡再印出來(2026-12-24)。
@@ -890,6 +893,14 @@ jobs:
         env:
           FREEZE_BASE: ${{ github.event.before }}
         run: node scripts/validate-ui-freeze.js
+
+      # ARCH-P1-11(2026-12-30):正式醫學資料每一處變動都要對得到核准紀錄。落 main 時阻擋,分支只報告。
+      - name: medical release gate is not a no-op
+        run: node scripts/test-medical-release-gate.js
+      - name: medical release gate (ARCH-P1-11)
+        env:
+          GATE_BASE: ${{ github.ref == 'refs/heads/main' && github.event.before || '' }}
+        run: node scripts/validate-medical-release-gate.js
 
       - name: D12 clinical contract freeze (additive-only)
         run: node scripts/validate-clinical-contract-freeze.js

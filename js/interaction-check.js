@@ -64,6 +64,7 @@
     noBothClass: "藥卡標的風險,中藥卡和補充劑卡都沒有對應的類別",
     noCrosswalk: "風險類別對照表沒有載入",
     noNote: "藥卡沒有寫針刺注意",
+    medTextOnly: "只有文字,沒有連到藥卡",
   };
   // 有卡、沒命中:一定帶比對了幾條。0 條 = 沒有資料可比,直接這樣說(「已比對 0 條…沒有符合」讀起來像查過)。
   const noHitText = (n) => (n > 0 ? `已比對 ${n} 條有記載的配對,沒有符合;這不代表安全。` : "沒有比對:藥卡沒有記載任何中藥或補充劑的配對;這不代表安全。");
@@ -202,6 +203,16 @@
     return parts.join(";");
   };
 
+  /* 「目前用藥」文字欄裡、用藥清單沒有的藥名(SOL S9-2b/S9-3:沒連到藥卡的不准靜默略過,也不准算比過)。
+   * 認不認得都列:這裡不判斷是不是藥,只拿掉劑量、頻率和「無」。covered = 已經在清單裡的名稱。 */
+  const DOSE_WORDS = /\d+(?:[.,/]\d+)*\s*(?:mcg|mg|g|ml|iu|units?|%|毫克|公克|毫升|顆|粒|錠|包|次|天|週|月)?|\b(?:tabs?|tablets?|caps?|capsules?|pills?|once|twice|daily|weekly|qd|bid|tid|qid|qhs|qam|qpm|prn|po|as needed|a day|per day|every|day|night|morning|at bedtime|with food|times?|x)\b|每日|每天|每晚|每週|早上|晚上|睡前|飯後|飯前|需要時|一次|一天/gi;
+  const NO_MED_TEXT = /^(?:無|没有|沒有|否認|目前)*(?:無|没有|沒有|否認)(?:用藥|服藥|西藥|任何藥物?)?$|^(?:none|nil|n\/a|no (?:known |current )?(?:meds?|medications?|medicines?)|denies(?: any)? (?:meds?|medications?))$|^[-—\s.。]*$/i;
+  function medTextItems(text, covered) {
+    const known = arr(covered).flatMap((x) => str(x).split(/[\s(（/]+/)).map((x) => x.toLowerCase().replace(/[)）]/g, "")).filter((x) => /[\u4e00-\u9fff]{2,}|[a-z]{4,}/.test(x));
+    return [...new Set(str(text).split(/[\n;；,，、]/).map((x) => x.trim()).filter((x) => x && !NO_MED_TEXT.test(x)
+      && x.replace(DOSE_WORDS, "").replace(/[^A-Za-z\u4e00-\u9fff]/g, "").length >= 2 && !known.some((k) => x.toLowerCase().includes(k))))];
+  }
+
   /** 主函式。input = { exposures: case.agentExposures, formulaLinks, herbLinks }
    *  exposures 裡 status ∈ {current, prn} 的才算「目前用藥」。
    *  agentId 是 herb.* / formula.* 的暴露(病人在別處拿的中藥)也算進中藥那一側。 */
@@ -238,6 +249,7 @@
       const row = {
         exposureId: str(e.id), agentId: id,
         name: label || (hit ? nameOf(hit.record) : ""),
+        names: hit ? [hit.record.name_zh, hit.record.name_en, hit.record.generic_name_en, ...arr(hit.record.brand_names)].map(str).filter(Boolean) : [],
         checked: !miss,
         reason: miss ? TEXT[miss] : "", why: miss ? WHY[miss] : "",
         section: hit ? hit.section : "",
@@ -395,8 +407,10 @@
     // 診前單與匯出用的一份:沒有卡的藥 + B 層沒得比的 + 處方裡沒比對到的(A、C 層的空欄位太常見,只在病例頁那張卡上列)。
     // 用藥清單裡一個西藥都沒有 → 空的:沒有西藥時整件事都沒得比,診前單另有「問用藥」提醒。
     const hasMedicine = drugs.some((d) => d.section !== "supplementRecords");
-    const notCompared = !hasMedicine ? unsure : [
-      ...unsure, ...drugs.filter((d) => !d.checked).map((d) => ({ id: d.agentId, name: d.name || "(未命名的用藥)", why: d.why })),
+    const medText = medTextItems(input && input.medText, [...drugs.flatMap((d) => [d.name, ...d.names]), ...unsure.map((u) => u.name)])
+      .map((name) => ({ id: "", name: name.length > 40 ? name.slice(0, 40) + "…" : name, why: WHY.medTextOnly }));
+    const notCompared = !hasMedicine ? [...unsure, ...medText] : [
+      ...unsure, ...medText, ...drugs.filter((d) => !d.checked).map((d) => ({ id: d.agentId, name: d.name || "(未命名的用藥)", why: d.why })),
       ...gapsB,
       ...rxHerbs.unresolved.map((u) => ({ id: u.id, name: u.name || "處方裡的一項", why: u.why })),
     ];
@@ -406,7 +420,8 @@
       unresolved: rxHerbs.unresolved,
       tierA, tierB, tierC,
       scopeB, gaps, hasDrugCard: drugRows.length > 0, hasMedicine,
-      notCompared, notComparedText: gapText(notCompared),
+      notCompared, notComparedText: gapText(notCompared), medText,
+      pastOnly: !exposures.length && arr(input && input.exposures).some((e) => e && !isUnsure(e)), noRecord: !arr(input && input.exposures).length && !str(input && input.medText).trim(),
       comparedA: drugRows.reduce((n, d) => n + d.comparedRows, 0),
       hasOtherSide: herbs.length > 0 || supps.length > 0,
     };
@@ -447,7 +462,7 @@
     return [...by].map(([side, list]) => `${side} × ${list.join("、")}`).join(";");
   }
 
-  const api = { TEXT, WHY, isUnsure, noHitText, noHitTextA, gapText, gapNames, scopeText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel, suppFlagLabel };
+  const api = { TEXT, WHY, isUnsure, medTextItems, noHitText, noHitTextA, gapText, gapNames, scopeText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel, suppFlagLabel };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingInteractionCheck = api;
 })(typeof window !== "undefined" ? window : globalThis);

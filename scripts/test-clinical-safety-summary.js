@@ -38,7 +38,7 @@ ok("模組沒載到 → 沒檢查", S.interactionState(null).reason, "module_una
   n++; console.log("  真資料掃描", JSON.stringify(seen));
 }
 for (const [k, [zh, en]] of Object.entries(S.STATES)) assert(!/無交互作用|沒有風險|no interaction|no risk/i.test(zh + en), `${k} 的措辭像在保證安全`);
-assert(/不代表安全/.test(S.STATES.checked_no_match[0]) && /not mean safe/.test(S.STATES.checked_no_match[1]), "沒命中一定要說不代表安全"); n++;
+assert(/不代表安全/.test(S.STATES.checked_no_match[0]) && /does not establish safety/.test(S.STATES.checked_no_match[1]), "沒命中一定要說不代表安全"); n++;
 
 // ── SOAP 沿用 ──
 const at = app.indexOf("const SOAP_CARRY_FORWARD_FIELDS = ["), end = app.indexOf("\n", app.indexOf("const SOAP_CARRY_FORWARD_TEXT_MARKED_FIELDS"));
