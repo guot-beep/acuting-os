@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "b69fc44b",
+  "main_sha": "b1dc2ded",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -940,7 +940,8 @@
         "來源作者寫錯:PMID 12924840(頭頸部解剖)是 Peuker & Cummings,不是 Gronemeyer(9 穴)",
         "SOL 醫學證據與臨床安全未核准;correct / deepen 另要 Ting",
         "SOL N1–N6 已裁;針刺 34 穴入庫後過期的 expect 已在 `claude/sol-e3-fix-20261229` @ `a766620a` 換好,擋下 0(明細 data/staging/expect_refresh_20261229/ledger.json,還沒進 main)",
-        "跟 needling_sol_20261229 同一格 15 條:先套那包,再重出這包"
+        "跟 needling_sol_20261229 同一格 15 條:先套那包,再重出這包",
+        "急修檔 p17_urgent_sibling_safety_corrections 整份作廢:線上已有 SOL 裁過的新版(主線 2026-12-29 回報)"
       ],
       "integration_commits": [],
       "branch": "antigravity/p17-b1-native-and-urgent-siblings-20261221",
@@ -976,13 +977,11 @@
       "integration": {
         "state": "BLOCKED",
         "order": 30,
-        "depends_on": [
-          "needling_sol_20261229"
-        ],
+        "depends_on": [],
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -1034,13 +1033,12 @@
         "state": "BLOCKED",
         "order": 31,
         "depends_on": [
-          "needling_sol_20261229",
           "package17"
         ],
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -1092,14 +1090,13 @@
         "state": "BLOCKED",
         "order": 32,
         "depends_on": [
-          "needling_sol_20261229",
           "package17"
         ],
         "owns": [
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -1149,14 +1146,13 @@
         "state": "BLOCKED",
         "order": 33,
         "depends_on": [
-          "needling_sol_20261229",
           "package17"
         ],
         "owns": [
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -1536,13 +1532,12 @@
         "state": "BLOCKED",
         "order": 34,
         "depends_on": [
-          "needling_sol_20261229",
           "package17"
         ],
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -1591,14 +1586,13 @@
         "state": "BLOCKED",
         "order": 35,
         "depends_on": [
-          "needling_sol_20261229",
           "package17"
         ],
         "owns": [
           "data/acupoints/361.json",
           "data/acupoints/extra_points.json"
         ],
-        "next": "題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting",
+        "next": "主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting",
         "source": "`claude/sol-e3-fix-20261229` @ `a766620a`"
       }
     },
@@ -2509,6 +2503,42 @@
         "owns": []
       },
       "architecture_review_note": "Ting 2026-12-29「核准，推上 main」"
+    },
+    {
+      "package_id": "sol_s7",
+      "branch": "claude/sol-s7-fix-20261229",
+      "base_main_sha": "8fb572c3",
+      "scope": "SOL S7 修正:頭痛、筋傷紅旗拆分,浮小麥移除抗腫瘤,水道配穴更正",
+      "record_count": "35 條",
+      "source_verification": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "b70c94a4"
+      ],
+      "staging_dir": "data/staging/sol_s7_20261229",
+      "declared_status": "APPLIED",
+      "gate": {
+        "ready": 0,
+        "needs_approval": 0,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 0,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "applied": 35
+      },
+      "integration": {
+        "state": "INTEGRATED",
+        "depends_on": [],
+        "owns": []
+      },
+      "architecture_review_note": "Ting 2026-12-29「核准，推上 main」(主線視窗,由主線回報)"
     }
   ],
   "integration_conflicts": [

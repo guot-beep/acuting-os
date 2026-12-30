@@ -1,10 +1,10 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `b69fc44b`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `b1dc2ded`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 54 包:待整合 25、等交件 0、已入庫 10、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
+共 55 包:待整合 25、等交件 0、已入庫 11、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
 
 ## 合併順序
 
@@ -12,12 +12,12 @@
 |---|---|---|---|---|---|---|---|
 | 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
 | 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
-| 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 107 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 32 | `package17_batch3` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 108 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 33 | `package17_batch4` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 130 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 34 | `package17_batch5` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 91 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
-| 35 | `package17_batch6` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 119 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
+| 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | — | `data/acupoints/361.json` | 107 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
+| 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `package17` | `data/acupoints/361.json` | 131 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
+| 32 | `package17_batch3` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 108 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
+| 33 | `package17_batch4` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 130 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
+| 34 | `package17_batch5` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `package17` | `data/acupoints/361.json` | 91 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
+| 35 | `package17_batch6` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `package17` | `data/acupoints/361.json`、`data/acupoints/extra_points.json` | 119 | 主線正在 `claude/p17-relift-20261229` 重接到線上 SOL 新值;等最後的 SHA 與條數,再送 Ting |
 | 40 | `package18_symptoms` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 151 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
 | 41 | `package18_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 135 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
 | 42 | `package18_batch3` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 89 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
@@ -90,6 +90,7 @@
 - `needling_sol_20261229`:`6df12252`
 - `sol_redflags_20261229`:`6df12252`
 - `sol_s8`:`97de3cf7`
+- `sol_s7`:`b70c94a4`
 - P20 三張補充劑(鉀、左旋麩醯胺酸、左旋離胺酸):`0674374a`
 - P08 衛教模組 4 個進資料庫,沒有接畫面:`c609e3cb`、`c3366eb4`
 - P21 灸法 54 條:線上已有(`03e1d73b`),不採用
