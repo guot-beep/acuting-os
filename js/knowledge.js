@@ -4122,8 +4122,12 @@
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
               收集它們的整個理由就是要讓施術者看到,存進資料卻不畫出來等於沒收集。 */ ""}
         ${SAFETY_LISTS.map(([field, zh, en]) => {
-          const rows = Array.isArray(ev[field]) ? ev[field] : [];
-          if (!rows.length) return "";
+          const zhRows = Array.isArray(ev[field]) ? ev[field] : [];
+          if (!zhRows.length) return "";
+          /* 英文模式:英文清單要跟中文逐行對得上、每行都有字才用;少一行就整份印中文原文,不讓警告少一條。 */
+          const enRows = ev[field.replace(/_zh$/, "_en")];
+          const filled = (x) => usableText(typeof x === "string" ? x : x && x.text);
+          const rows = contentMode === "english" && Array.isArray(enRows) && enRows.length === zhRows.length && enRows.every(filled) ? enRows : zhRows;
           return `<div style="margin:6px 0 0;padding:6px 10px;background:rgba(0,0,0,.05);border-radius:5px;">
             <strong>${esc(modeText(zh, en))}</strong>
             <ul style="margin:4px 0 0;padding-left:1.1em;">${rows.map((x) =>
