@@ -98,6 +98,7 @@ const INTEGRATIVE_CLINICAL_FLAGS = new Set([
   'hypercalcemia_risk',
   'vitamin_b12_lowering',
   'nsaid',
+  'diuretic',
   'warfarin_inr_monitoring',
 ]);
 
