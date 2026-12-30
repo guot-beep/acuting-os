@@ -1,7 +1,7 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `b1dc2ded`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `485f936a`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
 共 55 包:待整合 25、等交件 0、已入庫 11、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
@@ -10,7 +10,7 @@
 
 | 順序 | package | 分支 @ SHA | SOL / 臨床安全 / 架構 | 相依 | 會寫的正式檔 | 待核准 | 現在卡在 |
 |---|---|---|---|---|---|---|---|
-| 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
+| 11 | `pregnancy_en_20261223` | `claude/sol-e3-fix-20261229` @ `aed80794` | partial / pending / approved | — | `data/acupoints/361.json` | 8 | BL31–34 的 8 條等 Ting |
 | 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
 | 30 | `package17` | `claude/p17-relift-20261229` @ `8a1426c7` | partial / pending / approved | — | `data/acupoints/361.json` | 98 | 重接稿引擎擋下 0,還沒核准;送 Ting。套用後要重跑 build-point-depth-dossier.js |
 | 31 | `package17_batch2` | `claude/p17-relift-20261229` @ `8a1426c7` | partial / pending / approved | `package17` | `data/acupoints/361.json` | 119 | 重接稿引擎擋下 0,還沒核准;送 Ting。套用後要重跑 build-point-depth-dossier.js |
@@ -24,8 +24,8 @@
 | 43 | `package18_batch4` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 93 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
 | 44 | `package18_batch5` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 94 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
 | 45 | `package18_batch6` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / partial | — | `data/symptoms/symptoms.json` | 98 | SOL 已裁 E1–E5;改好的稿等 SOL 覆審,再送 Ting |
-| 50 | `package13` | `antigravity/p13-condition-deepening-batch1-20261216` @ `a9dfc8b4` | pending / pending / partial | — | `data/pathology/condition_canon_shortlist.json` | 326 | 等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定 |
-| 51 | `package13_batch2` | `antigravity/p13-condition-deepening-batch2-20261216` @ `e852ec0e` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 229 | 等 SOL 與 Ting |
+| 50 | `package13` | `claude/sol-e3-fix-20261229` @ `aed80794` | pending / pending / partial | — | `data/pathology/condition_canon_shortlist.json` | 326 | 等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定 |
+| 51 | `package13_batch2` | `claude/sol-e3-fix-20261229` @ `aed80794` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 229 | 等 SOL 與 Ting |
 | 52 | `package13_batch3` | `antigravity/p13-condition-deepening-batch3-20261216` @ `07de4f5f` | pending / pending / partial | `package13` | `data/pathology/condition_canon_shortlist.json` | 224 | 等 SOL 與 Ting |
 | 55 | `package21` | `antigravity/p21-clinical-safety-evidence-20261223` @ `226dab08` | partial / pending / pending | `package13`、`package13_batch2`、`package13_batch3`、`needling_sol_20261229` | `data/acupoints/361.json`、`data/pathology/condition_canon_shortlist.json` | 73 | 等 SOL(GV1 題包、紅旗來源)、臨床安全與 Ting |
 | 56 | `package21_batch2` | `antigravity/p21-batch2-remaining-red-flags-20261223` @ `2c46f9d0` | partial / pending / pending | `package21` | `data/pathology/condition_canon_shortlist.json`、`data/pathology/red_flag_registry.json` | 177 | 其餘等 SOL |
@@ -43,7 +43,7 @@
 
 ## 欄位衝突
 
-- **package13 × package13_batch2 × package22**:6 張病症卡的 sign_symptom_ids 兩包都寫(2 張一樣、4 張不同)。P13 用 fill,只收空欄位 → 先 P13 後 P22。反過來 P13 會被擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過
+- **package13 × package13_batch2 × package22**:6 張病症卡的 sign_symptom_ids 兩包都寫(2 張一樣、4 張不同)。P13 用 fill,只收空欄位 → 2026-12-29 主線把 P13 這 6 格由 fill 改 add_relation,先後順序不再互擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過
 - **package13_batch2 × main**:攝護腺肥大、勃起功能障礙的 sources 原稿會洗掉 12/24 上線的兩筆針灸出處 → 2026-12-28 已改:保留線上原有的,再加新指引一筆;閘門擋下 0
 - **package13(三批) × codex/condition-safety-b1**:12/23 量到 198 條兩份稿;分支落後 main 1,786 個 commit,正式資料檔有衝突 → 不整包併。逐欄選一份,選之前兩邊都不套
 - **package12_atomic**:藥卡單獨檢查會擋 111 張(分類 id 還不存在);先套分類就是 0 擋下 → 固定順序:分類 → 藥卡
@@ -107,7 +107,7 @@
 - `claude/c8-rev2-rollback-20261224` @ `d13277a7`:退回用,不是候選
 - AcuTing Play:不在這次授權範圍
 - `claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main
-- `claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責
+- `claude/sol-e3-fix-20261229` @ `aed80794`:E1–E5 待審稿與第十八到二十輪交接,主線負責
 - `claude/arch-remediation-20261229`:搜尋修正已上 main;`codex/sol-ui-c517` @ `73635d61`:畫面整改,由該視窗負責,動 app.js
 
 ## 研究文件(沒有可入庫的 patch)

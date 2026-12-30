@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "b1dc2ded",
+  "main_sha": "485f936a",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -678,7 +678,8 @@
         "owns": [
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定"
+        "next": "等 SOL 與 Ting。codex/condition-safety-b1 有同卡的另一份稿,要先逐欄裁定",
+        "source": "`claude/sol-e3-fix-20261229` @ `aed80794`"
       }
     },
     {
@@ -731,7 +732,8 @@
         "owns": [
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "等 SOL 與 Ting"
+        "next": "等 SOL 與 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `aed80794`"
       }
     },
     {
@@ -1877,7 +1879,8 @@
         "灸法 54 條不採用:27 穴線上已有兩份課件並列的說明(03e1d73b)",
         "SOL + 臨床安全未核准",
         "穴位 19 條:9 條改好(其中 SI14 英文注意事項改由 needling_sol_20261229 取代);退件 10 條分流:ST28 1 條由 pregnancy_en_20261223 取代;ST26、ST27、ST29 與 CV14 共 8 條 SOL 已裁(N5-Q1、N3-Q3),改走 needling_sol_20261229;GV1 1 條另立題目包",
-        "GV1 等課本原頁(Bastyr p.343):方向深度 HOLD;題目包 `226dab08` 已補線上矛盾與 Deadman 未核狀態"
+        "GV1 等課本原頁(Bastyr p.343):方向深度 HOLD;題目包 `226dab08` 已補線上矛盾與 Deadman 未核狀態",
+        "穴位英文 9 條重查:擋下 0;肩外俞改 0.6 寸(`claude/sol-e3-fix-20261229` @ `aed80794`)"
       ],
       "staging_dir": "data/staging/package21",
       "merges_clean_with_main": true,
@@ -2173,7 +2176,7 @@
     {
       "package_id": "pregnancy_en_20261223",
       "scope": "10 穴的英文注意事項補上孕期警告(BL31–34、CV7、CV9、CV10、CV11、CV13、ST28)",
-      "record_count": "10",
+      "record_count": "8",
       "source_verification": "approved",
       "sol_review": "partial",
       "clinical_safety": "pending",
@@ -2182,7 +2185,7 @@
       "integration_readiness": "not_ready",
       "blockers": [
         "BL31–34 的 8 條:SOL N3-Q6 已裁(一般操作孕期避免針刺;課件禁用留作考試知識),等 Ting",
-        "CV7、CV9、CV10、CV11、CV13、ST28 的 6 條:SOL N5 沒逐穴裁。原稿寫 Use caution,跟 N5 對同區穴「避免針刺」的等級不同;ST28 還寫「強烈動胎」,同類說法 SOL 已要求 ST29 刪掉 → 在題組 S1-G(主線視窗)一起問"
+        "CV7、CV9、CV10、CV11、CV13、ST28 的 6 條已撤:線上(SOL S1)已較嚴(主線 2026-12-29 回報)"
       ],
       "integration_commits": [],
       "branch": "claude/review-queue-g-20261223",
@@ -2196,15 +2199,16 @@
           "course_10.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 14,
+        "needs_approval": 8,
         "blocked": 0,
         "awaiting": {
-          "architecture": 14,
-          "ting": 10,
-          "sol": 14,
-          "clinical_safety": 14
+          "architecture": 8,
+          "ting": 4,
+          "sol": 8,
+          "clinical_safety": 8
         },
-        "no_sol_or_ting_gate": 0
+        "no_sol_or_ting_gate": 0,
+        "measured_on": "b1dc2ded"
       },
       "integration": {
         "state": "BLOCKED",
@@ -2213,8 +2217,8 @@
         "owns": [
           "data/acupoints/361.json"
         ],
-        "next": "6 條等 SOL 補裁;BL31–34 的 8 條等 Ting",
-        "source": "main `data/staging/pregnancy_en_20261223/`"
+        "next": "BL31–34 的 8 條等 Ting",
+        "source": "`claude/sol-e3-fix-20261229` @ `aed80794`"
       }
     },
     {
@@ -2543,7 +2547,7 @@
         "package22"
       ],
       "finding": "6 張病症卡的 sign_symptom_ids 兩包都寫(2 張一樣、4 張不同)。P13 用 fill,只收空欄位",
-      "resolution": "先 P13 後 P22。反過來 P13 會被擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過"
+      "resolution": "2026-12-29 主線把 P13 這 6 格由 fill 改 add_relation,先後順序不再互擋。4 張不同的,P13 多出來的症狀要先逐條確認:胸廓出口症候群的頸痛、肩痛、無力,和糖尿病神經病變的無力、足踝痛,P22 審查時因為卡片沒寫到而退過"
     },
     {
       "packages": [
