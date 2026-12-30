@@ -32,7 +32,7 @@ export function memoryCore(keys) {
 }
 
 export function start(port = 0, options = {}) {
-  const handle = createClinicalHandler({ core: options.core || memoryCore(seed(options)), devBypass: true, version: "practice", dbName: "memory-practice", environment: "practice" });
+  const handle = createClinicalHandler({ core: options.core || memoryCore(seed(options)), devBypass: true, draftSecret: async () => "practice-draft-secret-not-real-0000", ...(options.handler || {}), version: "practice", dbName: "memory-practice", environment: "practice" });
   const root = options.root || ROOT;   // 測試用:同一本病例庫配另一版網頁
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
