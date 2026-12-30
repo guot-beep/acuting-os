@@ -2483,37 +2483,33 @@
       "source_verification": "partial",
       "sol_review": "approved",
       "clinical_safety": "approved",
-      "architecture_review": "pending",
-      "integration_readiness": "on_hold",
-      "blockers": [
-        "Ting 還沒核准"
-      ],
+      "architecture_review": "approved",
+      "integration_readiness": "integrated",
+      "blockers": [],
       "integration_commits": [],
       "staging_dir": "data/staging/sol_s8_20261229",
-      "declared_status": "REVIEW_ONLY",
+      "declared_status": "APPLIED",
       "gate": {
         "ready": 0,
-        "needs_approval": 154,
+        "needs_approval": 0,
         "blocked": 0,
+        "already_applied": 154,
         "awaiting": {
-          "architecture": 154,
-          "ting": 77,
-          "sol": 143,
-          "clinical_safety": 143
+          "architecture": 0,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
         }
       },
       "integration": {
-        "state": "BLOCKED",
-        "order": 12,
+        "state": "INTEGRATED",
+        "order": null,
         "depends_on": [],
-        "owns": [
-          "data/pathology/condition_canon_shortlist.json",
-          "data/herbs/herb_canon_shortlist.json",
-          "data/acupoints/361.json"
-        ],
+        "owns": [],
         "source": "`claude/integration-controller-20261229` `data/staging/sol_s8_20261229/`",
-        "next": "等 Ting 核准入庫;模擬入庫 187 支檢查 0 失敗"
-      }
+        "next": ""
+      },
+      "architecture_review_note": "Ting 2026-12-29「核准，推上 main」"
     }
   ],
   "integration_conflicts": [
