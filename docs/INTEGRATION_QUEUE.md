@@ -1,7 +1,7 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `7e28ca4e`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `8fb572c3`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
 共 53 包:待整合 26、等交件 0、已入庫 9、已取代 9、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
@@ -104,10 +104,10 @@
 - `codex/p09-global-integration-20261224` @ `7ba99ba6`、`codex/p11-school-study` @ `6032db65`:跟 main 比沒有檔案差異,不用併
 - `claude/c8-rev2-rollback-20261224` @ `d13277a7`:退回用,不是候選
 - AcuTing Play:不在這次授權範圍
-- `antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:驗收通過,已併進 `claude/integration-controller-20261229`,等 Ting 同意上 main
 - `claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main
 - `claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責
 - `claude/arch-remediation-20261229`:搜尋修正已上 main;`codex/sol-ui-c517` @ `73635d61`:畫面整改,由該視窗負責,動 app.js
+- `claude/stability-01-20261229` @ `20159826`:CLAUDE-STABILITY-01,由「系統穩定化」視窗負責;動 app.js、js/clinical-store.js、js/clinical-sqlite-backend.js(病例存檔)。該視窗回報 STATE-03、STATE-04、PRIV-01、SAFE-02 已修,整合視窗還沒驗收;PRIV-02 只有設計稿。上 main 等 Ting
 
 ## 研究文件(沒有可入庫的 patch)
 
