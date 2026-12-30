@@ -461,8 +461,10 @@
         return `${r.name}(${names.slice(0, 3).join("、")}${names.length > 3 ? ` 等 ${names.length} 味` : ""})`;
       });
       const ds = arr(o.rxDates);
-      add(d.ask, `目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ${cls.join("、")}`,
-        `中藥卡旗標 × 最近 ${RX_WINDOW_DAYS} 天的處方(${ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1] : ds[0] || ""});結構化用藥是空的`, { kind: "ask_meds" });
+      // 有寫、只是狀態沒確認,不准說成「沒記錄」(SOL S9-2c)
+      const lead = arr(icR.unsure).length ? "用藥紀錄的狀態不明" : "目前用藥沒記錄";
+      add(d.ask, `${lead},中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ${cls.join("、")}`,
+        `中藥卡旗標 × 最近 ${RX_WINDOW_DAYS} 天的處方(${ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1] : ds[0] || ""});${arr(icR.unsure).length ? "用藥帳狀態沒確認" : "結構化用藥是空的"}`, { kind: "ask_meds" });
     }
     // 5. 要扎的穴位(延續上次)+ 4. 可能遇到的問題(病人旗標 × 穴位卡 cautions)
     const has = { pregnancy: patientHas(attention, "pregnancy"), pneumothorax: patientHas(attention, "pneumothorax"), anticoagulant: patientHas(attention, "anticoagulant") };

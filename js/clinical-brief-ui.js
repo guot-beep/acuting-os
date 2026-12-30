@@ -219,6 +219,7 @@
     [/^交互檢查沒有比對到:([\s\S]+)。沒有提醒不代表沒有風險$/, (a) => `Interaction check did not cover: ${gapEn(a)}. No alert does not mean no risk`],
     [/^(\S+?):針刺注意「([\s\S]*)」$/, (a, b) => `${a}: needling caution「${b}」${CARD_LANG(b)}`],
     [/^目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `No current medicines on record, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
+    [/^用藥紀錄的狀態不明,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Medicines are on record but their current status is unclear, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
     [/^目前用藥只有文字、沒有整理成清單,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Current medicines are recorded as text only, not as a list, so herbs could not be checked against them. Ask what medicines are taken and add them to the list. Recent prescriptions touch: ${a}`],
     [/^病人有懷孕 \/ 備孕紀錄:處方要請 preceptor 確認$/, () => "Pregnancy or TTC on record. Ask the preceptor to confirm the prescription"],
     [/^穴位卡 (.+?) 的注意事項 × 病人(.+)$/, (a, b) => cueTerm(b) && `Point card ${a.replace(/、/g, ", ")} cautions × ${cueTerm(b)} on record`],

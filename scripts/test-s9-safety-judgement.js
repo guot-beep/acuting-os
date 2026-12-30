@@ -97,6 +97,12 @@ function run(src) {
   const all = [...Object.values(S.STATES), ...Object.values(S.REASONS), S.MATCH_INCOMPLETE].flat().join("\n");
   ok("用語不准保證安全", !/無交互作用|可以開方|沒有風險|(?<!不代表)安全[。]|no interaction|no risk|\bis safe\b/i.test(all));
 
+  for (const [status, re] of [["unknown", /^用藥紀錄的狀態不明,/], ["", /^用藥紀錄的狀態不明,/], [null, /^目前用藥沒記錄,/]]) {
+    const item = { id: "case.ask", agentExposures: status === null ? [] : [e("drug.fx", status)], soapNotes: [{ id: "s", visitDate: "2026-12-20", herbLinks: ["herb.hit"] }] };
+    const ask = P.summarizeCase(item, { today: "2026-12-30", interactionCheck: (it, last) => IC.check(K, { exposures: it.agentExposures, herbLinks: (last && last.herbLinks) || [] }) }).drafts.ask.find((a) => a.kind === "ask_meds");
+    ok(`今天要問/狀態「${status}」不准說成沒記錄`, ask && re.test(ask.text) && !/[\u4e00-\u9fff]/.test(B.cueEn(ask.text).split("touch:")[0]), ask);
+  }
+
   // ── 6. 匯出:狀態同一句、矛盾排最前面 ──
   { const item = { id: "case.fx", patientCode: "PT-FX9301", displayCode: "ZQS", caseTitle: "Fictional", chiefComplaint: "Fictional", allergies: "aspirin", currentMeds: "aspirin 81 mg daily", soapNotes: [{ id: "s1", visitDate: "2026-12-01", herbLinks: ["herb.hit"] }] };
     const interactionCheck = (it, last) => IC.check(K, { exposures: it.agentExposures || [], herbLinks: (last && last.herbLinks) || [], medText: it.currentMeds });
@@ -119,6 +125,7 @@ const BREAK = [
   ["preshift", "out.unshift(...conflicts", "out.push(...conflicts", "矛盾沒有排最前面"],
   ["preshift", "if (skipConflict) continue;", "if (skipConflict) return null;", "有矛盾就漏掉另一個藥"],
   ["preshift", 'out.push(...later)', "void later", "停用、狀態不明不出聲"],
+  ["preshift", 'const lead = arr(icR.unsure).length ?', "const lead = false ?", "狀態不明說成沒記錄"],
   ["clinical-safety-summary", 'if (r.hasDrugCard === false) return out("not_checked", "medication_not_linked", missing);', "", "沒連卡當成別的原因"],
   ["clinical-safety-summary", 's.state === "match_found" && !s.complete ? MATCH_INCOMPLETE : ', "", "有符合時不提還有沒比到的"],
   ["interaction-check", "...unsure, ...medText, ...drugs", "...unsure, ...drugs", "文字欄的藥靜默略過"],
