@@ -1,7 +1,7 @@
 ## Codex UIUX acceleration 04 — isolated branch evidence
 
 - Candidate codex/rectification03-candidate; retained A11Y minimum 0b27b3df, navigation/touch 2d4dfa2e, final 360px/layout b0acfa80.
-- AG-B v2 A11Y 5 PASS and 16 safety scripts PASS; supplemental navigation 8 cells, zoom/scroll layouts 32 cells with 0px overflow; clinical writes 0.
+- AG-B v2 A11Y 5 PASS and 15 safety scripts PASS; supplemental navigation 8 cells, zoom/scroll layouts 32 cells with 0px overflow; clinical writes 0.
 - Synthetic clinical and study design prototypes remain isolated. Shared app.js fixes are un-applied patches, STATE-01 remains blocked by draft lifecycle ownership.
 - Content-junk passes with the existing 8-control-character baseline. Canonical and src changes from this UI task are zero. No main merge or deployment.
 - Evidence and remaining limits in docs/CODEX_UIUX_ACCELERATION_04.md, docs/UIUX_REGRESSION_04.json and tmp/UIUX_BEFORE_AFTER/index.html.
