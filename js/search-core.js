@@ -45,7 +45,9 @@
   }
 
   /* ---- 臨床縮寫 → 指定的卡 ----  0 = 當成這張卡的名字;1 = 列出來但讓真的叫這個名字的排前面。
-   * 整個查詢等於縮寫才算。指到的 id 不存在會讓測試紅。 */
+   * 整個查詢等於縮寫才算。指到的 id 不存在會讓測試紅。
+   * 2026-12-30 補一批:以前 MI 開到偏頭痛、HA 開到橋本氏、RLS 開到珍珠母(只比到字母)。
+   * 兩種以上常用意思的縮寫不給 0(AD = 阿茲海默或異位性皮膚炎);太多意思的(CA、GB、LE、LOC、SI)不收。 */
   const ABBREVIATIONS = {
     lbp: { "sym.low_back_pain": 0, "cond.chronic_low_back_pain": 1 },
     htn: { "cond.hypertension": 0 },
@@ -55,6 +57,31 @@
     uri: { "cond.common_cold": 0 },
     sob: { "sym.shortness_of_breath": 0 },
     tmj: { "cond.tmd": 1 },
+    // 心腦血管
+    mi: { "cond.myocardial_infarction": 0 }, ami: { "cond.myocardial_infarction": 0 },
+    cva: { "cond.acute_ischemic_stroke": 0, "cond.stroke_rehab": 1 },
+    vte: { "cond.deep_vein_thrombosis": 0, "cond.pulmonary_embolism": 0 },
+    pad: { "cond.peripheral_arterial_disease": 0 }, pvd: { "cond.peripheral_arterial_disease": 0 },
+    hld: { "cond.dyslipidemia": 0 },
+    cp: { "sym.chest_pain": 0 }, doe: { "sym.shortness_of_breath": 0 },
+    // 神經、精神
+    ha: { "sym.headache": 0 }, ad: { "cond.alzheimer_disease": 1, "cond.eczema": 1 }, pd: { "cond.parkinsons": 0 },
+    rls: { "cond.restless_legs": 0 }, tn: { "cond.trigeminal_neuralgia": 0 }, phn: { "cond.postherpetic_neuralgia": 0 },
+    mdd: { "cond.depression": 0 },
+    // 肌肉骨骼、風濕
+    djd: { "cond.generalized_osteoarthritis": 0, "cond.knee_osteoarthritis": 1, "cond.hip_osteoarthritis": 1 },
+    hnp: { "cond.lumbar_disc_herniation": 0 }, ddd: { "cond.lumbar_disc_herniation": 1 },
+    tos: { "cond.thoracic_outlet_syndrome": 0 }, wad: { "cond.whiplash": 0 }, rct: { "cond.rotator_cuff": 0 },
+    pfps: { "cond.patellofemoral_pain": 0 }, sle: { "cond.systemic_lupus_erythematosus": 0 },
+    fms: { "cond.fibromyalgia": 0 }, fm: { "cond.fibromyalgia": 0 }, cfs: { "cond.chronic_fatigue": 0 },
+    // 消化、泌尿、生殖、其他
+    pud: { "cond.peptic_ulcer": 0 }, uc: { "cond.ulcerative_colitis": 0 },
+    "n/v": { "cond.nausea_vomiting": 0, "sym.nausea": 1 }, "n&v": { "cond.nausea_vomiting": 0, "sym.nausea": 1 },
+    uti: { "cond.cystitis": 0, "cond.recurrent_uti": 1, "cond.pyelonephritis": 1 },
+    pid: { "cond.acute_pid": 0, "cond.pid_chronic": 1 }, ic: { "cond.interstitial_cystitis": 0 },
+    ed: { "cond.erectile_dysfunction": 0, "sym.erectile_dysfunction": 1 }, dub: { "cond.abnormal_uterine_bleeding": 0 },
+    dm1: { "cond.type_1_diabetes": 0 }, t1dm: { "cond.type_1_diabetes": 0 },
+    hz: { "cond.herpes_zoster": 0 }, ar: { "cond.allergic_rhinitis": 0 }, urti: { "cond.common_cold": 0 },
   };
 
   /* ---- 藥物分類 ----  卡上的分類名、括號裡的縮寫(「…(MAOIs)」)、id 名,加上這幾個卡上沒寫的通稱。
