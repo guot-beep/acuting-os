@@ -281,3 +281,24 @@
 **L128**
 - 中：慢性注意力下降轉介抽驗 CBC、鐵蛋白、TSH、維生素 B12、CMP 與 HbA1c，並評估睡眠／身心科；用藥史必核對抗膽鹼藥（Beers Criteria 高齡慎用）、苯二氮平類、Z-drugs、第一代抗組織胺、鴉片類、topiramate、gabapentin 與大麻／酒精。
 - 英：chronic poor concentration warrants CBC, ferritin, TSH, B12, CMP, HbA1c, and sleep/behavioral evaluation; audit anticholinergics, benzodiazepines, Z-drugs, sedating antihistamines, opioids, topiramate, gabapentin, cannabis, and alcohol.
+
+---
+
+# 附帶複問 3 題（R1–R3，不屬於 L 編號，請分開回答）
+
+**R1（E3–E5 複問，百日咳）**：你的定稿把嬰兒從「立即急診」改成「儘速接受醫療評估」。嬰兒疑似百日咳要不要維持立即急診？請給完整中英文定稿。
+**E3-Q1-11**　卡片 `pertussis`
+- 原稿（中）：出現發紺、呼吸暫停、肋骨骨折劇痛或嬰兒症狀立即急診
+- 原稿（英）：
+- 你的定稿（中）：疑似百日咳患者若出現發紺、呼吸暫停或嚴重呼吸困難，立即撥打 911；嬰兒疑似百日咳或咳嗽造成劇烈胸痛時須儘速接受醫療評估。
+- 你的定稿（英）：For suspected pertussis with cyanosis, apnea, or severe difficulty breathing, call 911 immediately; infants with suspected pertussis, or anyone whose cough causes severe chest pain, need prompt medical evaluation.
+
+
+**R2（E3–E5 複問，結節性多動脈炎）**：你的定稿沒有提到網狀青斑與皮下結節，「嚴禁進針」也變成「避免」。要不要補回來？請給完整中英文定稿。
+**E4-Q1-8**　卡片 `polyarteritis_nodosa`
+- 原稿（中）：關鍵安全：（1）網狀青斑、皮下結節與皮膚潰瘍處嚴禁進針！（2）劇烈飯後腹痛黑便（腸繫膜缺血穿孔！）、重度高血壓、突發垂足垂腕或劇烈睪丸痛須立即急診／風濕科！（3）使用高劑量類固醇與環磷醯胺期間嚴守潔針無菌
+- 原稿（英）：CRITICAL SAFETY: (1) NEVER needle livedo/nodular/ulcerated vasculitic skin or ischemic limbs! (2) Acute severe postprandial/abdominal pain with melena (mesenteric ischemia/perforation!), sudden severe hypertension (renal ischemia!), acute foot/wrist drop (mononeuritis multiplex!), or acute testicular pain -> IMMEDIATE ED / rheumatology! (3) Strict CNT during corticosteroid/cyclophosphamide/immunosuppressant therapy
+- 你的定稿（中）：避免針刺受損、潰瘍或缺血性皮膚；患者若出現突發劇烈腹痛、重大消化道出血或疑急性器官缺血，立即撥打 911；突發肢體功能障礙或劇烈睪丸痛須立即急診評估，重度高血壓依是否伴急性器官損傷警訊分流；接受免疫抑制治療者應遵守潔針及感染防護規範。
+- 你的定稿（英）：Avoid needling damaged, ulcerated, or ischemic skin. For sudden severe abdominal pain, major gastrointestinal bleeding, or suspected acute organ ischemia, call 911 immediately. Sudden limb dysfunction or severe testicular pain requires immediate emergency department evaluation. Severe hypertension should be triaged according to whether warning signs of acute organ damage are present. Follow clean needle technique and infection-control standards for patients receiving immunosuppressive treatment.
+
+**R3（L7 口眼喎斜）**：你在 E2-Q1-18 的定稿有「故額部動作檢查不得延誤 911 急救」，L7 新定稿沒有這半句。是刻意刪除，還是要補回？請回 KEEP_L7，或給完整中英文定稿。
