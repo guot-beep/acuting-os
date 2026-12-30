@@ -2667,33 +2667,47 @@ function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(points, null, 2));
 }
 
-/* 換頁(hashchange)而且要去的不是穴位頁:穴位目錄、篩選器、卡片全都在隱藏的 acu 區裡,內容也沒有變,不必重畫。
- * 2026-12-29 量到:以前切到任何一頁都把 947 張卡和篩選器重畫一次。
- * 只認 `#ws/<別頁>`:進穴位頁(#ws/acu、#point/…、#<acu 裡的元素>)一律照舊走完整 render(),所以進去看到的永遠是剛畫的;
- * 資料、語言、篩選改變呼叫的是不帶 navigation 的 render(),也照舊全部重畫。router.js 沒載到(activeWs 不存在)時不省。 */
-function navigationSkipsPointDirectory(options) {
-  if (!options || !options.navigation) return false;
-  if (document.body.dataset.activeWs === undefined) return false;
+/* 換頁(hashchange)時要去哪一個 workspace;不是換頁、或問不出來 → null,render() 就照舊全部畫。
+ * 每個 workspace 的內容只有在「正要去那一頁」時才需要跟著換頁重畫:其他頁都藏著,內容也沒有變。
+ * 2026-12-29 量到:去病例頁、回首頁都會重建藏著的 947 張穴位卡(13,779 個節點);切到任何一頁都會重畫藏著的經脈頁與資料品質頁。
+ * 資料、語言、篩選改變呼叫的是不帶 navigation 的 render(),照舊全部重畫;所以進去看到的永遠是剛畫的。
+ * 規則照 js/router.js 的 route() 抄,四種網址都要有。讀網址、不讀 activeWs:app.js 的 hashchange 監聽器跑在 router 之前,
+ * 那一刻 activeWs 還是上一頁;只有目標不在任何 workspace 裡時 router 才會留在原頁,這裡也照著回 activeWs。 */
+function navigationDestination(options) {
+  if (!options || !options.navigation) return null;
+  const active = document.body.dataset.activeWs;
+  if (active === undefined) return null;   // router.js 沒載到:所有 section 同時攤開,不准省
   const hash = window.location.hash || "";
-  return hash.startsWith("#ws/") && hash.slice(4) !== ACU_WORKSPACE;
+  if (hash.startsWith("#ws/")) return hash.slice(4);
+  if (hash.startsWith("#point/")) return ACU_WORKSPACE;
+  if (hash.length > 1) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+    if (target) { const host = target.closest("section[data-workspace]"); return host ? host.getAttribute("data-workspace") : active; }
+  }
+  return "home";
 }
 
 function render(options) {
-  const skipDirectory = navigationSkipsPointDirectory(options);
+  const destination = navigationDestination(options);
+  const needs = (ws) => destination === null || destination === ws;
+  const skipDirectory = !needs(ACU_WORKSPACE);
   updateContentModeUI();
   updateModuleNavigation();
   hydrateFilters();
   renderOsStatus();
-  renderDatabaseHealth();
+  if (needs("quality")) renderDatabaseHealth();
   renderKnowledgeCounts();   // CS2
-  if (!options?.keepCaseReading) renderClinicalCases();
-  renderPatientsWorkspace();   // Patient Workspace W1
+  // 病例與病人兩頁:要進去時才畫。改病例、匯入、切語言都走不帶 navigation 的 render(),照舊立刻更新;
+  // 從別頁跳進病例的每一條路最後都經過 hashchange,所以進去看到的一定是剛畫的(2026-12-29 逐條查過)。
+  if (needs("cases") && !options?.keepCaseReading) renderClinicalCases();
+  if (needs("patients")) renderPatientsWorkspace();   // Patient Workspace W1
   renderBackupBanner();   // CS1
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
   // 雲端還沒接上時它自己不畫(查不到時使用者看到的是「沒有這條橫幅」,不是假提醒)。
   if (window.AcuTingHerbInventoryUI && typeof window.AcuTingHerbInventoryUI.renderReviewReminder === "function") window.AcuTingHerbInventoryUI.renderReviewReminder();
   if (!skipDirectory) { renderDirectoryFilters(); renderSystemToggleDrawer(); }
-  renderChannelsWorkspace();
+  if (needs("channels")) renderChannelsWorkspace();
   const detailMode = isPointDetailMode();
   if (skipDirectory) {
     // 這幾樣照舊每次收:class 掛在 body 上,別頁也看得到;單穴頁的內容不留在隱藏區裡。
@@ -5828,7 +5842,7 @@ function moxaHeroFact(point) {
   const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
     : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
     : ["依體質與病勢判斷", "Based on presentation and contraindications"];
-  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, withholdDepth(point, english ? heroCautionEn(point) : point.cautions) || (english ? en : zh));
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? withholdDepth(point, heroCautionEn(point)) || en : withholdDepth(point, point.cautions) || zh);
 }
 /* 修 bug(SAFE-02,安全):中文頂端格印這一穴的注意事項,英文模式卻只印一句通用話(948 穴裡 912 穴)。
  * 印這張卡下面已經有的英文;沒有英文就照印中文原文並標明,不能因為沒翻譯就不提。 */
@@ -12206,7 +12220,6 @@ function errorKind(e) {
 /* 修 bug(STATE-04):一次儲存只跑一次。存檔是同步的,慢網路時多按的幾下會排隊,等存完才一起送進來:
  * 那時視窗已經關了(存到了)就不理;還開著(沒存到)就鎖一下再放開,讓她看完訊息自己決定要不要重試。
  * 用 aria-disabled 不用 disabled:disabled 會把鍵盤焦點丟掉。 */
-const SAVE_UNLOCK_MS = 350;
 function submitOnce(event, save) {
   event.preventDefault();
   const target = event.currentTarget, dialog = target.closest("dialog");
@@ -12215,7 +12228,7 @@ function submitOnce(event, save) {
   target.dataset.saving = "1";
   button?.setAttribute("aria-disabled", "true");
   try { save(event); } finally {
-    if (dialog.open) setTimeout(() => releaseSave(target), SAVE_UNLOCK_MS); else releaseSave(target);
+    if (dialog.open) setTimeout(() => releaseSave(target), 350); else releaseSave(target);
   }
 }
 function releaseSave(target) {
@@ -14676,6 +14689,15 @@ function escapeAttribute(value) {
   return escapeHtml(value).replaceAll("`", "&#096;");
 }
 
+/* 對照表的一格:「LU1 中府」→ 連到穴位卡。以前七張表各抄一份,而且 \s+ 都寫成 s+,連結從來沒出現過(2026-12-29 修)。
+ * 只認開頭就是代碼的格子;一格有兩個穴(「A / B」)各連各的;說明文字原樣印出。函式宣告會提升,第一次 render() 就用得到。 */
+function pointCell(txt) {
+  return txt.split(" / ").map((part) => {
+    const m = part.match(/^((?:EX-)?[A-Z]+\d+)\s+(.+)$/i);
+    return m ? `<a class="matrix-point-link" href="#point/${m[1].toUpperCase()}" data-point-code="${m[1].toUpperCase()}">${m[1]} ${m[2]}</a>` : part;
+  }).join(" / ");
+}
+
 /* ── Channel & Point Charts Workspace (經脈總覽與特定穴對照圖表) ────── */
 
 function renderChannelsWorkspace() {
@@ -15172,12 +15194,6 @@ function renderFiveShuMatrixTable() {
     { ch: "LR (足厥陰肝經)", well: "LR1 大敦", spring: "LR2 行間", stream: "LR3 太衝", river: "LR4 中封", sea: "LR8 曲泉" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15210,11 +15226,11 @@ function renderFiveShuMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.ch}</td>
-              <td>${formatCell(r.well)}</td>
-              <td>${formatCell(r.spring)}</td>
-              <td>${formatCell(r.stream)}</td>
-              <td>${formatCell(r.river)}</td>
-              <td>${formatCell(r.sea)}</td>
+              <td>${pointCell(r.well)}</td>
+              <td>${pointCell(r.spring)}</td>
+              <td>${pointCell(r.stream)}</td>
+              <td>${pointCell(r.river)}</td>
+              <td>${pointCell(r.sea)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -15254,12 +15270,6 @@ function renderYuanLuoXiMuShuMatrixTable() {
     { pair: "GB40 丘墟 (原/主) + LR5 蠡溝 (絡/客)", scope: "口苦、善太息、胸脅痛、少腹疝氣痛、陰癢" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15293,11 +15303,11 @@ function renderYuanLuoXiMuShuMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.ch}</td>
-              <td>${formatCell(r.yuan)}</td>
-              <td>${formatCell(r.luo)}</td>
-              <td>${formatCell(r.xi)}</td>
-              <td>${formatCell(r.mu)}</td>
-              <td>${formatCell(r.shu)}</td>
+              <td>${pointCell(r.yuan)}</td>
+              <td>${pointCell(r.luo)}</td>
+              <td>${pointCell(r.xi)}</td>
+              <td>${pointCell(r.mu)}</td>
+              <td>${pointCell(r.shu)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -15349,12 +15359,6 @@ function renderLowerHeMotherChildMatrixTable() {
     { ch: "LR 足厥陰肝經", entry: "LR1 大敦", exit: "LR14 期門", next: "接手太陰肺經 (LU1 循環周天)" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15383,7 +15387,7 @@ function renderLowerHeMotherChildMatrixTable() {
           ${lowerHeRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.fu}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.channel}</td>
             </tr>
           `).join('')}
@@ -15404,8 +15408,8 @@ function renderLowerHeMotherChildMatrixTable() {
           ${entryExitRows.map(e => `
             <tr>
               <td class="channel-name-cell">${e.ch}</td>
-              <td>${formatCell(e.entry)}</td>
-              <td>${formatCell(e.exit)}</td>
+              <td>${pointCell(e.entry)}</td>
+              <td>${pointCell(e.exit)}</td>
               <td>${e.next}</td>
             </tr>
           `).join('')}
@@ -15426,12 +15430,6 @@ function renderConfluentPointsMatrixTable() {
     { vessel: "帶脈 (Belt Vessel)", master: "GB41 足臨泣", coupled: "TE5 外關", area: "目外眥、耳後、頸、肩、少腹 (Eyes, Ears, Hips)" },
     { vessel: "陽維脈 (Yang Linking Vessel)", master: "TE5 外關", coupled: "GB41 足臨泣", area: "耳後、肩胛、軀體側外、寒熱往來 (Lateral Body, Chills/Fever)" }
   ];
-
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
 
   return `
     <div class="master-matrix-wrap">
@@ -15463,8 +15461,8 @@ function renderConfluentPointsMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.vessel}</td>
-              <td>${formatCell(r.master)}</td>
-              <td>${formatCell(r.coupled)}</td>
+              <td>${pointCell(r.master)}</td>
+              <td>${pointCell(r.coupled)}</td>
               <td>${r.area}</td>
             </tr>
           `).join('')}
@@ -15483,12 +15481,6 @@ function renderGroupLuoMatrixTable() {
     { group: "脾之大絡 (Great Luo of Spleen)", point: "SP21 大包 (Dabao)", desc: "總絡全身陰陽諸絡，主治全身疼痛與軟弱無力" },
     { group: "胃之大絡 (Great Luo of Stomach)", point: "ST18 乳根 (Rugen / 虛里)", desc: "貫膈絡肺，宗氣之所出，主治心悸與呼吸喘促" }
   ];
-
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
 
   return `
     <div class="master-matrix-wrap">
@@ -15519,7 +15511,7 @@ function renderGroupLuoMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.group}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.desc}</td>
             </tr>
           `).join('')}
@@ -15550,12 +15542,6 @@ function renderHuiAndCommandMatrixTable() {
     { song: "少腹三陰交 (Lower Abdomen & Gynecological)", point: "SP6 三陰交 (Sanyinjiao)", region: "痛經、月經不調、少腹痛、泌尿生殖疾病" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15582,7 +15568,7 @@ function renderHuiAndCommandMatrixTable() {
           ${huiRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.type}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.note}</td>
             </tr>
           `).join('')}
@@ -15602,7 +15588,7 @@ function renderHuiAndCommandMatrixTable() {
           ${commandRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.song}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.region}</td>
             </tr>
           `).join('')}
@@ -15636,15 +15622,6 @@ function renderFourSeaAndGhostPointsMatrixTable() {
     { nameEn: "Seal", nameZh: "鬼封", point: "Ex-HN10 聚泉 (Juquan)" }
   ];
 
-  const formatCell = (txt) => {
-    const parts = txt.split(' / ');
-    return parts.map(p => {
-      const m = p.match(/^([A-Za-z0-9-]+)s+(.+)$/);
-      if (!m) return p;
-      return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-    }).join(' / ');
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15675,7 +15652,7 @@ function renderFourSeaAndGhostPointsMatrixTable() {
           ${fourSeaRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.sea}</td>
-              <td>${formatCell(r.points)}</td>
+              <td>${pointCell(r.points)}</td>
               <td>${r.desc}</td>
             </tr>
           `).join('')}
@@ -15699,7 +15676,7 @@ function renderFourSeaAndGhostPointsMatrixTable() {
             <tr>
               <td class="channel-name-cell">${r.nameEn}</td>
               <td><b>${r.nameZh}</b></td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
             </tr>
           `).join('')}
         </tbody>

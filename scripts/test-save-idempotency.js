@@ -58,7 +58,7 @@ if (guard.includes("function submitOnce(")) {
   const dialog = { open: true }, attrs = {}, timers = [], button = { setAttribute: (k, v) => { attrs[k] = v; }, removeAttribute: (k) => { delete attrs[k]; } };
   const form = { dataset: {}, closest: () => dialog, querySelector: () => button }, ev = { preventDefault() {}, currentTarget: form };
   let answer = true, asked = 0, runs = 0;
-  const c = vm.createContext({ SAVE_UNLOCK_MS: 1, setTimeout: (f) => timers.push(f), confirm: () => { asked++; return answer; }, modeText: (z) => z });
+  const c = vm.createContext({ setTimeout: (f) => timers.push(f), confirm: () => { asked++; return answer; }, modeText: (z) => z });
   vm.runInContext(guard, c);
   const press = (result) => c.submitOnce(ev, () => { runs++; ok("儲存中按鈕鎖著", attrs["aria-disabled"], "true"); c.submitOnce(ev, () => runs++); if (result === "saved") dialog.open = false; if (result === "throw") throw new Error("x"); });
   press("failed"); press("failed"); ok("沒存到:排隊的第二下不重跑", runs, 1);
