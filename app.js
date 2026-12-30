@@ -1485,10 +1485,35 @@ function canOpenKnowledgeRecord(kind, id) {
  * 等它們跑完再排 rAF:grid 已畫好、router 的捲動已排在前面。
  *
  * 查不到卡(id 打錯、卡退役、樣板沒印 data-record-id)時使用者看到什麼:停在該區塊頂端,同以前;不另外報錯。 */
+/* 病症頁沒捲到的卡還沒排版(styles.css 的 content-visibility),高度是估的:慢動畫捲過去,途中的卡補上真正高度,
+   終點就跑掉(2026-12-29 量到偏 8,750px)。所以直接跳,再對準到位置不動為止;她一動手捲動或按鍵就停,不跟她搶。 */
+function landOnLazyCard(card) {
+  const stopOn = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const until = performance.now() + 4000;
+  let still = 0, last = null, stopped = false;
+  const stop = () => { stopped = true; stopOn.forEach((e) => window.removeEventListener(e, stop)); };
+  stopOn.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  // 要等畫面真的畫過(排版在畫的時候才補);分頁在背景時不會畫,用計時器墊底。
+  const nextFrame = (fn) => { let done = false; const go = () => { if (!done) { done = true; fn(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 500); };
+  const align = () => {
+    if (stopped || !card.isConnected) return stop();
+    card.scrollIntoView({ block: card.offsetHeight > window.innerHeight * 0.7 ? "start" : "center" });
+    const top = Math.round(card.getBoundingClientRect().top);
+    still = top === last ? still + 1 : 0;
+    last = top;
+    if (still >= 5 || performance.now() > until) return stop();
+    nextFrame(align);
+  };
+  align();
+}
+
 function goToSectionAndFlashCard(sectionId, recordId) {
   const flashCard = () => {
     const card = document.querySelector(`[data-record-id="${(window.CSS && CSS.escape) ? CSS.escape(recordId) : recordId}"]`);
-    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600); }
+    if (!card) return;
+    if (card.closest(".k-dx-group")) landOnLazyCard(card);
+    else card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600);
   };
   window.addEventListener("hashchange", () => requestAnimationFrame(flashCard), { once: true });
   goToSection(sectionId);
