@@ -16,6 +16,8 @@
  *   5. 讀不懂雲端那份(壞 JSON / 形狀不對)→ 回報錯誤、不寫雲端,絕不用本機那份蓋掉它。
  *   6. 同一筆兩邊都改過:交給 combine,文字類一律用 keepBoth 兩段都留。2026-12-02 修 bug:原本「時間較新的贏」,
  *      另一台寫的字直接消失、沒有備份。每筆待補記著 base(改的時候是哪一版),雲端還是那一版 = 普通修改,不會重複貼上舊文字。
+ *   7. 登出或登入過期(2026-12-30,Ting「照建議做」):本機副本是明文,已經在雲端的就清掉,登入後自動抓回來。
+ *      還沒同步的那幾筆不刪(改、刪的標記也留著),由 js/draft-vault-ui.js 說有幾筆。只是斷線、服務掛掉不算登出,不清。
  *
  * 這支只管同步,不管畫面。純函式 reconcile 可在 node 直接測(scripts/validate-cloud-mirror.js)。 */
 (function (global) {
@@ -84,6 +86,24 @@
    *   toMap(value) → {key: entry}         fromMap(map, baseValue) → value
    *   stamp(entry) → iso                  combine(cloudEntry, localEntry) → entry(可省)
    *   backend() → AcuTingClinicalBackend 或 null;storage() → localStorage */
+  const sources = [];   // 每一份鏡像的 getter;登出時要一起處理,所以各檔載入時登記,不等第一次用到
+  /** 登出或登入過期。鎖著的 backend(signedOut)是開機時沒有有效通行證;authLost 是開著的時候過期。 */
+  function signedOut(b) {
+    b = b || global.AcuTingClinicalBackend;
+    if (!b) return false;
+    if (b.signedOut === true) return true;
+    try { return !!(typeof b.state === "function" && b.state().authLost); } catch (_) { return false; }
+  }
+  const total = (run) => sources.reduce((sum, get) => {
+    let r;
+    try { const m = get(); if (!m) return sum; r = run(m); } catch (_) { r = { count: 0, unreadable: 1 }; }
+    return { count: sum.count + r.count, unreadable: sum.unreadable + r.unreadable };
+  }, { count: 0, unreadable: 0 });
+  /** 三個都回傳 { count: 還沒同步的筆數, unreadable: 讀不懂所以沒動的份數 }。 */
+  const leftAll = () => total((m) => m.left());
+  const trimAll = () => total((m) => m.trim());
+  const syncAll = () => total((m) => { m.load(); return m.left(); });
+
   function makeMirror(cfg) {
     const storage = cfg.storage || (() => global.localStorage);
     const backend = cfg.backend || (() => {
@@ -108,6 +128,7 @@
     function writeLocal(value) { storage().setItem(cfg.localKey, cfg.serialize(value)); }
 
     const copyOf = (r) => Object.assign({}, r, { value: JSON.parse(JSON.stringify(r.value)) });
+    let known = {};    // 最後一次跟雲端對過的那一版;本機副本清掉之後,改 / 刪還知道自己是從哪一版改的
     let last = null;   // { cloudRaw, localRaw, metaRaw, result } —— 同樣的輸入不重算
 
     /** 讀 + 同步。回傳 { value, mode, error }:
@@ -145,12 +166,13 @@
       }
       if (!meta.synced && loc.raw) {
         // 第一次覆寫本機之前,原始內容另存一份;存不下來就不覆寫(雲端已有合併後的全部內容)
-        const snap = cfg.localKey + "-before-cloud";
-        try { if (storage().getItem(snap) === null) storage().setItem(snap, loc.raw); }
+        try { if (storage().getItem(SNAP) === null) storage().setItem(SNAP, loc.raw); }
         catch (_) { return { value: merged, mode: "cloud", error: null, pushed: r.pushed, dropped: r.dropped, removed: r.removed }; }
       }
       try { writeLocal(merged); } catch (_) { /* 本機副本寫不進去不影響雲端正本 */ }
       writeMeta({ synced: true, dirty: {}, deleted: {}, lastSyncAt: new Date().toISOString() });
+      known = JSON.parse(JSON.stringify(r.merged));
+      if (signedOut(b)) trim();                       // 過期後還在看的分頁:照樣看得到,但不再寫回明文
       result = { value: merged, mode: "cloud", error: null, pushed: r.pushed, dropped: r.dropped, removed: r.removed };
       // backend 寫入成功時鏡像存的就是我們送出去的字串,所以下一次讀到的會是 serialize(merged)。
       last = { cloudRaw: r.cloudChanged ? cfg.serialize(merged) : cloudRaw,
@@ -167,7 +189,7 @@
       const meta = readMeta();
       const at = new Date().toISOString();
       // 已經待補的保留原本的 base(連改兩次,基準仍是最後一次同步的那一版)
-      const mark = (k) => (meta.dirty[k] && typeof meta.dirty[k] === "object" ? { at, base: meta.dirty[k].base } : { at, base: stampOf(cfg.stamp, prev[k]) });
+      const mark = (k) => (meta.dirty[k] && typeof meta.dirty[k] === "object" ? { at, base: meta.dirty[k].base } : { at, base: stampOf(cfg.stamp, prev[k] || known[k]) });
       for (const k of changed || []) { meta.dirty[k] = mark(k); delete meta.deleted[k]; }
       for (const k of deleted || []) { meta.deleted[k] = mark(k); delete meta.dirty[k]; }
       // 待補標記一定要先寫成功:標記沒寫進去,新的一筆會被當成「別台刪的」丟掉。配額滿 / 無痕 → throw,什麼都還沒宣稱存到
@@ -181,7 +203,31 @@
         last = null;
         r = load();
       }
+      if (signedOut(backend())) trim();
       return r;
+    }
+
+    const SNAP = cfg.localKey + "-before-cloud";
+    /** 還沒同步的:從沒同步過 = 本機每一筆;同步過 = 待補與待刪。 */
+    function left() {
+      const m = readMeta();
+      if (m.synced) return { count: Object.keys(m.dirty).length + Object.keys(m.deleted).length, unreadable: 0 };
+      try { return { count: Object.keys(cfg.toMap(readLocal().value) || {}).length, unreadable: 0 }; }
+      catch (_) { return { count: 0, unreadable: 1 }; }
+    }
+    /** 規則 7:清掉已經在雲端的本機副本,只留待補的那幾筆。從沒同步過、讀不懂 → 一個字都不動。 */
+    function trim() {
+      const m = readMeta();
+      if (!m.synced) return left();
+      let loc;
+      try { loc = readLocal(); } catch (_) { return { count: left().count, unreadable: 1 }; }
+      const map = cfg.toMap(loc.value) || {}, keep = {};
+      for (const k of Object.keys(map)) if (Object.prototype.hasOwnProperty.call(m.dirty, k)) keep[k] = map[k];
+      if (Object.keys(keep).length) { if (Object.keys(keep).length < Object.keys(map).length) writeLocal(cfg.fromMap(keep, loc.value)); }
+      else if (loc.raw !== null) storage().removeItem(cfg.localKey);
+      storage().removeItem(SNAP);
+      last = null;
+      return left();
     }
 
     function pending() {
@@ -189,8 +235,8 @@
       return { synced: m.synced, dirty: Object.keys(m.dirty).length, deleted: Object.keys(m.deleted).length, lastSyncAt: m.lastSyncAt };
     }
 
-    return { load, commit, pending, readLocal, invalidate: () => { last = null; } };
+    return { load, commit, pending, readLocal, left, trim, invalidate: () => { last = null; } };
   }
 
-  global.AcuTingCloudMirror = { reconcile, makeMirror, keepBoth, SEPARATOR };
+  global.AcuTingCloudMirror = { reconcile, makeMirror, keepBoth, SEPARATOR, sources, signedOut, leftAll, trimAll, syncAll };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,89 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "interaction_supp_three_20261229",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "landed_range": "d42fa91b..981779c2",
+  "note": "事後補登。推 main 之前 Ting 已放行;當時沒有寫進 repo。SOL 沒有審過這批內容。",
+  "basis": {
+    "ting": {
+      "quote": "核准，推上正式站",
+      "at": "2026-12-29T23:43:27Z",
+      "where": "主線視窗(session 823b7f3b)的對話",
+      "reconfirmed": {
+        "quote": "確認，補紀錄並併入",
+        "at": "2026-12-30",
+        "where": "P0 治理視窗(題目寫明四筆維持上線、SOL 未審)"
+      }
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ting_accepts_quote": "確認，補紀錄並併入"
+    }
+  },
+  "commits": [
+    "981779c21fe0"
+  ],
+  "items": [
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "#drug_flag_labels",
+      "field": "value",
+      "after_sha": "19253a50fa8ec60e"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "high_potassium",
+      "field": "drug_flags",
+      "after_sha": "b589769393abaea6"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "warfarin_response",
+      "field": "*",
+      "after_sha": "ca0d0b9817c57366"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.warfarin",
+      "field": "integrative_clinical_flags",
+      "after_sha": "9fe1cf1885d248b3"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.phenytoin",
+      "field": "herb_drug_interactions_graded",
+      "after_sha": "681d48aefcd28fd4"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.ibuprofen",
+      "field": "integrative_clinical_flags",
+      "after_sha": "9d8694ed92580c60"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.naproxen",
+      "field": "integrative_clinical_flags",
+      "after_sha": "6b4cdd3d958f3860"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.celecoxib",
+      "field": "integrative_clinical_flags",
+      "after_sha": "6b4cdd3d958f3860"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.diclofenac",
+      "field": "integrative_clinical_flags",
+      "after_sha": "5a977e5cf96d877d"
+    },
+    {
+      "file": "data/supplements/supplements.json",
+      "record_id": "supp.folate",
+      "field": "key_safety_notes",
+      "after_sha": "d8a82e95b2d78656"
+    }
+  ]
+}

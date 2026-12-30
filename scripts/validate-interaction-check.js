@@ -152,13 +152,13 @@ function grab(name) {
   throw new Error(`function ${name} 括號沒有收斂`);
 }
 function renderer(withModule, knowledge) {
-  const sb = { window: {}, console };
+  const sb = { window: { AcuTingClinicalSafetySummary: require("../js/clinical-safety-summary.js") }, console, contentMode: "bilingual" };
   sb.globalThis = sb;
   sb.ACUTING_KNOWLEDGE = knowledge || K;
   if (withModule) sb.window.AcuTingInteractionCheck = IC;
   sb.window.AcuTingPreshift = P;
   vm.createContext(sb);
-  vm.runInContext([grab("escapeHtml"), grab("renderInteractionCheckCard"), grab("renderAgentExposureAcuNote")].join("\n"), sb);
+  vm.runInContext([grab("escapeHtml"), grab("escapeAttribute"), grab("modeText"), grab("modeSpan"), grab("renderInteractionCheckCard"), grab("renderAgentExposureAcuNote")].join("\n"), sb);
   return sb;
 }
 const fixtureCase = (exposures, notes) => ({ id: "case_fixture", agentExposures: exposures, soapNotes: notes || [] });
@@ -174,7 +174,7 @@ check("病例頁:A 層沒命中時說「已比對 N 條…這不代表安全」"
 check("病例頁:沒有「無交互作用」", !/無交互作用/.test(h1));
 const h2 = R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin")], [note("2026-01-09", [], ["herb.ren_shen"])]));
 check("病例頁:A 層命中帶 DailyMed 連結", /dailymed\.nlm\.nih\.gov\/dailymed\/drugInfo\.cfm\?setid=/.test(h2) && /人參/.test(h2));
-check("病例頁:沒有目前用藥 → 整張不畫", R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])])) === "");
+check("病例頁:只有停用的藥 → 明說沒有檢查、請確認最後一次使用時間(SOL S9)", /data-interaction-state="not_checked"/.test(R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])]))) && /請確認目前用藥狀態及最後一次使用時間/.test(R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])]))));
 const h3 = renderer(false).renderInteractionCheckCard(fixtureCase([ex("drug.warfarin")], []));
 check("病例頁:模組沒載入要明說", /模組未載入/.test(h3));
 const h4 = R.renderInteractionCheckCard(fixtureCase([ex("drug.fixture_not_in_kb", "current", { nameText: "虛構藥" })], []));
@@ -356,7 +356,8 @@ check("診前摘要透過共用 renderer 傳入既有 interactionCheck", /clinic
 // ── SOAP 表單處方欄下方即時檢查(真的 app.js 函式) ──
 const S = { window: { AcuTingInteractionCheck: IC, AcuTingPreshift: P }, console };
 S.globalThis = S; S.ACUTING_KNOWLEDGE = K; vm.createContext(S);
-vm.runInContext([grab("escapeHtml"), grab("splitList"), grab("renderInteractionCheckCard"), grab("soapInteractionHitsHtml"), grab("revealFilledFormExtras")].join("\n"), S);
+S.contentMode = "bilingual"; S.window.AcuTingClinicalSafetySummary = require("../js/clinical-safety-summary.js");
+vm.runInContext([grab("escapeHtml"), grab("escapeAttribute"), grab("modeText"), grab("modeSpan"), grab("splitList"), grab("renderInteractionCheckCard"), grab("soapInteractionHitsHtml"), grab("revealFilledFormExtras")].join("\n"), S);
 const fakeForm = (f, h, m) => ({ elements: { formulaLinks: { value: f || "" }, herbLinks: { value: h || "" }, medicationLinks: { value: m || "" } } });
 const live0 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.apixaban")]), fakeForm());
 check("SOAP 即時:還沒選方劑/中藥 → 一行說明,不畫空卡、不說「已比對」", /選了方劑或中藥後/.test(live0) && !/已比對/.test(live0));
@@ -367,10 +368,10 @@ check("SOAP 即時:沒有「無交互作用」", !/無交互作用/.test(live1))
 const live2 = S.soapInteractionHitsHtml(fixtureCase([]), fakeForm("", "herb.suan_zao_ren", "drug.sertraline"));
 check("SOAP 即時:表單西藥欄選的藥(病例清單沒有)也一起比", /鎮靜類:/.test(live2) && /酸棗仁/.test(live2), live2.slice(0, 300));
 const live3 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin", "stopped")]), fakeForm(FXZ));
-check("SOAP 即時:沒有可比的用藥 → 明說沒有比對(不靜默)", /沒有比對/.test(live3) && !/出血類/.test(live3));
+check("SOAP 即時:沒有可比的用藥 → 明說沒有檢查(不靜默)", /data-interaction-state="not_checked"/.test(live3) && /沒有檢查：/.test(live3) && !/出血類/.test(live3));
 const live4 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin")]), fakeForm("", "herb.ren_shen"));
 check("SOAP 即時:A 層命中帶來源連結", /dailymed\.nlm\.nih\.gov/.test(live4) && /人參/.test(live4));
-check("病例頁:不傳 opts 時行為不變(沒有用藥 → 整張不畫)", R.renderInteractionCheckCard(fixtureCase([])) === "");
+check("病例頁:沒有用藥 → 明說沒有檢查與原因,不再整張不畫(SOL S9-3)", /沒有檢查：用藥資料未填寫，請確認。/.test(R.renderInteractionCheckCard(fixtureCase([]))));
 
 // ── 表單瘦身:已有內容的欄位絕不藏(D4)── 行為真值表(假 DOM,跑真的 revealFilledFormExtras)
 const el = (value, type) => ({ value, type: type || "textarea", checked: !!value && type === "checkbox" });

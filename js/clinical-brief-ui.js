@@ -173,7 +173,7 @@
    * 認得樣板才換;認不得(她自己寫的旗標、藥卡原句)就照原文印,不猜。 */
   const CUE_TERMS = { "氣胸": "Pneumothorax", "氣胸史": "Pneumothorax history", "懷孕": "Pregnancy", "懷孕 / 備孕": "Pregnancy / TTC", "高血壓": "Hypertension", "抗凝血": "Anticoagulant",
     "抗凝血藥": "Anticoagulant drug", "心律調節器": "Pacemaker", "癲癇": "Seizure", "出血傾向": "Bleeding disorder", "糖尿病": "Diabetes", "癌症": "Cancer", "紅旗": "Red flag",
-    "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)", "用藥帳(藥名比對,沒有藥卡旗標,請核對)": "Medication list (matched by name, no drug card flag; please verify)",
+    "安全旗標": "Safety flag", "上次 SOAP 安全警示": "Safety alert in the last SOAP", "過敏": "Allergies", "結構化用藥(藥卡旗標)": "Medication list (drug card flag)", "用藥帳": "Medication list", "過敏紀錄 × 用藥紀錄": "Allergy record × medication record", "過敏與用藥矛盾": "Allergy vs. current use", "用藥帳(藥名比對,沒有藥卡旗標,請核對)": "Medication list (matched by name, no drug card flag; please verify)",
     "病名": "case title", "主訴": "chief complaint", "既往史": "past history", "現病史": "history of present illness", "用藥": "medication text", "婦科史": "menstrual and obstetric history", "西醫診斷": "biomedical diagnosis",
     "上次 S": "last S", "上次 A": "last A", "上次 P": "last P", "上次醫囑": "last advice", "上次西藥": "last Western meds", "西藥": "Western meds", "醫囑": "advice", "上次 SOAP 西藥(藥卡旗標)": "Western meds in the last SOAP (drug card flag)", "上次 SOAP 西藥(藥名比對,沒有藥卡旗標,請核對)": "Western meds in the last SOAP (matched by name, no drug card flag; please verify)", "上次問 preceptor": "last question for the preceptor", "問 preceptor": "question for the preceptor",
     "成效指標": "outcome measures", "不良事件": "adverse events", "方藥": "herbs", "用穴": "points", "西醫檢查": "biomedical exam", "S/O 與症狀卡": "S/O and symptom cards",
@@ -181,7 +181,9 @@
   // 規則自己的標籤要一字不差才換(js/preshift.js KEYWORD_RULES);「懷孕 LMP unknown」這種她寫的內容不能被切掉前半。
   const CUE_LABELS = { "氣胸 Pneumothorax": "Pneumothorax", "懷孕 / 備孕 Pregnancy / TTC": "Pregnancy / TTC", "高血壓 Hypertension": "Hypertension", "抗凝血 / 抗血小板 Anticoagulant": "Anticoagulant",
     "心律調節器 Pacemaker": "Pacemaker", "癲癇 Seizure": "Seizure", "出血傾向 Bleeding disorder": "Bleeding disorder", "糖尿病 Diabetes": "Diabetes", "癌症 Cancer / 化療": "Cancer / chemotherapy", "紅旗 Red flag": "Red flag" };
-  const CUE_TAILS = { "(可能是家人的)": " (may be a family member)", "(可能是過敏,不是在用)": " (may be an allergy, not current use)" };
+  const CUE_TAILS = { "(可能是家人的)": " (may be a family member)", "(有過敏紀錄，尚未確認目前是否使用)": " (allergy documented; current use not confirmed)",
+    "(過敏紀錄涉及的藥物不明確，請逐項確認)": " (the medications covered by this allergy record are unclear; please verify each item)",
+    "(此紀錄否認對該藥過敏，但未確認用藥狀態)": " (this record denies an allergy to this medication but does not establish current use)" };
   function cueTerm(value) {
     const raw = text(value).trim(), tail = Object.keys(CUE_TAILS).find((x) => raw.endsWith(x)) || "", t = tail ? raw.slice(0, -tail.length) : raw;
     const dated = /^(\d{4}-\d{2}-\d{2}|較早一診) (.+)$/.exec(t);   // 較早就診的來源:「2026-12-01 西藥」
@@ -195,12 +197,15 @@
     "藥卡沒有標風險類別": "drug card has no risk flags", "中藥卡沒有標風險類別": "herb card has no risk flags", "補充劑卡沒有標交互類別": "supplement card has no interaction flags",
     "藥卡標的風險,中藥卡沒有對應的類別": "herb cards have no matching risk class", "藥卡標的風險,補充劑卡沒有對應的類別": "supplement cards have no matching risk class",
     "藥卡標的風險,中藥卡和補充劑卡都沒有對應的類別": "herb and supplement cards have no matching risk class",
-    "風險類別對照表沒有載入": "risk class table not loaded", "藥卡沒有寫針刺注意": "drug card has no needling note" };
+    "風險類別對照表沒有載入": "risk class table not loaded", "藥卡沒有寫針刺注意": "drug card has no needling note", "只有文字,沒有連到藥卡": "text only, not linked to a drug card" };
   const gapEn = (value) => value.split(";").map((part) => { const m = /^([\s\S]+)\(([^()]+)\)$/.exec(part); return m && GAP_WHY_EN[m[2]] ? `${m[1].replace(/、/g, ", ")} (${GAP_WHY_EN[m[2]]})` : part; }).join("; ");
   const CARD_LANG = (quote) => /[\u4e00-\u9fff]/.test(quote) ? " (card text in Chinese)" : "";
+  const drugEn = (name) => text(name).replace(/^([^\u3400-\u9fff]*[A-Za-z][^\u3400-\u9fff]*?)\s*[\u3400-\u9fff].*$/, "$1");   // 藥名是「英文 中文」;只有中文時照留
   const CUE_RULES = [
+    [/^重要安全提醒：(.+?) 同時有過敏及目前用藥紀錄。請在治療決策前優先確認。$/, (a) => `Important safety alert: ${drugEn(a)}: both allergy and current-use records exist for the same medication. Verify as a priority before making treatment decisions`],
+    [/^(確認:)?(.+?)：請確認目前用藥狀態及最後一次使用時間$/, (a, b) => `${a ? "Confirm: " : ""}${b}: verify current medication status and the time of the last dose`],
     [/^確認:(.+?)\(病歷寫的可能是「沒有」:「([\s\S]*)」\)$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)} (the record may say "no": "${b}")`],
-    [/^確認:(.+?\((?:可能是家人的|可能是過敏,不是在用)\)):「([\s\S]*)」$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)}: "${b}"`],
+    [/^確認:(.+?\((?:可能是家人的|有過敏紀錄，尚未確認目前是否使用|過敏紀錄涉及的藥物不明確，請逐項確認|此紀錄否認對該藥過敏，但未確認用藥狀態)\)):「([\s\S]*)」$/, (a, b) => cueTerm(a) && `Confirm: ${cueTerm(a)}: "${b}"`],
     [/^確認:(.+)$/, (a) => cueTerm(a) && `Confirm: ${cueTerm(a)}`],
     [/^上次扎過 (.+?),病人有(.+?) —— 穴位卡:([\s\S]+)$/, (a, b, c) => cueTerm(b) && `Needled last time: ${a.replace(/、/g, ", ")}. On record: ${cueTerm(b)}. Point card: ${c.replace(/;/g, "; ")}${CARD_LANG(c)}`],
     [/^(.+?):病人有(.+?),穴位卡寫「([\s\S]*)」$/, (a, b, c) => cueTerm(b) && `${a}: on record, ${cueTerm(b)}. Point card: 「${c}」${CARD_LANG(c)}`],
@@ -214,6 +219,7 @@
     [/^交互檢查沒有比對到:([\s\S]+)。沒有提醒不代表沒有風險$/, (a) => `Interaction check did not cover: ${gapEn(a)}. No alert does not mean no risk`],
     [/^(\S+?):針刺注意「([\s\S]*)」$/, (a, b) => `${a}: needling caution「${b}」${CARD_LANG(b)}`],
     [/^目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `No current medicines on record, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
+    [/^用藥紀錄的狀態不明,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Medicines are on record but their current status is unclear, so herbs could not be checked against them. Ask what medicines are taken and record them. Recent prescriptions touch: ${a}`],
     [/^目前用藥只有文字、沒有整理成清單,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ([\s\S]+)$/, (a) => `Current medicines are recorded as text only, not as a list, so herbs could not be checked against them. Ask what medicines are taken and add them to the list. Recent prescriptions touch: ${a}`],
     [/^病人有懷孕 \/ 備孕紀錄:處方要請 preceptor 確認$/, () => "Pregnancy or TTC on record. Ask the preceptor to confirm the prescription"],
     [/^穴位卡 (.+?) 的注意事項 × 病人(.+)$/, (a, b) => cueTerm(b) && `Point card ${a.replace(/、/g, ", ")} cautions × ${cueTerm(b)} on record`],
@@ -467,8 +473,12 @@
     const priority = [...watch, ...extraCautions.filter(isPriority), ...asks.filter(isPriority)];
     const otherCautions = extraCautions.filter((a) => !isPriority(a));
     const otherAsks = asks.filter((a) => !isPriority(a));
+    // SOL S9-2:中藥 × 西藥交互檢查的狀態,跟病例頁、匯出同一句。summary 沒帶 interaction → 模組沒載入,也要說。
+    const S = globalThis.AcuTingClinicalSafetySummary, check = S && "interaction" in s ? S.describeState(S.interactionState(s.interaction)) : null;
+    const checkLine = check ? `<p class="cb-source" data-interaction-state="${esc(S.interactionState(s.interaction).state)}">${label("Herb × medicine check", "中藥 × 西藥交互檢查")}:${label(check[1], check[0])}</p>` : "";
     const safety = `<div class="cb-safety"><h4>${label("Safety", "安全事項")}</h4>
       ${list([...priority, ...otherCautions])}
+      ${checkLine}
       ${!cautions.length && !priority.length ? `<p class="cb-empty">${label("No flags on record", "無已記錄旗標")}</p>` : ""}
       ${v.unknownDate.length ? `<p class="cb-source">${label("Undated visits", "日期待核")} · ${v.unknownDate.length}</p>` : ""}
     </div>`;

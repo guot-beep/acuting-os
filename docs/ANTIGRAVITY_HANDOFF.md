@@ -58,6 +58,22 @@
 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `65f8f540` | 待核准 27(只差架構) · **退件 11**(其中 10 張新檢查改列 Clinical Extension,修好就能送 SOL,見 D42) · 修正稿見第十輪 | not_ready |
 | `package24` | `antigravity/p24-integration-readiness-20261224`(還沒推) | 研究文件;派工單見下方「Package 24」 | not_ready(Production Authorization = NOT_GRANTED) |
 
+### 📋 AG-A 前三輪 — 補登正式 staging 路徑(2026-12-30,**只限研究與 staging**)
+
+**授權。** 三輪都由 SOL 派工,做完時還沒登記,在這裡補上。只准推 staging:不含入庫、不含部署、不併 main。**Production Authorization = NOT_GRANTED。** Mode B 關閉,AcuTing Play 不在範圍。
+
+| 輪次 | 分支 | 允許的檔案 | 現況(2026-12-30 實測) |
+|---|---|---|---|
+| 1 `AG-MEDICAL-ARCHITECTURE-01` | `antigravity/medical-architecture-audit-20261229` | `data/staging/ag_medical_architecture_01/**` | 本機 commit `295a86ea`,8 檔,未推;資料夾現名 `ag_medical_architecture_01_draft`,推之前改名 |
+| 2 `AG-MEDICAL-QUALITY-02` | `antigravity/medical-quality-02-20261229` | `data/staging/ag_medical_quality_02/**` | 4/6 件,在 repo 外,沒有 commit;缺 `CANONICAL_MIGRATION_CANDIDATES.json`、`SUMMARY_HANDOFF.md` |
+| 3 `AG-NEXT-02` | `antigravity/next-02-20261229` | `data/staging/ag_next_02/**` | 5/5 件,在 repo 外,沒有 commit |
+
+- **禁止的檔案**:其他全部(`data/**` 正式檔、`data/generated/**`、`data/ingest/**`、`docs/**`、`js/**`、`scripts/**`、別包的 staging、病例)。
+- **只推報告、JSON 結果與測試腳本。** 不推 commit diff(`diff_999ae0f8.patch` 有 61 MB)、`origin_*.md` 副本、DailyMed XML 原檔。
+- **推之前自查**:沒有真實病人資料、沒有本機絕對路徑連結(`file:///C:/Users/…`)。
+- **驗證**:`node scripts/check-delivery-scope.js <分支>`,HARD 要是 0;JSON 都要能解析。
+- **第 3 輪要更正一條**:`SAFE-P0-01` 寫四筆交互提醒「ZERO Ting approval」。四筆推 main 前都有 Ting 在對話裡的放行原話;缺的是 repo 裡的核准紀錄,SOL 沒審過這點屬實。見 [P0 查核](P0_MEDICAL_GOVERNANCE_2026-12-30.md)。
+
 ### 📋 Package 24 整合就緒度(`package24`)— Ting 2026-12-25 授權,**可以推 staging**
 
 **授權。** Ting 2026-12-25 核准登記,登記日 2026-12-27。只含登記與 staging 推送,不含入庫、不含部署。**Production Authorization for Package 24 = NOT_GRANTED。**
