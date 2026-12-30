@@ -93,6 +93,12 @@ const SEEDS = [
   { q: "HTN", want: { key: "conditions", id: "cond.hypertension" } },
   { q: "CTS", want: { key: "conditions", id: "cond.carpal_tunnel" } },
   { q: "URI", want: { key: "conditions", id: "cond.common_cold" } },
+  // 2026-12-30:縮寫標 0 的卡就是 Enter 要開的那張(同一縮寫兩個 0 取前面那張);逐一從表展開,新增縮寫自動有測試
+  ...Object.entries(S.ABBREVIATIONS).filter(([, m]) => Object.values(m).includes(0))
+    .map(([q, m]) => { const id = Object.keys(m).find((k) => m[k] === 0); return { q: q.toUpperCase(), want: { key: id.startsWith("sym.") ? "symptoms" : "conditions", id } }; }),
+  { q: "MI", want: { key: "conditions", id: "cond.myocardial_infarction" }, never: "cond.migraine" },
+  { q: "HA", want: { key: "symptoms", id: "sym.headache" }, never: "cond.hashimoto" },
+  { q: "migraine", want: { key: "conditions", id: "cond.migraine" } },   // 負控:全名不受縮寫影響
   { q: "MAOI", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
   { q: "MAO inhibitor", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
   { q: "SSRI", want: { key: "pharmDrugs" } },
