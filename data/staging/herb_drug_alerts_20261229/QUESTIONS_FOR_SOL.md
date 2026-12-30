@@ -82,3 +82,18 @@
 | 題號 | 藥 | 卡上原文 | 要不要提醒 |
 |---|---|---|---|
 | H42 | 肉蓯蓉 | 同時服用某些藥物應諮詢醫生：肉蓯蓉與某些藥物（如抗凝血劑、降血糖藥、免疫抑制劑等）存在相互作用，同時服用可能引起不良反應或影響藥效，因此需要在使用前諮詢醫生的意見 | |
+
+## 附:Claude 已查到的具名來源(2026-12-29 實際開頁讀過;請 SOL 自行複核)
+
+| 題號 | 來源怎麼寫 | 網址 |
+|---|---|---|
+| H12 枸杞子 × 抗凝血 | 個案:61 歲女性穩定服用華法林,喝濃縮枸杞茶 4 天後 INR 4.1,停茶後回到 2.4(Lam 2001) | https://pubmed.ncbi.nlm.nih.gov/11675844/ |
+| H12 枸杞子 × 抗凝血 | MSK:抗凝血治療病人食用枸杞製品後有數例 INR 升高 | https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lycium |
+| H1 生薑 × 抗凝血 | 個案:76 歲女性長期服用 phenprocoumon,用薑製品數週後 INR 升到 10 並流鼻血(2004) | https://pubmed.ncbi.nlm.nih.gov/14742762/ |
+| H1、H18 生薑 | MSK(薑的補充劑,不是煎劑):可能增加出血風險;與降血糖藥併用可能降得更多,臨床意義未明 | https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger |
+| H11 黃耆 × 抗凝血 | MSK 病人版:服用華法林等抗凝血藥要先問醫師,黃耆可能增加出血風險 | https://www.mskcc.org/cancer-care/integrative-medicine/herbs/astragalus |
+| H24 黃耆 × 降血糖 | NCCIH 引 2024 回顧(20 篇、953 人):二甲雙胍加黃耆比單用更降空腹血糖與糖化血色素;NCCIH 沒有寫成低血糖警告 | https://www.nccih.nih.gov/health/astragalus |
+
+- 黃耆另有卡上沒寫的一項:NCCIH 與 MSK 都提到可能與**免疫抑制藥**交互作用。請一併裁(題號 **H43**)。
+- 丹參 × 地高辛(H40):搜尋摘要指出丹參會干擾部分地高辛血中濃度檢驗(假高或假低),我還沒讀到原文,請 SOL 找原始文獻。
+- 其他藥我沒有找到人體證據;沒找到不等於沒有。
