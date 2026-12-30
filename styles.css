@@ -8227,6 +8227,10 @@ html { scroll-padding-top: 92px; }
 .k-dx-group > summary small { font-weight: 400; opacity: .7; }
 .k-dx-group > summary b { font-weight: 600; opacity: .55; margin-left: .25rem; }
 .k-dx-group > .k-grid { margin-top: .6rem; }
+/* 病症頁一次放 839 張完整卡片,切過去的 3 秒幾乎全是瀏覽器排版(2026-12-29 量的)。
+   卡片照舊全部在頁面裡(站內搜尋、Ctrl+F 都找得到),只是還沒捲到的先不排版。
+   1000px 是還沒排過的卡先占的高度(實測中位數約 1075);排過一次就記住真正的高度。 */
+.k-dx-group > .k-grid > .k-card { content-visibility: auto; contain-intrinsic-size: auto 1000px; scroll-margin-top: 104px; }
 /* The gap is stated in the group header, not hidden: a category that is 12
    records short of safety text says so where you choose what to read. */
 .k-dx-gap { font-weight: 400; font-size: .8rem; color: var(--warn, #a15c00); margin-left: .4rem; }
