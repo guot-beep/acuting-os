@@ -8,9 +8,10 @@ const vm = require("node:vm");
 const ROOT = path.resolve(__dirname, "..");
 const records = JSON.parse(fs.readFileSync(path.join(ROOT, "data/clinical_cases/outcome_metrics.json"), "utf8")).records;
 let rows = [], present = true;
-const context = { window: { AcuTingPrePost: require("../js/prepost.js") }, ACUTING_KNOWLEDGE: { outcomeMetrics: { records } },
+const context = { window: { AcuTingPrePost: require("../js/prepost.js"), ACUTING_KNOWLEDGE: { outcomeMetrics: { records } } },
   document: { getElementById: () => present ? { querySelectorAll: () => rows } : null } };
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/prepost-ui.js"), "utf8"), context);
+vm.createContext(context);
+for (const file of ["js/knowledge-read.js", "js/prepost-ui.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, file), "utf8"), context);
 const ui = context.window.AcuTingPrePostUI;
 const entry = (before, after, metricId = "metric.pain_score") => ({ metricId, scoreBefore: before, scoreAfter: after, note: "" });
 const field = (key, value, type = "text") => ({ dataset: { pp: key }, value, type, valueAsNumber: value === "" ? NaN : Number(value) });

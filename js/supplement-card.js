@@ -25,7 +25,7 @@
       <small>${esc(r.review_status || "")} · ${esc(r.id)}</small>`;
   }
   function open(id, t, english) {
-    const r = ((((global.ACUTING_KNOWLEDGE || {}).supplementRecords) || {}).records || []).find((x) => x.id === id);
+    const r = global.AcuTingKnowledge && global.AcuTingKnowledge.find("supplement", id);
     if (!r) return false;
     const dialog = document.createElement("dialog");
     dialog.className = "kv-exam";
