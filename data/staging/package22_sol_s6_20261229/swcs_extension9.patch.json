@@ -1,0 +1,1067 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "package22",
+  "batch": "batch2_sol_s6",
+  "branch": "claude/integration-controller-20261229",
+  "base_main_sha": "6e5ce453",
+  "scope": "9 張臨床延伸檢查卡套 SOL S6 定稿。不進 Core 50。Ting 還沒核准,不得入庫。",
+  "items": [
+    {
+      "item_id": "package22.batch2.exam.neer_impingement",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.neer_impingement",
+      "record": {
+        "id": "exam.neer_impingement",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Neer Impingement Sign",
+        "name_zh": "尼爾夾擠徵象（Neer Impingement Sign）",
+        "aliases": [
+          "Neer test",
+          "Neer impingement test"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Provocative examination for subacromial pain and rotator cuff-related shoulder pain.",
+        "screens_for_zh": "肩峰下疼痛及旋轉肌袖相關肩痛的誘發檢查。",
+        "supports_condition_ids": [
+          "cond.subacromial_impingement",
+          "cond.rotator_cuff"
+        ],
+        "procedure_en": "With the patient seated or standing and the affected arm relaxed, stabilize the scapula, internally rotate the shoulder with the elbow extended, and slowly elevate the arm passively in the scapular plane. Stop at the tolerated end of motion or reproduction of symptoms without forcing additional elevation.",
+        "procedure_zh": "病人坐姿或站姿，患臂放鬆。檢查者穩定肩胛骨，使患側肩關節內旋、肘部伸直，於肩胛平面緩慢被動抬高患臂，至可耐受的活動終點或重現症狀時停止，不強行增加活動角度。",
+        "positive_finding_en": "Reproduction of the patient's familiar shoulder pain during passive elevation. A positive result does not independently identify the affected tissue, and a negative result does not exclude rotator cuff pathology.",
+        "positive_finding_zh": "被動抬高患臂時重現病人熟悉的肩部疼痛。陽性不能單獨確定受損組織，陰性亦不能排除旋轉肌袖病變。",
+        "limitations_en": "Meta-analysis (Hegedus 2012, PMID 22773322) found pooled sensitivity 72% and specificity 60% for subacromial impingement. No single shoulder physical exam test establishes a pathognomonic diagnosis; combine with Hawkins-Kennedy, painful arc, resisted strength testing, and clinical history. Common confounders include adhesive capsulitis, osteoarthritis, and labral pathology.",
+        "limitations_zh": "統合分析顯示對肩峰下夾擠的合併敏感度為 72%、特異度為 60%（Hegedus 2012，PMID 22773322）。任何單一肩部理學檢查皆不足以單獨判定特定病灶，須合併 Hawkins-Kennedy、疼痛弧、阻力肌力測試與完整病史判讀；關節囊沾黏、關節炎及盂唇病變皆可造成假陽性。",
+        "cautions_en": "Do not perform this provocative test in suspected acute fracture, dislocation, or gross shoulder instability. In patients with severe osteoporosis or following shoulder surgery, respect movement restrictions and guidance from the treating medical team. Stop immediately if severe pain or abnormal resistance occurs.",
+        "cautions_zh": "疑似急性骨折、脫臼或明顯肩關節不穩定者，不應進行本誘發試驗。嚴重骨質疏鬆或肩部術後患者，須依活動限制及相關醫療團隊指示評估。任何劇痛或異常阻力出現時立即停止。",
+        "accuracy": {
+          "sensitivity": "72%",
+          "specificity": "60%",
+          "lr_positive": null,
+          "population_en": "Systematic review and bivariate/HSROC meta-analysis of patients evaluated for subacromial impingement across shoulder physical exam accuracy studies (Hegedus 2012)",
+          "population_zh": "肩峰下夾擠診斷準確度系統性回顧與雙變量統合分析之肩痛受檢族群（Hegedus 2012）",
+          "source": "pm_hegedus2012",
+          "quote_en": "For subacromial impingement, the meta-analysis revealed that the pooled sensitivity and specificity for the Neer test was 72% and 60%, respectively, for the Hawkins-Kennedy test was 79% and 59%, respectively, and for the painful arc was 53% and 76%, respectively."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "st_shoulder25",
+              "quote_en": "In Neer's test, first we ask the patient to fully pronate the forearm, then we passively flex the arm until it is over the patient's head."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "Based on data from the original 2008 review and this update, the use of any single ShPE test to make a pathognomonic diagnosis cannot be unequivocally recommended."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "Combinations of ShPE tests provide better accuracy, but marginally so. These findings seem to provide support for stressing a comprehensive clinical examination including history and physical examination."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "sp_rotator_cuff_anat",
+              "quote_en": "The glenohumeral joint is a ball-and-socket joint composed of a large spherical humeral head and a relatively small glenoid cavity. This configuration provides substantial mobility but limited intrinsic stability."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — pooled Neer sensitivity 72%, specificity 60% for subacromial impingement"
+        },
+        {
+          "type": "pubmed",
+          "id": "28722874",
+          "locator": "StatPearls NBK441844 — Anatomy, Shoulder and Upper Limb, Rotator Cuff"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-1"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.hawkins_kennedy",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.hawkins_kennedy",
+      "record": {
+        "id": "exam.hawkins_kennedy",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Hawkins-Kennedy Impingement Test",
+        "name_zh": "霍金斯－甘迺迪夾擠試驗（Hawkins-Kennedy Test）",
+        "aliases": [
+          "Hawkins test",
+          "Hawkins-Kennedy sign"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Provocative examination for subacromial pain and rotator cuff-related shoulder pain.",
+        "screens_for_zh": "肩峰下疼痛及旋轉肌袖相關肩痛的誘發檢查。",
+        "supports_condition_ids": [
+          "cond.subacromial_impingement",
+          "cond.rotator_cuff"
+        ],
+        "procedure_en": "With the patient seated or standing, support the affected upper arm with the shoulder elevated approximately 90° in the scapular plane and the elbow flexed 90°. With the shoulder relaxed, gently and slowly internally rotate the humerus passively, stopping when symptoms are reproduced or the tolerated end of motion is reached.",
+        "procedure_zh": "病人坐姿或站姿。檢查者支撐患側上臂，使肩關節於肩胛平面抬高約 90°，肘關節屈曲 90°。在肩部放鬆的情況下，緩慢、輕柔地被動內旋肱骨，至症狀重現或可耐受的活動終點時停止。",
+        "positive_finding_en": "Reproduction of the patient's familiar shoulder pain during passive internal rotation. A positive result does not independently establish subacromial pain syndrome, and a negative result does not exclude rotator cuff pathology.",
+        "positive_finding_zh": "被動內旋時重現病人熟悉的肩部疼痛。陽性不能單獨判定肩峰下疼痛症候群，陰性亦不能排除旋轉肌袖病變。",
+        "limitations_en": "Meta-analysis (Hegedus 2012, PMID 22773322) reported pooled sensitivity 79% and specificity 59% for subacromial impingement. Low specificity means a single positive test cannot establish a pathognomonic diagnosis; combine with painful arc, Neer sign, resisted strength testing, and patient history.",
+        "limitations_zh": "統合分析顯示對肩峰下夾擠的合併敏感度為 79%、特異度為 59%（Hegedus 2012，PMID 22773322）。特異度偏低故單一陽性絕不可視為獨立判定依據，須搭配疼痛弧、Neer 徵象、肌力測試與病史綜合判讀。",
+        "cautions_en": "Do not perform this test in suspected acute fracture, shoulder dislocation, or gross instability. Follow postoperative movement restrictions specified by the surgical team. Do not apply forceful internal rotation; stop immediately if severe pain or abnormal resistance occurs.",
+        "cautions_zh": "疑似急性骨折、肩關節脫臼或明顯不穩定者禁測。肩部術後須遵守手術團隊的活動限制。不可施加強力內旋；出現劇痛或異常阻力時立即停止。",
+        "accuracy": {
+          "sensitivity": "79%",
+          "specificity": "59%",
+          "lr_positive": null,
+          "population_en": "Systematic review and bivariate/HSROC meta-analysis of patients evaluated for subacromial impingement across shoulder physical exam accuracy studies (Hegedus 2012)",
+          "population_zh": "肩峰下夾擠診斷準確度系統性回顧與雙變量統合分析之肩痛受檢族群（Hegedus 2012）",
+          "source": "pm_hegedus2012",
+          "quote_en": "For subacromial impingement, the meta-analysis revealed that the pooled sensitivity and specificity for the Neer test was 72% and 60%, respectively, for the Hawkins-Kennedy test was 79% and 59%, respectively, and for the painful arc was 53% and 76%, respectively."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "st_shoulder25",
+              "quote_en": "To perform this test both the elbow and the shoulder should be flexed at 90°. The examiner must support the arm of the patient at the level of the elbow so that the upper extremity can be as much relaxed as possible."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "Based on data from the original 2008 review and this update, the use of any single ShPE test to make a pathognomonic diagnosis cannot be unequivocally recommended."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_hegedus2012",
+              "quote_en": "Combinations of ShPE tests provide better accuracy, but marginally so. These findings seem to provide support for stressing a comprehensive clinical examination including history and physical examination."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "sp_rotator_cuff_anat",
+              "quote_en": "The glenohumeral joint is a ball-and-socket joint composed of a large spherical humeral head and a relatively small glenoid cavity. This configuration provides substantial mobility but limited intrinsic stability."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "22773322",
+          "locator": "Hegedus et al. (2012) Br J Sports Med — pooled Hawkins-Kennedy sensitivity 79%, specificity 59% for subacromial impingement"
+        },
+        {
+          "type": "pubmed",
+          "id": "28722874",
+          "locator": "StatPearls NBK441844 — Anatomy, Shoulder and Upper Limb, Rotator Cuff"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html",
+          "locator": "Shoulder Exam — Hawkins"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-2"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.empty_can_jobe",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.empty_can_jobe",
+      "record": {
+        "id": "exam.empty_can_jobe",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "shoulder",
+        "name_en": "Empty Can Test (Jobe Test)",
+        "name_zh": "空罐試驗（Jobe Test）",
+        "aliases": [
+          "Jobe test",
+          "Supraspinatus test"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Supraspinatus tendinopathy or full-thickness supraspinatus tendon tear",
+        "screens_for_zh": "棘上肌肌腱病變或棘上肌全層撕裂篩檢",
+        "supports_condition_ids": [
+          "cond.rotator_cuff",
+          "cond.subacromial_impingement"
+        ],
+        "procedure_en": "With the patient seated or standing, elevate the affected arm approximately 90° in the scapular plane, about 30° anterior to the coronal plane, with the elbow extended and shoulder internally rotated so the thumb points downward. Gradually apply downward resistance while asking the patient to maintain the arm position. Record pain and weakness and compare sides. Testing may be unilateral or bilateral.",
+        "procedure_zh": "病人坐姿或站姿，將患臂於肩胛平面抬高約 90°，即冠狀面前方約 30°，肘部伸直，肩關節內旋至拇指朝下。檢查者逐漸施加向下阻力，請病人維持手臂位置；記錄疼痛與無力，並與對側比較。可單側或雙側施測。",
+        "positive_finding_en": "Weakness, pain, or both against downward resistance. In an 80-patient MRI-referenced cohort (PMID 37547080), single-arm testing for weakness showed the highest sensitivity (84.4%), while double-arm testing for weakness plus pain showed the highest specificity (66.7%).",
+        "positive_finding_zh": "抵抗向下阻力時出現無力、疼痛或兩者併見。在 80 位以 MRI 為參考標準的肩痛世代研究中（PMID 37547080），單臂以無力判定具最高敏感度（84.4%），雙臂以無力併疼痛判定具最高特異度（66.7%）。",
+        "limitations_en": "In an MRI-referenced study of 80 patients with shoulder pain, 32 had full-thickness supraspinatus tears. Single-arm and double-arm Jobe testing showed accuracy of 46.25%–60%, sensitivity of 46.9%–84.4%, specificity of 25%–66.7%, and a maximum positive likelihood ratio of 1.5. Pain-related inhibition may mimic true weakness, and a normal result does not exclude a tear. Suspected full-thickness tears warrant medical evaluation to determine appropriate imaging.",
+        "limitations_zh": "一項包括 80 位肩痛患者的 MRI 對照研究中，32 位有棘上肌全層撕裂。單臂及雙臂 Jobe 試驗之準確度為 46.25%–60%、敏感度 46.9%–84.4%、特異度 25%–66.7%，最高陽性似然比為 1.5。疼痛造成的肌力抑制可能模擬真正無力，正常結果亦不能排除撕裂。疑有全層撕裂時，應轉介醫療評估，由醫師決定適當影像檢查。",
+        "cautions_en": "Apply gradual isometric resistance only; stop immediately if acute severe pain or glenohumeral instability/giving-way occurs, and avoid in acute shoulder trauma or suspected fracture.",
+        "cautions_zh": "僅施予漸進等長阻力；遇急性劇痛或肩關節不穩失力立即停止，急性肩外傷或疑似骨折者禁測。",
+        "accuracy": {
+          "sensitivity": "46.9%–84.4%",
+          "specificity": "25%–66.7%",
+          "lr_positive": null,
+          "population_en": "80 patients with shoulder pain requiring shoulder MRI (mean age 61.5 years; 32 [40%] with full-thickness supraspinatus tear on MRI); single-arm and double-arm Jobe tests assessing pain, weakness, or both (PMID 37547080)",
+          "population_zh": "80 位因肩痛需接受 MRI 檢查之門診病人（平均 61.5 歲，其中 32 位 [40%] MRI 顯示全層棘上肌撕裂），以單臂及雙臂 Jobe 試驗評估疼痛、無力或兩者併見（PMID 37547080）",
+          "source": "pm_jobe2023",
+          "quote_en": "Both single- and double-arm Jobe tests had low diagnostic values (accuracy, 46.25% to 60%; sensitivity, 46.9% to 84.4%; specificity, 25% to 66.7%). The single-arm test with weakness revealed the highest sensitivity (84.4%). The double-arm test with weakness plus pain revealed the highest specificity (66.7%)."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "st_shoulder25",
+              "quote_en": "we can ask the patient to bring both thumbs down, performing the so called empty can test. Again, we will be pushing downwards against the patient's resistance, to check for pain and weakness."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_jobe2023",
+              "quote_en": "The single-arm test with weakness revealed the highest sensitivity (84.4%). The double-arm test with weakness plus pain revealed the highest specificity (66.7%)."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_jobe2023",
+              "quote_en": "The Jobe test, either single- or double-arm, had low accuracy and diagnostic value in diagnosing FT SSP tear."
+            },
+            {
+              "source": "pm_jobe2023",
+              "quote_en": "Double-arm testing with pain had the highest accuracy (60%), with the highest positive likelihood ratio (1.5)."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "sp_rotator_cuff_anat",
+              "quote_en": "Rotator cuff pathology is a frequent cause of shoulder pain, weakness, impaired overhead function, and glenohumeral instability."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37547080",
+          "locator": "Orthop J Sports Med (2023) — 80-patient MRI cohort: sensitivity 46.9%–84.4%, specificity 25%–66.7%"
+        },
+        {
+          "type": "pubmed",
+          "id": "28722874",
+          "locator": "StatPearls NBK441844 — Anatomy, Shoulder and Upper Limb, Rotator Cuff"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4935057/",
+          "locator": "SOL S6 引用;Claude 抓不到全文,沒核對(PMID 27582939)"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-3"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.lachman_test",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.lachman_test",
+      "record": {
+        "id": "exam.lachman_test",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "knee",
+        "name_en": "Lachman Test",
+        "name_zh": "拉赫曼試驗（Lachman Test）",
+        "aliases": [
+          "Anterior cruciate ligament Lachman test"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Anterior cruciate ligament (ACL) tear / anterior tibial translation relative to the femur",
+        "screens_for_zh": "前十字韌帶（ACL）撕裂與脛骨相對股骨之前移不穩定篩檢",
+        "supports_condition_ids": [],
+        "procedure_en": "With the patient supine and the tested knee relaxed in approximately 20°–30° of flexion, stabilize the distal femur with one hand and grasp the proximal tibia with the other. Gently translate the tibia anteriorly, assessing the amount of translation and endpoint quality compared with the opposite knee.",
+        "procedure_zh": "病人仰臥，患膝放鬆並屈曲約 20°–30°。檢查者一手穩定股骨遠端，另一手握住脛骨近端，輕柔向前牽移脛骨，評估前移幅度及終點阻力，並與對側比較。",
+        "positive_finding_en": "Increased anterior tibial translation compared with the opposite knee, particularly with a soft or absent endpoint, suggests ACL injury. Normal or symmetrical findings do not exclude partial or complete tears. Acute pain, swelling, and muscular guarding may affect interpretation.",
+        "positive_finding_zh": "與對側相比脛骨前移增加，尤其伴鬆軟或缺乏明確終點阻力，提示 ACL 損傷。正常或對稱結果不能排除部分或完全撕裂，急性疼痛、腫脹及肌肉保護性收縮可能影響判讀。",
+        "limitations_en": "A 2022 meta-analysis reported overall sensitivity of 81% (95% CI 73%–87%) and specificity of 85% (95% CI 73%–92%). Estimates were 68%/79% for complete tears and 70%/77% for post-acute injuries. This test cannot independently exclude ACL tears and is not a specific diagnostic test for meniscal injury or knee osteoarthritis. Assessment should integrate history, comprehensive physical examination, and MRI when indicated.",
+        "limitations_zh": "2022 年統合分析顯示整體敏感度為 81%（95% CI 73%–87%）、特異度為 85%（95% CI 73%–92%）；完全撕裂亞組為 68%／79%，急性期後的損傷亞組為 70%／77%。本試驗不能單獨排除 ACL 撕裂，也不是半月板或膝關節退化的專用診斷試驗。病史、完整理學檢查及必要時的 MRI 應共同用於評估。",
+        "cautions_en": "Assess posterior tibial sag and joint swelling before testing; PCL injury may produce a false-positive Lachman result. Avoid forceful ligament stress testing in suspected fracture, knee dislocation, or acute multiligament injury. Suspected knee dislocation or neurovascular injury requires immediate emergency department evaluation.",
+        "cautions_zh": "先評估脛骨後沉情形及關節腫脹；PCL 損傷可能造成 Lachman 假陽性。疑似骨折、膝關節脫臼或急性多重韌帶損傷時，不應進行強力韌帶誘發試驗。若疑似膝關節脫臼或神經血管損傷，應立即前往急診。",
+        "accuracy": {
+          "sensitivity": "81%",
+          "specificity": "85%",
+          "lr_positive": null,
+          "population_en": "Patients with partial or complete ACL tears without concomitant knee ligament injury (with or without meniscal injury), pooled via bivariate random-effects meta-analysis (Sokal et al. 2022, PMID 35150292; complete tears 68%/79%, post-acute 70%/77%)",
+          "population_zh": "排除合併其他膝韌帶損傷之部分或完全前十字韌帶撕裂病人（含或不含半月板損傷），雙變量隨機效應統合分析整體估計（Sokal 等 2022，PMID 35150292；完全撕裂 68%／79%、亞急性後 70%／77%）",
+          "source": "pm_sokal2022",
+          "quote_en": "Pooled estimates using a bivariate model for overall sensitivity and specificity respectively were as follows: anterior drawer test 83% [95% CI, 77-88] and 85% [95% CI, 64-95]; Lachman test 81% [95% CI, 73-87] and 85% [95% CI, 73-92]."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "sp_lachman",
+              "quote_en": "The patient is positioned supine with their injured knee flexed to 20 to 30 degrees while also slightly externally rotating the injured leg to relax the iliotibial band. The examiner then uses one hand to stabilize the distal femur while using the other hand to grasp the proximal tibia."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "sp_lachman",
+              "quote_en": "The test is used to evaluate the anterior translation of the tibia in relation to the femur and is considered a variant of the anterior drawer test."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_sokal2022",
+              "quote_en": "The diagnostic accuracy of the Lachman test, particularly in post-acute presentations and for complete tears, is lower than previously reported."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "sp_lachman",
+              "quote_en": "false-positive Lachman tests can be associated with isolated posterior cruciate ligament injury and should be interpreted with caution in patients with suspected posterior cruciate ligament (PCL) injury diagnosed with either a positive posterior drawer sign or positive posterior sag sign."
+            },
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Patients requiring urgent referral generally have severe pain, immediate swelling, and instability or inability to bear weight in association with acute trauma, which suggests fracture, dislocation, or tendon or ligamentous rupture."
+            },
+            {
+              "source": "pm_lameire2026",
+              "quote_en": "Multiligamentous knee injuries are complex, with highly individualized treatment plans based on patient and injury-specific factors."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "35150292",
+          "locator": "Sokal et al. (2022) Knee Surg Sports Traumatol Arthrosc — bivariate meta-analysis: Lachman overall sensitivity 81%, specificity 85% (complete tears 68%/79%, post-acute 70%/77%)"
+        },
+        {
+          "type": "pubmed",
+          "id": "32119302",
+          "locator": "StatPearls NBK554415 — Lachman Test (2023)"
+        },
+        {
+          "type": "url",
+          "url": "https://www.aafp.org/afp/2018/1101/p576",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554415/",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.orthoinfo.org/bodypart/kneelower-leg/anterior-cruciate-ligament-acl-injuries/",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "pubmed",
+          "id": "41834844",
+          "locator": "Multiligamentous knee injuries, stress radiographs (2026) — abstract"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-4"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.thessaly_test",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.thessaly_test",
+      "record": {
+        "id": "exam.thessaly_test",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "knee",
+        "name_en": "Thessaly Test",
+        "name_zh": "塞薩利試驗（Thessaly Test）",
+        "aliases": [
+          "Dynamic weight-bearing meniscal test"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Medial or lateral meniscal tear under dynamic weight-bearing knee rotation",
+        "screens_for_zh": "動態負重旋轉下之內側或外側半月板撕裂篩檢",
+        "supports_condition_ids": [
+          "cond.meniscus_injury"
+        ],
+        "procedure_en": "After confirming that the patient can safely bear weight, test the uninjured side first. The examiner holds both of the patient's hands to provide stable support. The patient stands with the tested foot flat on the floor, the other foot lifted, and the tested knee flexed approximately 20°. The patient gently rotates the body and knee internally and externally three times. The examiner must not forcibly rotate the knee.",
+        "procedure_zh": "在確認病人能安全負重後，先測未受傷側。檢查者握住病人雙手提供穩定支撐。病人以受測腳全腳掌著地站立，另一腳離地，受測膝屈曲約 20°，平穩地向內、向外轉動身體及膝部三次。不得由檢查者強行旋轉膝關節。",
+        "positive_finding_en": "Reproduction of medial or lateral joint-line pain, or associated catching or locking during weight-bearing rotation. A negative result does not exclude a meniscal tear.",
+        "positive_finding_zh": "負重旋轉時重現內側或外側關節線疼痛，或出現相關卡頓、鎖住感。陰性結果不能排除半月板撕裂。",
+        "limitations_en": "In a study of 106 patients with knee pain and 82 controls, Thessaly sensitivity for medial meniscal tears was 56.2% against MRI and 76.6% against arthroscopy. Specificity for lateral meniscal tears against MRI was 88.4%. Interpret findings alongside the McMurray test, joint-line tenderness, and clinical history. Physiological meniscal extrusion may occur during weight-bearing rotation in healthy knees. BMI, pain, and coexisting knee disorders may affect interpretation.",
+        "limitations_zh": "一項包含 106 位膝痛患者及 82 位對照者的研究顯示，Thessaly 試驗偵測內側半月板撕裂的敏感度，以 MRI 為對照為 56.2%，以關節鏡為對照為 76.6%；外側半月板撕裂以 MRI 為對照的特異度為 88.4%。應結合 McMurray 試驗、關節線壓痛及病史判讀。正常膝關節在負重旋轉時亦可出現生理性半月板外推；BMI、疼痛及合併膝部疾病可能影響判讀。",
+        "cautions_en": "Do not perform this test in patients unable to bear weight safely or with suspected fracture, acute knee locking, gross ligament instability, or high fall risk. Stop immediately if severe pain, instability, or inability to continue weight-bearing occurs. Inability to bear weight following trauma or acute joint locking warrants same-day medical evaluation.",
+        "cautions_zh": "無法安全負重、疑似骨折、急性膝關節卡鎖、明顯韌帶不穩定或高跌倒風險者，不應施測。若出現劇痛、失穩或無法繼續負重，立即停止。外傷後無法負重或急性關節卡鎖者，應當日接受醫療評估。",
+        "accuracy": {
+          "sensitivity": "56.2% (medial, MRI) / 76.6% (medial, arthroscopy)",
+          "specificity": "88.4% (lateral, MRI)",
+          "lr_positive": null,
+          "population_en": "106 university-hospital outpatient knee-pain patients and 82 age-matched controls examined clinically and referenced against MRI and arthroscopy (PMID 32983383)",
+          "population_zh": "106 位大學附醫門診膝痛病人與 82 位年齡配對對照，以 MRI 與關節鏡為參考標準（PMID 32983383）",
+          "source": "pm_thessaly2020",
+          "quote_en": "Based on MRI, Thessaly was the most sensitive for medial meniscus tears (56.2%), while McMurray and joint-line tenderness were more specific (89.1% and 88.0%, respectively). For lateral meniscus tears, McMurray was the most sensitive (56.2%) and all were specific (McMurray 89.6%, Thessaly 88.4%, joint-line tenderness 90.2%). With arthroscopy, Thessaly was the most sensitive for medial meniscus (76.6%)."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Hold patient's outstretched hands while the patient stands flat footed on the floor, internally and externally rotating the affected leg three times with the knee flexed 20°."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_thessaly2020",
+              "quote_en": "The Thessaly can be used to screen for medial meniscus tears. McMurray and joint-line tenderness should be used for suspected medial meniscus tears."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_thessaly_us2021",
+              "quote_en": "Physiological MME does exist and should not be defaulted to pathologic meniscus as previously described."
+            },
+            {
+              "source": "pm_bmi_knee2021",
+              "quote_en": "The physician should take into consideration the impact of patient BMI on the accuracy of their physical examination of the knee to optimize treatment decision-making."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Thessaly may be difficult to perform in an acute setting because of pain and feeling of instability."
+            },
+            {
+              "source": "aafp_knee2018",
+              "quote_en": "Patients requiring urgent referral generally have severe pain, immediate swelling, and instability or inability to bear weight in association with acute trauma, which suggests fracture, dislocation, or tendon or ligamentous rupture."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "32983383",
+          "locator": "PubMed PMID 32983383 (2020) — 106 knee-pain patients + 82 controls: medial sensitivity 56.2% (MRI) / 76.6% (arthroscopy); lateral specificity 88.4% (MRI)"
+        },
+        {
+          "type": "pubmed",
+          "id": "34404437",
+          "locator": "PubMed PMID 34404437 (2021) — physiological medial meniscal extrusion in 60 healthy knees during Thessaly loading"
+        },
+        {
+          "type": "url",
+          "url": "https://www.aafp.org/afp/2018/1101/p576",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "pubmed",
+          "id": "34993555",
+          "locator": "BMI and accuracy of knee physical examination, 210 arthroscopy patients — abstract"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-5"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.phalen_test",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.phalen_test",
+      "record": {
+        "id": "exam.phalen_test",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "wrist_hand",
+        "name_en": "Phalen Test (Wrist Flexion Test)",
+        "name_zh": "法倫試驗（Phalen Test／屈腕壓迫試驗）",
+        "aliases": [
+          "Phalen maneuver",
+          "Phalen sign"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Median nerve compression at the carpal tunnel (carpal tunnel syndrome)",
+        "screens_for_zh": "腕隧道處正中神經壓迫（腕隧道症候群）篩檢",
+        "supports_condition_ids": [
+          "cond.carpal_tunnel"
+        ],
+        "procedure_en": "With the patient seated or standing, place the backs of both hands together and allow the wrists to flex within the tolerated range for up to 60 seconds without additional forced pressure. If characteristic median nerve symptoms occur, record the time to symptom onset and stop the test.",
+        "procedure_zh": "病人坐姿或站姿，將雙手手背相貼，使手腕在可耐受範圍內自然屈曲，最多維持 60 秒，不施加額外強迫壓力。若出現典型正中神經分布區症狀，記錄誘發時間並停止。",
+        "positive_finding_en": "Reproduction of numbness, tingling, or paresthesia in the median nerve distribution (palmar thumb, index, middle, and radial half of ring finger) within 60 seconds. A negative test does NOT exclude carpal tunnel syndrome.",
+        "positive_finding_zh": "60 秒內於正中神經支配區（掌側拇指、食指、中指及無名指橈側半）誘發麻木或針刺感。陰性結果絕不可排除腕隧道症候群。",
+        "limitations_en": "A 2023 meta-analysis of seven studies involving 604 patients found pooled sensitivity of 0.57 (95% CI 0.44–0.68) and specificity of 0.67 (95% CI 0.52–0.79). The Phalen test cannot independently confirm or exclude carpal tunnel syndrome. Integrate history, sensorimotor examination, and clinical assessment tools such as CTS-6, with electrodiagnostic or other testing when indicated.",
+        "limitations_zh": "2023 年包含 7 項研究、604 位患者的統合分析顯示，Phalen 試驗合併敏感度為 0.57（95% CI 0.44–0.68），特異度為 0.67（95% CI 0.52–0.79）。不能單獨用於判定或排除腕隧道症候群。應結合病史、感覺運動檢查及 CTS-6 等臨床評估工具；必要時進行神經傳導或其他檢查。",
+        "cautions_en": "Do not perform this provocative maneuver in suspected acute wrist fracture or gross joint instability. Do not force wrist flexion in patients with severe arthritis or restricted wrist movement. Stop immediately if severe pain or marked symptom aggravation occurs.",
+        "cautions_zh": "疑似急性腕部骨折或明顯關節不穩定者，不應進行本誘發試驗。重度腕關節炎或屈腕受限者不可強行屈曲；若出現劇痛或明顯症狀加重，立即停止。",
+        "accuracy": {
+          "sensitivity": "0.57",
+          "specificity": "0.67",
+          "lr_positive": null,
+          "population_en": "7 studies (604 patients) evaluated for carpal tunnel syndrome in a random-effects diagnostic accuracy meta-analysis (Dabbagh et al. 2023, PMID 37366626; 95% CI Sn 0.44–0.68, Sp 0.52–0.79)",
+          "population_zh": "7 篇腕隧道症候群研究（604 位病人）之隨機效應診斷準確度統合分析（Dabbagh 等 2023，PMID 37366626；敏感度 95% CI 0.44–0.68、特異度 95% CI 0.52–0.79）",
+          "source": "pm_dabbagh2023",
+          "quote_en": "Based on a meta-analysis of 7 studies (604 patients), the Phalen test had a pooled Sn of 0.57 (95% CI = 0.44-0.68; range = 0.12-0.92) and a pooled Sp of 0.67 (95% CI = 0.52-0.79; range = 0.30-0.95)."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "st_carpal25",
+              "quote_en": "Patient places wrist dorsum together for one minute."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_tinel_ncs2025",
+              "quote_en": "The correlations between clinical signs and neurophysiological findings in CTS indicate that provocative tests, such as Phalen's and Tinel's, have limited diagnostic value, demonstrating only weak-to-moderate associations with neural conduction parameters."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_dabbagh2023",
+              "quote_en": "Clinicians should combine provocative maneuvers with sensorimotor tests, hand diagrams, and diagnostic questionnaires to achieve better overall diagnostic accuracy rather than relying on individual clinical tests."
+            },
+            {
+              "source": "pm_dabbagh2023",
+              "quote_en": "Evidence of unclear and high ROB do not support the use of any single provocative maneuver for the diagnosis of CTS."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "37366626",
+          "locator": "Dabbagh et al. (2023) — 7 studies (604 patients): Phalen pooled Sn 0.57, Sp 0.67"
+        },
+        {
+          "type": "pubmed",
+          "id": "37621797",
+          "locator": "PubMed PMID 37621797 (2023) — 48 Phalen studies: median Sn 0.70 (IQR 0.51–0.85)"
+        },
+        {
+          "type": "pubmed",
+          "id": "41133630",
+          "locator": "PubMed PMID 41133630 (2025) — weak-to-moderate correlation of Phalen/Tinel with NCS"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/carpaltunnel.html",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK448179/",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.aaos.org/aaos-home/newsroom/press-releases/carpal-tunnel-syndrome-aaos-updates-clinical-practice-guideline/",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-6"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.tinel_wrist",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.tinel_wrist",
+      "record": {
+        "id": "exam.tinel_wrist",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "wrist_hand",
+        "name_en": "Hoffmann-Tinel Sign at the Wrist",
+        "name_zh": "腕部提內爾徵象（Wrist Tinel Sign）",
+        "aliases": [
+          "Tinel sign carpal tunnel",
+          "Hoffmann-Tinel wrist sign"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Provocative examination for median nerve compression or irritation at the carpal tunnel.",
+        "screens_for_zh": "腕隧道處正中神經受壓或刺激的誘發檢查。",
+        "supports_condition_ids": [
+          "cond.carpal_tunnel"
+        ],
+        "procedure_en": "With the patient seated, the forearm supinated and the wrist relaxed and supported, gently tap over the median nerve at the volar carpal tunnel using a fingertip or an appropriate reflex hammer. Ask whether tingling or an electric-shock sensation radiates into the distal fingers.",
+        "procedure_zh": "病人坐姿，前臂旋後，手腕放鬆並受到支撐。以指腹或適當叩診錘輕柔叩擊腕掌側腕隧道上方的正中神經區域，詢問是否出現向遠端手指放射的麻刺或觸電感。",
+        "positive_finding_en": "Tingling, electric-shock, or pins-and-needles sensation radiating distally into the median nerve digits (thumb, index, middle, radial ring finger). A negative sign does NOT rule out carpal tunnel syndrome due to poor-to-moderate sensitivity.",
+        "positive_finding_zh": "向遠端正中神經支配指（拇指、食指、中指或無名指橈側）放射之觸電感或麻刺感。因敏感度偏低至中等，陰性結果絕不可排除腕隧道症候群。",
+        "limitations_en": "A 2026 meta-analysis of 16 studies involving 2,471 participants reported pooled sensitivity and specificity of 62.1% and 78.9% for reflex hammer percussion, compared with 40.0% and 86.1% for fingertip percussion. Percussion technique affects diagnostic accuracy. A negative result does not exclude carpal tunnel syndrome. Integrate comprehensive clinical assessment and electrodiagnostic testing when indicated.",
+        "limitations_zh": "2026 年涵蓋 16 項研究、2,471 位參與者的統合分析顯示，叩診錘組合併敏感度為 62.1%、特異度為 78.9%；指腹叩擊組分別為 40.0% 及 86.1%。不同叩擊方式會影響診斷效度。陰性不能排除腕隧道症候群，應結合完整臨床評估，必要時進行神經傳導檢查。",
+        "cautions_en": "Use gentle percussion only, avoiding open wounds, acute fractures, and infected areas. Stop immediately if severe pain or marked symptom aggravation occurs. Do not base the diagnosis or surgical decision on Tinel sign alone.",
+        "cautions_zh": "僅施以輕柔叩擊，避開開放傷口、急性骨折及感染部位。若誘發劇痛或明顯症狀加重，立即停止。不可單憑 Tinel 徵象決定診斷或手術。",
+        "accuracy": {
+          "sensitivity": "62.1% (tendon hammer) / 40.0% (fingertip)",
+          "specificity": "78.9% (tendon hammer) / 86.1% (fingertip)",
+          "lr_positive": null,
+          "population_en": "16 CTS diagnostic accuracy studies (2,471 participants): 9 studies (1,322 participants) using tendon hammer percussion vs 8 studies (1,196 participants) using fingertip percussion in a bivariate random-effects meta-analysis (PMID 42254332)",
+          "population_zh": "16 篇腕隧道症候群診斷準確度研究（2,471 人）之雙變量隨機效應統合分析：肌腱叩診錘組 9 篇（1,322 人）對照指腹叩擊組 8 篇（1,196 人）（PMID 42254332）",
+          "source": "pm_tinel_meta2026",
+          "quote_en": "Nine studies (1322 participants) using tendon hammer percussion demonstrated a pooled sensitivity of 62.1% (95% CI [52.8%, 70.6%]) and pooled specificity 78.9% (95% CI [62.4%, 89.4]). Eight studies (1196 participants) using fingertip percussion demonstrated a pooled sensitivity of 40.0% (95% CI [30.9%, 49.8%]) and pooled specificity 86.1% (95% CI [70.8%, 94.0%])."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "st_carpal25",
+              "quote_en": "Tinel's test involves the examiner tapping over the volar carpal ligament, along the median nerve at the carpal tunnel for up to 60 seconds"
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "pm_tinel_ncs2025",
+              "quote_en": "A positive Tinel's sign should be regarded mainly as a marker of severe or chronic sensory impairment, often accompanied by motor fibers involvement in advanced pathological stages, rather than as an indicator of motor damage alone."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_tinel_meta2026",
+              "quote_en": "The diagnostic accuracy of the Hoffmann-Tinel sign for CTS is moderate when using tendon hammer percussion, but poor when using fingertip percussion."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "pm_tinel_ncs2025",
+              "quote_en": "Nerve conduction studies remain essential for confirming CTS, assessing its severity, and guiding treatment decisions, including surgical qualification."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "42254332",
+          "locator": "PubMed PMID 42254332 (2026) — 16 studies (2,471 participants): tendon hammer Sn 62.1%/Sp 78.9%; fingertip Sn 40.0%/Sp 86.1%"
+        },
+        {
+          "type": "pubmed",
+          "id": "41133630",
+          "locator": "PubMed PMID 41133630 (2025) — Tinel and Phalen correlation with nerve conduction studies"
+        },
+        {
+          "type": "pubmed",
+          "id": "37366626",
+          "locator": "Dabbagh et al. (2023) — 7 studies (748 patients): Tinel pooled Sn 0.45, Sp 0.78"
+        },
+        {
+          "type": "url",
+          "url": "https://med.stanford.edu/stanfordmedicine25/the25/carpaltunnel.html",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.aaos.org/aaos-home/newsroom/press-releases/carpal-tunnel-syndrome-aaos-updates-clinical-practice-guideline/",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-7"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.monofilament_10g",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.monofilament_10g",
+      "record": {
+        "id": "exam.monofilament_10g",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "neurologic",
+        "name_en": "10-g Semmes-Weinstein Monofilament Test",
+        "name_zh": "10 克單絲尼龍壓力覺測試（10-g Monofilament Test）",
+        "aliases": [
+          "Semmes-Weinstein monofilament test",
+          "5.07/10-g monofilament",
+          "Loss of protective sensation (LOPS) screen"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Loss of protective sensation (LOPS) and diabetic foot ulceration risk in diabetic peripheral neuropathy",
+        "screens_for_zh": "糖尿病周邊神經病變所致足底保護性感覺喪失（LOPS）與足潰瘍風險篩檢",
+        "supports_condition_ids": [
+          "cond.diabetic_neuropathy",
+          "cond.peripheral_neuropathy"
+        ],
+        "procedure_en": "Use a 5.07/10-g monofilament and first demonstrate the sensation on the patient's hand. Ask the patient to close their eyes. Test three plantar sites on each foot: the great toe, first metatarsal head, and fifth metatarsal head. Apply the filament perpendicularly to intact skin until it buckles, with approximately two seconds for approach, contact, and removal. At each site, perform two actual applications and one sham application in an unpredictable order, asking whether and where pressure is perceived.",
+        "procedure_zh": "使用符合 5.07／10 克規格的單絲，先於病人手部示範觸感，再請病人閉眼。雙足各檢查三個足底測點：大腳趾、第一蹠骨頭及第五蹠骨頭。將單絲垂直接觸完整皮膚至彎曲，接近、接觸及移開的總時間約為 2 秒。每個測點進行兩次實際刺激及一次無刺激對照，以不固定順序詢問病人是否感受到壓力及其位置。",
+        "positive_finding_en": "At each site, at least two incorrect responses out of three indicate loss of protective sensation at that site. Abnormal findings warrant further foot-risk assessment. Normal results do not exclude early or small-fiber diabetic peripheral neuropathy.",
+        "positive_finding_zh": "每個測點三次回答中，至少兩次錯誤提示該處保護性感覺喪失。異常者應接受進一步足部風險評估；正常結果不能排除早期或小纖維糖尿病周邊神經病變。",
+        "limitations_en": "A 2017 meta-analysis of eight studies using nerve conduction studies as the reference standard reported pooled sensitivity of 0.53 and specificity of 0.88 for detecting diabetic peripheral neuropathy. A 2023 Norwegian study of 506 referred patients reported sensitivity of 0.60 and specificity of 0.82, with performance affected by sex, age, and neuropathic pain. This examination primarily screens protective sensation and foot-ulcer risk. It should not be used alone to exclude diabetic peripheral neuropathy and should be combined with vibration and pinprick or temperature sensation assessment.",
+        "limitations_zh": "2017 年統合分析中，8 項以神經傳導檢查為參考標準的研究顯示，單絲偵測糖尿病周邊神經病變之合併敏感度為 0.53、特異度為 0.88。2023 年挪威 506 位轉介患者研究的敏感度為 0.60、特異度為 0.82，且診斷表現受到性別、年齡及神經痛等因素影響。本檢查主要用於保護性感覺與足潰瘍風險篩檢，不應單獨用於排除糖尿病周邊神經病變，應結合震動覺及針刺覺或溫度覺評估。",
+        "cautions_en": "Do not apply the filament directly over ulcers, calluses, scars, necrotic tissue, or infected wounds, and do not slide it across the skin. Verify filament function and replace it according to manufacturer instructions and examination protocols. In patients with loss of protective sensation, avoid hot packs, moxibustion, and other potentially burn-producing thermal stimulation over areas of impaired sensation.",
+        "cautions_zh": "不可直接於潰瘍、厚繭、疤痕、壞死組織或感染傷口施測，也不可沿皮膚滑動單絲。須依製造商及檢查規範確認單絲功能並適時更換。保護性感覺喪失者，應避免在感覺受損部位施行熱敷、艾灸及其他可能造成燙傷的熱刺激。",
+        "accuracy": {
+          "sensitivity": "0.53",
+          "specificity": "0.88",
+          "lr_positive": "4.56",
+          "population_en": "8 trials of patients with diabetes evaluated for diabetic peripheral neuropathy against nerve conduction studies in an HSROC meta-analysis (Wang et al. 2017, PMID 29119118; 95% CI Sn 0.32–0.74, Sp 0.78–0.94; see also Dunker 2023 PMID 37989346 Sn 0.60 / Sp 0.82 in 506 neurology-referred patients)",
+          "population_zh": "8 篇以神經傳導檢查為參考標準之糖尿病周邊神經病變試驗 HSROC 統合分析（Wang 等 2017，PMID 29119118；另見挪威 506 人多中心研究 Dunker 2023 PMID 37989346 敏感度 0.60、特異度 0.82）",
+          "source": "pm_wang2017",
+          "quote_en": "The pooled sensitivity and specificity of monofilament tests for detecting diabetic peripheral neuropathy were 0.53 (95% confidence interval (CI) 0.32 to 0.74) and 0.88 (95% CI 0.78 to 0.94), respectively. The pooled positive likelihood ratio and negative likelihood ratio were 4.56 (95% CI 2.93 to 7.10) and 0.53 (95% CI 0.35 to 0.81), respectively."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Repeat this application twice at the same site, but alternate this with at least one 'mock' application in which no filament is applied (a total of three questions per site)."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Protective sensation is: present at each site if the patient correctly answers on two out of three applications; absent with two out of three incorrect answers."
+            },
+            {
+              "source": "pm_monofilament_cal2024",
+              "quote_en": "The resulting reduction in protective sensitivity in the plantar region requires early detection to prevent ulceration and ultimately amputation."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_dunker2023",
+              "quote_en": "Global sensitivity was 0.60 (95% CI 0.55, 0.66), specificity 0.82 (95% CI 0.75, 0.87) ... The SWME was less sensitive in females (0.43), had lower specificity in patients with NP (0.56), and performed worse in patients ≥50 years."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Do not apply the filament directly on an ulcer, callus, scar or necrotic tissue."
+            },
+            {
+              "source": "pm_monofilament_cal2024",
+              "quote_en": "However, the lack of calibration in existing devices often introduces decision errors due to unreliable feedback."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "29119118",
+          "locator": "Wang et al. (2017) — HSROC meta-analysis (8 trials vs NCS): pooled sensitivity 0.53, specificity 0.88, LR+ 4.56"
+        },
+        {
+          "type": "pubmed",
+          "id": "37989346",
+          "locator": "Dunker et al. (2023) BMJ Open Diabetes Res Care — 506 Norwegian patients vs Toronto consensus: sensitivity 0.60, specificity 0.82"
+        },
+        {
+          "type": "pubmed",
+          "id": "39329628",
+          "locator": "PubMed PMID 39329628 (2024) — 10-g Semmes-Weinstein monofilament calibration & error analysis"
+        },
+        {
+          "type": "url",
+          "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S261/848830/dc26s012.pdf",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-8"
+        }
+      ]
+    },
+    {
+      "item_id": "package22.batch2.exam.tuning_fork_128hz",
+      "revision": 3,
+      "op": "add_record",
+      "record_id": "exam.tuning_fork_128hz",
+      "record": {
+        "id": "exam.tuning_fork_128hz",
+        "tier": "clinical_extension",
+        "exam_type": "physical_test",
+        "region": "neurologic",
+        "name_en": "128-Hz Tuning Fork Vibration Sense Test",
+        "name_zh": "128 Hz 音叉震動覺測試（128-Hz Vibration Sense Test）",
+        "aliases": [
+          "128-Hz vibration test",
+          "Distal vibratory sensation exam"
+        ],
+        "curriculum_refs": [],
+        "screens_for_en": "Large-fiber peripheral sensory neuropathy (diabetic, vitamin B12-deficiency, or toxic neuropathy) and dorsal-column vibration loss",
+        "screens_for_zh": "大纖維周邊感覺神經病變（糖尿病、維生素 B12 缺乏或藥物相關）與脊髓背柱震動覺減退篩檢",
+        "supports_condition_ids": [
+          "cond.diabetic_neuropathy",
+          "cond.peripheral_neuropathy"
+        ],
+        "procedure_en": "Use a 128-Hz tuning fork and first demonstrate vibration on the patient's wrist. Ask the patient to close their eyes. Apply the base of the vibrating fork perpendicularly to the dorsal bony surface of the distal phalanx of the great toe with steady contact pressure. Test both feet separately using two vibrating applications and one non-vibrating sham application. If vibration is not perceived distally, repeat testing at proximal bony sites such as the medial malleolus or tibial tuberosity.",
+        "procedure_zh": "使用 128 Hz 音叉，先於病人手腕示範震動感，再請病人閉眼。將震動音叉底座垂直放置於大腳趾遠端趾骨背側骨性部位，以穩定壓力接觸。雙足分別施測，各進行兩次震動刺激及一次無震動對照。若遠端無法感知震動，依序選擇內踝或脛骨粗隆等近端骨性部位再次檢查。",
+        "positive_finding_en": "At least two incorrect responses out of three at a site indicate abnormal vibration perception. Reduced or absent distal vibration sensation may suggest large-fiber peripheral neuropathy or other sensory pathway abnormalities, but the cause cannot be determined by this test alone. Normal findings do not exclude pure small-fiber neuropathy.",
+        "positive_finding_zh": "每處三次回答中至少兩次錯誤，表示該處震動覺異常。遠端震動覺減退或消失可能提示大纖維周邊神經病變或其他感覺傳導路徑異常，不能單憑本檢查確定病因。正常結果不能排除純小纖維神經病變。",
+        "limitations_en": "A cross-sectional study of 149 outpatients with diabetes using biothesiometer measurements as the reference found that a timed tuning fork cutoff of 4.8 seconds detected mild neuropathy with 76% sensitivity and 77% specificity. Absent vibration perception detected severe neuropathy with 70% sensitivity and 90% specificity. These estimates are specific to the study and timed testing method and should not be used as universal diagnostic thresholds for all patients or techniques. Combine findings with 10-g monofilament, pinprick or temperature sensation, and other clinical findings.",
+        "limitations_zh": "一項納入 149 位糖尿病門診患者的橫斷面研究，以生物震動閾值儀為參考，計時音叉法 4.8 秒切點偵測輕度神經病變的敏感度為 76%、特異度為 77%；完全無震動感偵測重度神經病變的敏感度為 70%、特異度為 90%。此為特定研究及計時方法所得數據，不可直接作為所有患者及所有施測方法的通用診斷門檻。應結合 10 克單絲、針刺覺或溫度覺及其他臨床發現。",
+        "cautions_en": "Do not apply pressure directly over ulcers, infected wounds, suspected acute fractures, or severely painful sites. Use a 128-Hz tuning fork and do not apply interpretive thresholds from forks of other frequencies. Patients with diabetes should receive foot sensory screening according to guidelines even when they have no pain or noticeable symptoms.",
+        "cautions_zh": "不可直接按壓潰瘍、感染傷口、疑似急性骨折或劇痛部位。應使用 128 Hz 音叉，不可直接套用其他頻率音叉的判讀結果。糖尿病患者即使沒有疼痛或自覺症狀，仍應依指引接受足部感覺篩檢。",
+        "accuracy": {
+          "sensitivity": "76% (mild, 4.8 s) / 70% (severe, absent)",
+          "specificity": "77% (mild, 4.8 s) / 90% (severe, absent)",
+          "lr_positive": null,
+          "population_en": "149 outpatient diabetes patients at a tertiary endocrinology clinic in East India assessed with 128-Hz timed tuning fork vs biothesiometer VPT (>15 V mild, >25 V severe) (PMID 38862223)",
+          "population_zh": "149 位印度東部醫學中心內分泌門診糖尿病病人，以計時 128 Hz 音叉對照生物震動閾值儀（VPT >15 V 輕度、>25 V 重度）（PMID 38862223）",
+          "source": "pm_ttf2024",
+          "quote_en": "Using the VPT findings as a reference, a timed tuning fork cut-off of 4.8 s was 76% sensitive and 77% specific in diagnosing mild neuropathy while absent tuning fork sensation demonstrated 70% sensitivity and 90% specificity in detecting severe neuropathy."
+        },
+        "if_positive": null,
+        "field_sources": {
+          "procedure_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "Apply the tuning fork to a bony part on the dorsal side of the distal phalanx of the first toe (or another toe if the hallux is absent)."
+            }
+          ],
+          "positive_finding_en": [
+            {
+              "source": "iwgdf_practical2023",
+              "quote_en": "The test is positive if the patient correctly answers at least two out of three applications, and negative if two out of three answers are incorrect."
+            }
+          ],
+          "limitations_en": [
+            {
+              "source": "pm_ttf2024",
+              "quote_en": "Using the VPT findings as a reference, a timed tuning fork cut-off of 4.8 s was 76% sensitive and 77% specific in diagnosing mild neuropathy while absent tuning fork sensation demonstrated 70% sensitivity and 90% specificity in detecting severe neuropathy."
+            },
+            {
+              "source": "pm_dspn_consensus2026",
+              "quote_en": "Assessment should include multiple bedside tests to evaluate small- and large-fiber function and loss of protective sensation."
+            }
+          ],
+          "cautions_en": [
+            {
+              "source": "pm_dspn_consensus2026",
+              "quote_en": "Importantly, many people with DSPN have no pain or noticeable symptoms despite having sensory loss. If left undetected, DSPN can increase the risk of foot ulcers, infections, and lower-limb amputation."
+            }
+          ]
+        },
+        "review_status": "draft"
+      },
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "38862223",
+          "locator": "PubMed PMID 38862223 (2024) — 149 diabetes outpatients vs biothesiometer VPT: 4.8 s cutoff 76%/77% (mild), absent sensation 70%/90% (severe)"
+        },
+        {
+          "type": "pubmed",
+          "id": "42928304",
+          "locator": "PubMed PMID 42928304 (2026) — Malaysian Expert Consensus on Diabetic Sensorimotor Polyneuropathy"
+        },
+        {
+          "type": "url",
+          "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "url",
+          "url": "https://diabetesjournals.org/care/article-pdf/49/Supplement_1/S261/848830/dc26s012.pdf",
+          "locator": "SOL S6 標示已核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S6-9"
+        }
+      ]
+    }
+  ],
+  "status": "REVIEW_ONLY",
+  "new_exam_sources": {
+    "st_shoulder25": {
+      "org": "Stanford Medicine 25",
+      "title": "Shoulder Exam",
+      "authors": "",
+      "updated": "",
+      "url": "https://med.stanford.edu/stanfordmedicine25/the25/shoulder.html",
+      "retrieved_at": "2026-12-29"
+    },
+    "st_carpal25": {
+      "org": "Stanford Medicine 25",
+      "title": "Carpal Tunnel Exam",
+      "authors": "",
+      "updated": "2026-11-24",
+      "url": "https://med.stanford.edu/stanfordmedicine25/the25/carpaltunnel.html",
+      "retrieved_at": "2026-12-29"
+    },
+    "aafp_knee2018": {
+      "org": "American Family Physician",
+      "title": "Knee Pain in Adults and Adolescents: The Initial Evaluation",
+      "authors": "",
+      "updated": "2018-11-01",
+      "url": "https://www.aafp.org/afp/2018/1101/p576",
+      "retrieved_at": "2026-12-29"
+    },
+    "iwgdf_practical2023": {
+      "org": "IWGDF",
+      "title": "IWGDF Practical Guidelines, Appendix I",
+      "authors": "",
+      "updated": "2023",
+      "url": "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf",
+      "retrieved_at": "2026-12-29"
+    },
+    "pm_jobe2023": {
+      "org": "Orthopaedic Journal of Sports Medicine (PubMed 37547080)",
+      "title": "Reliability of the Single-Arm and Double-Arm Jobe Test for the Diagnosis of Full-Thickness Supraspinatus Tendon Tear",
+      "authors": "Katepun S, Boonsun P, Boonsaeng WS, Apivatgaroon A",
+      "updated": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37547080/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_sokal2022": {
+      "org": "Knee Surgery, Sports Traumatology, Arthroscopy (PubMed 35150292)",
+      "title": "The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis",
+      "authors": "Sokal PA, Norris R, Maddox TW, Oldershaw RA",
+      "updated": "2022",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35150292/",
+      "retrieved_at": "2026-12-28"
+    },
+    "sp_lachman": {
+      "org": "StatPearls (NCBI Bookshelf / PubMed 32119302)",
+      "title": "Lachman Test (NBK554415)",
+      "authors": "Coffey R, Bordoni B",
+      "updated": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32119302/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_thessaly2020": {
+      "org": "Journal of Clinical Orthopaedics and Trauma / PubMed 32983383",
+      "title": "Comparison of Thessaly Test with Joint Line Tenderness and McMurray Test in the Diagnosis of Meniscal Tears",
+      "authors": "Shekarchi B, Panahi A, Raeissadat SA, Maleki N, Nayebabbas S, Farhadi P",
+      "updated": "2020",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32983383/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_thessaly_us2021": {
+      "org": "PubMed 34404437",
+      "title": "Sonographic evaluation of the degree of medial meniscal extrusion during Thessaly test in healthy knees",
+      "authors": "Cho JC, Tollefson L, Reckelhoff K",
+      "updated": "2021",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34404437/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_tinel_ncs2025": {
+      "org": "PubMed 41133630",
+      "title": "Correlations of Tinel and Phalen Signs with Nerve Conduction Studies in Carpal Tunnel Syndrome",
+      "authors": "Kaczmarek K, Pepliński J, Kaczmarek A, Andrzejuk D, Andruszkiewicz K, Wysocka A, Witkowska M, Huber J",
+      "updated": "2025",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41133630/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_tinel_meta2026": {
+      "org": "PubMed 42254332",
+      "title": "Diagnostic accuracy of the Hoffmann-Tinel sign for carpal tunnel syndrome: A systematic review and meta-analysis with comparison of techniques",
+      "authors": "Hill OS, Jee EY",
+      "updated": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42254332/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_wang2017": {
+      "org": "Journal of Diabetes Research / PubMed 29119118",
+      "title": "Diagnostic Accuracy of Monofilament Tests for Detecting Diabetic Peripheral Neuropathy: A Systematic Review and Meta-Analysis",
+      "authors": "Wang F, Zhang J, Yu J, et al.",
+      "updated": "2017",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29119118/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_monofilament_cal2024": {
+      "org": "PubMed 39329628",
+      "title": "Calibration and Modeling of the Semmes-Weinstein Monofilament for Diabetic Foot Management",
+      "authors": "Castro-Martins P, Pinto-Coelho L, Campilho RDSG",
+      "updated": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39329628/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_dunker2023": {
+      "org": "BMJ Open Diabetes Research & Care (PubMed 37989346)",
+      "title": "Diagnostic accuracy of the 5.07 monofilament test for diabetes polyneuropathy: influence of age, sex, neuropathic pain and neuropathy severity",
+      "authors": "Dunker Ø, et al.",
+      "updated": "2023",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37989346/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_ttf2024": {
+      "org": "PubMed 38862223",
+      "title": "Can the 128-Hz tuning fork be an alternative to the biothesiometer for diabetic peripheral neuropathy screening? A cross-sectional study in a tertiary hospital in East India",
+      "authors": "Chattopadhyay S, Goswami S, Sengupta N, Baidya A",
+      "updated": "2024",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38862223/",
+      "retrieved_at": "2026-12-28"
+    },
+    "pm_dspn_consensus2026": {
+      "org": "PubMed 42928304",
+      "title": "A Malaysian Expert Consensus on The Identification, Evaluation, and Pharmacological Management of Diabetic Sensorimotor Polyneuropathy",
+      "authors": "Lim LL, Foo SH, Abdul Ghani R, et al.",
+      "updated": "2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42928304/",
+      "retrieved_at": "2026-12-28"
+    }
+  }
+}

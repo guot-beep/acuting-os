@@ -1422,8 +1422,10 @@ Context: D38 §10 只收 SWCS2 Lab 50 項。P22 送來 10 張課件以外、臨�
 `antigravity/p22-swcs-clinical-integration-20261223` @ `65f8f540` 的 `swcs_two_tier_architecture_proposal.json`。
 
 1. **Core Exam = 50 項,分母固定。** 就是 D38 §10 那 50 張,名單不因擴充而變。
-2. **Clinical Extension = 10 項**,自己的統計與學習進度:Neer、Hawkins-Kennedy、Jobe、Spurling、Lachman、Thessaly、Phalen、腕部 Tinel、10 g 單絲、128 Hz 音叉。
+2. **Clinical Extension = 9 項候選**(2026-12-29 更正,原寫 10),自己的統計與學習進度:Neer、Hawkins-Kennedy、Jobe、Lachman、Thessaly、Phalen、腕部 Tinel、10 g 單絲、128 Hz 音叉。
+   Spurling 不另立卡:SOL 2026-12-28 核准去重,就是 Core 的 `exam.cervical_compression`(別名搜得到)。
 3. **兩層不混算。** Extension 不進 Core 的成績、完成率、考試範圍。Extension 卡不寫 `curriculum_refs: swcs2_lab#…`(`validate-study-cee.js` 靠這個字首認 Core)。
 4. **核准的是架構。** 10 張可以進 SOL 內容與臨床安全審核;沒核准的不入正式庫。
-5. **第一張 Extension 入庫之前**,Claude 要先加 `tier` 欄位(`core_exam` / `clinical_extension`)、讓 `validate-exam-standard.js` 收得下第二層、讓學習中心的分母只算 Core,並附「加一張 Extension,Core 仍是 50」的測試。現在還沒做。
+5. **第一張 Extension 入庫之前**,Claude 要先加 `tier` 欄位(`core_exam` / `clinical_extension`)、讓 `validate-exam-standard.js` 收得下第二層、讓學習中心的分母只算 Core,並附「加一張 Extension,Core 仍是 50」的測試。
+   **2026-12-29 已做**:`tier` 必填;`node scripts/validate-exam-standard.js` 分開報 Core 50/50 與 Extension 0;`node scripts/test-exam-tiers.js` 用 9 張合成延伸卡測,Core 畫面與題庫不變。9 張真卡都還沒入庫。學習中心的「臨床延伸」區塊交 Codex。
 - **Reconsider only if**:學校改 SWCS2 Lab 的項目,或要開第三層(SWCS1 技能、SWCS3 檢驗)。

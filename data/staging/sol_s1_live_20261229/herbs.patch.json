@@ -1,0 +1,591 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s1_live",
+  "batch": "herbs",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "6e5ce453",
+  "scope": "浮小麥、桑寄生、知母自相矛盾的注意事項",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.cautions_zh",
+      "op": "correct",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "cautions_zh",
+      "expect": [
+        "無汗煩躁者忌用：浮小麥具有發汗散熱的作用，對於沒有出汗卻感到煩躁的患者不宜使用，以免進一步加重煩躁症狀。",
+        "虛脫汗出者忌用：浮小麥能促進發汗，對於已經虛脫出汗的患者不宜使用，以免出汗過多導致脫水，加重虛脫症狀。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。",
+        "大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。"
+      ],
+      "reason": "SOL S1 B-1.1、B-1.2:止汗藥被寫成發汗",
+      "sources": [
+        {
+          "type": "url",
+          "title": "北京市中藥材標準草案 — 浮小麥:益氣,除熱,止汗;自汗盜汗",
+          "url": "https://yjj.beijing.gov.cn/yjj/zwhd17/zjdc38/325866649/2022062414302068705.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus — Skin, clammy",
+          "url": "https://medlineplus.gov/ency/article/003216.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.cautions_en",
+      "op": "correct",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "cautions_en",
+      "expect": [
+        "Contraindicated in restlessness without sweating — Fu Xiao Mai promotes sweating to dissipate Heat, and may aggravate restlessness if used without sweating.",
+        "Contraindicated in collapse with profuse sweating — Fu Xiao Mai promotes sweating and may cause excessive fluid loss, worsening dehydration and collapse."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Fu Xiao Mai is traditionally used for deficiency-related spontaneous sweating, night sweats, and deficiency heat. It is not a diaphoretic and should not be self-administered solely for restlessness or absence of sweating.",
+        "Profuse sweating accompanied by altered consciousness, fainting, low blood pressure, or other signs of shock requires an immediate call to 911. Fu Xiao Mai must not replace emergency care."
+      ],
+      "reason": "同上",
+      "sources": [
+        {
+          "type": "url",
+          "title": "北京市中藥材標準草案 — 浮小麥:益氣,除熱,止汗;自汗盜汗",
+          "url": "https://yjj.beijing.gov.cn/yjj/zwhd17/zjdc38/325866649/2022062414302068705.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus — Skin, clammy",
+          "url": "https://medlineplus.gov/ency/article/003216.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.cautions",
+      "op": "correct",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "cautions",
+      "expect": "中藥浮小麥注意事項重點：\n**無汗煩躁者忌用：**浮小麥具有發汗散熱的作用，對於沒有出汗卻感到煩躁的患者不宜使用，以免進一步加重煩躁症狀。\n**虛脫汗出者忌用：**浮小麥能促進發汗，對於已經虛脫出汗的患者不宜使用，以免出汗過多導致脫水，加重虛脫症狀。",
+      "expect_basis": "main@6e5ce453",
+      "value": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。",
+      "reason": "同上(舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "北京市中藥材標準草案 — 浮小麥:益氣,除熱,止汗;自汗盜汗",
+          "url": "https://yjj.beijing.gov.cn/yjj/zwhd17/zjdc38/325866649/2022062414302068705.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "MedlinePlus — Skin, clammy",
+          "url": "https://medlineplus.gov/ency/article/003216.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.contraindications_zh",
+      "op": "correct",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "contraindications_zh",
+      "expect": [
+        "表尖無汗者忌服。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "外感病期間不宜自行使用收澀止汗類中藥，須經合格中醫臨床人員辨證評估。",
+        "浮小麥來源為小麥。已知小麥過敏者及乳糜瀉患者應避免使用；其他需要避免麩質者應先諮詢醫療人員。"
+      ],
+      "reason": "SOL S1 B-1.3(原句「表尖無汗」HOLD,換保守警告)、B-1.4(小麥過敏、乳糜瀉)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "NIDDK — Eating, Diet, & Nutrition for Celiac Disease",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "北京市中藥材標準草案 — 浮小麥:益氣,除熱,止汗;自汗盜汗",
+          "url": "https://yjj.beijing.gov.cn/yjj/zwhd17/zjdc38/325866649/2022062414302068705.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.contraindications_en",
+      "op": "fill",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "contraindications_en",
+      "value": [
+        "During an externally contracted illness, astringent herbs used to control sweating should not be self-administered without assessment by a qualified Chinese medicine practitioner.",
+        "Fu Xiao Mai is derived from wheat. Avoid use in patients with known wheat allergy or celiac disease. Others who need to avoid gluten should consult a healthcare professional before use."
+      ],
+      "reason": "同上",
+      "sources": [
+        {
+          "type": "url",
+          "title": "NIDDK — Eating, Diet, & Nutrition for Celiac Disease",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "北京市中藥材標準草案 — 浮小麥:益氣,除熱,止汗;自汗盜汗",
+          "url": "https://yjj.beijing.gov.cn/yjj/zwhd17/zjdc38/325866649/2022062414302068705.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.fu_xiao_mai.dosage",
+      "op": "correct",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "dosage",
+      "expect": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用；無特殊禁忌\"\r\n}",
+      "expect_basis": "main@6e5ce453",
+      "value": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用\"\r\n}",
+      "reason": "Claude 延伸:B-1.4 新增小麥過敏禁忌後,劑量欄「無特殊禁忌」自相矛盾,移除。SOL 沒有單獨裁這一格",
+      "sources": [
+        {
+          "type": "url",
+          "title": "NIDDK — Eating, Diet, & Nutrition for Celiac Disease",
+          "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.cautions_zh",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦禁用：桑寄生具一定藥性，孕期使用可能影響胎兒發育。",
+        "脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。",
+        "外感熱病患者禁用：桑寄生性溫熱，不宜使用於外感發熱等症狀。",
+        "肝腎不足者慎用：桑寄生滋陰，肝腎虛弱者使用需謹慎，以免造成負面影響。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
+        "脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。",
+        "桑寄生性平。急性發熱或疑似感染時，應先評估病因，不宜自行使用桑寄生代替必要的醫療處置。",
+        "桑寄生傳統用於肝腎不足相關證候，須辨證使用；中醫肝腎不足不等同於現代醫學的肝腎功能不全。"
+      ],
+      "reason": "SOL S1 B-2.1–B-2.3",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "香港中醫藥規管辦公室 — 趣談中藥:桑寄生",
+          "url": "https://www.cmro.gov.hk/files/b5/useful_information/public_health/publication/Interesting_Chinese_Herbs_1_tc_pp.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.cautions_en",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "cautions_en",
+      "expect": [
+        "Contraindicated in pregnancy — Sang Ji Sheng has notable pharmacological activity, and use during pregnancy may affect fetal development.",
+        "Contraindicated in Spleen deficiency with heavy Dampness — Sang Ji Sheng nourishes Yin and moistens Dryness, and use in Spleen-Stomach deficiency may worsen Dampness accumulation and aggravate Spleen deficiency with Dampness.",
+        "Contraindicated in externally-contracted febrile disease — Sang Ji Sheng is described as warm-hot in nature and is not suitable for exogenous fever presentations.",
+        "Use cautiously in Liver-Kidney insufficiency — Sang Ji Sheng nourishes Yin, and it should be used carefully in Liver-Kidney deficiency to avoid adverse effects."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Sang Ji Sheng has a traditional pregnancy-supporting use, but modern clinical evidence establishing its safety during pregnancy is insufficient. As a precaution, avoid use during pregnancy pending professional safety review.",
+        "Contraindicated in Spleen deficiency with heavy Dampness — Sang Ji Sheng nourishes Yin and moistens Dryness, and use in Spleen-Stomach deficiency may worsen Dampness accumulation and aggravate Spleen deficiency with Dampness.",
+        "Sang Ji Sheng is traditionally classified as neutral in thermal nature. Acute fever or suspected infection requires evaluation of the underlying cause; this herb should not replace necessary medical care.",
+        "Sang Ji Sheng is traditionally used for patterns of Liver and Kidney deficiency. Its use requires pattern assessment. Chinese medicine Liver and Kidney deficiency is not equivalent to biomedical hepatic or renal impairment."
+      ],
+      "reason": "同上",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "香港中醫藥規管辦公室 — 趣談中藥:桑寄生",
+          "url": "https://www.cmro.gov.hk/files/b5/useful_information/public_health/publication/Interesting_Chinese_Herbs_1_tc_pp.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.cautions",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "cautions",
+      "expect": "桑寄生注意事項重點\n**孕婦禁用：**桑寄生具一定藥性，孕期使用可能影響胎兒發育。\n**脾虛濕重者禁用：**桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。\n**外感熱病患者禁用：**桑寄生性溫熱，不宜使用於外感發熱等症狀。\n**肝腎不足者慎用：**桑寄生滋陰，肝腎虛弱者使用需謹慎，以免造成負面影響。",
+      "expect_basis": "main@6e5ce453",
+      "value": "桑寄生注意事項重點\n桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。\n脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。\n桑寄生性平。急性發熱或疑似感染時，應先評估病因，不宜自行使用桑寄生代替必要的醫療處置。\n桑寄生傳統用於肝腎不足相關證候，須辨證使用；中醫肝腎不足不等同於現代醫學的肝腎功能不全。",
+      "reason": "同上(舊版合併欄)",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "香港中醫藥規管辦公室 — 趣談中藥:桑寄生",
+          "url": "https://www.cmro.gov.hk/files/b5/useful_information/public_health/publication/Interesting_Chinese_Herbs_1_tc_pp.pdf",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.contraindications_zh",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "contraindications_zh",
+      "expect": [
+        "無特定禁忌。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
+        "傳統安胎用途不等於已證實的孕期安全性，也不等於已證實能預防流產。"
+      ],
+      "reason": "SOL S1 B-2.4:撤「無特定禁忌」,功效欄的安胎註明在這裡",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.contraindications_en",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "contraindications_en",
+      "expect": [
+        "No specific contraindications."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Sang Ji Sheng has a traditional pregnancy-supporting use, but modern clinical evidence establishing its safety during pregnancy is insufficient. As a precaution, avoid use during pregnancy pending professional safety review.",
+        "Traditional pregnancy-supporting use does not establish safety or efficacy in preventing miscarriage."
+      ],
+      "reason": "同上",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.sang_ji_sheng.dosage",
+      "op": "correct",
+      "record_id": "herb.sang_ji_sheng",
+      "field": "dosage",
+      "expect": "{\r\n  \"一般建議\": \"9-15克\",\r\n  \"食療用量範圍\": \"10-30克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；孕婦可用於安胎\"\r\n}",
+      "expect_basis": "main@6e5ce453",
+      "value": "{\r\n  \"一般建議\": \"9-15克\",\r\n  \"食療用量範圍\": \"10-30克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可\"\r\n}",
+      "reason": "SOL S1 B-2.4:撤除直接用藥指示",
+      "sources": [
+        {
+          "type": "pubmed",
+          "id": "36482376",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.cautions_zh",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "cautions_zh",
+      "expect": [
+        "脾胃虛寒，大便溏洩者忌服。",
+        "《別錄》：多服令人洩。",
+        "《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。",
+        "《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。",
+        "《本經逢原》：外感表證未除、瀉痢燥渴忌之。",
+        "脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。",
+        "性寒質潤能滑腸，脾虛便溏者不宜。",
+        "孕婦忌用：知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用。",
+        "大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥，加重便祕。",
+        "脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。",
+        "結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "脾胃虛寒，大便溏洩者忌服。",
+        "《別錄》：多服令人洩。",
+        "《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。",
+        "《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。",
+        "《本經逢原》：外感表證未除、瀉痢燥渴忌之。",
+        "脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。",
+        "性寒質潤能滑腸，脾虛便溏者不宜。",
+        "知母的孕期安全性尚未充分確立。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
+        "知母性寒質潤，脾虛便溏或已有腹瀉者不宜使用。",
+        "脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。",
+        "結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。"
+      ],
+      "reason": "SOL S1 B-3.1、B-3.2",
+      "sources": [
+        {
+          "type": "book",
+          "title": "AHPA Botanical Safety Handbook, 2nd ed.",
+          "locator": "Anemarrhena asphodeloides (zhi mu): Not for use in persons with diarrhea; safety in pregnancy not conclusively established",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "Drugs.com — Zhi Mu",
+          "url": "https://www.drugs.com/npp/zhi-mu.html",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.cautions_en",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "cautions_en",
+      "expect": [
+        "Contraindicated in Spleen-Stomach Deficiency-Cold with loose stools.",
+        "*Bie Lu*: Excessive dosing causes diarrhea.",
+        "*Yi Xue Ru Men*: Contraindicated in Lung Cold cough, Kidney Qi collapse, absence of Fire signs with a faint chi (distal) pulse.",
+        "*Ben Cao Jing Shu*: Contraindicated in impotence with easy erection and loss of erection, diarrhea from Spleen weakness, indigestion, Stomach deficiency with poor appetite, and Kidney deficiency with loose stools.",
+        "*Ben Jing Feng Yuan*: Contraindicated when an unresolved exterior pattern remains, or in diarrhea/dysentery with Dryness and thirst.",
+        "Mistaken use in Spleen-Stomach deficiency-heat causes diarrhea and reduced appetite; therefore strongly contraindicated in deficiency-taxation disorders.",
+        "Cold and moistening in nature, it can loosen the bowels — not suitable in Spleen deficiency with loose stools.",
+        "Contraindicated in pregnancy — Zhi Mu is cool in nature with an astringent action that may readily affect normal fetal development.",
+        "Contraindicated in constipation — Zhi Mu's astringent action can dry the stool further and worsen constipation.",
+        "Use cautiously in Spleen deficiency with loose stools — Zhi Mu's cool nature can readily injure the Spleen and Stomach; improper use may cause diarrhea and other adverse reactions.",
+        "Use cautiously in patients with stones — Zhi Mu's diuretic action may promote stone formation; improper use may worsen the condition."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Contraindicated in Spleen-Stomach Deficiency-Cold with loose stools.",
+        "*Bie Lu*: Excessive dosing causes diarrhea.",
+        "*Yi Xue Ru Men*: Contraindicated in Lung Cold cough, Kidney Qi collapse, absence of Fire signs with a faint chi (distal) pulse.",
+        "*Ben Cao Jing Shu*: Contraindicated in impotence with easy erection and loss of erection, diarrhea from Spleen weakness, indigestion, Stomach deficiency with poor appetite, and Kidney deficiency with loose stools.",
+        "*Ben Jing Feng Yuan*: Contraindicated when an unresolved exterior pattern remains, or in diarrhea/dysentery with Dryness and thirst.",
+        "Mistaken use in Spleen-Stomach deficiency-heat causes diarrhea and reduced appetite; therefore strongly contraindicated in deficiency-taxation disorders.",
+        "Cold and moistening in nature, it can loosen the bowels — not suitable in Spleen deficiency with loose stools.",
+        "The safety of Zhi Mu during pregnancy has not been adequately established. As a precaution, avoid use during pregnancy pending professional safety review.",
+        "Zhi Mu is traditionally classified as cold and moistening. Avoid use in patients with loose stools associated with Spleen deficiency or existing diarrhea.",
+        "Use cautiously in Spleen deficiency with loose stools — Zhi Mu's cool nature can readily injure the Spleen and Stomach; improper use may cause diarrhea and other adverse reactions.",
+        "Use cautiously in patients with stones — Zhi Mu's diuretic action may promote stone formation; improper use may worsen the condition."
+      ],
+      "reason": "同上",
+      "sources": [
+        {
+          "type": "book",
+          "title": "AHPA Botanical Safety Handbook, 2nd ed.",
+          "locator": "Anemarrhena asphodeloides (zhi mu): Not for use in persons with diarrhea; safety in pregnancy not conclusively established",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "Drugs.com — Zhi Mu",
+          "url": "https://www.drugs.com/npp/zhi-mu.html",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.cautions",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "cautions",
+      "expect": "知母注意事項重點\n脾胃虛寒，大便溏洩者忌服。\n《別錄》：多服令人洩。\n《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。\n《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。\n《本經逢原》：外感表證未除、瀉痢燥渴忌之。\n脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。\n性寒質潤能滑腸，脾虛便溏者不宜。\n孕婦忌用：知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用。\n大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥，加重便祕。\n脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。\n結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。",
+      "expect_basis": "main@6e5ce453",
+      "value": "知母注意事項重點\n脾胃虛寒，大便溏洩者忌服。\n《別錄》：多服令人洩。\n《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。\n《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。\n《本經逢原》：外感表證未除、瀉痢燥渴忌之。\n脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。\n性寒質潤能滑腸，脾虛便溏者不宜。\n知母的孕期安全性尚未充分確立。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。\n知母性寒質潤，脾虛便溏或已有腹瀉者不宜使用。\n脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。\n結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。",
+      "reason": "同上(舊版合併欄)",
+      "sources": [
+        {
+          "type": "book",
+          "title": "AHPA Botanical Safety Handbook, 2nd ed.",
+          "locator": "Anemarrhena asphodeloides (zhi mu): Not for use in persons with diarrhea; safety in pregnancy not conclusively established",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "Drugs.com — Zhi Mu",
+          "url": "https://www.drugs.com/npp/zhi-mu.html",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.functions",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "functions",
+      "expect": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "生津潤燥",
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物",
+        "抗癌"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "生津潤燥",
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物",
+        "抗癌"
+      ],
+      "reason": "SOL S1 B-3.3:課件與藥材標準都沒有把安胎列為知母功效(SOL 附的遼寧 PDF 已 404,改用課件)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "materia_medica_abbreviated_chenoweth",
+          "title": "Materia Medica Abbreviated (Chenoweth) — Zhi Mu",
+          "locator": "clears deficiency fire, nourishes yin, generates fluids;沒有安胎"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.functions_zh",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "functions_zh",
+      "expect": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "生津潤燥"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "生津潤燥"
+      ],
+      "reason": "SOL S1 B-3.3:課件與藥材標準都沒有把安胎列為知母功效(SOL 附的遼寧 PDF 已 404,改用課件)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "materia_medica_abbreviated_chenoweth",
+          "title": "Materia Medica Abbreviated (Chenoweth) — Zhi Mu",
+          "locator": "clears deficiency fire, nourishes yin, generates fluids;沒有安胎"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.actions_en",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "actions_en",
+      "expect": [
+        "Clear Heat & Drain Fire",
+        "Nourish Yin",
+        "Clear Lung Heat & Benefit Throat",
+        "Relieve Cough & Transform Phlegm",
+        "Calm Fetus",
+        "Generate Fluids & Moisten Dryness"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Clear Heat & Drain Fire",
+        "Nourish Yin",
+        "Clear Lung Heat & Benefit Throat",
+        "Relieve Cough & Transform Phlegm",
+        "Generate Fluids & Moisten Dryness"
+      ],
+      "reason": "SOL S1 B-3.3:課件與藥材標準都沒有把安胎列為知母功效(SOL 附的遼寧 PDF 已 404,改用課件)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "materia_medica_abbreviated_chenoweth",
+          "title": "Materia Medica Abbreviated (Chenoweth) — Zhi Mu",
+          "locator": "clears deficiency fire, nourishes yin, generates fluids;沒有安胎"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.herb.zhi_mu.clinical_use_note",
+      "op": "correct",
+      "record_id": "herb.zhi_mu",
+      "field": "clinical_use_note",
+      "expect": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,安胎,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "expect_basis": "main@6e5ce453",
+      "value": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "reason": "SOL S1 B-3.3:課件與藥材標準都沒有把安胎列為知母功效(SOL 附的遼寧 PDF 已 404,改用課件)",
+      "sources": [
+        {
+          "type": "curriculum",
+          "id": "materia_medica_abbreviated_chenoweth",
+          "title": "Materia Medica Abbreviated (Chenoweth) — Zhi Mu",
+          "locator": "clears deficiency fire, nourishes yin, generates fluids;沒有安胎"
+        }
+      ]
+    }
+  ]
+}

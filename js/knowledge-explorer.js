@@ -46,6 +46,10 @@
     return { groups, rows, symptoms, comparisons, patterns, formulas };
   }
 
+  // 檢查卡的別名欄叫 aliases,不是 aliases_zh/en;手機鍵盤打出來的是彎引號
+  const foldQuotes = s => s.replace(/[’‘]/g,"'");
+  const searchText = r => foldQuotes([r.id,r.name_zh,r.name_en,r.pinyin,...arr(r.aliases),...arr(r.aliases_zh),...arr(r.aliases_en)].filter(Boolean).join(" ").toLowerCase());
+
   function graph(K, points) {
     const nodes = new Map(), edges = new Map(), gaps = new Map();
     function register(kind, list) {
@@ -371,7 +375,6 @@
       }
       return out;
     }
-    const plain=r=>[r.id,r.name_zh,r.name_en,r.pinyin,...arr(r.aliases_zh),...arr(r.aliases_en)].filter(Boolean).join(" ").toLowerCase();
     function drawEntry(){
       if(!isSym)return;
       host.querySelector(".kv-starts").innerHTML=`<span>${esc(tr("從哪裡開始","Start from"))}</span>`+ENTRIES.map(k=>button("entry",k,tr(...types[k]),`aria-pressed="${k===entry}"`)).join("");
@@ -379,8 +382,8 @@
       tree.hidden=other;host.classList.toggle("kv-solo",other);input.closest(".k-toolbar").classList.toggle("kv-off",other);
       if(!other)return;
       if(path.length&&graphData().nodes.has(path[0].start)){page.innerHTML=`<section class="kv-walk"></section>`;drawWalk();return;}
-      const all=groupsOf(entry),q=find.trim().toLowerCase();
-      const hits=q?[...graphData().nodes].filter(([,n])=>n.kind===entry&&plain(n.r).includes(q)).map(([id])=>id):null;
+      const all=groupsOf(entry),q=foldQuotes(find.trim().toLowerCase());
+      const hits=q?[...graphData().nodes].filter(([,n])=>n.kind===entry&&searchText(n.r).includes(q)).map(([id])=>id):null;
       const list=ids=>`<div class="kv-list">${ids.slice(0,60).map(id=>button("start",id,name(graphData().nodes.get(id).r))).join("")}</div>${ids.length>60?`<p class="kv-caption">${esc(tr("只列前 60 筆,請再縮小搜尋","First 60 shown. Refine the search"))} · ${ids.length}</p>`:""}`;
       page.innerHTML=`<label class="kv-find">${esc(tr("搜尋","Search"))} · ${esc(tr(...types[entry]))}<input type="search" data-kv-find value="${esc(find)}" autocomplete="off"></label>
         <div data-kv-results>${hits?(hits.length?list(hits):`<p role="status">${esc(tr("找不到符合的卡片","No matches"))}</p>`):[...all].map(([k,g])=>button("bucket",k,(bucket===k?"− ":"+ ")+g.label+" · "+g.ids.length,`class="kv-layer" aria-expanded="${bucket===k}"`)+(bucket===k?list(g.ids):"")).join("")}</div>`;
@@ -654,5 +657,5 @@
     input.addEventListener("knowledge-select",e=>{input.value="";group=null;if(isSym&&entry!=="symptom"){entry="symptom";path=[];drawEntry();}choose(e.detail);});
     return ()=>{if(!isSym||entry==="symptom")show();drawEntry();};
   }
-  root.AcuTingExplorer={mount,catalog,graph,walk,LAYERS,navigate,referenceDialog,openDiagnosis};
+  root.AcuTingExplorer={mount,catalog,graph,searchText,foldQuotes,walk,LAYERS,navigate,referenceDialog,openDiagnosis};
 })(globalThis);

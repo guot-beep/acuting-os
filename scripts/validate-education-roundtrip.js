@@ -56,7 +56,7 @@ const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ?
     const edited = await kept("編輯病例表單後存檔", core); check("　表單真的有存(標題變了)", edited.caseTitle === "Right shoulder pain edited", edited.caseTitle);
 
     let visits = edited.soapNotes.length;
-    await page.evaluate(() => { selectedCaseId = "demo-shoulder"; openSoapEditor(); soapForm.elements.visitDate.value = localDateISO(); soapForm.elements.subjective.value = "Fictional visit"; soapForm.requestSubmit(); }); await page.waitForTimeout(500);
+    await page.evaluate(() => { selectedCaseId = "demo-shoulder"; openSoapEditor(); soapForm.elements.visitDate.value = localDateISO(); soapForm.elements.subjective.value = "Fictional visit"; soapForm.requestSubmit(); document.querySelector("[data-carry-confirm]")?.click(); }); await page.waitForTimeout(500);
     const soap = await kept("新增一診 SOAP", core); check("　真的多了一診", soap.soapNotes.length === visits + 1, `${visits} → ${soap.soapNotes.length}`);
 
     const noteId = soap.soapNotes.find((n) => n.subjective === "Fictional visit")?.id;

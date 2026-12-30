@@ -4946,9 +4946,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
     },
     {
-     "finding": "夜間痛合併體重減輕或發燒",
-     "urgency_level": "urgent",
-     "recommended_action": "建議就醫評估",
+     "finding": "肩痛合併體重減輕、癌症病史、發燒或關節紅腫熱痛",
+     "urgency_level": "same_day",
+     "recommended_action": "持續或逐漸加重的肩痛合併不明原因體重減輕或癌症病史，應儘速接受醫療評估，以排除惡性腫瘤或其他嚴重病因。肩痛合併發燒或新發關節紅腫熱痛，應當日接受醫療評估。若疑有化膿性關節炎，應立即前往急診。",
      "rationale": "需排除感染或腫瘤",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
     },
@@ -4969,9 +4969,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
     },
     {
-     "finding": "Night pain with weight loss or fever",
-     "urgency_level": "urgent",
-     "recommended_action": "Recommend medical evaluation",
+     "finding": "Shoulder pain with weight loss, a history of cancer, fever, or a red, hot, swollen joint",
+     "urgency_level": "same_day",
+     "recommended_action": "Persistent or progressively worsening shoulder pain accompanied by unexplained weight loss or a history of cancer warrants prompt medical evaluation for malignancy or other serious underlying conditions. Shoulder pain accompanied by fever or new joint redness, warmth, swelling, and pain requires same-day medical evaluation. If septic arthritis is suspected, go to the emergency department immediately.",
      "rationale": "Must rule out infection or tumor",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
     },
@@ -5190,9 +5190,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "大量出血合併貧血症狀",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫處理",
+     "finding": "大量子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
      "rationale": "大量出血合併貧血需即時處理",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5220,9 +5220,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "Heavy bleeding with anemia symptoms",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical treatment",
+     "finding": "Heavy uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
      "rationale": "Heavy bleeding with anemia requires prompt treatment",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5315,9 +5315,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "大量出血合併貧血症狀",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫處理",
+     "finding": "大量子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
      "rationale": "大量出血合併貧血需即時處理",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -5345,9 +5345,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
     },
     {
-     "finding": "Heavy bleeding with anemia symptoms",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical treatment",
+     "finding": "Heavy uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
      "rationale": "Heavy bleeding with anemia requires prompt treatment",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
     },
@@ -6043,9 +6043,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
     },
     {
-     "finding": "已知輸卵管病變、重度內膜異位或無精症",
+     "finding": "已知或疑有輸卵管病變、內膜異位症或男性因素不孕（含無精症）",
      "urgency_level": "routine",
-     "recommended_action": "轉介專科處理",
+     "recommended_action": "有生育需求且已知或疑有輸卵管病變、子宮內膜異位症或男性因素不孕者，不應延後生育評估，應及早轉介生殖醫學專科。若有無精症，應同步安排男性生殖泌尿專科評估。針灸不可取代或延誤必要的專科處置。",
      "rationale": "需專科處理",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
     },
@@ -6073,9 +6073,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
     },
     {
-     "finding": "Known tubal disease, severe endometriosis, or azoospermia",
+     "finding": "Known or suspected tubal disease, endometriosis, or male-factor infertility (including azoospermia)",
      "urgency_level": "routine",
-     "recommended_action": "Refer to specialist care",
+     "recommended_action": "Patients seeking pregnancy with known or suspected tubal disease, endometriosis, or male-factor infertility should not delay fertility evaluation and should seek early referral to a reproductive medicine specialist. Azoospermia also warrants evaluation by a male reproductive urology specialist. Acupuncture must not replace or delay necessary specialist care.",
      "rationale": "Needs specialist care",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
     },
@@ -6413,16 +6413,16 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
     },
     {
-     "finding": "胎動明顯減少",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
+     "finding": "胎動較平常明顯減少、停止或出現異常變化",
+     "urgency_level": "emergency",
+     "recommended_action": "立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
      "rationale": "需即時評估胎兒狀態",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
     },
     {
      "finding": "任何外轉術（矯正胎位之產科處置）",
      "urgency_level": "routine",
-     "recommended_action": "均應由產科醫師於監測下執行",
+     "recommended_action": "胎兒外轉術（ECV）屬產科醫療處置，應由具備相應資格及外轉術訓練的產科醫療人員，在具備胎心監測及緊急剖腹產能力的醫療機構執行。針灸師不得以針灸執業身分自行施行徒手外轉術。",
      "rationale": "外轉術有其操作風險，須專業監測",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
     }
@@ -6443,16 +6443,16 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
     },
     {
-     "finding": "Marked decrease in fetal movement",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical evaluation",
+     "finding": "Fetal movements decrease noticeably, stop, or change abnormally",
+     "urgency_level": "emergency",
+     "recommended_action": "Contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
      "rationale": "Requires prompt evaluation of fetal status",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
     },
     {
      "finding": "Any external cephalic version (the obstetric procedure to correct position)",
      "urgency_level": "routine",
-     "recommended_action": "Must be performed by an obstetrician under monitoring",
+     "recommended_action": "External cephalic version (ECV) is an obstetric procedure that must be performed by appropriately qualified obstetric care professionals trained in ECV, in a facility equipped for fetal monitoring and emergency cesarean delivery. Acupuncture practitioners must not independently perform manual ECV within the scope of acupuncture practice.",
      "rationale": "External version carries procedural risk requiring professional monitoring",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
     }
@@ -6770,10 +6770,10 @@
    "treatment_principle_en": "The basic method is to invigorate Blood, resolve stasis, and dissipate the mass. For concurrent Phlegm-Damp, transform Phlegm and eliminate Dampness; for concurrent Damp-Heat, clear Heat and disinhibit Dampness — treatment should reduce the mass by roughly half and then stop, avoiding excessive attacking therapy that damages Righteous Qi.",
    "red_flags_zh": [
     {
-     "finding": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
-     "rationale": "需即時評估與處理貧血",
+     "finding": "嚴重或持續子宮出血合併貧血症狀",
+     "urgency_level": "emergency",
+     "recommended_action": "須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+     "rationale": "需即時評估與處理貧血（貧血症狀如頭暈、心悸、氣短）",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
     },
     {
@@ -6800,10 +6800,10 @@
    ],
    "red_flags_en": [
     {
-     "finding": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea)",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical evaluation",
-     "rationale": "Anemia requires prompt evaluation and treatment",
+     "finding": "Severe or ongoing uterine bleeding with anemia symptoms",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+     "rationale": "Anemia requires prompt evaluation and treatment (anemia symptoms such as dizziness, palpitations, dyspnea)",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
     },
     {
@@ -7926,9 +7926,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
     },
     {
-     "finding": "進行性面部麻木無力",
-     "urgency_level": "routine",
-     "recommended_action": "建議就醫評估",
+     "finding": "面部疼痛合併面部麻木、無力或其他腦神經功能異常",
+     "urgency_level": "same_day",
+     "recommended_action": "面部疼痛合併持續性面部麻木或其他腦神經功能異常，須儘速接受醫療及神經科評估，並安排適當影像檢查，以排除神經病變或腫瘤等病因。若神經症狀呈進行性惡化，須於當日接受醫療評估。若突然出現面部無力、言語障礙或其他疑似中風症狀，須立即撥打 911。不明原因的持續性張口困難或面頸部腫塊，須儘速接受口腔顎面或耳鼻喉專科評估。",
      "rationale": "需排除神經或腫瘤病因",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
     }
@@ -7956,9 +7956,9 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
     },
     {
-     "finding": "Progressive facial numbness or weakness",
-     "urgency_level": "routine",
-     "recommended_action": "Recommend medical evaluation",
+     "finding": "Facial pain with facial numbness, weakness, or other cranial nerve abnormalities",
+     "urgency_level": "same_day",
+     "recommended_action": "Facial pain accompanied by persistent facial numbness or other cranial nerve abnormalities requires prompt medical and neurological evaluation with appropriate imaging to investigate neurological disorders, neoplasms, or other causes. Progressive neurological deterioration requires same-day medical assessment. Call 911 immediately for sudden facial weakness, speech difficulty, or other stroke-like symptoms. Persistent unexplained trismus or a facial or neck mass requires prompt oral and maxillofacial or ENT specialist assessment.",
      "rationale": "Must rule out neurologic or tumor cause",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
     }

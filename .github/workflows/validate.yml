@@ -374,6 +374,11 @@ jobs:
       # 改名/新增同名卡會讓它們紅,所以放在 D1 部署閘門與 CARE 草稿 PHI 閘門之後,紅了不擋安全層(審查 M5)。
       - name: unified search ranking contract (seed queries, real data)
         run: node scripts/test-unified-search.js
+      # 安全摘要契約(2026-12-29):沒檢查、資料不足、已比對沒命中不准合併;SOAP 沿用標記不疊加。跑真的知識庫。
+      - name: clinical safety summary contract and carried-forward SOAP marker
+        run: node scripts/test-clinical-safety-summary.js
+      - name: branch scanner classification self-test
+        run: node scripts/scan-unmerged-branches.js --self-test
       # 穴位卡的關聯病症只能列病症卡自己還列著的;撤掉的樣板與整頁匯入不能從穴位卡再印出來(2026-12-24)。
       - name: point card condition links match the condition cards
         run: node scripts/test-point-condition-links.js
@@ -488,6 +493,9 @@ jobs:
         run: node scripts/validate-exam-standard.js --self-test
       - name: exam cards (sourced procedure/positive, accuracy numbers match quotes, tier only from source wording)
         run: node scripts/validate-exam-standard.js
+      # D42:加臨床延伸卡後 Core 仍是 50,學習中心與題庫不變;檢查卡別名(含彎引號)搜得到。跑真的 app.js 與 study-hub.js。
+      - name: exam tiers (Core stays 50 with synthetic extension cards; aliases searchable)
+        run: node scripts/test-exam-tiers.js
       - name: red-flag patterns (negative controls first)
         run: node scripts/validate-red-flag-patterns.js --self-test
       - name: red-flag patterns (sourced tier, sym/cond ids exist, missing condition cards listed)
@@ -919,6 +927,11 @@ jobs:
       # C8 Rev 2(SOL 2026-12-23):命令列與網站印同一份、結帳畫面的安全確認、舊定稿重印不變。全部虛構資料。
       - name: C8 safety integration (CLI = website, SOL rulings on screen, finalized reprints unchanged)
         run: node scripts/test-c8-rc-integration.js
+      # 同一個藥記多筆(不同劑量/途徑/來源)不重複、也不漏提醒;病例篩選與比較的英文介面、切語言保留輸入。
+      - name: safety regression (interactions, red-flag gate, pregnancy, needling locks)
+        run: node scripts/test-autonomous-safety-regression.js
+      - name: bilingual UI and cross-module link regression
+        run: node scripts/test-bilingual-ui-and-links-regression.js
 
       # P1 pre-visit transport(2026-08-12,SOL/Codex transport audit HIGH-1/
       # HIGH-2/MED-1 修復後納入 blocking):payload shape + §7 必要欄位 +

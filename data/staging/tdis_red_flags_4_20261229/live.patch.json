@@ -1,0 +1,635 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "tdis_red_flags_4",
+  "batch": "live",
+  "branch": "claude/tdis-red-flags-4-20261229",
+  "base_main_sha": "eb103ea9",
+  "scope": "四張病名卡各一條紅旗,換成登記檔已核准的句子",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "tdis_red_flags_4.tdis.yue_jing_xian_qi.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_zh",
+      "expect": [
+        {
+          "finding": "任何停經後出血需評估子宮內膜",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "可能是子宮內膜病變甚至癌症的早期徵象",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "大量出血合併貧血症狀",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫處理",
+          "rationale": "大量出血合併貧血需即時處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "疑似懷孕",
+          "urgency_level": "routine",
+          "recommended_action": "建議先行驗孕",
+          "rationale": "月經異常需先排除懷孕",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "合併泌乳、視野缺損或頭痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除腦下垂體病變",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "任何停經後出血需評估子宮內膜",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "可能是子宮內膜病變甚至癌症的早期徵象",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "大量子宮出血合併貧血症狀",
+          "urgency_level": "emergency",
+          "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+          "rationale": "大量出血合併貧血需即時處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "疑似懷孕",
+          "urgency_level": "routine",
+          "recommended_action": "建議先行驗孕",
+          "rationale": "月經異常需先排除懷孕",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "合併泌乳、視野缺損或頭痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除腦下垂體病變",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "reason": "rf.irregular_menstruation.legacy02 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.yue_jing_xian_qi.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.yue_jing_xian_qi",
+      "field": "red_flags_en",
+      "expect": [
+        {
+          "finding": "Any postmenopausal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "May be an early sign of endometrial pathology or cancer",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "Heavy bleeding with anemia symptoms",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical treatment",
+          "rationale": "Heavy bleeding with anemia requires prompt treatment",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "Possible pregnancy",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend a pregnancy test first",
+          "rationale": "Menstrual irregularity must first rule out pregnancy",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "With galactorrhea, visual-field loss, or headache",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out pituitary pathology",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "Any postmenopausal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "May be an early sign of endometrial pathology or cancer",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "Heavy uterine bleeding with anemia symptoms",
+          "urgency_level": "emergency",
+          "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+          "rationale": "Heavy bleeding with anemia requires prompt treatment",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "Possible pregnancy",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend a pregnancy test first",
+          "rationale": "Menstrual irregularity must first rule out pregnancy",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "With galactorrhea, visual-field loss, or headache",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out pituitary pathology",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "reason": "rf.irregular_menstruation.legacy02 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.yue_jing_hou_qi.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_zh",
+      "expect": [
+        {
+          "finding": "任何停經後出血需評估子宮內膜",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "可能是子宮內膜病變甚至癌症的早期徵象",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "大量出血合併貧血症狀",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫處理",
+          "rationale": "大量出血合併貧血需即時處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "疑似懷孕",
+          "urgency_level": "routine",
+          "recommended_action": "建議先行驗孕",
+          "rationale": "月經異常需先排除懷孕",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "合併泌乳、視野缺損或頭痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除腦下垂體病變",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "任何停經後出血需評估子宮內膜",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "可能是子宮內膜病變甚至癌症的早期徵象",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "大量子宮出血合併貧血症狀",
+          "urgency_level": "emergency",
+          "recommended_action": "須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+          "rationale": "大量出血合併貧血需即時處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "疑似懷孕",
+          "urgency_level": "routine",
+          "recommended_action": "建議先行驗孕",
+          "rationale": "月經異常需先排除懷孕",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "合併泌乳、視野缺損或頭痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除腦下垂體病變",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "reason": "rf.irregular_menstruation.legacy02 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.yue_jing_hou_qi.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.yue_jing_hou_qi",
+      "field": "red_flags_en",
+      "expect": [
+        {
+          "finding": "Any postmenopausal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "May be an early sign of endometrial pathology or cancer",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "Heavy bleeding with anemia symptoms",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical treatment",
+          "rationale": "Heavy bleeding with anemia requires prompt treatment",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "Possible pregnancy",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend a pregnancy test first",
+          "rationale": "Menstrual irregularity must first rule out pregnancy",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "With galactorrhea, visual-field loss, or headache",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out pituitary pathology",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "Any postmenopausal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "May be an early sign of endometrial pathology or cancer",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy01)"
+        },
+        {
+          "finding": "Heavy uterine bleeding with anemia symptoms",
+          "urgency_level": "emergency",
+          "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+          "rationale": "Heavy bleeding with anemia requires prompt treatment",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy02)"
+        },
+        {
+          "finding": "Possible pregnancy",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend a pregnancy test first",
+          "rationale": "Menstrual irregularity must first rule out pregnancy",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy03)"
+        },
+        {
+          "finding": "With galactorrhea, visual-field loss, or headache",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out pituitary pathology",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.irregular_menstruation (rf.irregular_menstruation.legacy04)"
+        }
+      ],
+      "reason": "rf.irregular_menstruation.legacy02 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.zheng_jia.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_zh",
+      "expect": [
+        {
+          "finding": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需即時評估與處理貧血",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
+        },
+        {
+          "finding": "急性劇痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示肌瘤變性或帶蒂肌瘤扭轉",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy02)"
+        },
+        {
+          "finding": "腫塊快速長大或停經後仍長大",
+          "urgency_level": "urgent",
+          "recommended_action": "建議就醫評估排除惡性",
+          "rationale": "需排除惡性（子宮肉瘤）",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy03)"
+        },
+        {
+          "finding": "壓迫症狀導致排尿或排便困難",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示腫塊壓迫泌尿或腸道",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "嚴重或持續子宮出血合併貧血症狀",
+          "urgency_level": "emergency",
+          "recommended_action": "須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+          "rationale": "需即時評估與處理貧血（貧血症狀如頭暈、心悸、氣短）",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
+        },
+        {
+          "finding": "急性劇痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示肌瘤變性或帶蒂肌瘤扭轉",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy02)"
+        },
+        {
+          "finding": "腫塊快速長大或停經後仍長大",
+          "urgency_level": "urgent",
+          "recommended_action": "建議就醫評估排除惡性",
+          "rationale": "需排除惡性（子宮肉瘤）",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy03)"
+        },
+        {
+          "finding": "壓迫症狀導致排尿或排便困難",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示腫塊壓迫泌尿或腸道",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy04)"
+        }
+      ],
+      "reason": "rf.uterine_fibroids.legacy01 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.zheng_jia.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.zheng_jia",
+      "field": "red_flags_en",
+      "expect": [
+        {
+          "finding": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea)",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Anemia requires prompt evaluation and treatment",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
+        },
+        {
+          "finding": "Acute severe pain",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests fibroid degeneration or torsion of a pedunculated fibroid",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy02)"
+        },
+        {
+          "finding": "Rapid growth of the mass, or growth after menopause",
+          "urgency_level": "urgent",
+          "recommended_action": "Recommend medical evaluation to rule out malignancy",
+          "rationale": "Must rule out malignancy (uterine sarcoma)",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy03)"
+        },
+        {
+          "finding": "Mass effect causing urinary or bowel obstruction",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests the mass is compressing the urinary tract or bowel",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "Severe or ongoing uterine bleeding with anemia symptoms",
+          "urgency_level": "emergency",
+          "recommended_action": "Requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
+          "rationale": "Anemia requires prompt evaluation and treatment (anemia symptoms such as dizziness, palpitations, dyspnea)",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy01)"
+        },
+        {
+          "finding": "Acute severe pain",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests fibroid degeneration or torsion of a pedunculated fibroid",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy02)"
+        },
+        {
+          "finding": "Rapid growth of the mass, or growth after menopause",
+          "urgency_level": "urgent",
+          "recommended_action": "Recommend medical evaluation to rule out malignancy",
+          "rationale": "Must rule out malignancy (uterine sarcoma)",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy03)"
+        },
+        {
+          "finding": "Mass effect causing urinary or bowel obstruction",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests the mass is compressing the urinary tract or bowel",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.uterine_fibroids (rf.uterine_fibroids.legacy04)"
+        }
+      ],
+      "reason": "rf.uterine_fibroids.legacy01 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.tai_wei_bu_zheng.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_zh",
+      "expect": [
+        {
+          "finding": "破水合併臍帶脫垂徵象",
+          "urgency_level": "emergency",
+          "recommended_action": "立即就醫",
+          "rationale": "屬產科急症",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "規則宮縮或陰道出血",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示早產或產兆",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "胎動明顯減少",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需即時評估胎兒狀態",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "任何外轉術（矯正胎位之產科處置）",
+          "urgency_level": "routine",
+          "recommended_action": "胎兒外轉術（ECV）屬產科醫療處置，應由具備相應資格及外轉術訓練的產科醫療人員，在具備胎心監測及緊急剖腹產能力的醫療機構執行。針灸師不得以針灸執業身分自行施行徒手外轉術。",
+          "rationale": "外轉術有其操作風險，須專業監測",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "破水合併臍帶脫垂徵象",
+          "urgency_level": "emergency",
+          "recommended_action": "立即就醫",
+          "rationale": "屬產科急症",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "規則宮縮或陰道出血",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示早產或產兆",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "胎動較平常明顯減少、停止或出現異常變化",
+          "urgency_level": "emergency",
+          "recommended_action": "立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
+          "rationale": "需即時評估胎兒狀態",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "任何外轉術（矯正胎位之產科處置）",
+          "urgency_level": "routine",
+          "recommended_action": "胎兒外轉術（ECV）屬產科醫療處置，應由具備相應資格及外轉術訓練的產科醫療人員，在具備胎心監測及緊急剖腹產能力的醫療機構執行。針灸師不得以針灸執業身分自行施行徒手外轉術。",
+          "rationale": "外轉術有其操作風險，須專業監測",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "reason": "rf.breech_presentation.legacy03 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "tdis_red_flags_4.tdis.tai_wei_bu_zheng.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_en",
+      "expect": [
+        {
+          "finding": "Ruptured membranes with signs of cord prolapse",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek immediate care",
+          "rationale": "An obstetric emergency",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "Regular contractions or vaginal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests preterm labor or onset of labor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "Marked decrease in fetal movement",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Requires prompt evaluation of fetal status",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "Any external cephalic version (the obstetric procedure to correct position)",
+          "urgency_level": "routine",
+          "recommended_action": "External cephalic version (ECV) is an obstetric procedure that must be performed by appropriately qualified obstetric care professionals trained in ECV, in a facility equipped for fetal monitoring and emergency cesarean delivery. Acupuncture practitioners must not independently perform manual ECV within the scope of acupuncture practice.",
+          "rationale": "External version carries procedural risk requiring professional monitoring",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "expect_basis": "main@eb103ea9",
+      "value": [
+        {
+          "finding": "Ruptured membranes with signs of cord prolapse",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek immediate care",
+          "rationale": "An obstetric emergency",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "Regular contractions or vaginal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests preterm labor or onset of labor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "Fetal movements decrease noticeably, stop, or change abnormally",
+          "urgency_level": "emergency",
+          "recommended_action": "Contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
+          "rationale": "Requires prompt evaluation of fetal status",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "Any external cephalic version (the obstetric procedure to correct position)",
+          "urgency_level": "routine",
+          "recommended_action": "External cephalic version (ECV) is an obstetric procedure that must be performed by appropriately qualified obstetric care professionals trained in ECV, in a facility equipped for fetal monitoring and emergency cesarean delivery. Acupuncture practitioners must not independently perform manual ECV within the scope of acupuncture practice.",
+          "rationale": "External version carries procedural risk requiring professional monitoring",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "reason": "rf.breech_presentation.legacy03 已改為立即急診／立即產科評估,病名卡抄的舊句仍寫儘速就醫",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

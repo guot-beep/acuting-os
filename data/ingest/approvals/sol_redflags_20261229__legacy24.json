@@ -1,0 +1,542 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "sol_redflags_20261229",
+  "batch": "legacy24",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-29",
+  "basis": {
+    "ting": "「核准,推上 main」(Ting 2026-12-29,整合視窗,針對針刺 481 條與紅旗 96 格)",
+    "sol_and_clinical_safety": "SOL 2026-12-29 S4、S5 定稿;原文 docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md、SOL_VERDICT_S5_S6.md。SOL 標示已核對的網址,Claude 沒有逐頁打開(已向 Ting 說明)。",
+    "architecture": "既有欄位,只換字與補英文"
+  },
+  "approvals": {
+    "sol_redflags_20261229.rf.breech_presentation.legacy04.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.breech_presentation.legacy04.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.migraine.legacy04.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.migraine.legacy04.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.myofascial_pain.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.myofascial_pain.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.pmdd.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.pmdd.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.pms.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.pms.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.tmd.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.tmd.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.whiplash.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.whiplash.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.whiplash.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.whiplash.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.acute_lumbar_sprain.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.acute_lumbar_sprain.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.de_quervain.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.de_quervain.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.frozen_shoulder.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.frozen_shoulder.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.hip_osteoarthritis.legacy01.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.hip_osteoarthritis.legacy01.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.lateral_epicondylitis.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.lateral_epicondylitis.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.medial_epicondylitis.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.medial_epicondylitis.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.myofascial_pain.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.myofascial_pain.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.piriformis_syndrome.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.piriformis_syndrome.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.plantar_fasciitis.legacy01.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.plantar_fasciitis.legacy01.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.trigger_finger.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.trigger_finger.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.de_quervain.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.de_quervain.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.diminished_ovarian_reserve.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.diminished_ovarian_reserve.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.diminished_ovarian_reserve.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.diminished_ovarian_reserve.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.female_infertility.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.female_infertility.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.fibromyalgia.legacy03.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.fibromyalgia.legacy03.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.thin_endometrium.legacy02.trigger_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.rf.thin_endometrium.legacy02.trigger_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.breech_presentation.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.breech_presentation.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.migraine.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.migraine.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.myofascial_pain.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.myofascial_pain.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.pmdd.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.pmdd.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.pms.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.pms.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.tmd.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.tmd.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.whiplash.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.whiplash.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.acute_lumbar_sprain.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.acute_lumbar_sprain.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.de_quervain.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.de_quervain.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.frozen_shoulder.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.frozen_shoulder.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.hip_osteoarthritis.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.hip_osteoarthritis.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.lateral_epicondylitis.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.lateral_epicondylitis.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.medial_epicondylitis.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.medial_epicondylitis.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.piriformis_syndrome.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.piriformis_syndrome.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.plantar_fasciitis.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.plantar_fasciitis.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.trigger_finger.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.trigger_finger.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.diminished_ovarian_reserve.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.diminished_ovarian_reserve.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.female_infertility.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.female_infertility.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.fibromyalgia.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.fibromyalgia.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.thin_endometrium.red_flags_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_redflags_20261229.cond.thin_endometrium.red_flags_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

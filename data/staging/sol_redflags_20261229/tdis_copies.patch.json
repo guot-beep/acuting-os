@@ -1,0 +1,673 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_redflags_20261229",
+  "branch": "claude/integration-controller-20261229",
+  "base_main_sha": "7266d96d",
+  "status": "REVIEW_ONLY",
+  "batch": "tdis_copies",
+  "scope": "4 張病名卡的紅旗副本。引擎會擋,因為線上原本的 source 字串含內部檔名;那串字是渲染端要認的,不能改。入庫要另外處理。Ting 還沒核准。",
+  "items": [
+    {
+      "item_id": "sol_redflags_20261229.tdis.jian_ning.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.jian_ning",
+      "field": "red_flags_zh",
+      "value": [
+        {
+          "finding": "外傷後突發無力或畸形",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除旋轉肌撕裂或骨折",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "肩痛合併體重減輕、癌症病史、發燒或關節紅腫熱痛",
+          "urgency_level": "same_day",
+          "recommended_action": "持續或逐漸加重的肩痛合併不明原因體重減輕或癌症病史，應儘速接受醫療評估，以排除惡性腫瘤或其他嚴重病因。肩痛合併發燒或新發關節紅腫熱痛，應當日接受醫療評估。若疑有化膿性關節炎，應立即前往急診。",
+          "rationale": "需排除感染或腫瘤",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
+        },
+        {
+          "finding": "被動活動不受限卻無力",
+          "urgency_level": "urgent",
+          "recommended_action": "建議就醫評估",
+          "rationale": "可能是旋轉肌問題而非冰凍肩",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy03)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S5-3 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://bess.ac.uk/wp-content/uploads/2026/03/Subacromial-Shoulder-Pain-2025.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nhs.uk/conditions/septic-arthritis/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.mdpi.com/1648-9144/61/6/1002",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S5-3"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "外傷後突發無力或畸形",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除旋轉肌撕裂或骨折",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "夜間痛合併體重減輕或發燒",
+          "urgency_level": "urgent",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需排除感染或腫瘤",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
+        },
+        {
+          "finding": "被動活動不受限卻無力",
+          "urgency_level": "urgent",
+          "recommended_action": "建議就醫評估",
+          "rationale": "可能是旋轉肌問題而非冰凍肩",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy03)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.jian_ning.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.jian_ning",
+      "field": "red_flags_en",
+      "value": [
+        {
+          "finding": "Sudden weakness or deformity after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out rotator cuff tear or fracture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "Shoulder pain with weight loss, a history of cancer, fever, or a red, hot, swollen joint",
+          "urgency_level": "same_day",
+          "recommended_action": "Persistent or progressively worsening shoulder pain accompanied by unexplained weight loss or a history of cancer warrants prompt medical evaluation for malignancy or other serious underlying conditions. Shoulder pain accompanied by fever or new joint redness, warmth, swelling, and pain requires same-day medical evaluation. If septic arthritis is suspected, go to the emergency department immediately.",
+          "rationale": "Must rule out infection or tumor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
+        },
+        {
+          "finding": "Full passive range of motion but with weakness",
+          "urgency_level": "urgent",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Likely rotator cuff pathology rather than adhesive capsulitis",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy03)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S5-3 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://bess.ac.uk/wp-content/uploads/2026/03/Subacromial-Shoulder-Pain-2025.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nhs.uk/conditions/septic-arthritis/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.mdpi.com/1648-9144/61/6/1002",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S5-3"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "Sudden weakness or deformity after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out rotator cuff tear or fracture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "Night pain with weight loss or fever",
+          "urgency_level": "urgent",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Must rule out infection or tumor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy02)"
+        },
+        {
+          "finding": "Full passive range of motion but with weakness",
+          "urgency_level": "urgent",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Likely rotator cuff pathology rather than adhesive capsulitis",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.frozen_shoulder (rf.frozen_shoulder.legacy03)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.bu_yun.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.bu_yun",
+      "field": "red_flags_zh",
+      "value": [
+        {
+          "finding": "劇烈骨盆腔痛或異常出血",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診",
+          "rationale": "需先排除急症與異位妊娠",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy01)"
+        },
+        {
+          "finding": "35歲以上或有卵巢儲備疑慮",
+          "urgency_level": "routine",
+          "recommended_action": "建議及早轉介生殖專科",
+          "rationale": "宜及早轉介生殖專科",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
+        },
+        {
+          "finding": "已知或疑有輸卵管病變、內膜異位症或男性因素不孕（含無精症）",
+          "urgency_level": "routine",
+          "recommended_action": "有生育需求且已知或疑有輸卵管病變、子宮內膜異位症或男性因素不孕者，不應延後生育評估，應及早轉介生殖醫學專科。若有無精症，應同步安排男性生殖泌尿專科評估。針灸不可取代或延誤必要的專科處置。",
+          "rationale": "需專科處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
+        },
+        {
+          "finding": "反覆流產史",
+          "urgency_level": "routine",
+          "recommended_action": "建議另作評估",
+          "rationale": "需另作評估",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy04)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S5-14 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.auanet.org/documents/Guidelines/PDF/2024%20Guidelines/Male%20Infertility%20Unabridged%20Final.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S5-14"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "劇烈骨盆腔痛或異常出血",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診",
+          "rationale": "需先排除急症與異位妊娠",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy01)"
+        },
+        {
+          "finding": "35歲以上或有卵巢儲備疑慮",
+          "urgency_level": "routine",
+          "recommended_action": "建議及早轉介生殖專科",
+          "rationale": "宜及早轉介生殖專科",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
+        },
+        {
+          "finding": "已知輸卵管病變、重度內膜異位或無精症",
+          "urgency_level": "routine",
+          "recommended_action": "轉介專科處理",
+          "rationale": "需專科處理",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
+        },
+        {
+          "finding": "反覆流產史",
+          "urgency_level": "routine",
+          "recommended_action": "建議另作評估",
+          "rationale": "需另作評估",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy04)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.bu_yun.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.bu_yun",
+      "field": "red_flags_en",
+      "value": [
+        {
+          "finding": "Severe pelvic pain or abnormal bleeding",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek emergency care immediately",
+          "rationale": "Must rule out acute causes and ectopic pregnancy first",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy01)"
+        },
+        {
+          "finding": "Age ≥35 or ovarian-reserve concerns",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend early referral to reproductive medicine",
+          "rationale": "Refer to reproductive medicine early",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
+        },
+        {
+          "finding": "Known or suspected tubal disease, endometriosis, or male-factor infertility (including azoospermia)",
+          "urgency_level": "routine",
+          "recommended_action": "Patients seeking pregnancy with known or suspected tubal disease, endometriosis, or male-factor infertility should not delay fertility evaluation and should seek early referral to a reproductive medicine specialist. Azoospermia also warrants evaluation by a male reproductive urology specialist. Acupuncture must not replace or delay necessary specialist care.",
+          "rationale": "Needs specialist care",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
+        },
+        {
+          "finding": "History of recurrent pregnancy loss",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend separate evaluation",
+          "rationale": "Warrants separate evaluation",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy04)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S5-14 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.auanet.org/documents/Guidelines/PDF/2024%20Guidelines/Male%20Infertility%20Unabridged%20Final.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S5_S6.md",
+          "locator": "S5-14"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "Severe pelvic pain or abnormal bleeding",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek emergency care immediately",
+          "rationale": "Must rule out acute causes and ectopic pregnancy first",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy01)"
+        },
+        {
+          "finding": "Age ≥35 or ovarian-reserve concerns",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend early referral to reproductive medicine",
+          "rationale": "Refer to reproductive medicine early",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy02)"
+        },
+        {
+          "finding": "Known tubal disease, severe endometriosis, or azoospermia",
+          "urgency_level": "routine",
+          "recommended_action": "Refer to specialist care",
+          "rationale": "Needs specialist care",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy03)"
+        },
+        {
+          "finding": "History of recurrent pregnancy loss",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend separate evaluation",
+          "rationale": "Warrants separate evaluation",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.female_infertility (rf.female_infertility.legacy04)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.tai_wei_bu_zheng.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_zh",
+      "value": [
+        {
+          "finding": "破水合併臍帶脫垂徵象",
+          "urgency_level": "emergency",
+          "recommended_action": "立即就醫",
+          "rationale": "屬產科急症",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "規則宮縮或陰道出血",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示早產或產兆",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "胎動明顯減少",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需即時評估胎兒狀態",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "任何外轉術（矯正胎位之產科處置）",
+          "urgency_level": "routine",
+          "recommended_action": "胎兒外轉術（ECV）屬產科醫療處置，應由具備相應資格及外轉術訓練的產科醫療人員，在具備胎心監測及緊急剖腹產能力的醫療機構執行。針灸師不得以針灸執業身分自行施行徒手外轉術。",
+          "rationale": "外轉術有其操作風險，須專業監測",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S4-1 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/breech-baby-at-the-end-of-pregnancy/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "S4-1"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "破水合併臍帶脫垂徵象",
+          "urgency_level": "emergency",
+          "recommended_action": "立即就醫",
+          "rationale": "屬產科急症",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "規則宮縮或陰道出血",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "提示早產或產兆",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "胎動明顯減少",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需即時評估胎兒狀態",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "任何外轉術（矯正胎位之產科處置）",
+          "urgency_level": "routine",
+          "recommended_action": "均應由產科醫師於監測下執行",
+          "rationale": "外轉術有其操作風險，須專業監測",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.tai_wei_bu_zheng.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.tai_wei_bu_zheng",
+      "field": "red_flags_en",
+      "value": [
+        {
+          "finding": "Ruptured membranes with signs of cord prolapse",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek immediate care",
+          "rationale": "An obstetric emergency",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "Regular contractions or vaginal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests preterm labor or onset of labor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "Marked decrease in fetal movement",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Requires prompt evaluation of fetal status",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "Any external cephalic version (the obstetric procedure to correct position)",
+          "urgency_level": "routine",
+          "recommended_action": "External cephalic version (ECV) is an obstetric procedure that must be performed by appropriately qualified obstetric care professionals trained in ECV, in a facility equipped for fetal monitoring and emergency cesarean delivery. Acupuncture practitioners must not independently perform manual ECV within the scope of acupuncture practice.",
+          "rationale": "External version carries procedural risk requiring professional monitoring",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S4-1 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/breech-baby-at-the-end-of-pregnancy/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "S4-1"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "Ruptured membranes with signs of cord prolapse",
+          "urgency_level": "emergency",
+          "recommended_action": "Seek immediate care",
+          "rationale": "An obstetric emergency",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy01)"
+        },
+        {
+          "finding": "Regular contractions or vaginal bleeding",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Suggests preterm labor or onset of labor",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy02)"
+        },
+        {
+          "finding": "Marked decrease in fetal movement",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Requires prompt evaluation of fetal status",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy03)"
+        },
+        {
+          "finding": "Any external cephalic version (the obstetric procedure to correct position)",
+          "urgency_level": "routine",
+          "recommended_action": "Must be performed by an obstetrician under monitoring",
+          "rationale": "External version carries procedural risk requiring professional monitoring",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.breech_presentation (rf.breech_presentation.legacy04)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.mian_tong.red_flags_zh",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.mian_tong",
+      "field": "red_flags_zh",
+      "value": [
+        {
+          "finding": "頻繁或持續性臉部疼痛，尤其一般止痛藥無效且牙科已排除牙源性原因",
+          "urgency_level": "routine",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需醫療評估排除神經或其他病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.trigeminal_neuralgia (rf.trigeminal_neuralgia.legacy01)"
+        },
+        {
+          "finding": "顎關節鎖死無法開口或閉口",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需醫療處理避免延誤",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy01)"
+        },
+        {
+          "finding": "外傷後咬合改變或劇痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除下頜骨折或脫位",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
+        },
+        {
+          "finding": "面部疼痛合併面部麻木、無力或其他腦神經功能異常",
+          "urgency_level": "same_day",
+          "recommended_action": "面部疼痛合併持續性面部麻木或其他腦神經功能異常，須儘速接受醫療及神經科評估，並安排適當影像檢查，以排除神經病變或腫瘤等病因。若神經症狀呈進行性惡化，須於當日接受醫療評估。若突然出現面部無力、言語障礙或其他疑似中風症狀，須立即撥打 911。不明原因的持續性張口困難或面頸部腫塊，須儘速接受口腔顎面或耳鼻喉專科評估。",
+          "rationale": "需排除神經或腫瘤病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S4-6 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK616002/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.gloshospitals.nhs.uk/media/documents/TL_V5_29_April_2025_GDP_letter.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.stroke.org/en/about-stroke/stroke-symptoms",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "S4-6"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "頻繁或持續性臉部疼痛，尤其一般止痛藥無效且牙科已排除牙源性原因",
+          "urgency_level": "routine",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需醫療評估排除神經或其他病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.trigeminal_neuralgia (rf.trigeminal_neuralgia.legacy01)"
+        },
+        {
+          "finding": "顎關節鎖死無法開口或閉口",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需醫療處理避免延誤",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy01)"
+        },
+        {
+          "finding": "外傷後咬合改變或劇痛",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除下頜骨折或脫位",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
+        },
+        {
+          "finding": "進行性面部麻木無力",
+          "urgency_level": "routine",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需排除神經或腫瘤病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_redflags_20261229.tdis.mian_tong.red_flags_en",
+      "op": "correct",
+      "collection": "tcm_diseases",
+      "record_id": "tdis.mian_tong",
+      "field": "red_flags_en",
+      "value": [
+        {
+          "finding": "Frequent or persistent facial pain, especially when standard painkillers do not help and dental causes have been ruled out",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Needs medical evaluation to rule out neurologic or other causes",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.trigeminal_neuralgia (rf.trigeminal_neuralgia.legacy01)"
+        },
+        {
+          "finding": "Jaw locked open or closed",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Needs medical management to avoid delay",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy01)"
+        },
+        {
+          "finding": "Bite change or severe pain after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out mandibular fracture or dislocation",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
+        },
+        {
+          "finding": "Facial pain with facial numbness, weakness, or other cranial nerve abnormalities",
+          "urgency_level": "same_day",
+          "recommended_action": "Facial pain accompanied by persistent facial numbness or other cranial nerve abnormalities requires prompt medical and neurological evaluation with appropriate imaging to investigate neurological disorders, neoplasms, or other causes. Progressive neurological deterioration requires same-day medical assessment. Call 911 immediately for sudden facial weakness, speech difficulty, or other stroke-like symptoms. Persistent unexplained trismus or a facial or neck mass requires prompt oral and maxillofacial or ENT specialist assessment.",
+          "rationale": "Must rule out neurologic or tumor cause",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
+        }
+      ],
+      "reason": "同一條紅旗在病名卡的副本,跟著 SOL S4-6 改;「finding」短句與 urgency_level 由 Claude 依定稿改,SOL 沒看過",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK616002/",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.gloshospitals.nhs.uk/media/documents/TL_V5_29_April_2025_GDP_letter.pdf",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "url",
+          "url": "https://www.stroke.org/en/about-stroke/stroke-symptoms",
+          "locator": "SOL 標示已核對;Claude 沒有逐頁核對"
+        },
+        {
+          "type": "internal",
+          "id": "docs/research_packs/sol_batches_20261229/SOL_VERDICT_S3_S4.md",
+          "locator": "S4-6"
+        }
+      ],
+      "expect": [
+        {
+          "finding": "Frequent or persistent facial pain, especially when standard painkillers do not help and dental causes have been ruled out",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Needs medical evaluation to rule out neurologic or other causes",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.trigeminal_neuralgia (rf.trigeminal_neuralgia.legacy01)"
+        },
+        {
+          "finding": "Jaw locked open or closed",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Needs medical management to avoid delay",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy01)"
+        },
+        {
+          "finding": "Bite change or severe pain after trauma",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out mandibular fracture or dislocation",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy02)"
+        },
+        {
+          "finding": "Progressive facial numbness or weakness",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Must rule out neurologic or tumor cause",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tmd (rf.tmd.legacy03)"
+        }
+      ]
+    }
+  ]
+}

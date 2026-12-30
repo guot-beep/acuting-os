@@ -1,0 +1,4714 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s1_live",
+  "batch": "points",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "6e5ce453",
+  "scope": "長強針法與 50 穴孕期警告(TE14 由針刺第三批處理)",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_s1_live.BL30.contraindications",
+      "op": "correct",
+      "record_id": "BL30",
+      "field": "contraindications",
+      "expect": [
+        "孕期、感染、異常出血或泌尿生殖急症需醫療評估。",
+        "課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於骶部，孕期應避免針刺。疑似感染、異常出血或泌尿生殖急症須先接受醫療評估，不得延誤必要的急症處置。",
+        "課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.BL30.cautions_zh",
+      "op": "correct",
+      "record_id": "BL30",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、感染、異常出血或泌尿生殖急症需醫療評估。",
+        "課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於骶部，孕期應避免針刺。疑似感染、異常出血或泌尿生殖急症須先接受醫療評估，不得延誤必要的急症處置。",
+        "課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.BL30.cautions",
+      "op": "correct",
+      "record_id": "BL30",
+      "field": "cautions",
+      "expect": "孕期、感染、異常出血或泌尿生殖急症需醫療評估。\n課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於骶部，孕期應避免針刺。疑似感染、異常出血或泌尿生殖急症須先接受醫療評估，不得延誤必要的急症處置。\n課本 AP Point Book（PDF 第 173 頁）寫傳統上不宜灸，原文「traditionally not recommended to moxa」；BL 經絡講義（PDF 第 5 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.BL30.cautions_en",
+      "op": "correct",
+      "record_id": "BL30",
+      "field": "cautions_en",
+      "expect": [
+        "AP Point Book (course text, PDF p. 173): \"traditionally not recommended to moxa\"; BL channel handout (PDF p. 5): \"Moxibustion Applicable\"."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the sacral region. Avoid needling during pregnancy. Suspected infection, abnormal bleeding, or genitourinary emergencies require medical evaluation before treatment. Do not delay necessary emergency care.",
+        "AP Point Book (course text, PDF p. 173): \"traditionally not recommended to moxa\"; BL channel handout (PDF p. 5): \"Moxibustion Applicable\"."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI6.contraindications",
+      "op": "correct",
+      "record_id": "KI6",
+      "field": "contraindications",
+      "expect": [
+        "孕期、下腹/婦科相關治療與不孕療程中需由合格臨床人員辨證使用",
+        "踝部傷口或感染避開。",
+        "足踝感染、傷口或循環不良需避開。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期或接受生殖治療期間，針刺須由合格臨床人員進行個別安全評估，並與相關醫療團隊協調。",
+        "踝部傷口或感染避開。",
+        "足踝感染、傷口或循環不良需避開。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI6.cautions_zh",
+      "op": "correct",
+      "record_id": "KI6",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、下腹/婦科相關治療與不孕療程中需由合格臨床人員辨證使用",
+        "踝部傷口或感染避開。",
+        "足踝感染、傷口或循環不良需避開。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期或接受生殖治療期間，針刺須由合格臨床人員進行個別安全評估，並與相關醫療團隊協調。",
+        "踝部傷口或感染避開。",
+        "足踝感染、傷口或循環不良需避開。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI6.cautions",
+      "op": "correct",
+      "record_id": "KI6",
+      "field": "cautions",
+      "expect": "孕期、下腹/婦科相關治療與不孕療程中需由合格臨床人員辨證使用\n踝部傷口或感染避開。\n足踝感染、傷口或循環不良需避開。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期或接受生殖治療期間，針刺須由合格臨床人員進行個別安全評估，並與相關醫療團隊協調。\n踝部傷口或感染避開。\n足踝感染、傷口或循環不良需避開。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI6.cautions_en",
+      "op": "correct",
+      "record_id": "KI6",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun below medial malleolus; perpendicular 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "During pregnancy or fertility treatment, acupuncture requires individualized safety assessment by a qualified clinician and coordination with the relevant medical team.",
+        "Avoid wounds or infection at the ankle.",
+        "Avoid when the foot or ankle has an infection, a wound, or poor circulation."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.SP4.contraindications",
+      "op": "correct",
+      "record_id": "SP4",
+      "field": "contraindications",
+      "expect": [
+        "孕期或腹痛出血等情況需由合格醫師辨證，不宜自行強刺激。",
+        "第一蹠骨基底前下方取穴，直刺 0.5–0.8 吋，避免刺傷骨膜"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期針刺須由合格臨床人員評估；孕期腹痛或異常出血須先接受產科醫療評估，急重症不得延誤急診。不得自行針刺或強刺激。",
+        "第一蹠骨基底前下方取穴，直刺 0.5–0.8 吋，避免刺傷骨膜"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.SP4.cautions_zh",
+      "op": "correct",
+      "record_id": "SP4",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期或腹痛出血等情況需由合格醫師辨證，不宜自行強刺激。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期針刺須由合格臨床人員評估；孕期腹痛或異常出血須先接受產科醫療評估，急重症不得延誤急診。不得自行針刺或強刺激。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.SP4.cautions",
+      "op": "correct",
+      "record_id": "SP4",
+      "field": "cautions",
+      "expect": "孕期或腹痛出血等情況需由合格醫師辨證，不宜自行強刺激。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期針刺須由合格臨床人員評估；孕期腹痛或異常出血須先接受產科醫療評估，急重症不得延誤急診。不得自行針刺或強刺激。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.SP4.cautions_en",
+      "op": "correct",
+      "record_id": "SP4",
+      "field": "cautions_en",
+      "expect": [
+        "Anterior-inferior to 1st metatarsal base; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Acupuncture during pregnancy requires assessment by a qualified clinician. Abdominal pain or abnormal bleeding during pregnancy requires obstetric evaluation before treatment. Do not delay emergency care for serious symptoms or self-administer needling or strong stimulation."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.ST28.contraindications",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "contraindications",
+      "expect": [
+        "⚠️ 孕婦禁用 —— 課件明列可下胎盤或死胎，動胎力強",
+        "下腹部穴，急性尿滯留需醫療處理"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。",
+        "下腹部穴，急性尿滯留需醫療處理"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.ST28.cautions_zh",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "cautions_zh",
+      "expect": [
+        "⚠️ 孕婦禁用 —— 課件明列可下胎盤或死胎，動胎力強",
+        "下腹部穴，急性尿滯留需醫療處理"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。",
+        "下腹部穴，急性尿滯留需醫療處理"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.ST28.cautions",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "cautions",
+      "expect": "⚠️ 孕婦禁用 —— 課件明列可下胎盤或死胎，動胎力強\n下腹部穴，急性尿滯留需醫療處理",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於下腹部，孕期應避免針刺。\n下腹部穴，急性尿滯留需醫療處理",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.ST28.cautions_en",
+      "op": "correct",
+      "record_id": "ST28",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun below navel, 2 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lower abdomen. Avoid needling during pregnancy.",
+        "Lower abdominal point: acute urinary retention requires medical care."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI15.cautions_zh",
+      "op": "correct",
+      "record_id": "KI15",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI15.cautions",
+      "op": "correct",
+      "record_id": "KI15",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於下腹部，孕期應避免針刺。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI15.cautions_en",
+      "op": "correct",
+      "record_id": "KI15",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lower abdomen. Avoid needling during pregnancy."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI17.cautions_zh",
+      "op": "correct",
+      "record_id": "KI17",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI17.cautions",
+      "op": "correct",
+      "record_id": "KI17",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI17.cautions_en",
+      "op": "correct",
+      "record_id": "KI17",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun above navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper abdomen. Avoid routine needling during pregnancy. Any exception requires assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI18.cautions_zh",
+      "op": "correct",
+      "record_id": "KI18",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI18.cautions",
+      "op": "correct",
+      "record_id": "KI18",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI18.cautions_en",
+      "op": "correct",
+      "record_id": "KI18",
+      "field": "cautions_en",
+      "expect": [
+        "2 cun above navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper abdomen. Avoid routine needling during pregnancy. Any exception requires assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI19.cautions_zh",
+      "op": "correct",
+      "record_id": "KI19",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI19.cautions",
+      "op": "correct",
+      "record_id": "KI19",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI19.cautions_en",
+      "op": "correct",
+      "record_id": "KI19",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun above navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper abdomen. Avoid routine needling during pregnancy. Any exception requires assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI20.cautions_zh",
+      "op": "correct",
+      "record_id": "KI20",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI20.cautions",
+      "op": "correct",
+      "record_id": "KI20",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI20.cautions_en",
+      "op": "correct",
+      "record_id": "KI20",
+      "field": "cautions_en",
+      "expect": [
+        "4 cun above navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper abdomen. Avoid routine needling during pregnancy. Any exception requires assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI2.cautions_zh",
+      "op": "correct",
+      "record_id": "KI2",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI2.cautions",
+      "op": "correct",
+      "record_id": "KI2",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI2.cautions_en",
+      "op": "correct",
+      "record_id": "KI2",
+      "field": "cautions_en",
+      "expect": [
+        "Inferior to navicular tuberosity; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Patients who are pregnant, undergoing fertility treatment, or taking anticoagulant medication require individualized acupuncture safety assessment. Do not discontinue anticoagulant medication independently for acupuncture. Serious or acute conditions require appropriate medical care first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI4.cautions_zh",
+      "op": "correct",
+      "record_id": "KI4",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI4.cautions",
+      "op": "correct",
+      "record_id": "KI4",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI4.cautions_en",
+      "op": "correct",
+      "record_id": "KI4",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior-inferior to medial malleolus; perpendicular 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Patients who are pregnant, undergoing fertility treatment, or taking anticoagulant medication require individualized acupuncture safety assessment. Do not discontinue anticoagulant medication independently for acupuncture. Serious or acute conditions require appropriate medical care first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI5.cautions_zh",
+      "op": "correct",
+      "record_id": "KI5",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI5.cautions",
+      "op": "correct",
+      "record_id": "KI5",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI5.cautions_en",
+      "op": "correct",
+      "record_id": "KI5",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun below KI3; perpendicular 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Patients who are pregnant, undergoing fertility treatment, or taking anticoagulant medication require individualized acupuncture safety assessment. Do not discontinue anticoagulant medication independently for acupuncture. Serious or acute conditions require appropriate medical care first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI7.cautions_zh",
+      "op": "correct",
+      "record_id": "KI7",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI7.cautions",
+      "op": "correct",
+      "record_id": "KI7",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI7.cautions_en",
+      "op": "correct",
+      "record_id": "KI7",
+      "field": "cautions_en",
+      "expect": [
+        "2 cun above KI3; perpendicular 0.8-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Patients who are pregnant, undergoing fertility treatment, or taking anticoagulant medication require individualized acupuncture safety assessment. Do not discontinue anticoagulant medication independently for acupuncture. Serious or acute conditions require appropriate medical care first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI8.cautions_zh",
+      "op": "correct",
+      "record_id": "KI8",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI8.cautions",
+      "op": "correct",
+      "record_id": "KI8",
+      "field": "cautions",
+      "expect": "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期、接受生殖治療或使用抗凝血藥物者須接受個別化針刺安全評估。不得為接受針灸而自行停用抗凝血藥物；急重症須先接受必要的醫療處置。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI8.cautions_en",
+      "op": "correct",
+      "record_id": "KI8",
+      "field": "cautions_en",
+      "expect": [
+        "0.5 cun anterior to KI7; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Patients who are pregnant, undergoing fertility treatment, or taking anticoagulant medication require individualized acupuncture safety assessment. Do not discontinue anticoagulant medication independently for acupuncture. Serious or acute conditions require appropriate medical care first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "30477845",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI9.contraindications",
+      "op": "correct",
+      "record_id": "KI9",
+      "field": "contraindications",
+      "expect": [
+        "孕期相關用途須由合格臨床人員監督",
+        "精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期針刺須由合格臨床人員進行安全評估；本穴特定孕期用途的臨床安全性及有效性尚未充分確立。",
+        "精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI9.cautions_zh",
+      "op": "correct",
+      "record_id": "KI9",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期相關用途須由合格臨床人員監督",
+        "精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "孕期針刺須由合格臨床人員進行安全評估；本穴特定孕期用途的臨床安全性及有效性尚未充分確立。",
+        "精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI9.cautions",
+      "op": "correct",
+      "record_id": "KI9",
+      "field": "cautions",
+      "expect": "孕期相關用途須由合格臨床人員監督\n精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。",
+      "expect_basis": "main@6e5ce453",
+      "value": "孕期針刺須由合格臨床人員進行安全評估；本穴特定孕期用途的臨床安全性及有效性尚未充分確立。\n精神急症、嚴重嘔吐或劇烈腹痛須先醫療評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI9.cautions_en",
+      "op": "correct",
+      "record_id": "KI9",
+      "field": "cautions_en",
+      "expect": [
+        "5 cun above KI3; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Acupuncture during pregnancy requires safety assessment by a qualified clinician. The safety and effectiveness of pregnancy-specific uses of this point have not been adequately established.",
+        "Psychiatric emergencies, severe vomiting, or severe abdominal pain require medical evaluation first."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI13.contraindications",
+      "op": "correct",
+      "record_id": "KI13",
+      "field": "contraindications",
+      "expect": [
+        "下腹部高安全需求",
+        "孕期、可能懷孕、婦科急症、急腹症或不明出血須先醫療評估。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "下腹部高安全需求",
+        "本穴位於下腹部，孕期應避免針刺。可能懷孕且伴腹痛或異常出血、疑似婦科急症或急腹症者，須先接受適當的緊急醫療評估。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI13.cautions_zh",
+      "op": "correct",
+      "record_id": "KI13",
+      "field": "cautions_zh",
+      "expect": [
+        "下腹部高安全需求",
+        "孕期、可能懷孕、婦科急症、急腹症或不明出血須先醫療評估。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "下腹部高安全需求",
+        "本穴位於下腹部，孕期應避免針刺。可能懷孕且伴腹痛或異常出血、疑似婦科急症或急腹症者，須先接受適當的緊急醫療評估。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI13.cautions",
+      "op": "correct",
+      "record_id": "KI13",
+      "field": "cautions",
+      "expect": "下腹部高安全需求\n孕期、可能懷孕、婦科急症、急腹症或不明出血須先醫療評估。\n⚠️ 針刺前排空膀胱。",
+      "expect_basis": "main@6e5ce453",
+      "value": "下腹部高安全需求\n本穴位於下腹部，孕期應避免針刺。可能懷孕且伴腹痛或異常出血、疑似婦科急症或急腹症者，須先接受適當的緊急醫療評估。\n⚠️ 針刺前排空膀胱。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI13.cautions_en",
+      "op": "correct",
+      "record_id": "KI13",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder first."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Lower abdomen: a high level of needling safety is required.",
+        "This point is located in the lower abdomen. Avoid needling during pregnancy. Possible pregnancy accompanied by abdominal pain or abnormal bleeding, suspected gynecologic emergencies, or an acute abdomen requires appropriate emergency medical evaluation before treatment.",
+        "⚠️ Empty the bladder before needling."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI14.contraindications",
+      "op": "correct",
+      "record_id": "KI14",
+      "field": "contraindications",
+      "expect": [
+        "孕期、產後出血、急腹症、嚴重腹痛或不明原因腹部腫塊須醫療評估",
+        "避免深刺。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。異常產後出血、急腹症或嚴重腹痛須立即醫療評估；不明原因腹部腫塊須先接受醫療檢查。",
+        "避免深刺。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI14.cautions_zh",
+      "op": "correct",
+      "record_id": "KI14",
+      "field": "cautions_zh",
+      "expect": [
+        "孕期、產後出血、急腹症、嚴重腹痛或不明原因腹部腫塊須醫療評估",
+        "避免深刺。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。異常產後出血、急腹症或嚴重腹痛須立即醫療評估；不明原因腹部腫塊須先接受醫療檢查。",
+        "避免深刺。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI14.cautions",
+      "op": "correct",
+      "record_id": "KI14",
+      "field": "cautions",
+      "expect": "孕期、產後出血、急腹症、嚴重腹痛或不明原因腹部腫塊須醫療評估\n避免深刺。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於下腹部，孕期應避免針刺。異常產後出血、急腹症或嚴重腹痛須立即醫療評估；不明原因腹部腫塊須先接受醫療檢查。\n避免深刺。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.KI14.cautions_en",
+      "op": "correct",
+      "record_id": "KI14",
+      "field": "cautions_en",
+      "expect": [
+        "2 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lower abdomen. Avoid needling during pregnancy. Abnormal postpartum bleeding, an acute abdomen, or severe abdominal pain requires immediate medical evaluation. An unexplained abdominal mass requires medical investigation before treatment.",
+        "Avoid deep needling."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CDC HEAR HER — Urgent Maternal Warning Signs",
+          "url": "https://www.cdc.gov/hearher/maternal-warning-signs/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV7.contraindications",
+      "op": "correct",
+      "record_id": "CV7",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV7.cautions_zh",
+      "op": "correct",
+      "record_id": "CV7",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於下腹部，孕期應避免針刺。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV7.cautions",
+      "op": "correct",
+      "record_id": "CV7",
+      "field": "cautions",
+      "expect": "孕婦慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於下腹部，孕期應避免針刺。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV7.cautions_en",
+      "op": "correct",
+      "record_id": "CV7",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun below navel; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lower abdomen. Avoid needling during pregnancy."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV10.contraindications",
+      "op": "correct",
+      "record_id": "CV10",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV10.cautions_zh",
+      "op": "correct",
+      "record_id": "CV10",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV10.cautions",
+      "op": "correct",
+      "record_id": "CV10",
+      "field": "cautions",
+      "expect": "孕婦慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV10.cautions_en",
+      "op": "correct",
+      "record_id": "CV10",
+      "field": "cautions_en",
+      "expect": [
+        "2 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper or lateral abdomen. Avoid routine needling during pregnancy. Any exception requires professional risk assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV11.contraindications",
+      "op": "correct",
+      "record_id": "CV11",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV11.cautions_zh",
+      "op": "correct",
+      "record_id": "CV11",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV11.cautions",
+      "op": "correct",
+      "record_id": "CV11",
+      "field": "cautions",
+      "expect": "孕婦慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV11.cautions_en",
+      "op": "correct",
+      "record_id": "CV11",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper or lateral abdomen. Avoid routine needling during pregnancy. Any exception requires professional risk assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV13.contraindications",
+      "op": "correct",
+      "record_id": "CV13",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV13.cautions_zh",
+      "op": "correct",
+      "record_id": "CV13",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV13.cautions",
+      "op": "correct",
+      "record_id": "CV13",
+      "field": "cautions",
+      "expect": "孕婦慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV13.cautions_en",
+      "op": "correct",
+      "record_id": "CV13",
+      "field": "cautions_en",
+      "expect": [
+        "5 cun above navel; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper or lateral abdomen. Avoid routine needling during pregnancy. Any exception requires professional risk assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GB26.contraindications",
+      "op": "correct",
+      "record_id": "GB26",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GB26.cautions_zh",
+      "op": "correct",
+      "record_id": "GB26",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GB26.cautions",
+      "op": "correct",
+      "record_id": "GB26",
+      "field": "cautions",
+      "expect": "孕婦慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部或側腹部，孕期應避免常規針刺；任何例外均須由具孕產照護及針刺安全訓練的合格臨床人員進行專業風險評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GB26.cautions_en",
+      "op": "correct",
+      "record_id": "GB26",
+      "field": "cautions_en",
+      "expect": [
+        "Level with navel below GB13 end; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper or lateral abdomen. Avoid routine needling during pregnancy. Any exception requires professional risk assessment by a qualified clinician trained in obstetric care and acupuncture safety."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV9.contraindications",
+      "op": "correct",
+      "record_id": "CV9",
+      "field": "contraindications",
+      "expect": [
+        "孕婦慎用",
+        "避開腹膜。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+        "避開腹膜。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV9.cautions_zh",
+      "op": "correct",
+      "record_id": "CV9",
+      "field": "cautions_zh",
+      "expect": [
+        "孕婦慎用",
+        "避開腹膜。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。",
+        "避開腹膜。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV9.cautions",
+      "op": "correct",
+      "record_id": "CV9",
+      "field": "cautions",
+      "expect": "孕婦慎用\n避開腹膜。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於上腹部，孕期應避免常規針刺；任何例外均須經具孕產照護及針刺安全訓練的合格臨床人員評估。\n避開腹膜。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV9.cautions_en",
+      "op": "correct",
+      "record_id": "CV9",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun above navel; perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the upper abdomen. Avoid routine needling during pregnancy. Any exception requires assessment by a qualified clinician trained in obstetric care and acupuncture safety.",
+        "Avoid the peritoneum."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV3.cautions",
+      "op": "correct",
+      "record_id": "GV3",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV3.cautions_zh",
+      "op": "fill",
+      "record_id": "GV3",
+      "field": "cautions_zh",
+      "value": [
+        "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV3.cautions_en",
+      "op": "correct",
+      "record_id": "GV3",
+      "field": "cautions_en",
+      "expect": [
+        "Below L4 spinous process; perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lumbar region. Avoid needling during pregnancy. Procedures must follow Clean Needle Technique and point-specific anatomical safety requirements."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV4.cautions",
+      "op": "correct",
+      "record_id": "GV4",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV4.cautions_zh",
+      "op": "fill",
+      "record_id": "GV4",
+      "field": "cautions_zh",
+      "value": [
+        "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV4.cautions_en",
+      "op": "correct",
+      "record_id": "GV4",
+      "field": "cautions_en",
+      "expect": [
+        "Below L2 spinous process; perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lumbar region. Avoid needling during pregnancy. Procedures must follow Clean Needle Technique and point-specific anatomical safety requirements."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV5.cautions",
+      "op": "correct",
+      "record_id": "GV5",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV5.cautions_zh",
+      "op": "fill",
+      "record_id": "GV5",
+      "field": "cautions_zh",
+      "value": [
+        "本穴位於腰部，孕期應避免針刺。操作須遵循清潔針具技術及穴位特定的解剖安全要求。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV5.cautions_en",
+      "op": "correct",
+      "record_id": "GV5",
+      "field": "cautions_en",
+      "expect": [
+        "Below L1 spinous process; perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "This point is located in the lumbar region. Avoid needling during pregnancy. Procedures must follow Clean Needle Technique and point-specific anatomical safety requirements."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "WHO Guidelines on Basic Training and Safety in Acupuncture, 1999",
+          "url": "https://iris.who.int/bitstream/handle/10665/66007/WHO_EDM_TRM_99.1.pdf",
+          "locator": "SOL S1 引用;Claude 只確認網址有效,PDF 沒能自動讀取",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "26362792",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV24.cautions",
+      "op": "correct",
+      "record_id": "CV24",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV24.cautions_zh",
+      "op": "fill",
+      "record_id": "CV24",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.CV24.cautions_en",
+      "op": "correct",
+      "record_id": "CV24",
+      "field": "cautions_en",
+      "expect": [
+        "Mentolabial groove; oblique upward 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV17.cautions",
+      "op": "correct",
+      "record_id": "GV17",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV17.cautions_zh",
+      "op": "fill",
+      "record_id": "GV17",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV17.cautions_en",
+      "op": "correct",
+      "record_id": "GV17",
+      "field": "cautions_en",
+      "expect": [
+        "Superior to occipital protuberance; transverse 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV18.cautions",
+      "op": "correct",
+      "record_id": "GV18",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV18.cautions_zh",
+      "op": "fill",
+      "record_id": "GV18",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV18.cautions_en",
+      "op": "correct",
+      "record_id": "GV18",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior parietal scalp; transverse 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV19.cautions",
+      "op": "correct",
+      "record_id": "GV19",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV19.cautions_zh",
+      "op": "fill",
+      "record_id": "GV19",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV19.cautions_en",
+      "op": "correct",
+      "record_id": "GV19",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior parietal scalp; transverse 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV23.cautions",
+      "op": "correct",
+      "record_id": "GV23",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV23.cautions_zh",
+      "op": "fill",
+      "record_id": "GV23",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV23.cautions_en",
+      "op": "correct",
+      "record_id": "GV23",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun behind anterior hairline; transverse 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV24.cautions",
+      "op": "correct",
+      "record_id": "GV24",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV24.cautions_zh",
+      "op": "fill",
+      "record_id": "GV24",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV24.cautions_en",
+      "op": "correct",
+      "record_id": "GV24",
+      "field": "cautions_en",
+      "expect": [
+        "0.5 cun behind anterior hairline; transverse 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR2.cautions",
+      "op": "correct",
+      "record_id": "LR2",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR2.cautions_zh",
+      "op": "fill",
+      "record_id": "LR2",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR2.cautions_en",
+      "op": "correct",
+      "record_id": "LR2",
+      "field": "cautions_en",
+      "expect": [
+        "Web space between 1st & 2nd toes; oblique 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR7.cautions",
+      "op": "correct",
+      "record_id": "LR7",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR7.cautions_zh",
+      "op": "fill",
+      "record_id": "LR7",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR7.cautions_en",
+      "op": "correct",
+      "record_id": "LR7",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior-inferior to medial tibial condyle; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR8.cautions",
+      "op": "correct",
+      "record_id": "LR8",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR8.cautions_zh",
+      "op": "fill",
+      "record_id": "LR8",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR8.cautions_en",
+      "op": "correct",
+      "record_id": "LR8",
+      "field": "cautions_en",
+      "expect": [
+        "Medial popliteal crease depression; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR9.cautions",
+      "op": "correct",
+      "record_id": "LR9",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR9.cautions_zh",
+      "op": "fill",
+      "record_id": "LR9",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.LR9.cautions_en",
+      "op": "correct",
+      "record_id": "LR9",
+      "field": "cautions_en",
+      "expect": [
+        "4 cun above medial femoral epicondyle; perpendicular 1.0-1.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE2.cautions",
+      "op": "correct",
+      "record_id": "TE2",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE2.cautions_zh",
+      "op": "fill",
+      "record_id": "TE2",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE2.cautions_en",
+      "op": "correct",
+      "record_id": "TE2",
+      "field": "cautions_en",
+      "expect": [
+        "Web space between 4th & 5th fingers; perpendicular 0.2-0.3 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE3.cautions",
+      "op": "correct",
+      "record_id": "TE3",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE3.cautions_zh",
+      "op": "fill",
+      "record_id": "TE3",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE3.cautions_en",
+      "op": "correct",
+      "record_id": "TE3",
+      "field": "cautions_en",
+      "expect": [
+        "Distal to junction of 4th & 5th metacarpals; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE4.cautions",
+      "op": "correct",
+      "record_id": "TE4",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE4.cautions_zh",
+      "op": "fill",
+      "record_id": "TE4",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE4.cautions_en",
+      "op": "correct",
+      "record_id": "TE4",
+      "field": "cautions_en",
+      "expect": [
+        "Wrist crease depression; perpendicular 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE6.cautions",
+      "op": "correct",
+      "record_id": "TE6",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE6.cautions_zh",
+      "op": "fill",
+      "record_id": "TE6",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE6.cautions_en",
+      "op": "correct",
+      "record_id": "TE6",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun above wrist crease; perpendicular 0.8-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE7.cautions",
+      "op": "correct",
+      "record_id": "TE7",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE7.cautions_zh",
+      "op": "fill",
+      "record_id": "TE7",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE7.cautions_en",
+      "op": "correct",
+      "record_id": "TE7",
+      "field": "cautions_en",
+      "expect": [
+        "3 cun above wrist crease on ulnar side of TE6; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE8.cautions",
+      "op": "correct",
+      "record_id": "TE8",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE8.cautions_zh",
+      "op": "fill",
+      "record_id": "TE8",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE8.cautions_en",
+      "op": "correct",
+      "record_id": "TE8",
+      "field": "cautions_en",
+      "expect": [
+        "4 cun above wrist crease; perpendicular 0.8-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE9.cautions",
+      "op": "correct",
+      "record_id": "TE9",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE9.cautions_zh",
+      "op": "fill",
+      "record_id": "TE9",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE9.cautions_en",
+      "op": "correct",
+      "record_id": "TE9",
+      "field": "cautions_en",
+      "expect": [
+        "5 cun below olecranon; perpendicular 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE10.cautions",
+      "op": "correct",
+      "record_id": "TE10",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE10.cautions_zh",
+      "op": "fill",
+      "record_id": "TE10",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE10.cautions_en",
+      "op": "correct",
+      "record_id": "TE10",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun above olecranon; flexed elbow, perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE11.cautions",
+      "op": "correct",
+      "record_id": "TE11",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE11.cautions_zh",
+      "op": "fill",
+      "record_id": "TE11",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE11.cautions_en",
+      "op": "correct",
+      "record_id": "TE11",
+      "field": "cautions_en",
+      "expect": [
+        "1 cun above TE10; perpendicular 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE12.cautions",
+      "op": "correct",
+      "record_id": "TE12",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE12.cautions_zh",
+      "op": "fill",
+      "record_id": "TE12",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE12.cautions_en",
+      "op": "correct",
+      "record_id": "TE12",
+      "field": "cautions_en",
+      "expect": [
+        "Midpoint of olecranon & TE14 line; perpendicular/oblique 0.5-0.8 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE13.cautions",
+      "op": "correct",
+      "record_id": "TE13",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE13.cautions_zh",
+      "op": "fill",
+      "record_id": "TE13",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE13.cautions_en",
+      "op": "correct",
+      "record_id": "TE13",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior border of deltoid; perpendicular/oblique 0.8-1.2 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE19.cautions",
+      "op": "correct",
+      "record_id": "TE19",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE19.cautions_zh",
+      "op": "fill",
+      "record_id": "TE19",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE19.cautions_en",
+      "op": "correct",
+      "record_id": "TE19",
+      "field": "cautions_en",
+      "expect": [
+        "Posterior to ear apex; subcutaneous 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE20.cautions",
+      "op": "correct",
+      "record_id": "TE20",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE20.cautions_zh",
+      "op": "fill",
+      "record_id": "TE20",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE20.cautions_en",
+      "op": "correct",
+      "record_id": "TE20",
+      "field": "cautions_en",
+      "expect": [
+        "Directly above ear apex; subcutaneous 0.3-0.5 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE21.cautions",
+      "op": "correct",
+      "record_id": "TE21",
+      "field": "cautions",
+      "expect": "注意針刺深度與角度，無菌操作；孕婦及體弱者慎用。",
+      "expect_basis": "main@6e5ce453",
+      "value": "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE21.cautions_zh",
+      "op": "fill",
+      "record_id": "TE21",
+      "field": "cautions_zh",
+      "value": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文(原本只在舊版合併欄)",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.TE21.cautions_en",
+      "op": "correct",
+      "record_id": "TE21",
+      "field": "cautions_en",
+      "expect": [
+        "Anterior to supratragic notch; open mouth, perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ],
+      "reason": "SOL S1 G 段定稿,中文警告改字並補英文;英文逐行對齊中文。原本放的是取穴與深度,不是注意事項,location_en 與 acumethod_en 已有同樣內容",
+      "sources": [
+        {
+          "type": "url",
+          "title": "CCAHM — CNT Manual",
+          "url": "https://www.ccahm.org/ccaom/CNT_Manual.asp",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "pubmed",
+          "id": "24554789",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.needling",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "needling",
+      "expect": "直刺0.5～1寸",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。\n\n教材註記：課件（AP Point Book p.343）記載直刺 0.5–1.0 寸；直刺可能傷及直腸，未核准為臨床安全範圍。",
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.acumethod_zh",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "acumethod_zh",
+      "expect": "直刺0.5～1寸\n【eLotus/AD 對照】尾骨端與肛門連線中點，直刺 0.5-1.0 寸。",
+      "expect_basis": "main@6e5ce453",
+      "value": "本穴鄰近直腸，禁止朝直腸方向進針。具體進針角度、方向及深度須經專業針刺安全資料核實後，方可提供。\n\n教材註記：課件（AP Point Book p.343）記載直刺 0.5–1.0 寸；直刺可能傷及直腸，未核准為臨床安全範圍。",
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.acumethod_en",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "acumethod_en",
+      "expect": "Perpendicular or slightly upward insertion 0.5–1.0 cun midway between tip of coccyx and anus. Luo-Connecting of Du Mai. Primary point for hemorrhoids & prolapse (Changqiang).",
+      "expect_basis": "main@6e5ce453",
+      "value": "This point is adjacent to the rectum. Do not direct the needle toward the rectum. Specific insertion angles, directions, and depths must be verified against professional acupuncture safety references before publication. Luo-Connecting of Du Mai. Primary point for hemorrhoids & prolapse (Changqiang).\n\nTeaching note: course material (AP Point Book p.343) records perpendicular insertion 0.5–1.0 cun; perpendicular insertion may injure the rectum, and this range is not approved as clinically safe.",
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.danger",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "danger",
+      "expect": [
+        "Rectum lies anterior — needle parallel to the sacrum, never perpendicular."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Rectum is adjacent — do not direct the needle toward the rectum, never perpendicular."
+      ],
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.contraindications",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "contraindications",
+      "expect": [
+        "進針方向錯誤可能刺傷直腸，須嚴格控制角度",
+        "局部感染時避開。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "進針方向錯誤或過深可能刺傷鄰近直腸。",
+        "禁止直接針刺局部感染、發炎、潰瘍或破損皮膚。"
+      ],
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.cautions_zh",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "cautions_zh",
+      "expect": [
+        "進針方向錯誤可能刺傷直腸，須嚴格控制角度",
+        "局部感染時避開。"
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "進針方向錯誤或過深可能刺傷鄰近直腸。",
+        "禁止直接針刺局部感染、發炎、潰瘍或破損皮膚。"
+      ],
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.cautions",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "cautions",
+      "expect": "進針方向錯誤可能刺傷直腸，須嚴格控制角度\n局部感染時避開。",
+      "expect_basis": "main@6e5ce453",
+      "value": "進針方向錯誤或過深可能刺傷鄰近直腸。\n禁止直接針刺局部感染、發炎、潰瘍或破損皮膚。",
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.GV1.cautions_en",
+      "op": "correct",
+      "record_id": "GV1",
+      "field": "cautions_en",
+      "expect": [
+        "Midway between coccyx tip and anus; perpendicular 0.5-1.0 cun."
+      ],
+      "expect_basis": "main@6e5ce453",
+      "value": [
+        "Incorrect needle direction or excessive depth may injure the adjacent rectum.",
+        "Do not needle directly into locally infected, inflamed, ulcerated, or broken skin."
+      ],
+      "reason": "SOL S1 A-1、A-2:撤直刺指示,角度與深度待核實",
+      "sources": [
+        {
+          "type": "url",
+          "title": "College of Acupuncturists of Alberta — Safety Handbook v1.2, 2024",
+          "url": "https://acupuncturealberta.ca/wp-content/uploads/2024/07/CAA-Safety-Handbook-v1.2.pdf",
+          "locator": "GV-1 Changqiang:Perpendicular puncture easily injures the rectum",
+          "verified_at": "2026-12-29"
+        },
+        {
+          "type": "url",
+          "title": "CCAHM — CNT White Paper, 2025",
+          "url": "https://www.ccahm.org/images/ccaom/The%20Joint%20Commission%20Clean%20Needle%20Technique%20White%20Paper%20FINAL%20Apr%2028%202025.pdf",
+          "locator": "Do not needle into any skin lesion;不刺發炎或破損皮膚",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

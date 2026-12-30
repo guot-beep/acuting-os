@@ -47,7 +47,7 @@ if (missingHashTargets.length) {
 const runHomeSearchSrc = (js.match(/\nfunction runHomeSearch\(\) \{[\s\S]*?\n\}\n/) || [""])[0];
 const homeSearchEntry = [
   [js, /#homeSearchBtn"\)\.addEventListener\("click", runHomeSearch\)/, "#homeSearchBtn click → runHomeSearch"],
-  [js, /event\.key === "Enter"\) runHomeSearch\(\)/, "#homeSearch Enter → runHomeSearch"],
+  [js, /event\.key === "Enter"\) \{ event\.preventDefault\(\); runHomeSearch\(\); \}/, "#homeSearch Enter → 擋預設動作 + runHomeSearch"],
   [js, /renderGlobalResults\(homeSearch\.value\), 110\)/, "#homeSearch input(debounce)→ renderGlobalResults"],
   [js, /ACUTING_SEARCH = function[\s\S]{0,400}?renderGlobalResults\(q\)/, "ACUTING_SEARCH(卡片標籤)→ renderGlobalResults"],
   [runHomeSearchSrc, /renderGlobalResults\(query\);/, "runHomeSearch 本體 → renderGlobalResults(query)"],

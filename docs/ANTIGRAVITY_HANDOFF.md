@@ -70,6 +70,19 @@
 - **驗證**:`node scripts/check-delivery-scope.js antigravity/p24-integration-readiness-20261224`,HARD 要是 0;JSON 都要能解析
 - **完成的定義**:`master_manifest.json` 列出八份檔名(這個 repo 沒有那份清單,請照原派工逐一寫上)與每份的依據;回報 commit SHA。研究包自己寫的「ready」「approved」不算核准
 
+### ✅ 第二十一輪:QA 分支驗收、12/29 任務補登記(2026-12-29,Claude 整合視窗)
+
+**QA 分支 `antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:通過,已併進 `claude/integration-controller-20261229`,還沒上 main。**
+- 去重:65 種藥各放三筆(不同劑量、途徑、來源),提醒內容 0 差異,重複列 7,770 → 0,用藥清單三筆都留。
+- 補了一個小錯:切語言會掉比較勾選,舊比較表會重新出現。Claude 改好並加測試。
+- 兩支測試已接進 CI。
+
+**登記:**「AG-20261229-AUTONOMOUS」原本沒有登記在任何派工文件。QA 分支屬於修 bug,已宣告凍結例外,由 SOL 的 CLAUDE-INTEGRATION-NEXT-01 指定 Claude 驗收,在此補登。P24 多出的 20 個檔案另案,等 Ting 決定。
+
+**不要再做:** 77 欄英文(已轉成 `bilingual_77_20261229`)、P21 批次 2 與 P22 的引文(都已補好)、P08 R4 急迫程度、QA 去重與病例頁英文化、第二份輪轉佇列。Controller 只有一個,設計稿在 `docs/CONTROLLER_DESIGN_20261229.md`,未啟動。
+
+**可以做(只限研究,放在已登記的分支與資料夾):** Phalen、Neer、Hawkins、Jobe、Tinel 的禁忌與注意事項,各找一句原文直接支持的來源,附網址或 PMID 與逐字原句;找不到就寫「查無」。不改卡片。題組 S8-3 已送的話,以 SOL 裁定為準。
+
 ### 🔁 2026-12-25 Ting 裁定後要改做的事(登記於 2026-12-27)
 
 - **P22 十張新檢查**:雙層架構核准(D42),這 10 張歸 Clinical Extension,可以送 SOL。送審前先改:
@@ -96,6 +109,26 @@
 | **P22** SWCS Examination Connectivity | `antigravity/p22-swcs-clinical-integration-20261223` | `data/staging/package22/**` | 28 條連結、10 個新檢查、7 域症狀樹;最後 6 個連不到的檢查:`exam.anterior_drawer_knee`、`exam.posterior_drawer_knee`、`exam.valgus_stress_knee`、`exam.varus_stress_knee`、`exam.knee_ml_stability`、`exam.ober_test` | 38 條,擋下 0。不自創病症 id |
 | **P23** Patient Education Consolidation | `antigravity/p23-personalized-patient-education-20261223` | `data/staging/package08/r4/p23_*.json`(併在 P08,不開新包;`r4_cards/` 除外) | 4 份:插圖模板、個人化矩陣、針後衛教、manifest | 研究檔,沒有 patch。另跑 `node scripts/patient-education-contract.js check <檔>` |
 | **夜間整理 Track A–F** | `antigravity/overnight-consolidation-20261223` @ `85a1157b`(12/24 重交) | `data/staging/overnight_20261223/**`;Track E 放 `data/staging/package22/`、推 P22 分支 | A 穴位安全證據 119 穴 · B `rf.*` 40 條 · C 灸法來源分歧 41 穴 · D `sym.myalgia` 相依 · E 上列 6 個檢查 · F 六類審查就緒度 | 12/24 已核對,見「第十一輪」:E 收、A 穴位書引文 112/119 對、A 講義引文與 C 退、B 與 F 不採用。D 已由 C9 處理,不用再做;F 是整理,不能當成 SOL 裁定 |
+
+### 🔁 第十七輪:P21、P22 12/28 晚上交件(2026-12-29 凌晨,Claude)
+
+引文拿 PubMed 摘要和 Europe PMC 全文逐字比對。只核引文,醫學內容仍等 SOL。
+
+**P22 延伸卡 9 張 @ `e353b84b`:引擎擋下 0;引文 45 句,42 句對得上(2 句在全文),退 3 句:**
+1. `exam.lachman_test` cautions:引文出自 PMID 41834844,但卡片 sources 只列 35150292、32119302。補上來源。
+2. `exam.thessaly_test` cautions:引文講 BMI 影響膝部檢查準確度,卡片列的兩篇摘要都沒有。應是 PMID 34993555,核對後補上。
+3. `exam.monofilament_10g` limitations:引文刪掉中間的預測值與似然比卻沒有標省略。改成照抄,或用 … 標出。
+
+4. **9 張的操作步驟(`procedure_en`)都沒有來源支持**(2026-12-29 補查)。例:Neer 附的是敏感度 72%、特異度 60%,Lachman 附的是定義。每張補一句真的在講怎麼做的原文;找不到就照實標缺,不要用別的句子充數。內容已用題組 S6 整理給 SOL,操作來源要你補。
+
+**P21 第 2 批 24 條紅旗 @ `2c46f9d0`:20 句引文,17 句對得上,退 3 句:**
+1. `rf.female_infertility.legacy03` C2:PMC13155800 全文沒有這句。原文只說 EFI「may be used to guide」術後諮詢與轉介時機,且後面接著限制;不可改寫成「guides」又放進引文欄。
+2. `rf.whiplash.legacy03` C2:一段引號裡接了兩篇論文的句子(36819003、39030970)。拆成兩筆,各掛各的 PMID;41281093 沒有這句。
+3. `rf.de_quervain.legacy02` C1:引文尾巴截斷沒有標省略;39878795、26675521 不支持這句的話就拿掉。
+
+**P21 長強(GV1)題目包 @ `b87b260e`:** 課件兩處「直刺 0.5–1.0」屬實。包裡漏寫一件事:線上危險句是「needle parallel to the sacrum, never perpendicular」,跟針法「直刺0.5～1寸」互相矛盾,所以 2026-12-23 起卡片已經不印針法。Deadman 那段沒有頁碼,不可當來源。可以送 SOL。
+
+**P24 雙語稽核 880 列:** 只抽看摘要。「浮小麥缺英文禁忌」屬實;但更要緊的是線上注意事項寫「浮小麥具有發汗散熱的作用」「能促進發汗」(中英都有,來源 cloudtcm),跟同一張卡的「固表止汗」相反。**先不要翻譯,等 SOL 裁定內容。** 桑寄生(「性溫熱」)、知母(列安胎,又寫孕婦忌用)一起問。
 
 ### 🔁 第十六輪:線上西藥修正入庫、R4 五題紅旗裁定(2026-12-25 早上,Claude)
 

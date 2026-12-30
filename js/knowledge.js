@@ -2088,7 +2088,7 @@
       boxed,
       acuBlock,
       detailSection("禁忌", "Contraindications", pair(record.contraindications_zh, record.contraindications_en)),
-      detailSection(...((record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
+      detailSection(...((record.herb_drug_interactions_graded || []).some((g) => g && (g.sources || []).some((s) => !/^dailymed:/.test(s))) ? ["與中藥、補充劑的交互作用", "Herb and supplement interactions"] : (record.herb_drug_interactions_graded || []).length ? ["與中藥的交互作用（標籤指名者）", "Herb-drug interactions named on the label"] : ["與中藥的交互作用", "Herb-drug interactions"]), (() => {
         // 只有逐味分級的那幾張是標籤點名的;自由註記不一定,標題不替它宣稱。
         // herb_drug_interactions_graded(8 種藥)逐味列出標籤點名的中藥 ——
         // 對一個中西醫並用的診所,這是這張卡最直接的用途,先前完全沒上過畫面。
@@ -4151,8 +4151,12 @@
         ${/* 批次專屬的安全欄位。B5 的感覺缺失施灸安全、B8 的患部局部針刺禁忌 ——
               收集它們的整個理由就是要讓施術者看到,存進資料卻不畫出來等於沒收集。 */ ""}
         ${SAFETY_LISTS.map(([field, zh, en]) => {
-          const rows = Array.isArray(ev[field]) ? ev[field] : [];
-          if (!rows.length) return "";
+          const zhRows = Array.isArray(ev[field]) ? ev[field] : [];
+          if (!zhRows.length) return "";
+          /* 英文模式:英文清單要跟中文逐行對得上、每行都有字才用;少一行就整份印中文原文,不讓警告少一條。 */
+          const enRows = ev[field.replace(/_zh$/, "_en")];
+          const filled = (x) => usableText(typeof x === "string" ? x : x && x.text);
+          const rows = contentMode === "english" && Array.isArray(enRows) && enRows.length === zhRows.length && enRows.every(filled) ? enRows : zhRows;
           return `<div style="margin:6px 0 0;padding:6px 10px;background:rgba(0,0,0,.05);border-radius:5px;">
             <strong>${esc(modeText(zh, en))}</strong>
             <ul style="margin:4px 0 0;padding-left:1.1em;">${rows.map((x) =>
