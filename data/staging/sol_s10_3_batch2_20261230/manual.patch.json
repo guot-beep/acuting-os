@@ -571,6 +571,37 @@
       ]
     },
     {
+      "item_id": "sol_s10_3_batch2.herb.zhu_ling.modern_pharmacology_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhu_ling",
+      "field": "modern_pharmacology_zh",
+      "expect": [
+        "顯著利尿作用 (Diuretic Effect - Ergosterol 麥角甾醇)",
+        "增強免疫力與抗腫瘤 (Immune Enhancement & Anti-tumor - Polyporus Polysaccharide 豬苓多糖)",
+        "保肝與抑制型肝炎病毒 (Hepatoprotective Effect)"
+      ],
+      "expect_basis": "main@0a057da0",
+      "value": [
+        "顯著利尿作用 (Diuretic Effect - Ergosterol 麥角甾醇)",
+        "增強免疫力 (Immune Enhancement - Polyporus Polysaccharide 豬苓多糖)",
+        "保肝與抑制型肝炎病毒 (Hepatoprotective Effect)"
+      ],
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
       "item_id": "sol_s10_3_batch2.herb.zhu_ling.modern_functions_detail_zh",
       "op": "correct",
       "collection": "herbs",
