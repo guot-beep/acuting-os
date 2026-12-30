@@ -31,6 +31,7 @@ const canonIds = new Set(readJson("data/pathology/condition_canon_shortlist.json
 /* B2 的唯一例外:Ting 核准改過的句子。只認這裡寫的新句,一字不差;其他照樣要等於凍結的匯出檔。
  * 2026-12-23 踝扭傷 #1:Ottawa 踝準則是「四步走不了」或「骨頭壓痛」任一項就要照 X 光,原句寫成「且」會漏掉骨折。 */
 const APPROVED_REWORDS = {
+  ...require("./lib/approved-red-flag-rewords.js"),
   "rf.ankle_sprain.legacy01": {
     zh: "踝足外傷後，當下與就診時都無法自行走四步，或內外踝後緣／尖端有骨頭壓痛（Ottawa 踝準則陽性）→ 需 X 光排除骨折",
     en: "After an ankle or foot injury, unable to take four steps unaided both right away and at the visit, or bony tenderness at the back edge or tip of either malleolus (positive Ottawa ankle rules) → X-ray to exclude fracture",
@@ -103,7 +104,8 @@ for (const card of gynExp.records) {
   card.red_flags_zh.forEach((zh, i) => {
     const rec = byId.get(`rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`);
     if (!rec) { defects.push(`B9 Batch 4 id missing rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`); return; }
-    if (rec.trigger_zh !== zh || rec.trigger_en !== card.red_flags_en[i]) defects.push(`B9 Batch 4 wording mutated: rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`);
+    const id9 = `rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`, ok9 = APPROVED_REWORDS[id9] || { zh, en: card.red_flags_en[i] };
+    if (rec.trigger_zh !== ok9.zh || rec.trigger_en !== ok9.en) defects.push(`B9 Batch 4 wording mutated: rf.${slug}.legacy${String(i + 1).padStart(2, "0")}`);
   });
 }
 

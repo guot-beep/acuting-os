@@ -50,7 +50,10 @@
         "maoi_review",
         "hypertension_review",
         "cardiac_review",
-        "pregnancy_review"
+        "pregnancy_review",
+        "arrhythmia_risk",
+        "sedative_medication_review",
+        "diuretic_medication_review"
       ],
       "clinical_use_note": "學習辨識：麻黃是辛溫解表中發汗力最強的代表藥，核心辨證為「風寒表實、無汗、脈浮緊」；表虛有汗更偏桂枝，不能只見感冒便用麻黃。除發汗外，麻黃能宣肺平喘與利水消腫：配杏仁一宣一降治肺氣壅遏咳喘，配石膏轉治肺熱喘咳，配附子用於陽虛外感。生麻黃偏發汗利水，蜜炙麻黃偏止咳平喘，麻黃絨力弱。安全重點是麻黃鹼的擬交感與中樞興奮作用；心血管病、高血壓、甲狀腺機能亢進、青光眼、攝護腺肥大及失眠者須特別避免或慎用，並核對興奮劑、MAOI、地高辛等交互作用。",
       "modern_use_tags": [
@@ -721,7 +724,10 @@
       "safety_flags": [
         "pregnancy_review",
         "bleeding_review",
-        "medication_review"
+        "medication_review",
+        "diuretic_medication_review",
+        "antihypertensive_medication_review",
+        "blood_sugar_review"
       ],
       "clinical_use_note": "桂枝是中藥，別名:桂枝尖,桂心,柳桂, 功效:發汗解表,風寒表實證,辛溫行散,透達營衛,善於外行肌腠,祛除風寒,溫經通脈止痛,助心陽,通陽利水,去風濕，肩背肢節酸疼,抗炎、抗過敏作用,改善心血管系統,抗菌抗病毒,鎮靜、抗驚厥作用,近來發現桂枝對體溫有雙向調節作用。",
       "modern_use_tags": [
@@ -8078,7 +8084,9 @@
         "formula.ge_gen_huang_qin_huang_lian_tang"
       ],
       "safety_flags": [
-        "pregnancy_review"
+        "pregnancy_review",
+        "blood_sugar_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "葛根是中藥，別名:甘葛,乾葛,幹葛,葛麻茹,黃葛根,葛條根,粉葛,葛於根, 功效:主升陽明之氣，鼓舞胃氣上行，多用於外感邪氣、項背強痛證；又可清熱生津而止渴。降血壓﹐治高血壓腦病(眩暈、項緊、頭痛)等症狀用於外感表證散風熱,清熱瀉火,止痛,解酒毒,降血糖,通經絡,改善大腦功能,降血脂,抗癌,解表,止血,生津止渴,透疹,降血糖,降血壓,減少心血管疾病",
       "modern_use_tags": [
@@ -11896,7 +11904,6 @@
         "滋陰",
         "清肺熱利咽",
         "止咳化痰",
-        "安胎",
         "生津潤燥",
         "防癌抗腫瘤",
         "抗菌抗病毒",
@@ -11927,7 +11934,7 @@
         "digestive_tolerance_review",
         "pregnancy_review"
       ],
-      "clinical_use_note": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,安胎,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "clinical_use_note": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
       "modern_use_tags": [
         "fever_context",
         "inflammation_context",
@@ -11995,7 +12002,7 @@
         ]
       },
       "dosage": "{\r\n  \"一般建議\": \"6-12克\",\r\n  \"食療用量範圍\": \"6-10克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；脾胃虛寒者慎用\"\r\n}",
-      "cautions": "知母注意事項重點\n脾胃虛寒，大便溏洩者忌服。\n《別錄》：多服令人洩。\n《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。\n《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。\n《本經逢原》：外感表證未除、瀉痢燥渴忌之。\n脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。\n性寒質潤能滑腸，脾虛便溏者不宜。\n孕婦忌用：知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用。\n大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥，加重便祕。\n脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。\n結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。",
+      "cautions": "知母注意事項重點\n脾胃虛寒，大便溏洩者忌服。\n《別錄》：多服令人洩。\n《醫學入門》：凡肺中寒嗽，腎氣虛脫，無火症而尺脈微弱者禁用。\n《本草經疏》：陽痿及易舉易痿，洩瀉脾弱，飲食不消化，胃虛不思食，腎虛溏洩等證，法並禁用。\n《本經逢原》：外感表證未除、瀉痢燥渴忌之。\n脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。\n性寒質潤能滑腸，脾虛便溏者不宜。\n知母的孕期安全性尚未充分確立。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。\n知母性寒質潤，脾虛便溏或已有腹瀉者不宜使用。\n脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。\n結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。",
       "source_urls": [
         "https://cloudtcm.com/herb/1245"
       ],
@@ -12011,8 +12018,8 @@
         "《本經逢原》：外感表證未除、瀉痢燥渴忌之。",
         "脾胃虛熱人誤服，令人作瀉減食，故虛損大忌。",
         "性寒質潤能滑腸，脾虛便溏者不宜。",
-        "孕婦忌用：知母性涼，有收斂作用，容易影響胎兒的正常發育，因此孕婦忌用。",
-        "大便祕結者忌用：知母有收斂作用，容易使大便更加乾燥，加重便祕。",
+        "知母的孕期安全性尚未充分確立。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
+        "知母性寒質潤，脾虛便溏或已有腹瀉者不宜使用。",
         "脾虛便溏者慎用：知母性涼，容易傷脾胃，對於脾虛便溏者使用不當，可能會引起腹瀉等不良反應。",
         "結石患者慎用：知母具有利尿作用，容易促進結石的形成，對於結石患者使用不當，可能會加重病情。"
       ],
@@ -12024,7 +12031,6 @@
         "滋陰",
         "清肺熱利咽",
         "止咳化痰",
-        "安胎",
         "生津潤燥"
       ],
       "modern_functions_zh": [
@@ -12158,7 +12164,6 @@
         "Nourish Yin",
         "Clear Lung Heat & Benefit Throat",
         "Relieve Cough & Transform Phlegm",
-        "Calm Fetus",
         "Generate Fluids & Moisten Dryness"
       ],
       "condition_tags_zh": [],
@@ -12259,8 +12264,8 @@
         "*Ben Jing Feng Yuan*: Contraindicated when an unresolved exterior pattern remains, or in diarrhea/dysentery with Dryness and thirst.",
         "Mistaken use in Spleen-Stomach deficiency-heat causes diarrhea and reduced appetite; therefore strongly contraindicated in deficiency-taxation disorders.",
         "Cold and moistening in nature, it can loosen the bowels — not suitable in Spleen deficiency with loose stools.",
-        "Contraindicated in pregnancy — Zhi Mu is cool in nature with an astringent action that may readily affect normal fetal development.",
-        "Contraindicated in constipation — Zhi Mu's astringent action can dry the stool further and worsen constipation.",
+        "The safety of Zhi Mu during pregnancy has not been adequately established. As a precaution, avoid use during pregnancy pending professional safety review.",
+        "Zhi Mu is traditionally classified as cold and moistening. Avoid use in patients with loose stools associated with Spleen deficiency or existing diarrhea.",
         "Use cautiously in Spleen deficiency with loose stools — Zhi Mu's cool nature can readily injure the Spleen and Stomach; improper use may cause diarrhea and other adverse reactions.",
         "Use cautiously in patients with stones — Zhi Mu's diuretic action may promote stone formation; improper use may worsen the condition."
       ],
@@ -23481,7 +23486,8 @@
         "kidney_disease_review",
         "pregnancy_review",
         "species_confusion_review",
-        "aristolochic_acid_risk_pending_ting_review"
+        "aristolochic_acid_risk_pending_ting_review",
+        "antihypertensive_medication_review"
       ],
       "clinical_use_note": "防己是中藥，別名:石蟾蜍,粉防己,漢防己,載君行,解離,級防己,石解,瓜防已,長根金少年犯, 功效:行水，瀉下焦濕熱。治水腫臌脹，濕熱腳氣，手足攣痛，癬疥瘡腫。《本經》：「主風寒溫瘧，熱氣諸癇。除邪，利大小便。」",
       "modern_use_tags": [
@@ -23940,8 +23946,8 @@
           "保肝利膽"
         ]
       },
-      "dosage": "{\r\n  \"一般建議\": \"9-15克\",\r\n  \"食療用量範圍\": \"10-30克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；孕婦可用於安胎\"\r\n}",
-      "cautions": "桑寄生注意事項重點\n**孕婦禁用：**桑寄生具一定藥性，孕期使用可能影響胎兒發育。\n**脾虛濕重者禁用：**桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。\n**外感熱病患者禁用：**桑寄生性溫熱，不宜使用於外感發熱等症狀。\n**肝腎不足者慎用：**桑寄生滋陰，肝腎虛弱者使用需謹慎，以免造成負面影響。",
+      "dosage": "{\r\n  \"一般建議\": \"9-15克\",\r\n  \"食療用量範圍\": \"10-30克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可\"\r\n}",
+      "cautions": "桑寄生注意事項重點\n桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。\n脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。\n桑寄生性平。急性發熱或疑似感染時，應先評估病因，不宜自行使用桑寄生代替必要的醫療處置。\n桑寄生傳統用於肝腎不足相關證候，須辨證使用；中醫肝腎不足不等同於現代醫學的肝腎功能不全。",
       "source_urls": [
         "https://cloudtcm.com/herb/1153"
       ],
@@ -23950,10 +23956,10 @@
       "public_safe": false,
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
-        "孕婦禁用：桑寄生具一定藥性，孕期使用可能影響胎兒發育。",
+        "桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
         "脾虛濕重者禁用：桑寄生滋陰潤燥，脾胃虛弱者使用恐加重濕氣積聚，加劇脾虛濕重。",
-        "外感熱病患者禁用：桑寄生性溫熱，不宜使用於外感發熱等症狀。",
-        "肝腎不足者慎用：桑寄生滋陰，肝腎虛弱者使用需謹慎，以免造成負面影響。"
+        "桑寄生性平。急性發熱或疑似感染時，應先評估病因，不宜自行使用桑寄生代替必要的醫療處置。",
+        "桑寄生傳統用於肝腎不足相關證候，須辨證使用；中醫肝腎不足不等同於現代醫學的肝腎功能不全。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1153",
       "safety_fetched_at": "2026-07-23T07:25:11.460Z",
@@ -24061,10 +24067,10 @@
         "Hepatoprotective and cholagogic activity"
       ],
       "cautions_en": [
-        "Contraindicated in pregnancy — Sang Ji Sheng has notable pharmacological activity, and use during pregnancy may affect fetal development.",
+        "Sang Ji Sheng has a traditional pregnancy-supporting use, but modern clinical evidence establishing its safety during pregnancy is insufficient. As a precaution, avoid use during pregnancy pending professional safety review.",
         "Contraindicated in Spleen deficiency with heavy Dampness — Sang Ji Sheng nourishes Yin and moistens Dryness, and use in Spleen-Stomach deficiency may worsen Dampness accumulation and aggravate Spleen deficiency with Dampness.",
-        "Contraindicated in externally-contracted febrile disease — Sang Ji Sheng is described as warm-hot in nature and is not suitable for exogenous fever presentations.",
-        "Use cautiously in Liver-Kidney insufficiency — Sang Ji Sheng nourishes Yin, and it should be used carefully in Liver-Kidney deficiency to avoid adverse effects."
+        "Sang Ji Sheng is traditionally classified as neutral in thermal nature. Acute fever or suspected infection requires evaluation of the underlying cause; this herb should not replace necessary medical care.",
+        "Sang Ji Sheng is traditionally used for patterns of Liver and Kidney deficiency. Its use requires pattern assessment. Chinese medicine Liver and Kidney deficiency is not equivalent to biomedical hepatic or renal impairment."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -24113,7 +24119,8 @@
         "Tonifies the Kidneys"
       ],
       "contraindications_zh": [
-        "無特定禁忌。"
+        "桑寄生具有傳統安胎用途，但孕期使用的現代臨床安全證據不足。基於安全考量，孕期應避免使用，直至相關安全性經專業審核確認。",
+        "傳統安胎用途不等於已證實的孕期安全性，也不等於已證實能預防流產。"
       ],
       "indications_en": [
         "Dispels Wind-Damp; tonifies the Liver and Kidney; strengthens the sinews and bones; calms the fetus."
@@ -24123,7 +24130,8 @@
         "Kidney"
       ],
       "contraindications_en": [
-        "No specific contraindications."
+        "Sang Ji Sheng has a traditional pregnancy-supporting use, but modern clinical evidence establishing its safety during pregnancy is insufficient. As a precaution, avoid use during pregnancy pending professional safety review.",
+        "Traditional pregnancy-supporting use does not establish safety or efficacy in preventing miscarriage."
       ],
       "part_used_en": "Stem and leaf"
     },
@@ -30416,7 +30424,8 @@
       ],
       "safety_flags": [
         "kidney_disease_review",
-        "pregnancy_review"
+        "pregnancy_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "金錢草是中藥,別名:大連錢草,過墻風,,龍鱗片,金錢薄荷功效:清熱,利尿,鎮咳,消腫,解毒。治黃疸,水腫,膀胱結石,瘧疾,肺癰,咳嗽,吐血,淋濁,帶下,風濕痺痛,小兒疳積,驚癇,癰腫,瘡癬,濕疹。利濕退黃,清熱解毒,排石,解毒,生津止渴,止咳化痰,保肝利膽,抗發炎,利水滲濕,利水消腫,止血,祛風除濕,清熱瀉火,清熱利尿,減少心血管疾病,抗氧化",
       "modern_use_tags": [
@@ -33466,7 +33475,8 @@
         "pregnancy_review",
         "dryness_review",
         "yin_deficiency_review",
-        "heat_sign_review"
+        "heat_sign_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "陳皮的臨床價值在「一藥兩用」：既理氣健脾（治脹滿噯氣），又燥濕化痰（治痰多咳嗽），所以脾虛生痰這種本虛標實的證候特別對證。它大量出現在方劑裡還有第二個原因——當佐藥防止補藥滋膩礙胃，這是 AD 特別列出的一條功效。與青皮的鑑別要記：陳皮和緩走中焦、青皮峻烈走肝膽。乾咳無痰或胃火嘔吐者忌用。",
       "modern_use_tags": [
@@ -35634,7 +35644,8 @@
         "formula.zhi_bao_dan"
       ],
       "safety_flags": [
-        "pregnancy_review"
+        "pregnancy_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "青皮是中藥，別名:青柑皮,青橘皮,青皮子,個青皮,四花青皮, 功效:疏肝破氣；消積化滯。主肝鬱氣滯之脅肋脹痛；乳房脹痛；乳核；乳癰；疝氣疼痛；食積氣滯之胃脘脹痛；以及氣滯血瘀所至的癥瘕積聚；久瘧癖塊。",
       "modern_use_tags": [
@@ -39186,7 +39197,11 @@
         "cautions_zh": [
           "Bastyr 講義重點：川芎為「頭痛要藥 (Yao Yao for Headaches)」，能上行頭目、下行血海、旁通四肢。"
         ],
-        "toxicity_en": "Non-toxic. Acrid and warm, with a moving and penetrating nature; use with caution in Yin deficiency with effulgent Fire, menorrhagia, and pregnant women."
+        "toxicity_en": "Non-toxic. Acrid and warm, with a moving and penetrating nature; use with caution in Yin deficiency with effulgent Fire, menorrhagia, and pregnant women.",
+        "contraindications_en": [
+          "Use with caution in Yin deficiency with Fire exuberance and in heavy menstrual bleeding.",
+          "Use with caution in pregnancy."
+        ]
       },
       "key_pairs": [
         {
@@ -40128,7 +40143,11 @@
         "cautions_zh": [
           "Bastyr 配伍禁忌提示：鬱金反畏丁香（Yu Jin counteracts Ding Xiang），臨床嚴禁二者同方！"
         ],
-        "toxicity_en": "Non-toxic. Fears Ding Xiang (Ding Xiang fears Yu Jin - one of the Nineteen Antagonisms); the two must not be used together! Use with caution in pregnant women."
+        "toxicity_en": "Non-toxic. Fears Ding Xiang (Ding Xiang fears Yu Jin - one of the Nineteen Antagonisms); the two must not be used together! Use with caution in pregnant women.",
+        "contraindications_en": [
+          "Traditionally considered incompatible with Ding Xiang (Clove) under the Nineteen Antagonisms (Shi Jiu Wei).",
+          "Use with caution in pregnancy."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -40403,7 +40422,8 @@
         "anticoagulant_review",
         "bleeding_review",
         "pregnancy_review",
-        "pregnancy_source_conflict"
+        "pregnancy_source_conflict",
+        "antihypertensive_medication_review"
       ],
       "clinical_use_note": "丹參是中藥，別名:紫丹參,赤參,紅丹參,精選酒壺根,木羊乳,奔馬草,功效:祛瘀止痛，活血通經，清心除煩。 用於月經不調，經閉痛經，癥瘕積聚，胸腹刺痛，熱痺疼痛，瘡瘍腫痛，心煩不眠；肝脾腫大，心絞痛。調經,排膿,抗氧化,抗凝血,降血脂,止痛,活血化瘀,通經絡,降血糖,減少心血管疾病,抗癌,抗心律失常 課件古訓：「一味丹參散，功同四物湯」，兼具活血與養血安神功效，為心血管與婦科活血第一要藥（Bastyr）。",
       "modern_use_tags": [
@@ -41048,13 +41068,17 @@
       "safety_info": {
         "toxicity_zh": "含苦杏仁苷，過量可致中毒。孕婦禁用（具通經下胎作用）！",
         "contraindications_zh": [
-          "孕婦禁用（具強效通經下胎作用）",
+          "孕婦禁用。",
           "便溏者慎用"
         ],
         "cautions_zh": [
           "Bastyr 煎服提示：Tao Ren seeds should be crushed prior to decoction（桃仁入湯劑必須搗碎先煎以利成分煎出）。"
         ],
-        "toxicity_en": "Contains amygdalin; overdose can cause poisoning. Contraindicated in pregnant women (it has menstruation-promoting and abortifacient action)!"
+        "toxicity_en": "Contains amygdalin; overdose can cause poisoning. Contraindicated in pregnant women (it has menstruation-promoting and abortifacient action)!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Use with caution in loose stools."
+        ]
       },
       "key_pairs": [
         {
@@ -41439,13 +41463,17 @@
       "safety_info": {
         "toxicity_zh": "無毒。過量可致大出血。孕婦禁用！",
         "contraindications_zh": [
-          "孕婦禁用（引發子宮收縮與流產）",
+          "孕婦禁用。",
           "出血性疾病者禁用"
         ],
         "cautions_zh": [
           "Bastyr 劑量提示：紅花具有劑量雙相作用——少量（1~3g）和血養血，大劑量（6~10g）強效破血通經。"
         ],
-        "toxicity_en": "Non-toxic. Overdose can cause massive hemorrhage. Contraindicated in pregnant women!"
+        "toxicity_en": "Non-toxic. Overdose can cause massive hemorrhage. Contraindicated in pregnant women!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Contraindicated in bleeding disorders."
+        ]
       },
       "key_pairs": [
         {
@@ -41795,13 +41823,17 @@
       "safety_info": {
         "toxicity_zh": "無毒。性下行，孕婦及月經過多者禁用！",
         "contraindications_zh": [
-          "孕婦禁用（引血下行引發流產）",
+          "孕婦禁用。",
           "月經過多及中氣下陷者禁用"
         ],
         "cautions_zh": [
           "Bastyr 對比重點：懷牛膝偏於「補肝腎、強筋骨」；川牛膝偏於「活血祛瘀、通利關節、引血下行」。"
         ],
-        "toxicity_en": "Non-toxic. Descending in nature; contraindicated in pregnant women and those with menorrhagia!"
+        "toxicity_en": "Non-toxic. Descending in nature; contraindicated in pregnant women and those with menorrhagia!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Contraindicated in heavy menstrual bleeding and sinking of Middle Qi."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -42589,13 +42621,17 @@
       "safety_info": {
         "toxicity_zh": "無毒。破血破氣力猛，體虛無實邪、月經過多及孕婦禁用！",
         "contraindications_zh": [
-          "孕婦禁用（引發子宮收縮流產）",
+          "孕婦禁用。",
           "體虛及月經過多者禁用"
         ],
         "cautions_zh": [
           "Bastyr 對比重點：莪朮偏於「行氣破氣（Break Qi Stagnation）」；三棱偏於「破血散血（Break Blood Stasis）」；二者常相須為用。"
         ],
-        "toxicity_en": "Non-toxic. Powerfully breaks Blood and breaks Qi; contraindicated in those with bodily deficiency without excess pathogens, menorrhagia, and pregnant women!"
+        "toxicity_en": "Non-toxic. Powerfully breaks Blood and breaks Qi; contraindicated in those with bodily deficiency without excess pathogens, menorrhagia, and pregnant women!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Contraindicated in constitutional deficiency/debility and heavy menstrual bleeding."
+        ]
       },
       "key_pairs": [
         {
@@ -43019,7 +43055,11 @@
         "cautions_zh": [
           "Bastyr 講義重點：三棱破血散血之力峻猛，易耗傷正氣，體虛者需配伍補氣養血藥（如人參、黃耆）同用。"
         ],
-        "toxicity_en": "Non-toxic. Drastic in breaking Blood and dispersing accumulations; contraindicated in pregnant women and those with menorrhagia!"
+        "toxicity_en": "Non-toxic. Drastic in breaking Blood and dispersing accumulations; contraindicated in pregnant women and those with menorrhagia!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Contraindicated in heavy menstrual bleeding and constitutional deficiency."
+        ]
       },
       "key_pairs": [
         {
@@ -47551,7 +47591,8 @@
       "safety_flags": [
         "pregnancy_review",
         "psychiatric_red_flags",
-        "urgent_red_flag_review"
+        "urgent_red_flag_review",
+        "sedative_medication_review"
       ],
       "clinical_use_note": "石菖蒲是中藥，別名:苦菖蒲,昌本,堯時薤,陽春雪,溪菖,粉菖,石蜈蚣,昌羊,山菖蒲,望見消,劍葉,水劍草,香草,劍草,昌, 功效:痰蒙清竅，神誌昏迷。本品辛開苦燥溫通，芳香走竄，不但有開竅醒神之功，且兼具化濕，豁痰，闢穢之效故擅長治痰濕穢濁之邪矇蔽清竅所致之神誌昏亂。治中風痰迷心竅，神誌昏亂、舌強不能語，常與半夏、天南星",
       "modern_use_tags": [
@@ -51677,7 +51718,8 @@
         "yin_deficiency_review",
         "qi_stagnation_contraindication",
         "anticoagulant_review",
-        "medication_review"
+        "medication_review",
+        "diuretic_medication_review"
       ],
       "clinical_use_note": "白朮是補氣健脾的核心藥，特別之處在於它同時「補」與「燥」——既補脾氣又燥濕利水，所以脾虛兼濕的證候非它不可。與蒼朮的鑑別是必考：白朮偏補、蒼朮偏燥，記「補用白、燥用蒼」。炮製差異臨床意義大（生／炒／焦三者用途不同），開方時要指明。陰虛內熱、氣滯脹滿者忌用。",
       "modern_use_tags": [
@@ -63043,7 +63085,11 @@
         "cautions_zh": [
           "Bastyr 講義核心 Exam Pearl：「All the leakages!」——五味子能同時收斂肺（咳嗽）、表（汗液）、腎（精液/尿液）與心（神志失眠），為全方位固脫要藥！"
         ],
-        "toxicity_en": "Non-toxic. Sour, warm and astringent in nature; contraindicated in early-stage external contraction, excess Heat with accumulation and stagnation, and early-stage measles!"
+        "toxicity_en": "Non-toxic. Sour, warm and astringent in nature; contraindicated in early-stage external contraction, excess Heat with accumulation and stagnation, and early-stage measles!",
+        "contraindications_en": [
+          "Contraindicated in early-stage exterior patterns (risk of trapping the pathogen).",
+          "Contraindicated in Liver Fire exuberance and excess Heat with accumulation and stagnation."
+        ]
       },
       "key_pairs": [
         {
@@ -64434,18 +64480,14 @@
       "properties_taste_temp": "甘、涼、無毒",
       "functions": [
         "固表止汗",
-        "固澀收斂",
-        "補氣",
-        "滋陰",
-        "健脾和胃",
-        "清熱利溼",
+        "益氣",
+        "退虛熱",
         "促進腸道健康",
         "降血糖",
         "降膽固醇",
         "營養豐富",
         "降血壓",
-        "降血脂",
-        "抗腫瘤"
+        "降血脂"
       ],
       "related_formulas": [
         "formula.mu_li_san",
@@ -64459,7 +64501,7 @@
         "gluten_review",
         "pregnancy_review"
       ],
-      "clinical_use_note": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。具有健脾和胃，清熱利溼的功效。常用於脾胃虛弱，食少便溏，泄瀉，水腫，小便不利。\n浮小麥味甘、淡，性平。歸脾、胃、膀胱經。具有健脾和胃，清熱利溼的功效。常用於脾胃虛弱，食少便溏，泄瀉，水腫，小便不利。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。具有健脾和胃、清熱利溼、降血壓、降血脂、抗腫瘤等作用。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。食用浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉、水腫、小便不利等症狀。同時，浮小麥還具有降血壓、降血脂、抗腫瘤等作用。因此，浮小麥是一種值得推薦的保健食品。\n常用功效\n健脾和胃：浮小麥具有健脾和胃的作用，適用於脾胃虛弱、食少便溏、泄瀉等症狀。\n清熱利溼：浮小麥具有清熱利溼的作用，適用於水腫、小便不利等症狀。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n抗腫瘤：浮小麥具有抗腫瘤的作用，適用於腫瘤患者。\n現代研究\n浮小麥具有健脾和胃的作用。臨床研究表明，浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉等症狀。\n浮小麥具有清熱利溼的作用。臨床研究表明，浮小麥可以有效改善水腫、小便不利等症狀。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥具有抗腫瘤的作用。臨床研究表明，浮小麥可以有效抑制腫瘤細胞的生長，延緩腫瘤的發展。\n總結\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。食用浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉、水腫、小便不利等症狀。同時，浮小麥還具有降血壓、降血脂、抗腫瘤等作用。因此，浮小麥是一種值得推薦的保健食品。",
+      "clinical_use_note": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
       "modern_use_tags": [
         "diarrhea_context",
         "sweating_context",
@@ -64485,42 +64527,34 @@
         ],
         "functions_zh_source": [
           "固表止汗",
-          "固澀收斂",
-          "補氣",
-          "滋陰",
+          "益氣",
+          "退虛熱",
           "促進腸道健康",
           "降血糖",
           "降膽固醇",
           "營養豐富",
-          "健脾和胃",
-          "清熱利溼",
           "降血壓",
-          "降血脂",
-          "抗腫瘤"
+          "降血脂"
         ]
       },
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。具有健脾和胃，清熱利溼的功效。常用於脾胃虛弱，食少便溏，泄瀉，水腫，小便不利。\n浮小麥味甘、淡，性平。歸脾、胃、膀胱經。具有健脾和胃，清熱利溼的功效。常用於脾胃虛弱，食少便溏，泄瀉，水腫，小便不利。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。具有健脾和胃、清熱利溼、降血壓、降血脂、抗腫瘤等作用。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。食用浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉、水腫、小便不利等症狀。同時，浮小麥還具有降血壓、降血脂、抗腫瘤等作用。因此，浮小麥是一種值得推薦的保健食品。\n常用功效\n健脾和胃：浮小麥具有健脾和胃的作用，適用於脾胃虛弱、食少便溏、泄瀉等症狀。\n清熱利溼：浮小麥具有清熱利溼的作用，適用於水腫、小便不利等症狀。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n抗腫瘤：浮小麥具有抗腫瘤的作用，適用於腫瘤患者。\n現代研究\n浮小麥具有健脾和胃的作用。臨床研究表明，浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉等症狀。\n浮小麥具有清熱利溼的作用。臨床研究表明，浮小麥可以有效改善水腫、小便不利等症狀。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥具有抗腫瘤的作用。臨床研究表明，浮小麥可以有效抑制腫瘤細胞的生長，延緩腫瘤的發展。\n總結\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。食用浮小麥可以有效改善脾胃虛弱、食少便溏、泄瀉、水腫、小便不利等症狀。同時，浮小麥還具有降血壓、降血脂、抗腫瘤等作用。因此，浮小麥是一種值得推薦的保健食品。",
+        "summary_zh": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
         "functions_zh": [
           "固表止汗",
-          "固澀收斂",
-          "補氣",
-          "滋陰",
+          "益氣",
+          "退虛熱",
           "促進腸道健康",
           "降血糖",
           "降膽固醇",
           "營養豐富",
-          "健脾和胃",
-          "清熱利溼",
           "降血壓",
-          "降血脂",
-          "抗腫瘤"
+          "降血脂"
         ]
       },
-      "dosage": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用；無特殊禁忌\"\r\n}",
-      "cautions": "中藥浮小麥注意事項重點：\n**無汗煩躁者忌用：**浮小麥具有發汗散熱的作用，對於沒有出汗卻感到煩躁的患者不宜使用，以免進一步加重煩躁症狀。\n**虛脫汗出者忌用：**浮小麥能促進發汗，對於已經虛脫出汗的患者不宜使用，以免出汗過多導致脫水，加重虛脫症狀。",
+      "dosage": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用\"\r\n}",
+      "cautions": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。\n浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
       "source_urls": [
         "https://cloudtcm.com/herb/1036"
       ],
@@ -64529,19 +64563,17 @@
       "public_safe": false,
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
-        "無汗煩躁者忌用：浮小麥具有發汗散熱的作用，對於沒有出汗卻感到煩躁的患者不宜使用，以免進一步加重煩躁症狀。",
-        "虛脫汗出者忌用：浮小麥能促進發汗，對於已經虛脫出汗的患者不宜使用，以免出汗過多導致脫水，加重虛脫症狀。"
+        "浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。",
+        "大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。",
+        "浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1036",
       "safety_fetched_at": "2026-07-23T07:25:44.233Z",
       "safety_source": "cloudtcm_caution_field",
       "functions_zh": [
         "固表止汗",
-        "固澀收斂",
-        "補氣",
-        "滋陰",
-        "健脾和胃",
-        "清熱利溼"
+        "益氣",
+        "退虛熱"
       ],
       "modern_functions_zh": [
         "促進腸道健康",
@@ -64549,8 +64581,7 @@
         "降膽固醇",
         "營養豐富",
         "降血壓",
-        "降血脂",
-        "抗腫瘤"
+        "降血脂"
       ],
       "modern_functions_source": "cloudtcm_herb_tag_analysis",
       "modern_functions_source_url": "https://cloudtcm.com/herb/1036",
@@ -64578,10 +64609,6 @@
         {
           "tag": "降血脂",
           "analysis_zh": "浮小麥在降低血脂方面展現多重藥理功效。其富含膳食纖維，這是發揮降血脂作用的關鍵因素之一。該膳食纖維能顯著降低血液中的總膽固醇及甘油三酯水平，研究表明，每日攝取60-80克浮小麥，可使總膽固醇降低10-15%，甘油三酯降低10-20%。\n\n膳食纖維的另一重要機制在於促進膽汁酸的排泄。膽汁酸是體內膽固醇代謝的最終產物，其經由腸道排出體外有助於維持血脂平衡。浮小麥中的膳食纖維能與膽汁酸結合，形成難以被腸道再吸收的複合物，從而加速膽汁酸隨糞便排出體外，間接降低了血液中膽固醇的含量。\n\n此外，浮小麥中特有的皂苷成分對於抑制膽固醇吸收亦具顯著作用。皂苷是一種天然植物化合物，它能夠與膳食中的膽固醇結合，形成不溶性的複合物。這類複合物無法被人體消化道吸收，因此能有效減少外源性膽固醇進入血液循環。研究指出，皂苷可使膽固醇的吸收率降低高達20-30%。\n\n綜合而言，浮小麥透過膳食纖維降低血脂、促進膽汁酸排泄以及皂苷抑制膽固醇吸收等多重途徑，協同作用於血脂代謝。這不僅有效降低了總膽固醇、低密度脂蛋白膽固醇及甘油三酯水平，同時也有潛力提升對心血管健康有益的高密度脂蛋白膽固醇水平，從而降低心血管疾病的風險。"
-        },
-        {
-          "tag": "抗腫瘤",
-          "analysis_zh": "浮小麥作為一種具抗腫瘤潛力的藥用植物，其藥理作用主要源自所含活性成分，如麥角硫因、麥角胺、麥角酸、麥角固醇及麥角油，透過多重機制發揮功效。\n\n首先，浮小麥能顯著抑制腫瘤細胞增殖，透過干預癌細胞異常分裂週期，減緩或阻斷腫瘤擴張。其次，浮小麥具誘導腫瘤細胞凋亡功能，能啟動癌細胞內部凋亡通路，促其自我毀滅，有效減少癌細胞數量。\n\n再者，浮小麥對於抑制腫瘤血管生成亦有顯著作用。其活性成分能干擾腫瘤新生血管的形成，截斷其氧氣與營養供應，從而抑制腫瘤生長與擴大，對控制腫瘤發展至關重要。\n\n此外，浮小麥亦能調節機體免疫系統，透過增強宿主免疫功能，提升身體對抗癌細胞的能力，有助於抑制腫瘤形成與發展。\n\n綜合而言，浮小麥展現出廣譜抗腫瘤活性，已獲研究證實對多種腫瘤，如肺癌、胃癌、肝癌、結腸癌、乳腺癌及前列腺癌等均有抑制效果。鑒於其獲大量數據支持的藥理特性，浮小麥被視為具巨大臨床應用前景的抗腫瘤藥物。"
         }
       ],
       "aliases_zh": [],
@@ -64660,12 +64687,12 @@
         "Cholesterol-lowering activity",
         "Rich in nutrients",
         "Antihypertensive activity",
-        "Lipid-lowering activity",
-        "Antitumor activity"
+        "Lipid-lowering activity"
       ],
       "cautions_en": [
-        "Contraindicated in restlessness without sweating — Fu Xiao Mai promotes sweating to dissipate Heat, and may aggravate restlessness if used without sweating.",
-        "Contraindicated in collapse with profuse sweating — Fu Xiao Mai promotes sweating and may cause excessive fluid loss, worsening dehydration and collapse."
+        "Fu Xiao Mai is traditionally used for deficiency-related spontaneous sweating, night sweats, and deficiency heat. It is not a diaphoretic and should not be self-administered solely for restlessness or absence of sweating.",
+        "Profuse sweating accompanied by altered consciousness, fainting, low blood pressure, or other signs of shock requires an immediate call to 911. Fu Xiao Mai must not replace emergency care.",
+        "There is insufficient clinical evidence to support the use of Fu Xiao Mai for cancer treatment. It must not replace or delay standard cancer care. Patients with cancer should consult their oncology care team before using Fu Xiao Mai."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -64704,15 +64731,13 @@
         "source_field": "dosage"
       },
       "actions_en": [
-        "Consolidates the exterior and stops sweating",
-        "Astringes and consolidates",
-        "Tonifies Qi",
-        "Nourishes Yin",
-        "Strengthens the Spleen and harmonizes the Stomach",
-        "Clears Heat and drains Dampness"
+        "Stabilizes the exterior and reduces sweating",
+        "Replenishes qi",
+        "Clears deficiency heat"
       ],
       "contraindications_zh": [
-        "表尖無汗者忌服。"
+        "外感病期間不宜自行使用收澀止汗類中藥，須經合格中醫臨床人員辨證評估。",
+        "浮小麥來源為小麥。已知小麥過敏者及乳糜瀉患者應避免使用；其他需要避免麩質者應先諮詢醫療人員。"
       ],
       "indications_en": [
         "Consolidates the exterior and stops sweating; boosts qi; eliminates Heat."
@@ -64720,7 +64745,11 @@
       "channels_en": [
         "Heart"
       ],
-      "part_used_en": "Seed"
+      "part_used_en": "Seed",
+      "contraindications_en": [
+        "During an externally contracted illness, astringent herbs used to control sweating should not be self-administered without assessment by a qualified Chinese medicine practitioner.",
+        "Fu Xiao Mai is derived from wheat. Avoid use in patients with known wheat allergy or celiac disease. Others who need to avoid gluten should consult a healthcare professional before use."
+      ]
     },
     {
       "id": "herb.dai_zhe_shi",
@@ -69684,7 +69713,11 @@
         "cautions_zh": [
           "Bastyr 對比提示：乳香偏於「伸筋活血、行氣止痛」，沒藥偏於「散血祛瘀、消腫止痛」；二者常相須為用。"
         ],
-        "toxicity_en": "Non-toxic. Acrid and pungent in odor and taste; in those with a weak Stomach it easily causes nausea and vomiting; contraindicated in pregnant women!"
+        "toxicity_en": "Non-toxic. Acrid and pungent in odor and taste; in those with a weak Stomach it easily causes nausea and vomiting; contraindicated in pregnant women!",
+        "contraindications_en": [
+          "Use with caution in patients with weak Stomach prone to vomiting.",
+          "Contraindicated in pregnancy."
+        ]
       },
       "key_pairs": [
         {
@@ -70578,13 +70611,17 @@
       "safety_info": {
         "toxicity_zh": "無毒。活血收縮子宮力強，孕婦禁用！",
         "contraindications_zh": [
-          "孕婦禁用（強效收縮子宮誘發流產）",
+          "孕婦禁用。",
           "血虛無瘀者慎用"
         ],
         "cautions_zh": [
           "Bastyr 講義重點：益母草為「婦科經產聖藥 (Yao Yao for GYN)」，能促進產後子宮收縮排出殘餘惡露，兼具顯著利水消腫功效。"
         ],
-        "toxicity_en": "Non-toxic. Strongly invigorates Blood and contracts the uterus; contraindicated in pregnant women!"
+        "toxicity_en": "Non-toxic. Strongly invigorates Blood and contracts the uterus; contraindicated in pregnant women!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Use with caution in Blood deficiency without Blood stasis."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -70959,7 +70996,11 @@
         "cautions_zh": [
           "Bastyr 對比提示：澤蘭與益母草皆能活血調經利水消腫，但澤蘭性微溫且溫而不燥，益母草性微寒。"
         ],
-        "toxicity_en": "Non-toxic. Warm and mild in nature; use with caution in those without Blood stasis."
+        "toxicity_en": "Non-toxic. Warm and mild in nature; use with caution in those without Blood stasis.",
+        "contraindications_en": [
+          "Use with caution in the absence of Blood stasis.",
+          "Use with caution in pregnancy."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -73299,7 +73340,9 @@
         "formula.sheng_mai_san"
       ],
       "safety_flags": [
-        "pregnancy_review"
+        "pregnancy_review",
+        "antihypertensive_medication_review",
+        "blood_sugar_review"
       ],
       "clinical_use_note": "太子參是中藥，別名:孩兒參,四葉參,童參,雙批七,米參, 功效:補益脾肺；益氣生津。主脾胃虛弱；食欲不振；倦怠無力；氣陰兩傷；幹咳痰少；自汗氣短；以及溫病後期氣虛津傷；內熱口渴；或神經衰弱，心悸失眠，頭昏健忘，小兒夏季熱。",
       "modern_use_tags": [
@@ -75861,7 +75904,11 @@
         "cautions_zh": [
           "Bastyr 對比重點：川牛膝活血通經、通利關節之力強於懷牛膝，臨床治血瘀經閉與關節風濕疼痛首選川牛膝。"
         ],
-        "toxicity_en": "Non-toxic. Breaks Blood and descends; contraindicated in pregnant women and those with menorrhagia!"
+        "toxicity_en": "Non-toxic. Breaks Blood and descends; contraindicated in pregnant women and those with menorrhagia!",
+        "contraindications_en": [
+          "Contraindicated in pregnancy.",
+          "Contraindicated in heavy menstrual bleeding (menorrhagia)."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -77768,7 +77815,10 @@
         "Course note: when used in a decoction, must be wrapped for decocting (in cheesecloth) to prevent the fine hairs from irritating the throat.",
         "Course note: when ground into powder, it can be inhaled directly to open the nasal passages."
       ],
-      "part_used_en": "Flower bud"
+      "part_used_en": "Flower bud",
+      "safety_flags": [
+        "sedative_medication_review"
+      ]
     },
     {
       "id": "herb.da_fu_pi",
@@ -80059,7 +80109,11 @@
         "cautions_zh": [
           "Bastyr 配伍與煎服提示：五靈脂反畏人參（Wu Ling Zhi antagonizes Ren Shen），嚴禁同方！入湯劑需「布包煎 (Wrap in cheesecloth)」防止藥渣混濁。"
         ],
-        "toxicity_en": "Non-toxic. Fears Ren Shen (Ren Shen fears Wu Ling Zhi - one of the Nineteen Antagonisms!); strictly forbidden to use together! Contraindicated in pregnant women."
+        "toxicity_en": "Non-toxic. Fears Ren Shen (Ren Shen fears Wu Ling Zhi - one of the Nineteen Antagonisms!); strictly forbidden to use together! Contraindicated in pregnant women.",
+        "contraindications_en": [
+          "Traditionally considered incompatible with Ren Shen (Ginseng) under the Nineteen Antagonisms (Shi Jiu Wei).",
+          "Contraindicated in pregnancy."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -80457,7 +80511,11 @@
         "cautions_zh": [
           "Bastyr 講義核心 Exam Pearl：烏梅是收澀藥大類中『唯一兼具驅蟲安蛔功效的中藥 (ONLY astringent that expels parasites)』！"
         ],
-        "toxicity_en": "Non-toxic. Sour and astringent in nature; avoid use in unresolved exterior patterns of external contraction and in excess Heat with accumulation and stagnation!"
+        "toxicity_en": "Non-toxic. Sour and astringent in nature; avoid use in unresolved exterior patterns of external contraction and in excess Heat with accumulation and stagnation!",
+        "contraindications_en": [
+          "Contraindicated in acute common cold with exterior pattern.",
+          "Contraindicated in acute gastroenteritis presenting with an excess-Heat pattern of diarrhea or dysentery."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -83381,7 +83439,11 @@
         "cautions_zh": [
           "Bastyr 講義重點：薑黃性溫辛散，能外達肌表、上行肩臂，為專治「上半身風濕肩臂痛 (Bi Zheng of upper limbs)」之要藥。"
         ],
-        "toxicity_en": "Non-toxic. Strongly breaks Blood and moves Qi; contraindicated in pregnancy; use with caution in Blood deficiency without stasis."
+        "toxicity_en": "Non-toxic. Strongly breaks Blood and moves Qi; contraindicated in pregnancy; use with caution in Blood deficiency without stasis.",
+        "contraindications_en": [
+          "Use with caution in Blood deficiency without Blood stasis.",
+          "Contraindicated in pregnancy."
+        ]
       },
       "key_pairs": [
         {
@@ -84291,7 +84353,11 @@
         "cautions_zh": [
           "Bastyr 講義重點：虎杖兼具活血散瘀、清熱利濕（治黃疸濁帶）、解毒（治燙傷）與化痰止咳四重功效，白藜蘆醇含量極高。"
         ],
-        "toxicity_en": "Non-toxic. Cold in nature, bitter and purging; contraindicated in pregnant women! Use with caution in those with Spleen-Stomach deficiency Cold."
+        "toxicity_en": "Non-toxic. Cold in nature, bitter and purging; contraindicated in pregnant women! Use with caution in those with Spleen-Stomach deficiency Cold.",
+        "contraindications_en": [
+          "Contraindicated in pregnancy (invigorates Blood and promotes menstruation).",
+          "Use with caution in Spleen-Stomach deficiency-cold with diarrhea."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -84535,7 +84601,11 @@
         "cautions_zh": [
           "Bastyr 考點提示：若考題出現『久咳 + 聲音嘶啞失音 (chronic cough + lost voice)』，首選藥物即為訶子！"
         ],
-        "toxicity_en": "Non-toxic. Sour and astringent in nature; contraindicated in unresolved exterior patterns of external contraction and in excess Heat with accumulation and stagnation!"
+        "toxicity_en": "Non-toxic. Sour and astringent in nature; contraindicated in unresolved exterior patterns of external contraction and in excess Heat with accumulation and stagnation!",
+        "contraindications_en": [
+          "Contraindicated in unresolved exterior patterns from external contraction (risk of trapping the pathogen).",
+          "Contraindicated in excess Heat with accumulation and stagnation."
+        ]
       },
       "key_pairs": [],
       "source_citations": [
@@ -84747,7 +84817,12 @@
         "cautions_zh": [
           "Bastyr 藥理與考點提示：赤石脂為『最強腸道收斂藥 (Strongest intestinal binder)』！在消化道內具有強吸附作用，服用時需與其他西藥間隔 2 小時以上，防止吸附影響藥效。"
         ],
-        "toxicity_en": "Non-toxic. Use with caution in pregnant women! Must not be taken at the same time as other Western medicines (its adsorptive action affects drug absorption)."
+        "toxicity_en": "Non-toxic. Use with caution in pregnant women! Must not be taken at the same time as other Western medicines (its adsorptive action affects drug absorption).",
+        "contraindications_en": [
+          "Use with caution in pregnancy.",
+          "Contraindicated in acute damp-heat diarrhea and dysentery.",
+          "Traditionally incompatible with Guan Gui (Rou Gui / Cinnamon Bark) per the Nineteen Antagonisms (Shi Jiu Wei)."
+        ]
       },
       "key_pairs": [
         {
@@ -85084,7 +85159,8 @@
         "pregnancy_caution",
         "qi_blood_deficiency_caution",
         "medication_review",
-        "minor_toxicity_source_difference"
+        "minor_toxicity_source_difference",
+        "diuretic_medication_review"
       ],
       "study_tags": [
         "ncbahm_ch_single_herb",
@@ -87718,7 +87794,8 @@
         "species_confusion_review",
         "aristolochic_acid_risk_pending_ting_review",
         "medication_review",
-        "pregnancy_caution"
+        "pregnancy_caution",
+        "diuretic_medication_review"
       ],
       "safety_review_pending": false,
       "related_formulas": [
@@ -90543,7 +90620,8 @@
         "pregnancy_caution",
         "qi_deficiency_cough_contraindication_cloudtcm",
         "hypertension_review",
-        "american_dragon_not_verified"
+        "american_dragon_not_verified",
+        "antihypertensive_medication_review"
       ],
       "safety_review_pending": true,
       "related_formulas": [
@@ -97179,7 +97257,8 @@
         "non_excess_heat_contraindication",
         "cold_digestive_weakness",
         "blood_sugar_review",
-        "hypertension_review"
+        "hypertension_review",
+        "antihypertensive_medication_review"
       ],
       "exact_source_url": "https://www.americandragon.com/Individualherbsupdate/HuaiHuaMi.html",
       "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/HuaiHuaMi.html",
@@ -98502,7 +98581,8 @@
         "no_heat_pattern_contraindication",
         "pregnancy_caution",
         "cold_digestive_weakness",
-        "hypertension_review"
+        "hypertension_review",
+        "antihypertensive_medication_review"
       ],
       "exact_source_url": "https://www.americandragon.com/Individualherbsupdate/LianZiXin.html",
       "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/LianZiXin.html",
@@ -100267,7 +100347,8 @@
         "cold_digestive_weakness",
         "anticoagulant_review",
         "hypertension_review",
-        "blood_sugar_review"
+        "blood_sugar_review",
+        "antihypertensive_medication_review"
       ],
       "exact_source_url": "https://www.americandragon.com/Individualherbsupdate/SangZhi.html",
       "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/SangZhi.html",

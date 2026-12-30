@@ -9,8 +9,19 @@
     "accuracy 的數字沒有具名來源就是 null。",
     "if_positive 沒有來源就整個是 null,畫面寫「轉診條件未查證」;action_tier 只有在 tier_basis 的原文引句本身寫了時效字眼時才准填(validate-exam-standard.js 擋)。",
     "卡片文字從公開來源寫;SWCS2 校內講義不進 repo,只記 curriculum_refs 當「課程有教」的標記。",
-    "課程用名與文獻用名不同時兩個都留在 aliases。"
+    "課程用名與文獻用名不同時兩個都留在 aliases。",
+    "兩層(D42):tier = core_exam 固定 50 張,對應 swcs2_lab#1–50;clinical_extension 另外統計,curriculum_refs 一律空陣列。同一項檢查只有一張卡,別名撞名會被擋。"
   ],
+  "tier_vocabulary": {
+    "core_exam": {
+      "zh": "核心考試",
+      "en": "Core Exam"
+    },
+    "clinical_extension": {
+      "zh": "臨床延伸",
+      "en": "Clinical Extension"
+    }
+  },
   "action_tier_vocabulary": {
     "emergency_referral": {
       "zh": "急診轉介",
@@ -560,7 +571,7 @@
     "pm_bmi_knee2021": {
       "org": "Arthroscopy Cohort Study (PubMed 34993555)",
       "title": "The impact of body mass index on the accuracy of the physical examination of the knee",
-      "authors": "PubMed 34993555",
+      "authors": "Gilat R, Mitchnik IY, Moriah A, Levi A, Cohen O, Lindner D, Beer Y, Agar G",
       "updated": "2021",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34993555/",
       "retrieved_at": "2026-12-16"
@@ -593,6 +604,7 @@
   "records": [
     {
       "id": "exam.kernig_sign",
+      "tier": "core_exam",
       "exam_type": "neurologic_sign",
       "region": "neurologic",
       "name_en": "Kernig sign",
@@ -671,6 +683,7 @@
     },
     {
       "id": "exam.brudzinski_sign",
+      "tier": "core_exam",
       "exam_type": "neurologic_sign",
       "region": "neurologic",
       "name_en": "Brudzinski sign",
@@ -749,6 +762,7 @@
     },
     {
       "id": "exam.babinski_sign",
+      "tier": "core_exam",
       "exam_type": "neurologic_sign",
       "region": "neurologic",
       "name_en": "Babinski sign (plantar response)",
@@ -844,6 +858,7 @@
     },
     {
       "id": "exam.straight_leg_raise",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "lumbar",
       "name_en": "Straight leg raise (SLR)",
@@ -930,6 +945,7 @@
     },
     {
       "id": "exam.homan_sign",
+      "tier": "core_exam",
       "exam_type": "physical_sign",
       "region": "lower_leg",
       "name_en": "Homan sign",
@@ -1010,6 +1026,7 @@
     },
     {
       "id": "exam.thompson_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "ankle_foot",
       "name_en": "Thompson test (calf squeeze)",
@@ -1085,6 +1102,7 @@
     },
     {
       "id": "exam.mcmurray",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "McMurray test",
@@ -1166,6 +1184,7 @@
     },
     {
       "id": "exam.anterior_drawer_knee",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Anterior drawer test (knee)",
@@ -1241,6 +1260,7 @@
     },
     {
       "id": "exam.anterior_drawer_ankle",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "ankle_foot",
       "name_en": "Anterior drawer test (ankle)",
@@ -1302,6 +1322,7 @@
     },
     {
       "id": "exam.cn2_optic",
+      "tier": "core_exam",
       "exam_type": "cranial_nerve_exam",
       "region": "cranial_nerves",
       "name_en": "CN II – Optic Nerve Examination",
@@ -1381,6 +1402,7 @@
     },
     {
       "id": "exam.cn3_oculomotor",
+      "tier": "core_exam",
       "exam_type": "cranial_nerve_exam",
       "region": "cranial_nerves",
       "name_en": "CN III – Oculomotor Nerve Examination",
@@ -1461,6 +1483,7 @@
     },
     {
       "id": "exam.cn5_trigeminal",
+      "tier": "core_exam",
       "exam_type": "cranial_nerve_exam",
       "region": "cranial_nerves",
       "name_en": "CN V – Trigeminal Nerve Examination",
@@ -1500,8 +1523,8 @@
         "action_tier": "urgent_referral",
         "context_zh": "發現新發三叉神經感覺缺損、咀嚼肌無力或合併其他腦神經異常時",
         "context_en": "New trigeminal sensory deficit, masticatory weakness, or accompanying cranial nerve signs",
-        "text_zh": "新發顏面感覺缺損或腦神經異常可能提示腦幹或顱底病變，須儘速轉介神經科評估；若伴突發中風徵象則立即急診轉介。",
-        "text_en": "New trigeminal deficit or cranial nerve abnormality may indicate brainstem or skull-base pathology requiring prompt medical evaluation; call 911 immediately if acute stroke signs are present.",
+        "text_zh": "新發顏面感覺缺損或腦神經異常可能提示腦幹或顱底病變，須儘速轉介神經科評估；若伴突發中風徵象，立即撥打 911，即使症狀自行改善亦不得延誤。",
+        "text_en": "New trigeminal deficit or cranial nerve abnormality may indicate brainstem or skull-base pathology requiring prompt medical evaluation; if sudden signs of stroke occur, call 911 immediately, even if symptoms improve spontaneously.",
         "tier_basis": {
           "source": "sp_cn_testing",
           "quote_en": "Abnormalities discovered during the examination can be valuable harbingers of neurologic pathologies such as mass lesions or disease progression requiring urgent intervention (ie, enlarging intracranial aneurysm)."
@@ -1541,6 +1564,7 @@
     },
     {
       "id": "exam.cn7_facial",
+      "tier": "core_exam",
       "exam_type": "cranial_nerve_exam",
       "region": "cranial_nerves",
       "name_en": "CN VII – Facial Nerve Examination",
@@ -1622,6 +1646,7 @@
     },
     {
       "id": "exam.cn8_vestibulocochlear",
+      "tier": "core_exam",
       "exam_type": "cranial_nerve_exam",
       "region": "cranial_nerves",
       "name_en": "CN VIII – Vestibulocochlear Nerve Examination",
@@ -1704,6 +1729,7 @@
     },
     {
       "id": "exam.weber_rinne",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "cranial_nerves",
       "name_en": "Hearing Tests – Weber and Rinne",
@@ -1786,6 +1812,7 @@
     },
     {
       "id": "exam.deep_tendon_reflexes",
+      "tier": "core_exam",
       "exam_type": "neurologic_exam",
       "region": "neurologic",
       "name_en": "Deep Tendon Reflexes (DTRs)",
@@ -1860,6 +1887,7 @@
     },
     {
       "id": "exam.gait_assessment",
+      "tier": "core_exam",
       "exam_type": "neurologic_exam",
       "region": "neurologic",
       "name_en": "Gait Assessment",
@@ -1929,6 +1957,7 @@
     },
     {
       "id": "exam.romberg_test",
+      "tier": "core_exam",
       "exam_type": "neurologic_sign",
       "region": "neurologic",
       "name_en": "Romberg Test",
@@ -1995,6 +2024,7 @@
     },
     {
       "id": "exam.cervical_compression",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "cervical",
       "name_en": "Cervical Compression Test (Spurling’s Test)",
@@ -2063,6 +2093,7 @@
     },
     {
       "id": "exam.cervical_distraction",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "cervical",
       "name_en": "Cervical Distraction Test",
@@ -2127,6 +2158,7 @@
     },
     {
       "id": "exam.adson_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "thoracic_outlet",
       "name_en": "Adson’s Test",
@@ -2190,6 +2222,7 @@
     },
     {
       "id": "exam.wright_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "thoracic_outlet",
       "name_en": "Wright’s Test (Hyperabduction Test)",
@@ -2253,6 +2286,7 @@
     },
     {
       "id": "exam.apley_scratch",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "Apley’s Scratch Test",
@@ -2319,6 +2353,7 @@
     },
     {
       "id": "exam.painful_arc",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "Painful Arc Test",
@@ -2383,6 +2418,7 @@
     },
     {
       "id": "exam.drop_arm",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "Drop Arm Test",
@@ -2447,6 +2483,7 @@
     },
     {
       "id": "exam.obrien_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "O’Brien’s Test (Active Compression Test)",
@@ -2511,6 +2548,7 @@
     },
     {
       "id": "exam.speed_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "Speed’s Test",
@@ -2576,6 +2614,7 @@
     },
     {
       "id": "exam.yergason_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "shoulder",
       "name_en": "Yergason’s Test",
@@ -2640,6 +2679,7 @@
     },
     {
       "id": "exam.cozen_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "elbow",
       "name_en": "Cozen’s Test",
@@ -2704,6 +2744,7 @@
     },
     {
       "id": "exam.mills_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "elbow",
       "name_en": "Mill’s Test",
@@ -2769,6 +2810,7 @@
     },
     {
       "id": "exam.tinel_elbow",
+      "tier": "core_exam",
       "exam_type": "physical_sign",
       "region": "elbow",
       "name_en": "Tinel’s Sign (Elbow / Cubital Tunnel)",
@@ -2837,6 +2879,7 @@
     },
     {
       "id": "exam.reverse_phalen",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "wrist_hand",
       "name_en": "Reverse Phalen’s Test (Prayer Test)",
@@ -2902,6 +2945,7 @@
     },
     {
       "id": "exam.finkelstein_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "wrist_hand",
       "name_en": "Finkelstein’s Test",
@@ -2970,6 +3014,7 @@
     },
     {
       "id": "exam.slump_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "lumbar",
       "name_en": "Slump Test",
@@ -3035,6 +3080,7 @@
     },
     {
       "id": "exam.bonnet_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "lumbar",
       "name_en": "Bonnet’s Test",
@@ -3100,6 +3146,7 @@
     },
     {
       "id": "exam.minors_sign",
+      "tier": "core_exam",
       "exam_type": "physical_sign",
       "region": "lumbar",
       "name_en": "Minor’s Sign",
@@ -3165,6 +3212,7 @@
     },
     {
       "id": "exam.faber_patrick",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "hip_sacroiliac",
       "name_en": "FABER (Patrick’s) Test",
@@ -3230,6 +3278,7 @@
     },
     {
       "id": "exam.scour_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "hip_sacroiliac",
       "name_en": "Scour Test (Hip Quadrant Test)",
@@ -3295,6 +3344,7 @@
     },
     {
       "id": "exam.yeoman_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "hip_sacroiliac",
       "name_en": "Yeoman’s Test",
@@ -3359,6 +3409,7 @@
     },
     {
       "id": "exam.ober_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "hip_sacroiliac",
       "name_en": "Ober’s Test",
@@ -3422,6 +3473,7 @@
     },
     {
       "id": "exam.piriformis_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "hip_sacroiliac",
       "name_en": "Piriformis Test (FAIR Test)",
@@ -3489,6 +3541,7 @@
     },
     {
       "id": "exam.valgus_stress_knee",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Valgus Stress Test (Medial Collateral Ligament)",
@@ -3551,6 +3604,7 @@
     },
     {
       "id": "exam.varus_stress_knee",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Varus Stress Test (Lateral Collateral Ligament)",
@@ -3613,6 +3667,7 @@
     },
     {
       "id": "exam.posterior_drawer_knee",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Posterior Drawer Test (PCL)",
@@ -3675,6 +3730,7 @@
     },
     {
       "id": "exam.patellar_grind",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Patellar Grind Test (Clarke’s Sign)",
@@ -3740,6 +3796,7 @@
     },
     {
       "id": "exam.apley_compression",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Apley’s Compression Test (Apley Grind Test)",
@@ -3808,6 +3865,7 @@
     },
     {
       "id": "exam.apley_distraction",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Apley’s Distraction Test",
@@ -3872,6 +3930,7 @@
     },
     {
       "id": "exam.knee_ml_stability",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "knee",
       "name_en": "Medial and Lateral Stability Tests (General Knee Stability)",
@@ -3934,6 +3993,7 @@
     },
     {
       "id": "exam.posterior_drawer_ankle",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "ankle_foot",
       "name_en": "Ankle Posterior Drawer Test",
@@ -3998,6 +4058,7 @@
     },
     {
       "id": "exam.morton_test",
+      "tier": "core_exam",
       "exam_type": "physical_test",
       "region": "ankle_foot",
       "name_en": "Morton’s Test (Metatarsal Squeeze / Mulder’s Maneuver)",

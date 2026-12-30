@@ -131,7 +131,7 @@ check("index.html 載入 js/auto-link.js(在 app.js 之前)", srcs.indexOf("js/a
 check("就診交接寫入時自動補連結", /AcuTingAutoLink[\s\S]{0,400}applyHandoff|applyHandoff[\s\S]{0,1200}AcuTingAutoLink/.test(app));
 check("回補工具:先備份、勾核對才套用(不用 confirm)", /autoLinkBackedUp/.test(app) && /autoLinkChecked/.test(app));
 // ── Phase A(2026-12-02)接線 ──
-check("A3:SOAP 表單存檔也跑自動連結(存的是連結後的那筆)", /const savedNote = soapLinkIx \? soapLinkIx\.A\.applyToNote\(nextNote/.test(app) && /entry\.id === editingSoapId \? savedNote : entry/.test(app) && /\[\.\.\.item\.soapNotes, savedNote\]/.test(app));
+check("A3:SOAP 表單存檔也跑自動連結(存的是連結後的那筆)", /const savedNote = soapLinkIx \? soapLinkIx\.A\.applyToNote\(nextNote/.test(app) && /entry\.id === targetId \? savedNote : entry/.test(app) && /\[\.\.\.item\.soapNotes, savedNote\]/.test(app));
 check("A1/A2:usedIn 支援穴位 / 方劑 / 中藥", /point: "acupointLinks"/.test(app) && /herb: "herbLinks"/.test(app) && /formula: "formulaLinks"/.test(app));
 check("A1:穴位卡兩種版型都掛「我的病例」", (app.match(/useSectionHtml\("point", point\.code, "穴"\)/g) || []).length === 2);
 check("「我的病例」一律寫明使用紀錄不代表療效、列出未判定數", /這是使用紀錄,不代表療效/.test(app) && /未判定 \$\{tally\[""\]\}/.test(app));

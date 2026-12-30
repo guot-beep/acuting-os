@@ -53,11 +53,14 @@
         },
         {
           "note_en": "Thiazide diuretics can increase hypercalcemia risk; corticosteroids and some weight-loss/cholesterol drugs can alter vitamin D status/absorption.",
-          "interaction_flags": [],
+          "interaction_flags": [
+            "hypercalcemia_medication_review"
+          ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
-          }
+          },
+          "note_zh": "噻嗪類利尿劑可能增加高血鈣風險；皮質類固醇及部分減重、降膽固醇藥物可能改變維生素 D 的狀態或吸收。"
         },
         {
           "note_en": "No specific anticoagulant, immunosuppressant, or thyroid-drug interaction is a defining D3 interaction, but medication review remains appropriate.",
@@ -235,11 +238,14 @@
         },
         {
           "note_en": "Metformin and acid-suppressing drugs can reduce B12 status over time.",
-          "interaction_flags": [],
+          "interaction_flags": [
+            "vitamin_b12_medication_review"
+          ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
-          }
+          },
+          "note_zh": "二甲雙胍與抑制胃酸的藥物，長期使用可能使維生素 B12 狀態下降。"
         },
         {
           "note_en": "No characteristic anticoagulant/immunosuppressant/thyroid-drug interaction.",
@@ -327,7 +333,8 @@
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
-          }
+          },
+          "note_zh": "會與部分抗葉酸藥物及抗癲癇藥產生交互作用；須依個別藥物評估。"
         },
         {
           "note_en": "No general anticoagulant or thyroid-drug warning.",
@@ -412,11 +419,14 @@
         },
         {
           "note_en": "May interact with insulin/diabetes treatment.",
-          "interaction_flags": [],
+          "interaction_flags": [
+            "blood_sugar_medication_review"
+          ],
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/coenzyme-q10"
-          }
+          },
+          "note_zh": "可能與胰島素／糖尿病治療產生交互作用。"
         },
         {
           "note_en": "Compatibility with some cancer treatments is uncertain; coordinate with oncology team.",
@@ -773,12 +783,14 @@
         {
           "note_en": "Minerals such as calcium/iron can interfere with levothyroxine absorption if taken too close together.",
           "interaction_flags": [
-            "thyroid"
+            "thyroid",
+            "thyroid_medication_review"
           ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
-          }
+          },
+          "note_zh": "鈣、鐵等礦物質若與左旋甲狀腺素服用時間太近，可能干擾其吸收。"
         }
       ],
       "interaction_focus": {
@@ -853,12 +865,14 @@
         {
           "note_en": "Calcium can reduce absorption of levothyroxine; separate administration per medication guidance.",
           "interaction_flags": [
-            "thyroid"
+            "thyroid",
+            "thyroid_medication_review"
           ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
-          }
+          },
+          "note_zh": "鈣可能降低左旋甲狀腺素的吸收；應依用藥指示分開服用。"
         },
         {
           "note_en": "Also interacts with some antibiotics and bisphosphonates; no defining anticoagulant interaction.",
@@ -1915,12 +1929,14 @@
         {
           "note_en": "Iron can impair levothyroxine absorption; separate dosing per thyroid-medication guidance.",
           "interaction_flags": [
-            "thyroid"
+            "thyroid",
+            "thyroid_medication_review"
           ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
-          }
+          },
+          "note_zh": "鐵可能影響左旋甲狀腺素的吸收；應依甲狀腺用藥指示分開服用。"
         },
         {
           "note_en": "Also interacts with several antibiotics and other medications.",
@@ -2084,12 +2100,14 @@
         {
           "note_en": "High iodine intake can interact with thyroid disease management and thyroid-active drugs; clinician review is warranted.",
           "interaction_flags": [
-            "thyroid"
+            "thyroid",
+            "thyroid_medication_review"
           ],
           "source": {
             "name": "NIH ODS",
             "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
-          }
+          },
+          "note_zh": "高碘攝取可能與甲狀腺疾病的處置及作用於甲狀腺的藥物產生交互作用；應由臨床人員評估。"
         },
         {
           "note_en": "Seaweed products can have highly variable iodine content.",
@@ -2186,11 +2204,14 @@
         },
         {
           "note_en": "Use caution with sedatives and in children without clinical guidance.",
-          "interaction_flags": [],
+          "interaction_flags": [
+            "sedatives_benzodiazepines"
+          ],
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
-          }
+          },
+          "note_zh": "與鎮靜藥併用時須謹慎；兒童未經臨床指導亦應謹慎使用。"
         }
       ],
       "interaction_focus": {
@@ -2286,12 +2307,17 @@
           "note_en": "Can interact with immunosuppressants, sedatives, anticonvulsants, diabetes/BP medicines, and thyroid hormone medications.",
           "interaction_flags": [
             "immunosuppressant",
-            "thyroid"
+            "thyroid",
+            "thyroid_medication_review",
+            "blood_sugar_medication_review",
+            "sedatives_benzodiazepines",
+            "blood_pressure_medications_review"
           ],
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/ashwagandha"
-          }
+          },
+          "note_zh": "可能與免疫抑制劑、鎮靜藥、抗癲癇藥、糖尿病／血壓用藥及甲狀腺素藥物產生交互作用。"
         }
       ],
       "interaction_focus": {
@@ -2559,7 +2585,8 @@
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/st-johns-wort"
-          }
+          },
+          "note_zh": "與血清素類藥物併用可能造成嚴重的血清素相關毒性。"
         },
         {
           "note_en": "Photosensitivity can occur.",
@@ -2986,7 +3013,8 @@
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/green-tea"
-          }
+          },
+          "note_zh": "高劑量綠茶可能降低納多洛爾（nadolol）的體內暴露量；綠茶萃取物可能改變阿托伐他汀的體內暴露量。"
         },
         {
           "note_en": "Caffeine-containing products add stimulant effects.",
@@ -3164,12 +3192,14 @@
         {
           "note_en": "May affect blood sugar and may interfere with blood clotting.",
           "interaction_flags": [
-            "anticoagulant"
+            "anticoagulant",
+            "blood_sugar_medication_review"
           ],
           "source": {
             "name": "NCCIH",
             "url": "https://www.nccih.nih.gov/health/asian-ginseng"
-          }
+          },
+          "note_zh": "可能影響血糖，也可能干擾血液凝固。"
         },
         {
           "note_en": "May worsen autoimmune disorders; medication interaction review is warranted.",

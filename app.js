@@ -1121,6 +1121,10 @@ let selectedPatientCode = "";   // Patient Workspace W1 — read-only, list sele
 let patientSyncError = null;
 let editingCaseId = null;
 let editingSoapId = null;
+/* 修 bug(STATE-04):「新增」一打開表單就先定好這一筆的 id,重送幾次都是同一筆(連點、重試、還原草稿、另一個分頁)。
+ * 草稿會帶著它走。編輯既有的一筆時是 ""。 */
+let newCaseId = "";
+let newSoapId = "";
 let isSyncingPointHash = false;
 
 const searchInput = document.querySelector("#searchInput");
@@ -1214,6 +1218,8 @@ const caseDraftBanner = document.querySelector("#caseDraftBanner");
 const soapDraftBanner = document.querySelector("#soapDraftBanner");
 const caseSaveError = document.querySelector("#caseSaveError");
 const soapSaveError = document.querySelector("#soapSaveError");
+const soapCarryReview = document.querySelector("#soapCarryReview");
+let soapCarryAck = new Set();   // 這次開表單後,已經按過「看過了」的那幾項(內容變了就要重看)
 const agentExposureDialog = document.querySelector("#agentExposureDialog");
 const agentExposureForm = document.querySelector("#agentExposureForm");
 const environmentalExposureDialog = document.querySelector("#environmentalExposureDialog");
@@ -1302,7 +1308,8 @@ document.querySelector("#modeBilingualBtn")?.addEventListener("click", () => set
 document.querySelector("#modeEnglishBtn")?.addEventListener("click", () => setContentMode("english"));
 document.querySelector("#homeSearchBtn").addEventListener("click", runHomeSearch);
 homeSearch.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") runHomeSearch();
+  // 要擋預設動作:補充劑、檢查卡一打開焦點就在「返回」鈕上,同一下 Enter 會接著按掉它(2026-12-29 瀏覽器實測抓到)
+  if (event.key === "Enter") { event.preventDefault(); runHomeSearch(); }
   if (event.key === "Escape") clearGlobalResults();
 });
 
@@ -1311,7 +1318,6 @@ homeSearch.addEventListener("keydown", (event) => {
    shows categorized results directly under the hero search, so studying is
    "type -> see -> click", no scrolling through sections. */
 const globalResultsEl = document.querySelector("#globalResults");
-const GR_PER_GROUP = 6;
 // 打字的 110ms debounce timer。放在模組層是因為 clearGlobalResults 要能取消它:
 // 以前它關在 if (globalResultsEl) {…} 區塊裡,Enter 開卡後 110ms timer 才到,把剛關掉的下拉又畫回來(審查 M3;main 也有)。
 let grTimer = null;
@@ -1319,12 +1325,6 @@ let grTimer = null;
 function knowledgeRecords(key) {
   const k = globalThis.ACUTING_KNOWLEDGE || {};
   return (k[key] && k[key].records) || [];
-}
-
-// Fields vary between array and string across datasets; flatten to text safely.
-function txt(v) {
-  if (Array.isArray(v)) return v.map((x) => (x && typeof x === "object" ? Object.values(x).join(" ") : x)).join(" ");
-  return v == null ? "" : String(v);
 }
 
 function modeText(bilingual, english) {
@@ -1335,148 +1335,9 @@ function modeSpan(bilingual, english) {
   return `<span data-mode-text data-bilingual="${escapeAttribute(bilingual)}" data-english="${escapeAttribute(english)}">${escapeHtml(modeText(bilingual, english))}</span>`;
 }
 
-function scoreMatch(q, ...fields) {
-  const hay = fields.filter(Boolean).map((v) => String(v).toLowerCase());
-  for (const h of hay) if (h === q) return 0;          // exact
-  for (const h of hay) if (h.startsWith(q)) return 1;  // prefix
-  const joined = hay.join("  ");
-  return joined.includes(q) ? 2 : -1;                  // substring / miss
-}
-
-/* 身分欄 vs 內文欄(2026-09-07,包 A 修正)
- * 以前八類的欄位全丟進同一個 scoreMatch:「失眠」在申脈的病症標籤裡是 exact,在失眠
- * 病症卡的名字裡也是 exact,兩個 0 分並列,再靠固定的類別順序(穴位第一)決定 Enter
- * 開哪個 —— 於是「失眠」開了申脈、「黃耆」開了當歸六黃湯(組成含黃耆,方劑排在中藥前)。
- * 身分(id / code / 名字 / 拼音 / 別名)命中永遠要贏內文(功效、主治、組成、標籤)命中:
- * 0–2 給身分,3–5 給內文;同分才看類別順序。 */
-const squashSpaces = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
-function scoreRecord(q, identity, body) {
-  const idScore = scoreMatch(q, ...identity);
-  if (idScore >= 0) return idScore;
-  // 拼音帶不帶空格算同一個身分:「tai chong」= Taichong、「he gu」= Hegu、「T 11.01」= T11.01。
-  // 舊路 findExactPoint 兩邊都去空白再比;09-07 第一版把舊路砍了卻沒把這條搬過來,
-  // 673 個帶空格的穴位拼音查詢從能開變成找不到、59 個開到形近的方/藥(審查 H1)。
-  const idSquashed = scoreMatch(squashSpaces(q), ...identity.filter(Boolean).map(squashSpaces));
-  if (idSquashed >= 0) return idSquashed;
-  const bodyScore = scoreMatch(q, ...body);
-  return bodyScore >= 0 ? bodyScore + 3 : -1;
-}
-
-// 「cond.pcos」的身分也包括 pcos、「formula.gui_zhi_tang」也包括 gui zhi tang:
-// 第一個點號之後的全部(底線換空白)就是這筆的名字,打 PCOS 應該命中病症卡本身,
-// 而不是標題以 PCOS 開頭的鑑別表。穴位代碼(LI4、T88.07)不走這條:沒有命名空間前綴,回空字串。
-function idSlug(id) {
-  const s = String(id || "");
-  const dot = s.indexOf(".");
-  return dot >= 0 ? s.slice(dot + 1).replace(/_/g, " ") : "";
-}
-
-// 類別順序只在同分時才有意義;它也是 renderGlobalResults 分組順序的第二把尺。
-// 病症、症狀排在穴位前:打「感冒」是要看感冒這個病,不是董氏「感冒一穴」(兩邊都是 prefix,同分;審查 M1)。
-// 穴位代碼 / 穴名 exact 命中的查詢(LI4、合谷)不受影響,因為那時只有穴位是 0 分。
-// 證型(patterns)排在病症/症狀後、穴位前:「血虛」「肝鬱」這種辨證用語要開證型卡,不是標籤含它的穴位或方。
-const GR_GROUP_ORDER = ["conditions", "symptoms", "patterns", "points", "formulas", "herbs", "cases", "pharmDrugs", "comparisons"];
-const GR_KIND_BY_GROUP = { points: "point", formulas: "formula", herbs: "herb", conditions: "condition", cases: "case", symptoms: "symptom", patterns: "pattern", pharmDrugs: "pharm", comparisons: "comparison" };
-function grGroupOrder(key) {
-  const order = GR_GROUP_ORDER.indexOf(key);
-  if (order < 0) throw new Error(`unifiedSearch: 分組 ${key} 沒登記在 GR_GROUP_ORDER`);   // 漏登記會讓下拉第一列和 Enter 開的分岔(審查 M7)
-  return order;
-}
-
+// 比對、排名、「Enter 開哪一筆」都在 js/search-core.js(純函式);這裡只把這一頁的資料交給它。
 function unifiedSearch(rawQuery) {
-  const q = String(rawQuery || "").trim().toLowerCase();
-  if (q.length < 1) return null;
-  const pick = (list, mapIdentity, mapBody) => {
-    const scored = [];
-    for (const rec of list) {
-      // 退役卡(review_status deprecated)不進搜尋:身分優先之後它們會用自己的名字排到第一名,
-      // 列上又長得跟活卡一樣(「蘇子」開了退役的 herb.su_zi;審查 M2)。資料層不濾,這裡濾。
-      if (rec && (rec.review_status === "deprecated" || rec.reviewStatus === "deprecated")) continue;
-      const s = scoreRecord(q, mapIdentity(rec), mapBody(rec));
-      if (s >= 0) scored.push({ s, rec });
-    }
-    scored.sort((a, b) => a.s - b.s);   // 穩定排序:同分保留資料順序
-    return { total: scored.length, best: scored.length ? scored[0].s : Infinity, items: scored.slice(0, GR_PER_GROUP).map((x) => x.rec) };
-  };
-
-  const symptomNames = new Map(knowledgeRecords("symptoms").map((s) => [s.id, `${s.name_zh || ""} ${s.name_en || ""}`]));
-  return {
-    // Tags are kept short precisely so they can be searched and joined, but the
-    // point index never included them — the 151 restored/translated tags were
-    // unreachable from search, which defeats the reason for keeping them short.
-    // 別名 and the 特定穴 identity were missing too: 「合谷」 is also 虎口, and
-    // 「郄穴」 is how you look for the acute-condition points.
-    // 第二個函式 = 身分欄,第三個 = 內文欄(見 scoreRecord)。
-    // 舊穴位目錄(getFilteredPoints)搜得到的欄位這裡都要有,舊路已拿掉,這是唯一的入口(審查 H2):
-    // standardCode 是董氏的顯示代碼(「T 11.01」),aliases 是別名陣列;位置/解剖/區域/英文主治/證據/注意 進內文。
-    points: pick(points,
-      (p) => [p.code, p.standardCode, p.nameZh, p.nameEn, p.pinyin, txt(p.otherNamesZh), txt(p.aliases)],   // 別名:「合谷」也是虎口
-      (p) => [p.meridian, p.region, p.standardRegion, p.standardZone, p.location, p.locationEn,
-        txt(p.functions), txt(p.patterns), txt(p.functionsEn), txt(p.patternsEn), txt(p.anatomy),
-        txt(p.actionTagsZh), txt(p.actionTagsEn), txt(p.diseaseTagsZh), txt(p.diseaseTagsEn),
-        txt(p.pointIdentityZh), txt(p.pointIdentityEn), p.evidence, p.cautions]),   // 特定穴身分(郄穴)是分類不是名字
-    formulas: pick(knowledgeRecords("formulas"),
-      (f) => [f.name_zh, f.name_en, f.pinyin, f.id, idSlug(f.id), txt(f.aliases_zh)],
-      (f) => [f.category_zh, f.category, txt(f.pattern_indications_zh), txt(f.composition)]),
-    herbs: pick(knowledgeRecords("herbs"),
-      (h) => [h.name_zh, h.name_en, h.pinyin, h.id, idSlug(h.id),
-        txt(h.aliases_zh),    // variant characters (三稜 -> 三棱) must still find the herb
-        txt(h.aliases_en)],   // 「Ma Zi Ren」是火麻仁的英文別名,不該開麻子仁丸(審查 M4)
-      (h) => [h.category, txt(h.channels_entered), txt(h.functions_zh || h.functions), txt(h.modern_use_tags),
-        // condition tags and indications are what a symptom search actually hits
-        // (clicking 腰膝痠痛 on a card searches for it and must find these herbs)
-        txt(h.condition_tags_zh), txt(h.condition_tags_en), txt(h.indications_zh),
-        txt(h.modern_functions_zh), txt(h.actions_en)]),
-    // 內文只比對卡上看得到的字:摘要與症狀標籤。以前比對 tcm_patterns —— 那是匯入的通用分型,卡上不印,
-    // 69 張卡共用同樣幾組字,搜「勃起」會跳出原發性痛經、五十肩等 44 張(2026-12-24 修 bug)。
-    conditions: pick(knowledgeRecords("conditionCanon"),
-      (c) => [c.name_zh, c.name_en, c.id, idSlug(c.id), txt(c.aliases_zh), txt(c.aliases_en)],
-      (c) => [c.category, c.summary_zh, ...(c.sign_symptom_ids || []).map((id) => symptomNames.get(id))]),
-    cases: pick(clinicalCases,
-      (c) => [c.patientCode, c.caseTitle],
-      (c) => [c.chiefComplaint, txt(c.westernConditions), txt(c.tcmPatterns)]),
-    // UI/UX P1#6 (2026-08-23): symptoms / pharm drugs / comparison tables each
-    // have their own workspace but were unreachable from the home search —
-    // typing 「頭痛」 or a drug name said "not found" while the card existed.
-    symptoms: pick(knowledgeRecords("symptoms"),
-      (s) => [s.name_zh, s.name_en, s.pinyin, s.id, idSlug(s.id), txt(s.aliases_zh), txt(s.aliases_en)],
-      () => []),
-    pharmDrugs: pick(knowledgeRecords("pharmDrugs"),
-      (d) => [d.name_zh, d.name_en, d.id, idSlug(d.id), txt(d.brand_names_en)],
-      (d) => [d.mechanism_zh, d.mechanism_en]),
-    comparisons: pick(knowledgeRecords("comparisons"),
-      (c) => [c.title_zh, c.title_en, c.id, idSlug(c.id)],
-      (c) => [txt(c.compares)]),
-    // 證型(2026-09-09 修正):搜尋框 placeholder 從 08-11 起就寫「例:血虛」,但證型從來不在搜尋範圍,
-    // 「血虛」開的是內文含它的潤腸丸。patternLibrary 是證型大卡(openPattern)讀的那一份;patternRegistry 是 id 權威、
-    // 但沒有卡可開,所以搜尋只走 patternLibrary。
-    patterns: pick(knowledgeRecords("patternLibrary"),
-      (p) => [p.name_zh, p.name_en, p.id, idSlug(p.id), txt(p.aliases_zh), txt(p.aliases_en)],
-      (p) => [txt(p.key_signs_zh), txt(p.treatment_principle_zh)]),
-  };
-}
-
-/* 全站最佳命中:各類別自己最好的那一筆裡分數最低者,同分依 GR_GROUP_ORDER。
- * Enter / 搜尋鈕 / 卡片上的搜尋標籤 都開這一筆,而它就是下拉的第一列
- * (renderGlobalResults 用同一把尺排分組),看到什麼就開什麼。 */
-function bestGlobalResult(res) {
-  if (!res) return null;
-  let best = null;
-  for (const key of Object.keys(res)) {
-    const g = res[key];
-    const order = grGroupOrder(key);
-    if (!g || !g.items.length) continue;
-    if (!best || g.best < best.score || (g.best === best.score && order < best.order)) best = { key, order, score: g.best, rec: g.items[0] };
-  }
-  return best;
-}
-
-// Enter 開的那一筆要能不經 DOM 直接開(審查 M8):這裡把搜尋記錄轉成 openSearchTarget 要的欄位。
-function searchTargetData(key, rec) {
-  if (key === "points") return { code: rec.code };
-  if (key === "cases") return { code: rec.patientCode || "" };
-  if (key === "symptoms") return { id: rec.id, name: rec.name_zh || rec.name_en || "" };
-  return { id: rec.id };
+  return AcuTingSearch.search(rawQuery, { points, cases: clinicalCases, records: knowledgeRecords });
 }
 
 // `name` is escaped, so callers cannot smuggle markup through it — that is the
@@ -1521,14 +1382,14 @@ function renderGlobalResults(rawQuery) {
   if (!res) { clearGlobalResults(); return; }
 
   const groups = [];
-  // 分組順序 = 各組最佳分數(身分命中在前、內文命中在後),同分才照 GR_GROUP_ORDER。
-  // 這樣第一列永遠是 bestGlobalResult 那一筆,Enter 開的和眼睛看到的一致。
+  // 分組順序 = 各組最佳分數(身分命中在前、內文命中在後),同分才照 AcuTingSearch.GROUP_ORDER。
+  // 這樣第一列永遠是 AcuTingSearch.best 那一筆,Enter 開的和眼睛看到的一致。
   const group = (key, title, obj, render) => {
     if (!obj.items.length) return;
     const rows = obj.items.map(render).join("");
     const more = obj.total > obj.items.length
       ? `<p class="gr-more">${escapeHtml(modeText(`還有 ${obj.total - obj.items.length} 筆…輸入更精確的字`, `${obj.total - obj.items.length} more results… keep typing to narrow the search`))}</p>` : "";
-    groups.push({ best: obj.best, order: grGroupOrder(key), html: `<section class="gr-group" aria-label="${escapeAttribute(title)}"><h3 class="gr-group__title">${title}（${obj.total}）</h3>${rows}${more}</section>` });
+    groups.push({ best: obj.best, order: AcuTingSearch.groupOrder(key), html: `<section class="gr-group" aria-label="${escapeAttribute(title)}"><h3 class="gr-group__title">${title}（${obj.total}）</h3>${rows}${more}</section>` });
   };
 
   group("points", modeText("穴位 Acupoints", "Acupoints"), res.points, (p) =>
@@ -1552,22 +1413,28 @@ function renderGlobalResults(rawQuery) {
       [sy.name_en, sy.pinyin].filter(Boolean).join(" · "), { id: sy.id, name: sy.name_zh || sy.name_en || "" }));
   group("pharmDrugs", modeText("西藥 Drugs", "Drugs"), res.pharmDrugs, (d) =>
     grItem("pharm", modeText("西藥", "Drug"), "", `${d.name_zh || d.name_en || d.id}`,
-      [d.name_en, txt(d.brand_names_en)].filter(Boolean).join(" · "), { id: d.id }));
+      [d.name_en, AcuTingSearch.txt(d.brand_names_en)].filter(Boolean).join(" · "), { id: d.id }));
   group("patterns", modeText("證型 Patterns", "Patterns"), res.patterns, (p) =>
     grItem("pattern", modeText("證型", "Pattern"), "", `${p.name_zh || p.name_en || p.id}`,
       p.name_en || "", { id: p.id }));
   group("comparisons", modeText("辨證鑑別 Comparisons", "Comparisons"), res.comparisons, (cp) =>
     grItem("comparison", modeText("鑑別", "Compare"), "", `${cp.title_zh || cp.title_en || cp.id}`,
       cp.title_en || "", { id: cp.id }));
+  group("supplements", modeText("補充劑 Supplements", "Supplements"), res.supplements, (s) =>
+    grItem("supplement", modeText("補充劑", "Supplement"), "", modeText(s.name_zh || s.name_en, s.name_en || s.name_zh),
+      modeText(s.name_en || "", AcuTingSearch.txt(s.aliases)), { id: s.id }));
+  group("exams", modeText("理學檢查 Physical exams", "Physical exams"), res.exams, (x) =>
+    grItem("exam", modeText("檢查", "Exam"), "", modeText(x.name_zh || x.name_en, x.name_en || x.name_zh),
+      modeText(x.name_en || "", AcuTingSearch.txt(x.aliases)), { id: x.id }));
 
   if (!groups.length) {
     // 病例讀不到(例如還沒輸入通行碼)時沒有找過病例,不准說「找不到病例」
     globalResultsEl.innerHTML = `<p class="gr-empty">${escapeHtml(window.__acutingBootIntegrityError ? modeText(
-      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥或鑑別表。病例沒有載入,這次沒有搜尋病例。`,
-      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、症狀、西藥、鑑別表、補充劑或理學檢查。病例沒有載入,這次沒有搜尋病例。`,
+      `No acupoints, formulas, herbs, conditions, patterns, symptoms, drugs, comparison tables, supplements, or physical exams found for “${rawQuery.trim()}”. Cases are not loaded and were not searched.`
     ) : modeText(
-      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥或鑑別表。`,
-      `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, or comparison tables found for “${rawQuery.trim()}”.`
+      `找不到「${rawQuery.trim()}」相關的穴位、方劑、中藥、病症、證型、病例、症狀、西藥、鑑別表、補充劑或理學檢查。`,
+      `No acupoints, formulas, herbs, conditions, patterns, cases, symptoms, drugs, comparison tables, supplements, or physical exams found for “${rawQuery.trim()}”.`
     ))}</p>`;
   } else {
     groups.sort((a, b) => a.best - b.best || a.order - b.order);
@@ -1680,6 +1547,14 @@ function openSearchTarget(kind, data) {
   if (kind === "pattern") {
     if (openKnowledgeRecord("pattern", data.id)) return;   // api.openPattern:證型大卡(modal)
     goToSection("ws/condition");                            // API 還沒載入時的退路:證型住在病症 workspace
+    return;
+  }
+  if (kind === "exam") {
+    globalThis.ACUTING_KNOWLEDGE_API?.openExam?.(data.id);
+    return;
+  }
+  if (kind === "supplement") {
+    globalThis.AcuTingSupplementCard?.open(data.id, modeText, contentMode === "english");
     return;
   }
   if (kind === "symptom" || kind === "comparison") {
@@ -1840,8 +1715,8 @@ viewTabs.forEach((button) => {
 bodyCanvas?.addEventListener("click", handleModelClick);
 form.addEventListener("submit", saveFromForm);
 deleteBtn.addEventListener("click", deleteCurrent);
-caseForm.addEventListener("submit", saveCaseFromForm);
-soapForm.addEventListener("submit", saveSoapFromForm);
+caseForm.addEventListener("submit", (event) => submitOnce(event, saveCaseFromForm));
+soapForm.addEventListener("submit", (event) => submitOnce(event, saveSoapFromForm));
 // D38 第 0 期:處方欄下方即時交互檢查 —— 方劑/中藥/西藥選單一變就重算(不擋存檔、不跳視窗)
 soapForm.addEventListener("linkpicker:change", (e) => {
   if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
@@ -1865,7 +1740,7 @@ soapForm.addEventListener("click", (e) => {
 });
 // FIX A — throttled draft autosave (see wireDraftAutosave near openCaseEditor/
 // openSoapEditor for the read/restore/clear side of this).
-wireDraftAutosave(caseForm, CASE_DRAFT_KEY, () => editingCaseId || "new", caseDraftBanner);
+wireDraftAutosave(caseForm, CASE_DRAFT_KEY, () => editingCaseId || "new", caseDraftBanner, () => newCaseId);
 
 /* 發病時間的即時解讀。存檔前就看得到系統會怎麼理解這句話 ——
  * 「按了儲存才跳錯誤」在門診是很貴的:她已經在講下一件事了。 */
@@ -1886,7 +1761,7 @@ function updateOnsetApproxHint() {
   }
 }
 caseForm?.elements?.onsetApprox?.addEventListener("input", updateOnsetApproxHint);
-wireDraftAutosave(soapForm, SOAP_DRAFT_KEY, () => `${selectedCaseId || ""}:${editingSoapId || "new"}`, soapDraftBanner);
+wireDraftAutosave(soapForm, SOAP_DRAFT_KEY, () => `${selectedCaseId || ""}:${editingSoapId || "new"}`, soapDraftBanner, () => newSoapId);
 // FIX B — native "invalid" event fires (capture phase; it does not bubble)
 // on every :invalid field when the browser blocks an attempted submit. We
 // only surface the FIRST one so the message/scroll doesn't thrash across
@@ -2252,7 +2127,7 @@ function caseDeepText(item) {
 function homeSearchDestination(query) {
   const q = String(query || "").trim();
   if (!q) return { kind: "empty" };
-  const best = bestGlobalResult(unifiedSearch(q));
+  const best = AcuTingSearch.best(unifiedSearch(q));
   if (best) return { kind: "open", key: best.key, rec: best.rec };
   if (clinicalCases.some((item) => caseDeepText(item).includes(q.toLowerCase()))) return { kind: "cases" };
   return { kind: "empty" };
@@ -2264,7 +2139,7 @@ function runHomeSearch() {
   renderGlobalResults(query);
   const dest = homeSearchDestination(query);
   if (dest.kind === "open") {
-    openSearchTarget(GR_KIND_BY_GROUP[dest.key], searchTargetData(dest.key, dest.rec));   // 不經 DOM,測試測的就是畫面開的
+    openSearchTarget(AcuTingSearch.KIND_BY_GROUP[dest.key], AcuTingSearch.targetData(dest.key, dest.rec));   // 不經 DOM,測試測的就是畫面開的
     return;
   }
   if (dest.kind === "cases") {
@@ -2362,7 +2237,7 @@ function handlePointHashChange(event) {
     return;
   }
   const openedPoint = applyPointHash();
-  render({ keepCaseReading: Boolean(openingReference || returningToCase) });
+  render({ keepCaseReading: Boolean(openingReference || returningToCase), navigation: true });
   if (openedPoint) document.querySelector("#acupunctureWorkspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -2516,7 +2391,7 @@ function persistClinicalCases(opts) {
             .then(() => { patientSyncError = null; renderPatientsWorkspace(); })
             .catch((e) => {
               patientSyncError = String((e && e.message) || e);
-              console.error("syncPendingPatients failed (will retry next save):", e);
+              console.error(`syncPendingPatients failed (will retry next save): ${errorKind(e)}`);
               renderPatientsWorkspace();
             });
         }
@@ -2792,24 +2667,56 @@ function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(points, null, 2));
 }
 
+/* 換頁(hashchange)時要去哪一個 workspace;不是換頁、或問不出來 → null,render() 就照舊全部畫。
+ * 每個 workspace 的內容只有在「正要去那一頁」時才需要跟著換頁重畫:其他頁都藏著,內容也沒有變。
+ * 2026-12-29 量到:去病例頁、回首頁都會重建藏著的 947 張穴位卡(13,779 個節點);切到任何一頁都會重畫藏著的經脈頁與資料品質頁。
+ * 資料、語言、篩選改變呼叫的是不帶 navigation 的 render(),照舊全部重畫;所以進去看到的永遠是剛畫的。
+ * 規則照 js/router.js 的 route() 抄,四種網址都要有。讀網址、不讀 activeWs:app.js 的 hashchange 監聽器跑在 router 之前,
+ * 那一刻 activeWs 還是上一頁;只有目標不在任何 workspace 裡時 router 才會留在原頁,這裡也照著回 activeWs。 */
+function navigationDestination(options) {
+  if (!options || !options.navigation) return null;
+  const active = document.body.dataset.activeWs;
+  if (active === undefined) return null;   // router.js 沒載到:所有 section 同時攤開,不准省
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#ws/")) return hash.slice(4);
+  if (hash.startsWith("#point/")) return ACU_WORKSPACE;
+  if (hash.length > 1) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
+    if (target) { const host = target.closest("section[data-workspace]"); return host ? host.getAttribute("data-workspace") : active; }
+  }
+  return "home";
+}
+
 function render(options) {
+  const destination = navigationDestination(options);
+  const needs = (ws) => destination === null || destination === ws;
+  const skipDirectory = !needs(ACU_WORKSPACE);
   updateContentModeUI();
   updateModuleNavigation();
   hydrateFilters();
   renderOsStatus();
-  renderDatabaseHealth();
+  if (needs("quality")) renderDatabaseHealth();
   renderKnowledgeCounts();   // CS2
-  if (!options?.keepCaseReading) renderClinicalCases();
-  renderPatientsWorkspace();   // Patient Workspace W1
+  // 病例與病人兩頁:要進去時才畫。改病例、匯入、切語言都走不帶 navigation 的 render(),照舊立刻更新;
+  // 從別頁跳進病例的每一條路最後都經過 hashchange,所以進去看到的一定是剛畫的(2026-12-29 逐條查過)。
+  if (needs("cases") && !options?.keepCaseReading) renderClinicalCases();
+  if (needs("patients")) renderPatientsWorkspace();   // Patient Workspace W1
   renderBackupBanner();   // CS1
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
   // 雲端還沒接上時它自己不畫(查不到時使用者看到的是「沒有這條橫幅」,不是假提醒)。
   if (window.AcuTingHerbInventoryUI && typeof window.AcuTingHerbInventoryUI.renderReviewReminder === "function") window.AcuTingHerbInventoryUI.renderReviewReminder();
-  renderDirectoryFilters();
-  renderSystemToggleDrawer();
-  renderChannelsWorkspace();
-  const filtered = getFilteredPoints();
+  if (!skipDirectory) { renderDirectoryFilters(); renderSystemToggleDrawer(); }
+  if (needs("channels")) renderChannelsWorkspace();
   const detailMode = isPointDetailMode();
+  if (skipDirectory) {
+    // 這幾樣照舊每次收:class 掛在 body 上,別頁也看得到;單穴頁的內容不留在隱藏區裡。
+    document.body.classList.toggle("point-detail-mode", detailMode);
+    if (cardsEl) cardsEl.hidden = false;
+    if (detailCard) { detailCard.hidden = true; detailCard.innerHTML = ""; }
+    return;
+  }
+  const filtered = getFilteredPoints();
   // In detail mode the hash owns the selection. Clamping it to the browse
   // list meant that opening #point/SP6 while the list was filtered to
   // 董氏奇穴 rendered points[0] (睛明) instead — the wrong point, silently.
@@ -5935,7 +5842,15 @@ function moxaHeroFact(point) {
   const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
     : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
     : ["依體質與病勢判斷", "Based on presentation and contraindications"];
-  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? withholdDepth(point, heroCautionEn(point)) || en : withholdDepth(point, point.cautions) || zh);
+}
+/* 修 bug(SAFE-02,安全):中文頂端格印這一穴的注意事項,英文模式卻只印一句通用話(948 穴裡 912 穴)。
+ * 印這張卡下面已經有的英文;沒有英文就照印中文原文並標明,不能因為沒翻譯就不提。 */
+function heroCautionEn(point) {
+  const en = point.pointCautionsEn;
+  const own = (Array.isArray(en) ? en.filter(Boolean).join("\n") : String(en || "")).trim();
+  const zh = String(point.cautions || "").trim();
+  return own || (zh ? `(source text, Chinese) ${zh}` : "");
 }
 
 /* 頂端格只准照這張卡自己的文字寫。
@@ -7896,7 +7811,9 @@ function renderInteractionCheckCard(item, opts = {}) {
     const m = /^dailymed:([0-9a-f-]{36})/i.exec(s);
     return m
       ? `<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${escapeHtml(m[1])}" target="_blank" rel="noopener">DailyMed 標籤</a>`
-      : escapeHtml(s);
+      : /^(nccih|official-database):https:\/\/(www\.nccih\.nih\.gov|medlineplus\.gov)\//.test(s)
+        ? `<a href="${escapeHtml(s.slice(s.indexOf(":") + 1))}" target="_blank" rel="noopener">${/^nccih/.test(s) ? "NCCIH" : "MedlinePlus"}</a>`
+        : escapeHtml(s);
   }).join(" · ");
   const parts = [];
   // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
@@ -12196,7 +12113,7 @@ function restoreFormDraft(form, fields) {
       if (Array.isArray(rows.prePostScores)) window.AcuTingPrePostUI?.render(rows.prePostScores);
       if (Array.isArray(rows.examFindings)) renderSoapExamSection(rows.examFindings);
     } catch (e) {
-      console.error("draft restore: repeatable rows unreadable", e);
+      console.error(`draft restore: repeatable rows unreadable (${errorKind(e)})`);
     }
   }
 }
@@ -12216,11 +12133,13 @@ function allDrafts(key) {
     return {};
   }
 }
-/* 打字當下就把「這一筆的表單」拍下來(draftPending),一秒後寫的是那份快照 —— 她可能已經關掉、開了下一位病人。 */
+/* 打字當下就把「這一筆的表單」拍下來(draftPending)並寫進去;沒寫成的留到關頁前再試一次。 */
 function flushDraft(key, form) {
   const mine = form.draftPending;
-  form.draftPending = null;
-  return mine ? writeDraft(key, mine) : { ok: true };
+  if (!mine) return { ok: true };
+  const res = writeDraft(key, mine);
+  if (res.ok) form.draftPending = null;
+  return res;
 }
 function readDraft(key) {
   flushDraft(key, key === SOAP_DRAFT_KEY ? soapForm : caseForm);
@@ -12250,13 +12169,13 @@ function writeDraft(key, mine) {
     catch { localStorage.setItem(key, JSON.stringify({ drafts: { [context]: mine } })); }   // 空間不夠:至少留住正在寫的這份
     return { ok: true };
   } catch (e) {
-    console.error(`draft autosave failed (${key}):`, e);
+    console.error(`draft autosave failed (${key}): ${errorKind(e)}`);
     return { ok: false, message: String((e && e.message) || e) };
   }
 }
 
 function clearDraft(key) {
-  // 打完字一秒內就存:還沒寫的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
+  // 還沒寫成的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
   const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
   if (form.draftPending && form.draftPending.context === draftContextOf(key)) form.draftPending = null;
   try {
@@ -12266,32 +12185,62 @@ function clearDraft(key) {
   } catch { /* best-effort only */ }
 }
 
-// ~1s throttle: the first "input" after a save/restore starts a timer: any
-// further keystrokes within that window are absorbed, one write fires when
-// it elapses. Re-arms on the next input after that. getContext() is called
-// at write time (not bind time) so it always reflects whichever case/SOAP
-// note is currently open in the dialog.
-function wireDraftAutosave(form, key, getContext, bannerEl) {
-  let warned = false;   // 只警告一次,不要每秒重畫同一句
-  let timer = null;
-  form.addEventListener("input", () => {
-    const context = getContext();
-    if (form.draftPending && form.draftPending.context !== context) flushDraft(key, form);   // 上一位病人還沒寫的先寫
-    form.draftPending = { context, savedAt: new Date().toISOString(), fields: serializeFormDraft(form), base: form.draftBase || null };
-    if (timer) return;
-    timer = setTimeout(() => {
-      timer = null;
-      const res = flushDraft(key, form);
-      if (res.ok) { warned = false; return; }
-      if (warned || !bannerEl) return;
-      warned = true;
-      // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
-      // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
-      bannerEl.hidden = false;
-      bannerEl.classList.add("draft-banner-error");
-      bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
-    }, 1000);
-  });
+// 修 bug(STATE-03):每一次輸入當下就寫。原本等一秒才寫,那一秒內重新整理、當機或手機收掉分頁,字就沒了;
+// 瀏覽器的關閉事件不保證會來,所以不拿它當主要手段,只在上一次沒寫成(空間不夠)時多試一次。
+// 12 份草稿時每個字 P95 約 12 ms(scripts/validate-save-integrity.js draft-cost)。
+// getContext() is called at write time (not bind time) so it always reflects
+// whichever case/SOAP note is currently open in the dialog.
+function wireDraftAutosave(form, key, getContext, bannerEl, getNewId) {
+  let warned = false;   // 只警告一次,不要每個字重畫同一句
+  const save = () => {
+    if (!form.closest("dialog")?.open) return;   // 關掉對話框時欄位還會補送 change:剛存好的不要又變成草稿
+    form.draftPending = { context: getContext(), savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null };
+    const res = flushDraft(key, form);
+    if (res.ok) { warned = false; return; }
+    if (warned || !bannerEl) return;
+    warned = true;
+    // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
+    // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
+    bannerEl.hidden = false;
+    bannerEl.classList.add("draft-banner-error");
+    bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
+  };
+  form.addEventListener("input", save);
+  form.addEventListener("linkpicker:change", save);   // 選單選的卡片連結不會送 input
+  const retry = () => { flushDraft(key, form); };
+  window.addEventListener("pagehide", retry);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") retry(); });
+}
+
+/* 錯誤只留種類,不留訊息:JSON 解析錯誤的訊息會夾一段原文(病歷)。 */
+function errorKind(e) {
+  return (e && e.name) || "Error";
+}
+
+/* 修 bug(STATE-04):一次儲存只跑一次。存檔是同步的,慢網路時多按的幾下會排隊,等存完才一起送進來:
+ * 那時視窗已經關了(存到了)就不理;還開著(沒存到)就鎖一下再放開,讓她看完訊息自己決定要不要重試。
+ * 用 aria-disabled 不用 disabled:disabled 會把鍵盤焦點丟掉。 */
+function submitOnce(event, save) {
+  event.preventDefault();
+  const target = event.currentTarget, dialog = target.closest("dialog");
+  if (!dialog.open || target.dataset.saving) return;
+  const button = target.querySelector('button[type="submit"]');
+  target.dataset.saving = "1";
+  button?.setAttribute("aria-disabled", "true");
+  try { save(event); } finally {
+    if (dialog.open) setTimeout(() => releaseSave(target), 350); else releaseSave(target);
+  }
+}
+function releaseSave(target) {
+  delete target.dataset.saving;
+  target.querySelector('button[type="submit"]')?.removeAttribute("aria-disabled");
+}
+/* 這一筆「新增」是不是已經存過(另一個分頁存了、或存了但回應沒回來)。存過就問要不要更新那一筆,不另開一筆。
+ * 回傳 { stop } 或 { id }:id 是要更新的那一筆,"" 代表真的是新的。 */
+function alreadySaved(records, newId, what) {
+  if (!newId || !(records || []).some((r) => r.id === newId)) return { id: "" };
+  return confirm(modeText(`這筆新${what}已經存過了,不會再新增一筆。\n按「確定」用現在表單的內容更新它;按「取消」不存,表單留著。`,
+    `This new ${what === "病例" ? "case" : "SOAP note"} is already saved, so no second copy will be made.\nOK: update it with what is on the form now. Cancel: do not save, keep the form open.`)) ? { id: newId } : { stop: true };
 }
 
 function formatDraftTimestamp(iso) {
@@ -12359,6 +12308,7 @@ function wireSubmitFailureFeedback(form, errorEl) {
 
 function openCaseEditor(item = null) {
   editingCaseId = item?.id || null;
+  newCaseId = item ? "" : createId("case");
   document.querySelector("#caseDialogTitle").textContent = item ? `編輯 ${AcuTingCaseSearch.caseLabelText(item) || item.patientCode}` : "新增病例";
   deleteCaseBtn.hidden = !item;
   const fallback = {
@@ -12447,6 +12397,7 @@ function openCaseEditor(item = null) {
   const caseDraft = readDraft(CASE_DRAFT_KEY);
   if (caseDraft && caseDraft.context === caseDraftContext) {
     renderDraftBanner(caseDraftBanner, caseDraft, () => {
+      if (!editingCaseId && caseDraft.newId) newCaseId = caseDraft.newId;   // 還原的是同一次新增
       restoreFormDraft(caseForm, caseDraft.fields);   // handles checkbox groups (raceEthnicity/previousTreatment) via setCheckboxGroup internally
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       syncCaseCategoryQuickPick(caseForm.elements.caseCategory.value);
@@ -12716,14 +12667,17 @@ function saveCaseFromForm(event) {
   }
 
   const now = new Date().toISOString();
-  const current = clinicalCases.find((item) => item.id === editingCaseId);
+  const saved = alreadySaved(clinicalCases, editingCaseId ? "" : newCaseId, "病例");
+  if (saved.stop) return;
+  const targetId = editingCaseId || saved.id;
+  const current = clinicalCases.find((item) => item.id === targetId);
   // 病人編號:新病例留空 → 產生永久編號;既有病例被清空 → 沿用原本的(清空不能把病人拆出去)。
   const typedPatientCode = String(data.patientCode || "").trim();
   const patientCode = typedPatientCode || current?.patientCode || generatePatientId(data.clinicSite);
   const stage = String(data.treatmentStage || "");
   const nextCase = normalizeClinicalCase({
     ...(current || {}),
-    id: current?.id || createId("case"),
+    id: current?.id || newCaseId || createId("case"),
     patientCode,
     displayCode: displayCodeRaw ? AcuTingCaseSearch.normalizeDisplayCode(displayCodeRaw) : "",
     caseTitle: data.caseTitle.trim(),
@@ -12804,10 +12758,10 @@ function saveCaseFromForm(event) {
   // this gate was the only place in app.js still assuming one-code-one-case
   // (searched: no other patientCode equality check in app.js expects a
   // single match). Same code, same patient → confirm, don't block.
-  const existingCasesForCode = clinicalCases.filter((item) => item.patientCode === nextCase.patientCode && item.id !== editingCaseId);
+  const existingCasesForCode = clinicalCases.filter((item) => item.patientCode === nextCase.patientCode && item.id !== targetId);
   // 修 bug(2026-12-01 版面實測抓到):這句「要開新病例嗎?」只該在「新增病例」或「把病例改到別的病人編號」時問。
   // 原本編輯一位有兩個病例的病人時也會跳,按取消 → 剛改的整筆沒存到。
-  const editingOriginal = editingCaseId ? clinicalCases.find((item) => item.id === editingCaseId) : null;
+  const editingOriginal = current || null;
   const joiningAnotherPatient = !editingOriginal || String(editingOriginal.patientCode || "") !== String(nextCase.patientCode || "");
   if (existingCasesForCode.length && joiningAnotherPatient) {
     const titles = existingCasesForCode.map((item) => item.caseTitle || item.patientCode).join("、");
@@ -12817,8 +12771,8 @@ function saveCaseFromForm(event) {
 
   const snapshot = structuredClone(clinicalCases);
   const prevSelectedCaseId = selectedCaseId;
-  if (editingCaseId) {
-    clinicalCases = clinicalCases.map((item) => item.id === editingCaseId ? nextCase : item);
+  if (targetId) {
+    clinicalCases = clinicalCases.map((item) => item.id === targetId ? nextCase : item);
   } else {
     clinicalCases = [nextCase, ...clinicalCases];
   }
@@ -12992,7 +12946,7 @@ function renderPreviousVisitPanel(note) {
   ).join("")}</div>
   ${hasTreatment ? `<div class="carry-forward">
     <button class="ghost" type="button" id="carryForwardBtn">沿用上次治療 Carry forward treatment</button>
-    <small>只帶用穴／留針／手法／處置／方藥,且只填目前空著的欄位。證型、治則、S/O/A/P、療效與醫囑不會帶過來 —— 那些是今天要重新判斷的。</small>
+    <small>這顆按鈕只帶用穴／留針／手法／處置／方藥,且只填目前空著的欄位。證型、治則、S/O/A/P、療效與醫囑不會帶過來 —— 那些是今天要重新判斷的。</small>
     <p class="carry-forward-result" id="carryForwardResult" hidden></p>
   </div>` : ""}`;
   const btn = container.querySelector("#carryForwardBtn");
@@ -13021,7 +12975,8 @@ function soapCarryForwardFields(prevNote) {
     // 標記永遠在最前面,選取刪除或整段貼上覆蓋(例如貼 Heidi 轉錄結果)
     // 都會自然把它帶走,不需要額外的「清除標記」步驟。
     if (SOAP_CARRY_FORWARD_TEXT_MARKED_FIELDS.has(key)) {
-      const text = String(v || "").trim();
+      // 上一診的標記沒刪就存檔時,先拿掉舊的再加一個;不然每複診一次就疊一層(2026-12-29 修 bug)。
+      const text = String(v || "").split(SOAP_CARRY_FORWARD_MARKER.trim()).join("").trim();
       out[key] = text ? SOAP_CARRY_FORWARD_MARKER + text : "";
       continue;
     }
@@ -13078,6 +13033,7 @@ function openSoapEditor(note = null) {
     return;
   }
   editingSoapId = note?.id || null;
+  newSoapId = note ? "" : createId("soap");
   // SOAP 頁跟列表、詳情用同一套標題(11/02 標準)
   const soapHeadline = AcuTingCaseSearch.caseLabelText(activeCase) || activeCase.displayCode || activeCase.patientCode;
   document.querySelector("#soapDialogTitle").textContent = note ? `編輯 SOAP Note · ${soapHeadline}` : `新增 SOAP · ${soapHeadline}`;
@@ -13219,6 +13175,8 @@ function openSoapEditor(note = null) {
   // (new note or edit) passes through.
   delete soapForm.dataset.previsitPatientPerspective;
   if (soapSaveError) { soapSaveError.hidden = true; soapSaveError.textContent = ""; }
+  soapCarryAck = new Set();
+  if (soapCarryReview) { soapCarryReview.hidden = true; soapCarryReview.innerHTML = ""; }
   // FIX A — context is caseId+noteId (or "new") so a draft is only ever
   // offered back for the SAME visit being edited, never a different case or
   // a different SOAP note within the same case.
@@ -13229,6 +13187,7 @@ function openSoapEditor(note = null) {
   const soapDraft = readDraft(SOAP_DRAFT_KEY);
   if (soapDraft && soapDraft.context === soapDraftContext) {
     renderDraftBanner(soapDraftBanner, soapDraft, () => {
+      if (!editingSoapId && soapDraft.newId) newSoapId = soapDraft.newId;   // 還原的是同一次新增
       restoreFormDraft(soapForm, soapDraft.fields);
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       revealFilledSoapExtras();
@@ -13385,6 +13344,65 @@ function pastePrevisitImport() {
     : "貼上的資料沒有可預填的內容（六項指標皆為空、且無文字欄位）。Nothing to prefill — every field in the pasted data was empty.");
 }
 
+/* 存檔前的沿用提醒(2026-12-29,Ting 要求):新增一診時有 24 個欄位自動帶入,其中 20 個看不出是上次的。
+ * 列出還跟上次一樣的項目,按一次「看過了,儲存」就照存;病歷內容一個字都不改。
+ * 只管新增的一診;提醒自己出錯就直接存 —— 這是提醒,不是閘門。回傳 true = 先停下來給她看。 */
+function reviewCarriedSoap(nextNote, previousNote) {
+  if (!soapCarryReview) return false;
+  let rows = [];
+  try {
+    rows = AcuTingClinicalSafetySummary.carryReview(nextNote, previousNote, { fields: SOAP_CARRY_FORWARD_FIELDS, marker: SOAP_CARRY_FORWARD_MARKER });
+    if (rows.every((r) => soapCarryAck.has(r.key))) { soapCarryReview.hidden = true; return false; }
+    renderSoapCarryReview(rows, nextNote, previousNote);
+  } catch (e) {
+    console.error(`carry review skipped (${errorKind(e)})`);
+    soapCarryReview.hidden = true;
+    return false;
+  }
+  return true;
+}
+
+// 顯示的字:有文字就用文字(拿掉沿用標記);只有連結就念選單上的名稱,不印代號。
+function soapCarryValueText(row, note) {
+  const texts = row.same.map((f) => note[f]).filter((v) => !Array.isArray(v)).map((v) => String(v).split(SOAP_CARRY_FORWARD_MARKER.trim()).join("").trim()).filter(Boolean);
+  if (texts.length) return truncateText(texts.join(" · "), 90);
+  const names = row.same.flatMap((f) => {
+    if (f === "modalitiesPerformed") return note[f].map(resolveModalityName);
+    if (f === "tcmPatternLinks") return row.same.includes("tcmPatternSelections") ? [] : note[f].map(resolvePatternName);
+    if (f === "tcmPatternSelections") return note[f].map((e) => resolvePatternName(e.patternId));
+    const chips = [...(soapForm.elements[f]?.closest("label")?.querySelectorAll(".link-chip") || [])].map((c) => c.firstChild?.textContent || "");
+    return chips.length ? chips : [modeText(`${note[f].length} 項`, `${note[f].length} linked`)];
+  });
+  return truncateText(names.join("、"), 90);
+}
+
+function renderSoapCarryReview(rows, note, previousNote) {
+  const marked = rows.filter((r) => r.marked);
+  const when = previousNote.visitDate || modeText("沒有日期", "no date");
+  soapCarryReview.innerHTML = `<p><strong>${escapeHtml(modeText(`還沒儲存:這 ${rows.length} 項跟上次(${when})一樣`, `Not saved yet: ${rows.length} item(s) are the same as last visit (${when})`))}</strong><br>${escapeHtml(modeText("今天真的一樣就按「看過了,儲存」。要改的點那一行。", "If they are still right today, choose “Reviewed, save”. To change one, select its row."))}</p>
+    <ul>${rows.map((r) => `<li><button type="button" data-carry-jump="${escapeAttribute(r.jump)}"><strong>${escapeHtml(modeText(r.zh, r.en))}</strong><span>${escapeHtml(soapCarryValueText(r, note))}</span>${
+      r.changed.length ? `<em>${escapeHtml(modeText("這一項你改過一部分,上面列的是還沒改的部分", "You changed part of this; the text above is the part that is still from last visit"))}</em>` : ""}</button></li>`).join("")}</ul>
+    ${marked.length ? `<p>${escapeHtml(modeText(`${marked.map((r) => r.zh.slice(0, 1)).join("、")} 的「沿用上次」標記還在,會一起存進病歷。`, `The “carried forward” marker is still in ${marked.map((r) => r.en).join(", ")} and will be saved with the note.`))}</p>` : ""}
+    <button type="button" data-carry-confirm>${escapeHtml(modeText("看過了,儲存", "Reviewed, save"))}</button>`;
+  soapCarryReview.hidden = false;
+  soapCarryReview.querySelector("[data-carry-confirm]").addEventListener("click", () => {
+    soapCarryAck = new Set(rows.map((r) => r.key));
+    releaseSave(soapForm);
+    soapForm.requestSubmit();
+  });
+  soapCarryReview.querySelectorAll("[data-carry-jump]").forEach((b) => b.addEventListener("click", () => {
+    const field = soapForm.elements[b.dataset.carryJump], el = field instanceof RadioNodeList ? field[0] : field;
+    if (!el) return;
+    for (let p = el.closest("details"); p; p = p.parentElement?.closest("details")) p.open = true;
+    const box = el.closest("label") || el;
+    box.scrollIntoView({ block: "center" });
+    (el.hidden && box.querySelector(".link-picker-input") || el).focus({ preventScroll: true });
+  }));
+  // 焦點放在說明,不放在按鈕:連按兩次 Enter 不會直接略過
+  soapCarryReview.focus({ preventScroll: true });
+  soapCarryReview.scrollIntoView({ block: "start" });
+}
+
 function saveSoapFromForm(event) {
   event.preventDefault();
   const activeCase = clinicalCases.find((item) => item.id === selectedCaseId);
@@ -13393,7 +13411,10 @@ function saveSoapFromForm(event) {
   const data = Object.fromEntries(soapFormData.entries());
   // AVS v3 Phase C:checkbox 群組要用 getAll —— fromEntries 只留最後一個值。
   const modalitiesPerformed = soapFormData.getAll("modalitiesPerformed");
-  const current = activeCase.soapNotes.find((note) => note.id === editingSoapId);
+  const saved = alreadySaved(activeCase.soapNotes, editingSoapId ? "" : newSoapId, " SOAP ");
+  if (saved.stop) return;
+  const targetId = editingSoapId || saved.id;
+  const current = activeCase.soapNotes.find((note) => note.id === targetId);
   const prePostScores = window.AcuTingPrePostUI?.collect() ?? current?.prePostScores ?? [];
   const prePostError = window.AcuTingPrePostUI?.validate(prePostScores);
   if (prePostError) {
@@ -13422,7 +13443,7 @@ function saveSoapFromForm(event) {
   // patientCode duplicate guard already had before it was added.
   const visitNumberRaw = (data.visitNumber || "").trim();
   if (visitNumberRaw) {
-    const dupe = activeCase.soapNotes.find((note) => note.id !== editingSoapId && String(note.visitNumber) === visitNumberRaw);
+    const dupe = activeCase.soapNotes.find((note) => note.id !== targetId && String(note.visitNumber) === visitNumberRaw);
     if (dupe) {
       alert(`Visit #${visitNumberRaw} 在這個病例裡已經用過了（${dupe.visitDate || "無日期"}）。請確認就診次數。`);
       return;
@@ -13489,7 +13510,7 @@ function saveSoapFromForm(event) {
   const nextNote = normalizeSoapNote({
     ...(current || {}),
     prePostScores,
-    id: current?.id || createId("soap"),
+    id: current?.id || newSoapId || createId("soap"),
     visitDate: data.visitDate,
     visitNumber: data.visitNumber,
     cycleDay: data.cycleDay,
@@ -13563,6 +13584,8 @@ function saveSoapFromForm(event) {
     updatedAt: now
   });
 
+  if (!current && reviewCarriedSoap(nextNote, findPreviousSoapNote(activeCase.soapNotes, null))) return;
+
   // 修正(2026-12-02 Phase A3):表單手打的用穴 / 方藥也自動補連結(只加不刪;選單選的連結原樣保留)。
   // 原本只有「匯入就診交接」會連,表單存的 SOAP 連結覆蓋率會慢慢下降而不自知。模組沒載入就照原樣存。
   const soapLinkIx = autoLinkIndexes();
@@ -13570,8 +13593,8 @@ function saveSoapFromForm(event) {
   const snapshot = structuredClone(clinicalCases);
   clinicalCases = clinicalCases.map((item) => {
     if (item.id !== selectedCaseId) return item;
-    const notes = editingSoapId
-      ? item.soapNotes.map((entry) => entry.id === editingSoapId ? savedNote : entry)
+    const notes = targetId
+      ? item.soapNotes.map((entry) => entry.id === targetId ? savedNote : entry)
       : [...item.soapNotes, savedNote];
     return { ...item, soapNotes: notes, updatedAt: now };
   });
@@ -14666,6 +14689,15 @@ function escapeAttribute(value) {
   return escapeHtml(value).replaceAll("`", "&#096;");
 }
 
+/* 對照表的一格:「LU1 中府」→ 連到穴位卡。以前七張表各抄一份,而且 \s+ 都寫成 s+,連結從來沒出現過(2026-12-29 修)。
+ * 只認開頭就是代碼的格子;一格有兩個穴(「A / B」)各連各的;說明文字原樣印出。函式宣告會提升,第一次 render() 就用得到。 */
+function pointCell(txt) {
+  return txt.split(" / ").map((part) => {
+    const m = part.match(/^((?:EX-)?[A-Z]+\d+)\s+(.+)$/i);
+    return m ? `<a class="matrix-point-link" href="#point/${m[1].toUpperCase()}" data-point-code="${m[1].toUpperCase()}">${m[1]} ${m[2]}</a>` : part;
+  }).join(" / ");
+}
+
 /* ── Channel & Point Charts Workspace (經脈總覽與特定穴對照圖表) ────── */
 
 function renderChannelsWorkspace() {
@@ -15162,12 +15194,6 @@ function renderFiveShuMatrixTable() {
     { ch: "LR (足厥陰肝經)", well: "LR1 大敦", spring: "LR2 行間", stream: "LR3 太衝", river: "LR4 中封", sea: "LR8 曲泉" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15200,11 +15226,11 @@ function renderFiveShuMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.ch}</td>
-              <td>${formatCell(r.well)}</td>
-              <td>${formatCell(r.spring)}</td>
-              <td>${formatCell(r.stream)}</td>
-              <td>${formatCell(r.river)}</td>
-              <td>${formatCell(r.sea)}</td>
+              <td>${pointCell(r.well)}</td>
+              <td>${pointCell(r.spring)}</td>
+              <td>${pointCell(r.stream)}</td>
+              <td>${pointCell(r.river)}</td>
+              <td>${pointCell(r.sea)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -15244,12 +15270,6 @@ function renderYuanLuoXiMuShuMatrixTable() {
     { pair: "GB40 丘墟 (原/主) + LR5 蠡溝 (絡/客)", scope: "口苦、善太息、胸脅痛、少腹疝氣痛、陰癢" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15283,11 +15303,11 @@ function renderYuanLuoXiMuShuMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.ch}</td>
-              <td>${formatCell(r.yuan)}</td>
-              <td>${formatCell(r.luo)}</td>
-              <td>${formatCell(r.xi)}</td>
-              <td>${formatCell(r.mu)}</td>
-              <td>${formatCell(r.shu)}</td>
+              <td>${pointCell(r.yuan)}</td>
+              <td>${pointCell(r.luo)}</td>
+              <td>${pointCell(r.xi)}</td>
+              <td>${pointCell(r.mu)}</td>
+              <td>${pointCell(r.shu)}</td>
             </tr>
           `).join('')}
         </tbody>
@@ -15339,12 +15359,6 @@ function renderLowerHeMotherChildMatrixTable() {
     { ch: "LR 足厥陰肝經", entry: "LR1 大敦", exit: "LR14 期門", next: "接手太陰肺經 (LU1 循環周天)" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15373,7 +15387,7 @@ function renderLowerHeMotherChildMatrixTable() {
           ${lowerHeRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.fu}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.channel}</td>
             </tr>
           `).join('')}
@@ -15394,8 +15408,8 @@ function renderLowerHeMotherChildMatrixTable() {
           ${entryExitRows.map(e => `
             <tr>
               <td class="channel-name-cell">${e.ch}</td>
-              <td>${formatCell(e.entry)}</td>
-              <td>${formatCell(e.exit)}</td>
+              <td>${pointCell(e.entry)}</td>
+              <td>${pointCell(e.exit)}</td>
               <td>${e.next}</td>
             </tr>
           `).join('')}
@@ -15416,12 +15430,6 @@ function renderConfluentPointsMatrixTable() {
     { vessel: "帶脈 (Belt Vessel)", master: "GB41 足臨泣", coupled: "TE5 外關", area: "目外眥、耳後、頸、肩、少腹 (Eyes, Ears, Hips)" },
     { vessel: "陽維脈 (Yang Linking Vessel)", master: "TE5 外關", coupled: "GB41 足臨泣", area: "耳後、肩胛、軀體側外、寒熱往來 (Lateral Body, Chills/Fever)" }
   ];
-
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
 
   return `
     <div class="master-matrix-wrap">
@@ -15453,8 +15461,8 @@ function renderConfluentPointsMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.vessel}</td>
-              <td>${formatCell(r.master)}</td>
-              <td>${formatCell(r.coupled)}</td>
+              <td>${pointCell(r.master)}</td>
+              <td>${pointCell(r.coupled)}</td>
               <td>${r.area}</td>
             </tr>
           `).join('')}
@@ -15473,12 +15481,6 @@ function renderGroupLuoMatrixTable() {
     { group: "脾之大絡 (Great Luo of Spleen)", point: "SP21 大包 (Dabao)", desc: "總絡全身陰陽諸絡，主治全身疼痛與軟弱無力" },
     { group: "胃之大絡 (Great Luo of Stomach)", point: "ST18 乳根 (Rugen / 虛里)", desc: "貫膈絡肺，宗氣之所出，主治心悸與呼吸喘促" }
   ];
-
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
 
   return `
     <div class="master-matrix-wrap">
@@ -15509,7 +15511,7 @@ function renderGroupLuoMatrixTable() {
           ${rows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.group}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.desc}</td>
             </tr>
           `).join('')}
@@ -15540,12 +15542,6 @@ function renderHuiAndCommandMatrixTable() {
     { song: "少腹三陰交 (Lower Abdomen & Gynecological)", point: "SP6 三陰交 (Sanyinjiao)", region: "痛經、月經不調、少腹痛、泌尿生殖疾病" }
   ];
 
-  const formatCell = (txt) => {
-    const m = txt.match(/^([A-Z0-9]+)s+(.+)$/);
-    if (!m) return txt;
-    return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15572,7 +15568,7 @@ function renderHuiAndCommandMatrixTable() {
           ${huiRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.type}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.note}</td>
             </tr>
           `).join('')}
@@ -15592,7 +15588,7 @@ function renderHuiAndCommandMatrixTable() {
           ${commandRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.song}</td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
               <td>${r.region}</td>
             </tr>
           `).join('')}
@@ -15626,15 +15622,6 @@ function renderFourSeaAndGhostPointsMatrixTable() {
     { nameEn: "Seal", nameZh: "鬼封", point: "Ex-HN10 聚泉 (Juquan)" }
   ];
 
-  const formatCell = (txt) => {
-    const parts = txt.split(' / ');
-    return parts.map(p => {
-      const m = p.match(/^([A-Za-z0-9-]+)s+(.+)$/);
-      if (!m) return p;
-      return `<a class="matrix-point-link" href="#point/${m[1]}" data-point-code="${m[1]}">${m[1]} ${m[2]}</a>`;
-    }).join(' / ');
-  };
-
   return `
     <div class="master-matrix-wrap">
       <h3 style="color: #1f5b3d; margin-bottom: 0.5rem; font-size: 1.15rem; font-weight: 800;">
@@ -15665,7 +15652,7 @@ function renderFourSeaAndGhostPointsMatrixTable() {
           ${fourSeaRows.map(r => `
             <tr>
               <td class="channel-name-cell">${r.sea}</td>
-              <td>${formatCell(r.points)}</td>
+              <td>${pointCell(r.points)}</td>
               <td>${r.desc}</td>
             </tr>
           `).join('')}
@@ -15689,7 +15676,7 @@ function renderFourSeaAndGhostPointsMatrixTable() {
             <tr>
               <td class="channel-name-cell">${r.nameEn}</td>
               <td><b>${r.nameZh}</b></td>
-              <td>${formatCell(r.point)}</td>
+              <td>${pointCell(r.point)}</td>
             </tr>
           `).join('')}
         </tbody>

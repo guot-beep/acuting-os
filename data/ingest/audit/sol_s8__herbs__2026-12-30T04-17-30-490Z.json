@@ -1,0 +1,328 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s8",
+  "batch": "herbs",
+  "branch": "claude/integration-controller-20261229",
+  "base_main_sha": "6b68814e",
+  "applied_at": "2026-12-30T04:17:30.491Z",
+  "files": [
+    "data/herbs/herb_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s8.herb.chi_shi_zhi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.chi_shi_zhi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Use with caution in pregnancy.",
+        "Contraindicated in acute damp-heat diarrhea and dysentery.",
+        "Traditionally incompatible with Guan Gui (Rou Gui / Cinnamon Bark) per the Nineteen Antagonisms (Shi Jiu Wei)."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.chuan_niu_xi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.chuan_niu_xi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in heavy menstrual bleeding (menorrhagia)."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.chuan_xiong.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.chuan_xiong",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Use with caution in Yin deficiency with Fire exuberance and in heavy menstrual bleeding.",
+        "Use with caution in pregnancy."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.e_zhu.contraindications_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.e_zhu",
+      "path": "safety_info.contraindications_zh",
+      "before": [
+        "孕婦禁用（引發子宮收縮流產）",
+        "體虛及月經過多者禁用"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁用。",
+        "體虛及月經過多者禁用"
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.e_zhu.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.e_zhu",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in constitutional deficiency/debility and heavy menstrual bleeding."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.he_zi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.he_zi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in unresolved exterior patterns from external contraction (risk of trapping the pathogen).",
+        "Contraindicated in excess Heat with accumulation and stagnation."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.hong_hua.contraindications_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.hong_hua",
+      "path": "safety_info.contraindications_zh",
+      "before": [
+        "孕婦禁用（引發子宮收縮與流產）",
+        "出血性疾病者禁用"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁用。",
+        "出血性疾病者禁用"
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.hong_hua.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.hong_hua",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in bleeding disorders."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.hu_zhang.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.hu_zhang",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy (invigorates Blood and promotes menstruation).",
+        "Use with caution in Spleen-Stomach deficiency-cold with diarrhea."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.jiang_huang.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.jiang_huang",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Use with caution in Blood deficiency without Blood stasis.",
+        "Contraindicated in pregnancy."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.niu_xi.contraindications_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.niu_xi",
+      "path": "safety_info.contraindications_zh",
+      "before": [
+        "孕婦禁用（引血下行引發流產）",
+        "月經過多及中氣下陷者禁用"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁用。",
+        "月經過多及中氣下陷者禁用"
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.niu_xi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.niu_xi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in heavy menstrual bleeding and sinking of Middle Qi."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.ru_xiang.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ru_xiang",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Use with caution in patients with weak Stomach prone to vomiting.",
+        "Contraindicated in pregnancy."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.san_leng.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.san_leng",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Contraindicated in heavy menstrual bleeding and constitutional deficiency."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.tao_ren.contraindications_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.tao_ren",
+      "path": "safety_info.contraindications_zh",
+      "before": [
+        "孕婦禁用（具強效通經下胎作用）",
+        "便溏者慎用"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁用。",
+        "便溏者慎用"
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.tao_ren.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.tao_ren",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Use with caution in loose stools."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.wu_ling_zhi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_ling_zhi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Traditionally considered incompatible with Ren Shen (Ginseng) under the Nineteen Antagonisms (Shi Jiu Wei).",
+        "Contraindicated in pregnancy."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.wu_mei.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_mei",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in acute common cold with exterior pattern.",
+        "Contraindicated in acute gastroenteritis presenting with an excess-Heat pattern of diarrhea or dysentery."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.wu_wei_zi.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_wei_zi",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in early-stage exterior patterns (risk of trapping the pathogen).",
+        "Contraindicated in Liver Fire exuberance and excess Heat with accumulation and stagnation."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.yi_mu_cao.contraindications_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.yi_mu_cao",
+      "path": "safety_info.contraindications_zh",
+      "before": [
+        "孕婦禁用（強效收縮子宮誘發流產）",
+        "血虛無瘀者慎用"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁用。",
+        "血虛無瘀者慎用"
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.yi_mu_cao.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.yi_mu_cao",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Contraindicated in pregnancy.",
+        "Use with caution in Blood deficiency without Blood stasis."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.yu_jin.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.yu_jin",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Traditionally considered incompatible with Ding Xiang (Clove) under the Nineteen Antagonisms (Shi Jiu Wei).",
+        "Use with caution in pregnancy."
+      ]
+    },
+    {
+      "item_id": "sol_s8.herb.ze_lan.contraindications_en",
+      "op": "fill",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ze_lan",
+      "path": "safety_info.contraindications_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Use with caution in the absence of Blood stasis.",
+        "Use with caution in pregnancy."
+      ]
+    }
+  ]
+}

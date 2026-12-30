@@ -62,6 +62,23 @@ for (const mode of ["bilingual", "english"]) {
   }
 }
 ok(zhLeft.size <= 1, `英文畫面印出中文證候名:${[...zhLeft].join("、")}`);
+/* 經脈頁七張對照表的穴位連結(2026-12-29):七份 formatCell 都把 \s+ 寫成 s+,連結從來沒出現過。真的畫出來,每一條都要指到存在的穴。 */
+{
+  const extra = loadGeneratedGlobal("data/generated/app_data.js", "ACUTING_APP_DATA").extraPoints || [];
+  const codes = new Set([...P, ...extra].map((p) => p.code));
+  const tables = [...app.matchAll(/^function (\w+)\([^)]*\) \{\r?\n[\s\S]*?^\}/gm)].filter((m) => m[0].includes("${pointCell(")).map((m) => m[1]);
+  ok(tables.length === 7, `用 pointCell 的對照表應有 7 張,抽到 ${tables.length}`);
+  ok(!/formatCell/.test(app), "又長出另一份 formatCell,請用 pointCell");
+  vm.runInContext(extractFunctions(app, [...tables, "pointCell"]), ctx);
+  let links = 0;
+  for (const t of tables) {
+    const found = [...ctx[t]().matchAll(/href="#point\/([^"]+)"/g)].map((m) => m[1]);
+    links += found.length;
+    ok(found.length > 0, `${t} 沒有任何穴位連結`);
+    ok(found.every((c) => codes.has(c)), `${t} 有死連結:${found.filter((c) => !codes.has(c)).join("、")}`);
+  }
+  ok(links >= 200, `七張表只有 ${links} 條穴位連結`);
+}
 if (pats < 1000) { bad++; console.log(`FAIL — 只印出 ${pats} 個證候標籤,是載入壞了`); }
 if (total < 2000 || shown < 400) { bad++; console.log(`FAIL — 只掃到 ${total} 條、印出 ${shown} 條,是載入壞了`); }
 console.log(`${bad ? "FAIL" : "PASS"} — ${n} 項;361 穴兩種語言共 ${total} 條連結,印出 ${shown} 條,其餘照實寫沒列出;證候標籤 ${pats} 個`);

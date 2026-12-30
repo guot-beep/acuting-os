@@ -1,0 +1,131 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s1_live",
+  "batch": "tier_labels",
+  "branch": "claude/rf-tier-3-20261229",
+  "base_main_sha": "7266d96d",
+  "scope": "三條紅旗的分級標籤",
+  "created_at": "2026-12-29",
+  "items": [
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.tier",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "field": "tier",
+      "expect": "urgent_referral",
+      "expect_basis": "main@7266d96d",
+      "value": "emergency_referral",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.uterine_fibroids.legacy01.tier_basis",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.uterine_fibroids.legacy01",
+      "field": "tier_basis",
+      "expect": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "expect_basis": "main@7266d96d",
+      "value": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.tier",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "field": "tier",
+      "expect": "urgent_referral",
+      "expect_basis": "main@7266d96d",
+      "value": "emergency_referral",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.irregular_menstruation.legacy02.tier_basis",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.irregular_menstruation.legacy02",
+      "field": "tier_basis",
+      "expect": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "expect_basis": "main@7266d96d",
+      "value": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "medlineplus.gov（SOL S1 裁定引用）",
+          "url": "https://medlineplus.gov/ency/article/007496.htm",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.tier",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.breech_presentation.legacy03",
+      "field": "tier",
+      "expect": "urgent_referral",
+      "expect_basis": "main@7266d96d",
+      "value": "emergency_referral",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s1_live.rf.breech_presentation.legacy03.tier_basis",
+      "op": "correct",
+      "collection": "red_flags",
+      "record_id": "rf.breech_presentation.legacy03",
+      "field": "tier_basis",
+      "expect": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "expect_basis": "main@7266d96d",
+      "value": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)",
+      "reason": "內文已改成立即急診／911／立即產科評估,標籤仍是「儘速就醫(幾天內)」,比內文鬆",
+      "sources": [
+        {
+          "type": "url",
+          "title": "nhs.uk（SOL S1 裁定引用）",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/",
+          "locator": "SOL_VERDICT_S1.md",
+          "verified_at": "2026-12-29"
+        }
+      ]
+    }
+  ]
+}

@@ -957,8 +957,8 @@
     {
       "id": "rf.uterine_fibroids.legacy01",
       "entity_id": "cond.uterine_fibroids",
-      "trigger_zh": "嚴重或持續出血導致貧血症狀（頭暈、心悸、氣短）需即時評估",
-      "trigger_en": "Severe or ongoing bleeding with anemia symptoms (dizziness, palpitations, dyspnea) — evaluate promptly",
+      "trigger_zh": "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "trigger_en": "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -1010,8 +1010,8 @@
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier": "emergency_referral",
+      "tier_basis": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
     },
     {
       "id": "rf.uterine_fibroids.legacy02",
@@ -1281,8 +1281,8 @@
     {
       "id": "rf.pms.legacy03",
       "entity_id": "cond.pms",
-      "trigger_zh": "症狀急遽惡化影響安全或工作能力",
-      "trigger_en": "Rapid worsening affecting safety or function",
+      "trigger_zh": "若有立即自殺或自傷意圖、正在進行自傷行為，或無法維持自身安全，須立即撥打 911。若有自殺念頭但無立即安全危險，立即聯絡 988 危機專線，並於當日接受醫療或精神健康評估。經前情緒症狀急速惡化且明顯影響工作或日常功能者，須於當日接受醫療評估，以鑑別經前不悅症（PMDD）、憂鬱症或其他情緒障礙。",
+      "trigger_en": "If there is imminent suicidal or self-harm intent, ongoing self-harm, or an inability to remain safe, call 911 immediately. If suicidal thoughts are present without immediate danger, contact the 988 Suicide & Crisis Lifeline immediately and obtain same-day medical or mental health assessment. Rapidly worsening premenstrual mood symptoms that significantly impair work or daily functioning require same-day medical assessment to evaluate for PMDD, depression, or other mood disorders.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -1320,8 +1320,8 @@
     {
       "id": "rf.irregular_menstruation.legacy02",
       "entity_id": "cond.irregular_menstruation",
-      "trigger_zh": "大量出血合併貧血症狀需即時處理",
-      "trigger_en": "Heavy bleeding with anemia symptoms — treat promptly",
+      "trigger_zh": "大量子宮出血合併貧血症狀須立即急診；伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
+      "trigger_en": "Heavy uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if accompanied by dizziness, fainting, difficulty breathing, or chest pain.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -1340,8 +1340,8 @@
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier": "emergency_referral",
+      "tier_basis": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
     },
     {
       "id": "rf.irregular_menstruation.legacy03",
@@ -1850,8 +1850,8 @@
     {
       "id": "rf.female_infertility.legacy03",
       "entity_id": "cond.female_infertility",
-      "trigger_zh": "已知輸卵管病變、重度內膜異位或無精症需專科處理",
-      "trigger_en": "Known tubal disease, severe endometriosis, or azoospermia needs specialist care",
+      "trigger_zh": "有生育需求且已知或疑有輸卵管病變、子宮內膜異位症或男性因素不孕者，不應延後生育評估，應及早轉介生殖醫學專科。若有無精症，應同步安排男性生殖泌尿專科評估。針灸不可取代或延誤必要的專科處置。",
+      "trigger_en": "Patients seeking pregnancy with known or suspected tubal disease, endometriosis, or male-factor infertility should not delay fertility evaluation and should seek early referral to a reproductive medicine specialist. Azoospermia also warrants evaluation by a male reproductive urology specialist. Acupuncture must not replace or delay necessary specialist care.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2049,8 +2049,8 @@
     {
       "id": "rf.diminished_ovarian_reserve.legacy02",
       "entity_id": "cond.diminished_ovarian_reserve",
-      "trigger_zh": "計畫生育者宜及早轉介生殖專科討論時效性",
-      "trigger_en": "If pregnancy is desired, refer to reproductive medicine early given time-sensitivity",
+      "trigger_zh": "有懷孕計畫且已知卵巢儲備下降者，應及早諮詢生殖醫學專科，依年齡、生育史與檢查結果討論具時間敏感性的生育選項。卵巢儲備指標主要反映卵子數量及預測卵巢刺激反應，不能單憑低 AMH 判定自然受孕能力或不孕。",
+      "trigger_en": "Patients with known diminished ovarian reserve who desire pregnancy should seek early consultation with a reproductive medicine specialist to discuss time-sensitive fertility options based on age, reproductive history, and test results. Ovarian reserve markers primarily reflect oocyte quantity and predict ovarian stimulation response; low AMH alone cannot establish natural conception potential or infertility.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2062,8 +2062,8 @@
     {
       "id": "rf.diminished_ovarian_reserve.legacy03",
       "entity_id": "cond.diminished_ovarian_reserve",
-      "trigger_zh": "合併停經症狀影響生活品質",
-      "trigger_en": "Menopausal symptoms affecting quality of life",
+      "trigger_zh": "若潮熱、睡眠障礙或泌尿生殖道症狀影響生活品質，應安排婦產科評估及討論治療選項。40 歲前出現持續月經不規則、閉經或低雌激素症狀者，應儘速接受評估，以鑑別早發性卵巢功能不全。確診後應評估骨骼與心血管健康，以及適當的荷爾蒙治療。",
+      "trigger_en": "Menopausal symptoms such as hot flashes, sleep disturbances, or genitourinary symptoms that impair quality of life warrant gynecologic evaluation and discussion of treatment options. Persistent menstrual irregularity, amenorrhea, or symptoms of estrogen deficiency before age 40 warrant prompt evaluation for possible premature ovarian insufficiency. Once diagnosed, assess bone and cardiovascular health and appropriate hormone therapy.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2558,8 +2558,8 @@
     {
       "id": "rf.menopause_syndrome.legacy04",
       "entity_id": "cond.menopause_syndrome",
-      "trigger_zh": "新發胸痛、嚴重頭痛或神經症狀不可歸因於更年期，需即時評估",
-      "trigger_en": "New chest pain, severe headache, or neurologic symptoms must not be attributed to menopause — evaluate promptly",
+      "trigger_zh": "新發不明原因胸痛、突發劇烈頭痛或中風徵象不得歸因於更年期，立即撥打 911；其他新發嚴重頭痛亦須立即急診評估。",
+      "trigger_en": "New unexplained chest pain, sudden severe headache, or signs of stroke must not be attributed to menopause. Call 911 immediately. Other new severe headaches also require immediate emergency department evaluation.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2817,8 +2817,8 @@
     {
       "id": "rf.breech_presentation.legacy03",
       "entity_id": "cond.breech_presentation",
-      "trigger_zh": "胎動明顯減少需即時評估",
-      "trigger_en": "Marked decrease in fetal movement — evaluate promptly",
+      "trigger_zh": "胎動較平常明顯減少、停止或出現異常變化時，立即聯絡產科醫療團隊並接受緊急產科評估，不得等到隔日。",
+      "trigger_en": "If fetal movements decrease noticeably, stop, or change abnormally, contact the maternity team immediately for urgent obstetric assessment. Do not wait until the following day.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -2837,14 +2837,14 @@
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier": "emergency_referral",
+      "tier_basis": "SOL 2026-12-29 S1 wording requires immediate evaluation; tier approved by Ting 2026-12-29 (was urgent_referral, derived from evidence for the earlier wording)"
     },
     {
       "id": "rf.breech_presentation.legacy04",
       "entity_id": "cond.breech_presentation",
-      "trigger_zh": "任何外轉術均應由產科醫師於監測下執行",
-      "trigger_en": "Any external cephalic version must be performed by an obstetrician under monitoring",
+      "trigger_zh": "胎兒外轉術（ECV）屬產科醫療處置，應由具備相應資格及外轉術訓練的產科醫療人員，在具備胎心監測及緊急剖腹產能力的醫療機構執行。針灸師不得以針灸執業身分自行施行徒手外轉術。",
+      "trigger_en": "External cephalic version (ECV) is an obstetric procedure that must be performed by appropriately qualified obstetric care professionals trained in ECV, in a facility equipped for fetal monitoring and emergency cesarean delivery. Acupuncture practitioners must not independently perform manual ECV within the scope of acupuncture practice.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -3452,8 +3452,8 @@
     {
       "id": "rf.thin_endometrium.legacy02",
       "entity_id": "cond.thin_endometrium",
-      "trigger_zh": "反覆著床失敗需生殖專科評估",
-      "trigger_en": "Recurrent implantation failure — refer to reproductive medicine",
+      "trigger_zh": "在試管嬰兒療程中出現疑似反覆著床失敗者，應由生殖醫學專科依個別胚胎移植史及預期著床機率，評估是否需要進一步檢查，包括子宮腔異常、宮腔沾黏或慢性子宮內膜炎等可能因素。",
+      "trigger_en": "Patients with suspected recurrent implantation failure during IVF treatment should undergo specialist fertility evaluation based on their individual embryo transfer history and expected implantation probability to determine whether further investigations are appropriate, including assessment for uterine cavity abnormalities, intrauterine adhesions, or chronic endometritis.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -3565,8 +3565,8 @@
     {
       "id": "rf.pmdd.legacy03",
       "entity_id": "cond.pmdd",
-      "trigger_zh": "症狀急遽惡化影響安全",
-      "trigger_en": "Rapid worsening affecting safety",
+      "trigger_zh": "若有立即自殺或自傷意圖、正在進行自傷行為，或無法維持自身安全，須立即撥打 911。若有自殺念頭但無立即安全危險，立即聯絡 988 危機專線，並於當日接受醫療或精神健康評估。情緒症狀急速惡化且嚴重影響日常功能者，須於當日接受醫療評估。",
+      "trigger_en": "If there is imminent suicidal or self-harm intent, ongoing self-harm, or an inability to remain safe, call 911 immediately. If suicidal thoughts are present without immediate danger, contact the 988 Suicide & Crisis Lifeline immediately and obtain same-day medical or mental health assessment. Rapidly worsening mood symptoms causing severe impairment of daily functioning require same-day medical assessment.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch4",
       "migrated_from": "data/imports/official/gyn_existing_red_flags_export.json",
@@ -3940,8 +3940,8 @@
     {
       "id": "rf.acute_lumbar_sprain.legacy03",
       "entity_id": "cond.acute_lumbar_sprain",
-      "trigger_zh": "外傷後劇痛無法負重 → 排除骨折",
-      "trigger_en": "Severe pain unable to bear weight after trauma → rule out fracture",
+      "trigger_zh": "顯著外傷後出現劇烈下背痛，尤其無法站立或行走者，應立即前往急診評估脊椎骨折。高齡或骨質疏鬆者即使僅受輕微外傷，若出現新發明顯下背痛，亦應當日接受醫療評估，由醫師決定適當影像檢查。若疑有嚴重脊椎損傷而無法安全移動，請撥打 911。",
+      "trigger_en": "Severe low back pain following significant trauma, especially with inability to stand or walk, requires immediate emergency department evaluation for possible spinal fracture. Older adults or patients with osteoporosis who develop significant new low back pain even after minor trauma should seek same-day medical evaluation to determine appropriate imaging. Call 911 if serious spinal injury is suspected and safe transport is not possible.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4342,8 +4342,8 @@
     {
       "id": "rf.whiplash.legacy02",
       "entity_id": "cond.whiplash",
-      "trigger_zh": "進行性神經症狀 → 神經外科評估",
-      "trigger_en": "Progressive neurological symptoms → neurosurgical assessment",
+      "trigger_zh": "揮鞭傷後出現新發或進行性肢體無力、麻木、步態不穩或大小便功能障礙，須立即急診評估。若疑似急性頸椎或脊髓損傷，須立即撥打 911，避免不必要的頸部移動。由急診醫療團隊安排適當影像檢查及脊椎專科評估。",
+      "trigger_en": "New or progressive limb weakness, numbness, gait instability, or bowel or bladder dysfunction following whiplash injury requires immediate emergency department evaluation. If acute cervical spine or spinal cord injury is suspected, call 911 immediately and avoid unnecessary neck movement. Appropriate imaging and spine specialist assessment should be arranged by the emergency medical team.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4357,8 +4357,8 @@
     {
       "id": "rf.whiplash.legacy03",
       "entity_id": "cond.whiplash",
-      "trigger_zh": "劇烈頭痛或吞嚥、發聲異常 → 排除血管損傷",
-      "trigger_en": "Severe headache or swallowing/voice change → rule out vascular injury",
+      "trigger_zh": "頸部外傷後出現新發劇烈或異常頭痛、頸痛、吞嚥困難或聲音改變，須立即急診評估，以排除頸動脈或椎動脈剝離、喉部或其他頸部損傷。若出現突發劇烈頭痛、急性神經功能缺損、呼吸困難或意識異常，須立即撥打 911。",
+      "trigger_en": "New severe or unusual headache or neck pain, difficulty swallowing, or voice changes following neck trauma require immediate emergency department evaluation to investigate carotid or vertebral artery dissection, laryngeal injury, or other neck injuries. Call 911 immediately for sudden severe headache, acute neurological deficits, breathing difficulty, or altered consciousness.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4409,8 +4409,8 @@
     {
       "id": "rf.frozen_shoulder.legacy02",
       "entity_id": "cond.frozen_shoulder",
-      "trigger_zh": "夜間痛合併體重減輕或發燒 → 排除感染或腫瘤",
-      "trigger_en": "Night pain with weight loss or fever → rule out infection or tumour",
+      "trigger_zh": "持續或逐漸加重的肩痛合併不明原因體重減輕或癌症病史，應儘速接受醫療評估，以排除惡性腫瘤或其他嚴重病因。肩痛合併發燒或新發關節紅腫熱痛，應當日接受醫療評估。若疑有化膿性關節炎，應立即前往急診。",
+      "trigger_en": "Persistent or progressively worsening shoulder pain accompanied by unexplained weight loss or a history of cancer warrants prompt medical evaluation for malignancy or other serious underlying conditions. Shoulder pain accompanied by fever or new joint redness, warmth, swelling, and pain requires same-day medical evaluation. If septic arthritis is suspected, go to the emergency department immediately.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4644,8 +4644,8 @@
     {
       "id": "rf.lateral_epicondylitis.legacy03",
       "entity_id": "cond.lateral_epicondylitis",
-      "trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
-      "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "trigger_zh": "外傷後出現肘外側劇痛、明顯腫脹或活動受限，應當日接受醫療評估及適當 X 光檢查，以排除肘部骨折，包括橈骨頭骨折。若有明顯變形、遠端肢體冰冷或新發感覺喪失，應立即前往急診。",
+      "trigger_en": "Severe lateral elbow pain, marked swelling, or restricted movement after trauma warrants same-day medical evaluation and appropriate radiographs for elbow fractures, including radial head fractures. Obvious deformity, a cold distal limb, or new loss of sensation requires immediate emergency department evaluation.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4733,8 +4733,8 @@
     {
       "id": "rf.medial_epicondylitis.legacy03",
       "entity_id": "cond.medial_epicondylitis",
-      "trigger_zh": "外傷後劇痛 → 排除撕脫性骨折",
-      "trigger_en": "Severe pain after trauma → rule out avulsion fracture",
+      "trigger_zh": "外傷或投擲動作後突然出現肘內側劇痛、腫脹、彈響感或關節不穩，應停止活動並於當日接受醫療評估，以排除骨折或尺側副韌帶損傷。青少年應特別考慮內上髁撕脫骨折。必要時安排 X 光及進一步軟組織影像檢查。",
+      "trigger_en": "Sudden severe medial elbow pain, swelling, a popping sensation, or instability following trauma or throwing warrants cessation of activity and same-day medical evaluation for fracture or ulnar collateral ligament injury. Medial epicondyle avulsion fracture should be considered particularly in adolescents. Radiographs and additional soft-tissue imaging may be indicated.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4837,8 +4837,8 @@
     {
       "id": "rf.de_quervain.legacy01",
       "entity_id": "cond.de_quervain",
-      "trigger_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-      "trigger_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)",
+      "trigger_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+      "trigger_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4850,21 +4850,31 @@
           "source_url": "https://medlineplus.gov/ency/article/001242.htm",
           "source_org": "MedlinePlus",
           "page_title": "Tenosynovitis",
-          "section": "Symptoms",
+          "section": "Main text",
           "quote_en": "Fever, swelling, and redness may indicate an infection.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)"
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
         },
         {
           "source_url": "https://medlineplus.gov/ency/article/001242.htm",
           "source_org": "MedlinePlus",
           "page_title": "Tenosynovitis",
-          "section": "Causes / Treatment",
-          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis may be an emergency requiring surgery.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)"
+          "section": "Main text",
+          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis is an emergency and may require surgery.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
+        },
+        {
+          "source_url": "https://www.nhs.uk/conditions/septic-arthritis/",
+          "source_org": "NHS",
+          "page_title": "Septic arthritis",
+          "section": "Main text",
+          "quote_en": "Symptoms of septic arthritis usually develop quickly over a few days and need to be checked straight away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
         }
       ],
       "tier": "emergency_referral",
@@ -4874,8 +4884,8 @@
     {
       "id": "rf.de_quervain.legacy02",
       "entity_id": "cond.de_quervain",
-      "trigger_zh": "合併麻木 → 排除橈神經淺支刺激",
-      "trigger_en": "With numbness → rule out superficial radial nerve irritation",
+      "trigger_zh": "腕橈背側或拇指背側持續出現麻木、麻刺或異常感覺，應儘速接受醫療評估，考慮表淺橈神經壓迫（Wartenberg 症候群）及其他神經病變。若外傷後突然出現明顯感覺喪失，應立即前往急診。",
+      "trigger_en": "Persistent numbness, tingling, or altered sensation over the dorsoradial wrist or dorsal thumb warrants prompt medical evaluation for superficial radial nerve entrapment (Wartenberg syndrome) and other neurologic causes. Sudden significant loss of sensation following trauma requires immediate emergency department evaluation.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4889,8 +4899,8 @@
     {
       "id": "rf.de_quervain.legacy03",
       "entity_id": "cond.de_quervain",
-      "trigger_zh": "外傷後劇痛 → 排除橈骨莖突骨折",
-      "trigger_en": "Severe pain after trauma → rule out radial styloid fracture",
+      "trigger_zh": "急性外傷後出現明顯腕橈側疼痛、腫脹或解剖鼻煙盒壓痛，應當日接受醫療評估及適當影像檢查，以排除橈骨遠端或舟狀骨骨折。若初次 X 光正常但仍疑有骨折，不可據此排除骨折，應依醫囑固定及追蹤檢查。",
+      "trigger_en": "Significant radial-sided wrist pain, swelling, or anatomical snuffbox tenderness following acute trauma warrants same-day medical evaluation and appropriate imaging for distal radius or scaphoid fracture. If initial radiographs are normal but fracture remains suspected, follow medical instructions for immobilization and further evaluation.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4941,8 +4951,8 @@
     {
       "id": "rf.trigger_finger.legacy02",
       "entity_id": "cond.trigger_finger",
-      "trigger_zh": "外傷後鎖住 → 排除肌腱斷裂或異物",
-      "trigger_en": "Locking after trauma → rule out tendon rupture or foreign body",
+      "trigger_zh": "手部外傷後出現新發手指卡鎖或無法主動屈曲，應當日接受醫療或手外科評估，以排除屈肌腱及其他結構損傷。若為穿刺傷，亦應評估異物殘留及感染；由醫師決定是否需要影像檢查。不要強行扳開手指。",
+      "trigger_en": "New finger locking or inability to actively flex a finger following hand trauma warrants same-day medical or hand-surgery evaluation for flexor tendon or other structural injury. Penetrating injuries also require assessment for retained foreign bodies and infection, with imaging selected as clinically indicated. Do not forcibly unlock the finger.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5319,8 +5329,8 @@
     {
       "id": "rf.plantar_fasciitis.legacy01",
       "entity_id": "cond.plantar_fasciitis",
-      "trigger_zh": "夜間痛或休息痛、外傷後無法負重 → 排除跟骨應力性骨折",
-      "trigger_en": "Night or rest pain, or inability to bear weight after trauma → rule out calcaneal stress fracture",
+      "trigger_zh": "外傷後出現劇烈足跟痛或無法負重，應當日接受醫療評估及適當影像檢查，以排除急性跟骨骨折或其他嚴重損傷。若足跟痛在活動量增加後逐漸加重，進展至持續休息痛或夜間痛，應儘速接受醫療評估，考慮跟骨應力性骨折及其他病因。初次 X 光正常不能完全排除應力性骨折。",
+      "trigger_en": "Severe heel pain or inability to bear weight after trauma warrants same-day medical evaluation and appropriate imaging for acute calcaneal fracture or other serious injury. Heel pain that progressively worsens after increased activity and develops into persistent rest or night pain warrants prompt medical evaluation for possible calcaneal stress fracture and other causes. Normal initial radiographs do not exclude a stress fracture.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5467,8 +5477,8 @@
     {
       "id": "rf.hip_osteoarthritis.legacy01",
       "entity_id": "cond.hip_osteoarthritis",
-      "trigger_zh": "休息痛、夜間痛、體重減輕 → 排除腫瘤或感染",
-      "trigger_en": "Rest or night pain with weight loss → rule out tumour or infection",
+      "trigger_zh": "持續、逐漸加重的髖部休息痛或夜間痛，尤其合併不明原因體重減輕或癌症病史，應儘速接受醫療評估。若合併發燒及急性劇烈髖痛、明顯活動受限，或外傷後無法負重，應立即前往急診，以排除關節感染或骨折。",
+      "trigger_en": "Persistent, progressively worsening hip pain at rest or at night, particularly with unexplained weight loss or a history of cancer, warrants prompt medical evaluation. Fever accompanied by acute severe hip pain and marked restriction of movement, or inability to bear weight after trauma, requires immediate emergency department evaluation for joint infection or fracture.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5610,8 +5620,8 @@
     {
       "id": "rf.piriformis_syndrome.legacy03",
       "entity_id": "cond.piriformis_syndrome",
-      "trigger_zh": "夜間痛、體重減輕 → 排除骨盆腫瘤",
-      "trigger_en": "Night pain, weight loss → rule out pelvic tumour",
+      "trigger_zh": "深臀部或坐骨神經分布疼痛若持續加重、休息時仍不緩解，尤其合併不明原因體重減輕或癌症病史，應儘速接受醫療評估，以排除惡性腫瘤及其他非典型病因。由醫師依臨床發現決定骨盆或脊椎影像檢查。",
+      "trigger_en": "Progressively worsening deep gluteal or sciatic-distribution pain that does not resolve at rest, particularly with unexplained weight loss or a history of cancer, warrants prompt medical evaluation for malignancy and other atypical causes. Pelvic or spinal imaging should be selected according to clinical findings.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5689,8 +5699,8 @@
     {
       "id": "rf.fibromyalgia.legacy03",
       "entity_id": "cond.fibromyalgia",
-      "trigger_zh": "局部固定痛而非廣泛痛 → 重新考慮結構性病因",
-      "trigger_en": "Fixed focal pain rather than widespread → reconsider a structural cause",
+      "trigger_zh": "出現持續固定的局部疼痛、與原有症狀不同的新發關節腫脹、局部發炎或其他客觀異常時，應儘速接受醫療重新評估，以確認是否合併結構性、發炎性或其他疾病。",
+      "trigger_en": "Persistent focal pain, new joint swelling that differs from previous symptoms, localized inflammation, or other objective abnormalities warrant prompt medical reassessment for coexisting structural, inflammatory, or other disorders.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5731,8 +5741,8 @@
     {
       "id": "rf.myofascial_pain.legacy02",
       "entity_id": "cond.myofascial_pain",
-      "trigger_zh": "發燒、體重減輕 → 排除感染或腫瘤",
-      "trigger_en": "Fever, weight loss → rule out infection or tumour",
+      "trigger_zh": "肌肉骨骼疼痛合併不明原因發燒或寒顫，應當日接受醫療評估，以排除感染。持續不明原因體重減輕或反覆盜汗，應儘速接受醫療評估。若疑似感染並出現意識混亂、呼吸困難或循環不穩，請撥打 911。",
+      "trigger_en": "Musculoskeletal pain accompanied by unexplained fever or chills warrants same-day medical evaluation for infection. Persistent unexplained weight loss or recurrent night sweats warrants prompt medical evaluation. Call 911 if suspected infection is accompanied by confusion, breathing difficulty, or circulatory instability.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5746,8 +5756,8 @@
     {
       "id": "rf.myofascial_pain.legacy03",
       "entity_id": "cond.myofascial_pain",
-      "trigger_zh": "進行性神經症狀 → 排除神經根或脊髓病變",
-      "trigger_en": "Progressive neurological symptoms → rule out radiculopathy or myelopathy",
+      "trigger_zh": "出現進行性肢體無力、感覺喪失、反射異常亢進或步態不穩，須停止相關治療並於當日接受醫療評估，以排除神經根或脊髓病變。若神經功能迅速惡化，或出現新發大小便功能障礙、鞍區麻木等疑似脊髓或馬尾神經壓迫症狀，須立即急診。疑似中風者立即撥打 911。",
+      "trigger_en": "Progressive limb weakness, sensory loss, abnormal hyperreflexia, or gait instability requires suspension of the relevant treatment and same-day medical assessment to evaluate for nerve root or spinal cord pathology. Rapid neurological deterioration or new bowel or bladder dysfunction, saddle numbness, or other signs of possible spinal cord or cauda equina compression requires immediate emergency department evaluation. Call 911 immediately if stroke is suspected.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5835,8 +5845,8 @@
     {
       "id": "rf.tmd.legacy03",
       "entity_id": "cond.tmd",
-      "trigger_zh": "進行性面部麻木無力 → 排除神經或腫瘤病因",
-      "trigger_en": "Progressive facial numbness/weakness → rule out neurological or tumour cause",
+      "trigger_zh": "面部疼痛合併持續性面部麻木或其他腦神經功能異常，須儘速接受醫療及神經科評估，並安排適當影像檢查，以排除神經病變或腫瘤等病因。若神經症狀呈進行性惡化，須於當日接受醫療評估。若突然出現面部無力、言語障礙或其他疑似中風症狀，須立即撥打 911。不明原因的持續性張口困難或面頸部腫塊，須儘速接受口腔顎面或耳鼻喉專科評估。",
+      "trigger_en": "Facial pain accompanied by persistent facial numbness or other cranial nerve abnormalities requires prompt medical and neurological evaluation with appropriate imaging to investigate neurological disorders, neoplasms, or other causes. Progressive neurological deterioration requires same-day medical assessment. Call 911 immediately for sudden facial weakness, speech difficulty, or other stroke-like symptoms. Persistent unexplained trismus or a facial or neck mass requires prompt oral and maxillofacial or ENT specialist assessment.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5914,8 +5924,8 @@
     {
       "id": "rf.tension_headache.legacy03",
       "entity_id": "cond.tension_headache",
-      "trigger_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-      "trigger_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP",
+      "trigger_zh": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失，應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+      "trigger_en": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss, requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5924,44 +5934,14 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "Other causes",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
+          "source_url": "https://www.cdc.gov/stroke/signs-symptoms/",
+          "source_org": "CDC",
+          "page_title": "Signs and Symptoms of Stroke",
+          "section": "Main text",
+          "quote_en": "If you think you or someone else is having a stroke, call 9-1-1 right away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失，應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+          "supports_flag_en": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss, requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911."
         }
       ],
       "tier": "emergency_referral",
@@ -6072,8 +6052,8 @@
     {
       "id": "rf.migraine.legacy04",
       "entity_id": "cond.migraine",
-      "trigger_zh": "先兆持續逾一小時或每次同側 → 需進一步評估",
-      "trigger_en": "Aura lasting over an hour or always the same side → needs further assessment",
+      "trigger_zh": "若單一偏頭痛先兆症狀持續超過 60 分鐘且尚未消退，須立即急診評估。若出現疑似中風症狀，即使已消退，亦應立即撥打 911。異常延長但已完全消退、且無疑似中風症狀的先兆，應於當日接受醫療評估。先兆反覆固定於同側者，應儘速接受進一步評估；由醫師決定是否需要神經影像檢查。",
+      "trigger_en": "If an individual migraine aura symptom lasts longer than 60 minutes and has not resolved, seek immediate emergency department evaluation. If stroke-like symptoms occur, call 911 immediately, even if the symptoms have resolved. An unusually prolonged aura that has completely resolved without stroke-like symptoms requires same-day medical assessment. Aura repeatedly occurring on the same side warrants prompt further evaluation, with neuroimaging determined by the evaluating physician.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -6525,6 +6505,130 @@
       ],
       "review_status": "draft",
       "authored_by": "claude"
+    },
+    {
+      "id": "rf.tension_headache.new_onset_age_50",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+      "trigger_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2022/0900/acute-headache-adults",
+          "source_org": "AAFP",
+          "page_title": "Acute Headache in Adults: A Diagnostic Approach",
+          "section": "Main text",
+          "quote_en": "Consider giant cell arteritis in patients older than 50 years who present with a new or evolving headache.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+          "supports_flag_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately."
+        },
+        {
+          "source_url": "https://www.cdc.gov/stroke/signs-symptoms/",
+          "source_org": "CDC",
+          "page_title": "Signs and Symptoms of Stroke",
+          "section": "Main text",
+          "quote_en": "If you think you or someone else is having a stroke, call 9-1-1 right away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+          "supports_flag_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.tension_headache.progressive_worsening",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+      "trigger_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Headaches - danger signs",
+          "section": "When to Call the Doctor",
+          "quote_en": "Your headache gets worse over 24 hours.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+          "supports_flag_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation."
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Headaches - danger signs",
+          "section": "When to Call the Doctor",
+          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+          "supports_flag_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.tension_headache.morning_vomiting",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+      "trigger_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.nhs.uk/symptoms/headaches/",
+          "source_org": "NHS",
+          "page_title": "Headaches",
+          "section": "Main text",
+          "quote_en": "you or a child has a headache and is being sick (vomiting)",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+          "supports_flag_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately."
+        },
+        {
+          "source_url": "https://my.clevelandclinic.org/health/symptoms/increased-intracranial-pressure-icp",
+          "source_org": "Cleveland Clinic",
+          "page_title": "Increased Intracranial Pressure",
+          "section": "Main text",
+          "quote_en": "Increased intracranial pressure is a medical emergency.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+          "supports_flag_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.de_quervain.infection_without_fever",
+      "entity_id": "cond.de_quervain",
+      "trigger_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+      "trigger_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis is an emergency and may require surgery.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+          "supports_flag_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection."
+        },
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+          "supports_flag_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
     }
   ]
 }
