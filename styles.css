@@ -751,6 +751,15 @@ h1 {
 .interaction-tier-a h4 { color: #9c2f22; }
 .interaction-tier-b h4 { color: var(--muted); }
 .interaction-tier-note small, .interaction-scope small { color: var(--muted); font-size: .72rem; }
+.interaction-check .interaction-tier {
+  margin-block-start: .65rem;
+  padding: .4rem .65rem;
+  border-inline-start: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.interaction-check .interaction-tier-a { border-inline-start-color: #9c2f22; }
+.interaction-check .interaction-tier h4 { margin-block-start: .1rem; font-size: .86rem; }
+.interaction-check .interaction-unchecked { overflow-wrap: anywhere; }
 .interaction-unchecked { color: var(--muted); font-size: .74rem; font-style: italic; }
 .agent-acu-note { margin-top: 0.35rem; font-size: .78rem; line-height: 1.45; }
 .agent-acu-note p { margin: 2px 0; }
@@ -2523,6 +2532,8 @@ label {
 
 .section-jump-chip:hover { color: var(--text, inherit); border-color: var(--accent-dark, #0a5956); }
 .section-jump-chip:focus-visible { outline: 2px solid var(--accent-dark, #0a5956); outline-offset: 2px; }
+#caseDialog .form-section, #soapDialog .form-section { scroll-margin-block-start: 3.75rem; }
+#caseDialog .form-section :focus, #soapDialog .form-section :focus { scroll-margin-block: 3.75rem 1rem; }
 
 .section-jump-chip.active {
   background: var(--accent-dark, #0a5956);
