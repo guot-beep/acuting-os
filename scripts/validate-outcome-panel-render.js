@@ -103,7 +103,7 @@ sandbox.globalThis = sandbox;
 const failures = [];
 let html = "";
 try {
-  vm.createContext(sandbox);
+  vm.createContext(require("./lib/attach-knowledge-read.js")(sandbox));
   vm.runInContext([
     grabConstBlock("OUTCOME_DIRECTION_HINT_LABELS"),
     grabConstBlock("OUTCOME_INTERPRETATION_BADGES"),

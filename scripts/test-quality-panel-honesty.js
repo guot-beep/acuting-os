@@ -33,6 +33,7 @@ function makeContext(knowledge) {
   ctx.globalThis = ctx;
   ctx.window = ctx;                      // window.AcuTingReview 不存在 → verdicts = []
   ctx.ACUTING_KNOWLEDGE = knowledge;
+  require("./lib/attach-knowledge-read.js")(ctx);
   ctx.clinicalCases = [];
   // 穴位替身:品質頁只讀這幾個欄位;isStandardChannelPoint 用代碼前綴替身,不抽 channelPrefixMeta 那串
   ctx.points = P361.map((r) => ({

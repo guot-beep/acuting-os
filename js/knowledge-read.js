@@ -9,9 +9,15 @@
 
   /** 知識庫載入了沒。「沒載入」跟「沒有這筆」是兩件事,畫面不准混講。 */
   const ready = () => !!base();
+  /** 整個集合(不是 records 形狀的,例如 clinicProfile、safetyFlags);沒有就 null。 */
+  function collection(kind) {
+    const K = base(), key = Object.hasOwn(COLLECTION, kind) ? COLLECTION[kind] : kind;
+    return (K && Object.hasOwn(K, key) && K[key]) || null;
+  }
+  /** 集合本身就是陣列的(channelsAndCharts)直接回它。 */
   function records(kind) {
-    const K = base(), c = K && K[Object.hasOwn(COLLECTION, kind) ? COLLECTION[kind] : kind];
-    return c && Array.isArray(c.records) ? c.records : [];
+    const c = collection(kind);
+    return Array.isArray(c) ? c : c && Array.isArray(c.records) ? c.records : [];
   }
   /** 同 id 有兩筆時回第一筆,跟原本的 records.find 一致。 */
   function find(kind, id) {
@@ -25,7 +31,7 @@
     }
     return ix.map.get(id) || null;
   }
-  const api = { ready, records, find, COLLECTION };
+  const api = { ready, collection, records, find, COLLECTION };
   global.AcuTingKnowledge = api;
   if (typeof module === "object" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

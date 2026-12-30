@@ -122,6 +122,7 @@ function evaluate(appSrc) {
   const sb = { console, JSON, Object, Array, Date, Math, String, Number, Boolean };
   sb.globalThis = sb;
   sb.ACUTING_KNOWLEDGE = knowledge;
+  require("./lib/attach-knowledge-read.js")(sb);
   /* `points` 是 app.js 的模組層變數,來源是出貨的 points_361.js
    * (globalThis.ACUTING_POINTS_361)。這裡照 index.html 的載入方式餵它,
    * 否則 pointPickerOptions 會在 0 列上「通過」—— 空集合永遠合格,
@@ -257,11 +258,11 @@ function selfTest() {
   };
   const cases = [
     ["把 herb picker 的 pickerLive() 拿掉(退役卡會上架)",
-      () => swap("const records = pickerLive(globalThis.ACUTING_KNOWLEDGE?.herbs?.records);",
-        "const records = globalThis.ACUTING_KNOWLEDGE?.herbs?.records || [];"), 1],
+      () => swap("const records = pickerLive(AcuTingKnowledge.records(\"herbs\"));",
+        "const records = AcuTingKnowledge.records(\"herbs\");"), 1],
     ["把 easternDisease 的 legacy union 加回去",
-      () => swap("  const tdis = pickerLive(k.tdisRegistry?.records);\n  return dedupeOptions(tdis.map((d) => ({",
-        "  const tdis = [...pickerLive(k.tdisRegistry?.records), ...(k.conditions?.eastern_diseases || [])];\n  return dedupeOptions(tdis.map((d) => ({"), 1],
+      () => swap("  const tdis = pickerLive(AcuTingKnowledge.records(\"tdisRegistry\"));\n  return dedupeOptions(tdis.map((d) => ({",
+        "  const tdis = [...pickerLive(AcuTingKnowledge.records(\"tdisRegistry\")), ...(AcuTingKnowledge.collection(\"conditions\")?.eastern_diseases || [])];\n  return dedupeOptions(tdis.map((d) => ({"), 1],
     ["把 ［療程背景］ 標示拿掉(白名單還在,只是不標示了)",
       () => swap("      label: `${TREATMENT_CONTEXT_LABEL_PREFIX}${c.name_zh || c.id}${c.name_en ? \" · \" + c.name_en : \"\"}`,",
         "      label: `${c.name_zh || c.id}${c.name_en ? \" · \" + c.name_en : \"\"}`,"), 1],
