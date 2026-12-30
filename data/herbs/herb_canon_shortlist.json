@@ -1730,7 +1730,9 @@
       "safety_flags": [
         "heat_sign_review",
         "medication_review",
-        "anticoagulant_review"
+        "anticoagulant_review",
+        "blood_sugar_review",
+        "antihypertensive_medication_review"
       ],
       "clinical_use_note": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,抗癌,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
       "modern_use_tags": [
@@ -1871,7 +1873,9 @@
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
         "現有來源未提供可核實的特定藥物交互作用數字；不沿用舊資料中未具精確來源的抗凝血、降壓或降糖斷言。",
-        "服用抗凝血藥或抗血小板藥者：薑的補充劑可能增加出血風險，但系統性回顧認為證據尚無定論；另有一例長期服用 phenprocoumon 者使用薑製品數週後 INR 升到 10 並流鼻血。資料來自薑製品與補充劑，不是煎劑用量（MSK；2004 個案）。"
+        "服用抗凝血藥或抗血小板藥者：薑的補充劑可能增加出血風險，但系統性回顧認為證據尚無定論；另有一例長期服用 phenprocoumon 者使用薑製品數週後 INR 升到 10 並流鼻血。資料來自薑製品與補充劑，不是煎劑用量（MSK；2004 個案）。",
+        "服用降血糖藥或胰島素者：薑的補充劑可能使血糖降得更多，臨床意義未明；依據是薑粉補充劑的試驗，不是煎劑用量（MSK；2014 隨機試驗）。",
+        "服用降血壓藥者：薑的補充劑在試驗中使收縮壓平均降低約 5 mmHg，但與降血壓藥疊加的風險尚未證實；一般食用量與煎劑的影響尚未確立（2026 系統性回顧）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/6",
       "safety_fetched_at": "2026-07-23T07:24:58.288Z",
@@ -2117,7 +2121,9 @@
       ],
       "cautions_en": [
         "Current reviewed sources provide no verifiable numeric drug-interaction guidance; prior unsourced assertions about anticoagulants, antihypertensives or glucose-lowering drugs are not promoted.",
-        "Taking an anticoagulant or antiplatelet drug: ginger supplements may increase bleeding risk, although a systematic review found the evidence inconclusive; one patient on long-term phenprocoumon developed an INR up to 10 and epistaxis after several weeks of ginger products. These data come from ginger products and supplements, not decoction doses (MSK; 2004 case report)."
+        "Taking an anticoagulant or antiplatelet drug: ginger supplements may increase bleeding risk, although a systematic review found the evidence inconclusive; one patient on long-term phenprocoumon developed an INR up to 10 and epistaxis after several weeks of ginger products. These data come from ginger products and supplements, not decoction doses (MSK; 2004 case report).",
+        "Taking glucose-lowering medication or insulin: ginger supplements may cause larger reductions in glucose; clinical relevance is not known. The basis is trials of ginger powder supplements, not decoction doses (MSK; 2014 randomized trial).",
+        "Taking an antihypertensive: ginger supplements lowered systolic pressure by about 5 mmHg on average in trials, but an additive effect with antihypertensive drugs has not been confirmed; effects at usual culinary or decoction doses remain uncertain (2026 systematic review)."
       ],
       "exam_importance": "★ Chenoweth 課件重點：兼具溫中止嘔與解毒作用的辛溫解表藥；對應 NCBAHM 2026 CH 考綱 Domain I.A。",
       "exam_pearl": "四個辨識點：風寒初起、胃寒嘔吐、風寒咳嗽、解半夏／南星及魚蟹毒；生薑配大棗調和營衛。",
@@ -2176,12 +2182,16 @@
         "cautions_zh": [
           "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html",
           "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
-          "https://pubmed.ncbi.nlm.nih.gov/14742762/"
+          "https://pubmed.ncbi.nlm.nih.gov/14742762/",
+          "https://pubmed.ncbi.nlm.nih.gov/24559810/",
+          "https://pubmed.ncbi.nlm.nih.gov/42566667/"
         ],
         "cautions_en": [
           "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html",
           "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
-          "https://pubmed.ncbi.nlm.nih.gov/14742762/"
+          "https://pubmed.ncbi.nlm.nih.gov/14742762/",
+          "https://pubmed.ncbi.nlm.nih.gov/24559810/",
+          "https://pubmed.ncbi.nlm.nih.gov/42566667/"
         ],
         "exam_importance": [
           "NCBAHM 2026 Chinese Herbology Content Outline, Domain I.A",
@@ -31232,7 +31242,8 @@
       ],
       "safety_flags": [
         "pregnancy_review",
-        "heat_sign_review"
+        "heat_sign_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "乾薑是中藥，別名:白薑,煨薑,乾生薑,均薑,炮薑,幹生薑,黑薑, 功效:溫中散寒,回陽通脈,燥濕消痰,用於脘腹冷痛,嘔吐泄瀉,肢冷脈微,痰飲喘咳.薑能促使癌細胞自我毀滅，因此經常食用薑的人比較不容易罹患癌症。溫經,補陽,止血,破血消癥,止痛,抗潰瘍作用,升高血壓,抗凝血,抗癌,溫裡溫中,止瀉,降氣,健脾胃,抗發炎,保肝利膽,提高耐缺氧能力,溫化寒痰...等等。",
       "modern_use_tags": [
@@ -31335,7 +31346,8 @@
         "陰虛內熱、陰虛咳嗽吐血、表虛有熱汗出、臟毒下血、因熱嘔惡、火熱腹痛等症狀者慎用。",
         "患有胃炎、肝炎、高血壓等疾病者應避免食用：乾薑性溫熱，過量服用易加重病情。",
         "大量食用易導致口腔潰瘍、口乾舌燥等不適。",
-        "與抗凝血藥、某些抗生素等藥物可能產生相互作用，服用前應諮詢醫師或藥師。"
+        "與抗凝血藥、某些抗生素等藥物可能產生相互作用，服用前應諮詢醫師或藥師。",
+        "服用抗凝血藥者：曾有使用乾薑製品或薑茶後出血或 INR 升高的個案，但證據不一致，EMA 認為目前資料不足以下結論。併用前應與處方醫療團隊確認（EMA 評估報告）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1039",
       "safety_fetched_at": "2026-07-23T07:25:16.488Z",
@@ -31483,7 +31495,8 @@
           "https://cloudtcm.com/herb/1039"
         ],
         "cautions_zh": [
-          "https://cloudtcm.com/herb/1039"
+          "https://cloudtcm.com/herb/1039",
+          "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf"
         ],
         "actions_en": [
           "curriculum/herbs/MM2_Module 4_Warm_Interior_Herbs-1.pdf#p5（Main Actions 逐字照抄）"
@@ -31497,6 +31510,10 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row125"
+        ],
+        "cautions_en": [
+          "https://cloudtcm.com/herb/1039",
+          "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-zingiber-officinale-roscoe-rhizoma-revision-1_en.pdf"
         ]
       },
       "function_tags_zh": [
@@ -31546,7 +31563,8 @@
         "Use cautiously in Yin deficiency with internal Heat, Yin-deficiency cough with hematemesis, Exterior deficiency with Heat and sweating, toxic Heat with rectal bleeding, Heat-type nausea, and Fire-Heat abdominal pain.",
         "Avoid in gastritis, hepatitis, hypertension, and similar conditions — Gan Jiang is warm and hot in nature, and excessive use readily aggravates these conditions.",
         "Large amounts can readily cause mouth ulcers, dry mouth, and other discomfort.",
-        "Concurrent use with anticoagulants, certain antibiotics, and other medications may cause interactions — consult a physician or pharmacist before use."
+        "Concurrent use with anticoagulants, certain antibiotics, and other medications may cause interactions — consult a physician or pharmacist before use.",
+        "Taking an anticoagulant: bleeding or elevated INR has been reported with dried ginger products or ginger tea, but the evidence is inconsistent and EMA considers the data insufficient for a conclusion. Review concurrent use with the prescribing healthcare team (EMA assessment report)."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -32862,7 +32880,8 @@
       ],
       "safety_flags": [
         "pregnancy_review",
-        "heat_sign_review"
+        "heat_sign_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "丁香是中藥，別名:丁子香,支解香,公丁香,公丁香,母丁香,雄丁香, 功效:溫中降逆，補腎助陽。用於脾胃虛寒，呃逆嘔吐，食少吐瀉，心腹冷痛，腎虛陽痿。",
       "modern_use_tags": [
@@ -32946,7 +32965,8 @@
         "孕婦和哺乳期婦女應避免使用。",
         "脾胃虛寒、氣滯血瘀、肝膽濕熱等體質的人應避免使用。",
         "長期或大量使用會引起中毒，導致頭暈、惡心、嘔吐等不適症狀。",
-        "與某些藥物如抗凝血藥等可能產生相互作用，導致不良反應。"
+        "與某些藥物如抗凝血藥等可能產生相互作用，導致不良反應。",
+        "服用抗凝血藥或抗血小板藥者：丁香油及濃縮丁香製品可能增加出血風險，併用時應審慎評估。依據是丁香酚的體外抗血小板實驗；一般調味用量及煎劑的風險尚未確立（MedlinePlus；Srivastava 1993）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1019",
       "safety_fetched_at": "2026-07-23T07:25:17.530Z",
@@ -33079,7 +33099,9 @@
           "https://cloudtcm.com/herb/1019"
         ],
         "cautions_zh": [
-          "https://cloudtcm.com/herb/1019"
+          "https://cloudtcm.com/herb/1019",
+          "https://medlineplus.gov/druginfo/natural/251.html",
+          "https://pubmed.ncbi.nlm.nih.gov/8321872/"
         ],
         "actions_en": [
           "curriculum/herbs/MM2_Module 4_Warm_Interior_Herbs-1.pdf#p10（Main Actions 逐字照抄）"
@@ -33093,6 +33115,11 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row93"
+        ],
+        "cautions_en": [
+          "https://cloudtcm.com/herb/1019",
+          "https://medlineplus.gov/druginfo/natural/251.html",
+          "https://pubmed.ncbi.nlm.nih.gov/8321872/"
         ]
       },
       "function_tags_zh": [
@@ -33151,7 +33178,8 @@
         "Avoid in pregnancy and lactation.",
         "Avoid in Spleen-Stomach Deficiency-Cold, Qi stagnation with Blood stasis, and Liver-Gallbladder Damp-Heat constitutions.",
         "Long-term or high-dose use can cause poisoning, with dizziness, nausea, vomiting, and other discomfort.",
-        "May interact with certain medications such as anticoagulants, causing adverse reactions."
+        "May interact with certain medications such as anticoagulants, causing adverse reactions.",
+        "Taking an anticoagulant or antiplatelet drug: clove oil and concentrated clove preparations may increase bleeding risk and warrant review. The basis is in vitro antiplatelet activity of eugenol; risks at usual culinary or decoction doses remain uncertain (MedlinePlus; Srivastava 1993)."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -51238,7 +51266,8 @@
         "autoimmune_review",
         "pregnancy_review",
         "anticoagulant_review",
-        "immunosuppressant_review"
+        "immunosuppressant_review",
+        "blood_sugar_review"
       ],
       "clinical_use_note": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒,抗癌...",
       "modern_use_tags": [
@@ -51341,7 +51370,8 @@
         "懷孕或哺乳期婦女：對於孕婦或哺乳期婦女，黃耆的安全性尚不明確，建議在醫生的指導下使用。",
         "與某些藥物相互作用：黃耆中的某些成分可能與某些藥物發生相互作用，因此在使用時應避免與某些藥物同時使用，如抗凝血藥、降血糖藥等。",
         "服用華法林等抗凝血藥者：黃耆成分有抗凝血作用，可能增加出血風險，臨床意義未明（MSK）。",
-        "服用免疫抑制藥者：黃耆可能減弱藥效；有一位腎病症候群病人併用含黃耆的中藥顆粒後，tacrolimus 濃度降低近 50%。併用前先與開藥醫師確認（MSK；NCCIH）。"
+        "服用免疫抑制藥者：黃耆可能減弱藥效；有一位腎病症候群病人併用含黃耆的中藥顆粒後，tacrolimus 濃度降低近 50%。併用前先與開藥醫師確認（MSK；NCCIH）。",
+        "服用降血糖藥者：研究顯示黃耆加上 metformin 比單用 metformin 降低更多空腹血糖與糖化血色素，但多數研究品質低，尚未證實會造成低血糖。併用時留意血糖（NCCIH；2024 系統性回顧）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1081",
       "safety_fetched_at": "2026-07-23T07:25:32.231Z",
@@ -51566,12 +51596,14 @@
         "cautions_zh": [
           "https://cloudtcm.com/herb/1081",
           "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/astragalus",
-          "https://www.nccih.nih.gov/health/astragalus"
+          "https://www.nccih.nih.gov/health/astragalus",
+          "https://pubmed.ncbi.nlm.nih.gov/37433206/"
         ],
         "cautions_en": [
           "https://cloudtcm.com/herb/1081",
           "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/astragalus",
-          "https://www.nccih.nih.gov/health/astragalus"
+          "https://www.nccih.nih.gov/health/astragalus",
+          "https://pubmed.ncbi.nlm.nih.gov/37433206/"
         ],
         "classical_text_zh": [
           "model_recalled — 待對照原典/雲端中醫"
@@ -51607,7 +51639,8 @@
         "Pregnancy and lactation: safety not established; use only under physician guidance.",
         "Drug interactions: may interact with anticoagulants and hypoglycemic drugs — avoid concurrent use without supervision.",
         "Taking warfarin or another anticoagulant: astragalus constituents have anticoagulant properties and may increase bleeding risk; clinical significance is not known (MSK).",
-        "Taking an immunosuppressant: astragalus may make it less effective; in one patient with nephrotic syndrome, herbal granules containing astragalus were associated with a nearly 50% reduction in tacrolimus concentration. Confirm with the prescriber before combining (MSK; NCCIH)."
+        "Taking an immunosuppressant: astragalus may make it less effective; in one patient with nephrotic syndrome, herbal granules containing astragalus were associated with a nearly 50% reduction in tacrolimus concentration. Confirm with the prescriber before combining (MSK; NCCIH).",
+        "Taking glucose-lowering medication: astragalus plus metformin reduced fasting glucose and HbA1c more than metformin alone, but most studies were of low quality and hypoglycemia has not been established. Watch blood glucose when combining (NCCIH; 2024 systematic review)."
       ],
       "contraindications_zh": [
         "表邪未解(感冒急性期)不可用",
