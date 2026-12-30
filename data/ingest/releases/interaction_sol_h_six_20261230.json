@@ -1,0 +1,126 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "interaction_sol_h_six_20261230",
+  "basis": {
+    "ting": {
+      "quote": "核准，六項推上正式站",
+      "at": "2026-12-30T18:59:43.794Z",
+      "where": "主線視窗(session 823b7f3b)的對話;回覆六項草稿的核准請求"
+    },
+    "sol": {
+      "state": "approved",
+      "ref": "data/staging/herb_drug_alerts_20261229/SOL_VERDICT_H1_H43.md(H6、H8、H18、H24、H30、H40)與 SOL_VERDICT_B1_B10.md(B1)"
+    }
+  },
+  "commits": [
+    "fdd78b530a28",
+    "cdbbf7f68390"
+  ],
+  "items": [
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "safety_flags",
+      "after_sha": "eb92bb4b70fe961b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "cautions_zh",
+      "after_sha": "52acfc9b899a7d8d"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "cautions_en",
+      "after_sha": "62a615dd3981b37c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "field_sources",
+      "after_sha": "bb7322c51c2b0480"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gan_jiang",
+      "field": "safety_flags",
+      "after_sha": "40fb884fa2005fde"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gan_jiang",
+      "field": "cautions_zh",
+      "after_sha": "37a138666b71f2d6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gan_jiang",
+      "field": "field_sources",
+      "after_sha": "ba593c2d877b569a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gan_jiang",
+      "field": "cautions_en",
+      "after_sha": "c10da080aaa848c3"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ding_xiang",
+      "field": "safety_flags",
+      "after_sha": "40fb884fa2005fde"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ding_xiang",
+      "field": "cautions_zh",
+      "after_sha": "107a19852e33678e"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ding_xiang",
+      "field": "field_sources",
+      "after_sha": "171aa1e787e6c10c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ding_xiang",
+      "field": "cautions_en",
+      "after_sha": "a5152d88b5ec9c19"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "safety_flags",
+      "after_sha": "11e1f38ab6d0360e"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "cautions_zh",
+      "after_sha": "41462deea0b46dc8"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "field_sources",
+      "after_sha": "4b3fb6cdc1d9e7eb"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "cautions_en",
+      "after_sha": "fed6cfbd2a9f7dec"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.digoxin",
+      "field": "herb_drug_interactions_graded",
+      "after_sha": "fb87768e4a4a3c22"
+    }
+  ],
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "note": "六項:乾薑、丁香 × 抗凝血藥;生薑、黃耆 × 降血糖藥;地高辛 × 丹參檢驗干擾;黃耆升血壓警語更正。生薑降血壓只上卡片警語句,不接提醒。乾薑補了一句 EMA「資料不足以下結論」,SOL 定稿沒有這句。"
+}

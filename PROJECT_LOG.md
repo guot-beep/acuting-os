@@ -14,11 +14,14 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
-## 2026-12-30 — 正式站加瀏覽器安全標頭(PRIV-04;Claude;Ting「繼續」;分支,未上線)
-- 新檔 `_headers`,build-site.js 帶進 dist/,Cloudflare 照它加標頭:頁面的網路請求只准送回自己的站、不准被別的網站嵌入、點外部連結不帶來源網址。
-- 外部來源只放行兩個:Google 字型、董氏穴位圖解(mastertungacupuncture.org)。要接新的外部圖片或 API,先改 `_headers`。
-- 沒擋的:頁內行內程式(`'unsafe-inline'`,現有 onclick 與診前問卷要用)與開新視窗到別站。這是多一層防護,不是保證。
-- 驗證:`node scripts/test-security-headers.js`(進 CI);真瀏覽器 `node scripts/validate-save-integrity.js headers`,其他情境也一律檢查沒有誤擋。
+## 2026-12-30 — SOL H1–H43 裁定收回:六項上線(Claude 主線;Ting 2026-12-30「核准，六項推上正式站」)
+
+- 裁定:要提醒 11、資料不足 29、不要提醒 3。原文與狀態表在 `data/staging/herb_drug_alerts_20261229/`。
+- 新增:乾薑、丁香 × 抗凝血藥;生薑、黃耆 × 降血糖藥;地高辛 × 丹參(檢驗干擾)。
+- 生薑 × 降血壓藥提醒不接(接了氨氯地平會 31→68,而依據只到薑補充劑);卡上警語句保留。
+- B1–B10 已收回:黃耆警語「升血壓」方向寫反,已改成可能降血壓。SOL 撤回蒲公英 × 利尿劑;黃耆 × 降血壓藥因畫面顯示不出劑型限制而暫緩。
+- 待 Ting:B2–B10 改寫與 26 張卡舊警語(多半是放寬),對照表在 DRAFT_STATUS_20261230.md。
+- 放行紀錄:`data/ingest/releases/interaction_sol_h_six_20261230.json`。
 
 ## 2026-12-30 — 統一讀資料介面第二批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
 
@@ -50,6 +53,12 @@
 - 改掉的錯:「過敏:阿斯匹靈」結帳會列成在用;「warfarin allergy」診前單當成在用;一項都沒比卻寫「已比對」;狀態沒填寫成「沒有西藥」;沒有用藥時病例頁整張不畫;手打西藥後舊的比對結果留在畫面上。
 - 過敏與用藥矛盾排診前單與結帳最上面,兩項紀錄都留。用藥沒填、沒認出來的藥名、只寫在文字欄的藥都會點名。
 - 測試:`node scripts/test-s9-safety-judgement.js`(加 `--self-test` 逐一弄壞 13 處)。SOL 標「建議」的沒做,等 Ting。
+
+## 2026-12-30 — 正式站加瀏覽器安全標頭(PRIV-04;Claude;Ting「繼續」;分支,未上線)
+- 新檔 `_headers`,build-site.js 帶進 dist/,Cloudflare 照它加標頭:頁面的網路請求只准送回自己的站、不准被別的網站嵌入、點外部連結不帶來源網址。
+- 外部來源只放行兩個:Google 字型、董氏穴位圖解(mastertungacupuncture.org)。要接新的外部圖片或 API,先改 `_headers`。
+- 沒擋的:頁內行內程式(`'unsafe-inline'`,現有 onclick 與診前問卷要用)與開新視窗到別站。這是多一層防護,不是保證。
+- 驗證:`node scripts/test-security-headers.js`(進 CI);真瀏覽器 `node scripts/validate-save-integrity.js headers`,其他情境也一律檢查沒有誤擋。
 
 ## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
 

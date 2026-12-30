@@ -3432,6 +3432,21 @@
       "integrative_clinical_flags": [
         "hypokalemia_increases_toxicity",
         "bradycardia"
+      ],
+      "herb_drug_interactions_graded": [
+        {
+          "with": "herb.dan_shen",
+          "with_label_en": "Danshen",
+          "with_label_zh": "丹參",
+          "effect_en": "Assay interference: danshen may make certain digoxin immunoassays read falsely high or low. Tell the prescriber and the laboratory; do not adjust the digoxin dose from a potentially affected result alone",
+          "effect_zh": "檢驗干擾：丹參可能使部分地高辛血中濃度免疫分析假高或假低。併用時應告知處方醫師與檢驗人員；不可只憑可能受干擾的結果自行調整地高辛劑量",
+          "evidence": "documented_clinical",
+          "sources": [
+            "official-database:https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58f45aba-ff6f-43cc-bb88-be40a9f7beda",
+            "pubmed:https://pubmed.ncbi.nlm.nih.gov/11554169/"
+          ],
+          "note_zh": "這是檢驗干擾，不是已證實的強心作用疊加（SOL 2026-12-30 H40）。"
+        }
       ]
     },
     {
