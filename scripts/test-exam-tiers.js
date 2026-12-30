@@ -17,7 +17,7 @@ const extra = (patch) => Array.from({ length: FIXTURES }, (_, i) => ({ ...recs[i
 const withCards = (cards) => ({ ...base, clinicalExams: { ...base.clinicalExams, records: [...recs, ...cards] } });
 
 /* 把學習中心開起來,逐頁記下畫面 */
-function screens(K) {
+function screens(K, mutate = source => source) {
   const handlers = {}, node = { focus() {}, scrollIntoView() {} }, side = {};
   const host = { addEventListener(t, f) { handlers[t] = f; }, querySelector: (s) => (s === "#ceeResults" ? side : node) };
   const math = Object.create(Math); math.random = () => 0.5; // 抽題固定,前後才能比
@@ -32,7 +32,7 @@ function screens(K) {
   for (const f of ["data/generated/points_361.js", "data/generated/app_data.js", "js/study-course-lists.js", "js/study-cee.js"]) vm.runInContext(read(f), ctx, { filename: f });
   let cee = null; const create = ctx.AcuTingCee.create;
   ctx.AcuTingCee = { ...ctx.AcuTingCee, create: (o) => (cee = create(o)) };
-  vm.runInContext(read("js/study-hub.js"), ctx, { filename: "js/study-hub.js" });
+  vm.runInContext(mutate(read("js/study-hub.js")), ctx, { filename: "js/study-hub.js" });
   const click = (dataset) => { const b = { dataset, closest: () => null }; handlers.click({ target: { closest: (s) => (s === "button" || !dataset.go ? b : null) } }); };
   const out = { overview: host.innerHTML };
   for (const go of ["school", "browse", "start"]) { click({ go }); out[go] = host.innerHTML + (side.innerHTML || ""); }
@@ -46,8 +46,15 @@ assert.equal(before.ceeExams.length, CORE_TOTAL, "入診考題庫的檢查題不
 assert.ok(before.browse.includes(`/ ${CORE_TOTAL} `), "找不到「/ 50」分母,這支等於沒測");
 const after = screens(withCards(extra(() => ({}))));
 assert.deepEqual(after, before, "加了延伸卡之後,學習中心或題庫變了");
-/* 負控:延伸卡偷帶課程編號就會漏進去,這支必須看得出來 */
-const leaked = screens(withCards(extra((i) => ({ curriculum_refs: [`swcs2_lab#${i + 1}`] }))));
+/* 即使延伸卡誤帶核心課程編號，正式畫面也不混層。負控只在 VM 內移除護欄。 */
+const mislabeled = withCards(extra((i) => ({ curriculum_refs: [`swcs2_lab#${i + 1}`] })));
+assert.deepEqual(screens(mislabeled), before, "誤帶課程編號的延伸卡進了核心");
+const leaked = screens(mislabeled, source => {
+  const guard = ' || (r.tier && r.tier!=="core_exam")';
+  const duplicate = ' || slots.has(ref)';
+  assert.ok(source.includes(guard) && source.includes(duplicate), "負控無法定位核心護欄");
+  return source.replace(guard, "").replace(duplicate, "");
+});
 assert.equal(leaked.ceeExams.length, CORE_TOTAL + FIXTURES, "負控沒有觸發:這支測不出混層");
 assert.notDeepEqual(leaked.browse, before.browse);
 
