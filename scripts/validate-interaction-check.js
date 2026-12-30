@@ -455,8 +455,9 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   check("枸杞、生薑、黃耆 × 抗凝血藥,黃耆 × 免疫抑制藥:有具名來源的都提醒", HD3.every((x) => herbCls(...x)), HD3.filter((x) => !herbCls(...x)));
   check("負控:強的松 × 枸杞、生薑不掛免疫類", !herbCls("prednisone", "gou_qi_zi", "immune") && !herbCls("prednisone", "sheng_jiang", "immune"));
   // SOL 2026-12-30 H1–H43 裁定「要提醒」的(H34 蒲公英待確認物種,不在內)。
-  const HD4 = [["warfarin", "gan_jiang", "bleeding"], ["warfarin", "ding_xiang", "bleeding"], ["metformin", "sheng_jiang", "glucose"], ["metformin", "huang_qi", "glucose"], ["amlodipine", "sheng_jiang", "blood_pressure_therapy"]];
-  check("SOL H6、H8、H18、H24、H30:五組都提醒", HD4.every((x) => herbCls(...x)), HD4.filter((x) => !herbCls(...x)));
+  const HD4 = [["warfarin", "gan_jiang", "bleeding"], ["warfarin", "ding_xiang", "bleeding"], ["metformin", "sheng_jiang", "glucose"], ["metformin", "huang_qi", "glucose"]];
+  check("SOL H6、H8、H18、H24:四組都提醒", HD4.every((x) => herbCls(...x)), HD4.filter((x) => !herbCls(...x)));
+  check("負控:氨氯地平 × 生薑、黃耆不掛降血壓類(畫面顯示不出僅限萃取物,暫緩)", !herbCls("amlodipine", "sheng_jiang", "blood_pressure_therapy") && !herbCls("amlodipine", "huang_qi", "blood_pressure_therapy"));
   check("SOL H40 地高辛 × 丹參:A 層一條,寫明檢驗干擾且帶來源", (() => { const r = IC.check(K, { exposures: [ex("drug.digoxin")], herbLinks: ["herb.dan_shen"] }).tierA; return r.length === 1 && /檢驗干擾/.test(r[0].effectZh) && r[0].sources.length === 2; })());
   check("負控:SOL 裁定不要提醒或資料不足的不提醒(佛手、枸杞降壓、花椒、連翹、杜仲)", !herbCls("warfarin", "fo_shou", "bleeding") && !herbCls("amlodipine", "gou_qi_zi", "blood_pressure_therapy") && !herbCls("amlodipine", "hua_jiao", "blood_pressure_therapy") && !herbCls("warfarin", "lian_qiao", "bleeding") && !herbCls("metformin", "du_zhong", "glucose"));
   // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
