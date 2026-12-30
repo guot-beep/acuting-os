@@ -1,0 +1,7 @@
+# 正式站靜態檔的瀏覽器安全標頭(PRIV-04)。build-site.js 會把這個檔放進 dist/,Cloudflare 照它加標頭。
+# 重點是 connect-src 只准自己:頁面裡就算混進別人的程式,也不能把病例用網路請求送到別的網站。
+# 要接新的外部圖片、字型或 API,先在這裡加那個網域;scripts/test-security-headers.js 會檢查。
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.mastertungacupuncture.org; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
