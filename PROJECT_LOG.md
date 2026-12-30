@@ -98,6 +98,20 @@
 - 草稿放 30 天,剩 7 天開始提醒;到期不自動刪。原本第 13 份會默默擠掉最舊的,已拿掉。
 - 還沒處理:各裝置上搬雲端之前的明文舊病例簿,要不要清等 Ting。
 
+## Codex rectification 02 — A11Y-03/04 checkpoint
+
+- Save error alert containers 0 → 2; chip opacity .7 → 1, existing ink token.
+- Chromium 3 widths × 2 languages: 6 DOM/computed-style cells PASS.
+- validate-interactions failures 0; diff check exit 0.
+- AG acceptance initialization timed out twice; screen-reader and composited contrast acceptance remain pending.
+- Next: resolve AG fixture initialization and continue A11Y-01/02/05. Details in docs/CODEX_PRODUCT_RECTIFICATION_02.md.
+
+## 2026-12-29 — Codex SOL UI/UX 隔離回歸，供 Claude 整合
+- 知識樹明示 5 組缺卡與 2 張孤島，直接關聯 6,434 → 6,434，未改知識庫。
+- SWCS 單入口 → Core 50 與未開放 Extension 10，英文介面沿用既有欄位。
+- [study-cee] PASS 2906 項，PASS c8-rc-integration:226/226，安全另列 36 張卡 211 句。
+- 仍缺浮小麥禁忌英譯，保留原文與警示。整合與驗收見 [交接](docs/AI_TEAM_HANDOFF.md#sol-c517)。
+
 ## 2026-12-29 — SOL S7 五題入庫 35 條(Ting「核准，推上 main」)
 
 - 頭痛:病名卡第 3 條與登記檔 legacy03 拆成 4 條(神經缺損 911;50 歲以上新發、漸進惡化、清晨嘔吐各自當日評估並寫明升級條件)。

@@ -156,12 +156,20 @@
     const pair = (z,e) => {
       const line = v => arr(v).length ? v.join(" · ") : typeof v==="string" ? v : "";
       const zh=line(z), en=line(e);
-      if (!zh && !en) return '<span class="kv-gap">—</span>';
+      if (!zh && !en) return `<span class="kv-gap">${esc(tr("無資料","Not recorded"))}</span>`;
       return (hasChinese(zh) && english() && !en ? '<strong class="kv-gap">Original text: Chinese</strong> ' : "") +
         (zh && (!english()||!en) ? `<span lang="zh-Hant">${esc(zh)}</span>` : "") +
         (en && (english() || zh!==en) ? `<span lang="en">${english() && hasChinese(en) ? '<strong class="kv-gap">Includes Chinese source text</strong> ' : ""}${esc(en)}</span>` : "");
     };
-    const both = (r,k) => pair(r[k+"_zh"],r[k+"_en"]);
+    const both = (r,k) => {
+      const z=r[k+"_zh"],e=r[k+"_en"];
+      const mismatch=Array.isArray(z)&&Array.isArray(e)&&z.length!==e.length;
+      if(["cautions","red_flags","limitations","text"].includes(k) && (!String(z||"").trim()||!String(e||"").trim()||mismatch)){
+        return `<strong class="k-translation-alert">${esc(tr("安全資料或譯文不完整，請核對原文。","Safety information or translation incomplete. Check the source."))}</strong>`
+          + pair(z,mismatch?"":e)+(mismatch&&e.length?pair("",e):"");
+      }
+      return pair(z,e);
+    };
     return {tr,name,pair,both};
   }
   function referenceDialog(type,r,K,esc,english) {
@@ -332,7 +340,23 @@
       typical_formulas:["常用方","Typical formulas"],typical_points:["常用穴","Typical points"],"composition.herb_id":["組成","Composition"],tcm_pattern_ids:["適用證型","Patterns"],key_manifestation_ids:["主要表現","Key manifestations"],"differential_patterns":["鑑別證型","Differential patterns"]};
     let entry="symptom", path=[], find="", bucket="", restore=null;
     const pathKey="acuting-v3-path";
-    try{const v=JSON.parse(sessionStorage.getItem(pathKey));if(isSym&&v&&ENTRIES.includes(v.entry)){entry=v.entry;bucket=v.bucket||"";path=arr(v.path).filter(x=>x&&typeof x.start==="string");}}catch{}
+    try {
+      const v=JSON.parse(sessionStorage.getItem(pathKey));
+      if(isSym && ENTRIES.includes(v?.entry)){
+        entry=v.entry; bucket=v.bucket||"";
+        const G=graphData();
+        for(const step of arr(v.path)){
+          const kind=G.nodes.get(step?.start)?.kind;
+          if(!LAYERS[kind] || (!path.length && kind!==entry))break;
+          const pick={};
+          for(const key of ["condition","pattern"]){
+            const id=step.pick?.[key];
+            if(id && walk(K,G,step.start,pick)[key].some(x=>x.to===id))pick[key]=id;
+          }
+          path.push({start:step.start,pick,open:LAYERS[kind].includes(step.open)?step.open:""});
+        }
+      }
+    }catch{}
     const savePath=()=>{try{sessionStorage.setItem(pathKey,JSON.stringify({entry,bucket,path}));}catch{}};
     const regionName=id=>tr(...(root.AcuTingStudyHub?.regions?.[id]||[id,id.replaceAll("_"," ")]));
     /* 「記在哪張卡的哪一欄」:用卡名與欄位名,不印內部代號 */
@@ -364,7 +388,28 @@
       page.innerHTML=`<label class="kv-find">${esc(tr("搜尋","Search"))} · ${esc(tr(...types[entry]))}<input type="search" data-kv-find value="${esc(find)}" autocomplete="off"></label>
         <div data-kv-results>${hits?(hits.length?list(hits):`<p role="status">${esc(tr("找不到符合的卡片","No matches"))}</p>`):[...all].map(([k,g])=>button("bucket",k,(bucket===k?"− ":"+ ")+g.label+" · "+g.ids.length,`class="kv-layer" aria-expanded="${bucket===k}"`)+(bucket===k?list(g.ids):"")).join("")}</div>`;
     }
-    const lines=(r,k)=>{const z=arr(r[k+"_zh"]),e=arr(r[k+"_en"]);return `<ul>${(english()&&e.length?e:z.length?z:e).map((_,i)=>`<li>${english()&&e.length?pair("",e[i]):pair(z[i]||"",e.length===z.length||!z.length?e[i]||"":"")}</li>`).join("")}</ul>`;};
+    const lines=(r,k)=>{
+      const z=arr(r[k+"_zh"]),e=arr(r[k+"_en"]);
+      if(!z.length || z.length!==e.length)return both(r,k);
+      return `<ul>${z.map((v,i)=>`<li>${pair(v,e[i])}</li>`).join("")}</ul>`;
+    };
+    function availability(id){
+      const {nodes,edges,gaps}=graphData(), refs=[...(gaps.get(id)||[])];
+      if(refs.length){
+        const missing=refs.map(ref=>`<code>${esc(ref)}</code>`).join(" · ");
+        return `<div class="kv-missing" role="status"><strong>${esc(tr("找不到引用的卡片","Referenced card unavailable"))}</strong>
+          ${missing}<br>${esc(tr("保留原引用，不代換方藥。可返回原卡查看。","Reference preserved. No substitution. Check the source card."))}</div>`;
+      }
+      if(nodes.get(id)?.kind==="symptom" && !edges.get(id)?.size)
+        return `<div class="kv-island" role="status">${esc(tr("症狀卡已收錄，尚未建立直接關聯。","Symptom card available. No direct links recorded yet."))}
+          ${button("search","",tr("搜尋其他症狀","Search other symptoms"))}</div>`;
+      return "";
+    }
+    function unavailable(){
+      page.querySelector(".kv-unavailable")?.remove();
+      page.insertAdjacentHTML("afterbegin",`<p class="kv-unavailable kv-missing" role="status" tabindex="-1">${esc(tr("無法開啟這張卡，請返回搜尋或選擇其他卡片。","Card unavailable. Return to search or choose another card."))}</p>`);
+      page.firstElementChild.focus();
+    }
     function layerBody(id,w){
       const G=graphData(),get=x=>G.nodes.get(x).r,gap=(z,e)=>`<p class="kv-gap">${esc(tr(z,e))}</p>`;
       const row=(x,next="")=>`<div class="kv-step">${openButton(x.to)}${next}${x.source?`<small>${esc(recorded(x.source))}</small>`:""}</div>`;
@@ -386,10 +431,12 @@
       if(id==="pattern")return list.length?list.map(x=>row(x,pickBtn(x,"pattern",x.to===w.chosenPattern,w.layers.includes("treatment")?"看治療知識":"選這個證型",w.layers.includes("treatment")?"Treatment knowledge":"Choose this pattern"))).join(""):gap("沒有直接關聯的證型卡","No directly linked pattern");
       if(id==="treatment"){
         if(!w.chosenPattern)return gap("先在「中醫證型」選一個。","Pick a pattern first.");
-        const of=k=>list.filter(x=>G.nodes.get(x.to).kind===k).map(x=>row(x)).join("")||gap("這張證型卡沒有寫","Not recorded on this pattern card");
+        const of=k=>list.filter(x=>G.nodes.get(x.to).kind===k).map(x=>row(x)).join("")||
+          ([...(G.gaps.get(w.chosenPattern)||[])].some(ref=>ref.startsWith(k+".")) ? gap("引用的卡片目前無法開啟","Referenced card unavailable") : gap("這張證型卡沒有寫","Not recorded on this pattern card"));
         return `<p class="kv-warn">${esc(tr("以下是證型卡上的學習知識,不是這位病人的處方。","Study knowledge from the pattern card. Not a prescription for a patient."))}</p>
           <p><b>${esc(name(get(w.chosenPattern)))}</b></p><h5>${esc(tr("方劑","Formulas"))}</h5>${of("formula")}<h5>${esc(tr("穴位","Points"))}</h5>${of("point")}`;
       }
+      if(id==="herb" && !list.length && G.gaps.get(path.at(-1).start)?.size)return gap("引用的藥材卡目前無法開啟","Referenced herb card unavailable");
       const target={symptom:"symptom",differ:"pattern"}[id];
       return list.length?list.map(x=>row(x,target?go(x,target):"")).join(""):gap("沒有直接關聯","No direct link");
     }
@@ -403,6 +450,7 @@
       const back=path.length>1||entry!=="symptom"||at.pick.condition||at.pick.pattern;
       box.innerHTML=`<h4>${esc(tr("症狀樹","Symptom path"))}</h4>${back?button("walk-back","","← "+tr("上一層","Back")):""}
         <p class="kv-trailline" role="status">${esc(trail.at(-1))}</p>${path.length>1||entry!=="symptom"?`<p>${openButton(at.start)}</p>`:""}
+        ${availability(at.start)}${w.chosenPattern && w.chosenPattern!==at.start ? availability(w.chosenPattern) : ""}
         ${w.layers.map((id,i)=>button("layer",id,(i+1)+". "+tr(...LAYER_NAMES[id])+" · "+count(id),`class="kv-layer${id==="flags"?" kv-layer-alert":""}" aria-expanded="${at.open===id}"`)+(at.open===id?`<div class="kv-layer-body">${layerBody(id,w)}</div>`:"")).join("")}`;
       savePath();
     }
@@ -519,24 +567,28 @@
       }
       const branch=filter || buckets.keys().next().value;
       const list=buckets.get(branch)||[];
-      const absent=Object.keys(types).filter(k=>!buckets.has(k) && k!==type);
+      const absent=Object.keys(types).filter(k=>!buckets.has(k) && ![...(gaps.get(id)||[])].some(ref=>ref.startsWith(k+".")) && k!==type);
       const central=type==="flag"||type==="alert" ? esc(name(r)) : openButton(id);
       const detail=type==="alert"?esc(r.tier||""):type==="symptom" && id!==selected && (arr(r.red_flags_zh).length||arr(r.red_flags_en).length)?both(r,"red_flags"):"";
       page.querySelector(".kv-network").innerHTML=`<div class="kv-root">
         ${history.length>1 ? button("back","",tr("← 上一節點","← Back")):""}
         <strong>${esc(tr(...types[type]))}</strong> ${central}</div>
+        ${availability(id)}
         ${detail?`<div class="kv-alert">${detail}</div>`:""}
         <div class="kv-branches">${[...buckets].map(([k,values])=>button("branch",k,tr(...types[k])+" · "+values.length,`aria-pressed="${branch===k}"`)).join("")}</div>
         <div class="kv-leaves">${list.map(x=>`<div>${button("node",x.to,x.label)}<small>${esc(x.source)}</small></div>`).join("")}</div>
-        <p class="kv-caption">${esc(tr("未有直接連結","No direct links"))} · ${esc(absent.map(k=>types[k][english()?1:0]).join(" / "))}</p>
-        ${gaps.has(id)?`<details><summary>${esc(tr("未解析引用","Unresolved references"))} · ${gaps.get(id).size}</summary>${esc([...gaps.get(id)].join(" · "))}</details>`:""}`;
+        ${adjacent.size && absent.length ? `<p class="kv-caption">${esc(tr("未有直接連結","No direct links"))} · ${esc(absent.map(k=>types[k][english()?1:0]).join(" / "))}</p>` : ""}`;
     }
 
     function open(id) {
       const {kind:type,r}=graphData().nodes.get(id);
       const api=root.ACUTING_KNOWLEDGE_API;
-      if(type==="pattern") return api.openPattern(id);
-      if(["formula","herb","pharm"].includes(type)) return api.openDetail(type,id);
+      if(["pattern","formula","herb","pharm"].includes(type)){
+        if(!api?.hasRecord?.(type,id))return unavailable();
+        if(type==="pattern"){if(!api.openPattern?.(id))unavailable();return;}
+        if(!api.openDetail || api.openDetail(type,id)===false)unavailable();
+        return;
+      }
       if(type==="legacy" || type==="legacyDisease" || type==="exam") {
         return referenceDialog(type,r,K,esc,english);
       }
@@ -545,7 +597,7 @@
       openDiagnosis(type,id);
     }
     function choose(id){
-      if(!rows.some(r=>r.id===id))return;
+      if(!rows.some(r=>r.id===id))return unavailable();
       if(group&&!group.ids.has(id))group=null;
       if(input.value&&!words.get(id).includes(input.value.trim().toLowerCase()))input.value="";
       if(compact.matches)tree.open=false;
@@ -562,6 +614,10 @@
       const b=e.target.closest("button[data-kv]");
       if(!b)return;
       const v=b.value;
+      if(["start","pick","walk","open","node"].includes(b.dataset.kv) && !graphData().nodes.has(v))return unavailable();
+      if(b.dataset.kv==="search"){
+        entry="symptom";path=[];drawEntry();input.value="";group=null;show(selected);input.focus();return;
+      }
       if(["entry","bucket","start","layer","pick","walk","walk-back"].includes(b.dataset.kv))return walkAction(b.dataset.kv,b);
       switch(b.dataset.kv){
         case "all":case "group":
