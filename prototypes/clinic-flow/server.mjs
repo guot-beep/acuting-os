@@ -31,9 +31,17 @@ export function memoryCore(keys) {
   };
 }
 
+/* 正式站的瀏覽器安全標頭(PRIV-04):練習站照樣加,被擋掉的功能在這裡就會壞給我們看。舊版目錄沒有這個檔就不加。 */
+function siteHeaders(root) {
+  const file = path.join(root, "_headers");
+  if (!fs.existsSync(file)) return {};
+  return Object.fromEntries(fs.readFileSync(file, "utf8").split(/\r?\n/).filter((l) => /^\s+\S/.test(l)).map((l) => [l.slice(0, l.indexOf(":")).trim().toLowerCase(), l.slice(l.indexOf(":") + 1).trim()]));
+}
+
 export function start(port = 0, options = {}) {
   const handle = createClinicalHandler({ core: options.core || memoryCore(seed(options)), devBypass: true, draftSecret: async () => "practice-draft-secret-not-real-0000", ...(options.handler || {}), version: "practice", dbName: "memory-practice", environment: "practice" });
   const root = options.root || ROOT;   // 測試用:同一本病例庫配另一版網頁
+  const extra = siteHeaders(root);
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${port}`);
     if (url.pathname.startsWith("/__clinical/")) {
@@ -44,7 +52,7 @@ export function start(port = 0, options = {}) {
     }
     const file = path.join(root, decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname));
     if (!file.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("not found"); }
-    res.writeHead(200, { "content-type": (TYPES[path.extname(file)] || "application/octet-stream") + ";charset=utf-8", "cache-control": "no-store" });
+    res.writeHead(200, { "content-type": (TYPES[path.extname(file)] || "application/octet-stream") + ";charset=utf-8", "cache-control": "no-store", ...extra });
     if (url.pathname !== "/" ) return fs.createReadStream(file).pipe(res);
     res.end(fs.readFileSync(file, "utf8").replace(/<body[^>]*>/, (body) => `${body}<p id="practiceBar" style="margin:0;padding:.5rem .8rem;background:#143d52;color:#fff;font-size:.9rem">練習站 · 虛構病人 · 關掉就清空</p>`));
   });

@@ -164,6 +164,12 @@
 - [study-cee] PASS 2906 項，PASS c8-rc-integration:226/226，安全另列 36 張卡 211 句。
 - 仍缺浮小麥禁忌英譯，保留原文與警示。整合與驗收見 [交接](docs/AI_TEAM_HANDOFF.md#sol-c517)。
 
+## 2026-12-30 — 正式站加瀏覽器安全標頭(PRIV-04;Claude;Ting「繼續」;分支,未上線)
+- 新檔 `_headers`,build-site.js 帶進 dist/,Cloudflare 照它加標頭:頁面的網路請求只准送回自己的站、不准被別的網站嵌入、點外部連結不帶來源網址。
+- 外部來源只放行兩個:Google 字型、董氏穴位圖解(mastertungacupuncture.org)。要接新的外部圖片或 API,先改 `_headers`。
+- 沒擋的:頁內行內程式(`'unsafe-inline'`,現有 onclick 與診前問卷要用)與開新視窗到別站。這是多一層防護,不是保證。
+- 驗證:`node scripts/test-security-headers.js`(進 CI);真瀏覽器 `node scripts/validate-save-integrity.js headers`,其他情境也一律檢查沒有誤擋。
+
 ## 2026-12-29 — SOL S7 五題入庫 35 條(Ting「核准，推上 main」)
 
 - 頭痛:病名卡第 3 條與登記檔 legacy03 拆成 4 條(神經缺損 911;50 歲以上新發、漸進惡化、清晨嘔吐各自當日評估並寫明升級條件)。

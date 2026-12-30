@@ -3,6 +3,7 @@
  *   STATE-04 連點、慢網路連點、寫進去但回應丟了、兩個分頁送同一份草稿、別台先寫(409)
  *   STATE-03 打完字立刻重新整理;不靠瀏覽器關閉事件也已經存好
  *   PRIV-02  auth-*:過期、登出、換通行碼、鎖著打字、舊明文、壞密文、拿不到鑰匙、30 天(虛構通行碼)
+ *   PRIV-04  headers-enforced:送去別站的請求要被擋;其他每個情境都不准有任何東西被安全標頭誤擋
  *   SAFE-02  英文模式的穴位頂端格要印出該穴的警告
  * 頁面是正式的 index.html,病例庫是 prototypes/clinic-flow 的記憶體版(虛構病人),不碰雲端。
  * 用法:PLAYWRIGHT_DIR=... CHROMIUM_EXE=... node scripts/validate-save-integrity.js [情境名片段…]
@@ -33,6 +34,7 @@ async function site(shared, S, auth) {
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => consoles.push(m.text()));
     await page.goto(base + hash, { waitUntil: "load", timeout: 60000 });
+    if (how.plain) return page;
     await page.waitForFunction(() => typeof clinicalCases !== "undefined" && (clinicalCases.length > 0 || document.querySelector("#acuting-passphrase-prompt")), null, { timeout: 60000 });
     if (await page.evaluate(() => typeof AcuTingDraftVault !== "undefined")) await page.evaluate(() => AcuTingDraftVault.idle());
     return page;
@@ -106,6 +108,26 @@ const SCENARIOS = {
     same([(await s.titled("MINE")).length, (await s.titled("OTHER")).length, await page.evaluate(() => document.querySelector("#caseDialog").open)], [0, 1, true], "409:零寫入、別台的還在、視窗留著");
     await reload(page); await newCase(page); await restore(page, "#caseDraftBanner"); await page.click(SAVE); await page.waitForTimeout(300);
     same([(await s.titled("MINE")).length, (await s.titled("OTHER")).length], [1, 1], "重新載入後再存:兩邊各一筆");
+  },
+  "headers-enforced": async (s) => {
+    const page = await s.open();
+    const got = await page.evaluate(async () => {
+      const seen = []; document.addEventListener("securitypolicyviolation", (e) => seen.push(e.effectiveDirective));
+      const out = { fetch: await fetch("https://example.com/?x=1", { mode: "no-cors" }).then(() => "sent", () => "blocked"), beacon: 0, self: (await fetch("/index.html")).ok };
+      navigator.sendBeacon("https://example.com/", "x");
+      const add = (tag, attrs) => document.body.append(Object.assign(document.createElement(tag), attrs));
+      add("img", { src: "https://example.com/a.png" }); add("script", { src: "https://example.com/a.js" }); add("iframe", { src: "https://example.com/" });
+      const f = document.createElement("form"); f.action = "https://example.com/"; f.method = "post"; document.body.append(f); f.submit();
+      await new Promise((r) => setTimeout(r, 400));
+      out.seen = [...new Set(seen)].sort(); out.connects = seen.filter((x) => x === "connect-src").length; delete out.beacon; return out;
+    });
+    same(got, { fetch: "blocked", self: true, seen: ["connect-src", "form-action", "frame-src", "img-src", "script-src-elem"], connects: 2 }, "送到別站的六種方式都要擋");
+    s.consoles.length = 0;                       // 上面是故意的;下面這些不准被擋
+    const pre = await s.open("previsit.html", { plain: true }); same(await pre.locator("#previsitForm").count(), 1, "診前問卷打得開");
+    const made = page.context().waitForEvent("page"); await page.evaluate(() => { avsOpenWindow('<style>p{color:rgb(1,2,3)}</style><p id="x">列印</p>', false); });
+    const print = await made; same(await print.evaluate(() => getComputedStyle(document.querySelector("#x")).color), "rgb(1, 2, 3)", "列印頁的樣式");
+    await print.close();
+    same(await page.evaluate(() => new Promise((ok) => { const i = new Image(); i.onload = () => ok("ok"); i.onerror = () => ok("blocked"); const c = document.createElement("canvas"); c.width = c.height = 2; c.toBlob((b) => { i.src = URL.createObjectURL(b); }); })), "ok", "自己選的圖片(blob)");
   },
   "draft-immediate": async (s) => {
     const page = await s.open(); await newCase(page);
@@ -295,7 +317,7 @@ const SCENARIOS = {
   let failed = 0;
   const run = async (name) => {
     const s = await site(shared, S, name.startsWith("auth-")), at = Date.now();
-    try { const note = await SCENARIOS[name](s); same(s.errors, [], "頁面錯誤"); console.log(`PASS ${name} ${((Date.now() - at) / 1000).toFixed(0)}s${note ? " — " + note : ""}`); }
+    try { const note = await SCENARIOS[name](s); same(s.errors, [], "頁面錯誤"); same(s.consoles.filter((c) => /Content.Security.Policy/i.test(c)), [], "被安全標頭誤擋"); console.log(`PASS ${name} ${((Date.now() - at) / 1000).toFixed(0)}s${note ? " — " + note : ""}`); }
     catch (e) { failed++; console.log(`FAIL ${name} — ${String(e.message).slice(0, 500)}`); }
     await s.close();
   };
