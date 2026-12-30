@@ -1485,10 +1485,35 @@ function canOpenKnowledgeRecord(kind, id) {
  * 等它們跑完再排 rAF:grid 已畫好、router 的捲動已排在前面。
  *
  * 查不到卡(id 打錯、卡退役、樣板沒印 data-record-id)時使用者看到什麼:停在該區塊頂端,同以前;不另外報錯。 */
+/* 病症頁沒捲到的卡還沒排版(styles.css 的 content-visibility),高度是估的:慢動畫捲過去,途中的卡補上真正高度,
+   終點就跑掉(2026-12-29 量到偏 8,750px)。所以直接跳,再對準到位置不動為止;她一動手捲動或按鍵就停,不跟她搶。 */
+function landOnLazyCard(card) {
+  const stopOn = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const until = performance.now() + 4000;
+  let still = 0, last = null, stopped = false;
+  const stop = () => { stopped = true; stopOn.forEach((e) => window.removeEventListener(e, stop)); };
+  stopOn.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  // 要等畫面真的畫過(排版在畫的時候才補);分頁在背景時不會畫,用計時器墊底。
+  const nextFrame = (fn) => { let done = false; const go = () => { if (!done) { done = true; fn(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 500); };
+  const align = () => {
+    if (stopped || !card.isConnected) return stop();
+    card.scrollIntoView({ block: card.offsetHeight > window.innerHeight * 0.7 ? "start" : "center" });
+    const top = Math.round(card.getBoundingClientRect().top);
+    still = top === last ? still + 1 : 0;
+    last = top;
+    if (still >= 5 || performance.now() > until) return stop();
+    nextFrame(align);
+  };
+  align();
+}
+
 function goToSectionAndFlashCard(sectionId, recordId) {
   const flashCard = () => {
     const card = document.querySelector(`[data-record-id="${(window.CSS && CSS.escape) ? CSS.escape(recordId) : recordId}"]`);
-    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600); }
+    if (!card) return;
+    if (card.closest(".k-dx-group")) landOnLazyCard(card);
+    else card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600);
   };
   window.addEventListener("hashchange", () => requestAnimationFrame(flashCard), { once: true });
   goToSection(sectionId);
@@ -14177,13 +14202,20 @@ function unwrapV1CasesPayload(parsed) {
   throw e;
 }
 
+/* 修 bug(2026-12-29):匯出 / 匯入原本直接看這台裝置的 localStorage。裝置上若還留著搬上雲端前的 v2 標記,
+ * 「匯出」拿到的是舊的本機資料,還把備份提醒歸零。有雲端就問雲端。 */
+function activeStoreKey(key) {
+  const b = window.AcuTingClinicalBackend;
+  return b && b.state().kind === "sqlite" ? b.readKey(key) : localStorage.getItem(key);
+}
+
 function exportClinicalCases() {
   // Codex C2B-R4 finding (P3.3): after the C2b pointer switch the world is
   // {patients + cases + all V2 rows}, and an export that only serializes
   // clinicalCases[] would silently drop the patients layer from every backup.
   // Pre-switch (pointer absent/v1) the legacy array export stays byte-stable
   // so existing backups and the import round-trip keep working unchanged.
-  const pointer = localStorage.getItem("acuting-clinical-active");
+  const pointer = activeStoreKey("acuting-clinical-active");
   let payload;
   if (pointer === "v2") {
     // SOL R-13:這裡過去是裸 JSON.parse。staging 一旦毀損就是未捕捉例外,
@@ -14192,7 +14224,7 @@ function exportClinicalCases() {
     // 在出事時再洩一次。失敗訊息只報長度,不轉述內容(與 clinical-store
     // 的 parseFailureDetail 同款規則)。
     let staging = null;
-    const rawStaging = localStorage.getItem(AcuTingClinicalStore.STAGING_KEY);
+    const rawStaging = activeStoreKey(AcuTingClinicalStore.STAGING_KEY);
     if (rawStaging) {
       try {
         staging = JSON.parse(rawStaging);
@@ -14295,7 +14327,7 @@ function importClinicalCases(event) {
       // backup exists to carry). In the v2 world it restores the FULL
       // envelope into staging; outside the v2 world it is refused outright.
       if (imported && !Array.isArray(imported) && imported.schema_version === 2 && Array.isArray(imported.cases)) {
-        const pointer = localStorage.getItem("acuting-clinical-active");
+        const pointer = activeStoreKey("acuting-clinical-active");
         // R10-D6:runtime-era 備份(runtime_revision ≥ 1)在 pointer 缺席時
         // 也必須可還原 —— 那正是「v2 keys 被清後靠備份復原」的場景;
         // restoreV2Envelope 會做自洽性驗證並自行補回 pointer。
