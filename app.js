@@ -1121,6 +1121,10 @@ let selectedPatientCode = "";   // Patient Workspace W1 — read-only, list sele
 let patientSyncError = null;
 let editingCaseId = null;
 let editingSoapId = null;
+/* 修 bug(STATE-04):「新增」一打開表單就先定好這一筆的 id,重送幾次都是同一筆(連點、重試、還原草稿、另一個分頁)。
+ * 草稿會帶著它走。編輯既有的一筆時是 ""。 */
+let newCaseId = "";
+let newSoapId = "";
 let isSyncingPointHash = false;
 
 const searchInput = document.querySelector("#searchInput");
@@ -1711,8 +1715,8 @@ viewTabs.forEach((button) => {
 bodyCanvas?.addEventListener("click", handleModelClick);
 form.addEventListener("submit", saveFromForm);
 deleteBtn.addEventListener("click", deleteCurrent);
-caseForm.addEventListener("submit", saveCaseFromForm);
-soapForm.addEventListener("submit", saveSoapFromForm);
+caseForm.addEventListener("submit", (event) => submitOnce(event, saveCaseFromForm));
+soapForm.addEventListener("submit", (event) => submitOnce(event, saveSoapFromForm));
 // D38 第 0 期:處方欄下方即時交互檢查 —— 方劑/中藥/西藥選單一變就重算(不擋存檔、不跳視窗)
 soapForm.addEventListener("linkpicker:change", (e) => {
   if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
@@ -1736,7 +1740,7 @@ soapForm.addEventListener("click", (e) => {
 });
 // FIX A — throttled draft autosave (see wireDraftAutosave near openCaseEditor/
 // openSoapEditor for the read/restore/clear side of this).
-wireDraftAutosave(caseForm, CASE_DRAFT_KEY, () => editingCaseId || "new", caseDraftBanner);
+wireDraftAutosave(caseForm, CASE_DRAFT_KEY, () => editingCaseId || "new", caseDraftBanner, () => newCaseId);
 
 /* 發病時間的即時解讀。存檔前就看得到系統會怎麼理解這句話 ——
  * 「按了儲存才跳錯誤」在門診是很貴的:她已經在講下一件事了。 */
@@ -1757,7 +1761,7 @@ function updateOnsetApproxHint() {
   }
 }
 caseForm?.elements?.onsetApprox?.addEventListener("input", updateOnsetApproxHint);
-wireDraftAutosave(soapForm, SOAP_DRAFT_KEY, () => `${selectedCaseId || ""}:${editingSoapId || "new"}`, soapDraftBanner);
+wireDraftAutosave(soapForm, SOAP_DRAFT_KEY, () => `${selectedCaseId || ""}:${editingSoapId || "new"}`, soapDraftBanner, () => newSoapId);
 // FIX B — native "invalid" event fires (capture phase; it does not bubble)
 // on every :invalid field when the browser blocks an attempted submit. We
 // only surface the FIRST one so the message/scroll doesn't thrash across
@@ -2387,7 +2391,7 @@ function persistClinicalCases(opts) {
             .then(() => { patientSyncError = null; renderPatientsWorkspace(); })
             .catch((e) => {
               patientSyncError = String((e && e.message) || e);
-              console.error("syncPendingPatients failed (will retry next save):", e);
+              console.error(`syncPendingPatients failed (will retry next save): ${errorKind(e)}`);
               renderPatientsWorkspace();
             });
         }
@@ -5838,7 +5842,15 @@ function moxaHeroFact(point) {
   const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
     : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
     : ["依體質與病勢判斷", "Based on presentation and contraindications"];
-  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? withholdDepth(point, heroCautionEn(point)) || en : withholdDepth(point, point.cautions) || zh);
+}
+/* 修 bug(SAFE-02,安全):中文頂端格印這一穴的注意事項,英文模式卻只印一句通用話(948 穴裡 912 穴)。
+ * 印這張卡下面已經有的英文;沒有英文就照印中文原文並標明,不能因為沒翻譯就不提。 */
+function heroCautionEn(point) {
+  const en = point.pointCautionsEn;
+  const own = (Array.isArray(en) ? en.filter(Boolean).join("\n") : String(en || "")).trim();
+  const zh = String(point.cautions || "").trim();
+  return own || (zh ? `(source text, Chinese) ${zh}` : "");
 }
 
 /* 頂端格只准照這張卡自己的文字寫。
@@ -12101,7 +12113,7 @@ function restoreFormDraft(form, fields) {
       if (Array.isArray(rows.prePostScores)) window.AcuTingPrePostUI?.render(rows.prePostScores);
       if (Array.isArray(rows.examFindings)) renderSoapExamSection(rows.examFindings);
     } catch (e) {
-      console.error("draft restore: repeatable rows unreadable", e);
+      console.error(`draft restore: repeatable rows unreadable (${errorKind(e)})`);
     }
   }
 }
@@ -12121,11 +12133,13 @@ function allDrafts(key) {
     return {};
   }
 }
-/* 打字當下就把「這一筆的表單」拍下來(draftPending),一秒後寫的是那份快照 —— 她可能已經關掉、開了下一位病人。 */
+/* 打字當下就把「這一筆的表單」拍下來(draftPending)並寫進去;沒寫成的留到關頁前再試一次。 */
 function flushDraft(key, form) {
   const mine = form.draftPending;
-  form.draftPending = null;
-  return mine ? writeDraft(key, mine) : { ok: true };
+  if (!mine) return { ok: true };
+  const res = writeDraft(key, mine);
+  if (res.ok) form.draftPending = null;
+  return res;
 }
 function readDraft(key) {
   flushDraft(key, key === SOAP_DRAFT_KEY ? soapForm : caseForm);
@@ -12155,13 +12169,13 @@ function writeDraft(key, mine) {
     catch { localStorage.setItem(key, JSON.stringify({ drafts: { [context]: mine } })); }   // 空間不夠:至少留住正在寫的這份
     return { ok: true };
   } catch (e) {
-    console.error(`draft autosave failed (${key}):`, e);
+    console.error(`draft autosave failed (${key}): ${errorKind(e)}`);
     return { ok: false, message: String((e && e.message) || e) };
   }
 }
 
 function clearDraft(key) {
-  // 打完字一秒內就存:還沒寫的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
+  // 還沒寫成的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
   const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
   if (form.draftPending && form.draftPending.context === draftContextOf(key)) form.draftPending = null;
   try {
@@ -12171,32 +12185,62 @@ function clearDraft(key) {
   } catch { /* best-effort only */ }
 }
 
-// ~1s throttle: the first "input" after a save/restore starts a timer: any
-// further keystrokes within that window are absorbed, one write fires when
-// it elapses. Re-arms on the next input after that. getContext() is called
-// at write time (not bind time) so it always reflects whichever case/SOAP
-// note is currently open in the dialog.
-function wireDraftAutosave(form, key, getContext, bannerEl) {
-  let warned = false;   // 只警告一次,不要每秒重畫同一句
-  let timer = null;
-  form.addEventListener("input", () => {
-    const context = getContext();
-    if (form.draftPending && form.draftPending.context !== context) flushDraft(key, form);   // 上一位病人還沒寫的先寫
-    form.draftPending = { context, savedAt: new Date().toISOString(), fields: serializeFormDraft(form), base: form.draftBase || null };
-    if (timer) return;
-    timer = setTimeout(() => {
-      timer = null;
-      const res = flushDraft(key, form);
-      if (res.ok) { warned = false; return; }
-      if (warned || !bannerEl) return;
-      warned = true;
-      // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
-      // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
-      bannerEl.hidden = false;
-      bannerEl.classList.add("draft-banner-error");
-      bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
-    }, 1000);
-  });
+// 修 bug(STATE-03):每一次輸入當下就寫。原本等一秒才寫,那一秒內重新整理、當機或手機收掉分頁,字就沒了;
+// 瀏覽器的關閉事件不保證會來,所以不拿它當主要手段,只在上一次沒寫成(空間不夠)時多試一次。
+// 12 份草稿時每個字 P95 約 12 ms(scripts/validate-save-integrity.js draft-cost)。
+// getContext() is called at write time (not bind time) so it always reflects
+// whichever case/SOAP note is currently open in the dialog.
+function wireDraftAutosave(form, key, getContext, bannerEl, getNewId) {
+  let warned = false;   // 只警告一次,不要每個字重畫同一句
+  const save = () => {
+    if (!form.closest("dialog")?.open) return;   // 關掉對話框時欄位還會補送 change:剛存好的不要又變成草稿
+    form.draftPending = { context: getContext(), savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null };
+    const res = flushDraft(key, form);
+    if (res.ok) { warned = false; return; }
+    if (warned || !bannerEl) return;
+    warned = true;
+    // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
+    // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
+    bannerEl.hidden = false;
+    bannerEl.classList.add("draft-banner-error");
+    bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
+  };
+  form.addEventListener("input", save);
+  form.addEventListener("linkpicker:change", save);   // 選單選的卡片連結不會送 input
+  const retry = () => { flushDraft(key, form); };
+  window.addEventListener("pagehide", retry);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") retry(); });
+}
+
+/* 錯誤只留種類,不留訊息:JSON 解析錯誤的訊息會夾一段原文(病歷)。 */
+function errorKind(e) {
+  return (e && e.name) || "Error";
+}
+
+/* 修 bug(STATE-04):一次儲存只跑一次。存檔是同步的,慢網路時多按的幾下會排隊,等存完才一起送進來:
+ * 那時視窗已經關了(存到了)就不理;還開著(沒存到)就鎖一下再放開,讓她看完訊息自己決定要不要重試。
+ * 用 aria-disabled 不用 disabled:disabled 會把鍵盤焦點丟掉。 */
+function submitOnce(event, save) {
+  event.preventDefault();
+  const target = event.currentTarget, dialog = target.closest("dialog");
+  if (!dialog.open || target.dataset.saving) return;
+  const button = target.querySelector('button[type="submit"]');
+  target.dataset.saving = "1";
+  button?.setAttribute("aria-disabled", "true");
+  try { save(event); } finally {
+    if (dialog.open) setTimeout(() => releaseSave(target), 350); else releaseSave(target);
+  }
+}
+function releaseSave(target) {
+  delete target.dataset.saving;
+  target.querySelector('button[type="submit"]')?.removeAttribute("aria-disabled");
+}
+/* 這一筆「新增」是不是已經存過(另一個分頁存了、或存了但回應沒回來)。存過就問要不要更新那一筆,不另開一筆。
+ * 回傳 { stop } 或 { id }:id 是要更新的那一筆,"" 代表真的是新的。 */
+function alreadySaved(records, newId, what) {
+  if (!newId || !(records || []).some((r) => r.id === newId)) return { id: "" };
+  return confirm(modeText(`這筆新${what}已經存過了,不會再新增一筆。\n按「確定」用現在表單的內容更新它;按「取消」不存,表單留著。`,
+    `This new ${what === "病例" ? "case" : "SOAP note"} is already saved, so no second copy will be made.\nOK: update it with what is on the form now. Cancel: do not save, keep the form open.`)) ? { id: newId } : { stop: true };
 }
 
 function formatDraftTimestamp(iso) {
@@ -12264,6 +12308,7 @@ function wireSubmitFailureFeedback(form, errorEl) {
 
 function openCaseEditor(item = null) {
   editingCaseId = item?.id || null;
+  newCaseId = item ? "" : createId("case");
   document.querySelector("#caseDialogTitle").textContent = item ? `編輯 ${AcuTingCaseSearch.caseLabelText(item) || item.patientCode}` : "新增病例";
   deleteCaseBtn.hidden = !item;
   const fallback = {
@@ -12352,6 +12397,7 @@ function openCaseEditor(item = null) {
   const caseDraft = readDraft(CASE_DRAFT_KEY);
   if (caseDraft && caseDraft.context === caseDraftContext) {
     renderDraftBanner(caseDraftBanner, caseDraft, () => {
+      if (!editingCaseId && caseDraft.newId) newCaseId = caseDraft.newId;   // 還原的是同一次新增
       restoreFormDraft(caseForm, caseDraft.fields);   // handles checkbox groups (raceEthnicity/previousTreatment) via setCheckboxGroup internally
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       syncCaseCategoryQuickPick(caseForm.elements.caseCategory.value);
@@ -12621,14 +12667,17 @@ function saveCaseFromForm(event) {
   }
 
   const now = new Date().toISOString();
-  const current = clinicalCases.find((item) => item.id === editingCaseId);
+  const saved = alreadySaved(clinicalCases, editingCaseId ? "" : newCaseId, "病例");
+  if (saved.stop) return;
+  const targetId = editingCaseId || saved.id;
+  const current = clinicalCases.find((item) => item.id === targetId);
   // 病人編號:新病例留空 → 產生永久編號;既有病例被清空 → 沿用原本的(清空不能把病人拆出去)。
   const typedPatientCode = String(data.patientCode || "").trim();
   const patientCode = typedPatientCode || current?.patientCode || generatePatientId(data.clinicSite);
   const stage = String(data.treatmentStage || "");
   const nextCase = normalizeClinicalCase({
     ...(current || {}),
-    id: current?.id || createId("case"),
+    id: current?.id || newCaseId || createId("case"),
     patientCode,
     displayCode: displayCodeRaw ? AcuTingCaseSearch.normalizeDisplayCode(displayCodeRaw) : "",
     caseTitle: data.caseTitle.trim(),
@@ -12709,10 +12758,10 @@ function saveCaseFromForm(event) {
   // this gate was the only place in app.js still assuming one-code-one-case
   // (searched: no other patientCode equality check in app.js expects a
   // single match). Same code, same patient → confirm, don't block.
-  const existingCasesForCode = clinicalCases.filter((item) => item.patientCode === nextCase.patientCode && item.id !== editingCaseId);
+  const existingCasesForCode = clinicalCases.filter((item) => item.patientCode === nextCase.patientCode && item.id !== targetId);
   // 修 bug(2026-12-01 版面實測抓到):這句「要開新病例嗎?」只該在「新增病例」或「把病例改到別的病人編號」時問。
   // 原本編輯一位有兩個病例的病人時也會跳,按取消 → 剛改的整筆沒存到。
-  const editingOriginal = editingCaseId ? clinicalCases.find((item) => item.id === editingCaseId) : null;
+  const editingOriginal = current || null;
   const joiningAnotherPatient = !editingOriginal || String(editingOriginal.patientCode || "") !== String(nextCase.patientCode || "");
   if (existingCasesForCode.length && joiningAnotherPatient) {
     const titles = existingCasesForCode.map((item) => item.caseTitle || item.patientCode).join("、");
@@ -12722,8 +12771,8 @@ function saveCaseFromForm(event) {
 
   const snapshot = structuredClone(clinicalCases);
   const prevSelectedCaseId = selectedCaseId;
-  if (editingCaseId) {
-    clinicalCases = clinicalCases.map((item) => item.id === editingCaseId ? nextCase : item);
+  if (targetId) {
+    clinicalCases = clinicalCases.map((item) => item.id === targetId ? nextCase : item);
   } else {
     clinicalCases = [nextCase, ...clinicalCases];
   }
@@ -12984,6 +13033,7 @@ function openSoapEditor(note = null) {
     return;
   }
   editingSoapId = note?.id || null;
+  newSoapId = note ? "" : createId("soap");
   // SOAP 頁跟列表、詳情用同一套標題(11/02 標準)
   const soapHeadline = AcuTingCaseSearch.caseLabelText(activeCase) || activeCase.displayCode || activeCase.patientCode;
   document.querySelector("#soapDialogTitle").textContent = note ? `編輯 SOAP Note · ${soapHeadline}` : `新增 SOAP · ${soapHeadline}`;
@@ -13137,6 +13187,7 @@ function openSoapEditor(note = null) {
   const soapDraft = readDraft(SOAP_DRAFT_KEY);
   if (soapDraft && soapDraft.context === soapDraftContext) {
     renderDraftBanner(soapDraftBanner, soapDraft, () => {
+      if (!editingSoapId && soapDraft.newId) newSoapId = soapDraft.newId;   // 還原的是同一次新增
       restoreFormDraft(soapForm, soapDraft.fields);
       Object.values(linkPickerControllers).forEach((c) => c.sync());
       revealFilledSoapExtras();
@@ -13304,7 +13355,7 @@ function reviewCarriedSoap(nextNote, previousNote) {
     if (rows.every((r) => soapCarryAck.has(r.key))) { soapCarryReview.hidden = true; return false; }
     renderSoapCarryReview(rows, nextNote, previousNote);
   } catch (e) {
-    console.error("carry review skipped", e);
+    console.error(`carry review skipped (${errorKind(e)})`);
     soapCarryReview.hidden = true;
     return false;
   }
@@ -13336,6 +13387,7 @@ function renderSoapCarryReview(rows, note, previousNote) {
   soapCarryReview.hidden = false;
   soapCarryReview.querySelector("[data-carry-confirm]").addEventListener("click", () => {
     soapCarryAck = new Set(rows.map((r) => r.key));
+    releaseSave(soapForm);
     soapForm.requestSubmit();
   });
   soapCarryReview.querySelectorAll("[data-carry-jump]").forEach((b) => b.addEventListener("click", () => {
@@ -13359,7 +13411,10 @@ function saveSoapFromForm(event) {
   const data = Object.fromEntries(soapFormData.entries());
   // AVS v3 Phase C:checkbox 群組要用 getAll —— fromEntries 只留最後一個值。
   const modalitiesPerformed = soapFormData.getAll("modalitiesPerformed");
-  const current = activeCase.soapNotes.find((note) => note.id === editingSoapId);
+  const saved = alreadySaved(activeCase.soapNotes, editingSoapId ? "" : newSoapId, " SOAP ");
+  if (saved.stop) return;
+  const targetId = editingSoapId || saved.id;
+  const current = activeCase.soapNotes.find((note) => note.id === targetId);
   const prePostScores = window.AcuTingPrePostUI?.collect() ?? current?.prePostScores ?? [];
   const prePostError = window.AcuTingPrePostUI?.validate(prePostScores);
   if (prePostError) {
@@ -13388,7 +13443,7 @@ function saveSoapFromForm(event) {
   // patientCode duplicate guard already had before it was added.
   const visitNumberRaw = (data.visitNumber || "").trim();
   if (visitNumberRaw) {
-    const dupe = activeCase.soapNotes.find((note) => note.id !== editingSoapId && String(note.visitNumber) === visitNumberRaw);
+    const dupe = activeCase.soapNotes.find((note) => note.id !== targetId && String(note.visitNumber) === visitNumberRaw);
     if (dupe) {
       alert(`Visit #${visitNumberRaw} 在這個病例裡已經用過了（${dupe.visitDate || "無日期"}）。請確認就診次數。`);
       return;
@@ -13455,7 +13510,7 @@ function saveSoapFromForm(event) {
   const nextNote = normalizeSoapNote({
     ...(current || {}),
     prePostScores,
-    id: current?.id || createId("soap"),
+    id: current?.id || newSoapId || createId("soap"),
     visitDate: data.visitDate,
     visitNumber: data.visitNumber,
     cycleDay: data.cycleDay,
@@ -13538,8 +13593,8 @@ function saveSoapFromForm(event) {
   const snapshot = structuredClone(clinicalCases);
   clinicalCases = clinicalCases.map((item) => {
     if (item.id !== selectedCaseId) return item;
-    const notes = editingSoapId
-      ? item.soapNotes.map((entry) => entry.id === editingSoapId ? savedNote : entry)
+    const notes = targetId
+      ? item.soapNotes.map((entry) => entry.id === targetId ? savedNote : entry)
       : [...item.soapNotes, savedNote];
     return { ...item, soapNotes: notes, updatedAt: now };
   });

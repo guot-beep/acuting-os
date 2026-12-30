@@ -439,6 +439,9 @@ jobs:
       # 打到一半的字(2026-12-02 修 bug):月誌 / 活動義診 / 學習佇列重畫整頁不能洗掉;兩台改同一個月 / 同一場活動,存檔只送改過的欄位、兩段都留。
       - name: typing survives redraws and two devices do not overwrite each other (journal, outreach, learning queue)
         run: node scripts/test-keep-typing.js
+      # STATE-04 / PRIV-01(2026-12-29):同一次「新增」重送只有一筆(回應丟了、重試、409);console 不寫病人編號與錯誤原文。瀏覽器版在 scripts/validate-save-integrity.js。
+      - name: resubmitting a save never creates a second record, and the console carries no patient data
+        run: node scripts/test-save-idempotency.js
       # 首頁備份磁貼(2026-12-02 Phase A6 驗收補的閘門):在 vm 裡跑 app.js 真的 renderHomeQuickGrid,時間固定;
       # 天數捨去、>= 7 天才警示、沒病例不畫、字面寫「這台裝置」、點了匯出不跳頁、匯出後重畫。9 種故意弄壞全抓到。
       - name: home backup tile (days, 7-day threshold, this-device wording, click exports)

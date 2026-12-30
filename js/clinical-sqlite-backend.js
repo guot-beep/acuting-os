@@ -121,6 +121,20 @@
     function parseWriteAck(text) {
       try { const j = JSON.parse(text); return (j && Number.isSafeInteger(j.revision)) ? j : null; } catch (_) { return null; }
     }
+    /* 修 bug(STATE-04):沒收到成功的回應,不代表沒寫進去 —— 寫完之後才斷線,她會被告知「沒有寫入」,再存一次就撞衝突或多一筆。
+     * 去讀回那一格:跟剛才送的一字不差就是寫進去了(內容含時間戳,不會碰巧相同)。讀不到回 null = 不知道。 */
+    function landed(k, s) {
+      const r = transport("GET", API + "/kv/" + encodeURIComponent(k));
+      if (r.status === 404) return false;
+      if (r.status !== 200) return null;
+      try { const j = JSON.parse(r.text); return Number.isSafeInteger(j.revision) ? j.value === s : null; } catch (_) { return null; }
+    }
+    /** 已經寫進去:整本重讀。revision 是整個庫共用的,只抄號碼會讓其他鍵的舊內容看起來是新的。 */
+    function settle(k, s) {
+      mirror.set(k, s);
+      try { refresh(); } catch (_) { stale = true; }
+      announce(); onChange();
+    }
     function put(k, v) {
       ensureFresh();
       const s = String(v);
@@ -130,12 +144,15 @@
         /* 200 不等於寫進去了:Access 登入過期時,同步 XHR 會跟著 302 跑到登入頁,拿回 200 + HTML。
          * 只有 JSON 且帶整數 revision 才算成功;否則當失敗拋出,app 才會回滾並提示,不會把沒存到的當存到。 */
         const j = parseWriteAck(r.text);
+        if (!j && landed(k, s)) return settle(k, s);
         if (!j) throw new Error("病例服務的回應不是預期格式(最常見:登入已過期,回的是登入頁)—— 這次" + "寫入" + "**沒有**寫入。\n重新整理頁面重新登入,再把剛才的修改做一次。");
         mirror.set(k, s);
         revision = j.revision;
         announce(); onChange();
         return;
       }
+      const there = r.status === 409 || r.status === 0 || r.status >= 500 ? landed(k, s) : false;
+      if (there) return settle(k, s);
       if (r.status === 409) {
         const ok = stash(k, s, "另一個分頁(或匯入工具)在本分頁上次讀取之後寫入過(SQLite revision 衝突)");
         try { refresh(); } catch (_) { /* 已在錯誤路徑上 */ }
@@ -143,6 +160,7 @@
           "本分頁的內容" + (ok ? "已備份到 SQLite 的 " + stashKeyFor(k) + "(沒有遺失)" : "**備份也失敗了**") + "。\n" +
           "做法:重新載入本頁(會看到最新內容),再把剛才的修改補一次。");
       }
+      if (there === null) throw new Error("連線中斷,**不確定**這次有沒有寫進去。\n內容還在表單上:先確認網路,再按一次儲存。如果其實已經存過,系統會認出是同一筆,不會多一筆。");
       throw failure(r, "寫入");
     }
     function del(k) {
