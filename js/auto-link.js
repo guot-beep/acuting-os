@@ -21,8 +21,10 @@
   const compact = (s) => str(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[\s\-'’·.]+/g, "");
   const zhKey = (s) => str(s).replace(/[\s(（].*$/, "").replace(/穴$/, "").trim();
 
-  const PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
-  const STD_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\.?\d)/gi;
+  // 穴位代碼的換算只有一份:js/point-code.js。沒載到就大聲壞,不要默默少認一半寫法。
+  const POINT = global.AcuTingPointCode || (typeof require === "function" ? require("./point-code.js") : null);
+  if (!POINT) throw new Error("point-code.js 沒載到,穴位代碼認不出來。請重新整理。");
+  const STD_RE = new RegExp(`(?<![A-Za-z])(${POINT.TEXT_PREFIX})\\s?-?(\\d{1,2})(?!\\.?\\d)`, "gi");
 
   // 只能手動選的穴:EX-UE18 肩前。SOL 2026-12-29 裁定只核准當學習卡(針刺方向與深度、艾灸 HOLD,自動選穴禁止),
   // 所以不進索引:病歷寫「肩前」照樣顯示原文、列為對不到,要連由人在穴位選單自己選。解除要有新的臨床安全裁定。
@@ -139,7 +141,7 @@
     const out = [], seen = new Set(), unmatched = [], ambiguous = [];
     const push = (c) => { if (!seen.has(c)) { seen.add(c); out.push(c); } };
     const tryCode = (pre, num) => {
-      const p = pre.toUpperCase(), canon = (PREFIX[p] || p) + Number(num);
+      const canon = POINT.join(pre, num);
       return idx.codes.has(canon) ? canon : null;
     };
     const aliasName = (row, name) => {

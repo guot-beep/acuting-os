@@ -334,34 +334,28 @@
   // 知識庫穴位卡自己的 cautions(opts.pointCautions),不是這支程式寫的。
   // 前後不能黏英文字母(「STRESS3」不是 ST),可以黏中文(「合谷LI4」)
   // 病歷寫法很雜:「Liv 3」「P6」「UB 40」也收(2026-12-01 星期五名單:一位病人的 11 個穴位只認出 8 個)
-  const POINT_CODE_RE = /(?<![A-Za-z])(LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?(\d{1,2})(?!\d)/gi;
-  const CANON = { P: "PC", LIV: "LR", UB: "BL" };
-  const CODE_ALIAS = { LV: "LR", TB: "SJ", TE: "SJ", DU: "GV", REN: "CV" };
-  // 去重鍵:病歷寫 LV-3、連結寫 LR3 是同一個穴(2026-12-09 修 bug:重點卡與診前單都列兩次)。對照照 auto-link 的寫法。
-  const KEY_ALIAS = { P: "PC", LIV: "LR", LV: "LR", UB: "BL", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
-  const dedupeKey = (code) => { const m = /^([A-Z]+)(\d+)$/.exec(code); return m && KEY_ALIAS[m[1]] ? KEY_ALIAS[m[1]] + m[2] : code; };
+  // 穴位代碼的換算只有一份:js/point-code.js。沒載到就大聲壞,不要默默少認一半寫法。
+  const POINT = global.AcuTingPointCode || (typeof require === "function" ? require("./point-code.js") : null);
+  if (!POINT) throw new Error("point-code.js 沒載到,穴位代碼認不出來。請重新整理。");
+  const POINT_CODE_RE = new RegExp(`(?<![A-Za-z])(${POINT.TEXT_PREFIX})\\s?-?(\\d{1,2})(?!\\d)`, "gi");
+  // code 一律是本庫代碼(病歷寫 LV-3、連結寫 LR3 是同一個穴,只列一次);畫面顯示用的 raw 照病歷原文。
   function pointCodesOf(note) {
     const out = [], seen = new Set();
-    const push = (raw, canon) => { const k = canon.toUpperCase(), key = dedupeKey(k); if (!seen.has(key)) { seen.add(key); out.push({ raw, code: k }); } };
-    for (const l of arr(note && note.acupointLinks)) { const m = /^([A-Za-z]+)\s?-?(\d{1,2})$/.exec(str(l).trim()); if (m) push(str(l).trim(), m[1] + m[2]); else if (str(l).trim()) push(str(l).trim(), str(l).trim()); }
+    const push = (raw, code) => { const k = code.toUpperCase(); if (!seen.has(k)) { seen.add(k); out.push({ raw, code: k }); } };
+    for (const l of arr(note && note.acupointLinks)) { const raw = str(l).trim(); if (raw) push(raw, POINT.canonical(raw) || raw); }
     const text = str(note && note.pointsUsed);
     let m; POINT_CODE_RE.lastIndex = 0;
     // 十四經代號 + 董氏奇穴編號(77.17 這種;2026-12-01 第一次實用時漏掉了整組下三皇),照病歷裡出現的順序
     const hits = [];
-    while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: (CANON[m[1].toUpperCase()] || m[1].toUpperCase()) + m[2] });
+    while ((m = POINT_CODE_RE.exec(text))) hits.push({ i: m.index, raw: m[0], code: POINT.join(m[1], m[2]) || m[0] });
     const TUNG_RE = /(?<![\d.])(\d{2}\.\d{1,3})(?!\.?\d)/g;
     while ((m = TUNG_RE.exec(text))) hits.push({ i: m.index, raw: m[1], code: m[1] });
     hits.sort((a, b) => a.i - b.i).forEach((h) => push(h.raw, h.code));
     return out;
   }
-  // 知識庫的穴位代號有的用 LR、有的用 LV:兩個都查
   function cautionFor(code, lookup) {
     if (typeof lookup !== "function") return "";
-    const m = /^([A-Z]+)(\d+)$/.exec(code);
-    const tries = [code];
-    if (m) { if (CODE_ALIAS[m[1]]) tries.push(CODE_ALIAS[m[1]] + m[2]); for (const [a, b] of Object.entries(CODE_ALIAS)) if (b === m[1]) tries.push(a + m[2]); }
-    for (const t of tries) { const c = str(lookup(t)).trim(); if (c) return c; }
-    return "";
+    return str(lookup(code)).trim();
   }
   const firstSentenceWith = (text, re) => {
     const parts = str(text).split(/[\n。;;!!]|(?<=\.)\s/).map((x) => x.trim()).filter(Boolean);
