@@ -73,6 +73,12 @@
 - 過敏與用藥矛盾排診前單與結帳最上面,兩項紀錄都留。用藥沒填、沒認出來的藥名、只寫在文字欄的藥都會點名。
 - 測試:`node scripts/test-s9-safety-judgement.js`(加 `--self-test` 逐一弄壞 13 處)。SOL 標「建議」的沒做,等 Ting。
 
+## 2026-12-30 — 頭皮針 22 筆定位印成 [object Object](Ting「修好，推測試分支」「核准，推上 main」)(修 bug)
+
+- 起因:2026-07-31 資料把 location 改成 { zh, en },app.js 當文字用。在載入處(`enrichPoint`)統一轉成文字;醫學資料 0 變動。
+- 守門:`node scripts/test-point-location-text.js`(四族 659 筆、中英兩種畫面、負控 2)。
+- 沒修、待查來源:MS1、MS2、MS3、MS5、MS11 等中文與英文的定位寫法不一致;22 筆的針法都在資料裡(`needling`、`acumethod_zh`),畫面卻寫「來源未載明」,且兩欄深度不一致。
+
 ## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
 
 - 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
