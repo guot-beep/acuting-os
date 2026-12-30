@@ -1,3 +1,11 @@
+## Codex rectification 02 — A11Y-03/04 checkpoint
+
+- Save error alert containers 0 → 2; chip opacity .7 → 1, existing ink token.
+- Chromium 3 widths × 2 languages: 6 DOM/computed-style cells PASS.
+- validate-interactions failures 0; diff check exit 0.
+- AG acceptance initialization timed out twice; screen-reader and composited contrast acceptance remain pending.
+- Next: resolve AG fixture initialization and continue A11Y-01/02/05. Details in docs/CODEX_PRODUCT_RECTIFICATION_02.md.
+
 ## 2026-12-29 — Codex SOL UI/UX 隔離回歸，供 Claude 整合
 - 知識樹明示 5 組缺卡與 2 張孤島，直接關聯 6,434 → 6,434，未改知識庫。
 - SWCS 單入口 → Core 50 與未開放 Extension 10，英文介面沿用既有欄位。

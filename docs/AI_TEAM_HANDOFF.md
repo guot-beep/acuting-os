@@ -1102,3 +1102,7 @@ DELETE 回 405、沒帶 If-Match 回 428、首頁備份格 0/3/8 天三態正確
 4. app 裡的原生 `confirm()` 自動化點不到,要 Ting 自己按。
 5. Ting 給病例+時間時,要另外產「日期 + HH:MM 代號」的診前排程給她貼上。
 6. 回覆 Ting 一律繁體中文。
+
+## Codex rectification 02 accessibility checkpoint
+
+A11Y-03/04 implementation and measured limits are in [the checkpoint](CODEX_PRODUCT_RECTIFICATION_02.md). Six browser DOM/style cells passed; original AG acceptance is blocked during fixture initialization. No clinical data or storage changes. Claude retains formal integration ownership.

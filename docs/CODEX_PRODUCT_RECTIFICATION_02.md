@@ -43,4 +43,10 @@ Keep existing Tier A/B/C and every warning verbatim. Group by existing clinical 
 
 ## Next actions
 
+### A11Y-03/04 implementation checkpoint
+
+The Codex owner packet has now been read. Current implementation adds a single implicit assertive alert (`role=alert`, `aria-atomic=true`, no redundant aria-live) to each of the two existing save-error containers. It removes opacity from entity-chip small text and uses the existing `--ink` token. No form storage or event handlers changed. Screen-reader repeated-announcement acceptance is still NOT_TESTED.
+
+`validate-interactions.js` returned failures 0 and `git diff --check` returned exit 0. The unchanged AG regression runner was attempted twice with `--ids A11Y-03,A11Y-04`, including after build-data/build-site. Both attempts timed out at line 296 waiting for the synthetic `clinicalCases.length > 0`, before the relevant assertions. This is a test-initialization blocker, not a PASS and not evidence that either clinical behavior is correct. A separate practice-site startup diagnostic reached the in-memory backend. The original runner has not been edited or weakened.
+
 Resolve active styles.css ownership, obtain the two missing spec paths, then run the focused baseline on the integrated branch. Apply approved bug patches independently before larger prototypes. Antigravity owns independent acceptance and Claude owns formal integration.
