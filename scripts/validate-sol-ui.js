@@ -110,8 +110,24 @@ const gaps = [
         await detail("herb","herb.fu_xiao_mai");
         const section=loc(".k-detail-section").filter({has:loc("h3").filter({hasText:"Strict contraindications"})}).first();
         await section.waitFor();
-        assert.ok((await section.textContent()).includes("表尖無汗者忌服"));
-        if(!sha)assert.match(await section.locator(".k-translation-alert").innerText(),/English translation unavailable/);
+        assert.ok((await section.textContent()).includes("Avoid use in patients with known wheat allergy"));
+        if(!sha){
+          assert.equal(await section.locator(".k-translation-alert").count(),0);
+          await close();
+          // 浮小麥現在中英都有。只在這個用完即丟的頁面遮掉英文,確認缺譯時有警示、中文原文還在。
+          await page.evaluate(()=>{
+            const r=ACUTING_KNOWLEDGE.herbs.records.find(r=>r.id==="herb.fu_xiao_mai"), prior=r.contraindications_en, nested=r.safety?.contraindications_en;
+            if(!prior?.length)throw new Error("fu_xiao_mai has no English contraindications to mask");
+            try{r.contraindications_en=[];if(nested)r.safety.contraindications_en=[];ACUTING_KNOWLEDGE_API.openDetail("herb",r.id);}
+            finally{r.contraindications_en=prior;if(nested)r.safety.contraindications_en=nested;}
+          });
+          assert.match(await section.locator(".k-translation-alert").innerText(),/English translation unavailable/);
+          // 藥名會變成連結、後面附拼音小字;去掉小字後兩條中文原句要逐字都在。
+          const shown=await section.locator("li").evaluateAll(items=>items.map(li=>{const c=li.cloneNode(true);c.querySelectorAll("small").forEach(n=>n.remove());return c.textContent;}));
+          const zh=await page.evaluate(()=>ACUTING_KNOWLEDGE.herbs.records.find(r=>r.id==="herb.fu_xiao_mai").contraindications_zh);
+          assert.ok(zh.length>=2);
+          assert.deepEqual(shown,zh);
+        }
         await capture("safety",".k-detail-section:has(h3:text('Strict contraindications'))");
         await close();
         await english(false);
@@ -173,7 +189,10 @@ const gaps = [
         assert.doesNotMatch(await loc(".cee").innerText(),/[\u3400-\u9fff]/);
         await extButton.click();
         const locked = await extButton.innerText();
-        assert.match(locked,/Clinical Extension — 10/);
+        const extCount=await page.evaluate(()=>ACUTING_KNOWLEDGE.clinicalExams.records.filter(r=>r.tier==="clinical_extension").length);
+        assert.ok(extCount>2, "only synthetic extension cards found");
+        assert.ok(locked.includes("Clinical Extension — "+extCount), locked);
+        assert.doesNotMatch(await loc(".cee").innerText(),/awaiting approval|Not open/i);
         assert.equal(await loc('.cee [data-go],.cee [data-exam],.cee [data-cee="deal"],.cee [data-cee="region"],.cee a').count(),0);
         await capture("extension",".cee");
         await english(false);

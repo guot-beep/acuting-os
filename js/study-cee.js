@@ -320,6 +320,8 @@
     const none = (zh, en) => `<p class="cee-gap">${pair(zh, en)}</p>`;
     /* 走到警訊這一步就是要看警訊,不再多按一次 */
     const openFlags = c => (ctx.api.redFlagsHtml?.(c) || "").replace(/^<details/, "<details open");
+    // 張數從卡片現算。延伸卡已上線,但這一頁還沒有教材或測驗(D42:跟 Core 50 分開計)
+    const extensionCount = () => list(K.clinicalExams?.records).filter(r => r.tier==="clinical_extension" && live(r)).length;
     function tiers(active="") {
       const exams=ctx.exams(), marks=progress.read(), learned=exams.filter(e=>marks["exam|"+e.id]?.s==="learned").length;
       const unavailable=progress.error()==="unreadable";
@@ -332,16 +334,16 @@
           <span>${progress.error()?pair("本頁已學","Learned this session"):pair("本機已學","Learned on device")} <b>${learned} / 50 · ${learned*2}%</b></span>
           <progress max="50" value="${learned}" aria-label="${text("核心考試進度","Core examination progress")}"></progress>`}
           <small>${pair("答對／作答","Session correct / answered")} <b>${correct} / ${answered}</b></small>`)}
-        ${tier("extension",pair("臨床延伸 — 10","Clinical Extension — 10"),`
-          <span>${pair("未開放","Not open")}</span>
-          <small>${pair("已學","Learned")} <b>— / 10</b> · ${pair("無測驗","Quiz unavailable")}</small>`)}
+        ${tier("extension",pair("臨床延伸 — "+extensionCount(),"Clinical Extension — "+extensionCount()),`
+          <span>${pair("可從搜尋開啟","Open from search")}</span>
+          <small>${pair("本頁暫無教材或測驗","No lessons or quizzes here yet")}</small>`)}
       </div>`;
     }
     function swcs() {
       const exams = ctx.exams(), inRegion = id => exams.filter(e => EXAM_REGION[e.region] === id);
       const title = `<button type="button" class="cee-back" data-cee="page" data-val="dash">← ${pair("入診考","Clinic Entry Exam")}</button>
         <h3>${pair("西醫臨床 1–3", "SWCS 1–3")}</h3>${tiers(st.tier)}`;
-      if(st.tier==="extension")return title+`<p class="cee-gap" role="status">${pair("臨床延伸尚待核准，暫不提供教材或測驗。進度與核心考試分開計算。","Clinical Extension is awaiting approval. Lessons and quizzes are unavailable. Progress is separate from Core Examination.")}</p>`;
+      if(st.tier==="extension")return title+`<p class="cee-gap" role="status">${pair("臨床延伸檢查卡已上線，在「搜尋」輸入檢查名稱就能開啟。本頁暫不提供教材或測驗，也不計入核心考試的 50 張。","Clinical Extension cards are available. Search for an exam by name to open its card. This page has no lessons or quizzes for them yet, and they do not count toward the 50 Core cards.")}</p>`;
       const head = title+`
         ${exams.length<50?`<p class="cee-gap" role="status">${pair("可用核心卡","Core cards available")} ${exams.length} / 50</p>`:""}
         <div class="study-actions"><button type="button" data-go="browse">${pair("速查核心卡","Browse core cards")}</button>

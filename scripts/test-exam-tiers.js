@@ -41,14 +41,25 @@ function screens(K, mutate = source => source) {
   return out;
 }
 
-const before = screens(base);
+/* 唯一准變的是延伸區自己的張數:必須等於真實張數,核對後換成 N 再比其餘畫面 */
+const EXT = /(臨床延伸 — |Clinical Extension — )(\d+)/g;
+const masked = (out, count) => Object.fromEntries(Object.entries(out).map(([k, v]) => {
+  if (typeof v !== "string") return [k, v];
+  const seen = [...v.matchAll(EXT)].map((m) => Number(m[2]));
+  if (k === "overview") assert.ok(seen.length, "學習總覽沒有延伸檢查的張數,這條等於沒測");
+  assert.ok(seen.every((n) => n === count), `${k}:延伸檢查寫 ${seen} 張,實際 ${count} 張`);
+  return [k, v.replace(EXT, "$1N")];
+}));
+const LIVE_EXT = recs.filter((r) => r.tier === "clinical_extension").length;
+const before = masked(screens(base), LIVE_EXT);
 assert.equal(before.ceeExams.length, CORE_TOTAL, "入診考題庫的檢查題不是 50");
 assert.ok(before.browse.includes(`/ ${CORE_TOTAL} `), "找不到「/ 50」分母,這支等於沒測");
-const after = screens(withCards(extra(() => ({}))));
+const after = masked(screens(withCards(extra(() => ({})))), LIVE_EXT + FIXTURES);
+assert.throws(() => masked(screens(withCards(extra(() => ({})))), LIVE_EXT), /實際/, "負控:張數不符沒有被抓到");
 assert.deepEqual(after, before, "加了延伸卡之後,學習中心或題庫變了");
 /* 即使延伸卡誤帶核心課程編號，正式畫面也不混層。負控只在 VM 內移除護欄。 */
 const mislabeled = withCards(extra((i) => ({ curriculum_refs: [`swcs2_lab#${i + 1}`] })));
-assert.deepEqual(screens(mislabeled), before, "誤帶課程編號的延伸卡進了核心");
+assert.deepEqual(masked(screens(mislabeled), LIVE_EXT + FIXTURES), before, "誤帶課程編號的延伸卡進了核心");
 const leaked = screens(mislabeled, source => {
   const guard = ' || (r.tier && r.tier!=="core_exam")';
   const duplicate = ' || slots.has(ref)';
