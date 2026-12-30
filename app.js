@@ -2101,6 +2101,10 @@ function reconcileSavedPoints(parsed) {
     const isPreAdapterDefaultCopy = standard361Codes.has(point.code)
       && point.techniqueNotes === undefined;
     return !isPreAdapterDefaultCopy;
+  }).map((point) => {
+    if (point.location !== "[object Object]") return point;
+    const { location, ...rest } = point;
+    return rest;
   });
   const overriding = kept.filter((point) => standard361Codes.has(point.code)).map((point) => point.code);
   if (overriding.length) console.info("AcuTing: locally saved edits override 361 defaults for: " + overriding.join(", "));
@@ -2555,8 +2559,16 @@ function enrichPoints(list) {
   return list.map(enrichPoint);
 }
 
+// 修 bug(2026-12-30):頭皮針 22 筆的 location 是 { zh, en },畫面、搜尋、編輯表單都當它是文字,印成 [object Object]。
+// 在載入這一處轉成文字;舊快照裡已經存成 "[object Object]" 的,在 reconcileSavedPoints 丟掉,改用正本。
+function pointLocationParts(location) {
+  if (location && typeof location === "object") return { zh: String(location.zh || "").trim(), en: String(location.en || "").trim() };
+  return { zh: location, en: "" };
+}
+
 function enrichPoint(point) {
-  const locationEn = point.locationEn || locationEnglishByCode[point.code] || "";
+  const loc = pointLocationParts(point.location);
+  const locationEn = point.locationEn || loc.en || locationEnglishByCode[point.code] || "";
   const anatomy = normalizeAnatomy(point.anatomy?.length ? point.anatomy : anatomyFromText(point));
   const functionsEn = point.functionsEn || translateFunctionText(point.functions || "");
   const patternsEn = point.patternsEn?.length ? point.patternsEn : (point.patterns || []).map((pattern) => patternEnglishMap[pattern] || "");
@@ -2585,7 +2597,7 @@ function enrichPoint(point) {
       meridian = "Extra Points / 經外奇穴";
     }
   }
-  return { ...point, meridian, locationEn, anatomy, functionsEn, patternsEn, sources: fixedSources, visualLinks: fixedVisualLinks };
+  return { ...point, meridian, location: loc.zh, locationEn, anatomy, functionsEn, patternsEn, sources: fixedSources, visualLinks: fixedVisualLinks };
 }
 
 function defaultVisualLinks(point) {
