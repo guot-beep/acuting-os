@@ -221,7 +221,7 @@ const label = auditLabel(SRC), n = label.seen, shapes = (k) => SHAPES.filter((r)
 const live = [...records, ...conditions].filter((r) => flagsOf(r, "bilingual").length), open = live.filter(isOpen);
 ok(conditions.length > 0 && !label.bad.length, `F8 來源欄自稱沒查證的卡,清單開頭都有標:病名卡整份 ${n.tdis.all / 2}、部分 ${n.tdis.part / 2},病症卡整份 ${n.cond.all / 2}、部分 ${n.cond.part / 2};其餘 ${(n.tdis.none + n.cond.none) / 2} 張不標;${SHAPES.length} 種寫法的判定都對,不符 ${label.bad.length}${few(label.bad)}`);
 
-const nosrc = auditNoSource(SRC), lacking = conditions.filter((r) => lacksSource(r).some(Boolean)), added = registry.filter((f) => (f.non_whitelist_evidence || []).length);
+const nosrc = auditNoSource(SRC), lacking = conditions.filter((r) => lacksSource(r).some(Boolean)), added = registry.filter((f) => f.provenance_status === "not_found" && (f.non_whitelist_evidence || []).length);
 const count = (list) => list.reduce((s, r) => s + lacksSource(r).filter(Boolean).length, 0);
 ok(registry.length > 0 && nosrc.seen.plain > 0 && nosrc.seen.marked === count(lacking) * 2 && !nosrc.bad.length, `F9 登記檔查無官方出處的 ${count(lacking)} 條(${lacking.length} 張病症卡)後面都有標,其餘 ${nosrc.seen.plain / 2} 條不標(含白名單以外補了出處的 ${added.length} 條);${FLAG_CASES.length} 種情形的判定都對,不符 ${nosrc.bad.length}${few(nosrc.bad)}`);
 
