@@ -15,7 +15,7 @@
  *   B7 evidence linkage: any future evidence must carry full-text
  *      supports_flag_zh equal to the trigger (enforced now for safety)
  *   B8 coexistence: authored baseline (35) fully present
- *   B9 Batch 4 regression: 96 records, 83/13 ledger, 142 evidence, zero
+ *   B9 Batch 4 regression: 96 records, 83/13 ledger, 143 evidence (142 + rf.pcos.legacy05, Ting 2026-12-30), zero
  *      wording/id mutation against the gyn export
  */
 const fs = require("fs");
@@ -97,7 +97,7 @@ if (authored.length < AUTHORED_FLOOR) {
 const b4 = registry.records.filter((r) => r.origin === "legacy_card_migration_batch4");
 const b4sup = b4.filter((r) => r.provenance_status === "supported").length;
 const b4ev = b4.reduce((n, r) => n + (r.evidence || []).length, 0);
-if (b4.length !== 96 || b4sup !== 83 || b4.length - b4sup !== 13 || b4ev !== 142)
+if (b4.length !== 96 || b4sup !== 83 || b4.length - b4sup !== 13 || b4ev !== 143)
   defects.push(`B9 Batch 4 ledger drifted: ${b4.length} records ${b4sup}/${b4.length - b4sup}, evidence ${b4ev}`);
 for (const card of gynExp.records) {
   const slug = card.condition_id.replace(/^cond\./, "");

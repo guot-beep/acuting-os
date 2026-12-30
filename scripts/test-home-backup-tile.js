@@ -83,6 +83,7 @@ function render({ cases, lastBackupDaysAgo, en }) {
     getDataQualityAudit: () => ({ total: 0 }),
     exportClinicalCases: () => { exported++; }
   };
+  require("./lib/attach-knowledge-read.js")(sandbox, () => sandbox.globalThis.ACUTING_KNOWLEDGE);
   vm.createContext(sandbox);
   const src = [
     grabConstLine("BACKUP_META_KEY"), grabConstLine("BACKUP_STALE_DAYS"),

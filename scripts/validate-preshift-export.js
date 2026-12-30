@@ -98,7 +98,7 @@ const all = out.json + "\n" + out.markdown;
     && pa.diagnosis.lastRecordedPattern.visitDate === "2026-11-24" && pa.diagnosis.lastRecordedPattern.provider === "Provider: Dr. Second", pa.diagnosis.lastRecordedPattern);
   check("X7 安全:旗標、過敏、目前用藥(保險那一行拿掉)", pa.safety.flags.join() === "Fictional anticoagulant use" && pa.safety.allergies.text === "Fictional penicillin"
     && pa.safety.currentMeds === "Fictional warfarin 5mg daily", pa.safety);
-  check("X8 交互檢查沒跑 → 明說沒跑(不假裝比對過)", pa.safety.interactionChecked === false && /沒有跑/.test(out.markdown));
+  check("X8 交互檢查沒跑 → 明說沒跑(不假裝比對過)", pa.safety.interactionChecked === false && /沒有檢查：檢查未完成/.test(out.markdown) && pa.safety.interactionStatus === "not_checked");
   // 用真引擎 + 最小知識庫:沒有西藥 / 上次沒有處方可比 / 有缺口 / 全部比得到,四種狀態都要分得出來(2026-12-24)
   {
     const IC = require("../js/interaction-check.js");
@@ -114,10 +114,10 @@ const all = out.json + "\n" + out.markdown;
       return { s: o.data.patients[0].safety, md: o.markdown };
     };
     const none = run([], ["herb.fx"]), noRx = run(["drug.fx_flagged"], []), gap = run(["drug.fx_blank"], ["herb.fx"]), full = run(["drug.fx_flagged"], ["herb.fx"]);
-    check("X8b 用藥清單沒有西藥 → 不說「已比對」", none.s.interactionChecked === false && /沒有西藥/.test(none.s.interactionNote) && !/已比對/.test(none.md) && none.md.includes(none.s.interactionNote), none.s.interactionNote);
-    check("X8c 上次沒有處方可比 → 不說「已比對」", noRx.s.interactionChecked === false && /沒有比對/.test(noRx.s.interactionNote) && !/已比對/.test(noRx.md), noRx.s.interactionNote);
-    check("X8d 有藥卡沒標風險 → 說有幾項沒比對到,而且點名", gap.s.interactionChecked === true && /有幾項沒有比對到/.test(gap.md) && /虛構藥乙\(藥卡沒有標風險類別\)/.test(gap.md), gap.s);
-    check("X8e 全部比得到 → 已比對(結果見下)", full.s.interactionChecked === true && full.s.interactionNote === "已比對(結果見下)" && !/沒有比對到/.test(full.md), full.s);
+    check("X8b 用藥清單沒有西藥 → 不說「已比對」", none.s.interactionChecked === false && /沒有檢查：用藥資料未填寫/.test(none.s.interactionNote) && !/已比對|已完成/.test(none.md) && none.md.includes(none.s.interactionNote), none.s.interactionNote);
+    check("X8c 上次沒有處方可比 → 不說「已比對」", noRx.s.interactionChecked === false && /沒有檢查：目前沒有可供比對的藥物組合/.test(noRx.s.interactionNote) && !/已比對|已完成/.test(noRx.md), noRx.s.interactionNote);
+    check("X8d 藥卡什麼都沒標、一項都沒比 → 沒有檢查,而且點名", gap.s.interactionChecked === false && /沒有檢查：缺少必要的風險比對資料/.test(gap.md) && /虛構藥乙\(藥卡沒有標風險類別\)/.test(gap.md), gap.s);
+    check("X8e 只比到風險類別、藥卡沒有配對資料 → 資料不足,而且點名", full.s.interactionStatus === "insufficient_data" && /資料不足，僅完成部分比對/.test(full.s.interactionNote) && /虛構藥甲\(藥卡沒有記載/.test(full.md), full.s);
   }
   const direct = viewFor(CASES, JSON.stringify(LEARN))(CASE_A);
   check("X9 上次治療 = build 的 last(2026-12-01):天數、Provider", pa.lastTreatment.visitDate === "2026-12-01" && pa.lastTreatment.daysSince === 9

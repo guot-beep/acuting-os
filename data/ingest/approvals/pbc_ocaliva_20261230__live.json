@@ -1,0 +1,38 @@
+{
+ "contract": "acuting-knowledge-approvals-v1",
+ "package_id": "pbc_ocaliva_20261230",
+ "batch": "live",
+ "registered_by": "Claude",
+ "registered_at": "2026-12-30",
+ "basis": {
+  "ting": "「Ok」(Ting 2026-12-30,回答「你核准這兩段新定稿，並同意 CI 全綠後推上 main 嗎？」;問題上方列出中英全文)",
+  "sol_and_clinical_safety": "SOL_VERDICT_PBC1.md(2026-12-30):中英完整定稿,內容與臨床安全均 APPROVE;SOL 裁的是內容,入庫由 Ting 核准",
+  "architecture": "既有欄位"
+ },
+ "approvals": {
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  }
+ }
+}

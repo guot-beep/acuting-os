@@ -36,6 +36,7 @@ vm.createContext(ctx);
 ctx.globalThis = ctx;
 ctx.window = ctx;
 ctx.ACUTING_KNOWLEDGE = K;
+require("./lib/attach-knowledge-read.js")(ctx);
 ctx.AcuTingSearch = S;
 // 穴位替身:只搬搜尋會讀的欄位,對應 app.js adapt361Record / tungIndexPoint 的命名
 const std = P361.map((r) => ({

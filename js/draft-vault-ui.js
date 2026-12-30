@@ -2,6 +2,7 @@
  *   1. 打到一半登入過期:表單上方一條,按了就地登入,不重新載入。
  *   2. 登出(左下徽章的按鈕):有草稿先問 回去存 / 鎖著保留 / 丟掉。
  *   3. 病例類頁面頂端的提醒:快到或超過 30 天的草稿、打不開的、別人的。到期也要她按過才刪。
+ *   4. 登出或過期:筆記、學習佇列、知識缺口的本機明文副本清掉,沒同步的留著並說有幾筆(規則在 js/cloud-mirror.js)。
  * 存與加密在 js/draft-vault.js,這裡只有畫面。只在按鈕按下去之後才用到 app.js 的函式。 */
 (function (global) {
   "use strict";
@@ -14,6 +15,13 @@
   const el = (tag, text, attrs) => { const e = d.createElement(tag); if (text) e.textContent = text; for (const k in attrs || {}) e.setAttribute(k, attrs[k]); return e; };
   const button = (text, act, cls) => { const b = el("button", text, { type: "button", class: cls || "ghost" }); b.addEventListener("click", act); return b; };
 
+  const CM = global.AcuTingCloudMirror, M = CM && CM.trimAll ? CM : {   // 部署當下可能配到快取的舊版:少清一次,不能整頁壞掉
+     signedOut: () => false, leftAll: () => ({ count: 0, unreadable: 0 }), trimAll() {}, syncAll() { return this.leftAll(); } };
+  const leftText = (r) => [
+    r.count && tr(`有 ${r.count} 筆筆記或學習紀錄還沒存到雲端,先留在這台裝置(沒加密)。登入後會自動補上去。`, `${r.count} note${r.count > 1 ? "s or learning entries have" : " or learning entry has"} not reached the cloud. Kept on this device, unencrypted, and uploaded after you sign in.`),
+    r.unreadable && tr(`有 ${r.unreadable} 份筆記或學習紀錄的本機副本讀不懂,沒有清掉。`, `${r.unreadable} local cop${r.unreadable > 1 ? "ies" : "y"} of notes or learning entries could not be read and ${r.unreadable > 1 ? "were" : "was"} not cleared.`),
+  ].filter(Boolean);
+
   /* ---------- 1. 登入過期 ---------- */
   function showAuthBar() {
     const open = d.querySelector("#caseDialog[open], #soapDialog[open]");
@@ -24,12 +32,13 @@
     open.prepend(bar);
   }
   const hideAuthBar = () => d.querySelectorAll(`[${AUTH_BAR}]`).forEach((x) => x.remove());
-  d.addEventListener("acuting:auth-lost", showAuthBar);
-  d.addEventListener("acuting:auth-ok", hideAuthBar);
+  d.addEventListener("acuting:auth-lost", () => { showAuthBar(); M.trimAll(); renderNotice(); });
+  d.addEventListener("acuting:auth-ok", () => { hideAuthBar(); M.syncAll(); renderNotice(); });
 
   /* ---------- 2. 登出 ---------- */
   function leave() {
     B().clearToken();
+    M.trimAll();
     try { global.localStorage.setItem(LOGOUT_KEY, String(Date.now())); } catch (_) { /* 別的分頁就自己等到過期 */ }
     for (const f of d.forms) f.reset();                    // 瀏覽器重新載入時會把表單內容填回來
     V.lock();
@@ -37,12 +46,13 @@
   }
   async function signOut() {
     await V.retry();
-    const r = V.report();
-    if (!r.own.length) { if (global.confirm(tr("登出這台裝置?下次開病例要再輸入通行碼。", "Sign out on this device? You will need the passcode to open cases again."))) leave(); return; }
+    const r = V.report(), left = leftText(M.syncAll());      // 還登入著:先把待補的推上去,推不上去的才留
+    if (!r.own.length) { if (global.confirm([...left, ""].join("\n\n") + tr("登出這台裝置?下次開病例要再輸入通行碼。", "Sign out on this device? You will need the passcode to open cases again."))) leave(); return; }
     const box = el("dialog", "", { class: "draft-signout", "aria-labelledby": "draftSignoutTitle" });
     const close = () => { box.close(); box.remove(); };
     const n = r.own.length;
     box.append(el("h2", tr(`還有 ${n} 份草稿沒存完`, `${n} unsaved draft${n > 1 ? "s" : ""}`), { id: "draftSignoutTitle" }));
+    left.forEach((x) => box.append(el("p", x)));
     if (r.unsaved) box.append(el("p", tr(`其中 ${r.unsaved} 份還沒備份成功,現在登出就會不見。`, `${r.unsaved} could not be backed up and will be lost if you sign out now.`), { class: "draft-warn" }));
     box.append(button(tr("先不登出,回去存", `Stay and finish ${n > 1 ? "them" : "it"}`), () => { close(); showAll = true; renderNotice(true); }, "primary"));
     if (!r.unsaved) box.append(button(tr("鎖著保留,登出", `Keep ${n > 1 ? "them" : "it"} locked and sign out`), () => { close(); leave(); }));
@@ -94,10 +104,11 @@
   function renderNotice(focus) {
     const r = V.report(), old = d.getElementById(NOTICE_ID);
     const own = r.own.filter((x) => showAll || x.daysLeft <= V.WARN_DAYS).sort((a, b) => a.daysLeft - b.daysLeft);
-    if (!own.length && !r.unreadable.length && !r.others && !r.plainLeft) { showAll = false; if (old) old.remove(); return; }
+    const left = M.signedOut() ? leftText(M.leftAll()) : [];
+    if (!own.length && !r.unreadable.length && !r.others && !r.plainLeft && !left.length) { showAll = false; if (old) old.remove(); return; }
     const main = d.querySelector("main");
     if (!main || typeof clinicalCases === "undefined") return;
-    const box = el("section", "", { id: NOTICE_ID, "aria-label": tr("沒存完的草稿", "Unsaved drafts"), tabindex: "-1" });
+    const box = el("section", "", { id: NOTICE_ID, "aria-label": tr("還沒存到雲端的內容", "Not yet saved to the cloud"), tabindex: "-1" });
     const list = el("ul");
     if (own.length) box.append(el("strong", showAll ? tr("沒存完的草稿", "Unsaved drafts") : tr(`有 ${own.length} 份草稿快到期或已過期。不會自動刪,由你決定。`, `${own.length} draft${own.length > 1 ? "s are" : " is"} near or past the ${V.KEEP_DAYS}-day limit. Nothing is deleted unless you choose to.`)));
     own.forEach((x) => list.append(row(x)));
@@ -106,6 +117,7 @@
     });
     if (r.others) list.append(el("li", tr(`有另一位使用者的 ${r.others} 份草稿,這裡打不開。`, `${r.others} draft${r.others > 1 ? "s belong" : " belongs"} to another user and cannot be opened here.`)));
     if (r.plainLeft) list.append(el("li", tr("有舊草稿還沒加密成功,可能是這台裝置空間不夠。內容還在。", "Some older drafts could not be encrypted, possibly because this device is out of space. They are still here.")));
+    left.forEach((x) => list.append(el("li", x)));
     box.append(list);
     if (old) old.replaceWith(box); else main.prepend(box);
     if (focus) { if (!B().CLINICAL_WORKSPACES.includes(d.body.dataset.activeWs)) global.location.hash = "#ws/cases"; box.scrollIntoView({ block: "center" }); box.focus({ preventScroll: true }); }
@@ -128,9 +140,11 @@
 
   global.AcuTingDraftUI = { signOut, renderNotice };
   V.onChange(() => renderNotice());
+  d.addEventListener("acuting:note-saved", () => renderNotice());
   d.addEventListener("acuting:content-mode", () => { renderNotice(); if (d.querySelector(`[${AUTH_BAR}]`)) { hideAuthBar(); showAuthBar(); } });
   // app.js 在這支之後才載入:病例讀好了再畫;徽章比這支早畫,補上登出按鈕
   d.addEventListener("DOMContentLoaded", () => {
+    if (M.signedOut()) M.trimAll(); else if (M.leftAll().count) M.syncAll();
     renderNotice();
     const st = global.AcuTingClinicalBackend && global.AcuTingClinicalBackend.state();
     if (st && st.kind === "sqlite") B().renderBadge(st);   // 鎖著時徽章是「輸入通行碼」,不要洗掉

@@ -177,6 +177,31 @@ const SCENARIOS = {
     await page.unroute("**/__clinical/draft-key"); await page.waitForTimeout(5200); await page.type(TITLE, "!"); await page.waitForTimeout(200);
     same([await page.locator("#caseDraftBanner.draft-banner-error").count(), await page.evaluate(() => AcuTingDraftVault.report().unsaved)], [0, 0], "連上之後補寫,警告收掉");
   },
+  "auth-mirror-signout": async (s) => {
+    const page = await s.open(), cloudNotes = () => page.evaluate(() => AcuTingNotes.allNotes().map((n) => n.text).sort());
+    await page.evaluate(() => { AcuTingNotes.setNote("point", "ST36", "SYNCED NOTE", "ST36"); AcuTingKnowledgeGaps.list(); logKnowledgeGap("symptomLinks", "SYNCED GAP"); });
+    same(/SYNCED NOTE/.test(await dump(page)) && /SYNCED GAP/.test(await dump(page)), true, "登入時本機有副本");
+    await Promise.all([page.waitForEvent("load"), page.click(BADGE)]); await page.waitForSelector("#acuting-passphrase-prompt");
+    same([/SYNCED/.test(await dump(page)), s.dialogs.some((x) => /還沒存到雲端/.test(x))], [false, false], "登出:明文清掉,沒有待補就不多說");
+    await page.locator("#acuting-passphrase-prompt [data-dismiss]").click();
+    same(await page.evaluate(() => { const b = document.createElement("div"); b.innerHTML = AcuTingNotes.panel("point", "ST36", "ST36"); return /看不到雲端筆記/.test(b.textContent) && !/尚未記錄/.test(b.textContent); }), true, "鎖著:說看不到,不說沒有");
+    same(await page.evaluate(() => { const s = AcuTingNotes.transferSummary(); return [s.mode, s.signedOut]; }), ["cloud-down", true], "首頁知道是登出");
+    await page.evaluate(() => { AcuTingNotes.setNote("point", "LI4", "WRITTEN LOCKED", "LI4"); document.dispatchEvent(new CustomEvent("acuting:note-saved")); });
+    same(/有 1 筆筆記或學習紀錄還沒存到雲端/.test(await page.locator("#acuting-draft-notice").innerText()), true, "鎖著寫的:說有 1 筆");
+    if (process.env.SHOT_DIR) for (const width of [1280, 390]) { await page.setViewportSize({ width, height: 844 }); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(process.env.SHOT_DIR, `mirror-${width}.png`) }); }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.locator(BADGE).click(); await signIn(page, true); await page.waitForTimeout(200);
+    same([await cloudNotes(), await page.locator("#acuting-draft-notice").count()], [["SYNCED NOTE", "WRITTEN LOCKED"], 0], "登入後:舊的抓回來、新的補上去、提醒消失");
+    same(await page.evaluate(() => /WRITTEN LOCKED/.test(AcuTingClinicalBackend.readKey("acuting-my-notes-v1"))), true, "真的在雲端");
+  },
+  "auth-mirror-expired": async (s) => {
+    const page = await s.open(); await page.evaluate(() => { AcuTingNotes.setNote("point", "ST36", "BEFORE EXPIRY", "ST36"); AcuTingNotes.setNote("point", "PC6", "OTHER NOTE", "PC6"); });
+    s.auth.valid = "v2"; await page.evaluate(() => AcuTingNotes.setNote("point", "ST36", "EDITED AFTER", "ST36"));
+    const disk = await dump(page); same([/EDITED AFTER/.test(disk), /BEFORE EXPIRY|OTHER NOTE/.test(disk)], [true, false], "過期時存的那一則留著,其他清掉");
+    same(await page.evaluate(() => AcuTingNotes.noteFor("point", "PC6").text), "OTHER NOTE", "開著的頁面照樣看得到");
+    await page.evaluate(() => AcuTingClinicalBackend.signIn()); await signIn(page); await page.waitForTimeout(300);
+    same(await page.evaluate(() => { const n = JSON.parse(AcuTingClinicalBackend.readKey("acuting-my-notes-v1")).notes; return [n["point:ST36"].text, n["point:PC6"].text, AcuTingCloudMirror.leftAll().count]; }), ["EDITED AFTER", "OTHER NOTE", 0], "就地登入後自動補上");
+  },
   "auth-oldbook": async (s) => {
     const page = await s.open(), K = "acuting-clinical-cases-v1", cloud = await s.book(), at = (sel) => page.locator(`dialog.old-casebook ${sel}`), local = () => page.evaluate((k) => localStorage.getItem(k), K);
     const start = async (book) => { await page.evaluate(([k, v]) => { localStorage.setItem(k, v); localStorage.setItem("acuting-clinical-active", "v1"); }, [K, JSON.stringify(book)]); await reload(page); await page.waitForSelector("#acuting-old-casebook"); await page.locator("#acuting-old-casebook button").first().click(); await page.waitForSelector("dialog.old-casebook[open]"); };

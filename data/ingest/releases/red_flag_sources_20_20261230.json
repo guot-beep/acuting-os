@@ -1,0 +1,167 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "red_flag_sources_20_20261230",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "note": "20 條紅旗補登 29 筆引文與 4 筆缺口註記;紅旗文字與分級不變。SOL 沒有審過這批內容。",
+  "basis": {
+    "ting": {
+      "quote": "登記並上線",
+      "at": "2026-12-30T09:38:05Z",
+      "where": "紅旗側線視窗(session a4c60df8)的對話"
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ting_accepts_quote": "Ok",
+      "ting_accepts_at": "2026-12-30T17:14:30Z",
+      "question": "SOL 沒審過這 20 條的出處，你接受這樣直接上線嗎？"
+    }
+  },
+  "commits": [],
+  "items": [
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.pcos.legacy05",
+      "field": "evidence",
+      "after_sha": "9853eabc4b71d432"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy04",
+      "field": "non_whitelist_evidence",
+      "after_sha": "e33701b1b6bd9208"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.uterine_fibroids.legacy04",
+      "field": "notes",
+      "after_sha": "388fabaf794aa0ad"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.primary_dysmenorrhea.legacy04",
+      "field": "non_whitelist_evidence",
+      "after_sha": "04c91eece77cb2ae"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.oligomenorrhea.legacy02",
+      "field": "non_whitelist_evidence",
+      "after_sha": "ce0c91a8db49005f"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.hyperemesis_gravidarum.legacy04",
+      "field": "non_whitelist_evidence",
+      "after_sha": "000e11bf103c2d4f"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.hyperemesis_gravidarum.legacy04",
+      "field": "notes",
+      "after_sha": "899e0ff517327526"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.thin_endometrium.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "1317373458536b12"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.secondary_dysmenorrhea.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "b2d5bf983a5e947f"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.chronic_low_back_pain.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "fb7ae18056e2b5af"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.chronic_low_back_pain.legacy02",
+      "field": "evidence",
+      "after_sha": "6869130cb2c4d865"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.acute_lumbar_sprain.legacy02",
+      "field": "non_whitelist_evidence",
+      "after_sha": "a363f7c462f9d454"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.lumbar_disc_herniation.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "7f7796d8c8ed3d0f"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.sciatica.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "7b86fb7eb812ebb0"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.cervical_spondylosis.legacy02",
+      "field": "non_whitelist_evidence",
+      "after_sha": "e5175e1b9a64f8a5"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.frozen_shoulder.legacy01",
+      "field": "non_whitelist_evidence",
+      "after_sha": "c72170253d90e01b"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.frozen_shoulder.legacy03",
+      "field": "non_whitelist_evidence",
+      "after_sha": "9344cce12ac0f52b"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.trigger_finger.legacy03",
+      "field": "non_whitelist_evidence",
+      "after_sha": "2916f44bf623c2f4"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.trigger_finger.legacy03",
+      "field": "notes",
+      "after_sha": "5d4aba01b5de7670"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.knee_osteoarthritis.legacy03",
+      "field": "evidence",
+      "after_sha": "122f8c19a6daef84"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.plantar_fasciitis.legacy02",
+      "field": "non_whitelist_evidence",
+      "after_sha": "5bbd074b7f76e8e9"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.fibromyalgia.legacy01",
+      "field": "evidence",
+      "after_sha": "83911b1c84e480de"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.migraine.legacy02",
+      "field": "evidence",
+      "after_sha": "4e1c2134df9ae0d7"
+    },
+    {
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.migraine.legacy02",
+      "field": "notes",
+      "after_sha": "289e4ffda3a0f1ac"
+    }
+  ]
+}

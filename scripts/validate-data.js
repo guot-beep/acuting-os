@@ -93,6 +93,7 @@ const windowStub = {
 };
 const localStorageStub = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
 
+require("./lib/attach-knowledge-read.js")(globalThis);   // app.js 開頭就會用到
 function evaluate(file) {
   const source = fs.readFileSync(path.join(ROOT, file), "utf8");
   const run = new Function(

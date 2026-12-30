@@ -56,7 +56,7 @@ for (const src of wiredSrc) {
 }
 if (wiredSrc.length !== 55) defects.push(`RT1 wired cards ${wiredSrc.length} != 55`);
 // 191 + SOL S7 拆出的 4 條(頭痛 3、媽媽手 1)
-if (refs !== 195) defects.push(`RT2 refs ${refs} != 195`);
+if (refs !== 197) defects.push(`RT2 refs ${refs} != 197`);
 if (ledger.supported !== 151 || ledger.not_found !== 40 || (ledger.pending_provenance || 0) !== 0)
   defects.push(`RT6 ledger ${ledger.supported}/${ledger.not_found}/${ledger.pending_provenance || 0} != 151/40/0`);
 const b4 = perOrigin.legacy_card_migration_batch4 || {};

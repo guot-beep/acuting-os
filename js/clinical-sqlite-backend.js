@@ -624,6 +624,7 @@
           const res = poisonNow(needsSetup
             ? "這個病例庫還沒設定通行碼。用設定碼完成第一次設定。"
             : "需要通行碼才能開病例。輸入之後這台裝置 30 天內免再打。");
+          if (!needsSetup) global.AcuTingClinicalBackend.signedOut = true;   // 沒有有效通行證(不是斷線):js/cloud-mirror.js 據此清本機明文副本
           const openPrompt = () => (needsSetup ? renderSetupPrompt : renderPassphrasePrompt)(transport, opts);
           try {
             renderLockEntry(needsSetup, openPrompt);       // 先放好「再叫出來」的入口,再跳框

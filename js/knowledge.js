@@ -737,14 +737,26 @@
      same defect the acupoint card had with point_identity and exam_pearl.
      Falls back to a single-language list when the two do not pair, rather than
      lining up rows that describe different things. */
+  function translationStatus(zh, en, safety=false) {
+    const z=cleanList(zh), e=cleanList(en);
+    const mixed=e.some(v=>/[\u3400-\u9fff]/.test(v));
+    if(z.length && e.length && !mixed)return "";
+    if(!safety && isEnglishMode() && e.length && !mixed)return "";
+    const message=!z.length && !e.length ? modeText("原始欄位無資料 · Source field unavailable","Source field unavailable")
+      : mixed ? modeText("英文欄含中文原文 · Includes Chinese source text","Includes Chinese source text")
+      : !e.length ? modeText("缺英文譯文 · English translation unavailable","English translation unavailable · Original text: Chinese")
+      : modeText("缺中文譯文 · Chinese translation unavailable","Chinese translation unavailable");
+    if(!safety)return `<small class="kv-gap">${message}</small> `;
+    return `<strong class="k-translation-alert" role="note">${modeText("安全欄位 · Safety","Safety")} — ${message}. ${modeText("請核對原文。 Check the source.","Check the source.")}</strong>`;
+  }
   function detailPairedList(zh, en, emptyText = "待補 / Content pending source review") {
     const z = cleanList(zh), e = cleanList(en);
-    if (!z.length && !e.length) return `<p class="k-detail-empty">${esc(emptyText)}</p>`;
+    if (!z.length && !e.length) return `<p class="k-detail-empty">${esc(isEnglishMode() ? "Content pending source review" : emptyText)}</p>`;
     if (isEnglishMode()) {
-      const english = e.length ? detailList(e, emptyText) : "";
+      const english = e.length ? translationStatus(z,e) + detailList(e, emptyText) : "";
       // Mismatched source lists can include additional contraindications.
       const source = z.length && z.length !== e.length
-        ? '<strong class="kv-gap">Original text: Chinese</strong>' + detailList(z, emptyText) : "";
+        ? (e.length ? '<strong class="kv-gap">Original text: Chinese</strong>' : translationStatus(z,e)) + detailList(z, emptyText) : "";
       return english + source;
     }
     if (z.length && e.length && z.length === e.length) {
@@ -776,7 +788,7 @@
           ${detailList(e, emptyText)}
         </details>`;
     }
-    return detailList(z.length ? z : e, emptyText);
+    return translationStatus(z,e) + detailList(z.length ? z : e, emptyText);
   }
 
   /* Ting 2026-08-07:「這些待補如果你沒東西補 就不要出現」. A card carrying six
@@ -1112,12 +1124,16 @@
       cleanList(record.pattern_indications_zh).join(""), cleanList(record.actions_zh).join(""),
     ].filter(Boolean).join(""));
     const already = (s) => s && priorText.includes(norm(s));
-    if (already(list.join("")) || (!list.length && already(prose))) return "";
+    const z=cleanList(record.symptoms_zh), e=cleanList(record.symptoms_en);
+    const symptomGap = z.length && e.length && z.length!==e.length ?
+      `<details class="k-en-drawer"><summary>${modeText("症狀清單筆數不同，請分開核對 · Lists differ","Symptom lists differ · Original text: Chinese")} (${z.length} / ${e.length})</summary>${detailList(isEnglishMode()?z:e)}</details>` :
+      (z.length || e.length ? translationStatus(z,e) : "");
+    if (already(list.join("")) || (!list.length && already(prose))) return symptomGap && list.length ? detailSection("症狀表現", "Presenting symptoms", symptomGap) : "";
     const same = list.length && prose && norm(list.join("")) === norm(prose);
     const body = list.length
       ? `<ul>${list.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>${same || !prose ? "" : `<p>${esc(prose)}</p>`}`
       : (prose ? `<p>${esc(prose)}</p>` : "");
-    return detailSection("症狀表現", "Presenting symptoms", body);
+    return detailSection("症狀表現", "Presenting symptoms", body ? symptomGap + body : "");
   }
 
   function formulaModernDiseaseSection(record) {
@@ -1732,7 +1748,7 @@
       /* herb_id 先(2026-12-15):組成表的 herb_id 是結構化的身分,名字比對只是退路。
          只認名字時,製附子/制附子(herb.fu_zi,卡名「附子」)這類炮製寫法連不到卡,
          沙參、茜草根、旱蓮草還會連到已退役的卡。實測 1653 列:連到卡 1512 → 1652。 */
-      const herb = (item.herb_id && herbById.get(item.herb_id)) || (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
+      const herb = item.herb_id ? herbById.get(item.herb_id) : (item.pinyin && herbByPinyin.get(normalizeKey(item.pinyin))) || (item.herb_zh && herbByNameZh.get(usableText(item.herb_zh))) || (item.herbZh && herbByNameZh.get(usableText(item.herbZh)));
       const label = [!isEnglishMode() && usableText(item.herb_zh), usableText(item.pinyin), usableText(item.herb_en)].filter(Boolean).join(" • ") || originalText(item.herb_zh) || "Composition item pending";
       const role = displayLabel(usableText(item.role_zh),usableText(item.role_en));
       // 原典用量 dropped from the table on Ting's call (「原典用量不用，全部
@@ -1778,7 +1794,8 @@
         roleReasonHtml = esc(zhReason || enReason);
       }
       return `<tr>
-        <th scope="row"><div>${herb ? relationButton(herb.id, label, "herb") : `<span>${esc(label)}</span>`}${role ? `<small>${esc(role)}</small>` : ""}</div></th>
+        <th scope="row"><div>${herb ? relationButton(herb.id, label, "herb") : `<span>${esc(label)}</span>`}${role ? `<small>${esc(role)}</small>` : ""}
+          ${!herb && item.herb_id ? `<small class="kv-missing">${modeText("未找到引用的藥材卡，不代換。 Herb card unavailable. No substitution.", "Herb card unavailable. No substitution.")} ${esc(item.herb_id)}</small>` : ""}</div></th>
         <td class="k-dose-role">${roleReasonHtml ? roleReasonHtml : '<span class="k-detail-empty">—</span>'}</td>
         <td>${esc(decoctionDose)}${basisTag}</td>
         ${showGranule ? `<td><strong>${esc(granuleDose)}</strong>${granuleContext ? `<small>${esc(granuleContext)}</small>` : ""}</td>` : ""}
@@ -2105,7 +2122,7 @@
       detailSection("腎功能考量", "Renal considerations", pair(record.renal_considerations_zh, record.renal_considerations_en)),
       detailSection("肝功能考量", "Hepatic considerations", pair(record.hepatic_considerations_zh, record.hepatic_considerations_en)),
       detailSection("過量", "Overdose", pair(record.overdose_zh, record.overdose_en)),
-      detailSection("警語與注意事項", "Warnings & precautions", pair(record.warnings_zh, record.warnings_en)),
+      detailSection("警語與注意事項", "Warnings & precautions", translationStatus(record.warnings_zh,record.warnings_en,true) + pair(record.warnings_zh, record.warnings_en)),
       detailSection("嚴重不良反應", "Serious adverse effects", pair(record.serious_adverse_effects_zh, record.serious_adverse_effects_en)),
       detailSection("常見不良反應", "Adverse effects", pair(record.adverse_effects_zh, record.adverse_effects_en)),
       detailSection("懷孕與哺乳", "Pregnancy & lactation", pair(record.pregnancy_lactation_zh, record.pregnancy_lactation_en)),
@@ -2365,13 +2382,16 @@
      *     對方劑卡守的那條規則(R2:要嘛等長,要嘛留空,不准跨欄位湊);
      *   - 其餘情況分開印:中文一份、英文一份,**一句都不丟、一句都不配**。
      * 中藥卡先前沒有對應的閘門,本批補 scripts/validate-herb-safety-pairing.js。 */
+    const safetyWarnings = {};
     const safetyList = (field) => {
       const zhSrc = cleanList(safety[`${field}_zh`]).length ? safety : record;
       const enSrc = cleanList(safety[`${field}_en`]).length ? safety : record;
       const zh = cleanList(zhSrc[`${field}_zh`]);
       const en = cleanList(enSrc[`${field}_en`]);
+      safetyWarnings[field] = translationStatus(zh,en,true);
       // 同一層 + 等長 = 同一份清單的兩個語言版本,逐索引配對是安全的(輸出與舊版逐字相同)
       if (zhSrc === enSrc && zh.length && zh.length === en.length) {
+        if (isEnglishMode()) return en;
         return zh.map((z, i) => `${z}（${en[i]}）`);
       }
       return [...zh, ...en];
@@ -2442,9 +2462,10 @@
                   : esc(dd.text || "待補");
               return `<p><strong>${modeText("生藥日服量：","Daily raw herb dose: ")}</strong>${main}</p>${dose.granule_dose_g ? `<p><strong>${modeText("濃縮藥粉 (5:1)：","Concentrated powder (5:1): ")}</strong>${esc(dose.granule_dose_g)}</p>` : ""}`;
             })())}
-            ${detailSection("使用部位", "Part used", `<p>${esc(
-              (contentMode === "english" && usableText(record.part_used_en)) || props.part_used_zh || usableText(record.part_used_en) || "待補"
-            )}</p>`)}
+            ${detailSection("使用部位", "Part used", (() => {
+              const zh=usableText(props.part_used_zh) || usableText(record.part_used_zh), en=usableText(record.part_used_en);
+              return translationStatus(zh,en) + (zh||en ? `<p>${esc(displayLabel(zh,en))}</p>` : "");
+            })())}
           </div>
           ${detailSection("功效 (Actions)", "Traditional actions", `<div class="k-chip-cloud">${bilingualFunctions}${actionsAligned ? "" : actionsEn.map((a) => `<span class="k-chip" style="background:#ecfdf5;color:#047857;padding:4px 10px;margin:3px;border-radius:6px;display:inline-block;">${esc(a)}</span>`).join("")}</div>`)}
           ${(record.pao_zhi_notes_zh || record.pao_zhi_notes_en) ? detailSection("炮製作用 (Pao Zhi)", "Processing and clinical differences (see sources below)", (() => {
@@ -2472,6 +2493,8 @@
         content: `
           ${detailSection("主治症狀與病機", "Indications · Select a paired herb to open its card", indicationsZh.length ? `<ul class="k-detail-list">${indicationsZh.map((zh, i) => {
             const en = indicationsAligned ? indicationsEn[i] : "";
+            if (isEnglishMode() && en) return `<li>${esc(originalText(en))}</li>`;
+            if (isEnglishMode()) return `<li><strong class="kv-gap">Original text: Chinese</strong> ${linkifyHerbs(zh, record.id)}</li>`;
             return `<li>${linkifyHerbs(zh, record.id)}${en ? `<br><small style="color:#64748b;">${esc(en)}</small>` : ""}</li>`;
           }).join("")}</ul>${!indicationsAligned && indicationsEn.length ? `<div class="k-detail-list" style="margin-top:6px;color:#64748b;font-size:0.92em;">${indicationsEn.map((v) => `<p>${esc(v)}</p>`).join("")}</div>` : ""}` : (indicationsEn.length ? `<ul class="k-detail-list">${indicationsEn.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : '<p class="k-detail-empty">待補 / Content pending source review</p>'))}
           ${record.key_indications_en && record.key_indications_en.length ? detailSection("重點主治 (Key Indications)", "Key indications for exams (see sources below)", detailList(record.key_indications_en)) : ""}
@@ -2526,9 +2549,9 @@
         id: "safety", 
         label: "毒性安全與來源 Safety & Sources", 
         content: `
-          ${safety.toxicity_zh ? detailSection("毒性說明 (Toxicity)", "Toxicity review", `<p style="color:#b91c1c;font-weight:bold;">${esc(safety.toxicity_zh)}</p><p style="color:#7f1d1d;font-size:0.9em;">${esc(safety.toxicity_en || "")}</p>`) : ""}
-          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("contraindications")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
-          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("cautions")}` : '<p class="k-detail-empty">待補 / Content pending source review</p>')}
+          ${safety.toxicity_zh || safety.toxicity_en ? detailSection("毒性說明 (Toxicity)", "Toxicity review", translationStatus(safety.toxicity_zh,safety.toxicity_en,true) + detailPairedList(safety.toxicity_zh,safety.toxicity_en)) : ""}
+          ${detailSection("禁忌症 (Contraindications)", "Strict contraindications", safetyWarnings.contraindications + (contraList.length ? `<ul class="k-detail-list">${contraList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("contraindications")}` : ""))}
+          ${detailSection("慎用與副作用 (Cautions & Interactions)", "Cautions, pregnancy and drug interactions · Select an herb to open its card", safetyWarnings.cautions + (cautionList.length ? `<ul class="k-detail-list">${cautionList.map((v) => `<li>${linkifyHerbs(v, record.id)}</li>`).join("")}</ul>${shadowedBlock("cautions")}` : ""))}
           ${detailSection("權威來源引用與圖像連結 (Sources & References)", "Referenced sources & external visual links", sourceLinks(record))}
         `
       },
@@ -2552,7 +2575,13 @@
     // 但別的地方(k-herb-link、k-open-detail…)也會產生這種按鈕,所以留一道會出聲的網。
     if (!record) {
       console.warn(`openKnowledgeDetail: no ${kind} record for id="${id}" —— 這顆按鈕是死連結,發它的地方應該先檢查目標存不存在`);
-      return;
+      const notice=document.createElement("p");
+      notice.className="kv-missing"; notice.setAttribute("role","status"); notice.tabIndex=-1;
+      notice.textContent=modeText("無法開啟引用卡片，未代換。 Card unavailable. No substitution.","Card unavailable. No substitution.");
+      const host=document.querySelector("dialog[open]") || document.querySelector("main") || document.body;
+      host.querySelector(":scope > .kv-missing")?.remove();
+      host.prepend(notice); notice.focus();
+      return false;
     }
     const dialog = ensureDetailDialog();
     dialog.setAttribute("aria-label", modeText("知識卡詳情","Knowledge card details"));
@@ -3831,7 +3860,7 @@
               ${formulas.length ? `<p><strong>💊 ${isEn ? "Primary Formulas:" : "代表方劑："}</strong> ${formulas.map(id => entityCardExists(id)
                   ? `<a href="#formulaSection" class="k-entity-chip" data-pattern-ref="formula" data-pattern-id="${esc(id)}">💊 ${esc(entityLabel(id))}</a>`
                   /* 卡不存在就不要給連結:那個 <a> 會關掉大卡、跳到方劑列表,而那張方在列表裡也找不到。 */
-                  : `<span${unresolvedChipAttrs(id, "尚無方劑卡", "no formula card yet")}>💊 ${esc(entityLabel(id))} ⚠</span>`
+                  : `<span${unresolvedChipAttrs(id, "尚無方劑卡", "no formula card yet")}>💊 ${esc(entityLabel(id))} <small class="kv-missing">${modeText("未找到引用的方劑卡，不代換。 Formula card unavailable. No substitution.", "Formula card unavailable. No substitution.")}</small></span>`
                 ).join(" ")}</p>` : ""}
               ${points.length ? `<p><strong>📌 ${isEn ? "Acupuncture Points:" : "針灸配穴："}</strong> ${points.map(code => `<a href="#point/${esc(code)}" class="k-entity-chip" onclick="document.getElementById('patternDetailModalOverlay').classList.remove('is-open')">📌 ${esc(code)}</a>`).join(" ")}</p>` : ""}
               ${/* 配穴理由(63 張證型卡有,先前完全沒上過畫面)。

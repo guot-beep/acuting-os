@@ -1,0 +1,4524 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s10_3_batch1",
+  "batch": "live",
+  "branch": "claude/s10-3-batch1-20261230",
+  "base_main_sha": "3572b6e7",
+  "scope": "S10-3 抗腫瘤說法第一批 16 張(未核准)",
+  "created_at": "2026-12-30",
+  "items": [
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "modern_functions_zh",
+      "expect": [
+        "止痛功效",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗發炎",
+        "抗菌抗病毒",
+        "降血脂"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止痛功效",
+        "降血糖",
+        "抗發炎",
+        "抗菌抗病毒",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "modern_functions_en",
+      "expect": [
+        "Analgesic activity",
+        "Hypoglycemic activity",
+        "Antitumor and cancer-preventive activity",
+        "Anti-inflammatory activity",
+        "Antibacterial and antiviral activity",
+        "Lipid-lowering activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Analgesic activity",
+        "Hypoglycemic activity",
+        "Anti-inflammatory activity",
+        "Antibacterial and antiviral activity",
+        "Lipid-lowering activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "functions",
+      "expect": [
+        "清熱瀉火",
+        "強筋骨",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "清熱解毒",
+        "止痛功效",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗發炎",
+        "抗菌抗病毒",
+        "降血脂"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "強筋骨",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "清熱解毒",
+        "止痛功效",
+        "降血糖",
+        "抗發炎",
+        "抗菌抗病毒",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "清熱瀉火",
+        "強筋骨",
+        "止痛功效",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗發炎",
+        "抗菌抗病毒",
+        "清熱解毒",
+        "降血脂"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "強筋骨",
+        "止痛功效",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "降血糖",
+        "抗發炎",
+        "抗菌抗病毒",
+        "清熱解毒",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "清熱瀉火",
+        "強筋骨",
+        "止痛功效",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗發炎",
+        "抗菌抗病毒",
+        "清熱解毒",
+        "降血脂"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "強筋骨",
+        "止痛功效",
+        "散結",
+        "清肝明目",
+        "補血養肝",
+        "降血糖",
+        "抗發炎",
+        "抗菌抗病毒",
+        "清熱解毒",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "clinical_use_note",
+      "expect": "夏枯草是中藥，別名:棒槌草,乾葉葉,古牛草,地枯牛,夏枯頭,脹飽草,大頭花, 功效:具有清肝名目，散結之功效，主治瘰癧、癭瘤、乳癰、乳癌、眼睛痛、流眼淚、眩暈、口眼歪斜、筋骨疼痛、肺結核、急性黃疸型傳染性肝炎、血崩與帶下。補血養肝,強筋骨,散結,補血養肝,降血壓,抗發炎,清熱瀉火,止痛,清肝明目,降血糖,抗癌,抗菌、抗病毒...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "夏枯草是中藥，別名:棒槌草,乾葉葉,古牛草,地枯牛,夏枯頭,脹飽草,大頭花, 功效:具有清肝名目，散結之功效，主治瘰癧、癭瘤、乳癰、眼睛痛、流眼淚、眩暈、口眼歪斜、筋骨疼痛、肺結核、急性黃疸型傳染性肝炎、血崩與帶下。補血養肝,強筋骨,散結,補血養肝,降血壓,抗發炎,清熱瀉火,止痛,清肝明目,降血糖,抗菌、抗病毒...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xia_ku_cao.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xia_ku_cao",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "夏枯草是中藥，別名:棒槌草,乾葉葉,古牛草,地枯牛,夏枯頭,脹飽草,大頭花, 功效:具有清肝名目，散結之功效，主治瘰癧、癭瘤、乳癰、乳癌、眼睛痛、流眼淚、眩暈、口眼歪斜、筋骨疼痛、肺結核、急性黃疸型傳染性肝炎、血崩與帶下。補血養肝,強筋骨,散結,補血養肝,降血壓,抗發炎,清熱瀉火,止痛,清肝明目,降血糖,抗癌,抗菌、抗病毒...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "夏枯草是中藥，別名:棒槌草,乾葉葉,古牛草,地枯牛,夏枯頭,脹飽草,大頭花, 功效:具有清肝名目，散結之功效，主治瘰癧、癭瘤、乳癰、眼睛痛、流眼淚、眩暈、口眼歪斜、筋骨疼痛、肺結核、急性黃疸型傳染性肝炎、血崩與帶下。補血養肝,強筋骨,散結,補血養肝,降血壓,抗發炎,清熱瀉火,止痛,清肝明目,降血糖,抗菌、抗病毒...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "防癌抗腫瘤",
+        "降血糖",
+        "抗菌",
+        "鎮痛",
+        "抗凝血",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "降血糖",
+        "抗菌",
+        "鎮痛",
+        "抗凝血"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "modern_functions_en",
+      "expect": [
+        "Antibacterial and antiviral activity",
+        "Anti-inflammatory activity",
+        "Immune-enhancing activity",
+        "Antitumor and cancer-preventive activity",
+        "Hypoglycemic activity",
+        "Antibacterial activity",
+        "Analgesic activity",
+        "Anticoagulant activity",
+        "Antitumor activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Antibacterial and antiviral activity",
+        "Anti-inflammatory activity",
+        "Immune-enhancing activity",
+        "Hypoglycemic activity",
+        "Antibacterial activity",
+        "Analgesic activity",
+        "Anticoagulant activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "functions",
+      "expect": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "驅蟲殺蟲",
+        "解毒殺蟲",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "防癌抗腫瘤",
+        "降血糖",
+        "抗菌",
+        "鎮痛",
+        "抗凝血",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "驅蟲殺蟲",
+        "解毒殺蟲",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "降血糖",
+        "抗菌",
+        "鎮痛",
+        "抗凝血"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "防癌抗腫瘤",
+        "降血糖",
+        "驅蟲殺蟲",
+        "抗菌",
+        "鎮痛",
+        "其他功效",
+        "抗凝血",
+        "抗腫瘤",
+        "解毒殺蟲"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "降血糖",
+        "驅蟲殺蟲",
+        "抗菌",
+        "鎮痛",
+        "其他功效",
+        "抗凝血",
+        "解毒殺蟲"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "防癌抗腫瘤",
+        "降血糖",
+        "驅蟲殺蟲",
+        "抗菌",
+        "鎮痛",
+        "其他功效",
+        "抗凝血",
+        "抗腫瘤",
+        "解毒殺蟲"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止血",
+        "清熱解毒",
+        "止瀉",
+        "健脾胃",
+        "抗菌抗病毒",
+        "抗發炎",
+        "提升免疫力",
+        "降血糖",
+        "驅蟲殺蟲",
+        "抗菌",
+        "鎮痛",
+        "其他功效",
+        "抗凝血",
+        "解毒殺蟲"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "clinical_use_note",
+      "expect": "仙鶴草是中藥，別名:傑里花,龍頭草,寸八節,鐵胡, 功效:收斂止血，截瘧，止痢，解毒。 用於咳血，吐血，崩漏下血，瘧疾，血痢，脫力勞傷，癰腫瘡毒，陰癢帶下。止血,清熱解毒,固表止汗,健脾胃,抗菌、抗病毒,提升免疫力,降血糖,固澀收斂,解毒,止瀉,降血糖,抗發炎,抗癌,降血壓",
+      "expect_basis": "main@3572b6e7",
+      "value": "仙鶴草是中藥，別名:傑里花,龍頭草,寸八節,鐵胡, 功效:收斂止血，截瘧，止痢，解毒。 用於咳血，吐血，崩漏下血，瘧疾，血痢，脫力勞傷，癰腫瘡毒，陰癢帶下。止血,清熱解毒,固表止汗,健脾胃,抗菌、抗病毒,提升免疫力,降血糖,固澀收斂,解毒,止瀉,降血糖,抗發炎,降血壓",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.xian_he_cao.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.xian_he_cao",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "仙鶴草是中藥，別名:傑里花,龍頭草,寸八節,鐵胡, 功效:收斂止血，截瘧，止痢，解毒。 用於咳血，吐血，崩漏下血，瘧疾，血痢，脫力勞傷，癰腫瘡毒，陰癢帶下。止血,清熱解毒,固表止汗,健脾胃,抗菌、抗病毒,提升免疫力,降血糖,固澀收斂,解毒,止瀉,降血糖,抗發炎,抗癌,降血壓",
+      "expect_basis": "main@3572b6e7",
+      "value": "仙鶴草是中藥，別名:傑里花,龍頭草,寸八節,鐵胡, 功效:收斂止血，截瘧，止痢，解毒。 用於咳血，吐血，崩漏下血，瘧疾，血痢，脫力勞傷，癰腫瘡毒，陰癢帶下。止血,清熱解毒,固表止汗,健脾胃,抗菌、抗病毒,提升免疫力,降血糖,固澀收斂,解毒,止瀉,降血糖,抗發炎,降血壓",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "modern_functions_zh",
+      "expect": [
+        "止痛功效",
+        "防癌抗腫瘤",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止痛功效",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "modern_functions_en",
+      "expect": [
+        "Analgesic activity",
+        "Antitumor and cancer-preventive activity",
+        "Anticoagulant activity",
+        "Antibacterial and antiviral activity",
+        "Hepatoprotective and cholagogic activity",
+        "Improves memory",
+        "Anti-early-pregnancy activity",
+        "Antibacterial activity",
+        "Lipid-lowering activity",
+        "Antitumor activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Analgesic activity",
+        "Anticoagulant activity",
+        "Antibacterial and antiviral activity",
+        "Hepatoprotective and cholagogic activity",
+        "Improves memory",
+        "Anti-early-pregnancy activity",
+        "Antibacterial activity",
+        "Lipid-lowering activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "functions",
+      "expect": [
+        "活血化瘀",
+        "理氣行氣",
+        "破血消癥",
+        "健脾胃",
+        "消食化積",
+        "止痛功效",
+        "防癌抗腫瘤",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "活血化瘀",
+        "理氣行氣",
+        "破血消癥",
+        "健脾胃",
+        "消食化積",
+        "止痛功效",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "活血化瘀",
+        "理氣行氣",
+        "止痛功效",
+        "破血消癥",
+        "防癌抗腫瘤",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "健脾胃",
+        "消食化積",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "其他功效",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "活血化瘀",
+        "理氣行氣",
+        "止痛功效",
+        "破血消癥",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "健脾胃",
+        "消食化積",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "活血化瘀",
+        "理氣行氣",
+        "止痛功效",
+        "破血消癥",
+        "防癌抗腫瘤",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "健脾胃",
+        "消食化積",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "其他功效",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "活血化瘀",
+        "理氣行氣",
+        "止痛功效",
+        "破血消癥",
+        "抗凝血",
+        "抗菌抗病毒",
+        "保肝利膽",
+        "健脾胃",
+        "消食化積",
+        "改善記憶力",
+        "抗早孕",
+        "抗菌",
+        "降血脂",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "clinical_use_note",
+      "expect": "莪朮是中藥，別名:蓬莪朮,蓬術,溫莪朮,薑七,羌七,功效:行氣破血，消積止痛。 用於燀瘕痞塊，瘀血經閉，食積脹痛；早期宮頸癌。活血化瘀,止痛,抗癌,抗菌、抗病毒,健脾胃,理氣行氣,破血消癥,抗凝血,保肝利膽...",
+      "expect_basis": "main@3572b6e7",
+      "value": "莪朮是中藥，別名:蓬莪朮,蓬術,溫莪朮,薑七,羌七,功效:行氣破血，消積止痛。 用於燀瘕痞塊，瘀血經閉，食積脹痛。活血化瘀,止痛,抗菌、抗病毒,健脾胃,理氣行氣,破血消癥,抗凝血,保肝利膽...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "莪朮是中藥，別名:蓬莪朮,蓬術,溫莪朮,薑七,羌七,功效:行氣破血，消積止痛。 用於燀瘕痞塊，瘀血經閉，食積脹痛；早期宮頸癌。活血化瘀,止痛,抗癌,抗菌、抗病毒,健脾胃,理氣行氣,破血消癥,抗凝血,保肝利膽...",
+      "expect_basis": "main@3572b6e7",
+      "value": "莪朮是中藥，別名:蓬莪朮,蓬術,溫莪朮,薑七,羌七,功效:行氣破血，消積止痛。 用於燀瘕痞塊，瘀血經閉，食積脹痛。活血化瘀,止痛,抗菌、抗病毒,健脾胃,理氣行氣,破血消癥,抗凝血,保肝利膽...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.modern_pharmacology_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "modern_pharmacology_zh",
+      "expect": [
+        "強效抗腫瘤作用 (Potent Anti-tumor Effect - Curcumol 莪朮醇 & Curdione 莪朮二酮)",
+        "抑制血小板聚集與抗血栓 (Anti-platelet & Anti-thrombotic)",
+        "促進胃腸排空與解痙 (GI Emptying & Spasmolytic)",
+        "抗菌與抗病毒作用 (Antibacterial & Antiviral)"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抑制血小板聚集與抗血栓 (Anti-platelet & Anti-thrombotic)",
+        "促進胃腸排空與解痙 (GI Emptying & Spasmolytic)",
+        "抗菌與抗病毒作用 (Antibacterial & Antiviral)"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.e_zhu.modern_pharmacology_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.e_zhu",
+      "field": "modern_pharmacology_en",
+      "expect": [
+        "Potent anti-tumor effect (curcumol and curdione)",
+        "Antiplatelet and antithrombotic effects",
+        "Promotes gastrointestinal emptying and has an antispasmodic effect",
+        "Antibacterial and antiviral effects"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Antiplatelet and antithrombotic effects",
+        "Promotes gastrointestinal emptying and has an antispasmodic effect",
+        "Antibacterial and antiviral effects"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "升高血糖",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "改善記憶力",
+        "抗應激作用",
+        "抗癌",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "升高血糖",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "改善記憶力",
+        "抗應激作用",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "modern_functions_en",
+      "expect": [
+        "Anti-ulcer activity",
+        "Hepatoprotective and cholagogic activity",
+        "Immune-enhancing activity",
+        "Raises blood glucose",
+        "Antitumor and cancer-preventive activity",
+        "Antioxidant activity",
+        "Improves digestive function",
+        "Cardiovascular-protective activity",
+        "Improves memory",
+        "Anti-stress activity",
+        "Anticancer activity",
+        "Sedative activity",
+        "Immunomodulatory activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Anti-ulcer activity",
+        "Hepatoprotective and cholagogic activity",
+        "Immune-enhancing activity",
+        "Raises blood glucose",
+        "Antioxidant activity",
+        "Improves digestive function",
+        "Cardiovascular-protective activity",
+        "Improves memory",
+        "Anti-stress activity",
+        "Sedative activity",
+        "Immunomodulatory activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "functions",
+      "expect": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "補血",
+        "清肺化痰",
+        "安神益智",
+        "益腸胃",
+        "益氣養血",
+        "保肝",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "升高血糖",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "改善記憶力",
+        "抗應激作用",
+        "抗癌",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "補血",
+        "清肺化痰",
+        "安神益智",
+        "益腸胃",
+        "益氣養血",
+        "保肝",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "升高血糖",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "改善記憶力",
+        "抗應激作用",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "補血",
+        "升高血糖",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "清肺化痰",
+        "安神益智",
+        "改善記憶力",
+        "益腸胃",
+        "益氣養血",
+        "抗應激作用",
+        "抗癌",
+        "保肝",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "補血",
+        "升高血糖",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "清肺化痰",
+        "安神益智",
+        "改善記憶力",
+        "益腸胃",
+        "益氣養血",
+        "抗應激作用",
+        "保肝",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "補血",
+        "升高血糖",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "清肺化痰",
+        "安神益智",
+        "改善記憶力",
+        "益腸胃",
+        "益氣養血",
+        "抗應激作用",
+        "抗癌",
+        "保肝",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "健脾胃",
+        "補中益氣",
+        "生津止渴",
+        "抗潰瘍作用",
+        "保肝利膽",
+        "提升免疫力",
+        "補血",
+        "升高血糖",
+        "抗氧化",
+        "改善消化系統",
+        "預防心血管疾病",
+        "清肺化痰",
+        "安神益智",
+        "改善記憶力",
+        "益腸胃",
+        "益氣養血",
+        "抗應激作用",
+        "保肝",
+        "鎮靜",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "clinical_use_note",
+      "expect": "黨參是中藥，別名:口黨,奶參,潞黨,黃參,東黨,上黨人參,獅頭參,白洋參, 功效:補中益氣，健脾益肺。 用於脾肺虛弱，氣短心悸，食少便溏，虛喘咳嗽，內熱消渴。補氣,通經絡,止咳化痰,補中益氣,抗潰瘍作用,提升免疫力,降血壓,升高血糖,抗氧化,健脾胃,清熱解毒,清肺熱利咽,生津止渴,保肝利膽,補血,安神,抗癌...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "黨參是中藥，別名:口黨,奶參,潞黨,黃參,東黨,上黨人參,獅頭參,白洋參, 功效:補中益氣，健脾益肺。 用於脾肺虛弱，氣短心悸，食少便溏，虛喘咳嗽，內熱消渴。補氣,通經絡,止咳化痰,補中益氣,抗潰瘍作用,提升免疫力,降血壓,升高血糖,抗氧化,健脾胃,清熱解毒,清肺熱利咽,生津止渴,保肝利膽,補血,安神...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.dang_shen.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dang_shen",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "黨參是中藥，別名:口黨,奶參,潞黨,黃參,東黨,上黨人參,獅頭參,白洋參, 功效:補中益氣，健脾益肺。 用於脾肺虛弱，氣短心悸，食少便溏，虛喘咳嗽，內熱消渴。補氣,通經絡,止咳化痰,補中益氣,抗潰瘍作用,提升免疫力,降血壓,升高血糖,抗氧化,健脾胃,清熱解毒,清肺熱利咽,生津止渴,保肝利膽,補血,安神,抗癌...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "黨參是中藥，別名:口黨,奶參,潞黨,黃參,東黨,上黨人參,獅頭參,白洋參, 功效:補中益氣，健脾益肺。 用於脾肺虛弱，氣短心悸，食少便溏，虛喘咳嗽，內熱消渴。補氣,通經絡,止咳化痰,補中益氣,抗潰瘍作用,提升免疫力,降血壓,升高血糖,抗氧化,健脾胃,清熱解毒,清肺熱利咽,生津止渴,保肝利膽,補血,安神...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "modern_functions_zh",
+      "expect": [
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "modern_functions_en",
+      "expect": [
+        "Antitumor and cancer-preventive activity",
+        "Antibacterial and antiviral activity",
+        "Anti-inflammatory activity",
+        "Antiarrhythmic activity",
+        "Hypoglycemic activity",
+        "Improves learning and memory",
+        "Anti-ulcer activity",
+        "Anti-inflammatory and analgesic activity",
+        "Antimicrobial activity",
+        "Anticancer activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Antibacterial and antiviral activity",
+        "Anti-inflammatory activity",
+        "Antiarrhythmic activity",
+        "Hypoglycemic activity",
+        "Improves learning and memory",
+        "Anti-ulcer activity",
+        "Anti-inflammatory and analgesic activity",
+        "Antimicrobial activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "functions",
+      "expect": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "生津潤燥",
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "生津潤燥",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "抗病原微生物"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "生津潤燥",
+        "抗病原微生物",
+        "抗癌",
+        "其他功效"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "生津潤燥",
+        "抗病原微生物",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "防癌抗腫瘤",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "生津潤燥",
+        "抗病原微生物",
+        "抗癌",
+        "其他功效"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "滋陰",
+        "清肺熱利咽",
+        "止咳化痰",
+        "安胎",
+        "抗菌抗病毒",
+        "抗發炎",
+        "抗心律失常",
+        "降血糖",
+        "改善學習記憶",
+        "抗潰瘍作用",
+        "抗炎鎮痛",
+        "生津潤燥",
+        "抗病原微生物",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "clinical_use_note",
+      "expect": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "expect_basis": "main@3572b6e7",
+      "value": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_mu.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_mu",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,安胎,抗癌,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "expect_basis": "main@3572b6e7",
+      "value": "知母是中藥，別名:水浚,山韭菜,韭逢,羊鬍子根,兒草,耆母,苦心功效:苦寒兼甘，質柔潤，苦寒以清熱泄火，滋陰,止咳化痰,安胎,抗發炎,降血糖,抗潰瘍作用,清熱瀉火,清肺熱利咽,補氣,降血糖,抗菌、抗病毒,抗心律失常,改善學習記憶...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.di_long.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.di_long",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "抗心律失常",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "抗心律失常",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.di_long.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.di_long",
+      "field": "modern_functions_en",
+      "expect": [
+        "Anti-inflammatory activity",
+        "Analgesic activity",
+        "Hypoglycemic activity",
+        "Lipid-lowering activity",
+        "Antihypertensive activity",
+        "Uterine-stimulant activity",
+        "Sedative activity",
+        "Antiarrhythmic activity",
+        "Antipyretic activity",
+        "Antitumor activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Anti-inflammatory activity",
+        "Analgesic activity",
+        "Hypoglycemic activity",
+        "Lipid-lowering activity",
+        "Antihypertensive activity",
+        "Uterine-stimulant activity",
+        "Sedative activity",
+        "Antiarrhythmic activity",
+        "Antipyretic activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.di_long.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.di_long",
+      "field": "functions",
+      "expect": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "抗心律失常",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "抗心律失常",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.di_long.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.di_long",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "其他功效",
+        "抗心律失常",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "其他功效",
+        "抗心律失常",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.di_long.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.di_long",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "其他功效",
+        "抗心律失常",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "平肝息風",
+        "清熱瀉火",
+        "清熱利尿",
+        "止咳平喘",
+        "通經絡",
+        "抗發炎",
+        "止痛功效",
+        "降血糖",
+        "降血脂",
+        "降壓",
+        "興奮子宮",
+        "鎮靜",
+        "其他功效",
+        "抗心律失常",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.gan_cao.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.gan_cao",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗發炎（甘草甜素之類皮質類固醇作用）",
+        "止痛",
+        "抗氧化",
+        "抗潰瘍、保護胃黏膜",
+        "提升免疫力",
+        "抗菌、抗病毒",
+        "抗心律失常",
+        "降血脂、降膽固醇",
+        "防癌抗腫瘤",
+        "保肝利膽",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "解平滑肌痙攣",
+        "解毒（多種毒物之解毒劑）"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗發炎（甘草甜素之類皮質類固醇作用）",
+        "止痛",
+        "抗氧化",
+        "抗潰瘍、保護胃黏膜",
+        "提升免疫力",
+        "抗菌、抗病毒",
+        "抗心律失常",
+        "降血脂、降膽固醇",
+        "保肝利膽",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "解平滑肌痙攣",
+        "解毒（多種毒物之解毒劑）"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.gan_cao.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.gan_cao",
+      "field": "modern_functions_en",
+      "expect": [
+        "Anti-inflammatory (glycyrrhizin, corticosteroid-like activity)",
+        "Analgesic",
+        "Antioxidant",
+        "Anti-ulcer and gastric mucosal protection",
+        "Immune-enhancing",
+        "Antibacterial and antiviral",
+        "Antiarrhythmic",
+        "Lipid- and cholesterol-lowering",
+        "Antitumor / cancer-preventive",
+        "Hepatoprotective and cholagogue",
+        "Antiallergic",
+        "Hormone-balancing",
+        "Antitussive and expectorant",
+        "Antispasmodic on smooth muscle",
+        "Detoxifying — antidote for a range of toxic substances"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Anti-inflammatory (glycyrrhizin, corticosteroid-like activity)",
+        "Analgesic",
+        "Antioxidant",
+        "Anti-ulcer and gastric mucosal protection",
+        "Immune-enhancing",
+        "Antibacterial and antiviral",
+        "Antiarrhythmic",
+        "Lipid- and cholesterol-lowering",
+        "Hepatoprotective and cholagogue",
+        "Antiallergic",
+        "Hormone-balancing",
+        "Antitussive and expectorant",
+        "Antispasmodic on smooth muscle",
+        "Detoxifying — antidote for a range of toxic substances"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.gan_cao.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.gan_cao",
+      "field": "functions",
+      "expect": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "活絡止痛",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "保肝",
+        "止痛功效",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "防癌抗腫瘤",
+        "保肝利膽",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "抗病毒",
+        "降血脂",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "活絡止痛",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "保肝",
+        "止痛功效",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "保肝利膽",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "抗病毒",
+        "降血脂"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.gan_cao.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.gan_cao",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "止痛功效",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "防癌抗腫瘤",
+        "保肝利膽",
+        "活絡止痛",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "抗病毒",
+        "保肝",
+        "降血脂",
+        "其他功效",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "止痛功效",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "保肝利膽",
+        "活絡止痛",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "抗病毒",
+        "保肝",
+        "降血脂",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.gan_cao.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.gan_cao",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "止痛功效",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "防癌抗腫瘤",
+        "保肝利膽",
+        "活絡止痛",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "抗病毒",
+        "保肝",
+        "降血脂",
+        "其他功效",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱解毒",
+        "補氣",
+        "清熱瀉火",
+        "止咳化痰",
+        "止痛功效",
+        "潤肺",
+        "生津止渴",
+        "補血",
+        "抗氧化",
+        "抗潰瘍作用",
+        "提升免疫力",
+        "抗菌抗病毒",
+        "抗心律失常",
+        "降膽固醇",
+        "保肝利膽",
+        "活絡止痛",
+        "抗發炎",
+        "抗過敏",
+        "平衡荷爾蒙",
+        "鎮咳祛痰",
+        "祛痰止咳",
+        "清火解毒",
+        "抗病毒",
+        "保肝",
+        "降血脂",
+        "其他功效"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_men_dong.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_men_dong",
+      "field": "modern_functions_zh",
+      "expect": [
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_men_dong.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_men_dong",
+      "field": "modern_functions_en",
+      "expect": [
+        "Antitumor and cancer-preventive activity",
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Hypoglycemic activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Hypoglycemic activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_men_dong.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_men_dong",
+      "field": "functions",
+      "expect": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_men_dong.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_men_dong",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_men_dong.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_men_dong",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "滋陰",
+        "補氣",
+        "止血",
+        "清熱利尿",
+        "清肺熱利咽",
+        "潤燥",
+        "潤肺",
+        "清熱解毒",
+        "抗氧化",
+        "抗發炎",
+        "降血糖"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_hua_fen.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_hua_fen",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗菌抗病毒",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗菌",
+        "抗病毒",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "抗菌抗病毒",
+        "降血糖",
+        "抗菌",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_hua_fen.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_hua_fen",
+      "field": "modern_functions_en",
+      "expect": [
+        "Antibacterial and antiviral activity",
+        "Hypoglycemic activity",
+        "Antitumor and cancer-preventive activity",
+        "Antibacterial activity",
+        "Antiviral activity",
+        "Anticancer activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Antibacterial and antiviral activity",
+        "Hypoglycemic activity",
+        "Antibacterial activity",
+        "Antiviral activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_hua_fen.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_hua_fen",
+      "field": "functions",
+      "expect": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌抗病毒",
+        "降血糖",
+        "防癌抗腫瘤",
+        "抗菌",
+        "抗病毒",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌抗病毒",
+        "降血糖",
+        "抗菌",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_hua_fen.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_hua_fen",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "抗菌抗病毒",
+        "降血糖",
+        "防癌抗腫瘤",
+        "其他功效",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌",
+        "抗病毒",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "抗菌抗病毒",
+        "降血糖",
+        "其他功效",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tian_hua_fen.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tian_hua_fen",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "抗菌抗病毒",
+        "降血糖",
+        "防癌抗腫瘤",
+        "其他功效",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌",
+        "抗病毒",
+        "抗癌"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "清熱瀉火",
+        "止咳化痰",
+        "生津止渴",
+        "利水消腫",
+        "排膿",
+        "潤燥",
+        "抗菌抗病毒",
+        "降血糖",
+        "其他功效",
+        "清熱解毒",
+        "消腫排膿",
+        "清熱生津",
+        "抗菌",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_functions_zh",
+      "expect": [
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "防癌抗腫瘤",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "鎮痛",
+        "解熱作用",
+        "抗腫瘤",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "鎮痛",
+        "解熱作用",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_functions_en",
+      "expect": [
+        "Hypoglycemic activity",
+        "Immune-enhancing activity",
+        "Analgesic activity",
+        "Antitumor and cancer-preventive activity",
+        "Cardiovascular-protective activity",
+        "Sleep-improving activity",
+        "Antioxidant activity",
+        "Skin-care and beautifying activity",
+        "Analgesic activity",
+        "Antipyretic activity",
+        "Antitumor activity",
+        "Immunomodulatory activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Hypoglycemic activity",
+        "Immune-enhancing activity",
+        "Analgesic activity",
+        "Cardiovascular-protective activity",
+        "Sleep-improving activity",
+        "Antioxidant activity",
+        "Skin-care and beautifying activity",
+        "Analgesic activity",
+        "Antipyretic activity",
+        "Immunomodulatory activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "functions",
+      "expect": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "祛風濕",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "防癌抗腫瘤",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "鎮痛",
+        "解熱作用",
+        "抗腫瘤",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "祛風濕",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "鎮痛",
+        "解熱作用",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "防癌抗腫瘤",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "祛風濕",
+        "鎮痛",
+        "其他功效",
+        "解熱作用",
+        "抗腫瘤",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "祛風濕",
+        "鎮痛",
+        "其他功效",
+        "解熱作用",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "防癌抗腫瘤",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "祛風濕",
+        "鎮痛",
+        "其他功效",
+        "解熱作用",
+        "抗腫瘤",
+        "免疫調節"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "利水消腫",
+        "健脾胃",
+        "排膿",
+        "利水滲濕",
+        "降氣",
+        "降血糖",
+        "提升免疫力",
+        "止痛功效",
+        "預防心血管疾病",
+        "改善睡眠",
+        "抗氧化",
+        "護膚美容",
+        "祛風濕",
+        "鎮痛",
+        "其他功效",
+        "解熱作用",
+        "免疫調節"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "clinical_use_note",
+      "expect": "薏苡仁是中藥，別名:薏米,贛米,薏苡,尿塘珠,感米,苡仁,米仁,膠念珠,水玉米,起實,草珠兒,益米,老鴉珠,回回米,薏仁, 功效:利濕健脾；舒筋除痹；清熱排膿。主水腫；腳氣；小便淋瀝；濕溫病；泄瀉帶下；風濕痹痛；筋脈拘攣；肺癰；腸癰；扁平疣。利水消腫,健脾胃,利水滲濕,降血糖,止痛,減少心血管疾病,清熱瀉火,排膿,降氣,提升免疫力,抗癌...等等",
+      "expect_basis": "main@3572b6e7",
+      "value": "薏苡仁是中藥，別名:薏米,贛米,薏苡,尿塘珠,感米,苡仁,米仁,膠念珠,水玉米,起實,草珠兒,益米,老鴉珠,回回米,薏仁, 功效:利濕健脾；舒筋除痹；清熱排膿。主水腫；腳氣；小便淋瀝；濕溫病；泄瀉帶下；風濕痹痛；筋脈拘攣；肺癰；腸癰；扁平疣。利水消腫,健脾胃,利水滲濕,降血糖,止痛,減少心血管疾病,清熱瀉火,排膿,降氣,提升免疫力...等等",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "薏苡仁是中藥，別名:薏米,贛米,薏苡,尿塘珠,感米,苡仁,米仁,膠念珠,水玉米,起實,草珠兒,益米,老鴉珠,回回米,薏仁, 功效:利濕健脾；舒筋除痹；清熱排膿。主水腫；腳氣；小便淋瀝；濕溫病；泄瀉帶下；風濕痹痛；筋脈拘攣；肺癰；腸癰；扁平疣。利水消腫,健脾胃,利水滲濕,降血糖,止痛,減少心血管疾病,清熱瀉火,排膿,降氣,提升免疫力,抗癌...等等",
+      "expect_basis": "main@3572b6e7",
+      "value": "薏苡仁是中藥，別名:薏米,贛米,薏苡,尿塘珠,感米,苡仁,米仁,膠念珠,水玉米,起實,草珠兒,益米,老鴉珠,回回米,薏仁, 功效:利濕健脾；舒筋除痹；清熱排膿。主水腫；腳氣；小便淋瀝；濕溫病；泄瀉帶下；風濕痹痛；筋脈拘攣；肺癰；腸癰；扁平疣。利水消腫,健脾胃,利水滲濕,降血糖,止痛,減少心血管疾病,清熱瀉火,排膿,降氣,提升免疫力...等等",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.modern_pharmacology_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_pharmacology_zh",
+      "expect": [
+        "抗腫瘤與免疫調節 (Anti-tumor & Immune Modulation - Coixenolide 薏苡仁酯)",
+        "鎮痛與解痙作用 (Analgesic & Muscle Relaxant)",
+        "降血糖與調節脂質代謝 (Hypoglycemic & Hypolipidemic)",
+        "抗發炎與抑菌作用 (Anti-inflammatory & Antibacterial)"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "免疫調節 (Immune Modulation - Coixenolide 薏苡仁酯)",
+        "鎮痛與解痙作用 (Analgesic & Muscle Relaxant)",
+        "降血糖與調節脂質代謝 (Hypoglycemic & Hypolipidemic)",
+        "抗發炎與抑菌作用 (Anti-inflammatory & Antibacterial)"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.yi_yi_ren.modern_pharmacology_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_pharmacology_en",
+      "expect": [
+        "Anti-tumor and immune-modulating effects (Coixenolide)",
+        "Analgesic and antispasmodic effects",
+        "Hypoglycemic and lipid-regulating effects",
+        "Anti-inflammatory and antibacterial effects"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Immune-modulating effects (Coixenolide)",
+        "Analgesic and antispasmodic effects",
+        "Hypoglycemic and lipid-regulating effects",
+        "Anti-inflammatory and antibacterial effects"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.sheng_jiang.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.sheng_jiang",
+      "field": "functions",
+      "expect": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "解表散寒",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "防癌抗腫瘤",
+        "減肥減重",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "保肝利膽",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "解表散寒",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "減肥減重",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "保肝利膽",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.sheng_jiang.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.sheng_jiang",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "防癌抗腫瘤",
+        "減肥減重",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "解表散寒",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "其他功效",
+        "保肝利膽",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "減肥減重",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "解表散寒",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "其他功效",
+        "保肝利膽",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.sheng_jiang.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.sheng_jiang",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "防癌抗腫瘤",
+        "減肥減重",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "解表散寒",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "其他功效",
+        "保肝利膽",
+        "解熱作用",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "散風寒",
+        "發汗解表",
+        "止咳化痰",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "抗氧化",
+        "抗菌抗病毒",
+        "抗潰瘍作用",
+        "抗發炎",
+        "減肥減重",
+        "解毒",
+        "止嘔",
+        "祛風除濕",
+        "活血化瘀",
+        "提升免疫力",
+        "改善消化系統",
+        "降血壓",
+        "促進血液循環",
+        "抗驚厥",
+        "鎮咳作用",
+        "抗真菌",
+        "抗炎鎮痛",
+        "解表散寒",
+        "消炎抗菌",
+        "鎮痛",
+        "抗潰瘍",
+        "鎮靜",
+        "其他功效",
+        "保肝利膽",
+        "解熱作用"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.sheng_jiang.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.sheng_jiang",
+      "field": "clinical_use_note",
+      "expect": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,抗癌,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.sheng_jiang.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.sheng_jiang",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,抗癌,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_ke.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_ke",
+      "field": "modern_functions_zh",
+      "expect": [
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_ke.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_ke",
+      "field": "modern_functions_en",
+      "expect": [
+        "Analgesic activity",
+        "Antiallergic activity",
+        "Raises blood pressure",
+        "Antitumor and cancer-preventive activity",
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Cardiovascular-protective activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Analgesic activity",
+        "Antiallergic activity",
+        "Raises blood pressure",
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Cardiovascular-protective activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_ke.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_ke",
+      "field": "functions",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "補氣",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "補氣",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_ke.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_ke",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_ke.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_ke",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "modern_functions_zh",
+      "expect": [
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "modern_functions_en",
+      "expect": [
+        "Analgesic activity",
+        "Antiallergic activity",
+        "Raises blood pressure",
+        "Antitumor and cancer-preventive activity",
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Cardiovascular-protective activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Analgesic activity",
+        "Antiallergic activity",
+        "Raises blood pressure",
+        "Antioxidant activity",
+        "Anti-inflammatory activity",
+        "Cardiovascular-protective activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "functions",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "補氣",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "補氣",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "防癌抗腫瘤",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "理氣行氣",
+        "止咳化痰",
+        "止瀉",
+        "消食化積",
+        "其他功效",
+        "止痛功效",
+        "抗過敏",
+        "升高血壓",
+        "補氣",
+        "抗氧化",
+        "抗發炎",
+        "預防心血管疾病"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "clinical_use_note",
+      "expect": "枳實枳殼是中藥，別名:鵝眼枳實, 功效:破氣消積，化痰散痞。 用於積滯內停，痞滿脹痛，瀉痢後重，大便不通，痰滯氣阻胸痺，結胸；胃下垂，脫肛，子宮脫垂。理氣行氣,止瀉,抗過敏,抗癌,止咳化痰,消食積,止痛,升高血壓...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "枳實枳殼是中藥，別名:鵝眼枳實, 功效:破氣消積，化痰散痞。 用於積滯內停，痞滿脹痛，瀉痢後重，大便不通，痰滯氣阻胸痺，結胸；胃下垂，脫肛，子宮脫垂。理氣行氣,止瀉,抗過敏,止咳化痰,消食積,止痛,升高血壓...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.zhi_shi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.zhi_shi",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "枳實枳殼是中藥，別名:鵝眼枳實, 功效:破氣消積，化痰散痞。 用於積滯內停，痞滿脹痛，瀉痢後重，大便不通，痰滯氣阻胸痺，結胸；胃下垂，脫肛，子宮脫垂。理氣行氣,止瀉,抗過敏,抗癌,止咳化痰,消食積,止痛,升高血壓...等等。",
+      "expect_basis": "main@3572b6e7",
+      "value": "枳實枳殼是中藥，別名:鵝眼枳實, 功效:破氣消積，化痰散痞。 用於積滯內停，痞滿脹痛，瀉痢後重，大便不通，痰滯氣阻胸痺，結胸；胃下垂，脫肛，子宮脫垂。理氣行氣,止瀉,抗過敏,止咳化痰,消食積,止痛,升高血壓...等等。",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "modern_functions_zh",
+      "expect": [
+        "提升免疫力",
+        "促進造血",
+        "提升代謝率",
+        "減少蛋白尿(慢性腎病)",
+        "保肝",
+        "降血壓",
+        "抗菌",
+        "降血糖",
+        "抗氧化",
+        "抗腫瘤",
+        "抗疲勞"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "提升免疫力",
+        "促進造血",
+        "提升代謝率",
+        "減少蛋白尿(慢性腎病)",
+        "保肝",
+        "降血壓",
+        "抗菌",
+        "降血糖",
+        "抗氧化",
+        "抗疲勞"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "modern_functions_en",
+      "expect": [
+        "Immunostimulant (stronger than Ren Shen)",
+        "Hematopoietic",
+        "Raises metabolic rate",
+        "Reduces proteinuria (chronic kidney disease)",
+        "Hepatoprotective",
+        "Antihypertensive",
+        "Antibiotic",
+        "Hypoglycemic",
+        "Antioxidant",
+        "Anti-neoplastic",
+        "Anti-fatigue"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Immunostimulant (stronger than Ren Shen)",
+        "Hematopoietic",
+        "Raises metabolic rate",
+        "Reduces proteinuria (chronic kidney disease)",
+        "Hepatoprotective",
+        "Antihypertensive",
+        "Antibiotic",
+        "Hypoglycemic",
+        "Antioxidant",
+        "Anti-fatigue"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "functions",
+      "expect": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "健脾胃",
+        "補血",
+        "固表止汗",
+        "升陽",
+        "利水消腫",
+        "降血糖",
+        "提升免疫力",
+        "預防心血管疾病",
+        "抗菌抗病毒",
+        "抗氧化",
+        "防癌抗腫瘤",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "健脾胃",
+        "補血",
+        "固表止汗",
+        "升陽",
+        "利水消腫",
+        "降血糖",
+        "提升免疫力",
+        "預防心血管疾病",
+        "抗菌抗病毒",
+        "抗氧化",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "降血糖",
+        "提升免疫力",
+        "健脾胃",
+        "預防心血管疾病",
+        "補血",
+        "固表止汗",
+        "抗菌抗病毒",
+        "抗氧化",
+        "防癌抗腫瘤",
+        "其他功效",
+        "升陽",
+        "利水消腫",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "降血糖",
+        "提升免疫力",
+        "健脾胃",
+        "預防心血管疾病",
+        "補血",
+        "固表止汗",
+        "抗菌抗病毒",
+        "抗氧化",
+        "其他功效",
+        "升陽",
+        "利水消腫",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "降血糖",
+        "提升免疫力",
+        "健脾胃",
+        "預防心血管疾病",
+        "補血",
+        "固表止汗",
+        "抗菌抗病毒",
+        "抗氧化",
+        "防癌抗腫瘤",
+        "其他功效",
+        "升陽",
+        "利水消腫",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒",
+        "抗腫瘤"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "補氣",
+        "排膿",
+        "止血",
+        "解毒",
+        "化腐生肌",
+        "生津止渴",
+        "補中益氣",
+        "降血糖",
+        "提升免疫力",
+        "健脾胃",
+        "預防心血管疾病",
+        "補血",
+        "固表止汗",
+        "抗菌抗病毒",
+        "抗氧化",
+        "其他功效",
+        "升陽",
+        "利水消腫",
+        "抗疲勞",
+        "保肝利膽",
+        "抗衰老",
+        "抗病毒"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "clinical_use_note",
+      "expect": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒,抗癌...",
+      "expect_basis": "main@3572b6e7",
+      "value": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.huang_qi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.huang_qi",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒,抗癌...",
+      "expect_basis": "main@3572b6e7",
+      "value": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒...",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "modern_functions_zh",
+      "expect": [
+        "鎮靜",
+        "防癌抗腫瘤",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "鎮靜",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "modern_functions_en",
+      "expect": [
+        "Sedative activity",
+        "Antitumor and cancer-preventive activity",
+        "Cardioprotective activity",
+        "Antihypertensive activity",
+        "Sleep-improving activity"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Sedative activity",
+        "Cardioprotective activity",
+        "Antihypertensive activity",
+        "Sleep-improving activity"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "functions",
+      "expect": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "防癌抗腫瘤",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "防癌抗腫瘤",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "防癌抗腫瘤",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "固澀收斂",
+        "安神",
+        "澀精止遺",
+        "止嘔",
+        "生津止渴",
+        "止瀉",
+        "強筋骨",
+        "補氣",
+        "健脾胃",
+        "鎮靜",
+        "保護心臟健康",
+        "降血壓",
+        "改善睡眠"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "clinical_use_note",
+      "expect": "蓮子是中藥，別名:建蓮子,蓮米,的,澤芝,蓮肉,薂,湘蓮子,石蓮肉,藕實,蓮蓬子,白蓮子,蓮實,水芝丹, 功效:養心，益腎，補脾。澀腸。治夜寐多夢，遺精，淋濁，久痢，虛瀉，婦人崩漏帶下。石蓮子並能止嘔、開胃，常用治噤口痢。防癌抗癌:蓮子善於補五臟不足，通利十二經脈氣血，使氣血暢而不腐，蓮子所含氧化黃心樹",
+      "expect_basis": "main@3572b6e7",
+      "value": "蓮子是中藥，別名:建蓮子,蓮米,的,澤芝,蓮肉,薂,湘蓮子,石蓮肉,藕實,蓮蓬子,白蓮子,蓮實,水芝丹, 功效:養心，益腎，補脾。澀腸。治夜寐多夢，遺精，淋濁，久痢，虛瀉，婦人崩漏帶下。石蓮子並能止嘔、開胃，常用治噤口痢。蓮子善於補五臟不足，通利十二經脈氣血，使氣血暢而不腐",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.lian_zi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.lian_zi",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "蓮子是中藥，別名:建蓮子,蓮米,的,澤芝,蓮肉,薂,湘蓮子,石蓮肉,藕實,蓮蓬子,白蓮子,蓮實,水芝丹, 功效:養心，益腎，補脾。澀腸。治夜寐多夢，遺精，淋濁，久痢，虛瀉，婦人崩漏帶下。石蓮子並能止嘔、開胃，常用治噤口痢。防癌抗癌:蓮子善於補五臟不足，通利十二經脈氣血，使氣血暢而不腐，蓮子所含氧化黃心樹",
+      "expect_basis": "main@3572b6e7",
+      "value": "蓮子是中藥，別名:建蓮子,蓮米,的,澤芝,蓮肉,薂,湘蓮子,石蓮肉,藕實,蓮蓬子,白蓮子,蓮實,水芝丹, 功效:養心，益腎，補脾。澀腸。治夜寐多夢，遺精，淋濁，久痢，虛瀉，婦人崩漏帶下。石蓮子並能止嘔、開胃，常用治噤口痢。蓮子善於補五臟不足，通利十二經脈氣血，使氣血暢而不腐",
+      "reason": "SOL S10-3:療效宣稱",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "modern_functions_zh",
+      "expect": [
+        "American Dragon 記載可能抑制癌細胞生長，臨床背景用於胃癌、肝癌之輔助",
+        "列抗凝血/抗血小板背景藥理（American Dragon 標為藥物交互作用來源）"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "列抗凝血/抗血小板背景藥理（American Dragon 標為藥物交互作用來源）"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "modern_functions_en",
+      "expect": [
+        "American Dragon notes possible inhibition of cancer cell growth, with background use as an adjunct for stomach and liver cancers",
+        "Background anticoagulant/antiplatelet-relevant pharmacology (American Dragon flags this as the basis for a drug interaction)"
+      ],
+      "expect_basis": "main@3572b6e7",
+      "value": [
+        "Background anticoagulant/antiplatelet-relevant pharmacology (American Dragon flags this as the basis for a drug interaction)"
+      ],
+      "reason": "SOL S10-3:功能標籤",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.dosage_g.standard_daily_g",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "dosage_g.standard_daily_g",
+      "expect": "煎湯 3–12g；研末 1–1.5g；治癌症 9–15g（American Dragon）",
+      "expect_basis": "main@3572b6e7",
+      "value": "煎湯 3–12g；研末 1–1.5g（American Dragon）",
+      "reason": "SOL S10-3:無依據的癌症治療用量",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.dosage_g.ad_dose_g",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "dosage_g.ad_dose_g",
+      "expect": "煎湯 3–12g；研末 1–1.5g；癌症用量 9–15g",
+      "expect_basis": "main@3572b6e7",
+      "value": "煎湯 3–12g；研末 1–1.5g",
+      "reason": "SOL S10-3:無依據的癌症治療用量",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "sol_s10_manual_20261230",
+  "basis": {
+    "ting": {
+      "quote": "上",
+      "at": "2026-12-30T17:14:11.814Z",
+      "where": "主線視窗的對話;回答「要我把 S10 這 101 條寫成核准檔、套用並推上 main 嗎?」"
+    },
+    "sol": {
+      "state": "approved",
+      "ref": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md"
+    }
+  },
+  "commits": [],
+  "items": [
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "ff743376d2889c2d"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "7f643bf584c8d1d4"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "42812aa26f5f6b2f"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "b9284d0c1a0ac024"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "22f2532b923460f6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "d6e2ce19ad2c1aea"
+    }
+  ],
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "note": "S10 的 101 條裡引擎不收、手動寫入的 6 條(中藥機轉欄只有中文)。3afc1cbe 上 main 時漏放這份紀錄,事後補登;內容沒有改。"
+}

@@ -155,7 +155,11 @@
   const STILL_NOW = /\b(?:currently|still|now|since)\b|目前|正在|仍|至今/i;
   const CURRENT_USE = /\b(?:on|takes?|taking|uses?|using|currently|current|daily|bid|qd|qhs|prn|as needed|weekly|started|since|receiving|undergoing|ongoing|active|still|now)\b|服用|使用|正在|目前|現在|现在|持續|持续|每[天日週周晚]|長期|长期|在?吃|注射|進行|进行|接受|中(?=\s*(?:$|[(（.!。]))/i;
   const ADVISED = /\b(?:consider\w*|avoid\w*|advis\w*|recommend\w*|should|refus\w*|declin\w*|discuss\w*|risk of|if|stop)\b|建議|建议|避免|考慮|考虑|打算|拒絕|拒绝|不要|如果|若|禁忌/i;
-  const ALLERGY_AFTER = /^\s*[:：(]?\s*(?:aller\w*|過敏|过敏)/i;
+  const ALLERGY_AFTER = /^\s*[:：(\[=\-–—]*\s*(?:(?:known|severe|mild|moderate|drug|嚴重|严重|輕微|轻微|中度|藥物|药物|會|会|有)\s*)*(?:aller\w*|過敏|过敏)/i;
+  /* 前置寫法(SOL S9-1b):「過敏:A、B」「allergic to A and B」「對 A、B 過敏」「(過敏)A」。同一份清單用逗號、頓號、and 接下去;
+   * 分號、句號、換行就結束。清單裡只有藥名(可帶反應)才算過敏;夾了別的話(劑量…)→ 範圍不明,請她逐項確認。 */
+  const ALLERGY_LEAD = /^\s*[(\[]?\s*(?:(?:known|drug|medication|藥物|药物|對藥物|有)\s*)*(?:allerg(?:y|ies|ic)|過敏|过敏)\s*(?:史|藥物|药物|反應|反应)?\s*(?:to\b|[)\]]\s*[:：]?|[:：=\-–—])\s*/i;
+  const ALLERGY_NONE = /^\s*(?:none|no\b|nkda|nka|nil|n\/a|無|无|沒有|没有|否認|否认|[-—]+)/i;
   const REACTION_ONLY = /^(?:[\s():：.–-]|mild|moderate|severe|hives|rash|urticaria|anaphylaxis|swelling|to it|hit|蕁麻疹|荨麻疹|起疹子?|皮疹|紅疹|休克)*$/i;
 
   const POSITIVE_TEST = /^(?:hcg|驗孕)/i;
@@ -177,6 +181,47 @@
     return left ? isNoun(left[1]) && (!!right || TAIL_OK.test(after)) : !!right && NEG_FULL.test(before);
   }
 
+  /** 這個藥名落在哪一種過敏寫法裡。回 null = 不是前置/清單寫法,交給 matchState 其他規則。 */
+  function allergyScope(clauses, i, m) {
+    const same = (j) => j > 0 && !clauses.strong?.[j], bare = (c, x) => !c.slice(0, x.index).trim() && REACTION_ONLY.test(c.slice(x.index + x.word.length));
+    const clause = clauses[i], after = clause.slice(m.index + m.word.length);
+    let start = i; while (same(start)) start--;
+    let end = i; while (same(end + 1) && end + 1 < clauses.length) end++;
+    // ① 前置:往回找同一份清單的開頭
+    for (let j = i; j >= start; j--) {
+      const lead = clauses[j].match(ALLERGY_LEAD);
+      if (!lead) continue;
+      const body = clauses[j].slice(lead[0].length);
+      if (ALLERGY_NONE.test(body)) return null;                                   // 「過敏:無、阿斯匹靈每日」
+      if (j === i && m.index < lead[0].length) return null;
+      const between = clauses.slice(j + 1, i).join(" ");
+      const own = j === i ? body.slice(0, m.index - lead[0].length) : clause.slice(0, m.index);
+      // 清單中途改講用藥(「過敏:阿斯匹靈、目前服用 warfarin」)→ 後面的藥照用藥規則
+      if (j < i && CURRENT_USE.test(between + " " + clause)) return null;
+      if (/\.\s/.test(between + own) || CURRENT_USE.test(own)) return null;         // 已經換一句了(Allergic to aspirin. Takes warfarin daily.)
+      const tail = [after.split(/(?<=\.)\s+/).filter((x, k) => !k || !mentionsIn(x).length).join(" "), ...clauses.slice(i + 1).filter((c) => c.trim() && !mentionsIn(c).length)].join(" ");
+      if (CURRENT_USE.test(tail)) return { state: "unknown", reason: "allergy_but_in_use", allergy: true };
+      const lonely = j === i ? !own.trim() || /^[^\d]*$/.test(own) && !NEG_ANY.test(own) : !own.trim();
+      return lonely && REACTION_ONLY.test(after.split(/\.\s+/)[0]) ? { state: "allergy", reason: "allergy_only", allergy: true } : { state: "unknown", reason: "allergy_scope_unclear", allergy: true };
+    }
+    if (ALLERGY_AFTER.test(after) || (/[對对]\s*$/.test(clause.slice(0, m.index)) && /過敏|过敏/.test(after))) return null;   // 自己後面就寫了過敏 → 後置規則
+    // ② 「對 A、B 過敏」:清單的頭有「對」、尾有「過敏」
+    if (bare(clause, m) || /^\s*[對对]\s*$/.test(clause.slice(0, m.index))) {
+      for (let j = i + 1; j <= end; j++) {
+        const x = mentionsIn(clauses[j])[0];
+        if (!x || clauses[j].slice(0, x.index).trim()) break;
+        const t = clauses[j].slice(x.index + x.word.length);
+        if (ALLERGY_AFTER.test(t)) return /^\s*[對对]/.test(clauses.slice(start, i + 1).find((c) => c.trim()) || "") ? { state: "allergy", reason: "allergy_only", allergy: true } : { state: "unknown", reason: "allergy_scope_unclear", allergy: true };
+        if (t.trim()) break;
+      }
+      // ③ 「阿斯匹靈過敏、warfarin」:不知道過敏管不管到後面
+      if (i > start && bare(clause, m) && mentionsIn(clauses[i - 1]).some((x) => ALLERGY_AFTER.test(clauses[i - 1].slice(x.index + x.word.length)) && !NEG_ANY.test(clauses[i - 1]))) return { state: "unknown", reason: "allergy_scope_unclear", allergy: true };
+    }
+    // ④ 同一句有「過敏」但寫法對不上,又沒寫在用 → 不當成單純的用藥
+    if (/過敏|过敏|allerg/i.test(clause) && !CURRENT_USE.test(clause) && !NEG_ANY.test(clause) && !/\b(?:allergic|allergy|allergies)\s+to\s+$/i.test(clause.slice(0, m.index)) && !/[對对]\s*$/.test(clause.slice(0, m.index))) return { state: "unknown", reason: "allergy_scope_unclear", allergy: true };
+    return null;
+  }
+
   function matchState(clauses, i, m) {
     const token = m.token, clause = clauses[i], before = clause.slice(0, m.index), word = m.word;
     const after = clause.slice(m.index + word.length).replace(/^(?:[a-z]+|血?[劑剂藥药]物?)/i, "");
@@ -196,10 +241,13 @@
       return OTHER_FULL.test(before) && !PATIENT_MAY_BE.test(before) && TAIL_OK.test(after.replace(/^\s*中/, "")) && !others.length ? S("other_person", "about_someone_else") : S("other_person", "subject_unclear");
     }
     // 過敏:另外列一條,不等於在吃
+    const scope = DRUG_TOKENS.has(token) ? allergyScope(clauses, i, m) : null;
+    if (scope && scope.state) return S(scope.state, scope.reason, scope.allergy ? { allergy: true } : {});
     const al = after.match(ALLERGY_AFTER), alBefore = /\b(?:allergic|allergy|allergies)\s+to\s+$/i.test(before) || (/[對对]\s*$/.test(before) && /過敏|过敏/.test(after));
     if (al || alBefore) {
       if (NEG_ANY.test(before) || /不(?:會|会)?\s*[對对]\s*$/.test(before)) return S("unknown", "allergy_negated");   // 「沒有 aspirin 過敏」沒說有沒有在吃
-      const rest = al ? after.slice(al[0].length) : after.replace(/過敏|过敏/, "");
+      // 句點後面如果在講另一個藥(Allergic to aspirin. Takes warfarin daily.),那句話不是在說這個藥
+      const rest = (al ? after.slice(al[0].length) : after.replace(/過敏|过敏/, "")).split(/(?<=\.)\s+/).filter((x, k) => !k || !mentionsIn(x).length).join(" ");
       if (REACTION_ONLY.test(rest) && others.every((c) => REACTION_ONLY.test(c))) return S("allergy", "allergy_only", { allergy: true });
       return S("unknown", CURRENT_USE.test([rest, ...others].join(" ")) ? "allergy_but_in_use" : "allergy_with_other_text", { allergy: true });
     }
@@ -246,7 +294,9 @@
     const rows = [];
     const add = (raw, token, state, reason, extra) => { const r = { raw, token, state, reason, confirmed: false, ...extra }; r.level = token ? levelOf(r) : null; rows.push(r); };
     const readText = (raw, text, forbidSilent) => {
-      const clauses = text.normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/[’‘]/g, "'").split(/[,，;；。、\n]|\band\b/i);
+      const pieces = text.normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/[’‘]/g, "'").split(/([,，;；。、\n]|\band\b)/i);
+      const clauses = pieces.filter((_, k) => k % 2 === 0);
+      clauses.strong = clauses.map((_, k) => k > 0 && /[;；。\n]/.test(pieces[2 * k - 1]));   // 分號、句號、換行 = 換一件事
       let n = 0;
       clauses.forEach((clause, i) => {
         for (const m of mentionsIn(clause)) {
@@ -315,19 +365,25 @@
   /* 契約 §4 第 3 點:懷孕、大量出血的「沒有」只在當次就診有效。病例層的旗標沒有日期,所以病例層寫的「not pregnant」
    * 不能一直算數;這次就診(note)也寫了沒有,才算沒有。 */
   const PER_VISIT_TOKENS = new Set(["safety.pregnancy", "safety.active_heavy_bleeding"]);
+  const NO_MEDS = /^(?:無|无|沒有|没有|否認|否认|none|no (?:known |current )?(?:meds?|medications?|medicines?)|denies(?: any)? (?:meds?|medications?)|nil|n\/a|[-—]+)(?:用藥|用药|服藥|服药)?[\s。.]*$/i;
   const PAST_STATES = new Set(["historical", "resolved", "recently_discontinued", "discontinued"]);
 
   /** 把所有來源合成一份判讀(醫師端用,現算、不存檔)。同一個藥只有一項,來源全部留著。
    *  items[]: { key, tokens, label, drugId, level, status, conflict, prn, phase, evidence[] }
    *  offer = 建議照常列出;toConfirm = 只列出、不預設勾(腫瘤治療狀態不明、用藥帳不是使用中)。 */
-  function assessSafety({ kase, note, drugs } = {}) {
+  function assessSafety({ kase, note, drugs, texts } = {}) {
     kase = kase || {}; note = note || {};
     const tag = (rows, source) => rows.map((r) => ({ ...r, source }));
     const visit = tag(explainSafetyFlags(note.safetyFlagLinks), "visit_flag"), base = tag(explainSafetyFlags(kase.safetyFlags), "case_flag");
     const absentNow = new Set(visit.filter((r) => r.state === "absent").map((r) => r.token));
     for (const r of base) if (r.state === "absent" && PER_VISIT_TOKENS.has(r.token) && !absentNow.has(r.token)) Object.assign(r, { state: "unknown", reason: "absence_expired", level: "L2" });
     const allergyRows = tag(explainSafetyFlags(String(kase.allergies || "").split(/[;；\n]/)), "allergies").filter((r) => r.drugId || r.kind);
-    const all = [...visit, ...base, ...medicationRows(kase, note, drugs), ...tag(medTextRows(kase.currentMeds, "listed_as_current"), "current_meds"), ...tag(medTextRows(note.westernMeds, "mention_only"), "visit_meds_text")];
+    const all = [...visit, ...base, ...medicationRows(kase, note, drugs), ...tag(medTextRows(kase.currentMeds, "listed_as_current"), "current_meds"), ...tag(medTextRows(note.westernMeds, "mention_only"), "visit_meds_text"),
+      ...(texts || []).flatMap(([source, t]) => tag(medTextRows(t, "mention_only").filter((r) => DRUG_TOKENS.has(r.token)), source))];   // 診前單多給的欄位(現病史…),只認抗凝血/抗血小板藥
+    /* 空白不等於沒有用藥;沒認出來的藥名也不准靜默略過(S9-3)。 */
+    const medLines = [kase.currentMeds, note.westernMeds].flatMap((t) => String(t || "").split(/\r?\n|[;；]/)).map((x) => x.trim()).filter((x) => x && !NO_MEDS.test(x));
+    const medsMissing = !(kase.agentExposures || []).length && !(note.medicationLinks || []).length && !String(kase.currentMeds || "").trim() && !String(note.westernMeds || "").trim();
+    const medsUnread = [...new Set(medLines.filter((x) => !findDrugMentions(x.normalize("NFKC")).length))];
 
     // 過敏:獨立一條線。過敏欄裡的藥名就算沒寫「過敏」兩個字也算;看得懂的「沒有」才不算
     const allergies = new Map();
@@ -366,7 +422,7 @@
       if (ONCOLOGY.has(it.key)) it.phase = it.level === "L0" ? "none" : it.level === "L1" ? "active" : it.conflict ? "uncertain"
         : review.every((r) => PAST_STATES.has(r.state)) ? "post_treatment" : review.every((r) => r.reason === "not_started" || PAST_STATES.has(r.state)) ? "not_started" : "uncertain";
     }
-    for (const a of allergies.values()) a.inUse = items.some((it) => it.level !== "L0" && (a.drugId ? it.drugId === a.drugId : it.key === "term:" + a.key) && it.evidence.some((r) => r.level === "L1" || r.reason === "allergy_but_in_use"));
+    for (const a of allergies.values()) a.inUse = items.some((it) => it.level !== "L0" && (a.drugId ? it.drugId === a.drugId : it.key === "term:" + a.key || (!a.drugId && it.evidence.some((r) => r.term && r.term === a.key))) && it.evidence.some((r) => r.level === "L1" || r.reason === "allergy_but_in_use" || r.reason === "listed_as_current" || (r.source === "visit_meds_text" && r.reason === "mention_only")));
 
     const offer = new Set(), toConfirm = new Set();
     for (const it of items) if (it.level !== "L0") for (const t of it.tokens) {
@@ -375,7 +431,7 @@
       else toConfirm.add(t);
     }
     for (const t of offer) toConfirm.delete(t);
-    return { items, allergies: [...allergies.values()], unresolved: all.filter((r) => !r.token || r.reason === "unrecognized_token" && !SAFETY_ALIASES.some((a) => a.token === r.token)), offer, toConfirm };
+    return { items, medsMissing, medsUnread, allergies: [...allergies.values()], unresolved: all.filter((r) => !r.token || r.reason === "unrecognized_token" && !SAFETY_ALIASES.some((a) => a.token === r.token)), offer, toConfirm };
   }
   function normalizeSafetyFlags(rawFlags) { return assessSafety({ note: { safetyFlagLinks: rawFlags } }).offer; }
 
@@ -390,7 +446,7 @@
     stated_past: "過去有", stated_resolved: "已停或已結束", stated_recently_stopped: "最近才停", ledger_stopped: "已停用", ledger_status_unknown: "狀態沒填或不明", temporarily_held: "暫停中", not_started: "還沒開始",
     id_name_mismatch: "連結的藥和名稱對不上", family_history: "家人的病史", subject_unclear: "不確定說的是病人還是別人", about_someone_else: "是別人的,不是病人",
     ambiguous_term: "一個詞有兩種意思", compound_term: "合起來是另一個名詞", negative_result: "寫了陰性,沒說清楚", planned_or_advised: "像是建議或打算,不是正在用", not_about_now: "說的不是現在", borderline: "臨界或前期", review_prompt: "選單的審核提示",
-    allergy_only: "過敏", allergy_negated: "寫沒有過敏,沒說有沒有在用", allergy_but_in_use: "寫過敏,又寫在用", allergy_with_other_text: "過敏後面還有看不懂的話",
+    allergy_only: "過敏", allergy_scope_unclear: "過敏紀錄涉及的藥物不明確", allergy_negated: "此紀錄否認對該藥過敏,但未確認用藥狀態", allergy_but_in_use: "寫過敏,又寫在用", allergy_with_other_text: "過敏後面還有看不懂的話",
     negation_with_other_text: "寫沒有,但旁邊還有別的話", negation_not_understood: "否定句看不懂", negation_recent_only: "只說最近沒有", negation_scope_unclear: "不確定「沒有」管到哪裡", negation_about_something_else: "「沒有」說的是別件事",
     stated_absent: "寫明沒有", unrecognized_token: "不認得的旗標代碼", no_engine_rule: "沒有對應的提醒規則", pain_radiation: "疼痛放射,不是放療"
   };
@@ -405,11 +461,13 @@
     stated_past: "past history", stated_resolved: "stopped or ended", stated_recently_stopped: "stopped recently", ledger_stopped: "stopped", ledger_status_unknown: "status blank or unclear", temporarily_held: "on hold", not_started: "not started yet",
     id_name_mismatch: "the linked drug does not match the name", family_history: "family history", subject_unclear: "unclear whether this is about the patient or someone else", about_someone_else: "about someone else, not the patient",
     ambiguous_term: "the term has two meanings", compound_term: "part of a different term", negative_result: "recorded as negative, but unclear", planned_or_advised: "looks like advice or a plan, not current use", not_about_now: "not about the present", borderline: "borderline or early stage", review_prompt: "review prompt from the menu",
-    allergy_only: "allergy", allergy_negated: "no allergy recorded; does not say whether it is in use", allergy_but_in_use: "recorded as an allergy and also as in use", allergy_with_other_text: "other text after the allergy could not be read",
+    allergy_only: "allergy", allergy_scope_unclear: "the medications covered by this allergy record are unclear", allergy_negated: "this record denies an allergy to this medication but does not establish current use", allergy_but_in_use: "recorded as an allergy and also as in use", allergy_with_other_text: "other text after the allergy could not be read",
     negation_with_other_text: "recorded as no, but with other text beside it", negation_not_understood: "the negative wording could not be read", negation_recent_only: "says no only for the recent period", negation_scope_unclear: "unclear what the “no” applies to", negation_about_something_else: "the “no” is about something else",
     stated_absent: "recorded as absent", unrecognized_token: "unrecognized flag code", no_engine_rule: "no matching reminder rule", pain_radiation: "radiating pain, not radiation therapy"
   };
   const PHASE_EN = { active: "treatment under way", post_treatment: "treatment ended or was given in the past; not in active treatment. Please confirm whether later effects such as blood counts, infection or bleeding need follow-up. The record does not say the patient has these problems", not_started: "not started; not in active treatment. Please confirm whether it is scheduled", uncertain: "treatment status unclear. Please confirm whether it is under way, finished or not started" };
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const ASK_LAST_DOSE = new Set(["ledger_stopped", "stated_past", "stated_resolved", "stated_recently_stopped", "temporarily_held"]);
   function describeSafetyEn(a) {
     const drug = (label) => String(label || "").replace(/^([^\u3400-\u9fff]*[A-Za-z][^\u3400-\u9fff]*?)\s*[\u3400-\u9fff].*$/, "$1");   // 藥物庫的名稱是「英文 中文」;只有中文名時照留
     const src = (r) => `${SOURCE_EN[r.source] || r.source} “${r.fromCard ? r.raw.replace(drugNameHan, "") : r.raw}”: ${REASON_EN[r.reason] || r.reason}${r.source === "ledger" && r.state === "discontinued" ? ` (stopped: ${r.stopApprox || "date not entered"})` : ""}`;
@@ -418,10 +476,13 @@
     const title = (it) => { const cls = it.tokens.map((t) => TOKEN_EN[t] || t).join(" or "); return it.label ? `${drug(it.label)} (${cls})` : upper(cls); };
     const line = (it, tone, lead) => ({ tone, text: `${title(it)}: ${lead}`, sources: it.evidence.map(src) });
     const out = [], known = a.items.filter((it) => it.tokens.some((t) => TOKEN_EN[t]));
+    for (const x of a.allergies.filter((y) => y.inUse)) out.push({ tone: "conflict", text: `${drug(x.label)}: Important safety alert: Both allergy and current-use records exist for the same medication. Verify as a priority before making treatment decisions.`, sources: x.evidence.map((r) => `${SOURCE_EN[r.source] || r.source} “${r.raw}”`) });
     for (const it of known.filter((x) => x.conflict)) out.push(line(it, "conflict", "the record is inconsistent; please confirm"));
-    for (const it of known.filter((x) => x.level === "L1")) out.push(line(it, "active", it.phase ? PHASE_EN.active : it.kind ? (it.prn ? "used as needed (PRN)" : "in use") : "present"));
-    for (const it of known.filter((x) => x.level === "L2" && !x.conflict)) out.push(line(it, "review", it.phase ? PHASE_EN[it.phase] : `${REASON_EN[it.why] || "unclear wording"}; please confirm`));
-    for (const x of a.allergies) out.push({ tone: "allergy", text: `${drug(x.label)}: allergy recorded. ${x.inUse ? "Use is also recorded; please confirm" : "An allergy record does not mean it is in use"}`, sources: x.evidence.map((r) => `${SOURCE_EN[r.source]} “${r.raw}”`) });
+    for (const it of known.filter((x) => x.level === "L1")) out.push(line(it, "active", it.phase ? PHASE_EN.active : it.kind ? (it.prn ? "used as needed (PRN). Verify current medication status and the time of the last dose" : "in use") : "present"));
+    for (const it of known.filter((x) => x.level === "L2" && !x.conflict)) out.push(line(it, "review", it.phase ? PHASE_EN[it.phase] : it.kind && ASK_LAST_DOSE.has(it.why) ? `${REASON_EN[it.why]}. Verify current medication status and the time of the last dose` : `${REASON_EN[it.why] || "unclear wording"}; please confirm`));
+    for (const x of a.allergies.filter((y) => !y.inUse)) out.push({ tone: "allergy", text: `${drug(x.label)}: Allergy documented; current use not confirmed.`, sources: x.evidence.map((r) => `${SOURCE_EN[r.source]} “${r.raw}”`) });
+    if (a.medsMissing) out.push({ tone: "meds", text: "Medication information is missing; please verify.", sources: ["Medication ledger, current medications and Western medicine fields are all blank"] });
+    if (arr(a.medsUnread).length) out.push({ tone: "meds", text: "Unrecognized or unlinked medication records require verification.", sources: a.medsUnread.map((x) => `“${x}”`) });
     if (a.unresolved.length) out.push({ tone: "unresolved", text: "No matching rule, so no reminder will be produced", sources: [...new Set(a.unresolved.map((r) => `${SOURCE_EN[r.source] || ""} “${r.raw}”`))] });
     const inConflict = new Set(known.filter((x) => x.conflict).flatMap((x) => x.evidence));
     for (const it of known.filter((x) => x.level === "L0" && !x.evidence.every((r) => inConflict.has(r)))) out.push(line(it, "cleared", { other_person: "not about the patient; no reminder", unrelated: "same word, different meaning; no reminder" }[it.status] || "recorded as absent; no reminder"));
@@ -434,10 +495,13 @@
     const title = (it) => { const cls = it.tokens.map((t) => TOKEN_ZH[t] || t).join("或"); return it.label ? `${it.label}(${cls})` : cls; };
     const line = (it, tone, lead) => ({ tone, text: `${title(it)}:${lead}`, sources: it.evidence.map(src) });
     const out = [], known = a.items.filter((it) => it.tokens.some((t) => TOKEN_ZH[t]));
+    for (const x of a.allergies.filter((y) => y.inUse)) out.push({ tone: "conflict", text: `${x.label}:重要安全提醒：同一藥物同時有過敏及目前用藥紀錄。請在治療決策前優先確認。`, sources: x.evidence.map((r) => `${SOURCE_ZH[r.source] || r.source}「${r.raw}」`) });
     for (const it of known.filter((x) => x.conflict)) out.push(line(it, "conflict", "病歷寫法不一致,請確認"));
-    for (const it of known.filter((x) => x.level === "L1")) out.push(line(it, "active", it.phase ? PHASE_ZH.active : it.kind ? (it.prn ? "需要時才用(PRN)" : "使用中") : "有"));
-    for (const it of known.filter((x) => x.level === "L2" && !x.conflict)) out.push(line(it, "review", it.phase ? PHASE_ZH[it.phase] : `${REASON_ZH[it.why] || "寫法不明"},請確認`));
-    for (const x of a.allergies) out.push({ tone: "allergy", text: `${x.label}:有過敏紀錄。${x.inUse ? "同時也有使用紀錄,請確認" : "過敏紀錄不等於正在使用"}`, sources: x.evidence.map((r) => `${SOURCE_ZH[r.source]}「${r.raw}」`) });
+    for (const it of known.filter((x) => x.level === "L1")) out.push(line(it, "active", it.phase ? PHASE_ZH.active : it.kind ? (it.prn ? "需要時才用(PRN)。請確認目前用藥狀態及最後一次使用時間" : "使用中") : "有"));
+    for (const it of known.filter((x) => x.level === "L2" && !x.conflict)) out.push(line(it, "review", it.phase ? PHASE_ZH[it.phase] : it.kind && ASK_LAST_DOSE.has(it.why) ? `${REASON_ZH[it.why]}。請確認目前用藥狀態及最後一次使用時間` : `${REASON_ZH[it.why] || "寫法不明"},請確認`));
+    for (const x of a.allergies.filter((y) => !y.inUse)) out.push({ tone: "allergy", text: `${x.label}:有過敏紀錄，尚未確認目前是否使用。`, sources: x.evidence.map((r) => `${SOURCE_ZH[r.source]}「${r.raw}」`) });
+    if (a.medsMissing) out.push({ tone: "meds", text: "用藥資料未填寫，請確認。", sources: ["用藥帳、目前用藥、本次西藥三處都是空白"] });
+    if (arr(a.medsUnread).length) out.push({ tone: "meds", text: "有未辨識或未連結的藥物紀錄，請確認。", sources: a.medsUnread.map((x) => `「${x}」`) });
     if (a.unresolved.length) out.push({ tone: "unresolved", text: "系統沒有對應規則,不會產生任何提醒", sources: [...new Set(a.unresolved.map((r) => `${SOURCE_ZH[r.source] || ""}「${r.raw}」`))] });
     const inConflict = new Set(known.filter((x) => x.conflict).flatMap((x) => x.evidence));
     for (const it of known.filter((x) => x.level === "L0" && !x.evidence.every((r) => inConflict.has(r)))) out.push(line(it, "cleared", { other_person: "不是病人的,不提醒", unrelated: "同字不同義,不提醒" }[it.status] || "寫明沒有,不提醒"));

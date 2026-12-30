@@ -152,13 +152,13 @@ function grab(name) {
   throw new Error(`function ${name} 括號沒有收斂`);
 }
 function renderer(withModule, knowledge) {
-  const sb = { window: {}, console };
+  const sb = { window: { AcuTingClinicalSafetySummary: require("../js/clinical-safety-summary.js") }, console, contentMode: "bilingual" };
   sb.globalThis = sb;
   sb.ACUTING_KNOWLEDGE = knowledge || K;
   if (withModule) sb.window.AcuTingInteractionCheck = IC;
   sb.window.AcuTingPreshift = P;
   vm.createContext(sb);
-  vm.runInContext([grab("escapeHtml"), grab("renderInteractionCheckCard"), grab("renderAgentExposureAcuNote")].join("\n"), sb);
+  vm.runInContext([grab("escapeHtml"), grab("escapeAttribute"), grab("modeText"), grab("modeSpan"), grab("renderInteractionCheckCard"), grab("renderAgentExposureAcuNote")].join("\n"), sb);
   return sb;
 }
 const fixtureCase = (exposures, notes) => ({ id: "case_fixture", agentExposures: exposures, soapNotes: notes || [] });
@@ -174,7 +174,7 @@ check("病例頁:A 層沒命中時說「已比對 N 條…這不代表安全」"
 check("病例頁:沒有「無交互作用」", !/無交互作用/.test(h1));
 const h2 = R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin")], [note("2026-01-09", [], ["herb.ren_shen"])]));
 check("病例頁:A 層命中帶 DailyMed 連結", /dailymed\.nlm\.nih\.gov\/dailymed\/drugInfo\.cfm\?setid=/.test(h2) && /人參/.test(h2));
-check("病例頁:沒有目前用藥 → 整張不畫", R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])])) === "");
+check("病例頁:只有停用的藥 → 明說沒有檢查、請確認最後一次使用時間(SOL S9)", /data-interaction-state="not_checked"/.test(R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])]))) && /請確認目前用藥狀態及最後一次使用時間/.test(R.renderInteractionCheckCard(fixtureCase([ex("drug.warfarin", "stopped")], [note("2026-01-09", [FXZ])]))));
 const h3 = renderer(false).renderInteractionCheckCard(fixtureCase([ex("drug.warfarin")], []));
 check("病例頁:模組沒載入要明說", /模組未載入/.test(h3));
 const h4 = R.renderInteractionCheckCard(fixtureCase([ex("drug.fixture_not_in_kb", "current", { nameText: "虛構藥" })], []));
@@ -356,7 +356,8 @@ check("診前摘要透過共用 renderer 傳入既有 interactionCheck", /clinic
 // ── SOAP 表單處方欄下方即時檢查(真的 app.js 函式) ──
 const S = { window: { AcuTingInteractionCheck: IC, AcuTingPreshift: P }, console };
 S.globalThis = S; S.ACUTING_KNOWLEDGE = K; vm.createContext(S);
-vm.runInContext([grab("escapeHtml"), grab("splitList"), grab("renderInteractionCheckCard"), grab("soapInteractionHitsHtml"), grab("revealFilledFormExtras")].join("\n"), S);
+S.contentMode = "bilingual"; S.window.AcuTingClinicalSafetySummary = require("../js/clinical-safety-summary.js");
+vm.runInContext([grab("escapeHtml"), grab("escapeAttribute"), grab("modeText"), grab("modeSpan"), grab("splitList"), grab("renderInteractionCheckCard"), grab("soapInteractionHitsHtml"), grab("revealFilledFormExtras")].join("\n"), S);
 const fakeForm = (f, h, m) => ({ elements: { formulaLinks: { value: f || "" }, herbLinks: { value: h || "" }, medicationLinks: { value: m || "" } } });
 const live0 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.apixaban")]), fakeForm());
 check("SOAP 即時:還沒選方劑/中藥 → 一行說明,不畫空卡、不說「已比對」", /選了方劑或中藥後/.test(live0) && !/已比對/.test(live0));
@@ -367,10 +368,10 @@ check("SOAP 即時:沒有「無交互作用」", !/無交互作用/.test(live1))
 const live2 = S.soapInteractionHitsHtml(fixtureCase([]), fakeForm("", "herb.suan_zao_ren", "drug.sertraline"));
 check("SOAP 即時:表單西藥欄選的藥(病例清單沒有)也一起比", /鎮靜類:/.test(live2) && /酸棗仁/.test(live2), live2.slice(0, 300));
 const live3 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin", "stopped")]), fakeForm(FXZ));
-check("SOAP 即時:沒有可比的用藥 → 明說沒有比對(不靜默)", /沒有比對/.test(live3) && !/出血類/.test(live3));
+check("SOAP 即時:沒有可比的用藥 → 明說沒有檢查(不靜默)", /data-interaction-state="not_checked"/.test(live3) && /沒有檢查：/.test(live3) && !/出血類/.test(live3));
 const live4 = S.soapInteractionHitsHtml(fixtureCase([ex("drug.warfarin")]), fakeForm("", "herb.ren_shen"));
 check("SOAP 即時:A 層命中帶來源連結", /dailymed\.nlm\.nih\.gov/.test(live4) && /人參/.test(live4));
-check("病例頁:不傳 opts 時行為不變(沒有用藥 → 整張不畫)", R.renderInteractionCheckCard(fixtureCase([])) === "");
+check("病例頁:沒有用藥 → 明說沒有檢查與原因,不再整張不畫(SOL S9-3)", /沒有檢查：用藥資料未填寫，請確認。/.test(R.renderInteractionCheckCard(fixtureCase([]))));
 
 // ── 表單瘦身:已有內容的欄位絕不藏(D4)── 行為真值表(假 DOM,跑真的 revealFilledFormExtras)
 const el = (value, type) => ({ value, type: type || "textarea", checked: !!value && type === "checkbox" });
@@ -453,6 +454,30 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   const HD3 = [["warfarin", "gou_qi_zi", "bleeding"], ["warfarin", "sheng_jiang", "bleeding"], ["warfarin", "huang_qi", "bleeding"], ["prednisone", "huang_qi", "immune"]];
   check("枸杞、生薑、黃耆 × 抗凝血藥,黃耆 × 免疫抑制藥:有具名來源的都提醒", HD3.every((x) => herbCls(...x)), HD3.filter((x) => !herbCls(...x)));
   check("負控:強的松 × 枸杞、生薑不掛免疫類", !herbCls("prednisone", "gou_qi_zi", "immune") && !herbCls("prednisone", "sheng_jiang", "immune"));
+  // SOL 2026-12-30 H1–H43 裁定「要提醒」的(H34 蒲公英待確認物種,不在內)。
+  const HD4 = [["warfarin", "gan_jiang", "bleeding"], ["warfarin", "ding_xiang", "bleeding"], ["metformin", "sheng_jiang", "glucose"], ["metformin", "huang_qi", "glucose"]];
+  check("SOL H6、H8、H18、H24:四組都提醒", HD4.every((x) => herbCls(...x)), HD4.filter((x) => !herbCls(...x)));
+  {
+    // 中藥提醒要帶出卡片上的警語原句(2026-12-30):只引用、不改寫
+    const q = (drug, herb, cls) => { const r = IC.check(K, { exposures: [ex("drug." + drug)], herbLinks: ["herb." + herb] }).tierB.find((b) => b.riskClassId === cls); return r ? r.otherQuotes : null; };
+    const hq = q("metformin", "sheng_jiang", "glucose");
+    check("中藥提醒引用卡片原句:二甲雙胍 × 生薑帶出「不是煎劑用量」的限制", !!hq && hq.length === 1 && /不是煎劑用量/.test(hq[0]), hq);
+    check("負控:生薑那句「不沿用舊資料」講的是來源,不引用", !!hq && !(q("warfarin", "sheng_jiang", "bleeding") || ["不沿用"]).some((x) => /不沿用/.test(x)));
+    check("負控:酸棗仁「有鎮靜安神作用」講證型,不當成交互引用", !!q("lorazepam", "suan_zao_ren", "sedation") && q("lorazepam", "suan_zao_ren", "sedation").length === 0);
+    check("負控:卡上沒寫到這類藥(桃仁 × 華法林)→ 提醒照樣在,引用是空的", !!q("warfarin", "tao_ren", "bleeding") && q("warfarin", "tao_ren", "bleeding").length === 0);
+    const herbClasses = K.integrativeFlagCrosswalk.risk_classes.filter((c) => (c.herb_flags || []).length).map((c) => c.id);
+    check("對照表每一個中藥側類別都有引用用詞(新增類別要一起補)", herbClasses.every((c) => IC.HERB_QUOTE_TERMS[c]), herbClasses.filter((c) => !IC.HERB_QUOTE_TERMS[c]));
+    let n = 0; const bad = [];
+    for (const h of K.herbs.records) for (const c of herbClasses) for (const s of IC.herbQuotes(h, c)) {
+      n += 1;
+      if (![...(h.contraindications_zh || []), ...(h.cautions_zh || [])].some((x) => typeof x === "string" && x.trim() === s)) bad.push(h.id + ":不是原句");
+      if (/\b(?:herb|drug|formula|supp)\.[a-z_]+/.test(s)) bad.push(h.id + ":帶內部代號");
+    }
+    check("引用句全部逐字來自同一張卡,且不帶內部代號(掃到 " + n + " 句)", n > 40 && !bad.length, bad.slice(0, 5));
+  }
+  check("負控:氨氯地平 × 生薑、黃耆不掛降血壓類(畫面顯示不出僅限萃取物,暫緩)", !herbCls("amlodipine", "sheng_jiang", "blood_pressure_therapy") && !herbCls("amlodipine", "huang_qi", "blood_pressure_therapy"));
+  check("SOL H40 地高辛 × 丹參:A 層一條,寫明檢驗干擾且帶來源", (() => { const r = IC.check(K, { exposures: [ex("drug.digoxin")], herbLinks: ["herb.dan_shen"] }).tierA; return r.length === 1 && /檢驗干擾/.test(r[0].effectZh) && r[0].sources.length === 2; })());
+  check("負控:SOL 裁定不要提醒或資料不足的不提醒(佛手、枸杞降壓、花椒、連翹、杜仲)", !herbCls("warfarin", "fo_shou", "bleeding") && !herbCls("amlodipine", "gou_qi_zi", "blood_pressure_therapy") && !herbCls("amlodipine", "hua_jiao", "blood_pressure_therapy") && !herbCls("warfarin", "lian_qiao", "bleeding") && !herbCls("metformin", "du_zhong", "glucose"));
   // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
   const says = recs("pharmDrugs").filter((d) => /serotonin syndrome/i.test(JSON.stringify([d.warnings_en, d.serious_adverse_effects_en, d.drug_interactions_en, d.contraindications_en, d.boxed_warning_en])));
   const noFlag = says.filter((d) => !(d.integrative_clinical_flags || []).includes("serotonin_syndrome_risk")).map((d) => d.id);

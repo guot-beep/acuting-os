@@ -366,7 +366,7 @@ const KNOWLEDGE_GAP_FIELD_LABELS = {
 // whether it's a real typo — that's an unloaded-vocabulary condition, not a
 // typo, and this check must not conflate the two. Only run the per-entry
 // scan once outcomeMetrics.records actually has rows to check against.
-if ((globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || []).length > 0) {
+if (AcuTingKnowledge.records("outcomeMetrics").length > 0) {
   NUMERIC_OUTCOME_METRIC_CONFIG.forEach((cfg) => {
     if (!getOutcomeMetricDef(cfg.metricId)) {
       console.error(`NUMERIC_OUTCOME_METRIC_CONFIG: "${cfg.metricId}" does not resolve to a record in data/clinical_cases/outcome_metrics.json — check for a typo.`);
@@ -1323,8 +1323,7 @@ const globalResultsEl = document.querySelector("#globalResults");
 let grTimer = null;
 
 function knowledgeRecords(key) {
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  return (k[key] && k[key].records) || [];
+  return AcuTingKnowledge.records(key);
 }
 
 function modeText(bilingual, english) {
@@ -1747,6 +1746,8 @@ soapForm.addEventListener("linkpicker:change", (e) => {
   if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
   if (e.target?.name === "symptomLinks") updateSoapExamDerived();
 });
+// 手打「西藥」也要重算,舊結果不准留在畫面上(SOL S9-3)
+soapForm.addEventListener("input", (e) => { if (e.target?.name === "westernMeds") updateSoapInteractionHits(); });
 // D38 第 1 期:S/O 文字改了 → 重算紅旗組合與建議(防抖);檢查列與轉診決定改了 → 立即重算轉診依據。
 soapForm.addEventListener("input", (e) => {
   if (["subjective", "objective"].includes(e.target?.name)) scheduleSoapExamDerived();
@@ -2437,11 +2438,10 @@ function persistClinicalCases(opts) {
 // can never drift/lie. Counts that cannot be derived from loaded data were
 // removed from index.html rather than left to rot (external-review §0.4).
 function renderKnowledgeCounts() {
-  const k = globalThis.ACUTING_KNOWLEDGE;
-  if (!k) return;
+  if (!AcuTingKnowledge.ready()) return;
   const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = String(value); };
-  const formulas = k.formulas?.records || [];
-  const herbs = k.herbs?.records || [];
+  const formulas = AcuTingKnowledge.records("formulas");
+  const herbs = AcuTingKnowledge.records("herbs");
   const distinct = (arr, key) => new Set(arr.map((r) => r[key]).filter(Boolean)).size;
   const sumLen = (arr, key) => arr.reduce((s, r) => s + ((r[key] || []).length), 0);
 
@@ -2892,8 +2892,7 @@ function renderOsStatus() {
 function renderHomeQuickGrid() {
   const host = document.getElementById("homeQuickGrid");
   if (!host) return;
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const count = (k) => ((K[k] && K[k].records) || []).length;
+  const count = (k) => AcuTingKnowledge.records(k).length;
   const en = contentMode === "english";
   const countUnavailable = window.__acutingBootIntegrityError;
   const tiles = [];
@@ -2952,6 +2951,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down" && notesSummary.signedOut
+        ? (en ? "sign in to see your notes" : "登入後才看得到")
       : notesSummary.mode === "cloud-down"
         ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
@@ -2962,7 +2963,7 @@ function renderHomeQuickGrid() {
     tiles.push({
       href: "#notesTransferPanel",
       eyebrow: en ? "My notes" : "我的筆記",
-      title: notesSummary.locked ? "!" : String(notesSummary.count),
+      title: notesSummary.locked ? "!" : notesSummary.mode === "cloud-down" && notesSummary.signedOut ? "🔒" : String(notesSummary.count),
       sub
     });
   }
@@ -3005,8 +3006,7 @@ function renderHomeQuickGrid() {
 function renderKnowledgeLineMatrix() {
   const host = document.getElementById("knowledgeLineMatrix");
   if (!host) return;
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const recs = (k) => (K[k] && K[k].records) || (Array.isArray(K[k]) ? K[k] : []);
+  const recs = (k) => AcuTingKnowledge.records(k);
   const filled = (list, f) => list.filter((r) => { const v = r[f]; return Array.isArray(v) ? v.length : !!v; }).length;
   const lines = [];
   const push = (zh, en, list, contentField, statusNote) => {
@@ -3161,9 +3161,8 @@ function getDataQualityAudit() {
 // Per-layer progress, explicitly separated so Quality does not confuse
 // "record exists" with "content is template-grade" or "source-checked".
 function getDomainProgress() {
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const recs = (key) => (K[key] && K[key].records) || [];
-  const herbCoverage = K.audit?.herb_outline_coverage || {};
+  const recs = (key) => AcuTingKnowledge.records(key);
+  const herbCoverage = AcuTingKnowledge.collection("audit")?.herb_outline_coverage || {};
   const verdicts = window.AcuTingReview ? window.AcuTingReview.allVerdicts() : [];
   const byKind = (kind, verdict) => verdicts.filter((v) => v.kind === kind && v.verdict === verdict).length;
   // 2026-09-07 包 A 修正:以前 String({}) === "[object Object]" 被當成有內容,
@@ -4880,7 +4879,7 @@ function renderCards(filtered) {
         </div>
         <span class="code-pill">${point.code}</span>
       </div>
-      <p>${escapeHtml(contentMode === "english" ? (point.locationEn || `English location unavailable · ${point.location || "—"}`) : point.location)}</p>
+      <p>${escapeHtml(contentMode === "english" ? pointLocationEnglish(point) : point.location)}</p>
       <div class="tag-row">${cardTags(point).map(tag).join("")}</div>
       <div class="card-action-row">
         <span>${contentMode === "english" ? "Open point page" : "開啟單穴頁"}</span>
@@ -5061,10 +5060,10 @@ function renderDetail(point) {
           </div>
           <div class="hero-fact-grid">
             ${isAuricularPoint(point) ? `
-              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
             ` : `
               ${heroFact(contentMode === "english" ? "Channel" : "所屬經絡", contentMode === "english" ? shortMeridianEn(point) : shortMeridian(point), point.code)}
-              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
               ${heroFact(contentMode === "english" ? "Needling" : "針刺/手法", shortTechnique(point), contentMode === "english" ? "Verify with professional sources and clinical training" : "依專業來源與臨床訓練判斷")}
               ${moxaHeroFact(point)}
             `}
@@ -5358,14 +5357,13 @@ function conditionListsPoint(condition, code) {
 }
 
 function pointLinkSection(point) {
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const condById = new Map((K.conditionCanon?.records || []).map((c) => [c.id, c]));
+  const condById = new Map(AcuTingKnowledge.records("conditionCanon").map((c) => [c.id, c]));
   /* 兩個 id 空間並存:既有 44 點的 tcm_pattern_ids 是 legacy pat.<中文>
      (tcmPatternCanon 的鍵),新接的線依紅線 1 只寫 canonical pattern.<slug>
      (patternLibrary 的鍵)。只查其中一邊,另一邊就整批變暗連結。 */
   const patById = new Map([
-    ...((K.patternLibrary?.records || (Array.isArray(K.patternLibrary) ? K.patternLibrary : [])) || []).map((p) => [p.id, p]),
-    ...(K.tcmPatternCanon?.records || []).map((p) => [p.id, p]),
+    ...AcuTingKnowledge.records("patternLibrary").map((p) => [p.id, p]),
+    ...AcuTingKnowledge.records("tcmPatternCanon").map((p) => [p.id, p]),
   ]);
   const CAP = 12;
 
@@ -5408,7 +5406,7 @@ function pointLinkSection(point) {
   // of truth) — this groups by it at render time, so recategorizing a
   // condition regroups every point that links to it without touching the
   // point's own data.
-  const categoryVocab = K.conditionCategoryVocabulary?.categories || [];
+  const categoryVocab = AcuTingKnowledge.collection("conditionCategoryVocabulary")?.categories || [];
   const categoryLabel = new Map(categoryVocab.map((c) => [c.id, c]));
   const condsByCategory = new Map();
   conds.forEach((c) => {
@@ -5952,10 +5950,17 @@ function pointIntro(point) {
   return introParts.join("\n\n");
 }
 
+function pointLocationEnglish(point) {
+  const en=String(point.locationEn || "").trim();
+  if (!en) return point.location ? `English location unavailable · Original text: Chinese · ${point.location}` : "Location unavailable";
+  // Only unwrap an English zone already supplied in the auricular location field.
+  const value=isAuricularPoint(point) ? en.replace(/^In the [一-鿿]+ \(([a-zA-Z ,'.\/-]+)\) area of the auricle/, "In the $1 area of the auricle") : en;
+  return /[一-鿿]/.test(value) ? "Includes Chinese source text · " + value : value;
+}
 function pointLocationArticle(point) {
   if (contentMode === "english") {
     return [
-      `LOCATION:\n${point.locationEn || point.location || "Located along corresponding Master Tung zone & anatomical landmarks."}`,
+      `LOCATION:\n${pointLocationEnglish(point)}`,
       point.notesEn ? `NOTES:\n${point.notesEn}` : "",
       `Code and Region:\n${formatStandardMeta(point)}`,
       point.anatomyEn ? `Anatomy & Reaction Areas:\n${point.anatomyEn}` : `Anatomy Terms:\n${formatAnatomy(point.anatomy, "english")}`
@@ -7175,7 +7180,7 @@ function shortCitation(name) {
 }
 
 function getOutcomeMetricDef(metricId) {
-  const records = globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [];
+  const records = AcuTingKnowledge.records("outcomeMetrics");
   return records.find((r) => r.id === metricId) || null;
 }
 
@@ -7574,7 +7579,7 @@ function vocabSelectOptionsHtml(records, selectedValue, opts = {}) {
 }
 
 function lifestyleFactorRowHtml(row = {}) {
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.lifestyleFactorVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("lifestyleFactorVocabulary");
   const selectValue = row.factorId ? row.factorId : (row.nameText ? REPEATABLE_ROW_OTHER_VALUE : "");
   const isOther = selectValue === REPEATABLE_ROW_OTHER_VALUE;
   const matchedRecord = vocab.find((r) => r.id === row.factorId);
@@ -7593,8 +7598,8 @@ function lifestyleFactorRowHtml(row = {}) {
 }
 
 function adverseEventRowHtml(row = {}) {
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.adverseEventVocabulary?.records || [];
-  const modalityVocab = globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("adverseEventVocabulary");
+  const modalityVocab = AcuTingKnowledge.records("modalityVocabulary");
   const selectValue = row.eventId ? row.eventId : (row.nameText ? REPEATABLE_ROW_OTHER_VALUE : "");
   const isOther = selectValue === REPEATABLE_ROW_OTHER_VALUE;
   const optionRow = (value, label, current) => `<option value="${value}"${current === value ? " selected" : ""}>${escapeHtml(label)}</option>`;
@@ -7659,8 +7664,7 @@ function renderAdverseEventRows(rows) {
  * 「同一批來源」這句話才繼續是真的;兩邊是否對齊由
  * scripts/validate-picker-hygiene.js 每次 CI 驗一次,不靠這段註解自律。 */
 function patternDifferentialVocab() {
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  const lib = k.patternLibrary?.records || [];
+  const lib = AcuTingKnowledge.records("patternLibrary");
   const seen = new Set();
   return lib.filter((p) => {
     if (!p || !p.id || seen.has(p.id)) return false;
@@ -7714,7 +7718,7 @@ function wireRepeatableRowContainer(container, selectRole) {
     const nameTextWrap = row?.querySelector('[data-role="nameTextWrap"]');
     if (nameTextWrap) nameTextWrap.hidden = select.value !== REPEATABLE_ROW_OTHER_VALUE;
     if (selectRole === "factorId") {
-      const vocab = globalThis.ACUTING_KNOWLEDGE?.lifestyleFactorVocabulary?.records || [];
+      const vocab = AcuTingKnowledge.records("lifestyleFactorVocabulary");
       const rec = vocab.find((r) => r.id === select.value);
       const unitInput = row?.querySelector('[data-role="unit"]');
       if (unitInput && rec?.value_hint_en) unitInput.placeholder = rec.value_hint_en;
@@ -7767,7 +7771,7 @@ function collectAdverseEventRows() {
 // SOAP note display card — mirrors how outcomes/patterns render (raw ids
 // resolved to vocab labels when known, falls back to nameText/id).
 function formatLifestyleFactorLine(f) {
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.lifestyleFactorVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("lifestyleFactorVocabulary");
   const rec = vocab.find((r) => r.id === f.factorId);
   const label = rec ? `${rec.name_zh} ${rec.name_en}` : (f.nameText || f.factorId || "—");
   const hasValue = f.valueNumber === 0 || !!f.valueNumber;
@@ -7776,7 +7780,7 @@ function formatLifestyleFactorLine(f) {
 }
 
 function formatAdverseEventLine(a) {
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.adverseEventVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("adverseEventVocabulary");
   const rec = vocab.find((r) => r.id === a.eventId);
   const label = rec ? `${rec.name_zh} ${rec.name_en}` : (a.nameText || a.eventId || "—");
   const meta = [
@@ -7820,16 +7824,24 @@ function renderInteractionCheckCard(item, opts = {}) {
   const K = globalThis.ACUTING_KNOWLEDGE;
   const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
-  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
-  if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
-    // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
-    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⊘ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
-  }
-  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
-  const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
+  const lastNote = P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null;
+  const last = opts.rx ? null : lastNote;
   const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
-  const r = IC.check(K, { exposures, ...rx });
+  // 用藥文字欄裡沒連到藥卡的藥名也要列出來(SOL S9-2b)。表單上用表單現在的字
+  const medText = [item.currentMeds, opts.medText ?? lastNote?.westernMeds].filter(Boolean).join("\n");
+  const r = IC && K ? IC.check(K, { exposures, ...rx, medText }) : null;
+  // 狀態一句話:跟診前單、匯出共用 js/clinical-safety-summary.js(SOL S9-2a)
+  const S = window.AcuTingClinicalSafetySummary, state = S ? S.interactionState(r) : null;
+  const [stateZh, stateEn] = S ? S.describeState(state) : ["沒有檢查，請確認原因。", "Not checked. Review the reason."];
+  const stateLine = `<p class="${state && state.complete ? "interaction-scope" : "interaction-unchecked"}" data-interaction-state="${escapeHtml(state ? state.state : "not_checked")}">${modeSpan(stateZh, stateEn)}</p>`;
+  const textOnly = r && r.medText.length ? `<p class="interaction-unchecked">⊘ ${modeSpan(`只有文字、沒有比對:${r.medText.map((x) => x.name).join("、")}`, `Text only, not checked: ${r.medText.map((x) => x.name).join(", ")}`)}</p>` : "";
+  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
+  if (r && !active.length && !exposures.some(IC.isUnsure)) {
+    // 沒有目前用藥可比 → 只印狀態與原因。過去病例頁整張不畫,看起來像查過沒事(SOL S9-3)
+    return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}">${head}${stateLine}${textOnly}</section>`;
+  }
+  if (!r) return `<section class="interaction-check">${head}${stateLine}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const T = IC.TEXT;
   const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
   const srcHtml = (sources) => sources.map((s) => {
@@ -7843,6 +7855,7 @@ function renderInteractionCheckCard(item, opts = {}) {
   const parts = [];
   // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
   const gapLine = (text) => `<p class="interaction-unchecked">⊘ ${escapeHtml(text)}</p>`;
+  parts.push(stateLine, textOnly);
   parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
   const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
@@ -7897,7 +7910,7 @@ function soapInteractionHitsHtml(activeCase, form) {
   const listed = new Set((activeCase.agentExposures || []).filter((e) => e && (e.status === "current" || e.status === "prn")).map((e) => e.agentId));
   const extraExposures = vals("medicationLinks").filter((id) => !listed.has(id))
     .map((id) => ({ id: `soap_form_${id}`, agentId: id, agentType: "drug", status: "current" }));
-  return renderInteractionCheckCard(activeCase, { rx, extraExposures, live: true, rxWhen: "這張表單正在選的處方" });
+  return renderInteractionCheckCard(activeCase, { rx, extraExposures, live: true, medText: String(form.elements.westernMeds?.value || ""), rxWhen: "這張表單正在選的處方" });
 }
 
 /* 表單瘦身(Ting 2026-11-29「強力優化表單…有一些太冗長」):不常用的欄位收進 <details>,舊的自由文字欄在空的時候藏起來。
@@ -8206,14 +8219,12 @@ function renderAgentExposuresPanel(item) {
 function lookupAgentSafetyCard(agentId) {
   const id = String(agentId || "").trim();
   if (!id) return { checked: false, reason: "沒有連結知識庫卡片" };
-  const K = globalThis.ACUTING_KNOWLEDGE;
-  if (!K) return { checked: false, reason: "知識庫未載入" };
+  if (!AcuTingKnowledge.ready()) return { checked: false, reason: "知識庫未載入" };
   const sections = id.startsWith("supp.") ? ["supplementRecords"]
     : id.startsWith("med.") ? ["medications", "pharmDrugs"]
     : ["pharmDrugs", "medications", "supplementRecords"];
   for (const sec of sections) {
-    const recs = (K[sec] && K[sec].records) || [];
-    const hit = recs.find((r) => r && r.id === id);
+    const hit = AcuTingKnowledge.find(sec, id);
     if (hit) return { checked: true, card: hit, section: sec };
   }
   return { checked: false, reason: "知識庫沒有這張卡" };
@@ -8509,7 +8520,7 @@ function renderEnvironmentalExposuresPanel(item) {
 function renderEnvironmentalExposureRow(exposure) {
   const store = window.AcuTingClinicalStore;
   const timeline = store ? store.getExposureTimeline(exposure) : [...(exposure.events || [])];
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.exposureVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("exposureVocabulary");
   const rec = vocab.find((r) => r.id === exposure.exposureId);
   const title = rec ? `${rec.name_zh} ${rec.name_en}` : (exposure.nameText || exposure.exposureId || "未命名 Unnamed");
   const certaintyLabel = ENV_EXPOSURE_CERTAINTY_LABELS[exposure.certainty] || (exposure.certainty || "—");
@@ -8552,7 +8563,7 @@ function openEnvironmentalExposureEditor() {
   // Rebuilt every open (like the lifestyle/adverse row selects) — always
   // reflects the current exposureVocabulary bundle rather than whatever was
   // baked into static markup at page load (there is none; see index.html).
-  const vocab = globalThis.ACUTING_KNOWLEDGE?.exposureVocabulary?.records || [];
+  const vocab = AcuTingKnowledge.records("exposureVocabulary");
   const select = document.querySelector("#environmentalExposureSelect");
   if (select) select.innerHTML = vocabSelectOptionsHtml(vocab, "");
   const nameTextWrap = document.querySelector("#environmentalExposureNameTextWrap");
@@ -8697,20 +8708,17 @@ function knowledgeRecordName(records, id) {
   return rec ? (rec.name_zh || rec.name_en || rec.generic_name_en || id) : id;
 }
 function resolveFormulaName(id) {
-  return knowledgeRecordName(globalThis.ACUTING_KNOWLEDGE?.formulas?.records, id);
+  return knowledgeRecordName(AcuTingKnowledge.records("formulas"), id);
 }
 function resolveHerbName(id) {
-  return knowledgeRecordName(globalThis.ACUTING_KNOWLEDGE?.herbs?.records, id);
+  return knowledgeRecordName(AcuTingKnowledge.records("herbs"), id);
 }
 function resolveModalityName(id) {
-  return knowledgeRecordName(globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records, id);
+  return knowledgeRecordName(AcuTingKnowledge.records("modalityVocabulary"), id);
 }
 function resolvePatternName(id) {
   if (!id) return id;
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const rec = (K.patternLibrary?.records || []).find((r) => r.id === id)
-    || (K.patternRegistry?.records || []).find((r) => r.id === id)
-    || (K.tcmPatternCanon?.records || []).find((r) => r.id === id);
+  const rec = AcuTingKnowledge.find("patternLibrary", id) || AcuTingKnowledge.find("patternRegistry", id) || AcuTingKnowledge.find("tcmPatternCanon", id);
   return rec ? (rec.name_zh || rec.name_en || id) : id;
 }
 
@@ -9753,7 +9761,7 @@ function downloadCareDraft(item) {
   const K = globalThis.ACUTING_KNOWLEDGE || {};
   const points = globalThis.ACUTING_POINTS_361 || [];
   const labelIdx = CD.buildLabelIndexFromKnowledge(K, points);
-  const metricDefs = CD.metricDefMapFromKnowledge((K.outcomeMetrics && K.outcomeMetrics.records) || []);
+  const metricDefs = CD.metricDefMapFromKnowledge(AcuTingKnowledge.records("outcomeMetrics"));
   const draft = CD.generateDraft(item, { lang: contentMode === "english" ? "en" : "both", labelIdx, metricDefs, refDate: new Date() });
 
   // 黑框、確認框、CLI 警告共用 phiCounts —— 三個地方報同一組數字,
@@ -10487,8 +10495,7 @@ function learningRefExists(id) {
   const s = String(id || "").trim();
   const api = globalThis.ACUTING_KNOWLEDGE_API;
   const has = (kind) => !!(api && typeof api.hasRecord === "function" && api.hasRecord(kind, s));
-  const K = window.ACUTING_KNOWLEDGE || {};
-  const recs = (coll) => { const v = K[coll]; return Array.isArray(v) ? v : ((v && v.records) || []); };
+  const recs = (coll) => AcuTingKnowledge.records(coll);
   const prefix = s.includes(".") ? s.slice(0, s.indexOf(".")) : "";
   if (prefix === "formula" || prefix === "herb" || prefix === "pattern") return has(prefix);
   if (prefix === "drug") return has("pharm");
@@ -10617,7 +10624,7 @@ function autoLinkIndexes() {
 }
 function autoLinkLabel(id) {
   if (/^formula\./.test(id)) return resolveFormulaName(id);
-  const h = (globalThis.ACUTING_KNOWLEDGE?.herbs?.records || []).find((r) => r.id === id);
+  const h = AcuTingKnowledge.find("herb", id);
   return h ? `${h.name_zh || ""} ${h.pinyin || ""}`.trim() : id;
 }
 function renderAutoLinkPanel() {
@@ -11030,7 +11037,8 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
         // 處方欄原文只用來判斷「有寫處方、但沒連到卡片」;標明沒確認有開的(unconfirmedRx)不算,跟病例頁採用處方同一條規則
         const text = (last && last.formulaHerbs) || "";
         const rxText = text && window.AcuTingAutoLink?.unconfirmedRx?.(text) ? "" : text;
-        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText });
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText,
+          medText: [item.currentMeds, last && last.westernMeds].filter(Boolean).join("\n") });
       },
       // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
       examQuestions: (last) => {
@@ -11376,7 +11384,7 @@ function pointPickerOptions() {
 }
 
 function formulaPickerOptions() {
-  const records = pickerLive(globalThis.ACUTING_KNOWLEDGE?.formulas?.records);
+  const records = pickerLive(AcuTingKnowledge.records("formulas"));
   return records.map((f) => ({
     value: f.id,
     label: `${f.name_zh || f.id}${f.pinyin ? " · " + f.pinyin : ""}`,
@@ -11388,7 +11396,7 @@ function formulaPickerOptions() {
 // Gate 3 herb.* structured capture path — same shape as formulaPickerOptions,
 // reading the herb canon shortlist instead of the formula library.
 function herbPickerOptions() {
-  const records = pickerLive(globalThis.ACUTING_KNOWLEDGE?.herbs?.records);
+  const records = pickerLive(AcuTingKnowledge.records("herbs"));
   return records.map((h) => ({
     value: h.id,
     label: `${h.name_zh || h.id}${h.pinyin ? " · " + h.pinyin : ""}`,
@@ -11515,6 +11523,7 @@ function knowledgeGapExportText() {
 }
 
 if (typeof window !== "undefined") {
+  window.AcuTingCloudMirror?.sources?.push(getKnowledgeGapMirror);   // 登出時一起處理(js/cloud-mirror.js 規則 7)
   window.AcuTingKnowledgeGaps = {
     list: readKnowledgeGaps,
     clear() { writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf)); },
@@ -11718,8 +11727,7 @@ function patternPickerOptions() {
    * 存在於正典 patternLibrary,而 dedupeOptions 是 first-wins、正典排在前面,
    * 所以它們一列都上不了畫面 —— 今天無害,但那是引信:任何人往那份 staging
    * 加一筆正典沒有的 id,它就會無聲出現在選單上。拆掉。 */
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  const lib = pickerLive(k.patternLibrary?.records);
+  const lib = pickerLive(AcuTingKnowledge.records("patternLibrary"));
   return dedupeOptions(lib.map((p) => ({
     value: p.id,
     label: `${p.name_zh || p.id}${p.name_en ? " · " + p.name_en : ""}`,
@@ -11733,8 +11741,7 @@ function easternDiseasePickerOptions() {
    * (不孕/月經不調/月經後期/閉經/痛經),第 6 筆「胎漏胎動不安相關情境」在正典
    * 是拆開的兩張(tdis.tai_lou / tdis.tai_dong_bu_an),撤下後當場選比混成一列
    * 更精確。 */
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  const tdis = pickerLive(k.tdisRegistry?.records);
+  const tdis = pickerLive(AcuTingKnowledge.records("tdisRegistry"));
   return dedupeOptions(tdis.map((d) => ({
     value: d.id,
     label: `${d.name_zh || d.id}${d.pinyin ? " · " + d.pinyin : (d.name_en ? " · " + d.name_en : "")}`,
@@ -11746,7 +11753,7 @@ function easternDiseasePickerOptions() {
 // Gate 3 sym.* structured capture path — same shape as
 // easternDiseasePickerOptions, reading the symptom vocabulary instead of tdis.
 function symptomPickerOptions() {
-  const records = pickerLive(globalThis.ACUTING_KNOWLEDGE?.symptoms?.records);
+  const records = pickerLive(AcuTingKnowledge.records("symptoms"));
   return records.map((s) => ({
     value: s.id,
     label: `${s.name_zh || s.id}${s.pinyin ? " · " + s.pinyin : (s.name_en ? " · " + s.name_en : "")}`,
@@ -11761,14 +11768,13 @@ function westernConditionPickerOptions() {
    * unexplained_infertility / diminished_ovarian_reserve / insulin_resistance /
    * endometriosis_context / recurrent_pregnancy_loss_context)都有 1:1 正典
    * 對應,撤下。 */
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  const canon = pickerLive(k.conditionCanon?.records).map((c) => ({
+  const canon = pickerLive(AcuTingKnowledge.records("conditionCanon")).map((c) => ({
     value: c.id,
     label: `${c.name_zh || c.id}${c.name_en ? " · " + c.name_en : ""}`,
     terms: pickerTerms(c, c.icd_hint),
     meta: c.icd_hint || c.id,
   }));
-  const treatmentContext = pickerLive(k.conditions?.records)
+  const treatmentContext = pickerLive(AcuTingKnowledge.records("conditions"))
     .filter((c) => TREATMENT_CONTEXT_PICKER_ALLOWLIST.includes(c.id))
     .map((c) => ({
       value: c.id,
@@ -11797,7 +11803,7 @@ function westernConditionPickerOptions() {
 // build-data.js into ACUTING_KNOWLEDGE, so it is out of this fix's scope —
 // bundle untouched).
 function medicationPickerOptions() {
-  const records = globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
+  const records = AcuTingKnowledge.records("pharmDrugs");
   return records.map((d) => ({
     value: d.id,
     label: `${d.name_zh || d.id}${d.name_en ? " · " + d.name_en : ""}`,
@@ -11807,7 +11813,7 @@ function medicationPickerOptions() {
 }
 
 function safetyFlagPickerOptions() {
-  const flags = globalThis.ACUTING_KNOWLEDGE?.safetyFlags?.flags || [];
+  const flags = AcuTingKnowledge.collection("safetyFlags")?.flags || [];
   return flags.map((f) => ({
     value: f.id,
     label: `${f.label_zh || f.id}${f.label_en ? " · " + f.label_en : ""}`,
@@ -11867,7 +11873,7 @@ function buildPointTermIndex() {
 
 function buildFormulaTermIndex() {
   const index = new Map();
-  const records = globalThis.ACUTING_KNOWLEDGE?.formulas?.records || [];
+  const records = AcuTingKnowledge.records("formulas");
   records.forEach((formula) => {
     if (formula.name_zh) index.set(formula.name_zh, formula.id);
     if (formula.pinyin) index.set(String(formula.pinyin).toLowerCase(), formula.id);
@@ -12500,7 +12506,7 @@ function updatePatientCodeHint() {
 function renderRaceEthnicityOptions() {
   const container = document.querySelector("#raceEthnicityOptions");
   if (!container) return;
-  const options = globalThis.ACUTING_KNOWLEDGE?.demographicVocabulary?.race_ethnicity || [];
+  const options = AcuTingKnowledge.collection("demographicVocabulary")?.race_ethnicity || [];
   container.innerHTML = options.map((opt) => {
     const label = modeText(`${opt.label_zh} ${opt.label_en}`, opt.label_en);
     return `<label><input type="checkbox" name="raceEthnicity" value="${opt.id}" />${label}</label>`;
@@ -13658,7 +13664,7 @@ function avsStatusBadge(note) {
 function renderModalitiesPerformedOptions() {
   const container = document.querySelector("#modalitiesPerformedOptions");
   if (!container) return;
-  const records = globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [];
+  const records = AcuTingKnowledge.records("modalityVocabulary");
   container.innerHTML = records.map((r) =>
     `<label><input type="checkbox" name="modalitiesPerformed" value="${escapeAttribute(r.id)}" />${escapeHtml(`${r.name_zh} ${r.name_en}`)}</label>`
   ).join("");
@@ -13707,12 +13713,12 @@ function renderAvsMedExclusions(kase) {
 
 /* 安全確認(C8 Rev 2):只給醫師看。跟 renderAvsMedExclusions 一樣從 live 病例現算,不寫進 snapshot。
  * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
-const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
+const avsDrugRecords = () => AcuTingKnowledge.records("pharmDrugs");
 function renderAvsSafetyReview(kase, note) {
-  const tones = modeText({ conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" },
-    { conflict: "⚠ Conflict", active: "● Current", review: "? Confirm", allergy: "Allergy", unresolved: "No rule", cleared: "No reminder" });
+  const tones = modeText({ conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", meds: "用藥紀錄", unresolved: "沒有對應規則", cleared: "不提醒" },
+    { conflict: "⚠ Conflict", active: "● Current", review: "? Confirm", allergy: "Allergy", meds: "Medication record", unresolved: "No rule", cleared: "No reminder" });
   const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }), modeText("zh", "en"));
-  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>${modeText("來源:", "Source: ")}${escapeHtml(l.sources.join(modeText("、", "; ")))}</small></div>`;
+  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" || l.tone === "meds" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>${modeText("來源:", "Source: ")}${escapeHtml(l.sources.join(modeText("、", "; ")))}</small></div>`;
   const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
   return `<section class="avs-co-section" id="avsSafetyReview">
         <h3>${modeText("安全確認 Safety check(僅醫師端,不印給病人)", "Safety check (for you only; not printed)")}</h3>
@@ -13737,9 +13743,8 @@ function avsDraftFromScreen(body) {
 
 function avsAgentNameOf(agentId) {
   if (!agentId) return null;
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  for (const pool of [k.formulas, k.supplementRecords, k.pharmDrugs, k.medications]) {
-    const rec = ((pool && pool.records) || []).find((r) => r.id === agentId);
+  for (const pool of ["formulas", "supplementRecords", "pharmDrugs", "medications"]) {
+    const rec = AcuTingKnowledge.find(pool, agentId);
     // med.* 的 12 張卡沒有 name_zh/name_en,名字在 generic_name_en ——
     // 少了這一段,每一筆西藥都會因為「解析不到名稱」而被踢出病人文件。
     if (rec) return rec.name_zh || rec.name_en || rec.generic_name_en || null;
@@ -13749,20 +13754,19 @@ function avsAgentNameOf(agentId) {
 
 // 英文名稱:結帳畫面的英文模式,和英文的診後摘要。中文摘要照舊用 avsAgentNameOf。
 function avsAgentNameEn(agentId) {
-  const k = globalThis.ACUTING_KNOWLEDGE || {};
-  for (const pool of [k.formulas, k.supplementRecords, k.pharmDrugs, k.medications]) {
-    const rec = agentId && ((pool && pool.records) || []).find((r) => r.id === agentId);
+  for (const pool of ["formulas", "supplementRecords", "pharmDrugs", "medications"]) {
+    const rec = AcuTingKnowledge.find(pool, agentId);
     if (rec) return AcuTingAVS.englishMedName(rec);
   }
   return "";
 }
 // 自我觀察題目的英文(只換顯示,草稿存的字不變;題目不印給病人)。
 function avsPromptEn(text) {
-  return (globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || []).find((r) => r.patient_prompt_zh === text)?.patient_prompt_en || text;
+  return AcuTingKnowledge.records("outcomeMetrics").find((r) => r.patient_prompt_zh === text)?.patient_prompt_en || text;
 }
 // 療法名稱的英文(只給醫師端畫面;病人文件印的是中文)。
 function avsCareNameEn(name) {
-  const rec = (globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || []).find((r) => r.name_zh === name || r.patient_name_zh === name);
+  const rec = AcuTingKnowledge.records("modalityVocabulary").find((r) => r.name_zh === name || r.patient_name_zh === name);
   return rec?.name_en || name;
 }
 
@@ -13770,10 +13774,10 @@ function buildAvsDraftFor(kase, note, version) {
   return AcuTingAVS.buildDraftSnapshot({
     kase,
     note,
-    library: globalThis.ACUTING_KNOWLEDGE?.avsAdviceLibrary?.records || [],
-    clinic: globalThis.ACUTING_KNOWLEDGE?.clinicProfile || {},
-    modalityVocabulary: globalThis.ACUTING_KNOWLEDGE?.modalityVocabulary?.records || [],
-    outcomeMetricDefs: globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [],
+    library: AcuTingKnowledge.records("avsAdviceLibrary"),
+    clinic: AcuTingKnowledge.collection("clinicProfile") || {},
+    modalityVocabulary: AcuTingKnowledge.records("modalityVocabulary"),
+    outcomeMetricDefs: AcuTingKnowledge.records("outcomeMetrics"),
     nameOfAgent: avsAgentNameOf,
     nameOfAgentEn: avsAgentNameEn,
     language: AcuTingAVS.defaultLanguage(kase),
@@ -14697,8 +14701,7 @@ function renderChannelsWorkspace() {
   const content = document.getElementById("channelsContentArea");
   if (!launcher || !content) return;
 
-  const K = globalThis.ACUTING_KNOWLEDGE || {};
-  const channelRecords = K.channelsAndCharts || [];
+  const channelRecords = AcuTingKnowledge.records("channelsAndCharts");
 
   const mainMeridians = [
     { code: "LU", zh: "手太陰肺經", en: "Lung (LU)" },
