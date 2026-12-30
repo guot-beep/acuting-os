@@ -191,11 +191,16 @@ function navigationFailures(appSrc) {
   expect("從單穴頁換走時 body 的 point-detail-mode 要收掉", () => run("#ws/herb", "acu", NAV).cls["point-detail-mode"] === false);
   for (const h of ["#caseWorkspace", "#databaseHealth", "#nowhere", ""]) expect(`換到「${h || "(空)"}」不該重畫穴位目錄`, () => none(run(h, "acu", NAV)));
   // 每一頁自己的內容:只有要去那一頁、或不是換頁時才畫(整張表都比,不抽樣)
-  for (const [ws, fn] of [["quality", "renderDatabaseHealth"], ["channels", "renderChannelsWorkspace"], ["acu", "renderCardsWhenAcuOpen"]])
-    for (const to of ["home", "acu", "quality", "channels", "cases", "herb"]) {
+  for (const [ws, fn] of [["quality", "renderDatabaseHealth"], ["channels", "renderChannelsWorkspace"], ["acu", "renderCardsWhenAcuOpen"], ["cases", "renderClinicalCases"], ["patients", "renderPatientsWorkspace"]])
+    for (const to of ["home", "acu", "quality", "channels", "cases", "patients", "herb"]) {
       expect(`換到 #ws/${to} 時 ${fn} ${ws === to ? "要" : "不該"}畫`, () => run(`#ws/${to}`, "home", NAV).calls.includes(fn) === (ws === to));
       expect(`在 ${to} 改資料時 ${fn} 要畫`, () => run(`#ws/${to}`, to, undefined).calls.includes(fn));
     }
+  for (const h of ["#caseWorkspace", "#ws/cases"]) {
+    expect(`換到 ${h} 病例要重畫`, () => run(h, "herb", NAV).calls.includes("renderClinicalCases"));
+    expect(`從知識卡返回 ${h} 要保留閱讀位置,不重畫`, () => !run(h, "acu", { navigation: true, keepCaseReading: true }).calls.includes("renderClinicalCases"));
+  }
+  expect("router 沒載到時病例與病人都要畫", () => ["renderClinicalCases", "renderPatientsWorkspace"].every((n) => run("#ws/herb", undefined, NAV).calls.includes(n)));
   expect("換到 #databaseHealth 要畫資料品質頁", () => run("#databaseHealth", "home", NAV).calls.includes("renderDatabaseHealth"));
   expect("目標不在任何頁裡時留在原頁(acu)要重畫", () => drew(run("#outside", "acu", NAV)));
   for (const h of ["#ws/acu", "#point/LI4", "#acupointDirectory", "#%"]) expect(`換到「${h || "(空)"}」一定要重畫`, () => drew(run(h, "home", NAV)));
@@ -405,6 +410,8 @@ if (process.argv.includes("--self-test")) {
     ["換頁省略:不看是不是換頁要紅", (() => { const s = must("不看 navigation", "if (!options || !options.navigation) return null;", ""); return s !== null && hit(s, /換頁省略:不是換頁/); })()],
     ["換頁省略:永遠不省要紅", (() => { const s = must("永遠不省", "const skipDirectory = !needs(ACU_WORKSPACE);", "const skipDirectory = false;"); return s !== null && hit(s, /不該重畫穴位目錄/); })()],
     ["換頁省略:資料品質頁永遠不畫要紅", (() => { const s = must("品質頁", 'if (needs("quality")) renderDatabaseHealth();', ""); return s !== null && hit(s, /renderDatabaseHealth/); })()],
+    ["換頁省略:進病例頁卻不畫要紅", (() => { const s = must("病例頁", 'if (needs("cases") && !options?.keepCaseReading)', 'if (destination === null && !options?.keepCaseReading)'); return s !== null && hit(s, /renderClinicalCases 要畫|病例要重畫/); })()],
+    ["換頁省略:返回閱讀位置被重畫要紅", (() => { const s = must("返回閱讀", 'if (needs("cases") && !options?.keepCaseReading)', 'if (needs("cases"))'); return s !== null && hit(s, /保留閱讀位置/); })()],
     ["換頁省略:經脈頁每次都畫要紅", (() => { const s = must("經脈頁", 'if (needs("channels")) renderChannelsWorkspace();', "renderChannelsWorkspace();"); return s !== null && hit(s, /renderChannelsWorkspace 不該畫/); })()],
     ["換頁省略:router 沒載到也省要紅", (() => { const s = must("沒載到", "if (active === undefined) return null;", ""); return s !== null && hit(s, /router 沒載到/); })()],
     ["換頁省略:忘了收 point-detail-mode 要紅", (() => { const s = must("忘了收 class", '    document.body.classList.toggle("point-detail-mode", detailMode);\n    if (cardsEl) cardsEl.hidden = false;', "    if (cardsEl) cardsEl.hidden = false;"); return s !== null && hit(s, /point-detail-mode 要收掉/); })()],

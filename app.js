@@ -2694,8 +2694,10 @@ function render(options) {
   renderOsStatus();
   if (needs("quality")) renderDatabaseHealth();
   renderKnowledgeCounts();   // CS2
-  if (!options?.keepCaseReading) renderClinicalCases();
-  renderPatientsWorkspace();   // Patient Workspace W1
+  // 病例與病人兩頁:要進去時才畫。改病例、匯入、切語言都走不帶 navigation 的 render(),照舊立刻更新;
+  // 從別頁跳進病例的每一條路最後都經過 hashchange,所以進去看到的一定是剛畫的(2026-12-29 逐條查過)。
+  if (needs("cases") && !options?.keepCaseReading) renderClinicalCases();
+  if (needs("patients")) renderPatientsWorkspace();   // Patient Workspace W1
   renderBackupBanner();   // CS1
   // D37 半年開藥回顧提醒。藥櫃 UI 是較晚載入的 defer 腳本:開機第一次 render 時還不在 → 跳過,下一次 render 補上。
   // 雲端還沒接上時它自己不畫(查不到時使用者看到的是「沒有這條橫幅」,不是假提醒)。
