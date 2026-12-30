@@ -457,6 +457,24 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   // SOL 2026-12-30 H1–H43 裁定「要提醒」的(H34 蒲公英待確認物種,不在內)。
   const HD4 = [["warfarin", "gan_jiang", "bleeding"], ["warfarin", "ding_xiang", "bleeding"], ["metformin", "sheng_jiang", "glucose"], ["metformin", "huang_qi", "glucose"]];
   check("SOL H6、H8、H18、H24:四組都提醒", HD4.every((x) => herbCls(...x)), HD4.filter((x) => !herbCls(...x)));
+  {
+    // 中藥提醒要帶出卡片上的警語原句(2026-12-30):只引用、不改寫
+    const q = (drug, herb, cls) => { const r = IC.check(K, { exposures: [ex("drug." + drug)], herbLinks: ["herb." + herb] }).tierB.find((b) => b.riskClassId === cls); return r ? r.otherQuotes : null; };
+    const hq = q("metformin", "sheng_jiang", "glucose");
+    check("中藥提醒引用卡片原句:二甲雙胍 × 生薑帶出「不是煎劑用量」的限制", !!hq && hq.length === 1 && /不是煎劑用量/.test(hq[0]), hq);
+    check("負控:生薑那句「不沿用舊資料」講的是來源,不引用", !!hq && !(q("warfarin", "sheng_jiang", "bleeding") || ["不沿用"]).some((x) => /不沿用/.test(x)));
+    check("負控:酸棗仁「有鎮靜安神作用」講證型,不當成交互引用", !!q("lorazepam", "suan_zao_ren", "sedation") && q("lorazepam", "suan_zao_ren", "sedation").length === 0);
+    check("負控:卡上沒寫到這類藥(桃仁 × 華法林)→ 提醒照樣在,引用是空的", !!q("warfarin", "tao_ren", "bleeding") && q("warfarin", "tao_ren", "bleeding").length === 0);
+    const herbClasses = K.integrativeFlagCrosswalk.risk_classes.filter((c) => (c.herb_flags || []).length).map((c) => c.id);
+    check("對照表每一個中藥側類別都有引用用詞(新增類別要一起補)", herbClasses.every((c) => IC.HERB_QUOTE_TERMS[c]), herbClasses.filter((c) => !IC.HERB_QUOTE_TERMS[c]));
+    let n = 0; const bad = [];
+    for (const h of K.herbs.records) for (const c of herbClasses) for (const s of IC.herbQuotes(h, c)) {
+      n += 1;
+      if (![...(h.contraindications_zh || []), ...(h.cautions_zh || [])].some((x) => typeof x === "string" && x.trim() === s)) bad.push(h.id + ":不是原句");
+      if (/\b(?:herb|drug|formula|supp)\.[a-z_]+/.test(s)) bad.push(h.id + ":帶內部代號");
+    }
+    check("引用句全部逐字來自同一張卡,且不帶內部代號(掃到 " + n + " 句)", n > 40 && !bad.length, bad.slice(0, 5));
+  }
   check("負控:氨氯地平 × 生薑、黃耆不掛降血壓類(畫面顯示不出僅限萃取物,暫緩)", !herbCls("amlodipine", "sheng_jiang", "blood_pressure_therapy") && !herbCls("amlodipine", "huang_qi", "blood_pressure_therapy"));
   check("SOL H40 地高辛 × 丹參:A 層一條,寫明檢驗干擾且帶來源", (() => { const r = IC.check(K, { exposures: [ex("drug.digoxin")], herbLinks: ["herb.dan_shen"] }).tierA; return r.length === 1 && /檢驗干擾/.test(r[0].effectZh) && r[0].sources.length === 2; })());
   check("負控:SOL 裁定不要提醒或資料不足的不提醒(佛手、枸杞降壓、花椒、連翹、杜仲)", !herbCls("warfarin", "fo_shou", "bleeding") && !herbCls("amlodipine", "gou_qi_zi", "blood_pressure_therapy") && !herbCls("amlodipine", "hua_jiao", "blood_pressure_therapy") && !herbCls("warfarin", "lian_qiao", "bleeding") && !herbCls("metformin", "du_zhong", "glucose"));
