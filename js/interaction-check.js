@@ -260,7 +260,25 @@
       return { id: str(e.agentId).trim(), name: str(e.nameText).trim() || (hit ? nameOf(hit.record) : "(未命名的用藥)"), text: TEXT.statusUnknown, why: WHY.statusUnknown };
     });
     const herbs = [...herbMap.values()];
-    const drugRows = drugs.filter((d) => d.section === "pharmDrugs");
+    // Deduplicate active drug and supplement records by canonical ID so duplicate active
+    // exposures (e.g., current + prn for the same agent) never duplicate tierA/B/C/gaps
+    // or double-count comparedA.
+    const seenDrugIds = new Set();
+    const drugRows = [];
+    for (const d of drugs) {
+      if (d.section !== "pharmDrugs" || seenDrugIds.has(d.agentId)) continue;
+      seenDrugIds.add(d.agentId);
+      drugRows.push(d);
+    }
+    const seenSuppIds = new Set();
+    const uniqueSupps = [];
+    for (const s of supps) {
+      if (seenSuppIds.has(s.suppId)) continue;
+      seenSuppIds.add(s.suppId);
+      uniqueSupps.push(s);
+    }
+    supps.length = 0;
+    supps.push(...uniqueSupps);
 
     // ── A ──
     const tierA = [];

@@ -446,6 +446,54 @@
     "去看": "Review",
     "這次先不要": "Not now",
     "病例也讀不到的話,先在病例頁輸入通行碼。": "If cases are unavailable, sign in on the Cases page first.",
+    "全部": "All",
+    "未標": "Unmarked",
+    "重要教學": "Key teaching case",
+    "明顯療效": "Marked improvement",
+    "一般": "Routine",
+    "還沒標星星": "Not yet starred",
+    "★ 病例價值": "★ Case value",
+    "❤️ 疾病類別": "❤️ Category",
+    "❤️ 全部類別": "❤️ All categories",
+    "🤍 皮膚/保健": "🤍 Skin / Wellness",
+    "🩷 婦科/生殖": "🩷 Gynecology / Reproductive",
+    "❤️ 心血管": "❤️ Cardiovascular",
+    "🧡 肌肉骨骼/疼痛": "🧡 Musculoskeletal / Pain",
+    "💛 消化/代謝": "💛 Digestive / Metabolic",
+    "💚 呼吸/免疫": "💚 Respiratory / Immune",
+    "🩵 泌尿/腎": "🩵 Urinary / Renal",
+    "💙 神經/頭面五官/眼": "💙 Neurological / Head & EENT",
+    "💜 情緒/睡眠": "💜 Mood / Sleep",
+    "🖤 複雜/多系統": "🖤 Complex / Multisystem",
+    "全部地點": "All sites",
+    "外部診所": "External clinic",
+    "自家": "Home",
+    "🌙 治療進度": "🌙 Progress",
+    "🌙 全部進度": "🌙 All stages",
+    "未確認": "Unconfirmed",
+    "不限時間": "Any time",
+    "7 天內(這週)": "Within 7 days (this week)",
+    "30 天內有就診": "Visit within 30 days",
+    "90 天內有就診": "Visit within 90 days",
+    "🚩 紅旗": "🚩 Red flags",
+    "日期未填": "Undated",
+    "還沒選主要疾病類別(❤️)的病人": "Patients without a primary category (❤️)",
+    "排序": "Sort",
+    "★ 優先": "★ Priority",
+    "最近就診": "Most recent visit",
+    "代號": "Code",
+    "就診次數": "Visit count",
+    "Find & compare visits · 篩選與比較就診": "Find & compare visits",
+    "可選既有代碼，或以逗號分隔多項條件。": "Select recorded codes or separate multiple terms with commas.",
+    "Match · 條件": "Match",
+    "All in one visit · 同診全部符合": "All in one visit",
+    "Any term · 任一條件": "Any term",
+    "Setting · 場域": "Setting",
+    "All · 全部": "All",
+    "Preceptor · 外部跟診": "Preceptor",
+    "Home · 自家": "Home",
+    "Outreach · 義診": "Outreach",
+    "Find visits · 查找就診": "Find visits",
   };
 
   const shell = ".data-missing-banner,.workspace-shortcuts,.nav-panel__body,[data-english='Import points JSON'],.fab-stack,.fab,.fab__label,#notesTransferPanel .eyebrow,#acuting-sqlite-badge,.rx-review-banner span,.rx-review-banner button";
@@ -453,7 +501,9 @@
     quality: "#progressMatrix small,.health-quality-grid article > strong,#knowledgeLineMatrix small,#healthComparisonTables,#healthComparisonTables + small,.mini-heading strong,.mini-heading span,#gb93NextBatchText,.gb93-checklist span",
     cases: ".case-tag-key,.case-tier-btn,.case-tag-empty,#editCaseTagsInline,#caseSecInfo > button,.case-actions > button,.soap-block-sub,.brief-last-label,.brief-last .brief-row > small,.agent-exposure-unstructured > small,.case-suggest > button,.swimlane-panel svg text," +
       ".clinical-mini-grid > div > small,.tcm-dx-row > div > small,.soap-reflection-view > div > small,.timeline-head strong,.timeline-date,.brief-last-empty,.care-readiness-head small,.care-readiness-head button,.care-row > small,.care-row > span,.cb-row dt," +
-      "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline",
+      "#caseBackToList,[data-case-acupuncture],[data-reflection-edit],.cl-code,.patient-row-when,.undated,.case-permanent-id,.case-reading-tools summary,.case-reading-tools button,.case-jump a,.case-jump button,.case-sum-chip,.case-tag-summary-edit,.case-notyet,.case-notyet span,.case-notyet small,.case-visit-meta,.case-visit-header select,.case-region-title small,.case-region > a,.cb-full > summary,.cb-source,.case-empty,#addSoapInline,#addAgentExposureInline,#addEnvironmentalExposureInline," +
+      "#caseFilters .case-seg,#caseFilters button,#caseFilters select,#caseFilters option,#caseFilters label," +
+      "#caseComparePanel summary,#caseComparePanel label,#caseComparePanel option,#caseComparePanel button",
     patients: ".case-empty p,.case-list-item small,.case-meta,.timeline-head strong,.case-empty,.cb-full > summary,h3",
     preshift: ".ps-datebar button,#psDate,.ps-stats span,.ps-manage summary,.ps-roster,.ps-roster h4,.ps-roster-list,.case-empty,.ps-daynote,.ps-daynote h4,#psDayNote,#psSaveDayNote,.note.warn",
     herbinv: ".hi-panel h3,.hi-error b,.hi-error p,.hi-alert span,.hi-tabs,.hi-tabs button,#hiQ,#hiSource,#hiKind,#hiKind option,#hiSource option,.hi-hint,.hi-empty b,.hi-empty p,.hi-empty button",
@@ -543,7 +593,7 @@
   // The legacy search renderer already supplies stable keys. Keep its ranking,
   // event targets and search terms. Only replace the visible knowledge labels.
   const collections = {herb:"herbs",formula:"formulas",symptom:"symptoms",comparison:"comparisons",
-    condition:"conditionCanon",pharm:"pharmDrugs",pattern:"patternLibrary"};
+    condition:"conditionCanon",pharm:"pharmDrugs",pattern:"patternLibrary",supp:"supplementRecords",exam:"clinicalExams"};
   function searchLabels(root) {
     const k = window.ACUTING_KNOWLEDGE;
     if (!k || !english()) return;
