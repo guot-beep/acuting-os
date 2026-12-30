@@ -2952,6 +2952,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down" && notesSummary.signedOut
+        ? (en ? "sign in to see your notes" : "登入後才看得到")
       : notesSummary.mode === "cloud-down"
         ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
@@ -2962,7 +2964,7 @@ function renderHomeQuickGrid() {
     tiles.push({
       href: "#notesTransferPanel",
       eyebrow: en ? "My notes" : "我的筆記",
-      title: notesSummary.locked ? "!" : String(notesSummary.count),
+      title: notesSummary.locked ? "!" : notesSummary.mode === "cloud-down" && notesSummary.signedOut ? "🔒" : String(notesSummary.count),
       sub
     });
   }
@@ -11515,6 +11517,7 @@ function knowledgeGapExportText() {
 }
 
 if (typeof window !== "undefined") {
+  if (window.AcuTingCloudMirror) window.AcuTingCloudMirror.sources.push(getKnowledgeGapMirror);   // 登出時一起處理(js/cloud-mirror.js 規則 7)
   window.AcuTingKnowledgeGaps = {
     list: readKnowledgeGaps,
     clear() { writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf)); },
