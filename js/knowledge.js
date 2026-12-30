@@ -3799,7 +3799,7 @@
           </div>
 
           <div class="k-big-card-header">
-            <h2 class="k-big-card-title">${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
+            <h2 class="k-big-card-title" id="patternBigCardTitle">${isEn ? esc(p.name_en || originalText(p.name_zh)) : esc(p.name_zh)} <small>${isEn ? "" : esc(p.name_en)} ${p.pinyin ? `(${esc(p.pinyin)})` : ""}</small></h2>
             <p class="k-meta">ID: <code>${esc(p.id)}</code>${patternFamilyLabel(p, isEn) ? ` · ${esc(patternFamilyLabel(p, isEn))}` : ""}${ROOT_BRANCH[p.root_or_branch] ? ` · ${esc(ROOT_BRANCH[p.root_or_branch][isEn ? 1 : 0])}` : ""}${eightPrinciples.length ? ` · ${eightPrinciples.map(esc).join(" · ")}` : ""}</p>
             ${aliases.length ? `<p class="k-tags"><strong>${isEn ? "Aliases:" : "別名："}</strong> ${aliases.map((alias) => `<span class="k-tag">${esc(alias)}</span>`).join("")}</p>` : ""}
           </div>
@@ -3923,6 +3923,9 @@
         }
       }
       modal.classList.add("is-open");
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-labelledby", "patternBigCardTitle");
       modal.tabIndex=-1;
       modal.focus({preventScroll:true});
 
@@ -3949,7 +3952,19 @@
           else if(kind==="condition") globalThis.ACUTING_KNOWLEDGE_API?.openConditionPreview?.(id);
         } else if(e.target===modal) close();
       };
-      modal.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();close();}};
+      modal.onkeydown=e=>{
+        if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close();return;}
+        if(e.key!=="Tab")return;
+        const stops=[...modal.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')]
+          .filter(n=>!n.disabled && n.tabIndex>=0 && n.getClientRects().length && !n.closest('[hidden],[inert]'));
+        if(!stops.length){e.preventDefault();modal.focus({preventScroll:true});return;}
+        const first=stops[0],last=stops[stops.length-1],active=document.activeElement;
+        if(e.shiftKey && (active===first || active===modal)){
+          e.preventDefault();last.focus();
+        }else if(!e.shiftKey && (active===last || active===modal)){
+          e.preventDefault();first.focus();
+        }
+      };
 
     }
 
