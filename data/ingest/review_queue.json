@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "559cc274",
+  "main_sha": "b8392674",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -2014,10 +2014,10 @@
       "architecture_review": "partial",
       "blockers": [
         "連結 28 條:27 條留下(拿掉 13 個卡片自己沒寫到的症狀),湯普森試驗→跟腱病變退件(陽性代表跟腱斷裂)",
-        "雙層架構(D42):Core Exam 固定 50;臨床延伸 9 張獨立計數。欄位 tier、驗證器、搜尋與測試已做好,9 張沒有進正式資料",
+        "雙層架構(D42):Core Exam 固定 50;臨床延伸 9 張獨立計數,已入庫(749c337c)",
         "頸椎壓迫(Spurling)不另立新卡:併入既有 exam.cervical_compression(SOL 2026-12-28 去重),候選由 10 變 9",
         "第十七輪退的 3 條引文已補好(第十八輪核過,`bf4e7bc7`),退件清完;8 筆新來源的作者欄已換成真作者",
-        "9 張延伸檢查 SOL 已裁(S6、S8-3),定稿在 data/staging/package22_sol_s6_20261229;五張注意欄標「無專屬文獻，一般臨床安全原則」,Ting 2026-12-29 核准檢查接受這個標示。模擬加入後 validate-exam-standard 通過(Core 50/50、延伸 9);入庫時一起登記新來源。九張入庫 Ting 還沒核准"
+        "9 張延伸檢查 Ting 2026-12-30「核准，推上 main」,連同 16 個來源入庫(749c337c);五張注意欄標「無專屬文獻，一般臨床安全原則」。剩下的只有 27 條連結"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
@@ -2027,31 +2027,35 @@
           "batch2_new_swcs_exams.patch.json"
         ],
         "ready": 0,
-        "needs_approval": 36,
+        "needs_approval": 27,
         "blocked": 0,
         "awaiting": {
-          "architecture": 36,
+          "architecture": 27,
           "ting": 0,
-          "sol": 9,
-          "clinical_safety": 9
+          "sol": 0,
+          "clinical_safety": 0
         },
         "no_sol_or_ting_gate": 27,
         "returned_by_review": 4,
         "superseded": 0,
-        "note": "數字以 claude_lift 為準"
+        "note": "數字以 claude_lift 為準",
+        "applied": 9
       },
       "claude_lift": "data/staging/queue_lift_20261223/p22_links_checked.patch.json",
       "extension_candidates": {
         "tier": "clinical_extension",
         "count": 9,
-        "status": "sol_ruled_revised_awaiting_ting",
+        "status": "integrated",
         "decision": "D42",
         "core_exam_denominator": 50,
-        "in_canon": 0,
+        "in_canon": 9,
         "engine_blocked": 0,
         "merged_into": {
           "exam.spurling_test": "exam.cervical_compression"
-        }
+        },
+        "integration_commits": [
+          "749c337c"
+        ]
       },
       "integration": {
         "state": "BLOCKED",
@@ -2064,7 +2068,7 @@
           "data/exams/clinical_exams.json",
           "data/pathology/condition_canon_shortlist.json"
         ],
-        "next": "27 條連結排在 P13 後面;9 張延伸卡等 Ting",
+        "next": "27 條連結排在 P13 後面;9 張延伸卡已入庫",
         "source": "`antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b`"
       }
     },

@@ -1,7 +1,7 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `559cc274`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `b8392674`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
 共 55 包:待整合 25、等交件 0、已入庫 11、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
@@ -33,7 +33,7 @@
 | 65 | `package14` | `antigravity/p14-tcm-pattern-deepening-batch1-20261216` @ `15b7bb7d` | pending / pending / partial | — | `data/pathology/pattern_library.json` | 671 | 等 SOL(配穴理由)與 Ting |
 | 66 | `package14_batch2` | `antigravity/p14-tcm-pattern-deepening-batch2-20261216` @ `dc857c13` | pending / pending / partial | `package14` | `data/pathology/pattern_library.json` | 299 | 等 SOL(配穴理由)與 Ting |
 | 70 | `package20` | `claude/p20-r5-edits-20261229` @ `2cc29d28` | partial / partial / partial | — | `data/acupoints/extra_points.json`、`data/pathology/condition_canon_shortlist.json`、`data/supplements/supplements.json` | 1 | 只剩產前分娩準備等產科審核者 |
-| 80 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b` | partial / pending / partial | `package13`、`package13_batch2` | `data/exams/clinical_exams.json`、`data/pathology/condition_canon_shortlist.json` | 36 | 27 條連結排在 P13 後面;9 張延伸卡等 Ting |
+| 80 | `package22` | `antigravity/p22-swcs-clinical-integration-20261223` @ `e353b84b` | partial / pending / partial | `package13`、`package13_batch2` | `data/exams/clinical_exams.json`、`data/pathology/condition_canon_shortlist.json` | 27 | 27 條連結排在 P13 後面;9 張延伸卡已入庫 |
 | 90 | `package08` | `antigravity/p08-patient-education-research-20261216` @ `e8ea777e` | in_review / pending / partial | `package08_r4_cards` | `data/patient_education/modules.json` | — | Mode B 關閉。SOL 五題定稿與 P23 兩處都已帶入並核過;等 Ting |
 
 ## 等交件

@@ -57,6 +57,10 @@
 - PRIV-02 只有設計稿 `docs/PRIV02_DRAFT_SAFETY_DESIGN_2026-12-29.md`,等 Ting 核准。
 - 沒動 Worker、沒部署、沒解除凍結。
 
+## 2026-12-30 — 九張臨床延伸檢查卡入庫(Claude 整合視窗;Ting「核准，推上 main」)
+- Neer、Hawkins-Kennedy、Jobe、Lachman、Thessaly、Phalen、Tinel、10 g 單絲、128 Hz 音叉,連同 16 個來源寫進 `data/exams/clinical_exams.json`(`749c337c`)。原有 50 張一字未變;Core 50/50、延伸 9 張分開算。
+- 內容依 SOL S6、S8-3;五張注意欄標「無專屬文獻，一般臨床安全原則」。P22 的 27 條連結沒動,仍排在 P13 後面。
+
 ## 2026-12-29 — 中藥卡點名西藥、系統卻沒提醒:補 18 張 24 個旗標(Claude 主線)
 
 - 掃 366 張中藥卡的禁忌與注意,找「點名西藥類別、實跑引擎卻沒有提醒」的;115 筆候選裡有不少只是「這味藥利尿」,不是併用警告。
