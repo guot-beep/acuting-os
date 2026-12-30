@@ -22,6 +22,13 @@
 - 未做:蒲公英 × 利尿劑(待 SOL 確認物種)、26 張卡改寫舊警語(多半是放寬,待 Ting)、B1–B10(SOL 用量用完)。
 - 治理視窗轉達:這類內容暫停推 main,等 Ting 決定。
 
+## 2026-12-30 — 兩處重複的安全判定改成一份(SOL S9;Ting「裁定回來後照 SOL 的改,全綠就上線」)(修 bug)
+
+- 裁定原文:`docs/research_packs/sol_batches_20261229/SOL_VERDICT_S9.md`,15 條必改。過敏判讀只留 `js/avs.js` 一份,診前單照它分;交互檢查四種狀態只留 `js/clinical-safety-summary.js` 一份,病例頁、SOAP 表單、診前單、匯出同一句。
+- 改掉的錯:「過敏:阿斯匹靈」結帳會列成在用;「warfarin allergy」診前單當成在用;一項都沒比卻寫「已比對」;狀態沒填寫成「沒有西藥」;沒有用藥時病例頁整張不畫;手打西藥後舊的比對結果留在畫面上。
+- 過敏與用藥矛盾排診前單與結帳最上面,兩項紀錄都留。用藥沒填、沒認出來的藥名、只寫在文字欄的藥都會點名。
+- 測試:`node scripts/test-s9-safety-judgement.js`(加 `--self-test` 逐一弄壞 13 處)。SOL 標「建議」的沒做,等 Ting。
+
 ## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
 
 - 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。

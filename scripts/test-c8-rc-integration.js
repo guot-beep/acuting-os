@@ -72,12 +72,12 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("命令列/不改輸入檔", () => ran.every((r) => r.untouched));
 
   // ---- 2. 結帳畫面上的安全確認(app.js 真的渲染),對 SOL 裁定
-  const tones = (k) => [...NEW.box.renderAvsSafetyReview(k, noteOf(k)).matchAll(/data-avs-safety="(\w+)"/g)].map((m) => m[1]);
+  const tones = (k) => [...NEW.box.renderAvsSafetyReview(k, noteOf(k)).matchAll(/data-avs-safety="(\w+)"/g)].map((m) => m[1]).filter((t) => t !== "meds");   // meds = 用藥沒填 / 沒認出來(SOL S9),另在 test-s9-safety-judgement.js 測
   const ticked = (k, re) => { const a = NEW.box.buildAvsDraftFor(k, noteOf(k)).renderedAdvice.find((x) => re.test(x.text_zh)); return !a ? "沒列" : a.selected ? "已勾" : "未勾"; };
   const BLOOD = /抗凝血或抗血小板/, TUMOR = /在這段治療期間/, screen = [];
   for (const [n, want, re, box] of [["旗標 on warfarin", "active", BLOOD, "已勾"], ["用藥帳使用中", "active", BLOOD, "已勾"], ["用藥帳需要時用", "active", BLOOD, "已勾"], ["用藥帳只打可邁丁", "active", BLOOD, "已勾"], ["SOAP 西藥欄", "active", BLOOD, "已勾"],
     ["用藥帳已停", "review", BLOOD, "未勾"], ["用藥帳狀態不明", "review", BLOOD, "未勾"], ["曾用 warfarin", "review", BLOOD, null], ["not taking warfarin as prescribed", "review", BLOOD, "已勾"], ["旗標沒有、用藥帳使用中", "conflict", BLOOD, "已勾"],
-    ["旗標 no warfarin", "cleared", BLOOD, "沒列"], ["媽媽吃 warfarin", "cleared", BLOOD, "沒列"], ["只有過敏", "allergy", BLOOD, "沒列"], ["過敏又在用", "active+allergy", BLOOD, "已勾"], ["旗標過敏又每天吃", "allergy+conflict", BLOOD, "已勾"],
+    ["旗標 no warfarin", "cleared", BLOOD, "沒列"], ["媽媽吃 warfarin", "cleared", BLOOD, "沒列"], ["只有過敏", "allergy", BLOOD, "沒列"], ["過敏又在用", "active+conflict", BLOOD, "已勾"], ["旗標過敏又每天吃", "conflict+conflict", BLOOD, "已勾"],
     ["化療中", "active", TUMOR, "未勾"], ["放療中", "active", TUMOR, "未勾"], ["化療狀態不明", "review", TUMOR, "未勾"], ["化療已結束", "review", TUMOR, "沒列"], ["no longer on chemo", "review", TUMOR, "沒列"], ["尚未化療", "review", TUMOR, "沒列"], ["pain radiating", "cleared", TUMOR, "沒列"]]) {
     const t = tones(CASES[n]).sort().join("+"), b = ticked(CASES[n], re); screen.push(`  ${n}:醫師端 ${t};病人紙本 ${b}`);
     check(`SOL 裁定/${n} → ${want}${box ? ";紙本 " + box : ""}`, () => t === want && (!box || b === box) || `${t};${b}`);
@@ -117,8 +117,8 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   const pb = vm.createContext({ console }); for (const f of ["js/avs.js", "js/case-search.js", "js/preshift.js", "js/clinical-brief-ui.js"]) vm.runInContext(read(f), pb);
   const cues = (x) => { const P = pb.AcuTingPreshift, k = { id: "case.p", patientCode: "FAKE-0009", safetyFlags: [], agentExposures: [], soapNotes: [], ...x }; return P.attentionItems(k, P.lastNoteOf(k), { drugs: [] }).filter((a) => a.code === "anticoagulant"); };
   const en = (t) => pb.AcuTingClinicalBriefUI.cueEn(t).replace("可邁丁 5 mg", "");
-  check("診前單英文/「今天要問」那句也有", () => en("確認:抗凝血 / 抗血小板 Anticoagulant(可能是過敏,不是在用):「aspirin hives」") === 'Confirm: Anticoagulant (may be an allergy, not current use): "aspirin hives"' || en("確認:抗凝血 / 抗血小板 Anticoagulant(可能是過敏,不是在用):「aspirin hives」"));
-  for (const [n, x, want] of [["用藥帳只打藥名", { agentExposures: [{ id: "e1", nameText: "可邁丁 5 mg", status: "current" }] }, /^Medicine with bleeding risk/], ["可能是過敏", { pastHistory: "對阿斯匹靈過敏" }, /may be an allergy, not current use/]])
+  check("診前單英文/「今天要問」那句也有", () => en("確認:抗凝血 / 抗血小板 Anticoagulant(有過敏紀錄，尚未確認目前是否使用):「aspirin hives」") === 'Confirm: Anticoagulant (allergy documented; current use not confirmed): "aspirin hives"' || en("確認:抗凝血 / 抗血小板 Anticoagulant(有過敏紀錄，尚未確認目前是否使用):「aspirin hives」"));
+  for (const [n, x, want] of [["用藥帳只打藥名", { agentExposures: [{ id: "e1", nameText: "可邁丁 5 mg", status: "current" }] }, /^Medicine with bleeding risk/], ["可能是過敏", { pastHistory: "對阿斯匹靈過敏" }, /allergy documented; current use not confirmed/]])
     check(`診前單英文/${n}`, () => { const a = cues(x); if (!a.length) return "沒有警示"; const got = a.map((c) => [en(c.label), en(c.source)]); return got.every(([l, src]) => want.test(l) && src && !/[\u4e00-\u9fff]/.test(l + src)) || JSON.stringify([a.map((c) => [c.label, c.source]), got]); });
 
   // 縮寫(Ting 2026-12-25):ASA、DOAC、NOAC、LMWH 三個入口都要認得;5-ASA、麻醉分級、ASAP 不能當成阿斯匹靈
@@ -151,7 +151,7 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
     ["用藥帳狀態不明 → 照樣提醒", last({ medicationLinks: ["drug.warfarin"] }, MED("unknown")), CARD],
     ["較早一診勾的 → 確認", { soapNotes: [visit("2026-12-20", {}), visit("2026-12-01", { medicationLinks: ["drug.warfarin"] })] }, "mention/2026-12-01 西藥"],
     ["較早一診打字的 → 確認", { soapNotes: [visit("2026-12-20", {}), visit("2026-12-01", { westernMeds: "Plavix" })] }, "mention/2026-12-01 西藥"],
-    ["較早一診勾的、用藥帳已停 → 不再問", { ...MED("stopped"), soapNotes: [visit("2026-12-20", {}), visit("2026-12-01", { medicationLinks: ["drug.warfarin"] })] }, ""],
+    ["較早一診勾的、用藥帳已停 → 請確認最後一次使用時間(SOL S9-3)", { ...MED("stopped"), soapNotes: [visit("2026-12-20", {}), visit("2026-12-01", { medicationLinks: ["drug.warfarin"] })] }, "maybe/用藥帳"],
   ]) check(`西藥欄/${n}`, () => blood(x) === want || blood(x));
   check("西藥欄/其他關鍵字也讀得到(insulin → 糖尿病)", () => pre(last({ westernMeds: "insulin" })).attention.some((a) => a.code === "diabetes" && a.source === "上次西藥"));
   check("西藥欄/交互檢查一起比,病例不改;已停的不送", () => { const seen = [], ic = (k) => { seen.push(k.agentExposures.map((e) => `${e.agentId}:${e.status}`).join()); return null; }, k = last({ medicationLinks: ["drug.metformin", "drug.warfarin"] }, MED("stopped")), before = JSON.stringify(k); pre(k, { interactionCheck: ic }); return (seen[0] === "drug.warfarin:stopped,drug.metformin:current" && JSON.stringify(k) === before) || seen.join("|"); });
@@ -166,7 +166,7 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("香港寫法/過敏不算在用", () => flags("對阿士匹靈過敏") === "safety.antiplatelet/allergy" || flags("對阿士匹靈過敏"));
   check("香港寫法/標準寫法照舊只認一次", () => (hit("阿斯匹靈") === "阿斯匹靈" && hit("阿司匹林") === "阿司匹林") || [hit("阿斯匹靈"), hit("阿司匹林")].join());
   // 結帳讀病例「目前用藥」文字欄(Ting 2026-12-28)
-  const read1 = (x) => { const a = NEW.AVS.assessSafety({ kase: x, note: {} }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).join()].join("/"); };
+  const read1 = (x) => { const a = NEW.AVS.assessSafety({ kase: x, note: {} }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).filter((t) => t !== "meds").join()].join("/"); };
   const AC1 = "anticoagulant", AP1 = "antiplatelet";
   for (const [t, want] of [["Warfarin 5 mg daily\nMetformin 500 mg", AC1 + "/active"], ["Eliquis", AC1 + "/review"], ["每天服用可邁丁", AC1 + "/active"], ["亞士匹靈 100mg", AP1 + "/review"], ["ASA 81 mg", AP1 + "/review"], ["Metformin, Plavix, fish oil", AP1 + "/review"], ["stopped Plavix last week", AP1 + "/review"],
     ["no warfarin", "/cleared"], ["aspirin allergy", "/allergy"], ["5-ASA 800 mg", "/"], ["Metformin\nLisinopril", "/"], ["none", "/"], ["", "/"], ["norethindrone for heavy bleeding", "/"], ["birth control to prevent pregnancy", "/"]])
@@ -176,7 +176,7 @@ const pool = async (jobs, n) => { const r = []; let i = 0; await Promise.all(Arr
   check("目前用藥欄/用藥帳也有同一個藥 → 只列一次", () => read1({ currentMeds: "warfarin", ...MED("current") }) === AC1 + "/active" || read1({ currentMeds: "warfarin", ...MED("current") }));
   check("目前用藥欄/提醒預設勾選,原文不印給病人、不進定稿", () => { const k = plain(mk({ currentMeds: "Eliquis 5 mg SECRETWORD" })), d = NEW.box.buildAvsDraftFor(k, noteOf(k)), s = NEW.AVS.finalizeSnapshot([d], d.id, "2026-12-28T00:00:00Z")[0]; return (d.renderedAdvice.some((a) => a.selected && /抗凝血/.test(a.text_zh)) && !JSON.stringify(s).includes("SECRETWORD") && !NEW.AVS.renderPatientHtml(s, {}).includes("SECRETWORD") && s.medicationInstructionsSnapshot.length === 0) || JSON.stringify(s).slice(0, 300); });
   // 結帳讀本次 SOAP「西藥(本次變動)」文字格(Ting 2026-12-28)
-  const read2 = (note, kase) => { const a = NEW.AVS.assessSafety({ kase: kase || {}, note }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).join()].join("/"); };
+  const read2 = (note, kase) => { const a = NEW.AVS.assessSafety({ kase: kase || {}, note }); return [[...a.offer].map((t) => t.replace("safety.", "")).join(), NEW.AVS.describeSafety(a).map((l) => l.tone).filter((t) => t !== "meds").join()].join("/"); };
   for (const [t, want] of [["Eliquis 5 mg twice daily", AC1 + "/active"], ["可邁丁", AC1 + "/review"], ["阿士匹靈 100mg", AP1 + "/review"], ["stopped Plavix last week", AP1 + "/review"], ["start Eliquis next week", AC1 + "/review"],
     ["no warfarin", "/cleared"], ["aspirin allergy", "/allergy"], ["5-ASA", "/"], ["Letrozole CD3-7, progesterone support", "/"], ["", "/"]])
     check(`本次西藥文字/${JSON.stringify(t)}`, () => read2({ westernMeds: t }) === want || read2({ westernMeds: t }));
