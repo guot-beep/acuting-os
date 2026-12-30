@@ -23,6 +23,13 @@
 - 水道:筋縮、水分、陰陵泉的位置與歸經更正(中文;英文配穴欄本來就是殘骸,沒動)。
 - 紅旗連結總數 191→195;連結檢查只數 legacy 條目,新拆的不算進舊數。
 
+## 2026-12-29 — 存檔穩定化:重複病例、草稿遺失、console 病人資料、英文頂端格警告(Claude;SOL CLAUDE-STABILITY-01)
+- 在 main 7e28ca4e 重現後才修。STATE-04、STATE-03、PRIV-01:edc00afd;SAFE-02:a19b43a6。SAFE-01(de87db0a)已由整合控制器併入 main,覆核 59/59、13/13、355/355。SAFE-03(GV1 英文解剖)維持 HOLD,沒動。
+- 比報告多找到的:寫進去但回應丟了會說「沒有寫入」;兩個分頁還原同一份草稿會變兩筆;SAFE-02 是 948 穴漏 912 穴,不只 GV1;草稿還原失敗時 console 會帶出一段病歷原文。
+- 測試:`scripts/test-save-idempotency.js`(進 CI)、`scripts/validate-save-integrity.js`(要瀏覽器,10 個情境)。
+- PRIV-02 只有設計稿 `docs/PRIV02_DRAFT_SAFETY_DESIGN_2026-12-29.md`,等 Ting 核准。
+- 沒動 Worker、沒部署、沒解除凍結。
+
 ## 2026-12-29 — 中藥卡點名西藥、系統卻沒提醒:補 18 張 24 個旗標(Claude 主線)
 
 - 掃 366 張中藥卡的禁忌與注意,找「點名西藥類別、實跑引擎卻沒有提醒」的;115 筆候選裡有不少只是「這味藥利尿」,不是併用警告。

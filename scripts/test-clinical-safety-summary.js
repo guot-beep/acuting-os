@@ -87,7 +87,7 @@ assert(gate > 0 && gate < save.indexOf("clinicalCases = clinicalCases.map"), "�
 {
   const box = { hidden: true }, c = { console: { error() {} }, soapCarryReview: box, soapCarryAck: new Set(), SOAP_CARRY_FORWARD_FIELDS: opts.fields, SOAP_CARRY_FORWARD_MARKER: mark, AcuTingClinicalSafetySummary: S, drawn: null };
   c.renderSoapCarryReview = (rows) => { c.drawn = rows; };
-  vm.createContext(c); vm.runInContext(extractFunctions(app, ["reviewCarriedSoap"]), c);
+  vm.createContext(c); vm.runInContext(extractFunctions(app, ["errorKind", "reviewCarriedSoap"]), c);
   const note = carry(full);
   ok("第一次按儲存 → 停下來列出", [c.reviewCarriedSoap(note, full), c.drawn.length], [true, all.length]);
   c.soapCarryAck = new Set(c.drawn.map((r) => r.key));

@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const { extractFunctions } = require("./lib/extract-app-functions.js");
 const ROOT = path.resolve(__dirname, "..");
 const src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8").replace(/\r\n/g, "\n");
-const FNS = ["needling361Text", "adapt361Record", "needlingDepthConflict", "withholdDepth", "needlingArticle", "moxaProhibited", "moxaDisputeLines", "moxaHeroFact", "inferMoxaText", "moxaTextEn", "heroFact"];
+const FNS = ["needling361Text", "adapt361Record", "needlingDepthConflict", "withholdDepth", "needlingArticle", "moxaProhibited", "moxaDisputeLines", "heroCautionEn", "moxaHeroFact", "inferMoxaText", "moxaTextEn", "heroFact"];
 const code = extractFunctions(src, FNS);
 const load = (mutate = (s) => s) => {
   const out = mutate(code); if (mutate.length && mutate.name === "broken" && out === code) throw new Error("負控沒有改到程式,測試無效");

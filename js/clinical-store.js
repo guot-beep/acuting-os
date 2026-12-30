@@ -277,7 +277,8 @@
       const clash = env.patients.find((p) => p.id === id);
       if (clash && clash.patientCode !== code) {
         leftover.push(code);
-        console.error(`syncPendingPatients: patient id collision for code "${code}" vs existing "${clash.patientCode}" — minting refused, code left pending`);
+        // 不寫病人編號:console 會被截圖、貼給別人。要知道是哪一位,看 pending_patient_codes。
+        console.error(`syncPendingPatients: patient id collision at ${id} — minting refused, 1 code left pending`);
         continue;
       }
       if (existingIds.has(id)) continue;   // 已存在同 code 同 id:冪等
