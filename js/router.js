@@ -595,13 +595,12 @@
   const collections = {herb:"herbs",formula:"formulas",symptom:"symptoms",comparison:"comparisons",
     condition:"conditionCanon",pharm:"pharmDrugs",pattern:"patternLibrary",supp:"supplementRecords",exam:"clinicalExams"};
   function searchLabels(root) {
-    const k = window.ACUTING_KNOWLEDGE;
-    if (!k || !english()) return;
+    if (!window.AcuTingKnowledge?.ready() || !english()) return;
     for (const item of root.querySelectorAll(".gr-item:not([data-kind='case'])")) {
       const {kind, id, code} = item.dataset;
       const name = item.querySelector(".gr-item__name");
       const sub = item.querySelector(".gr-item__sub");
-      const record = k[collections[kind]]?.records?.find(r => r.id === id);
+      const record = window.AcuTingKnowledge.find(collections[kind], id);
       if (!name || !hasHan(name.textContent + (sub?.textContent || ""))) continue;
       const label = record?.name_en || record?.title_en || record?.pinyin ||
         (kind === "point" && name.querySelector("small")?.textContent);

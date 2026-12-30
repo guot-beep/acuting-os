@@ -10,7 +10,7 @@
   if (!UI || !C || !modules.length) { console.error("衛教載入失敗:結帳照常,沒有衛教那一段"); return; }
   const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0")).join("-"); };
   const current = () => modules.filter((m) => C.isCurrent(m, today()));   // 過了複審日就不新發;舊定稿照紀錄重印
-  const registry = () => window.ACUTING_KNOWLEDGE?.redFlagRegistry?.records || [];
+  const registry = () => window.AcuTingKnowledge?.records("redFlagRegistry") || [];
   const visits = new Map();   // 每次就診:挑了什麼、答了什麼。只在這一頁的記憶體裡,重新整理就要重問。
   const LINKS = ["westernConditionLinks", "easternDiseaseLinks", "symptomLinks", "tcmPatternSelections"];
   /* 警訊選項:這次病歷連到的病症(或醫師自己挑的主題)在紅旗登記檔裡的每一條,等級照登記檔。

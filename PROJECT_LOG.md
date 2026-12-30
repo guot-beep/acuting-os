@@ -14,6 +14,12 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
+## 2026-12-30 — 統一讀資料介面第二批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
+
+- `app.js` 直接讀 `ACUTING_KNOWLEDGE` 從 54 處降到 9 處,剩下的都是把整份知識庫交給引擎;`router.js`、`patient-education-checkout.js` 也改接。畫面與資料不變。
+- `AcuTingKnowledge` 加 `collection()`。12 支測試的假環境改接真的模組(`scripts/lib/attach-knowledge-read.js`),斷言沒有放寬。
+- 重現:`node scripts/test-knowledge-read.js`。
+
 ## 2026-12-30 — SOL S10 入庫 101 條(Ting「上」)
 
 - 杏仁:刪苦杏仁苷抗癌標籤與機轉,注意事項最前面加三條氰化物警告。紫蘇子、佛手、高良薑、代赭石:刪「臨床用於治療腫瘤」,加不可取代標準治療;代赭石另加微量砷。
