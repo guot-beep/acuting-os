@@ -3677,6 +3677,10 @@
       return `<div class="k-source-links k-condition-source-links">${rendered}</div>`;
     };
 
+    window.addEventListener("hashchange", () => {
+      const overlay=document.getElementById("patternDetailModalOverlay");
+      if(overlay?.classList.contains("is-open") && overlay.dataset.originHash!==location.hash) overlay.classList.remove("is-open");
+    });
     let patternLangMode = isEnglishMode() ? "en" : "zh";
 
     function openPatternBigCardModal(p, langMode = patternLangMode) {
@@ -3688,6 +3692,8 @@
         document.body.appendChild(modal);
       }
 
+      if (!modal.contains(document.activeElement)) modal.returnFocus=document.activeElement;
+      modal.dataset.originHash=location.hash;
       const isEn = langMode === "en";
       const manifests = isEn
         ? firstNonEmptyList(p.key_manifestations_en, p.key_signs_en, p.key_manifestations_zh, p.key_signs_zh)
@@ -3823,7 +3829,7 @@
             <div class="k-big-card-section">
               <h3>${isEn ? "4. Primary Treatment & Links" : "4. 代表方藥與針灸處方 Primary Treatment & Links"}</h3>
               ${formulas.length ? `<p><strong>💊 ${isEn ? "Primary Formulas:" : "代表方劑："}</strong> ${formulas.map(id => entityCardExists(id)
-                  ? `<a href="#formulaSection" class="k-entity-chip" onclick="document.getElementById('patternDetailModalOverlay').classList.remove('is-open')">💊 ${esc(entityLabel(id))}</a>`
+                  ? `<a href="#formulaSection" class="k-entity-chip" data-pattern-ref="formula" data-pattern-id="${esc(id)}">💊 ${esc(entityLabel(id))}</a>`
                   /* 卡不存在就不要給連結:那個 <a> 會關掉大卡、跳到方劑列表,而那張方在列表裡也找不到。 */
                   : `<span${unresolvedChipAttrs(id, "尚無方劑卡", "no formula card yet")}>💊 ${esc(entityLabel(id))} ⚠</span>`
                 ).join(" ")}</p>` : ""}
@@ -3840,7 +3846,7 @@
                 return t ? `<p class="k-point-rationale"><strong>${isEn ? "Why these points:" : "配穴理由："}</strong> ${esc(t)}</p>` : "";
               })()}
               ${conditions.length ? `<p><strong>🏥 ${isEn ? "Biomedical Mapping:" : "西醫對應："}</strong> ${conditions.map(id => entityCardExists(id)
-                  ? `<span class="k-tag">${esc(entityLabel(id))}</span>`
+                  ? `<a href="#conditionGraph" class="k-tag" data-pattern-ref="condition" data-pattern-id="${esc(id)}">${esc(entityLabel(id))}</a>`
                   : `<span${unresolvedChipAttrs(id, "尚無病症卡", "no condition card yet")}>${esc(entityLabel(id))} ⚠</span>`
                 ).join(" ")}</p>` : ""}
             </div>
@@ -3888,6 +3894,8 @@
         }
       }
       modal.classList.add("is-open");
+      modal.tabIndex=-1;
+      modal.focus({preventScroll:true});
 
       // Bind language switcher inside Big Card Modal
       document.getElementById("bigCardLangSwitcher")?.addEventListener("click", (e) => {
@@ -3897,12 +3905,23 @@
         openPatternBigCardModal(p, newLang);
       });
 
-      document.getElementById("patternModalCloseBtn").addEventListener("click", () => {
+      const close = () => {
         modal.classList.remove("is-open");
-      });
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("is-open");
-      });
+        if (modal.dataset.originHash===location.hash && modal.returnFocus?.isConnected) modal.returnFocus.focus({preventScroll:true});
+      };
+      document.getElementById("patternModalCloseBtn").onclick=close;
+      modal.onclick=e=>{
+        const link=e.target.closest("[data-pattern-ref]");
+        if(link) {
+          e.preventDefault();
+          const {patternRef:kind,patternId:id}=link.dataset;
+          modal.classList.remove("is-open");
+          if(kind==="formula") globalThis.ACUTING_KNOWLEDGE_API?.openDetail?.(kind,id);
+          else if(kind==="condition") globalThis.ACUTING_KNOWLEDGE_API?.openConditionPreview?.(id);
+        } else if(e.target===modal) close();
+      };
+      modal.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();close();}};
+
     }
 
     const renderPatternCard = (p, langMode = patternLangMode) => {

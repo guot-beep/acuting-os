@@ -8666,7 +8666,7 @@ body[data-active-ws="journal"] .workspace-shortcuts a[href="#ws/journal"] { colo
 .case-tag-key { color: var(--muted); min-width: 3.4rem; font-size: 0.8rem; }
 .case-tag-key-inline { margin-left: 0.6rem; min-width: 0; }
 .case-tag-empty { color: var(--muted); font-size: 0.8rem; }
-.case-tier-pick { display: inline-flex; gap: 0.3rem; }
+.case-tier-pick { display: inline-flex; flex-wrap: wrap; min-width: 0; gap: 0.3rem; }
 .case-tier-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 0.15rem 0.75rem; color: var(--muted); font-size: 0.82rem; box-shadow: none; }
 .case-tier-btn.tier-focus[aria-pressed="true"] { background: var(--tier-focus); border-color: var(--tier-focus); color: #fff; }
 .case-tier-btn.tier-complex[aria-pressed="true"] { background: var(--tier-complex); border-color: var(--tier-complex); color: #fff; }
@@ -10256,3 +10256,27 @@ body[data-active-ws="study"] .workspace-shortcuts a[href="#ws/study"] { backgrou
 .lq-audit p, .lq-audit ul { color:var(--muted); line-height:1.6; margin:.3rem 0 .8rem; }
 .lq-audit h4 { margin:.65rem 0; font-size:1rem; }
 .lq-audit ul { padding-left:1.25rem; }
+
+/* Rectification 03: let enlarged text reflow without clipping content. */
+body:not(.nav-open) .nav-panel { display:none; }
+.k-grid { grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); }
+.k-grid-wide { grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); }
+.case-detail-panel, .case-detail-head, .case-detail-head > *, .case-workspace,
+.case-timeline-track, .agent-exposure-actions { min-width:0; max-width:100%; }
+.case-detail-panel :is(p,small,span,summary,button) { overflow-wrap:anywhere; }
+.case-sum-chip { white-space:normal; flex-wrap:wrap; max-width:100%; }
+@media(max-width:860px){
+ [data-workspace="cases"] :is(button,summary), .agent-exposure-actions button {min-height:44px;min-width:44px;}
+ [data-workspace="cases"] a {min-height:24px;min-width:24px;display:inline-flex;align-items:center;flex-wrap:wrap;}
+ #pharmRecall {min-width:24px;min-height:24px;}
+ .k-toolbar {grid-template-columns:minmax(0,1fr);}
+ .k-toolbar > *, .case-toolbar > *, .case-detail-head > * {min-width:0;max-width:100%;}
+ .case-detail-head .case-actions > button {min-width:min(8.5rem,100%);}
+ .agent-exposure-actions {display:flex;flex-wrap:wrap;gap:.4rem;}
+ .case-timeline-track {flex-wrap:wrap;}
+}
+
+@media(max-width:860px){
+ .topbar .workspace-shortcuts {display:flex;flex-wrap:wrap;min-width:0;width:100%;gap:6px;}
+ .topbar .workspace-shortcuts a {flex:1 1 4rem;min-width:44px;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;}
+}
