@@ -1,0 +1,26 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "sol_s10",
+  "batch": "new_flags",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "basis": {
+    "ting": "「上」(Ting 2026-12-30,主線視窗;回答「要我把 S10 這 101 條寫成核准檔、套用並推上 main 嗎」,含先前列出的四處 Claude 判斷)",
+    "sol_and_clinical_safety": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md(6.2 Sol,逐題改字);Claude 判斷處見 data/staging/sol_s10_20261230/NOTES.md",
+    "architecture": "既有欄位;2 條新紅旗沿用登記檔格式"
+  },
+  "approvals": {
+    "sol_s10.rf.trigger_finger.local_swelling_same_day": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10.rf.achilles_tendinopathy.after_fluoroquinolone_course": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}

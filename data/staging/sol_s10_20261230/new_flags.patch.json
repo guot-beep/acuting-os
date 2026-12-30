@@ -1,0 +1,96 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s10",
+  "batch": "new_flags",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "2674970d",
+  "scope": "SOL S10 六題修正(未核准)",
+  "created_at": "2026-12-30",
+  "items": [
+    {
+      "item_id": "sol_s10.rf.trigger_finger.local_swelling_same_day",
+      "op": "add_record",
+      "collection": "red_flags",
+      "record_id": "rf.trigger_finger.local_swelling_same_day",
+      "record": {
+        "id": "rf.trigger_finger.local_swelling_same_day",
+        "entity_id": "cond.trigger_finger",
+        "trigger_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+        "trigger_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation.",
+        "tier": "urgent_referral",
+        "evidence": [
+          {
+            "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+            "source_org": "AAFP",
+            "page_title": "Acute Hand Infections",
+            "section": "Pyogenic Flexor Tenosynovitis",
+            "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+            "retrieved_at": "2026-12-30",
+            "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+            "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+          },
+          {
+            "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+            "source_org": "StatPearls",
+            "page_title": "Pyogenic Flexor Tenosynovitis",
+            "section": "Main text",
+            "quote_en": "Fever is present in only 17% of affected patients.",
+            "retrieved_at": "2026-12-30",
+            "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+            "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+          }
+        ],
+        "review_status": "draft",
+        "authored_by": "claude (SOL S10)"
+      },
+      "reason": "SOL S10-5a",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://www.aafp.org/afp/2019/0215/p228",
+          "citation": "AAFP — Acute Hand Infections"
+        },
+        {
+          "type": "url",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "citation": "StatPearls — Pyogenic Flexor Tenosynovitis"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.after_fluoroquinolone_course",
+      "op": "add_record",
+      "collection": "red_flags",
+      "record_id": "rf.achilles_tendinopathy.after_fluoroquinolone_course",
+      "record": {
+        "id": "rf.achilles_tendinopathy.after_fluoroquinolone_course",
+        "entity_id": "cond.achilles_tendinopathy",
+        "trigger_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+        "trigger_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop.",
+        "tier": "urgent_referral",
+        "evidence": [
+          {
+            "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+            "source_org": "DailyMed (FDA label)",
+            "page_title": "Ciprofloxacin tablets",
+            "section": "5.2 Tendinitis and Tendon Rupture",
+            "quote_en": "Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy.",
+            "retrieved_at": "2026-12-30",
+            "supports_flag_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+            "supports_flag_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop."
+          }
+        ],
+        "review_status": "draft",
+        "authored_by": "claude (SOL S10)"
+      },
+      "reason": "SOL S10-5b",
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "citation": "DailyMed (FDA label) — Ciprofloxacin tablets"
+        }
+      ]
+    }
+  ]
+}
