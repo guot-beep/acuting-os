@@ -679,8 +679,7 @@
       "monitoring_requirements_en": "Regular INR monitoring is required. For many indications, the therapeutic INR range is 2.0–3.0. For mechanical prosthetic valves, targets depend on valve type, position, and patient-specific thromboembolic risk. The cited label recommends a target INR of 2.5 (range 2.0–3.0) for bileaflet mechanical valves or Medtronic Hall tilting-disc valves in the aortic position in patients with sinus rhythm and no left atrial enlargement. A target INR of 3.0 (range 2.5–3.5) is listed for tilting-disc or bileaflet valves in the mitral position and for caged-ball or caged-disc valves. Individual targets should follow current valve-specific clinical guidelines.",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "procedural_safety",
-        "warfarin_inr_monitoring"
+        "procedural_safety"
       ],
       "acupuncture_note_zh": "禁忌明列「有無法控制出血風險的操作」—— 這一條直接涵蓋侵入性針刺的判斷。臨床上必須先確認 INR 與最近一次抽血日期。標籤未針對針刺給數值門檻,不要自行設一個。",
       "tcm_relation_note_zh": "使用華法林患者如有皮膚易瘀斑、齒齦出血、尿血或黑便，應立即評估 INR 並排除嚴重出血風險，切勿單純診斷為血熱妄行或脾不統血。",
@@ -4691,20 +4690,7 @@
       "boxed_warning_checked_note_en": "Per the DailyMed SPL (checked 2026-08-11, setid ef4e97a7-cd18-47a9-a016-2eca5481a87e), no boxed-warning section (LOINC 34066-1) is coded.",
       "monitoring_requirements_zh": "依臨床需要監測苯妥英血中濃度。一般總濃度範圍為 10–20 mcg/mL，游離濃度範圍為 1–2 mcg/mL。腎病、肝病或低白蛋白血症患者應以游離濃度作為監測依據。注意血液及肝功能異常，並維持良好口腔衛生。",
       "renal_considerations_zh": "腎病可能增加苯妥英的游離比例；治療藥物監測應以血清游離濃度為依據。",
-      "hepatic_considerations_zh": "肝病可能增加苯妥英的游離比例及藥物毒性風險；應監測血清游離濃度與臨床毒性徵象。",
-      "herb_drug_interactions_graded": [
-        {
-          "with": "supp.folate",
-          "with_label_en": "Folic acid",
-          "with_label_zh": "葉酸",
-          "effect_en": "The label lists folic acid among agents that may decrease phenytoin serum levels",
-          "effect_zh": "標籤把葉酸列為可能降低苯妥英血中濃度的藥物之一",
-          "evidence": "documented_clinical",
-          "sources": [
-            "dailymed:ef4e97a7-cd18-47a9-a016-2eca5481a87e#DRUG_INTERACTIONS"
-          ]
-        }
-      ]
+      "hepatic_considerations_zh": "肝病可能增加苯妥英的游離比例及藥物毒性風險；應監測血清游離濃度與臨床毒性徵象。"
     },
     {
       "id": "drug.carbamazepine",
@@ -8612,8 +8598,7 @@
       "pregnancy_lactation_en": "Use of NSAIDs, including ibuprofen, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Limit dose/duration between about 20 and 30 weeks gestation; avoid use at about 30 weeks gestation and later. First/second-trimester observational data on other embryofetal risks are inconclusive; animal data show prostaglandin synthesis inhibitors can increase pre/post-implantation loss.",
       "pregnancy_lactation_zh": "NSAID(含布洛芬)可能造成胎兒動脈導管早閉及胎兒腎功能異常,導致羊水過少,部分病例併發新生兒腎功能損傷。妊娠約 20 至 30 週間應限制劑量與療程;妊娠約 30 週起及之後應避免使用。第一/第二孕期其他胚胎-胎兒風險之觀察性資料尚無定論;動物資料顯示前列腺素合成抑制劑可能增加著床前後之胚胎流失。",
       "integrative_clinical_flags": [
-        "bleeding_risk",
-        "nsaid"
+        "bleeding_risk"
       ],
       "acupuncture_note_zh": "NSAID 抑制血小板功能,標籤本身雖未針對針刺給出數據,但出血/瘀傷風險與抗凝血劑併列討論(見 warfarin 卡片交互作用),臨床上長期或高劑量使用 NSAID 之患者接受侵入性針刺、放血或拔罐前應評估出血傾向。",
       "tcm_relation_note_zh": "NSAID 消炎止痛之目的與中醫「活血化瘀」「清熱消腫」等治法有部分交集,但不構成一對一等同;妊娠中後期 NSAID 之胎兒風險為西醫明確禁忌,中醫止痛方劑併用時應留意不可取代此安全考量。",
@@ -8820,9 +8805,7 @@
       "pregnancy_lactation_en": "Limit use of NSAIDs, including naproxen, between about 20 and 30 weeks gestation due to oligohydramnios/fetal renal dysfunction risk; avoid use at about 30 weeks gestation and later due to premature ductus arteriosus closure risk.",
       "pregnancy_lactation_zh": "NSAID(含萘普生)於妊娠約 20 至 30 週間應限制使用,因有羊水過少/胎兒腎功能異常風險;妊娠約 30 週起及之後應避免使用,因有動脈導管早閉風險。",
       "integrative_clinical_flags": [
-        "bleeding_risk",
-        "nsaid",
-        "electrolyte_hyperkalemia"
+        "bleeding_risk"
       ],
       "acupuncture_note_zh": "NSAID 抑制血小板功能;標籤未針對針刺給出數據,但出血/瘀傷風險已於 warfarin 卡片交互作用中列名,長期或高劑量使用者接受侵入性針刺、放血或拔罐前應評估出血傾向。",
       "tcm_relation_note_zh": "NSAID 消炎止痛之目的與中醫「活血化瘀」「清熱消腫」等治法有部分交集,但不構成一對一等同;妊娠中後期 NSAID 之胎兒風險為西醫明確禁忌,不因中醫止痛方劑併用而放鬆此警戒。",
@@ -9343,9 +9326,7 @@
       "pregnancy_lactation_en": "Use of NSAIDs, including celecoxib, can cause premature closure of the fetal ductus arteriosus and fetal renal dysfunction leading to oligohydramnios and, in some cases, neonatal renal impairment. Limit dose/duration between about 20 and 30 weeks gestation; avoid use at about 30 weeks gestation and later. Lactation: limited data from 3 published reports (12 breastfeeding women) showed low levels of celecoxib in breast milk (calculated average infant dose 10-40 mcg/kg/day, <1% of weight-based therapeutic dose for a 2-year-old).",
       "pregnancy_lactation_zh": "NSAID(含塞來昔布)可能造成胎兒動脈導管早閉及胎兒腎功能異常,導致羊水過少,部分病例併發新生兒腎功能損傷。妊娠約 20 至 30 週間應限制劑量與療程;妊娠約 30 週起及之後應避免使用。哺乳:3 篇已發表報告(共 12 位哺乳婦女)之有限資料顯示乳汁中塞來昔布濃度低(推算嬰兒平均每日劑量 10-40 mcg/kg,低於 2 歲兒童體重校正治療劑量之 1%)。",
       "integrative_clinical_flags": [
-        "bleeding_risk",
-        "nsaid",
-        "electrolyte_hyperkalemia"
+        "bleeding_risk"
       ],
       "acupuncture_note_zh": "COX-2 選擇性抑制劑對血小板功能影響相對較小,但仍屬 NSAID 類別黑框警語涵蓋之心血管/腸胃出血風險;標籤未針對針刺給出數據,長期使用者接受侵入性治療前仍應評估整體出血/心血管風險。",
       "tcm_relation_note_zh": "塞來昔布消炎止痛之目的與中醫「活血化瘀」「清熱消腫」等治法有部分交集,但不構成一對一等同;含磺胺過敏史之患者為西醫明確禁忌,問診時應主動詢問磺胺藥物過敏史。",
@@ -11037,8 +11018,7 @@
       "monitoring_note_en": "In an open-label controlled study, liver transaminase elevations were observed more frequently with diclofenac than with other NSAIDs. Monitor blood pressure at initiation and throughout treatment, and assess renal function according to individual risk and clinical need, especially in patients with renal impairment, heart failure, dehydration, or hypovolemia. For when to check liver transaminases, see Monitoring requirements.",
       "integrative_clinical_flags": [
         "bleeding_risk",
-        "electrolyte_hyperkalemia",
-        "nsaid"
+        "electrolyte_hyperkalemia"
       ]
     }
   ]

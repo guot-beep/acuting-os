@@ -31,9 +31,7 @@
     "thyroid_hormone_therapy": { "name_zh": "甲狀腺素藥物", "name_en": "Thyroid hormone therapy" },
     "blood_pressure_medication": { "name_zh": "降血壓藥物", "name_en": "Blood pressure medication" },
     "hypercalcemia_risk": { "name_zh": "高血鈣風險", "name_en": "High calcium risk" },
-    "vitamin_b12_lowering": { "name_zh": "可能降低維生素 B12", "name_en": "May lower vitamin B12" },
-    "nsaid": { "name_zh": "非類固醇消炎藥", "name_en": "NSAID" },
-    "warfarin_inr_monitoring": { "name_zh": "華法林:須監測 INR", "name_en": "Warfarin: INR monitoring" }
+    "vitamin_b12_lowering": { "name_zh": "可能降低維生素 B12", "name_en": "May lower vitamin B12" }
   },
   "supplement_flag_labels": {
     "hypercalcemia_medication_review": { "name_zh": "高血鈣相關用藥:須評估", "name_en": "High-calcium medication: review needed" },
@@ -139,14 +137,6 @@
     "blood_pressure_medications_review": { "name_zh": "血壓藥:須評估", "name_en": "Blood pressure medications: review needed" }
   },
   "risk_classes": [
-    {
-      "id": "warfarin_response",
-      "name_zh": "華法林藥效類",
-      "name_en": "Warfarin response",
-      "drug_flags": ["warfarin_inr_monitoring"],
-      "herb_flags": [],
-      "supplement_flags": ["warfarin_case_reports"]
-    },
     {
       "id": "blood_pressure_therapy",
       "name_zh": "降血壓用藥類",
@@ -255,7 +245,7 @@
       "id": "high_potassium",
       "name_zh": "高血鉀類",
       "name_en": "High potassium",
-      "drug_flags": ["electrolyte_hyperkalemia", "nsaid"],
+      "drug_flags": ["electrolyte_hyperkalemia"],
       "herb_flags": [],
       "supplement_flags": ["ckd_hyperkalemia"]
     },
