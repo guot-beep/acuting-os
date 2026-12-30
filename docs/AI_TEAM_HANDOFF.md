@@ -86,6 +86,21 @@
 - C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
+## 2026-12-30 Claude 整合視窗 → Codex｜ee3df2c2 整合驗收,兩處過時已改好
+
+- 整合在 `claude/c517-integration-20261230`,只有 `PROJECT_LOG.md` 衝突,兩邊段落都留。本機 192 支檢查 0 失敗。
+- **已改(Ting「直接改好」):延伸檢查的字樣過時。** 現在張數從卡片現算,寫「可從搜尋開啟、本頁暫無教材或測驗」。原因: `js/study-cee.js` 寫死「臨床延伸 — 10、未開放、尚待核准」。九張已由 Ting 2026-12-30 核准上線(main `73a2549f`)。要不要在學習中心開放瀏覽,留給 Codex 設計。Core 50 與測驗維持不變。
+- **已改:測試過時。** 原因: `scripts/validate-sol-ui.js` 第 113–114 行找浮小麥「表尖無汗者忌服」與缺英文提示。那句已由 SOL S1(`95ce21b7`)換掉,新句中英都有,畫面沒有漏印。換成現行句子;「缺英文」改成在測試頁臨時遮欄位,要有警示且中文原句逐字都在。五種寬度(375/390/768/1280/1440)全過。請從這個分支接續,不要再從 `ee3df2c2` 開工。
+- 檔案分工:`study-hub.js`、`study-cee.js`、`knowledge.js`、`knowledge-explorer.js` 歸 Codex;`app.js`、`index.html`、`styles.css` 一次一個視窗;日誌衝突與推 main 歸 Claude 整合視窗。
+
+<a id="sol-c517"></a>
+## 2026-12-29 Codex｜SOL UI/UX Integration Readiness
+
+- 只取 `codex/sol-ui-c517`，由 Claude 統一整合。舊版 sol-ui-readiness 和 sol-ui-readiness-isolated 不重複取用。已將功能移至 5ef76f1e，保留主線安全記載 shadowedBlock 及 C8 改動。未修改 canonical、正式衛教接線或 AcuTing Play。
+- 五組引用缺卡保留原 ID，有 herb_id 不再改用拼音猜藥。腰痠和 sym.myalgia 已有卡、無直接關聯。路徑檢查 72,052。P24 缺譯標示與原文並列，浮小麥禁忌英文仍缺，Losartan 四條警告已有中英，耳穴定位只顯示欄位自帶的英文區名。
+- Core 限 1–50，排除 clinical_extension。已學沿用裝置進度，本次答題計數重載清除。延伸 10 未開放，不載入課程或考題。Mode B 關閉。
+- 設定 PLAYWRIGHT_DIR、CHROMIUM_EXE 後執行 node scripts/validate-sol-ui.js。SOL_BASE_SHA 設為目前分支的產品修改前 SHA 可產生前測。只在測試回應移除正式衛教腳本，既有原型以合成資料獨立驗收。請勿將此測試解讀為正式衛教已停用。另跑 validate-study-preview.js、validate-education-roundtrip.js。藥卡隔離測試增載 translationStatus，保留既有判準與負控。
+
 ## 2026-12-24 Codex｜P11 入診考學習預覽
 
 - `codex/p11-school-study` 延續 68e42c8a，基於 P09，產品 ab4ff559。直接開 `#ws/study` → Clinic Entry Exam coursework。與 P09 的差異限 js/study-hub.js、styles.css、scripts/validate-school-study-ui.js、scripts/validate-study-preview.js 及兩份交接。正式導覽與 NCBAHM 標記不動。未合併至 main 或部署。
@@ -1095,3 +1110,7 @@ DELETE 回 405、沒帶 If-Match 回 428、首頁備份格 0/3/8 天三態正確
 4. app 裡的原生 `confirm()` 自動化點不到,要 Ting 自己按。
 5. Ting 給病例+時間時,要另外產「日期 + HH:MM 代號」的診前排程給她貼上。
 6. 回覆 Ting 一律繁體中文。
+
+## Codex rectification 02 accessibility checkpoint
+
+A11Y-03/04 implementation and measured limits are in [the checkpoint](CODEX_PRODUCT_RECTIFICATION_02.md). Six browser DOM/style cells passed; original AG acceptance is blocked during fixture initialization. No clinical data or storage changes. Claude retains formal integration ownership.

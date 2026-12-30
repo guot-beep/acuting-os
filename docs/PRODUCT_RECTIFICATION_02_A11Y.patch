@@ -1,0 +1,15 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -1002 +1002 @@
+-        <div id="caseSaveError" class="save-error-msg" hidden></div>
++        <div id="caseSaveError" class="save-error-msg" role="alert" aria-atomic="true" hidden></div>
+@@ -1217 +1217 @@
+-        <div id="soapSaveError" class="save-error-msg" hidden></div>
++        <div id="soapSaveError" class="save-error-msg" role="alert" aria-atomic="true" hidden></div>
+diff --git a/styles.css b/styles.css
+--- a/styles.css
++++ b/styles.css
+@@ -6491 +6491 @@
+-.k-entity-chip small { font-size: 0.72rem; font-weight: 600; opacity: 0.7; }
++.k-entity-chip small { font-size: 0.72rem; font-weight: 600; opacity: 1; color: #234c60; }
