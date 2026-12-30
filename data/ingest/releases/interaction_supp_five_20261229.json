@@ -1,0 +1,263 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "interaction_supp_five_20261229",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "landed_range": "fcf836bd..d42fa91b",
+  "note": "事後補登。推 main 之前 Ting 已放行;當時沒有寫進 repo。SOL 沒有審過這批內容。",
+  "basis": {
+    "ting": {
+      "quote": "CI 綠了就推上正式站，核對後再回報",
+      "at": "2026-12-29T23:22:34Z",
+      "where": "主線視窗(session 823b7f3b)的對話",
+      "reconfirmed": {
+        "quote": "確認，補紀錄並併入",
+        "at": "2026-12-30",
+        "where": "P0 治理視窗(題目寫明四筆維持上線、SOL 未審)"
+      }
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ting_accepts_quote": "確認，補紀錄並併入"
+    }
+  },
+  "commits": [
+    "5fa9610aaf02"
+  ],
+  "items": [
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "#drug_flag_labels",
+      "field": "value",
+      "after_sha": "6a5d95a0e65ca1d7"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "#supplement_flag_labels",
+      "field": "value",
+      "after_sha": "895caaf98765fd9d"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "blood_pressure_therapy",
+      "field": "*",
+      "after_sha": "678796854c33fa38"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "high_calcium",
+      "field": "*",
+      "after_sha": "2417163cc9e5d9c4"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "vitamin_b12",
+      "field": "*",
+      "after_sha": "a79fb75e82494a09"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.furosemide",
+      "field": "field_sources",
+      "after_sha": "efcc569f9ad35c65"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.furosemide",
+      "field": "integrative_clinical_flags",
+      "after_sha": "60738c412f0ecb00"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.hydrochlorothiazide",
+      "field": "field_sources",
+      "after_sha": "7b1d2420bda3eb0f"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.hydrochlorothiazide",
+      "field": "integrative_clinical_flags",
+      "after_sha": "06d98b337d78f94c"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.spironolactone",
+      "field": "field_sources",
+      "after_sha": "5e2fbb5978898d7e"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.spironolactone",
+      "field": "integrative_clinical_flags",
+      "after_sha": "bf1fc6d6d4c816b0"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.losartan",
+      "field": "field_sources",
+      "after_sha": "bc443b3c5ac087e6"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.losartan",
+      "field": "integrative_clinical_flags",
+      "after_sha": "d535b848e3f907e5"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.lisinopril",
+      "field": "integrative_clinical_flags",
+      "after_sha": "abfe1f963d7a7ddd"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.metoprolol",
+      "field": "integrative_clinical_flags",
+      "after_sha": "fc6dbea3694e859e"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.amlodipine",
+      "field": "field_sources",
+      "after_sha": "47781baad839eabf"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.amlodipine",
+      "field": "integrative_clinical_flags",
+      "after_sha": "2ef9dfb80154e674"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.atorvastatin",
+      "field": "herb_drug_interactions_graded",
+      "after_sha": "4f734f76ab306903"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.prazosin",
+      "field": "integrative_clinical_flags",
+      "after_sha": "92be9fe4e9d73aa6"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.propranolol",
+      "field": "integrative_clinical_flags",
+      "after_sha": "fc6dbea3694e859e"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.clonidine",
+      "field": "integrative_clinical_flags",
+      "after_sha": "eea77c328832dc5f"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.diltiazem",
+      "field": "integrative_clinical_flags",
+      "after_sha": "d56284a6dcf8253a"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.atenolol",
+      "field": "field_sources",
+      "after_sha": "46adb304346b9bfe"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.atenolol",
+      "field": "integrative_clinical_flags",
+      "after_sha": "6f11cd648c2cb1c2"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.carvedilol",
+      "field": "field_sources",
+      "after_sha": "293b3c21e7a5e839"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.carvedilol",
+      "field": "integrative_clinical_flags",
+      "after_sha": "9deb5c7c2257a42e"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.letrozole",
+      "field": "herb_drug_interactions_graded",
+      "after_sha": "343bcbfaca8ee32c"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.metformin",
+      "field": "integrative_clinical_flags",
+      "after_sha": "1374fd2707aa3c56"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.metformin",
+      "field": "field_sources",
+      "after_sha": "01538f0b64c25e44"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.omeprazole",
+      "field": "integrative_clinical_flags",
+      "after_sha": "af938eb20d3c8a3a"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.omeprazole",
+      "field": "field_sources",
+      "after_sha": "f243136728753b37"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.pantoprazole",
+      "field": "integrative_clinical_flags",
+      "after_sha": "af938eb20d3c8a3a"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.pantoprazole",
+      "field": "field_sources",
+      "after_sha": "7192d7609bec2f22"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.valsartan",
+      "field": "field_sources",
+      "after_sha": "0ea1a2ce2bb58e64"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.valsartan",
+      "field": "integrative_clinical_flags",
+      "after_sha": "d535b848e3f907e5"
+    },
+    {
+      "file": "data/supplements/supplements.json",
+      "record_id": "supp.vitamin_d3",
+      "field": "key_safety_notes",
+      "after_sha": "c575691b462d8398"
+    },
+    {
+      "file": "data/supplements/supplements.json",
+      "record_id": "supp.b12",
+      "field": "key_safety_notes",
+      "after_sha": "0debd91530bfee1d"
+    },
+    {
+      "file": "data/supplements/supplements.json",
+      "record_id": "supp.ashwagandha",
+      "field": "key_safety_notes",
+      "after_sha": "aa2c9b21bf4b0080"
+    },
+    {
+      "file": "data/supplements/supplements.json",
+      "record_id": "supp.green_tea_extract",
+      "field": "key_safety_notes",
+      "after_sha": "cfd4b990e2e3897b"
+    }
+  ]
+}

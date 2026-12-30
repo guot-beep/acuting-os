@@ -22,6 +22,12 @@
 - 未做:蒲公英 × 利尿劑(待 SOL 確認物種)、26 張卡改寫舊警語(多半是放寬,待 Ting)、B1–B10(SOL 用量用完)。
 - 治理視窗轉達:這類內容暫停推 main,等 Ting 決定。
 
+## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
+
+- 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
+- 新守門 `validate-medical-release-gate.js`(ARCH-P1-11):每一處正式醫學資料變動都要對得到核准過的值。測試 22/22。
+- 隔離備案在 `claude/p0-isolation-standby-20261230`,沒有合併;全退會少 370 對提醒。
+- AG-A 前三輪的 staging 路徑補登在 `docs/ANTIGRAVITY_HANDOFF.md`。
 ## 2026-12-30 — 4 張病名卡的紅旗跟著改急診(Ting「病名卡那 4 條也改標急診」)
 
 - 胃痛、痞滿的胸、下顎、頸、手臂痛;嘔吐的劇烈頭痛合併頸僵;帶下病的疑似異位妊娠。分級改 `emergency`。

@@ -891,6 +891,14 @@ jobs:
           FREEZE_BASE: ${{ github.event.before }}
         run: node scripts/validate-ui-freeze.js
 
+      # ARCH-P1-11(2026-12-30):正式醫學資料每一處變動都要對得到核准紀錄。落 main 時阻擋,分支只報告。
+      - name: medical release gate is not a no-op
+        run: node scripts/test-medical-release-gate.js
+      - name: medical release gate (ARCH-P1-11)
+        env:
+          GATE_BASE: ${{ github.ref == 'refs/heads/main' && github.event.before || '' }}
+        run: node scripts/validate-medical-release-gate.js
+
       - name: D12 clinical contract freeze (additive-only)
         run: node scripts/validate-clinical-contract-freeze.js
 
