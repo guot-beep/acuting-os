@@ -79,19 +79,24 @@ const T = "2026-12-01T00:00:00.000Z";
 {
   const vm = require("vm"), app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
   const fn = (name) => { const i = app.indexOf("\nfunction " + name + "("); if (i < 0) throw new Error("app.js 找不到 " + name); let d = 0; for (let j = app.indexOf(") {", i) + 2; j < app.length; j++) { if (app[j] === "{") d++; else if (app[j] === "}" && --d === 0) return app.slice(i + 1, j + 1); } };
-  const m = new Map(), timers = [];
-  const form = { values: {}, elements: { pulse: { tagName: "INPUT", type: "text", dataset: {} }, advice: { tagName: "TEXTAREA", dataset: {} } }, on: null, addEventListener(e, f) { this.on = f; } };
-  const c = { console, JSON, Date, Object, String, Error, setTimeout: (f) => timers.push(f), localStorage: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }, soapForm: form, caseForm: {}, selectedCaseId: "A", editingSoapId: "1", editingCaseId: null, SOAP_DRAFT_KEY: "S", CASE_DRAFT_KEY: "C", DRAFT_ROWS_KEY: "__r", window: { AcuTingKeepTyping: K }, serializeFormDraft: (f) => JSON.parse(JSON.stringify(f.values)) };
+  const m = new Map(), dialog = { open: true }, leave = []; let full = false;
+  const form = { values: {}, elements: { pulse: { tagName: "INPUT", type: "text", dataset: {} }, advice: { tagName: "TEXTAREA", dataset: {} } }, on: null, closest: () => dialog, addEventListener(e, f) { if (e === "input") this.on = f; } };
+  const c = { console, JSON, Date, Object, String, Error, document: { visibilityState: "hidden", addEventListener: (e, f) => leave.push(f) }, localStorage: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { if (full) throw Object.assign(new Error("滿了"), { name: "QuotaExceededError" }); m.set(k, String(v)); }, removeItem: (k) => m.delete(k) }, soapForm: form, caseForm: {}, selectedCaseId: "A", editingSoapId: "1", editingCaseId: null, SOAP_DRAFT_KEY: "S", CASE_DRAFT_KEY: "C", DRAFT_ROWS_KEY: "__r", window: { AcuTingKeepTyping: K, addEventListener: (e, f) => leave.push(f) }, serializeFormDraft: (f) => JSON.parse(JSON.stringify(f.values)) };
   vm.createContext(c);
-  vm.runInContext(["draftContextOf", "allDrafts", "flushDraft", "readDraft", "writeDraft", "clearDraft", "wireDraftAutosave"].map(fn).join("\n") + "\nwireDraftAutosave(soapForm, 'S', () => selectedCaseId + ':' + (editingSoapId || 'new'));", c);
+  vm.runInContext(["draftContextOf", "allDrafts", "flushDraft", "readDraft", "writeDraft", "clearDraft", "errorKind", "wireDraftAutosave"].map(fn).join("\n") + "\nwireDraftAutosave(soapForm, 'S', () => selectedCaseId + ':' + (editingSoapId || 'new'), null, () => 'soap.new1');", c);
   const open = (cs, id, saved) => { c.selectedCaseId = cs; c.editingSoapId = id; form.values = saved; form.draftBase = JSON.parse(JSON.stringify(saved)); };
-  const type = (k, v) => { form.values[k] = [v]; form.on(); }, tick = () => timers.splice(0).forEach((f) => f());
+  const type = (k, v) => { form.values[k] = [v]; form.on(); };
   open("A", "1", { pulse: [""], advice: [""] }); type("pulse", "病人 A 打一半");
-  open("B", "2", { pulse: [""], advice: [""] }); type("pulse", "病人 B"); tick();          // 一秒內就換人
+  open("B", "2", { pulse: [""], advice: [""] }); type("pulse", "病人 B");
   open("A", "1", { pulse: [""], advice: ["電腦寫完的"] });
-  const a = c.readDraft("S"); check("一秒內換病人:A 的草稿還在,而且不蓋掉電腦存好的醫囑", a && a.fields.pulse[0] === "病人 A 打一半" && a.fields.advice[0] === "電腦寫完的", a);
+  const a = c.readDraft("S"); check("馬上換病人:A 的草稿還在,而且不蓋掉電腦存好的醫囑", a && a.fields.pulse[0] === "病人 A 打一半" && a.fields.advice[0] === "電腦寫完的", a);
   open("B", "2", { pulse: [""], advice: [""] }); check("B 的草稿也在", c.readDraft("S").fields.pulse[0] === "病人 B");
-  type("pulse", "存檔前最後一個字"); c.clearDraft("S"); tick(); check("打完馬上存:不會冒出已存過的草稿", c.readDraft("S") === null);
+  type("pulse", "存檔前最後一個字"); check("打字當下就寫進去,不等計時器也不等關頁(STATE-03)", (m.get("S") || "").includes("存檔前最後一個字"));
+  check("草稿記著這次新增的 id,還原後重送還是同一筆(STATE-04)", c.readDraft("S").newId === "soap.new1");
+  c.clearDraft("S"); dialog.open = false; form.on(); check("存好關窗後補送的 change 不會變成草稿", c.readDraft("S") === null); dialog.open = true;
+  full = true; type("pulse", "空間滿了"); full = false; check("沒寫成的不丟", form.draftPending && form.draftPending.fields.pulse[0] === "空間滿了");
+  leave.forEach((f) => f()); check("關頁前再試一次就寫進去", (m.get("S") || "").includes("空間滿了") && !form.draftPending);
+  c.clearDraft("S");
   open("A", "1", { pulse: [""], advice: [""] }); check("存 B 不會清掉 A 的草稿", !!c.readDraft("S"));
 }
 
