@@ -574,7 +574,8 @@
       "entity_id": "cond.nausea_vomiting",
       "trigger_zh": "劇烈頭痛伴隨頸部僵硬",
       "trigger_en": "Severe headache and stiff neck",
-      "tier": "urgent_referral",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); matches rf.tension_headache.legacy02 and rf.migraine.legacy03 (emergency_referral); not reviewed by SOL",
       "evidence": [
         {
           "source_url": "https://medlineplus.gov/nauseaandvomiting.html",
@@ -3220,8 +3221,8 @@
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); matches the emergency_referral tier of the other suspected-ectopic flags; not reviewed by SOL"
     },
     {
       "id": "rf.pid_chronic.legacy03",
@@ -5023,8 +5024,8 @@
           "supports_flag_en": "Red, hot, severely painful joint with fever → rule out septic arthritis or gout (emergency)"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5178,8 +5179,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out septic arthritis"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5235,8 +5236,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out infection"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5559,8 +5560,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out septic arthritis"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -6156,8 +6157,8 @@
           "supports_flag_en": "Pain in the chest, jaw, neck, or arm"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); possible cardiac or respiratory emergency; the cited NIDDK page says see a doctor right away; not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -6264,8 +6265,8 @@
           "supports_flag_en": "Shortness of breath"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); possible cardiac or respiratory emergency; the cited NIDDK page says see a doctor right away; not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {

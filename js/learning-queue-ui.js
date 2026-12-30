@@ -41,6 +41,7 @@
     });
     return mirror;
   }
+  window.AcuTingCloudMirror?.sources?.push(getMirror);   // 登出時一起處理
   let lastLoad = { mode: "local", error: null, locked: null };
   function loadState() {
     const M = getMirror();
