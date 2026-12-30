@@ -157,6 +157,29 @@
     return l ? { zh: str(l.name_zh), en: str(l.name_en) } : null;
   }
 
+  /* B 層命中時,把中藥卡自己寫到「這一類藥」的警語句逐字帶出來(2026-12-30):只印類別名看不出原因,
+   * 也看不出「依據是補充劑,不是煎劑」這種限制。只挑句子、不改寫;卡上沒寫到就是空的,不補字。
+   * 要對到藥名或藥類才算 —— 「有鎮靜安神作用」講的是證型,不是交互。 */
+  const HERB_QUOTE_TERMS = {
+    bleeding: /抗凝|抗血小板|血液稀釋|防止血栓|華法林|warfarin|heparin|阿司匹[林靈]|阿斯匹[林靈]/i,
+    glucose: /降(?:血)?糖[^，。；]{0,8}藥|胰島素|insulin|metformin|糖尿病藥|降糖或降壓藥|降(?:血)?糖.*(?:交互作用|安全)審核/i,
+    blood_pressure_therapy: /降(?:血)?壓藥|降血壓\/降血糖藥|降壓方向/,
+    sedation: /鎮靜(?:劑|藥)|安眠藥|苯二氮|benzodiazepine|巴比妥|麻醉劑/i,
+    diuretic_therapy: /利尿劑|利尿藥/,
+    immune: /免疫抑制|tacrolimus/i,
+    mao_inhibitor: /MAOI|單胺氧化酶/i,
+    heart_rhythm: /強心苷|地高辛|digoxin|抗心律|antiarrhythmic|心律不整/i,
+    low_potassium: /低血鉀|電解質|利尿劑|強心苷|心臟糖苷/,
+    low_blood_pressure: /低血壓/,
+  };
+  const SOURCE_REMARK = /不沿用/;   // 講資料來源怎麼取捨的句子,不是給開方看的警語
+  function herbQuotes(record, classId) {
+    const re = HERB_QUOTE_TERMS[str(classId)];
+    if (!re || !record) return [];
+    return [...new Set([...arr(record.contraindications_zh), ...arr(record.cautions_zh)]
+      .filter((x) => typeof x === "string").map((x) => x.trim()).filter((x) => x && re.test(x) && !SOURCE_REMARK.test(x)))];
+  }
+
   const isActive = (e) => e && (e.status === "current" || e.status === "prn");
   // 沒寫狀態、或寫 unknown:不知道還有沒有在吃 → 不當成在用去比,但要說沒比(跟診前卡「狀態不明」同一把尺)
   const isUnsure = (e) => !!e && ["", "unknown"].includes(str(e.status).trim());
@@ -329,7 +352,7 @@
             drugFlags: dHit.map((f) => ({ id: f, label: drugFlagLabel(K, f) })),
             otherId: h.herbId, otherKind: "herb", otherName: h.name, via: viaText(h.via),
             otherFlags: oHit.map((f) => ({ id: f, label: herbFlagLabel(K, f) })),
-            otherQuotes: [],
+            otherQuotes: herbQuotes(hr.record, rc.id),
           });
         }
         for (const s of supps) {
@@ -462,7 +485,7 @@
     return [...by].map(([side, list]) => `${side} × ${list.join("、")}`).join(";");
   }
 
-  const api = { TEXT, WHY, isUnsure, medTextItems, noHitText, noHitTextA, gapText, gapNames, scopeText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel, suppFlagLabel };
+  const api = { TEXT, WHY, isUnsure, medTextItems, noHitText, noHitTextA, gapText, gapNames, scopeText, boldMarks, plainMarks, groupTierB, EVIDENCE_LABELS, evidenceLabel, buildIndex, expandPrescription, check, lookup, drugFlagLabel, herbFlagLabel, herbQuotes, HERB_QUOTE_TERMS, suppFlagLabel };
   if (typeof module === "object" && module.exports) module.exports = api;
   else global.AcuTingInteractionCheck = api;
 })(typeof window !== "undefined" ? window : globalThis);
