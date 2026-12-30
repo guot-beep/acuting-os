@@ -927,6 +927,11 @@ jobs:
       # C8 Rev 2(SOL 2026-12-23):命令列與網站印同一份、結帳畫面的安全確認、舊定稿重印不變。全部虛構資料。
       - name: C8 safety integration (CLI = website, SOL rulings on screen, finalized reprints unchanged)
         run: node scripts/test-c8-rc-integration.js
+      # 同一個藥記多筆(不同劑量/途徑/來源)不重複、也不漏提醒;病例篩選與比較的英文介面、切語言保留輸入。
+      - name: safety regression (interactions, red-flag gate, pregnancy, needling locks)
+        run: node scripts/test-autonomous-safety-regression.js
+      - name: bilingual UI and cross-module link regression
+        run: node scripts/test-bilingual-ui-and-links-regression.js
 
       # P1 pre-visit transport(2026-08-12,SOL/Codex transport audit HIGH-1/
       # HIGH-2/MED-1 修復後納入 blocking):payload shape + §7 必要欄位 +

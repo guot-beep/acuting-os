@@ -70,6 +70,19 @@
 - **驗證**:`node scripts/check-delivery-scope.js antigravity/p24-integration-readiness-20261224`,HARD 要是 0;JSON 都要能解析
 - **完成的定義**:`master_manifest.json` 列出八份檔名(這個 repo 沒有那份清單,請照原派工逐一寫上)與每份的依據;回報 commit SHA。研究包自己寫的「ready」「approved」不算核准
 
+### ✅ 第二十一輪:QA 分支驗收、12/29 任務補登記(2026-12-29,Claude 整合視窗)
+
+**QA 分支 `antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:通過,已併進 `claude/integration-controller-20261229`,還沒上 main。**
+- 去重:65 種藥各放三筆(不同劑量、途徑、來源),提醒內容 0 差異,重複列 7,770 → 0,用藥清單三筆都留。
+- 補了一個小錯:切語言會掉比較勾選,舊比較表會重新出現。Claude 改好並加測試。
+- 兩支測試已接進 CI。
+
+**登記:**「AG-20261229-AUTONOMOUS」原本沒有登記在任何派工文件。QA 分支屬於修 bug,已宣告凍結例外,由 SOL 的 CLAUDE-INTEGRATION-NEXT-01 指定 Claude 驗收,在此補登。P24 多出的 20 個檔案另案,等 Ting 決定。
+
+**不要再做:** 77 欄英文(已轉成 `bilingual_77_20261229`)、P21 批次 2 與 P22 的引文(都已補好)、P08 R4 急迫程度、QA 去重與病例頁英文化、第二份輪轉佇列。Controller 只有一個,設計稿在 `docs/CONTROLLER_DESIGN_20261229.md`,未啟動。
+
+**可以做(只限研究,放在已登記的分支與資料夾):** Phalen、Neer、Hawkins、Jobe、Tinel 的禁忌與注意事項,各找一句原文直接支持的來源,附網址或 PMID 與逐字原句;找不到就寫「查無」。不改卡片。題組 S8-3 已送的話,以 SOL 裁定為準。
+
 ### 🔁 2026-12-25 Ting 裁定後要改做的事(登記於 2026-12-27)
 
 - **P22 十張新檢查**:雙層架構核准(D42),這 10 張歸 Clinical Extension,可以送 SOL。送審前先改:

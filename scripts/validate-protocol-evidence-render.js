@@ -146,7 +146,22 @@ function main() {
     fail.push(`英文模式下 ${sample.id} 的輸出沒有英文等級字樣`);
   }
 
-  return { withEv, rendered };
+  /* 英文模式的安全清單:英文逐行對得上 → 每一行英文都要在畫面上;對不上 → 每一行中文都要在畫面上。 */
+  const textOf = (x) => (typeof x === "string" ? x : (x && x.text) || "").trim();
+  let enLists = 0;
+  for (const r of withEv) {
+    const ev = r.acupoint_protocol_evidence, h = render(enCtx, r);
+    for (const field of ["condition_specific_cautions", "referral_red_flags", "sensory_loss_safety", "local_needling_contraindications"]) {
+      const zh = ev[field + "_zh"] || [], en = ev[field + "_en"] || [];
+      if (!zh.length) continue;
+      const paired = en.length === zh.length && en.every(textOf);
+      if (paired) enLists++;
+      const lost = (paired ? en : zh).filter((x) => !h.includes(enCtx.esc(textOf(x))));
+      if (lost.length) fail.push(`英文模式下 ${r.id} 的 ${field} 少了 ${lost.length} 條警告`);
+    }
+  }
+
+  return { withEv, rendered, enLists };
 }
 
 function selfTest() {
@@ -175,6 +190,12 @@ function selfTest() {
     { name: "local_needling_contraindications_zh 會上畫面",
       ok: () => /曲張靜脈/.test(render(ctx, { acupoint_protocol_evidence: { protocol_status: "not_supported", sources: [],
           local_needling_contraindications_zh: [{ text: "不得直接針刺曲張靜脈" }] } })) },
+    { name: "英文模式:安全清單中英逐行對得上就印英文,少一行、有空行就整份退回中文",
+      ok: () => { const en = buildSandbox("english"), zh = [{ text: "警告甲" }, { text: "警告乙" }];
+        const h = (rows) => render(en, { acupoint_protocol_evidence: { protocol_status: "limited", sources: [], referral_red_flags_zh: zh, referral_red_flags_en: rows } });
+        const full = h([{ text: "Warning A" }, { text: "Warning B" }]);
+        const back = [h([{ text: "Warning A" }]), h([{ text: "Warning A" }, { text: " " }]), h(undefined)];
+        return /Warning A/.test(full) && /Warning B/.test(full) && !/警告/.test(full) && back.every((x) => /警告甲/.test(x) && /警告乙/.test(x) && !/Warning/.test(x)); } },
     { name: "沒有安全清單就不畫空區塊",
       ok: () => !/患部局部施術禁忌/.test(render(ctx, { acupoint_protocol_evidence: { protocol_status: "limited", sources: [] } })) },
     { name: "抽取失敗會丟例外(不允許空跑)",
@@ -199,7 +220,7 @@ if (require.main === module) {
     console.log("\nvalidate-protocol-evidence-render: FAIL");
     process.exit(1);
   }
-  console.log(`帶 acupoint_protocol_evidence 的卡:${res.withEv.length};渲染出內容:${res.rendered || 0}`);
+  console.log(`帶 acupoint_protocol_evidence 的卡:${res.withEv.length};渲染出內容:${res.rendered || 0};英文模式印英文安全清單:${res.enLists || 0}`);
   if (fail.length) {
     for (const f of fail) console.log("  FAIL  " + f);
     console.log(`\nvalidate-protocol-evidence-render: FAIL —— ${fail.length} 項。`);
