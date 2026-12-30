@@ -2288,11 +2288,10 @@
       "record_id": "BL60",
       "field": "cautions_zh",
       "value": [
-        "孕期慎用",
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
         "踝部腫脹明顯或傷口感染時避開。",
-        "孕婦禁針（崑崙穴具催生下胎之力）",
         "危險解剖結構：位於外踝尖與阿基里斯腱間凹陷，深部鄰近「腓腸神經（sural nerve）」、小隱靜脈、腓骨短肌腱與踝關節囊；避免直接穿刺阿基里斯腱實質。",
-        "傳統孕期禁忌與現代安全：古典中醫（《針灸大成》等）列為「孕婦禁針」催產要穴（本卡規則：孕期禁針）；外踝急性骨折未經渥太華準則排除前禁針。"
+        "外踝急性外傷：未依渥太華準則排除骨折前禁針。"
       ],
       "sources": [
         {
@@ -2314,19 +2313,23 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh.",
+      "expect": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。"
+      ],
+      "expect_basis": "main@3572b6e7"
     },
     {
       "item_id": "package17.batch4.BL60.cautions_en",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "BL60",
       "field": "cautions_en",
       "value": [
-        "Use caution in pregnancy.",
-        "Avoid when the ankle is markedly swollen or has an infected wound.",
-        "Do not needle in pregnancy: this point can induce labor.",
-        "Hazardous anatomy: Located between the lateral malleolus and Achilles tendon near the sural nerve, small saphenous vein, and posterior ankle capsule; avoid needling directly into the Achilles tendon substance.",
-        "Classical pregnancy contraindication & modern safety: Classically CONTRAINDICATED during pregnancy (historical labor-inducing point; enforced on NCBAHM/CNT exams and conservative prenatal care); apply Ottawa Ankle Rules after acute trauma."
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Avoid when ankle swelling is marked or when there is an infected wound.",
+        "Hazardous anatomy: located in the depression between the tip of the lateral malleolus and the Achilles tendon, near the sural nerve, small saphenous vein, peroneus brevis tendon and ankle joint capsule; avoid needling directly into the Achilles tendon substance.",
+        "Acute lateral ankle trauma: do not needle until fracture has been excluded using the Ottawa Ankle Rules."
       ],
       "sources": [
         {
@@ -2348,7 +2351,12 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Avoid when ankle swelling is marked or when there is an infected wound."
+      ],
+      "expect_basis": "main@3572b6e7"
     },
     {
       "item_id": "package17.batch4.BL60.danger",
@@ -2356,7 +2364,8 @@
       "record_id": "BL60",
       "field": "danger",
       "value": [
-        "CLASSICALLY CONTRAINDICATED IN PREGNANCY; protect sural nerve, small saphenous vein, and Achilles tendon."
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Protect the sural nerve, small saphenous vein and Achilles tendon."
       ],
       "sources": [
         {

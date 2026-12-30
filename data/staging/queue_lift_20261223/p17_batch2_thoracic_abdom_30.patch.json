@@ -2346,14 +2346,13 @@
       "record_id": "CV1",
       "field": "cautions_en",
       "value": [
-        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy because of the point’s perineal anatomical location and conservative pregnancy safety considerations. Reliable clinical evidence is insufficient to establish that needling this point induces uterine contractions.",
         "Avoid when there is local infection.",
-        "⚠️ Needling is strictly contraindicated in pregnancy.",
-        "Do not needle in pregnancy: the point is close to the birth canal and lower Jiao, and needling can trigger uterine contractions.",
-        "High-sensitivity anatomical region; contraindicated in pregnancy (traditional/CNT standard) and avoided in routine outpatient practice due to infection, trauma, and chaperone/informed-consent governance."
+        "The urethra, vagina, rectum and pudendal nerve and vessels lie immediately deep to the perineum; the point is largely avoided in routine outpatient practice because of anatomical and infection risk."
       ],
       "expect": [
-        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy because of the point’s perineal anatomical location and conservative pregnancy safety considerations. Reliable clinical evidence is insufficient to establish that needling this point induces uterine contractions.",
+        "Avoid when there is local infection."
       ],
       "reason": "Deepen anatomical/CNT safety cautions and equalize bilingual array length while preserving all existing entries. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
       "sources": [
@@ -2375,7 +2374,8 @@
           "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
         }
-      ]
+      ],
+      "expect_basis": "main@3572b6e7"
     },
     {
       "item_id": "package17.batch2.CV1.cautions_zh",
@@ -2383,17 +2383,13 @@
       "record_id": "CV1",
       "field": "cautions_zh",
       "value": [
-        "孕婦慎用",
+        "⚠️ 孕期禁針。基於本穴的會陰部解剖位置及孕期保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。現有可靠臨床證據不足以證實針刺本穴會誘發宮縮。",
         "局部感染時避開。",
-        "⚠️ 孕婦嚴禁針刺。",
-        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。",
-        "會陰深層緊鄰尿道、陰道、直腸及陰部神經血管；懷孕期禁針，常規門診亦因解剖與感染風險高度避用。"
+        "會陰深層緊鄰尿道、陰道、直腸及陰部神經血管；常規門診因解剖與感染風險高度避用。"
       ],
       "expect": [
-        "孕婦慎用",
-        "局部感染時避開。",
-        "⚠️ 孕婦嚴禁針刺。",
-        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。"
+        "⚠️ 孕期禁針。基於本穴的會陰部解剖位置及孕期保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。現有可靠臨床證據不足以證實針刺本穴會誘發宮縮。",
+        "局部感染時避開。"
       ],
       "reason": "補強解剖與潔針安全慎用條目並對齊中英陣列長度，完整保留既有條目。",
       "sources": [
@@ -2415,7 +2411,8 @@
           "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/14620301/"
         }
-      ]
+      ],
+      "expect_basis": "main@3572b6e7"
     },
     {
       "item_id": "package17.batch2.CV1.sources",
