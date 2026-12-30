@@ -7,8 +7,7 @@
 - 三、當日或儘速評估：7 段
 - 四、檢查與說明：1 段
 - HOLD：10 段
-- 定稿比原稿弱，先問 SOL：2 段
-- 同欄有 SOL 新改稿，等新版再看：0 段
+- SOL 複問後的新定稿（可核准）：2 段
 - 照原稿保留：10 段
 
 ## 一、撥打 911（82 段）
@@ -702,21 +701,21 @@
 - 英文：Patients with medically confirmed adrenal insufficiency should receive the necessary hormone replacement, dose adjustment during illness stress, and crisis first-aid education under a plan made by endocrinology; the length of treatment depends on the cause and on recovery of adrenal function.
 - 會少掉：不再寫終身補藥、醫療手環與肌肉注射
 
-## 比原稿弱，先問 SOL（2 段）
+## 複問、SOL 複問後的新定稿（2 段）
+
+舊定稿比原稿弱，SOL 複問後已改強，出處 SOL_VERDICT_L_C.md R1、R2。
 
 ### E3-Q1-11　pertussis・acupuncture_scope
 
 - 原稿：出現發紺、呼吸暫停、肋骨骨折劇痛或嬰兒症狀立即急診
-- **定稿：疑似百日咳患者若出現發紺、呼吸暫停或嚴重呼吸困難，立即撥打 911；嬰兒疑似百日咳或咳嗽造成劇烈胸痛時須儘速接受醫療評估。**
-- 英文：For suspected pertussis with cyanosis, apnea, or severe difficulty breathing, call 911 immediately; infants with suspected pertussis, or anyone whose cough causes severe chest pain, need prompt medical evaluation.
-- 會少掉：疑似百日咳的嬰兒從「立即急診」變成「儘速」
+- **定稿：疑似百日咳患者若出現發紺、呼吸暫停、嚴重呼吸困難、抽搐或意識改變，立即撥打 911。未滿六個月的嬰兒疑似百日咳須立即急診評估；六至十一個月嬰兒若病況穩定，須當日接受兒科緊急評估，若無法及時取得評估、出現進食困難或反覆劇烈咳嗽，須立即急診。咳嗽伴突發劇烈胸痛或疑似肋骨骨折等併發症者，須立即急診評估。**
+- 英文：Call 911 immediately for suspected pertussis accompanied by cyanosis, apnea, severe breathing difficulty, seizures, or altered consciousness. Infants younger than six months with suspected pertussis require immediate emergency department evaluation. Stable infants aged six to eleven months require urgent same-day pediatric assessment; immediate emergency department evaluation is required if timely assessment is unavailable or feeding difficulty or recurrent severe coughing fits develop. Sudden severe chest pain with coughing or suspected complications such as rib fracture requires immediate emergency department evaluation.
 
 ### E4-Q1-8　polyarteritis_nodosa・acupuncture_scope
 
 - 原稿：關鍵安全：（1）網狀青斑、皮下結節與皮膚潰瘍處嚴禁進針！（2）劇烈飯後腹痛黑便（腸繫膜缺血穿孔！）、重度高血壓、突發垂足垂腕或劇烈睪丸痛須立即急診／風濕科！（3）使用高劑量類固醇與環磷醯胺期間嚴守潔針無菌
-- **定稿：避免針刺受損、潰瘍或缺血性皮膚；患者若出現突發劇烈腹痛、重大消化道出血或疑急性器官缺血，立即撥打 911；突發肢體功能障礙或劇烈睪丸痛須立即急診評估，重度高血壓依是否伴急性器官損傷警訊分流；接受免疫抑制治療者應遵守潔針及感染防護規範。**
-- 英文：Avoid needling damaged, ulcerated, or ischemic skin. For sudden severe abdominal pain, major gastrointestinal bleeding, or suspected acute organ ischemia, call 911 immediately. Sudden limb dysfunction or severe testicular pain requires immediate emergency department evaluation. Severe hypertension should be triaged according to whether warning signs of acute organ damage are present. Follow clean needle technique and infection-control standards for patients receiving immunosuppressive treatment.
-- 會少掉：「網狀青斑、皮下結節嚴禁進針」不見了，只剩受損、潰瘍或缺血皮膚
+- **定稿：關鍵安全： （1）禁止直接針刺血管炎相關網狀青斑、皮下結節、發炎或潰瘍性皮膚，以及疑似缺血的受累區域。 （2）突發劇烈腹痛、大量消化道出血、疑似急性器官缺血或突發局部神經功能缺損，須立即撥打 911。黑便、劇烈睪丸痛或其他疑似急性器官受累症狀須立即急診。血壓高於 180 mmHg 收縮壓或 120 mmHg 舒張壓並伴胸痛、呼吸困難、神經症狀或其他急性器官損傷警訊時，立即撥打 911；若無上述症狀，複測後仍達此程度，須當日立即聯絡醫療團隊。 （3）接受高劑量類固醇、環磷醯胺或其他免疫抑制治療者，須確認感染與出血風險及相關醫療安全條件，嚴格遵守潔針技術及感染防護規範；無法確認安全時暫緩針灸。**
+- 英文：Critical safety: (1) Do not needle directly into vasculitic livedo reticularis, subcutaneous nodules, inflamed or ulcerated skin, or affected regions with suspected ischemia. (2) Call 911 immediately for sudden severe abdominal pain, major gastrointestinal bleeding, suspected acute organ ischemia, or sudden focal neurological deficits. Melena, severe testicular pain, or other suspected acute organ involvement requires immediate emergency department evaluation. Blood pressure above 180 mmHg systolic or 120 mmHg diastolic accompanied by chest pain, breathing difficulty, neurological symptoms, or other signs of acute organ damage requires an immediate 911 call. If these symptoms are absent but blood pressure remains at this level after repeat measurement, contact the medical team immediately for same-day evaluation. (3) For patients receiving high-dose corticosteroids, cyclophosphamide, or other immunosuppressive treatment, confirm infection risk, bleeding risk, and relevant medical safety conditions. Strictly follow clean needle technique and infection-control standards. Defer acupuncture if safety cannot be established.
 
 ## 五、SOL 沒查到原始依據，先不請你核准（10 段）
 
@@ -788,6 +787,3 @@
 ## 六、照原稿保留（10 段）
 
 SOL 沒有另改，帳本也沒有登記原文，要補上原文才能請你核准：E3-Q1-5、E3-Q3-1、E3-Q3-7、E4-Q1-15、E4-Q1-16、E4-Q2-7、E4-Q2-13、E4-Q4-6、E5-Q1-2、E5-Q1-3。
-## 七、同欄有 SOL 新改稿，等新版再看（0 段）
-
-。這些欄位的 L 題組新定稿整理好後再一起請你核准。
