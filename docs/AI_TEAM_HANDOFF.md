@@ -1094,3 +1094,7 @@ DELETE 回 405、沒帶 If-Match 回 428、首頁備份格 0/3/8 天三態正確
 4. app 裡的原生 `confirm()` 自動化點不到,要 Ting 自己按。
 5. Ting 給病例+時間時,要另外產「日期 + HH:MM 代號」的診前排程給她貼上。
 6. 回覆 Ting 一律繁體中文。
+
+## Codex UIUX acceleration 04 candidate
+
+Independent worktree and branch codex/rectification03-candidate preserve c517 ownership. Product commits 0b27b3df, 2d4dfa2e and b0acfa80 are reviewable individually. See [delivery](CODEX_UIUX_ACCELERATION_04.md), [Claude packet](CLAUDE_INTEGRATION_PACKET_04.md) and [AG-B packet](AGB_VERIFICATION_PACKET_04.md). STATE-01 and app.js proposals need Claude. Main and formal deployment were not changed.

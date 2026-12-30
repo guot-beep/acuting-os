@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AcuTing OS · Study design preview</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+body{background:var(--bg,#f6fafc);color:var(--ink);margin:0;font-family:var(--sans,sans-serif)}
+.preview{max-width:1200px;margin:auto;padding:24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px}
+.preview header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;gap:16px}
+.preview h1{font-size:2rem}.preview h2{font-size:1.5rem;line-height:1.4}.preview h3{font-size:1.1rem}.preview small{display:block;color:var(--muted);line-height:1.6}
+.preview button,.preview a{min-height:44px;overflow-wrap:anywhere}.preview a{display:inline-flex;align-items:center;color:var(--accent-dark)}
+.preview aside details{padding:12px 0;border-bottom:1px solid var(--line)}.preview summary{min-height:44px;cursor:pointer;line-height:1.6}
+.preview aside a{display:flex;margin-left:16px}.preview .hero{padding:24px;background:var(--green-soft);border-radius:16px;margin-bottom:24px}
+.preview .actions{display:flex;gap:12px;flex-wrap:wrap}.preview .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.preview article{background:var(--panel);padding:20px;border:1px solid var(--line);border-radius:12px;min-width:0}.preview article a{margin-top:8px}
+.preview .note{padding:14px 0;color:var(--muted);line-height:1.6}.preview :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.preview .phases{display:flex;gap:8px;flex-wrap:wrap}.preview .phases button{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.preview [aria-pressed=true]{outline:2px solid var(--accent)}
+@media(max-width:760px){.preview{grid-template-columns:minmax(0,1fr);padding:16px;gap:20px}.preview aside{border-bottom:1px solid var(--line);order:2}.preview>main{order:1}.preview .cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="preview">
+<header><div><small>ACUTING OS · OCEAN FLOW</small><h1 id="title"></h1></div><button id="language" type="button">English</button></header>
+<aside id="courses" aria-label="Courses"></aside>
+<main>
+<section class="hero"><small id="eyebrow"></small><h2 id="today"></h2><p id="progress"></p><div class="actions"><a id="continue" href="../../index.html#ws/study"></a><a id="exam" href="../../index.html#ws/study"></a></div></section>
+<nav class="phases" id="phases" aria-label="Study phase"></nav><p class="note" id="phaseNote" role="status"></p>
+<h2 id="topicsTitle"></h2><div class="cards" id="topics"></div>
+<p class="note" id="disclaimer"></p>
+</main></div>
+<script src="../../data/generated/knowledge_core.js"></script>
+<script>
+(()=>{
+let en=false,phase=0;const $=s=>document.getElementById(s),text=(zh,english)=>en?english:zh,esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phases=[['課前','Before class','先看定義與學習目標，再進入原卡。','Start with definitions and learning objectives, then open source cards.'],['課中','During class','使用原有卡片快速核對術語與安全資訊。','Use existing cards to check terminology and safety information.'],['課後','After class','回到現有學習中心自測與複習，保留原有進度。','Return to the existing Study Hub for recall and review with its original progress.']];
+function render(){
+document.documentElement.lang=en?'en':'zh-Hant';$('title').textContent=text('留一點空間，專心學習。','Space to focus.');$('language').textContent=en?'中英':'English';
+$('eyebrow').textContent=text('設計候選 · 未接入正式學習流程','DESIGN PREVIEW · NOT CONNECTED TO LIVE STUDY');$('today').textContent=text('今天從哪裡開始？','Where would you like to start?');
+$('progress').textContent=text('此預覽不讀取你的進度。請回到原學習中心查看已學、待複習與未標記項目。','This preview does not load progress. Open the existing hub for learned, review and unmarked items.');
+$('continue').textContent=text('開啟原學習中心 →','Open existing Study Hub →');$('exam').textContent=text('入診考與 SWCS →','Clinic Entry Exam & SWCS →');
+$('courses').innerHTML='<h2>'+text('課程與考試','Courses & exams')+'</h2>'+[['Bastyr Coursework','Bastyr Coursework'],['Clinic Entry Exam','Clinic Entry Exam'],['Board Exam','Board Exam']].map(([z,e],i)=>'<details '+(!i?'open':'')+'><summary>'+esc(text(z,e))+'</summary>'+(i===0?[1,2,3].map(n=>'<a href="../../index.html#ws/study">SWCS '+n+'</a>').join(''):'<a href="../../index.html#ws/study">'+text('查看現有課件與範圍','View existing coursework and scope')+'</a>')+'</details>').join('');
+$('phases').innerHTML=phases.map((p,i)=>'<button type="button" data-phase="'+i+'" aria-pressed="'+(i===phase)+'">'+text(p[0],p[1])+'</button>').join('');$('phaseNote').textContent=text(phases[phase][2],phases[phase][3]);$('topicsTitle').textContent=text('從已收錄的課件出發','Start with existing coursework');
+const domains=globalThis.ACUTING_KNOWLEDGE?.schoolExamScope?.domains||[];
+$('topics').innerHTML=domains.slice(0,6).map(d=>'<article><h3>'+esc(en?d.title_en:d.title_zh)+'</h3><small>'+esc(d.gap_zh?text('原課件標有資料缺口','The source coursework has a documented gap'):text('範圍與卡片以原學習中心為準','Use the original hub for scope and linked cards'))+'</small><a href="../../index.html#ws/study">'+text('回原卡與課件 →','Open original hub →')+'</a></article>').join('')||'<p>'+text('課件資料未載入，請回原學習中心。','Coursework data unavailable. Open the existing Study Hub.')+'</p>';
+$('disclaimer').textContent=text('依現有課件整理，非學校官方考試範圍。此候選未建立題庫、計時器、錯題本或進度資料庫。','Compiled from existing coursework, not the official school exam outline. This preview creates no question bank, timer, error notebook or progress store.');
+}
+$('language').onclick=()=>{en=!en;render()};$('phases').onclick=e=>{const b=e.target.closest('[data-phase]');if(b){phase=+b.dataset.phase;render()}};render();
+})();
+</script>
+</html>

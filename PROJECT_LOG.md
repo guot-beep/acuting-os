@@ -1,3 +1,11 @@
+## Codex UIUX acceleration 04 — isolated branch evidence
+
+- Candidate codex/rectification03-candidate; retained A11Y minimum 0b27b3df, navigation/touch 2d4dfa2e, final 360px/layout b0acfa80.
+- AG-B v2 A11Y 5 PASS and 16 safety scripts PASS; supplemental navigation 8 cells, zoom/scroll layouts 32 cells with 0px overflow; clinical writes 0.
+- Synthetic clinical and study design prototypes remain isolated. Shared app.js fixes are un-applied patches, STATE-01 remains blocked by draft lifecycle ownership.
+- Content-junk passes with the existing 8-control-character baseline. Canonical and src changes from this UI task are zero. No main merge or deployment.
+- Evidence and remaining limits in docs/CODEX_UIUX_ACCELERATION_04.md, docs/UIUX_REGRESSION_04.json and tmp/UIUX_BEFORE_AFTER/index.html.
+
 ## 2026-12-30 — 9 穴配穴段的自身定位更正 18 處(Ting「核准 9 穴定位更正，推上 main」)
 
 - 厥陰俞、督俞、膽俞、氣海俞、大腸俞、關元俞、魄戶、期門、乳根:配穴段把本穴的椎體或肋間隙寫錯,跟同卡定位欄相反;照 AP Point Book 改。魄戶另把旁開 1.5 寸改 3 寸。

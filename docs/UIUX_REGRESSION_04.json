@@ -1,0 +1,938 @@
+{
+  "verification": "LOCAL_TEST_VERIFIED",
+  "branch": "codex/rectification03-candidate",
+  "agContract": "AG-REGRESSION-CONTRACT-04 v2",
+  "baselineMain": "73a2549ff64da0f4fa52aed2f8ea5823adc47303",
+  "retainedCommit": "0b27b3df",
+  "navigationCommit": "2d4dfa2e",
+  "sourceHashes": {
+    "styles.css": "5771e4070c6fe52ee8195e03b02a9851e186722fc4f5ef21cfc12a979f3f1662",
+    "js/knowledge.js": "a4ae5b4844263cb3a926e91d6120f105071660cede2580eaebfda45693dd5091",
+    "index.html": "bc9a443525465baf53e329b84d8753dddfe778c9d10921a4cb3c7a4cf291ed20",
+    "scripts/test-uiux-navigation04.cjs": "6bdb022dddf19cfccc9cd44e959b8b9ee0da05bce5b977cf3dd616db37578178"
+  },
+  "agBefore": [
+    {
+      "id": "STATE-01",
+      "verdict": "FAIL",
+      "observed": {
+        "caseDialogStillOpenOnAcu": true
+      }
+    },
+    {
+      "id": "A11Y-01",
+      "verdict": "FAIL",
+      "observed": {
+        "cases_lt24": 12,
+        "cases_samples": [
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "w": 43,
+            "h": 20
+          },
+          {
+            "tag": "BUTTON",
+            "text": "editCaseTagsInline",
+            "w": 70,
+            "h": 24
+          },
+          {
+            "tag": "BUTTON",
+            "text": "+ 環境暴露",
+            "w": 81,
+            "h": 24
+          },
+          {
+            "tag": "A",
+            "text": "",
+            "w": 29,
+            "h": 20
+          },
+          {
+            "tag": "A",
+            "text": "",
+            "w": 32,
+            "h": 20
+          },
+          {
+            "tag": "A",
+            "text": "",
+            "w": 29,
+            "h": 20
+          }
+        ],
+        "med_action_min_h": null,
+        "pharm_lt24": 1,
+        "pharm_samples": [
+          {
+            "tag": "INPUT",
+            "text": "pharmRecall",
+            "w": 18,
+            "h": 18
+          }
+        ]
+      }
+    },
+    {
+      "id": "A11Y-02",
+      "verdict": "PASS",
+      "observed": {
+        "desktop_condition_overflow_px": 0,
+        "mobile_cases_overflow_px": 0,
+        "mobile_condition_overflow_px": 0
+      }
+    },
+    {
+      "id": "A11Y-03",
+      "verdict": "FAIL",
+      "observed": {
+        "caseSaveError": {
+          "role": null,
+          "ariaLive": null,
+          "ariaAtomic": null
+        },
+        "soapSaveError": {
+          "role": null,
+          "ariaLive": null,
+          "ariaAtomic": null
+        }
+      }
+    },
+    {
+      "id": "A11Y-04",
+      "verdict": "FAIL",
+      "observed": {
+        "checked": 80,
+        "failing": 80,
+        "minRatio": 2.93,
+        "worstSample": {
+          "cls": "k-entity-chip",
+          "text": "症狀",
+          "ratio": 2.93,
+          "opacity": 0.7,
+          "fgColor": "rgb(79, 104, 117)"
+        }
+      }
+    },
+    {
+      "id": "A11Y-05",
+      "verdict": "FAIL",
+      "observed": {
+        "mobile_home_en_overflow_px": 9,
+        "mobile_study_en_overflow_px": 9,
+        "mobile_acu_en_overflow_px": 9
+      }
+    }
+  ],
+  "agAfter": [
+    {
+      "id": "A11Y-01",
+      "verdict": "PASS",
+      "observed": {
+        "cases_lt24": 0,
+        "cases_samples": [],
+        "med_action_min_h": null,
+        "pharm_lt24": 0,
+        "pharm_samples": []
+      }
+    },
+    {
+      "id": "A11Y-02",
+      "verdict": "PASS",
+      "observed": {
+        "desktop_condition_overflow_px": 0,
+        "mobile_cases_overflow_px": 0,
+        "mobile_condition_overflow_px": 0
+      }
+    },
+    {
+      "id": "A11Y-03",
+      "verdict": "PASS",
+      "observed": {
+        "caseSaveError": {
+          "role": "alert",
+          "ariaLive": null,
+          "ariaAtomic": "true"
+        },
+        "soapSaveError": {
+          "role": "alert",
+          "ariaLive": null,
+          "ariaAtomic": "true"
+        }
+      }
+    },
+    {
+      "id": "A11Y-04",
+      "verdict": "PASS",
+      "observed": {
+        "checked": 80,
+        "failing": 0,
+        "minRatio": 10.79,
+        "worstSample": {
+          "cls": "k-entity-chip",
+          "text": "症狀",
+          "ratio": 10.79,
+          "opacity": 1,
+          "fgColor": "rgb(24, 59, 75)"
+        }
+      }
+    },
+    {
+      "id": "A11Y-05",
+      "verdict": "PASS",
+      "observed": {
+        "mobile_home_en_overflow_px": 0,
+        "mobile_study_en_overflow_px": 0,
+        "mobile_acu_en_overflow_px": 0
+      }
+    }
+  ],
+  "safetyScripts": [
+    {
+      "script": "scripts/validate-interaction-check.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 29487,
+      "summary": "validate-interaction-check: 365 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/test-avs-checkout.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 26506,
+      "summary": "  ✓ 定稿後改草稿物件,定稿的用藥表不跟著變 |  | 182 passed, 0 failed"
+    },
+    {
+      "script": "scripts/validate-phase-c.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 804,
+      "summary": "validate-phase-c: 83 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/validate-care-draft-phi.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 938,
+      "summary": "  PASS — 預設格式的 patientCode 也不出現在檔名裡 |  | PASS — 草稿不帶 patientCode/caseTitle,黑框在位,且從不宣稱已清乾淨。"
+    },
+    {
+      "script": "scripts/validate-clinical-store-phi-boundary.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1881,
+      "summary": "  行為檢查失敗          0 |  | PASS — no blocking defects."
+    },
+    {
+      "script": "scripts/test-clinical-handler.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 7982,
+      "summary": "  ✓ log 只有 key 名 / 長度 / revision / email |  | PASS — 38 條"
+    },
+    {
+      "script": "scripts/test-passphrase-auth.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 3082,
+      "summary": "  ✓ 預設迭代數可算完 |  | PASS — 43 條"
+    },
+    {
+      "script": "scripts/test-withheld-depth.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 5125,
+      "summary": "ok   氣胸穴英文較深 7 個全攔  | ok   負控:正式資料拿掉修法就有漏 | PASS test-withheld-depth"
+    },
+    {
+      "script": "scripts/test-point-danger-render.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 13790,
+      "summary": "ok   負控:拿掉「來源沒說」的判斷,那 14 張又變回可施灸 | ok   負控:英文對照漏掉,就會翻成 As indicated | PASS test-point-danger-render"
+    },
+    {
+      "script": "scripts/validate-preshift-export.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1085,
+      "summary": "validate-preshift-export: 49 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/test-save-idempotency.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1906,
+      "summary": "test-save-idempotency: 84 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/test-draft-vault.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 22767,
+      "summary": "test-draft-vault: 43 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/test-old-casebook.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 1181,
+      "summary": "test-old-casebook: 22 PASS / 0 FAIL"
+    },
+    {
+      "script": "scripts/test-autonomous-safety-regression.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 10559,
+      "summary": "Advisories (owned by SOL or Claude search-core.js): |   [SOL_CLINICAL_GAP] drug.phenelzine x supp.asian_ginseng returns 0 mao_inhibitor hits (herb.ren_shen has maoi_review flag; supp.asian_ginseng NCCIH notes omit MAOI). Staged for SOL clinical review. |   [CL"
+    },
+    {
+      "script": "scripts/test-bilingual-ui-and-links-regression.js",
+      "present": true,
+      "verdict": "PASS",
+      "exit_code": 0,
+      "duration_ms": 2889,
+      "summary": "test-bilingual-ui-and-links-regression: 13 PASS / 0 FAIL"
+    }
+  ],
+  "navigationBefore": {
+    "results": [
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "escaped": false,
+        "closed": false,
+        "backClosed": false,
+        "linked": false,
+        "errors": []
+      }
+    ],
+    "layouts": [
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 11,
+        "scrolledOverflowPx": 11
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 42,
+        "scrolledOverflowPx": 42
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 11,
+        "scrolledOverflowPx": 11
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 11,
+        "scrolledOverflowPx": 11
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 17,
+        "scrolledOverflowPx": 17
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 72,
+        "scrolledOverflowPx": 72
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 17,
+        "scrolledOverflowPx": 17
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 17,
+        "scrolledOverflowPx": 17
+      }
+    ],
+    "clinicalWrites": 0
+  },
+  "navigationAfter": {
+    "results": [
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "escaped": true,
+        "closed": true,
+        "backClosed": true,
+        "linked": true,
+        "errors": []
+      }
+    ],
+    "layouts": [
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1440,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 1280,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 390,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "bilingual",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "home",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "cases",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "study",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      },
+      {
+        "width": 360,
+        "lang": "english",
+        "workspace": "acu",
+        "initialOverflowPx": 0,
+        "scrolledOverflowPx": 0
+      }
+    ],
+    "clinicalWrites": 0
+  },
+  "screenshotDirectory": "tmp/UIUX_BEFORE_AFTER",
+  "screenshotCount": 165,
+  "limitations": {
+    "medicationActionHeight": "NOT_TESTED — original runner reports null",
+    "state01": "FAIL/BLOCKED — Claude encrypted draft boundary required",
+    "sharedAppPatch": "NOT_TESTED — syntax/applicability only, not applied",
+    "screenReader": "NOT_TESTED",
+    "performance": "NOT_TESTED",
+    "studyDesign": "PROTOTYPE_ONLY",
+    "clinicalDesign": "PROTOTYPE_ONLY",
+    "production": "No merge or deployment"
+  },
+  "finalLayoutCommit": "b0acfa80613424266a5434cee1ebbce67dd34840",
+  "contentJunk": {
+    "verdict": "PASS_WITH_EXISTING_WARNINGS",
+    "knownControlCharacters": 8,
+    "baseline": 8,
+    "medicalDataEdited": false
+  }
+}

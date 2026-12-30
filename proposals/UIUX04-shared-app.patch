@@ -1,0 +1,62 @@
+diff --git a/app.js b/app.js
+index 1e816984..606a29c6 100644
+--- a/app.js
++++ b/app.js
+@@ -1511,6 +1511,7 @@ function goToSectionAndFlashCard(sectionId, recordId) {
+   const flashCard = () => {
+     const card = document.querySelector(`[data-record-id="${(window.CSS && CSS.escape) ? CSS.escape(recordId) : recordId}"]`);
+     if (!card) return;
++    for(let group=card.parentElement;group;group=group.parentElement) if(group.matches("details.k-dx-group")) group.open=true;
+     if (card.closest(".k-dx-group")) landOnLazyCard(card);
+     else card.scrollIntoView({ behavior: "smooth", block: "center" });
+     card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600);
+@@ -7835,7 +7836,7 @@ function renderInteractionCheckCard(item, opts = {}) {
+   const srcHtml = (sources) => sources.map((s) => {
+     const m = /^dailymed:([0-9a-f-]{36})/i.exec(s);
+     return m
+-      ? `<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${escapeHtml(m[1])}" target="_blank" rel="noopener">DailyMed 標籤</a>`
++      ? `<a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${escapeHtml(m[1])}" target="_blank" rel="noopener">${modeText("DailyMed 標籤","DailyMed label")}</a>`
+       : /^(nccih|official-database):https:\/\/(www\.nccih\.nih\.gov|medlineplus\.gov)\//.test(s)
+         ? `<a href="${escapeHtml(s.slice(s.indexOf(":") + 1))}" target="_blank" rel="noopener">${/^nccih/.test(s) ? "NCCIH" : "MedlinePlus"}</a>`
+         : escapeHtml(s);
+@@ -8323,7 +8324,7 @@ function renderAgentExposureSafety(exposure) {
+     ).join("")}</div>`);
+   }
+   if (contra.length) {
+-    parts.push(`<details class="agent-safety-contra"><summary>禁忌 Contraindications（${contra.length}）</summary><ul>${contra.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></details>`);
++    parts.push(`<details class="agent-safety-contra"><summary>${modeText(`禁忌 Contraindications（${contra.length}）`,`Contraindications (${contra.length})`)}</summary><ul>${contra.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ul></details>`);
+   }
+   if (notes.rest.length) {
+     parts.push(`<details class="agent-safety-contra"><summary>其他安全備註 Other safety notes（${notes.rest.length}）</summary><ul>${notes.rest.map((n) =>
+@@ -8355,13 +8356,13 @@ function renderAgentExposureRow(exposure) {
+       ${renderAgentExposureSafety(exposure)}
+       ${renderAgentExposureAcuNote(exposure)}
+       <div class="agent-exposure-actions">
+-        <button type="button" class="ghost" data-agent-exposure-action="dose_changed" data-exposure-id="${escapeHtml(exposure.id)}">改劑量</button>
+-        <button type="button" class="ghost" data-agent-exposure-action="frequency_changed" data-exposure-id="${escapeHtml(exposure.id)}">改頻率</button>
+-        <button type="button" class="ghost" data-agent-exposure-action="stopped" data-exposure-id="${escapeHtml(exposure.id)}">停用</button>
+-        <button type="button" class="ghost" data-agent-exposure-action="confirmed_unchanged" data-exposure-id="${escapeHtml(exposure.id)}">確認未變</button>
++        <button type="button" class="ghost" data-agent-exposure-action="dose_changed" data-exposure-id="${escapeHtml(exposure.id)}">${modeText("改劑量","Change dose")}</button>
++        <button type="button" class="ghost" data-agent-exposure-action="frequency_changed" data-exposure-id="${escapeHtml(exposure.id)}">${modeText("改頻率","Change frequency")}</button>
++        <button type="button" class="ghost" data-agent-exposure-action="stopped" data-exposure-id="${escapeHtml(exposure.id)}">${modeText("停用","Discontinue")}</button>
++        <button type="button" class="ghost" data-agent-exposure-action="confirmed_unchanged" data-exposure-id="${escapeHtml(exposure.id)}">${modeText("確認未變","Confirm unchanged")}</button>
+       </div>
+       <details class="agent-exposure-timeline">
+-        <summary>時間線 Timeline（${timeline.length}）</summary>
++        <summary>${modeText(`時間線 Timeline（${timeline.length}）`,`Timeline (${timeline.length})`)}</summary>
+         ${timeline.length ? `<ul>${timeline.map(renderAgentExposureEvent).join("")}</ul>` : `<p>尚無事件紀錄 No recorded events yet.</p>`}
+       </details>
+     </div>
+@@ -8526,10 +8527,10 @@ function renderEnvironmentalExposureRow(exposure) {
+         <button type="button" class="ghost" data-env-exposure-action="certainty_changed" data-exposure-id="${escapeHtml(exposure.id)}">改確定度</button>
+         <button type="button" class="ghost" data-env-exposure-action="timing_changed" data-exposure-id="${escapeHtml(exposure.id)}">改狀態</button>
+         <button type="button" class="ghost" data-env-exposure-action="stopped" data-exposure-id="${escapeHtml(exposure.id)}">已結束</button>
+-        <button type="button" class="ghost" data-env-exposure-action="confirmed_unchanged" data-exposure-id="${escapeHtml(exposure.id)}">確認未變</button>
++        <button type="button" class="ghost" data-env-exposure-action="confirmed_unchanged" data-exposure-id="${escapeHtml(exposure.id)}">${modeText("確認未變","Confirm unchanged")}</button>
+       </div>
+       <details class="env-exposure-timeline">
+-        <summary>時間線 Timeline（${timeline.length}）</summary>
++        <summary>${modeText(`時間線 Timeline（${timeline.length}）`,`Timeline (${timeline.length})`)}</summary>
+         ${timeline.length ? `<ul>${timeline.map(renderEnvironmentalExposureEvent).join("")}</ul>` : `<p>尚無事件紀錄 No recorded events yet.</p>`}
+       </details>
+     </div>
