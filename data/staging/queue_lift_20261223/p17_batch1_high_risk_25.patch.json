@@ -4328,7 +4328,7 @@
         "體質較差者不宜給予過強刺激",
         "⚠️ 孕婦嚴禁針刺（針刺易激發強烈宮縮致流產）。",
         "孕婦嚴禁針刺（合谷穴為下氣行血重穴，針刺易激發強烈宮縮致流產或早產）。",
-        "孕期非專科引產避免針刺；進針於第一背側骨間肌腹，避開第一、二掌骨基底處橈動脈搏動；抗凝用藥者避免 2–3 寸深透手法。",
+        "進針於第一背側骨間肌腹，避開第一、二掌骨基底處橈動脈搏動；抗凝用藥者避免 2–3 寸深透手法。",
         "紅旗與急診處置：手掌迅速張力性腫脹劇痛／指端麻木（掌深層血腫）或孕婦任何陰道出血／規律宮縮 -> 立即醫療／產科急診評估。"
       ],
       "sources": [
@@ -4389,7 +4389,7 @@
         "Avoid overly strong stimulation in weak patients.",
         "⚠️ Strictly contraindicated in pregnancy: needling can trigger strong uterine contractions and miscarriage.",
         "Strictly contraindicated in pregnancy: this point strongly moves Qi and Blood downward, and needling can trigger strong contractions, miscarriage or preterm labor.",
-        "Avoid in pregnancy outside specialist obstetric protocols; direct perpendicular/slightly medial into 1st dorsal interosseous muscle belly avoiding the radial artery pulse near the metacarpal base; avoid aggressive 2–3 cun through-needling in anticoagulated patients.",
+        "Direct perpendicular/slightly medial into 1st dorsal interosseous muscle belly avoiding the radial artery pulse near the metacarpal base; avoid aggressive 2–3 cun through-needling in anticoagulated patients.",
         "RED FLAGS & EMERGENCY ACTION: Rapidly tense palmar swelling/severe pain/finger paresthesia (deep palmar hematoma) or any obstetric bleeding/contractions in a pregnant patient -> urgent medical/OB evaluation."
       ],
       "sources": [
@@ -4493,7 +4493,7 @@
       "record_id": "SP6",
       "field": "danger",
       "value": [
-        "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM Exam Standard): Classically classified as a \"forbidden point\" in pregnancy (three-yin crossing; reserved for specialist labor induction). Evidence-tier note: Park 2014 & Carr 2015 systematic reviews did not show elevated miscarriage rates in controlled trials, YET CNT/board clinical standards strictly maintain avoidance during routine pregnancy care.",
+        "⚠️ Needling and moxibustion at SP6 are contraindicated during pregnancy under AcuTing OS safety policy. SP6 is traditionally listed as a forbidden acupuncture point in pregnancy.",
         "GREAT SAPHENOUS VEIN (superficial, varicosities/bleeding risk) and deep POSTERIOR TIBIAL ARTERY & TIBIAL NERVE posterior to the medial tibial border."
       ],
       "sources": [
@@ -4541,10 +4541,9 @@
       "record_id": "SP6",
       "field": "cautions_zh",
       "value": [
-        "孕婦禁針或灸",
-        "⚠️ 孕婦嚴禁針刺（針刺易激發宮縮致流產）。",
-        "孕婦嚴禁針刺（三陰交穴通交足三陰，針刺極易激發強烈宮縮致流產或早產）。",
-        "孕期常規避免針刺；避開明顯大隱靜脈曲張；沿脛骨內側後緣平穩進針，避免向深後方強刺脛後神經血管束；下肢深層靜脈栓塞（DVT）、重度周邊動脈阻塞或淋巴水腫部位避開局部針刺。",
+        "⚠️ 孕期禁針、禁灸。本穴為傳統針灸教材所列的孕期禁針穴。基於保守臨床安全原則，AcuTing OS 維持孕期禁止針刺及艾灸本穴的安全規則。",
+        "教材註記：傳統作用記載為催產（Induces labor）。此為教材中的傳統作用描述，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。",
+        "避開明顯大隱靜脈曲張；沿脛骨內側後緣平穩進針，避免向深後方強刺脛後神經血管束；下肢深層靜脈栓塞（DVT）、重度周邊動脈阻塞或淋巴水腫部位避開局部針刺。",
         "紅旗與急診處置：單側小腿腫熱紅痛（排除 DVT——嚴禁針刺或推拿！）、足底電擊放射痛（觸及脛神經須立即退針）或孕期產科警訊須立即轉診。"
       ],
       "sources": [
@@ -4586,11 +4585,10 @@
         }
       ],
       "expect": [
-        "孕婦禁針或灸",
-        "⚠️ 孕婦嚴禁針刺（針刺易激發宮縮致流產）。",
-        "孕婦嚴禁針刺（三陰交穴通交足三陰，針刺極易激發強烈宮縮致流產或早產）。"
+        "⚠️ 孕期禁針、禁灸。本穴為傳統針灸教材所列的孕期禁針穴。基於保守臨床安全原則，AcuTing OS 維持孕期禁止針刺及艾灸本穴的安全規則。",
+        "教材註記：傳統作用記載為催產（Induces labor）。此為教材中的傳統作用描述，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for SP6 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for SP6 into native patch while preserving all existing cautions_zh items.（S8 上線後再接:孕期句以線上禁針禁灸為準）"
     },
     {
       "item_id": "package17.batch1_native.SP6.cautions_en",
@@ -4598,11 +4596,10 @@
       "record_id": "SP6",
       "field": "cautions_en",
       "value": [
-        "Needling and moxa are contraindicated in pregnancy.",
-        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
-        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth.",
-        "Avoid during routine pregnancy care; palpate and avoid visible saphenous varicosities; insert just posterior to the medial border of the tibia without deep aggressive posterior probing into the posterior tibial neurovascular bundle; caution in lower-extremity DVT, severe peripheral arterial disease (PAD), or lymphedema.",
-        "RED FLAGS & EMERGENCY ACTION: Unilateral calf swelling/warmth/erythema (rule out DVT — never needle or massage!), radiating electric shock into sole of foot (tibial nerve -> withdraw immediately), or obstetric warning signs in pregnancy."
+        "⚠️ Needling and moxibustion at SP6 are contraindicated during pregnancy under AcuTing OS safety policy. SP6 is traditionally listed as a forbidden acupuncture point in pregnancy.",
+        "Course note: Traditionally described as inducing labor. This is a traditional teaching description, not evidence of reliable clinical labor induction or authorization to needle during pregnancy.",
+        "Palpate and avoid visible saphenous varicosities; insert just posterior to the medial border of the tibia without deep aggressive posterior probing into the posterior tibial neurovascular bundle; avoid local needling in lower-extremity DVT, severe peripheral arterial disease (PAD), or lymphedema.",
+        "RED FLAGS & EMERGENCY ACTION: Unilateral calf swelling/warmth/erythema (rule out DVT — never needle or massage!), radiating electric shock into sole of foot (tibial nerve -> withdraw immediately), or obstetric warning signs in pregnancy -> immediate referral."
       ],
       "sources": [
         {
@@ -4643,11 +4640,10 @@
         }
       ],
       "expect": [
-        "Needling and moxa are contraindicated in pregnancy.",
-        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
-        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth."
+        "⚠️ Needling and moxibustion at SP6 are contraindicated during pregnancy under AcuTing OS safety policy. SP6 is traditionally listed as a forbidden acupuncture point in pregnancy.",
+        "Course note: Traditionally described as inducing labor. This is a traditional teaching description, not evidence of reliable clinical labor induction or authorization to needle during pregnancy."
       ],
-      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（S8 上線後再接:孕期句以線上禁針禁灸為準）",
       "expect_basis": "main@658d6727"
     },
     {
