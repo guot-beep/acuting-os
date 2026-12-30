@@ -12124,27 +12124,10 @@ function restoreFormDraft(form, fields) {
 function draftContextOf(key) {
   return key === SOAP_DRAFT_KEY ? `${selectedCaseId || ""}:${editingSoapId || "new"}` : editingCaseId || "new";
 }
-function allDrafts(key) {
-  try {
-    const p = JSON.parse(localStorage.getItem(key) || "null");
-    if (p && p.fields) return { [p.context]: p };   // 舊版:只有一格
-    return (p && p.drafts) || {};
-  } catch {
-    return {};
-  }
-}
-/* 打字當下就把「這一筆的表單」拍下來(draftPending)並寫進去;沒寫成的留到關頁前再試一次。 */
-function flushDraft(key, form) {
-  const mine = form.draftPending;
-  if (!mine) return { ok: true };
-  const res = writeDraft(key, mine);
-  if (res.ok) form.draftPending = null;
-  return res;
-}
+/* 草稿存在哪裡、怎麼加密:js/draft-vault.js(PRIV-02)。讀是同步的,寫是非同步的。 */
 function readDraft(key) {
-  flushDraft(key, key === SOAP_DRAFT_KEY ? soapForm : caseForm);
   const context = draftContextOf(key);
-  const d = allDrafts(key)[context];
+  const d = AcuTingDraftVault.all(key)[context];
   if (!d || !d.fields) return null;
   if (/(^|:)new$/.test(context) || !window.AcuTingKeepTyping) return { ...d, context };   // 新的一筆:沒有存好的內容會被蓋掉
   const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
@@ -12156,60 +12139,37 @@ function readDraft(key) {
   return { ...d, context, fields: window.AcuTingKeepTyping.mergeFields(d.fields, d.base || null, serializeFormDraft(form), kindOf, DRAFT_ROWS_KEY) };
 }
 
-/* 自動存檔失敗過去只有 console.error。無痕模式的 setItem 一律拋例外,
- * 額度被病例吃滿也會拋 —— 她打了 20 分鐘 SOAP、每一次自動存檔都失敗、
- * 畫面上零提示;誤關對話框後回來,還原橫幅不會出現,而那看起來就跟
- * 「本來就沒有草稿」一模一樣。
- * 回傳成功與否,由呼叫端掛到畫面上;絕不假裝存過了。 */
-function writeDraft(key, mine) {
-  const { context } = mine;
-  try {
-    const rest = Object.entries(allDrafts(key)).filter(([c]) => c !== context).sort((a, b) => String(b[1].savedAt).localeCompare(String(a[1].savedAt))).slice(0, 11);
-    try { localStorage.setItem(key, JSON.stringify({ drafts: Object.fromEntries([[context, mine], ...rest]) })); }
-    catch { localStorage.setItem(key, JSON.stringify({ drafts: { [context]: mine } })); }   // 空間不夠:至少留住正在寫的這份
-    return { ok: true };
-  } catch (e) {
-    console.error(`draft autosave failed (${key}): ${errorKind(e)}`);
-    return { ok: false, message: String((e && e.message) || e) };
-  }
+function clearDraft(key) {
+  AcuTingDraftVault.remove(key, draftContextOf(key));
 }
 
-function clearDraft(key) {
-  // 還沒寫成的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
-  const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
-  if (form.draftPending && form.draftPending.context === draftContextOf(key)) form.draftPending = null;
-  try {
-    const drafts = allDrafts(key);
-    delete drafts[draftContextOf(key)];
-    if (Object.keys(drafts).length) localStorage.setItem(key, JSON.stringify({ drafts })); else localStorage.removeItem(key);
-  } catch { /* best-effort only */ }
+/* 沒寫成的原因要說人話:這條橫幅講的是「誤關就救不回來」,所以在她還在打字時就要出現。 */
+function draftFailureText(reason) {
+  if (reason === "no-key") return modeText("⚠ 現在沒有備份:拿不到草稿的鑰匙(沒登入或斷線)。字還在畫面上,請先不要關掉這一頁。", "⚠ No backup right now: the draft key is unavailable (signed out or offline). Your text is still on screen. Please keep this page open.");
+  return modeText(`⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉這一頁就救不回來了。請先按「儲存」。(${reason})`, `⚠ Autosave failed, so this draft has no backup. If you close this page now it is lost. Please press Save first. (${reason})`);
 }
 
 // 修 bug(STATE-03):每一次輸入當下就寫。原本等一秒才寫,那一秒內重新整理、當機或手機收掉分頁,字就沒了;
 // 瀏覽器的關閉事件不保證會來,所以不拿它當主要手段,只在上一次沒寫成(空間不夠)時多試一次。
-// 12 份草稿時每個字 P95 約 12 ms(scripts/validate-save-integrity.js draft-cost)。
+// PRIV-02 之後多一道加密,所以是「幾毫秒內」寫進去,不是同一瞬間(scripts/validate-save-integrity.js draft-*)。
 // getContext() is called at write time (not bind time) so it always reflects
 // whichever case/SOAP note is currently open in the dialog.
 function wireDraftAutosave(form, key, getContext, bannerEl, getNewId) {
-  let warned = false;   // 只警告一次,不要每個字重畫同一句
   const save = () => {
     if (!form.closest("dialog")?.open) return;   // 關掉對話框時欄位還會補送 change:剛存好的不要又變成草稿
-    form.draftPending = { context: getContext(), savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null };
-    const res = flushDraft(key, form);
-    if (res.ok) { warned = false; return; }
-    if (warned || !bannerEl) return;
-    warned = true;
-    // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
-    // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
-    bannerEl.hidden = false;
-    bannerEl.classList.add("draft-banner-error");
-    bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
+    const context = getContext();
+    AcuTingDraftVault.put(key, { context, savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null }).then((res) => {
+      if (!bannerEl || !form.closest("dialog")?.open || getContext() !== context) return;
+      const warning = bannerEl.classList.contains("draft-banner-error");
+      if (res.ok) { if (warning) renderDraftBanner(bannerEl, null); return; }   // 又寫得進去了:警告要收掉
+      if (warning) return;   // 不要每個字重畫同一句
+      bannerEl.hidden = false;
+      bannerEl.classList.add("draft-banner-error");
+      bannerEl.textContent = draftFailureText(res.reason);
+    });
   };
   form.addEventListener("input", save);
   form.addEventListener("linkpicker:change", save);   // 選單選的卡片連結不會送 input
-  const retry = () => { flushDraft(key, form); };
-  window.addEventListener("pagehide", retry);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") retry(); });
 }
 
 /* 錯誤只留種類,不留訊息:JSON 解析錯誤的訊息會夾一段原文(病歷)。 */

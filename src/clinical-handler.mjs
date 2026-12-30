@@ -8,6 +8,7 @@
  *   GET    /__clinical/kv/:key     200 {revision, value} | 404 {revision, value:null}
  *   PUT    /__clinical/kv/:key     body = 原樣字串;If-Match(選填)→ 200 {revision} | 409 {error:"revision_conflict", revision, expected, message}
  *   DELETE /__clinical/kv/:key     同上
+ *   GET    /__clinical/draft-key   {owner, key}:這個身分的草稿鑰匙(PRIV-02);要通過認證,瀏覽器只放記憶體
  *   GET    /__clinical/status      只有長度 / revision / history 筆數,沒有值
  *
  * 安全(D33):
@@ -64,12 +65,21 @@ function json(status, obj, extra) {
   return new Response(JSON.stringify(obj), { status, headers });
 }
 
+/** 每個身分一把草稿鑰匙:HMAC(秘密, 身分)。owner 是同樣算出來的短標籤,看不出是誰。 */
+export async function draftKeyFor(secret, actor) {
+  const enc = new TextEncoder();
+  const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = async (label) => new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(`${label}|${actor}`)));
+  return { owner: [...(await mac("owner")).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join(""), key: btoa(String.fromCharCode(...(await mac("key")))) };
+}
+
 /**
  * @param {object} deps
  *   core         createKvCore(...)
  *   verify       async (token) => {ok, email, reason}   (access-jwt 的 verifyAccessJwt 綁好 opts)
  *   authConfigured boolean                              (teamDomain 與 aud 都有)
  *   devBypass    boolean                                (env.DEV_AUTH_BYPASS === "1")
+ *   draftSecret  async () => string                     (草稿鑰匙的來源;沒給 → 503,瀏覽器就不寫草稿到磁碟)
  *   version, dbName, environment
  *   log          (line) => void
  *   ensureSchema async () => void                       (每個 isolate 第一次請求時跑一次)
@@ -206,6 +216,12 @@ export function createClinicalHandler(deps) {
       const st = await core.status();
       return json(200, { service: SERVICE, backend: "d1", version: deps.version || "d1", db: deps.dbName || "d1",
         environment: deps.environment || null, email: auth.email || null, ...st, projection: null });
+    }
+    if (url.pathname === `${API}/draft-key` && method === "GET") {
+      const secret = deps.draftSecret && auth.actor ? await deps.draftSecret() : "";
+      if (!secret) return json(503, { service: SERVICE, backend: "d1", error: "draft_key_unavailable" });
+      log("GET draft-key 200");   // 只記有發,不印鑰匙
+      return json(200, { service: SERVICE, ...(await draftKeyFor(secret, auth.actor)) });
     }
     if (url.pathname === `${API}/whoami` && method === "GET") {
       return json(200, { email: auth.email || null, bypass: !!auth.bypass });
