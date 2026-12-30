@@ -1,0 +1,121 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "sol_s10_3_batch1_manual_20261230",
+  "basis": {
+    "ting": {
+      "quote": "好",
+      "at": "2026-12-30T19:01:16.336Z",
+      "where": "主線視窗的對話;回答「要我把這 16 張中藥卡的刪除稿寫成核准檔、套用並推上 main 嗎?」,該則訊息已寫明標示句是 Claude 寫的、SOL 沒看過"
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ref": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md(S10-3 刪除規則審過;標示句與逐條套用沒審)",
+      "ting_accepts_quote": "好"
+    }
+  },
+  "commits": [],
+  "items": [
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "fa13e73a85188c46"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zhi_mu",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "56ef651229161aef"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.tian_hua_fen",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "5ec8e2e202ae6133"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xia_ku_cao",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "61cacc8403de8fd4"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "9ae9cfb6a6f517bb"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.yi_yi_ren",
+      "field": "modern_pharmacology",
+      "after_sha": "6f727e6575296749"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zhi_ke",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "59fbcf5684612549"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zhi_shi",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "aaf3f2bd8d522f93"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.e_zhu",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "dcfd2286d8ee76f7"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.e_zhu",
+      "field": "modern_pharmacology",
+      "after_sha": "a6e18995851f83e6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.di_long",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "737ba0f2fe2a82bb"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dang_shen",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "ed62576cd483d9b1"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "a797e9d0b92f3519"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gan_cao",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "d22f977978c71ee8"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.tian_men_dong",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "3f11100c3cdefc1c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.lian_zi",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "f52ff767476dc5e4"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xian_he_cao",
+      "field": "modern_functions_detail_zh",
+      "after_sha": "27d8ad4bdf1f6882"
+    }
+  ]
+}
