@@ -84,6 +84,31 @@
     hz: { "cond.herpes_zoster": 0 }, ar: { "cond.allergic_rhinitis": 0 }, urti: { "cond.common_cold": 0 },
   };
 
+  /* ---- 病人的說法 → 指定的卡 ----(2026-12-30)規則跟縮寫一樣:整個查詢等於這句話才算,0 = 就是這張卡,1 = 列出來。
+   * 只收「卡在、但換個講法就找不到或開錯」的:高血脂以前開到腎病症候群、帕金森開到自律神經失調、痘痘找不到。
+   * 這是找卡用的,不是診斷;卡片的名字與別名沒有改。 */
+  const PLAIN_TERMS = {
+    "胃酸逆流": { "sym.reflux": 0, "cond.gerd": 1 }, "acid reflux": { "sym.reflux": 0, "cond.gerd": 1 },
+    "手麻": { "sym.numbness": 0, "cond.carpal_tunnel": 1 }, "腳麻": { "sym.numbness": 0 }, "tingling": { "sym.numbness": 0 },
+    "板機指": { "cond.trigger_finger": 0 },
+    "痘痘": { "cond.acne": 0 }, "青春痘": { "cond.acne": 0 },
+    "疲倦": { "sym.fatigue": 0 }, "can't sleep": { "sym.insomnia": 0, "cond.insomnia": 1 },
+    "頻尿": { "sym.urinary_frequency": 0 }, "經血過多": { "sym.heavy_menstrual_bleeding": 0, "cond.menorrhagia": 1 },
+    "irregular periods": { "sym.irregular_menses": 0, "cond.irregular_menstruation": 1 },
+    "hot flashes": { "sym.hot_flash": 0 }, "hay fever": { "cond.allergic_rhinitis": 0 },
+    "ringing in ears": { "sym.tinnitus": 0, "cond.tinnitus": 1 }, "ringing in the ears": { "sym.tinnitus": 0, "cond.tinnitus": 1 },
+    "leg cramps": { "sym.muscle_cramp": 0 }, "cold feet": { "sym.cold_extremities": 0 },
+    "high blood pressure": { "cond.hypertension": 0 },
+    "高血脂": { "cond.dyslipidemia": 0 }, "high cholesterol": { "cond.dyslipidemia": 0, "cond.familial_hypercholesterolemia": 1 },
+    "帕金森": { "cond.parkinsons": 0 }, "帕金森氏症": { "cond.parkinsons": 0 },
+    "weight gain": { "cond.obesity": 1 }, "jaw pain": { "cond.tmd": 1 },
+  };
+  // 整個查詢 → { 卡 id: 分數 };手機鍵盤的彎撇號(can’t)當成直的
+  function directCards(q) {
+    const k = q.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ");
+    return Object.hasOwn(ABBREVIATIONS, k) ? ABBREVIATIONS[k] : Object.hasOwn(PLAIN_TERMS, k) ? PLAIN_TERMS[k] : null;
+  }
+
   /* ---- 藥物分類 ----  卡上的分類名、括號裡的縮寫(「…(MAOIs)」)、id 名,加上這幾個卡上沒寫的通稱。
    * 只比開頭,不比中間:「Non-NSAID analgesic」不是 NSAID,「Nonbenzodiazepine」不是 benzodiazepine。 */
   const CLASS_TERMS = {
@@ -242,7 +267,7 @@
   function search(rawQuery, sources) {
     const q = String(rawQuery || "").trim().toLowerCase();
     if (q.length < 1) return null;
-    const sq = squash(q), code = pointCode(q), abbr = Object.hasOwn(ABBREVIATIONS, q) ? ABBREVIATIONS[q] : null, out = {};
+    const sq = squash(q), code = pointCode(q), abbr = directCards(q), out = {};
     for (const key of RESULT_KEYS) {
       const list = key === "points" ? sources.points : key === "cases" ? sources.cases : sources.records(COLLECTION[key]);
       const scored = [];
@@ -283,7 +308,7 @@
     return { id: rec.id };
   }
 
-  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, POINT_PREFIX, ABBREVIATIONS, CLASS_TERMS };
+  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, POINT_PREFIX, ABBREVIATIONS, PLAIN_TERMS, CLASS_TERMS };
   global.AcuTingSearch = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -19,6 +19,7 @@
 - 以前 MI 開到偏頭痛、HA 開到橋本氏甲狀腺炎、RLS 開到珍珠母,CVA、CFS、WAD、T1DM 等找不到。補在 `js/search-core.js` 的 `ABBREVIATIONS`,不動資料。
 - 有兩種常用意思的(AD)兩張都列、不指定哪張;太多意思的(CA、GB、LE、LOC、SI、MVA)不收。ITB 症候群、HRT、OCP、SNRI 沒有對應的卡。
 - 測試從表逐一展開;`test-autonomous-safety-regression` 裡 LBP 那條過期說明已更正(指到不存在的卡)。
+- 同日再補「病人的說法」26 個(`PLAIN_TERMS`,規則相同)。量 204 個常用中英文主訴:原本 14 個找不到(痘痘、板機指、high blood pressure…)、約 10 個開錯卡(高血脂 → 腎病症候群、帕金森 → 自律神經失調);補後找不到 0。
 
 ## 2026-12-30 — 病例頁交互檢查:中藥提醒帶出卡片警語原句(Claude 主線)
 
