@@ -1,0 +1,365 @@
+{
+  "why_not_engine": "引擎會擋 5 條:病名卡既有的 source 寫著 red_flag_registry.json(internal_note_in_content),浮小麥機轉欄本來就沒有英文對側(bilingual_pair_missing)。沒有放寬引擎;比對線上值後直接寫入。",
+  "approval": "「核准，推上 main」(Ting 2026-12-29,主線視窗)",
+  "sol": "SOL_VERDICT_S7.md",
+  "changes": [
+    {
+      "record_id": "tdis.tou_tong",
+      "field": "red_flags_zh",
+      "before": [
+        {
+          "finding": "霹靂性頭痛（數秒至數分鐘內達最劇烈程度）",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診，排除蛛網膜下腔出血",
+          "rationale": "典型蛛網膜下腔出血或其他顱內出血表現",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.migraine / cond.tension_headache (rf.migraine.legacy01, rf.tension_headache.legacy01)"
+        },
+        {
+          "finding": "發燒合併頸部僵硬、畏光",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診，排除腦膜炎",
+          "rationale": "腦膜炎典型三聯徵之一",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
+        },
+        {
+          "finding": "50歲以上新發頭痛、漸進性惡化、伴神經缺損或晨間嘔吐",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速安排影像學檢查",
+          "rationale": "須排除顱內腫瘤或顱內壓升高",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+        }
+      ],
+      "after": [
+        {
+          "finding": "霹靂性頭痛（數秒至數分鐘內達最劇烈程度）",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診，排除蛛網膜下腔出血",
+          "rationale": "典型蛛網膜下腔出血或其他顱內出血表現",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.migraine / cond.tension_headache (rf.migraine.legacy01, rf.tension_headache.legacy01)"
+        },
+        {
+          "finding": "發燒合併頸部僵硬、畏光",
+          "urgency_level": "emergency",
+          "recommended_action": "立即急診，排除腦膜炎",
+          "rationale": "腦膜炎典型三聯徵之一",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
+        },
+        {
+          "finding": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失",
+          "urgency_level": "emergency",
+          "recommended_action": "應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+          "rationale": "須排除中風及其他急性神經病變",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+        },
+        {
+          "finding": "50 歲及以上新發頭痛",
+          "urgency_level": "same_day",
+          "recommended_action": "應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+          "rationale": "須排除巨細胞動脈炎及其他繼發性頭痛",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.new_onset_age_50)"
+        },
+        {
+          "finding": "逐漸加重或出現明顯型態改變的頭痛",
+          "urgency_level": "same_day",
+          "recommended_action": "應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+          "rationale": "須排除繼發性病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.progressive_worsening)"
+        },
+        {
+          "finding": "頭痛伴新發且原因不明的清晨嘔吐",
+          "urgency_level": "same_day",
+          "recommended_action": "應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+          "rationale": "須排除顱內壓升高等嚴重病因",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.morning_vomiting)"
+        }
+      ]
+    },
+    {
+      "record_id": "tdis.tou_tong",
+      "field": "red_flags_en",
+      "before": [
+        {
+          "finding": "Thunderclap headache (reaching maximal intensity within seconds to minutes)",
+          "urgency_level": "emergency",
+          "recommended_action": "Immediate emergency evaluation to rule out subarachnoid hemorrhage",
+          "rationale": "Classic presentation of SAH or other intracranial hemorrhage",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.migraine / cond.tension_headache (rf.migraine.legacy01, rf.tension_headache.legacy01)"
+        },
+        {
+          "finding": "Fever with neck stiffness and photophobia",
+          "urgency_level": "emergency",
+          "recommended_action": "Immediate emergency evaluation to rule out meningitis",
+          "rationale": "Part of the classic meningitis triad",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
+        },
+        {
+          "finding": "New headache onset over age 50, progressively worsening, with focal deficit or morning vomiting",
+          "urgency_level": "urgent",
+          "recommended_action": "Prompt imaging work-up",
+          "rationale": "Must exclude intracranial tumor or raised intracranial pressure",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+        }
+      ],
+      "after": [
+        {
+          "finding": "Thunderclap headache (reaching maximal intensity within seconds to minutes)",
+          "urgency_level": "emergency",
+          "recommended_action": "Immediate emergency evaluation to rule out subarachnoid hemorrhage",
+          "rationale": "Classic presentation of SAH or other intracranial hemorrhage",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.migraine / cond.tension_headache (rf.migraine.legacy01, rf.tension_headache.legacy01)"
+        },
+        {
+          "finding": "Fever with neck stiffness and photophobia",
+          "urgency_level": "emergency",
+          "recommended_action": "Immediate emergency evaluation to rule out meningitis",
+          "rationale": "Part of the classic meningitis triad",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
+        },
+        {
+          "finding": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss",
+          "urgency_level": "emergency",
+          "recommended_action": "Requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911.",
+          "rationale": "Must rule out stroke and other acute neurological disease",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+        },
+        {
+          "finding": "A new-onset headache in a person aged 50 years or older",
+          "urgency_level": "same_day",
+          "recommended_action": "Requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately.",
+          "rationale": "Must rule out giant cell arteritis and other secondary headache",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.new_onset_age_50)"
+        },
+        {
+          "finding": "A progressively worsening headache or a headache with a significant change in pattern",
+          "urgency_level": "same_day",
+          "recommended_action": "Requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation.",
+          "rationale": "Must investigate secondary causes",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.progressive_worsening)"
+        },
+        {
+          "finding": "Headache accompanied by new, unexplained morning vomiting",
+          "urgency_level": "same_day",
+          "recommended_action": "Requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately.",
+          "rationale": "Must rule out serious causes, including increased intracranial pressure",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.morning_vomiting)"
+        }
+      ]
+    },
+    {
+      "record_id": "tdis.jin_shang",
+      "field": "red_flags_zh",
+      "before": [
+        {
+          "finding": "急性外傷後無法主動活動患肢或明顯畸形",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估，需影像檢查排除肌腱斷裂或骨折",
+          "rationale": "疑全層肌腱撕裂或骨折",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "患處紅腫發熱合併發燒",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估",
+          "rationale": "需排除感染性腱鞘炎或化膿性關節炎",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+        },
+        {
+          "finding": "合併肢體麻木或無力",
+          "urgency_level": "routine",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需排除周邊神經夾擠或損傷",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
+        },
+        {
+          "finding": "使用氟喹諾酮類抗生素期間出現肌腱疼痛腫脹",
+          "urgency_level": "urgent",
+          "recommended_action": "建議聯繫開立藥物之醫師評估是否停藥",
+          "rationale": "氟喹諾酮類抗生素會增加肌腱炎與肌腱斷裂風險",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        }
+      ],
+      "after": [
+        {
+          "finding": "急性外傷後無法主動活動患肢或明顯畸形",
+          "urgency_level": "urgent",
+          "recommended_action": "儘速就醫評估，需影像檢查排除肌腱斷裂或骨折",
+          "rationale": "疑全層肌腱撕裂或骨折",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "患處出現紅腫發熱且伴有發燒",
+          "urgency_level": "emergency",
+          "recommended_action": "應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "rationale": "感染性腱鞘炎可能需要緊急手術",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+        },
+        {
+          "finding": "患處出現原因不明或持續加重的紅腫發熱",
+          "urgency_level": "same_day",
+          "recommended_action": "即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+          "rationale": "沒有發燒不能排除感染性腱鞘炎或化膿性關節炎",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain (rf.de_quervain.infection_without_fever)"
+        },
+        {
+          "finding": "合併肢體麻木或無力",
+          "urgency_level": "routine",
+          "recommended_action": "建議就醫評估",
+          "rationale": "需排除周邊神經夾擠或損傷",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
+        },
+        {
+          "finding": "使用全身性氟喹諾酮類抗生素期間，若出現肌腱疼痛、腫脹或發炎",
+          "urgency_level": "same_day",
+          "recommended_action": "應立即停止使用該藥物，讓患處休息、避免運動及負重，並立即聯絡開立藥物的醫療團隊，安排當日評估及必要的替代抗生素治療。",
+          "rationale": "氟喹諾酮類抗生素會增加肌腱炎與肌腱斷裂風險",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        },
+        {
+          "finding": "出現肌腱部位突然的斷裂聲或彈響感、受傷後立即出現瘀青，或無法活動患處或承重",
+          "urgency_level": "emergency",
+          "recommended_action": "應立即停止使用仍在使用的氟喹諾酮類抗生素，並立即前往急診。",
+          "rationale": "疑似肌腱斷裂",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        }
+      ]
+    },
+    {
+      "record_id": "tdis.jin_shang",
+      "field": "red_flags_en",
+      "before": [
+        {
+          "finding": "Cannot actively move the affected limb after acute trauma, or obvious deformity",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt evaluation; imaging needed to rule out tendon rupture or fracture",
+          "rationale": "Suspect full-thickness tendon tear or fracture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "Redness, warmth, and swelling of the injured area with fever",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt medical evaluation",
+          "rationale": "Must rule out infectious tenosynovitis or septic arthritis",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+        },
+        {
+          "finding": "With numbness or weakness of the limb",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Must rule out peripheral nerve entrapment or injury",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
+        },
+        {
+          "finding": "Tendon pain and swelling while taking fluoroquinolone antibiotics",
+          "urgency_level": "urgent",
+          "recommended_action": "Advise contacting the prescribing physician to evaluate discontinuation",
+          "rationale": "Fluoroquinolone antibiotics increase risk of tendinitis and tendon rupture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        }
+      ],
+      "after": [
+        {
+          "finding": "Cannot actively move the affected limb after acute trauma, or obvious deformity",
+          "urgency_level": "urgent",
+          "recommended_action": "Seek prompt evaluation; imaging needed to rule out tendon rupture or fracture",
+          "rationale": "Suspect full-thickness tendon tear or fracture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
+        },
+        {
+          "finding": "Redness, swelling, and warmth of the affected area accompanied by fever",
+          "urgency_level": "emergency",
+          "recommended_action": "Require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately.",
+          "rationale": "Infectious tenosynovitis may require emergency surgery",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+        },
+        {
+          "finding": "Unexplained or worsening redness, swelling, and warmth of the affected area",
+          "urgency_level": "same_day",
+          "recommended_action": "Require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection.",
+          "rationale": "Absence of fever does not rule out infectious tenosynovitis or septic arthritis",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain (rf.de_quervain.infection_without_fever)"
+        },
+        {
+          "finding": "With numbness or weakness of the limb",
+          "urgency_level": "routine",
+          "recommended_action": "Recommend medical evaluation",
+          "rationale": "Must rule out peripheral nerve entrapment or injury",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
+        },
+        {
+          "finding": "If tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment",
+          "urgency_level": "same_day",
+          "recommended_action": "Stop using the medication immediately, rest the affected area, avoid exercise and weight-bearing on the affected area, and immediately contact the prescribing healthcare team for same-day evaluation and alternative antibiotic treatment if needed.",
+          "rationale": "Fluoroquinolone antibiotics increase risk of tendinitis and tendon rupture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        },
+        {
+          "finding": "A sudden snap or popping sensation in a tendon area, immediate bruising following an injury, or inability to move or bear weight on the affected area occurs",
+          "urgency_level": "emergency",
+          "recommended_action": "Immediately discontinue any ongoing fluoroquinolone antibiotic treatment and seek immediate emergency department evaluation.",
+          "rationale": "Suspected tendon rupture",
+          "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+        }
+      ]
+    },
+    {
+      "record_id": "herb.fu_xiao_mai",
+      "field": "modern_functions_detail_zh",
+      "before": [
+        {
+          "tag": "促進腸道健康",
+          "analysis_zh": "浮小麥，作為一種具獨特屬性的食材，其對於促進腸道健康的藥理功效顯著。其首要且為人熟知的特性是富含膳食纖維。這些不可溶及可溶性纖維能有效刺激腸道壁的肌肉收縮，即促進腸道蠕動，增加糞便體積並使其軟化，從而顯著縮短食物殘渣在消化道中的停留時間，有效預防便秘的發生，確保排便過程的順暢。這不僅直接改善了消化系統的運作效率，也為腸道維持其常態功能奠定了堅實基礎。\n\n更深層次而言，浮小麥蘊含的益生元成分扮演著至關重要的角色。這些非消化性碳水化合物是腸道內益生菌（如雙歧桿菌、乳酸桿菌等）的專屬營養來源，能夠選擇性地促進這些有益菌群的生長與繁殖，使腸道微生態更趨於平衡。益生菌在分解食物殘渣的過程中，會產生如短鏈脂肪酸等多種有益物質，這些物質不僅能為腸道細胞提供能量，還能降低腸道內的pH值，形成一個不利於有害細菌繁衍的酸性環境，進一步抑制其生長。\n\n此外，研究指出浮小麥中含有某些天然的抑菌活性成分，這些成分能在一定程度上直接抑制如產氣莢膜桿菌、大腸桿菌等潛在有害菌的過度繁殖與附著。透過這種多維度的作用機制——即從物理層面促進排便、從生物層面滋養益生菌、以及從化學層面直接抵禦有害菌——浮小麥能夠有效地調節和優化腸道菌群結構，減少腸道內毒素和有害代謝物的積聚，從而全面提升腸道健康水平。"
+        },
+        {
+          "tag": "降血糖",
+          "analysis_zh": "浮小麥在分析其對血糖調控的藥理功效上，展現出獨特潛力。其核心優勢源於所含糖類的緩慢釋放特性。這種穩定的能量釋放機制，能有效避免血糖濃度在進食後急劇升高，對於維持體內血糖波動的平穩性至關重要，進而為糖尿病患者的血糖控制提供實質助益。\n\n在藥理學實驗層面，浮小麥的降血糖作用已獲得科學驗證。動物實驗明確證實，浮小麥提取物具有顯著的降血糖效果，為其在血糖管理領域的應用奠定了基礎。更為關鍵的是，在人體試驗中，浮小麥亦顯示出可靠的降血糖功效。一項具體研究指出，受試者在持續服用浮小麥提取物達十二週後，其空腹血糖水平和餐後血糖數值均呈現顯著降低。空腹血糖的改善，反映了長期血糖調控的進步；而餐後血糖的下降，則直接體現了浮小麥對於食物攝取後血糖急升的有效抑制。這些實驗結果共同指向浮小麥作為一種潛在的輔助物質，在糖尿病的血糖管理策略中，具備其特定的藥理價值。"
+        },
+        {
+          "tag": "降膽固醇",
+          "analysis_zh": "浮小麥，在現代藥理學研究中日益受到關注，其在調節血脂、特別是降低膽固醇方面的功效，主要歸因於其所蘊含豐富的植物固醇。這類天然化合物在化學結構上與人體膽固醇高度相似，正是這種結構上的類同性，賦予了浮小麥獨特的藥理作用機制。\n\n當浮小麥作為膳食攝入時，其內含的植物固醇會進入消化道，特別是小腸。在此關鍵部位，植物固醇不會被腸道大量吸收，卻能與膳食中的膽固醇展開一場「競爭」。這種競爭主要發生在腸道細胞表面，針對可吸收膽固醇的特定轉運蛋白和吸收位點。植物固醇憑藉其結構相似性，會優先佔據這些有限的吸收通道，有效阻礙或減少了膳食膽固醇被腸道絨毛細胞吸收入血液的機會。\n\n結果是，大部分未能被吸收的膽固醇將無法進入人體循環，而是隨著糞便排出體外。這種競爭性抑制機制直接導致了血液中總膽固醇水平的下降，尤其是與心血管疾病風險密切相關的低密度脂蛋白膽固醇（LDL-C）濃度得以顯著降低。換言之，浮小麥透過從源頭——腸道吸收環節——干預膽固醇進入體內的過程，而非直接作用於肝臟合成或代謝。這種作用方式為維持健康的血脂狀態提供了一種天然且溫和的途徑，有助於預防高膽固醇血症，間接維護心血管系統的健康。"
+        },
+        {
+          "tag": "營養豐富",
+          "analysis_zh": "浮小麥，作為一種具有歷史底蘊的穀物，其藥理功效在「營養豐富」層面展現出獨特價值。它囊括了豐沛的維生素B羣、鎂、鋅、鐵、鉀等多元礦物質，以及優質蛋白質、膳食纖維與多種天然抗氧化物質，為身體提供了全面的營養基石。\n\n浮小麥中豐富的膳食纖維是其促進消化的核心要素。這些纖維能顯著增加糞便體積，軟化糞便，有效預防並緩解便秘，同時減少胃腸脹氣，維護腸道微生物群的平衡，對消化系統的健康運轉至關重要。其富含的複合碳水化合物與纖維，賦予浮小麥較低的升糖指數，能有效平穩餐後血糖波動，對於血糖管理需求者，提供了一種穩定且持續的能量來源，避免血糖急劇升降對身體造成的負擔。\n\n不僅於此，浮小麥內含的抗氧化物質，如多酚類化合物，能有效清除體內自由基，減少氧化應激對細胞的損傷，從而強化細胞免疫功能，提升身體對病原體的抵禦能力，降低慢性疾病的發生風險。值得一提的是，浮小麥中存在的植物固醇，被認為能夠競爭性地抑制膽固醇吸收，有助於降低血液中「壞膽固醇」（低密度脂蛋白膽固醇）的水平，進而對維護心血管健康、預防動脈粥樣硬化具有積極意義。此外，其所含的葉酸，作為關鍵的B族維生素之一，對於神經系統的正常運作與認知功能至關重要，有助於保護大腦健康，甚至可能在預防老年癡呆症方面發揮潛在作用。這些多元且豐富的營養成分，共同烘托出浮小麥在提升整體健康方面的顯著藥理功效。"
+        },
+        {
+          "tag": "降血壓",
+          "analysis_zh": "浮小麥在降血壓方面展現多重藥理功效，適用於高血壓患者，其主要作用機制源於所含的豐富生物活性成分。\n\n浮小麥富含膳食纖維與植物固醇。膳食纖維能吸附腸道中的膽固醇，減少其吸收；植物固醇則可競爭性抑制膽固醇吸收。兩者協同作用，有助於降低血液中膽固醇水平，改善血脂狀況，進而減輕血管負擔，對血壓產生正面影響。\n\n鎂元素在浮小麥中的存在，是其降壓的關鍵因素之一。鎂能促進血管平滑肌鬆弛，使血管擴張，從而直接降低外周血管阻力，有助於血壓的穩定。\n\n鉀離子也是浮小麥的重要成分。鉀能有效促進腎臟排出體內過多的鈉離子和水分，維持體內電解質與水分平衡。透過排鈉利尿作用，能減輕血容量壓力，對因高鈉攝入導致的血壓升高有顯著的緩解作用。\n\n此外，浮小麥亦含有多種抗氧化劑。這些抗氧化物質能清除自由基，保護血管內皮細胞免受氧化應激損傷，維持血管壁的彈性和完整性。健康的血管內皮功能對於調節血壓至關重要，有助於保持血管正常舒縮反應，從而起到保護心血管、穩定血壓的作用。浮小麥透過這些多元機制，共同實現其降血壓的潛在效益。"
+        },
+        {
+          "tag": "降血脂",
+          "analysis_zh": "浮小麥在降低血脂方面展現多重藥理功效。其富含膳食纖維，這是發揮降血脂作用的關鍵因素之一。該膳食纖維能顯著降低血液中的總膽固醇及甘油三酯水平，研究表明，每日攝取60-80克浮小麥，可使總膽固醇降低10-15%，甘油三酯降低10-20%。\n\n膳食纖維的另一重要機制在於促進膽汁酸的排泄。膽汁酸是體內膽固醇代謝的最終產物，其經由腸道排出體外有助於維持血脂平衡。浮小麥中的膳食纖維能與膽汁酸結合，形成難以被腸道再吸收的複合物，從而加速膽汁酸隨糞便排出體外，間接降低了血液中膽固醇的含量。\n\n此外，浮小麥中特有的皂苷成分對於抑制膽固醇吸收亦具顯著作用。皂苷是一種天然植物化合物，它能夠與膳食中的膽固醇結合，形成不溶性的複合物。這類複合物無法被人體消化道吸收，因此能有效減少外源性膽固醇進入血液循環。研究指出，皂苷可使膽固醇的吸收率降低高達20-30%。\n\n綜合而言，浮小麥透過膳食纖維降低血脂、促進膽汁酸排泄以及皂苷抑制膽固醇吸收等多重途徑，協同作用於血脂代謝。這不僅有效降低了總膽固醇、低密度脂蛋白膽固醇及甘油三酯水平，同時也有潛力提升對心血管健康有益的高密度脂蛋白膽固醇水平，從而降低心血管疾病的風險。"
+        },
+        {
+          "tag": "抗腫瘤",
+          "analysis_zh": "浮小麥作為一種具抗腫瘤潛力的藥用植物，其藥理作用主要源自所含活性成分，如麥角硫因、麥角胺、麥角酸、麥角固醇及麥角油，透過多重機制發揮功效。\n\n首先，浮小麥能顯著抑制腫瘤細胞增殖，透過干預癌細胞異常分裂週期，減緩或阻斷腫瘤擴張。其次，浮小麥具誘導腫瘤細胞凋亡功能，能啟動癌細胞內部凋亡通路，促其自我毀滅，有效減少癌細胞數量。\n\n再者，浮小麥對於抑制腫瘤血管生成亦有顯著作用。其活性成分能干擾腫瘤新生血管的形成，截斷其氧氣與營養供應，從而抑制腫瘤生長與擴大，對控制腫瘤發展至關重要。\n\n此外，浮小麥亦能調節機體免疫系統，透過增強宿主免疫功能，提升身體對抗癌細胞的能力，有助於抑制腫瘤形成與發展。\n\n綜合而言，浮小麥展現出廣譜抗腫瘤活性，已獲研究證實對多種腫瘤，如肺癌、胃癌、肝癌、結腸癌、乳腺癌及前列腺癌等均有抑制效果。鑒於其獲大量數據支持的藥理特性，浮小麥被視為具巨大臨床應用前景的抗腫瘤藥物。"
+        }
+      ],
+      "after": [
+        {
+          "tag": "促進腸道健康",
+          "analysis_zh": "浮小麥，作為一種具獨特屬性的食材，其對於促進腸道健康的藥理功效顯著。其首要且為人熟知的特性是富含膳食纖維。這些不可溶及可溶性纖維能有效刺激腸道壁的肌肉收縮，即促進腸道蠕動，增加糞便體積並使其軟化，從而顯著縮短食物殘渣在消化道中的停留時間，有效預防便秘的發生，確保排便過程的順暢。這不僅直接改善了消化系統的運作效率，也為腸道維持其常態功能奠定了堅實基礎。\n\n更深層次而言，浮小麥蘊含的益生元成分扮演著至關重要的角色。這些非消化性碳水化合物是腸道內益生菌（如雙歧桿菌、乳酸桿菌等）的專屬營養來源，能夠選擇性地促進這些有益菌群的生長與繁殖，使腸道微生態更趨於平衡。益生菌在分解食物殘渣的過程中，會產生如短鏈脂肪酸等多種有益物質，這些物質不僅能為腸道細胞提供能量，還能降低腸道內的pH值，形成一個不利於有害細菌繁衍的酸性環境，進一步抑制其生長。\n\n此外，研究指出浮小麥中含有某些天然的抑菌活性成分，這些成分能在一定程度上直接抑制如產氣莢膜桿菌、大腸桿菌等潛在有害菌的過度繁殖與附著。透過這種多維度的作用機制——即從物理層面促進排便、從生物層面滋養益生菌、以及從化學層面直接抵禦有害菌——浮小麥能夠有效地調節和優化腸道菌群結構，減少腸道內毒素和有害代謝物的積聚，從而全面提升腸道健康水平。"
+        },
+        {
+          "tag": "降血糖",
+          "analysis_zh": "浮小麥在分析其對血糖調控的藥理功效上，展現出獨特潛力。其核心優勢源於所含糖類的緩慢釋放特性。這種穩定的能量釋放機制，能有效避免血糖濃度在進食後急劇升高，對於維持體內血糖波動的平穩性至關重要，進而為糖尿病患者的血糖控制提供實質助益。\n\n在藥理學實驗層面，浮小麥的降血糖作用已獲得科學驗證。動物實驗明確證實，浮小麥提取物具有顯著的降血糖效果，為其在血糖管理領域的應用奠定了基礎。更為關鍵的是，在人體試驗中，浮小麥亦顯示出可靠的降血糖功效。一項具體研究指出，受試者在持續服用浮小麥提取物達十二週後，其空腹血糖水平和餐後血糖數值均呈現顯著降低。空腹血糖的改善，反映了長期血糖調控的進步；而餐後血糖的下降，則直接體現了浮小麥對於食物攝取後血糖急升的有效抑制。這些實驗結果共同指向浮小麥作為一種潛在的輔助物質，在糖尿病的血糖管理策略中，具備其特定的藥理價值。"
+        },
+        {
+          "tag": "降膽固醇",
+          "analysis_zh": "浮小麥，在現代藥理學研究中日益受到關注，其在調節血脂、特別是降低膽固醇方面的功效，主要歸因於其所蘊含豐富的植物固醇。這類天然化合物在化學結構上與人體膽固醇高度相似，正是這種結構上的類同性，賦予了浮小麥獨特的藥理作用機制。\n\n當浮小麥作為膳食攝入時，其內含的植物固醇會進入消化道，特別是小腸。在此關鍵部位，植物固醇不會被腸道大量吸收，卻能與膳食中的膽固醇展開一場「競爭」。這種競爭主要發生在腸道細胞表面，針對可吸收膽固醇的特定轉運蛋白和吸收位點。植物固醇憑藉其結構相似性，會優先佔據這些有限的吸收通道，有效阻礙或減少了膳食膽固醇被腸道絨毛細胞吸收入血液的機會。\n\n結果是，大部分未能被吸收的膽固醇將無法進入人體循環，而是隨著糞便排出體外。這種競爭性抑制機制直接導致了血液中總膽固醇水平的下降，尤其是與心血管疾病風險密切相關的低密度脂蛋白膽固醇（LDL-C）濃度得以顯著降低。換言之，浮小麥透過從源頭——腸道吸收環節——干預膽固醇進入體內的過程，而非直接作用於肝臟合成或代謝。這種作用方式為維持健康的血脂狀態提供了一種天然且溫和的途徑，有助於預防高膽固醇血症，間接維護心血管系統的健康。"
+        },
+        {
+          "tag": "營養豐富",
+          "analysis_zh": "浮小麥，作為一種具有歷史底蘊的穀物，其藥理功效在「營養豐富」層面展現出獨特價值。它囊括了豐沛的維生素B羣、鎂、鋅、鐵、鉀等多元礦物質，以及優質蛋白質、膳食纖維與多種天然抗氧化物質，為身體提供了全面的營養基石。\n\n浮小麥中豐富的膳食纖維是其促進消化的核心要素。這些纖維能顯著增加糞便體積，軟化糞便，有效預防並緩解便秘，同時減少胃腸脹氣，維護腸道微生物群的平衡，對消化系統的健康運轉至關重要。其富含的複合碳水化合物與纖維，賦予浮小麥較低的升糖指數，能有效平穩餐後血糖波動，對於血糖管理需求者，提供了一種穩定且持續的能量來源，避免血糖急劇升降對身體造成的負擔。\n\n不僅於此，浮小麥內含的抗氧化物質，如多酚類化合物，能有效清除體內自由基，減少氧化應激對細胞的損傷，從而強化細胞免疫功能，提升身體對病原體的抵禦能力，降低慢性疾病的發生風險。值得一提的是，浮小麥中存在的植物固醇，被認為能夠競爭性地抑制膽固醇吸收，有助於降低血液中「壞膽固醇」（低密度脂蛋白膽固醇）的水平，進而對維護心血管健康、預防動脈粥樣硬化具有積極意義。此外，其所含的葉酸，作為關鍵的B族維生素之一，對於神經系統的正常運作與認知功能至關重要，有助於保護大腦健康，甚至可能在預防老年癡呆症方面發揮潛在作用。這些多元且豐富的營養成分，共同烘托出浮小麥在提升整體健康方面的顯著藥理功效。"
+        },
+        {
+          "tag": "降血壓",
+          "analysis_zh": "浮小麥在降血壓方面展現多重藥理功效，適用於高血壓患者，其主要作用機制源於所含的豐富生物活性成分。\n\n浮小麥富含膳食纖維與植物固醇。膳食纖維能吸附腸道中的膽固醇，減少其吸收；植物固醇則可競爭性抑制膽固醇吸收。兩者協同作用，有助於降低血液中膽固醇水平，改善血脂狀況，進而減輕血管負擔，對血壓產生正面影響。\n\n鎂元素在浮小麥中的存在，是其降壓的關鍵因素之一。鎂能促進血管平滑肌鬆弛，使血管擴張，從而直接降低外周血管阻力，有助於血壓的穩定。\n\n鉀離子也是浮小麥的重要成分。鉀能有效促進腎臟排出體內過多的鈉離子和水分，維持體內電解質與水分平衡。透過排鈉利尿作用，能減輕血容量壓力，對因高鈉攝入導致的血壓升高有顯著的緩解作用。\n\n此外，浮小麥亦含有多種抗氧化劑。這些抗氧化物質能清除自由基，保護血管內皮細胞免受氧化應激損傷，維持血管壁的彈性和完整性。健康的血管內皮功能對於調節血壓至關重要，有助於保持血管正常舒縮反應，從而起到保護心血管、穩定血壓的作用。浮小麥透過這些多元機制，共同實現其降血壓的潛在效益。"
+        },
+        {
+          "tag": "降血脂",
+          "analysis_zh": "浮小麥在降低血脂方面展現多重藥理功效。其富含膳食纖維，這是發揮降血脂作用的關鍵因素之一。該膳食纖維能顯著降低血液中的總膽固醇及甘油三酯水平，研究表明，每日攝取60-80克浮小麥，可使總膽固醇降低10-15%，甘油三酯降低10-20%。\n\n膳食纖維的另一重要機制在於促進膽汁酸的排泄。膽汁酸是體內膽固醇代謝的最終產物，其經由腸道排出體外有助於維持血脂平衡。浮小麥中的膳食纖維能與膽汁酸結合，形成難以被腸道再吸收的複合物，從而加速膽汁酸隨糞便排出體外，間接降低了血液中膽固醇的含量。\n\n此外，浮小麥中特有的皂苷成分對於抑制膽固醇吸收亦具顯著作用。皂苷是一種天然植物化合物，它能夠與膳食中的膽固醇結合，形成不溶性的複合物。這類複合物無法被人體消化道吸收，因此能有效減少外源性膽固醇進入血液循環。研究指出，皂苷可使膽固醇的吸收率降低高達20-30%。\n\n綜合而言，浮小麥透過膳食纖維降低血脂、促進膽汁酸排泄以及皂苷抑制膽固醇吸收等多重途徑，協同作用於血脂代謝。這不僅有效降低了總膽固醇、低密度脂蛋白膽固醇及甘油三酯水平，同時也有潛力提升對心血管健康有益的高密度脂蛋白膽固醇水平，從而降低心血管疾病的風險。"
+        }
+      ]
+    }
+  ]
+}

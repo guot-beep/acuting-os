@@ -1,7 +1,7 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `3cd039f6`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `b69fc44b`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
 共 54 包:待整合 25、等交件 0、已入庫 10、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。

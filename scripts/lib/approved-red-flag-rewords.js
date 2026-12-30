@@ -1,6 +1,8 @@
 "use strict";
 // 凍結匯出檔的具名例外:SOL 2026-12-29 S1、S4、S5 裁定、Ting 同日核准入庫的句子。只認這裡的新句,一字不差。
 module.exports = {
+  "rf.tension_headache.legacy03": {"zh":"頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失，應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。","en":"Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss, requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911."},
+  "rf.de_quervain.legacy01": {"zh":"患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。","en":"Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."},
   "rf.uterine_fibroids.legacy01": {
     "zh": "嚴重或持續子宮出血合併貧血症狀須立即急診；大量出血伴頭暈、暈厥、呼吸困難或胸痛時，立即撥打 911。",
     "en": "Severe or ongoing uterine bleeding with anemia symptoms requires immediate emergency department evaluation. Call 911 immediately if heavy bleeding is accompanied by dizziness, fainting, difficulty breathing, or chest pain."
