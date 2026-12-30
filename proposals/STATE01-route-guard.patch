@@ -1,0 +1,71 @@
+diff --git a/js/router.js b/js/router.js
+index 2656e87e..47f33768 100644
+--- a/js/router.js
++++ b/js/router.js
+@@ -67,8 +67,66 @@
+     }
+   }
+ 
++
++  let editorNavTicket=0;
++  function deferEditorDeparture(requestedHash, target) {
++    const dialogs=[...document.querySelectorAll("#caseDialog[open],#soapDialog[open]")];
++    if(!activeWs || target===activeWs || !dialogs.length)return false;
++    const ticket=++editorNavTicket, originWs=activeWs, focus=document.activeElement;
++    const V=globalThis.AcuTingDraftVault;
++    const fail=()=>{
++      if(ticket!==editorNavTicket || location.hash!==requestedHash)return;
++      history.replaceState(history.state,"","#ws/"+originWs);
++      const host=dialogs.find(d=>d.open);
++      if(!host)return;
++      let warning=host.querySelector("[data-route-draft-error]");
++      if(!warning){
++        warning=document.createElement("p");warning.dataset.routeDraftError="";
++        warning.className="draft-banner draft-banner-error";warning.setAttribute("role","alert");
++        warning.setAttribute("data-mode-text","");
++        warning.dataset.bilingual="草稿尚未確認保存，輸入仍留在編輯器。請先處理草稿保存或登入提示，再切換工作區。";
++        warning.dataset.english="Draft saving could not be verified. Your input remains in the editor. Resolve the draft or sign-in warning before switching workspaces.";
++        host.prepend(warning);
++      }
++      warning.textContent=document.body.dataset.contentMode==="english"?warning.dataset.english:warning.dataset.bilingual;
++      if(focus?.isConnected)focus.focus({preventScroll:true});
++    };
++    (async()=>{
++      if(!V?.idle || !V?.report || !V?.LEGACY_KEYS){fail();return;}
++      const wanted=[];
++      for(const dialog of dialogs){
++        const form=dialog.querySelector("form");
++        if(!form){fail();return;}
++        // Request the existing autosave handler to capture the current form.
++        // Storage, encryption and error handling stay in the existing vault.
++        form.dispatchEvent(new Event("input",{bubbles:true}));
++        const kind=V.LEGACY_KEYS[dialog.id==="soapDialog"?1:0];
++        const entry=V.report().own.filter(e=>e.kind===kind).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
++        if(!entry){fail();return;}
++        wanted.push({kind,context:entry.context});
++      }
++      await V.idle();
++      if(ticket!==editorNavTicket || location.hash!==requestedHash)return;
++      const report=V.report();
++      if(report.mode!=="sealed" || !report.open){fail();return;}
++      for(const item of wanted){
++        const entry=report.own.filter(e=>e.kind===item.kind).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
++        if(!entry || entry.context!==item.context || !entry.saved){fail();return;}
++      }
++      for(const dialog of dialogs){
++        dialog.querySelector("[data-route-draft-error]")?.remove();
++        if(dialog.open)dialog.close();
++      }
++      route();
++    })().catch(fail);
++    return true;
++  }
++
+   function route() {
+     const hash = window.location.hash || "";
++    const target=hash.startsWith("#ws/")?hash.slice(4):hash.startsWith("#point/")?"acu":null;
++    if(target && WORKSPACES.includes(target) && deferEditorDeparture(hash,target))return;
++    editorNavTicket++;
+ 
+     if (hash.startsWith("#ws/")) {
+       activate(hash.slice(4));

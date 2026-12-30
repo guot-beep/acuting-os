@@ -1,3 +1,11 @@
+## Codex keyboard/mobile checkpoint 05
+
+- Implemented c04e5b92: named pattern dialog, forward/reverse Tab cycle, visible focus and Escape return to actual trigger.
+- 8 keyboard cells and 32 zoom/scroll layout cells passed; AG A11Y 5 PASS and existing safety scripts 15 PASS.
+- STATE-01 router proposal: case/SOAP at 1440/390, saved and simulated quota failure, 8 prototype cells PASS, clinical writes 0.
+- app.js application blocked by automatic ownership review; both app.js and router patches remain un-applied. Claude request is in AI_TEAM_HANDOFF.md.
+- Evidence and limits in docs/CLAUDE_UI_OWNERSHIP_AND_STATE01_05.md and docs/UIUX_REGRESSION_05.json. No main merge or deployment.
+
 ## Codex UIUX acceleration 04 — isolated branch evidence
 
 - Candidate codex/rectification03-candidate; retained A11Y minimum 0b27b3df, navigation/touch 2d4dfa2e, final 360px/layout b0acfa80.
