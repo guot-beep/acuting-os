@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "485f936a",
+  "main_sha": "559cc274",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -2017,8 +2017,7 @@
         "雙層架構(D42):Core Exam 固定 50;臨床延伸 9 張獨立計數。欄位 tier、驗證器、搜尋與測試已做好,9 張沒有進正式資料",
         "頸椎壓迫(Spurling)不另立新卡:併入既有 exam.cervical_compression(SOL 2026-12-28 去重),候選由 10 變 9",
         "第十七輪退的 3 條引文已補好(第十八輪核過,`bf4e7bc7`),退件清完;8 筆新來源的作者欄已換成真作者",
-        "9 張 SOL 已裁(S6):內容 B 9;臨床安全 A 1、B 8。33 欄照定稿改好,操作步驟都換成講怎麼做的引句,在 data/staging/package22_sol_s6_20261229;入庫時一起登記 16 個新來源。Ting 還沒核准",
-        "S8-3 已裁:6 張注意欄換定稿,5 張標「無專屬文獻，一般臨床安全原則」。Phalen、Neer、Hawkins、Jobe 沒有專屬引文,validate-exam-standard 仍會擋;要不要讓檢查接受這個標示,等 Ting(SOL 說標示不等於豁免檢查)"
+        "9 張延伸檢查 SOL 已裁(S6、S8-3),定稿在 data/staging/package22_sol_s6_20261229;五張注意欄標「無專屬文獻，一般臨床安全原則」,Ting 2026-12-29 核准檢查接受這個標示。模擬加入後 validate-exam-standard 通過(Core 50/50、延伸 9);入庫時一起登記新來源。九張入庫 Ting 還沒核准"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
