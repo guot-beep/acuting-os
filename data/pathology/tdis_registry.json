@@ -794,8 +794,8 @@
    "red_flags_zh": [
     {
      "finding": "胸、下顎、頸部或手臂疼痛",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
+     "urgency_level": "emergency",
+     "recommended_action": "立即急診",
      "rationale": "須排除心臟事件（如心肌梗塞）偽裝成上腹痛",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.functional_dyspepsia (rf.functional_dyspepsia.legacy01)"
     },
@@ -824,8 +824,8 @@
    "red_flags_en": [
     {
      "finding": "Pain in the chest, jaw, neck, or arm",
-     "urgency_level": "urgent",
-     "recommended_action": "Prompt medical evaluation",
+     "urgency_level": "emergency",
+     "recommended_action": "Seek emergency care immediately",
      "rationale": "Must rule out a cardiac event (e.g., myocardial infarction) masquerading as epigastric pain",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.functional_dyspepsia (rf.functional_dyspepsia.legacy01)"
     },
@@ -918,8 +918,8 @@
    "red_flags_zh": [
     {
      "finding": "胸、下顎、頸部或手臂疼痛",
-     "urgency_level": "urgent_referral",
-     "recommended_action": "儘速就醫評估心臟疾病",
+     "urgency_level": "emergency",
+     "recommended_action": "立即急診評估心臟疾病",
      "rationale": "上腹部不適可能為心臟疾病的非典型表現",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.functional_dyspepsia (rf.functional_dyspepsia.legacy01), original evidence NIDDK \"Symptoms & Causes of Indigestion\", retrieved 2026-08-08"
     },
@@ -948,8 +948,8 @@
    "red_flags_en": [
     {
      "finding": "Pain in the chest, jaw, neck, or arm",
-     "urgency_level": "urgent_referral",
-     "recommended_action": "Seek prompt evaluation for cardiac disease",
+     "urgency_level": "emergency",
+     "recommended_action": "Seek emergency evaluation for cardiac disease",
      "rationale": "Epigastric discomfort can be an atypical presentation of cardiac disease",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.functional_dyspepsia (rf.functional_dyspepsia.legacy01), original evidence NIDDK \"Symptoms & Causes of Indigestion\", retrieved 2026-08-08"
     },
@@ -1050,8 +1050,8 @@
     },
     {
      "finding": "劇烈頭痛伴隨頸部僵硬",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
+     "urgency_level": "emergency",
+     "recommended_action": "立即急診",
      "rationale": "須排除腦膜炎或顱內壓升高",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.nausea_vomiting (rf.nausea_vomiting.severe_headache_stiff_neck)"
     },
@@ -1073,8 +1073,8 @@
     },
     {
      "finding": "Severe headache and stiff neck",
-     "urgency_level": "urgent",
-     "recommended_action": "Prompt medical evaluation",
+     "urgency_level": "emergency",
+     "recommended_action": "Seek emergency care immediately",
      "rationale": "Must rule out meningitis or raised intracranial pressure",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.nausea_vomiting (rf.nausea_vomiting.severe_headache_stiff_neck)"
     },
@@ -6010,8 +6010,8 @@
     },
     {
      "finding": "疑似異位妊娠（尤其有輸卵管損傷史）",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
+     "urgency_level": "emergency",
+     "recommended_action": "立即急診",
      "rationale": "曾有骨盆腔感染者異位妊娠風險升高",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.pid_chronic (rf.pid_chronic.legacy02)"
     }
@@ -6026,8 +6026,8 @@
     },
     {
      "finding": "Suspected ectopic pregnancy (especially with a history of tubal damage)",
-     "urgency_level": "urgent",
-     "recommended_action": "Prompt medical evaluation",
+     "urgency_level": "emergency",
+     "recommended_action": "Seek emergency care immediately",
      "rationale": "Prior pelvic infection raises ectopic pregnancy risk",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.pid_chronic (rf.pid_chronic.legacy02)"
     }
