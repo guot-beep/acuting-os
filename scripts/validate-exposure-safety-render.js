@@ -124,7 +124,7 @@ sandbox.globalThis = sandbox;
 const failures = [];
 let render;
 try {
-  vm.createContext(sandbox);
+  vm.createContext(require("./lib/attach-knowledge-read.js")(sandbox));
   vm.runInContext([
     grabFunction("modeText"),
     grabFunction("modeSpan"),

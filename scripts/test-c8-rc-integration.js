@@ -21,6 +21,7 @@ const check = (id, fn) => { let r; try { r = fn(); } catch (e) { r = "丟例外:
 // app.js 真的函式 + 指定版本的引擎
 const site = (avsSrc, appSrc, names) => {
   const alerts = [], box = vm.createContext({ console, alert: (m) => alerts.push(m), ACUTING_KNOWLEDGE: K, contentMode: "bilingual" });
+  require("./lib/attach-knowledge-read.js")(box);
   vm.runInContext(avsSrc, box);
   vm.runInContext((/^const avsDrugRecords = /m.test(appSrc) ? extractConsts(appSrc, ["avsDrugRecords"]) : "") + extractFunctions(appSrc, names), box);
   return { box, alerts, AVS: box.AcuTingAVS };

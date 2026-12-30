@@ -96,7 +96,7 @@ sandbox.globalThis = sandbox;
 
 let html = "", threw = null;
 try {
-  vm.createContext(sandbox);
+  vm.createContext(require("./lib/attach-knowledge-read.js")(sandbox));
   vm.runInContext([grabFunction("computeCareReadiness"), grabFunction("downloadCareDraft"), grabFunction("renderCareReadinessPanel")].join("\n"), sandbox);
   html = sandbox.renderCareReadinessPanel(CASE, CASE.soapNotes);
 } catch (err) {

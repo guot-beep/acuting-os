@@ -20,6 +20,12 @@
 - 規則:整串看得懂是「否定 + 並列症狀」才算否定,看不懂照樣提示(同一支函式也餵紅旗)。無汗、無力、沒胃口、並非沒有、有無都不當成否定。
 - 與 AG-A 規格不同:rule out / r/o / 排除不當否定詞(還在懷疑);NEG-07 拿掉 Weber/Rinne 期望(來自症狀卡連結,與否定句無關)。
 - 家族史、多年前已好:只認「家族史:母親有…」與「三年前…已痊癒」這種寫清楚的。測試 `scripts/test-exam-negation.js`,已接 CI。 這兩種不再觸發檢查建議與紅旗,SOL 沒審過。
+## 2026-12-30 — 統一讀資料介面第二批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
+
+- `app.js` 直接讀 `ACUTING_KNOWLEDGE` 從 54 處降到 9 處,剩下的都是把整份知識庫交給引擎;`router.js`、`patient-education-checkout.js` 也改接。畫面與資料不變。
+- `AcuTingKnowledge` 加 `collection()`。12 支測試的假環境改接真的模組(`scripts/lib/attach-knowledge-read.js`),斷言沒有放寬。
+- 重現:`node scripts/test-knowledge-read.js`。
+
 ## 2026-12-30 — SOL S10 入庫 101 條(Ting「上」)
 
 - 杏仁:刪苦杏仁苷抗癌標籤與機轉,注意事項最前面加三條氰化物警告。紫蘇子、佛手、高良薑、代赭石:刪「臨床用於治療腫瘤」,加不可取代標準治療;代赭石另加微量砷。

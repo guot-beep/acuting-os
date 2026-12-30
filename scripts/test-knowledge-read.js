@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, ".."), read = (f) => fs.readFileSync(path.join
 const SRC = read("js/knowledge-read.js"), K = require("./lib/load-knowledge").loadKnowledge();
 
 // 還直接讀 ACUTING_KNOWLEDGE 的檔案與次數上限(不含註解、不含 _API / _PARTS)。只准調低,新程式一律走 AcuTingKnowledge。
-const LIMIT = {"app.js": 54, "js/herb-inventory-ui.js": 2, "js/knowledge.js": 1, "js/monthly-journal-ui.js": 1, "js/patient-education-checkout.js": 1, "js/reader-text.js": 1, "js/router.js": 1, "js/study-hub.js": 1};
+const LIMIT = {"app.js": 9, "js/herb-inventory-ui.js": 2, "js/knowledge.js": 1, "js/monthly-journal-ui.js": 1, "js/reader-text.js": 1, "js/study-hub.js": 1};
 const directReads = (src) => (src.replace(/\r/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1").match(/ACUTING_KNOWLEDGE\b(?!_)/g) || []).length;
 
 function load(src, knowledge) { const box = { ACUTING_KNOWLEDGE: knowledge }; box.window = box; vm.createContext(box); vm.runInContext(src, box); return box; }
@@ -25,6 +25,9 @@ function run(src, limit = LIMIT, extra = {}) {
   const dep = K.formulas.records.concat(K.herbs.records).find((r) => /deprecated/.test(JSON.stringify([r.status, r.review_status, r.record_status])));
   if (dep) ok("退役卡照樣查得到(濾不濾由呼叫端決定)", !!(R.find("formula", dep.id) || R.find("herb", dep.id)));
   ok("查不到 → null / 空陣列", R.find("herb", "herb.nope") === null && R.find("herb", "") === null && R.records("nope").length === 0 && R.records("constructor").length === 0);
+  for (const name of ["clinicProfile", "safetyFlags", "conditionCategoryVocabulary", "demographicVocabulary", "audit"]) ok(`${name}:整個集合是同一個物件`, !!K[name] && R.collection(name) === K[name]);
+  ok("陣列型集合直接回陣列", Array.isArray(K.channelsAndCharts) && K.channelsAndCharts.length > 0 && R.records("channelsAndCharts") === K.channelsAndCharts);
+  ok("沒有的集合 → null,不吃到內建屬性", R.collection("nope") === null && R.collection("constructor") === null);
   const dup = { herbs: { records: [{ id: "a", v: 1 }, { id: "a", v: 2 }] } }, d = load(src, dup).AcuTingKnowledge;
   ok("同 id 兩筆 → 第一筆", (d.find("herb", "a") || {}).v === 1);
   dup.herbs.records.push({ id: "b", v: 3 }); ok("後來加的也查得到", (d.find("herb", "b") || {}).v === 3);
@@ -38,11 +41,12 @@ function run(src, limit = LIMIT, extra = {}) {
   return { bad, n, kinds };
 }
 if (process.argv.includes("--self-test")) {
-  const cases = [["回最後一筆", SRC.replace("&& !ix.map.has(r.id)", "")], ["索引不重建", SRC.replace("!ix || ix.size !== list.length", "!ix")], ["種類對錯集合", SRC.replace('herb: "herbs"', 'herb: "formulas"')], ["濾掉第一筆", SRC.replace("return c && Array.isArray(c.records) ? c.records : []", "return c && Array.isArray(c.records) ? c.records.slice(1) : []")]];
+  const cases = [["回最後一筆", SRC.replace("&& !ix.map.has(r.id)", "")], ["索引不重建", SRC.replace("!ix || ix.size !== list.length", "!ix")], ["種類對錯集合", SRC.replace('herb: "herbs"', 'herb: "formulas"')], ["濾掉第一筆", SRC.replace("c && Array.isArray(c.records) ? c.records : []", "c && Array.isArray(c.records) ? c.records.slice(1) : []")]];
+  cases.push(["陣列型集合讀不到", SRC.replace("Array.isArray(c) ? c : ", "")]);
   let miss = 0; const tell = (n, r) => { if (!r.bad.length) { miss++; console.log("  ✗ " + n + ":弄壞了還是綠"); } else console.log("  ✓ " + n); };
   for (const [n, s] of cases) { if (s === SRC) { miss++; console.log("  ✗ " + n + ":沒弄壞到"); } else tell(n, run(s)); }
   tell("新程式又直接讀全域", run(SRC, LIMIT, { "js/avs.js": "const x = globalThis.ACUTING_KNOWLEDGE.herbs;" }));
-  console.log(miss ? "FAIL" : "PASS — 5 種破壞都抓得到"); process.exit(miss ? 1 : 0);
+  console.log(miss ? "FAIL" : "PASS — 6 種破壞都抓得到"); process.exit(miss ? 1 : 0);
 }
 const r = run(SRC); r.bad.forEach((b) => console.log("FAIL " + b));
 console.log(`${r.bad.length ? "FAIL" : "PASS"} test-knowledge-read:${r.kinds} 類 ${r.n} 筆逐筆相同;app.js 還有 ${directReads(read("app.js"))} 處直接讀`);
