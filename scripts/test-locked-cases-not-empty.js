@@ -39,6 +39,7 @@ function world(src, { down = false, cloud = "ok", cases = [], old = false, mode 
   };
   if (down) w.__acutingBootIntegrityError = LOCK;
   w.window = w; w.globalThis = w;
+  require("./lib/attach-knowledge-read.js")(w);
   vm.createContext(w);
   for (const f of Object.keys(SRC)) vm.runInContext(f === "app.js" ? appParts(src[f]) : src[f], w, { filename: f });
   w.AcuTingLearningQueueUI.render(); w.renderHomeQuickGrid(); w.renderGlobalResults("虛構代號");

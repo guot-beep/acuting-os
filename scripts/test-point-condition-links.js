@@ -14,7 +14,7 @@ let bad = 0, n = 0;
 const ok = (c, why) => { n++; if (!c) { bad++; console.log("FAIL " + why); } };
 const esc = (s) => String(s == null ? "" : s);
 const ctx = { contentMode: "bilingual", escapeHtml: esc, escapeAttribute: esc, ACUTING_KNOWLEDGE: K };
-vm.createContext(ctx); ctx.globalThis = ctx;
+vm.createContext(require("./lib/attach-knowledge-read.js")(ctx)); ctx.globalThis = ctx;
 vm.runInContext(extractConsts(app, ["POINT_LINK_DUMP_THRESHOLD"]) + extractFunctions(app, ["conditionListsPoint", "pointLinkSection"]) + "\nglobalThis.T = POINT_LINK_DUMP_THRESHOLD;", ctx);
 
 const dump = /const DUMP_THRESHOLD = (\d+);/.exec(view);

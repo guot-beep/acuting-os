@@ -517,7 +517,7 @@ function importRound(state, items, choices, opts) {
       symptoms: { records: [{ id: "sym.fx_headache" }] }, clinicalExams: { records: [{ id: "exam.fx_rom" }] }, medications: [{ id: "med.fx_clomiphene" }] } };
     const globalThis = { ACUTING_KNOWLEDGE_API: { hasRecord: (kind, id) => ({ formula: ["formula.fx_a"], herb: ["herb.fx_b"], pattern: ["pattern.fx_c"], pharm: ["drug.fx_d"] }[kind] || []).includes(id) } };
     const points = [{ code: "LI4" }, { code: "ex.hn3" }];
-    exists = new Function("window", "globalThis", "points", `${colls}\n${fnSrc}\nreturn learningRefExists;`)(window, globalThis, points);
+    exists = new Function("window", "globalThis", "points", "AcuTingKnowledge", `${colls}\n${fnSrc}\nreturn learningRefExists;`)(window, globalThis, points, require("./lib/attach-knowledge-read.js")(window).AcuTingKnowledge);
   } catch (e) { exists = null; }
   const table = [
     ["formula.fx_a", true], ["formula.fx_zz", false], ["herb.fx_b", true], ["pattern.fx_c", true], ["drug.fx_d", true], ["drug.fx_zz", false],
