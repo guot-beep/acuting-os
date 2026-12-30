@@ -4473,6 +4473,52 @@
           "citation": "NCCIH — Cancer and Complementary Health Approaches"
         }
       ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.dosage_g.standard_daily_g",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "dosage_g.standard_daily_g",
+      "expect": "煎湯 3–12g；研末 1–1.5g；治癌症 9–15g（American Dragon）",
+      "expect_basis": "main@3572b6e7",
+      "value": "煎湯 3–12g；研末 1–1.5g（American Dragon）",
+      "reason": "SOL S10-3:無依據的癌症治療用量",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10_3.herb.tu_bie_chong.dosage_g.ad_dose_g",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.tu_bie_chong",
+      "field": "dosage_g.ad_dose_g",
+      "expect": "煎湯 3–12g；研末 1–1.5g；癌症用量 9–15g",
+      "expect_basis": "main@3572b6e7",
+      "value": "煎湯 3–12g；研末 1–1.5g",
+      "reason": "SOL S10-3:無依據的癌症治療用量",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
     }
   ]
 }
