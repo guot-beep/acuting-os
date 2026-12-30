@@ -5828,7 +5828,15 @@ function moxaHeroFact(point) {
   const [zh, en] = text === "不宜灸" ? ["見下方艾灸說明", "See the moxibustion section below"]
     : text === "來源未載明" ? ["請查證教材", "Verify with professional sources"]
     : ["依體質與病勢判斷", "Based on presentation and contraindications"];
-  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, english ? en : withholdDepth(point, point.cautions) || zh);
+  return heroFact(english ? "Moxibustion" : "艾灸", english ? moxaTextEn(text) : text, withholdDepth(point, english ? heroCautionEn(point) : point.cautions) || (english ? en : zh));
+}
+/* 修 bug(SAFE-02,安全):中文頂端格印這一穴的注意事項,英文模式卻只印一句通用話(948 穴裡 912 穴)。
+ * 印這張卡下面已經有的英文;沒有英文就照印中文原文並標明,不能因為沒翻譯就不提。 */
+function heroCautionEn(point) {
+  const en = point.pointCautionsEn;
+  const own = (Array.isArray(en) ? en.filter(Boolean).join("\n") : String(en || "")).trim();
+  const zh = String(point.cautions || "").trim();
+  return own || (zh ? `(source text, Chinese) ${zh}` : "");
 }
 
 /* 頂端格只准照這張卡自己的文字寫。
