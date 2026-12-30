@@ -1,0 +1,813 @@
+{
+  "contract": "acuting-knowledge-patch-v1",
+  "package_id": "sol_s11_labor",
+  "batch": "manual",
+  "branch": "claude/s10-3-batch2-20261230",
+  "base_main_sha": "0f14e25c",
+  "scope": "S11-3 催產、S11-4 代赭石(未核准)",
+  "created_at": "2026-12-30",
+  "items": [
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).needling",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "needling",
+      "expect": "直刺 0.5 - 1.0 寸。⚠️ 孕婦嚴禁針灸 (Contraindicated in Pregnancy - Induces Labor)。",
+      "expect_basis": "main@0f14e25c",
+      "value": "直刺 0.5 - 1.0 寸。⚠️ 孕婦嚴禁針灸 (Contraindicated in Pregnancy)。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).actions",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "actions",
+      "expect": "疏風解表 (Releases Exterior Wind)、調控頭面五官 (Command Point for Face/Nose/Mouth/Jaw)、開竅止痛 (Activates Channel & Alleviates Pain)、催產下胎 (Induces Labor)、回陽固表 (Restores Yang & Regulates Sweating)。",
+      "expect_basis": "main@0f14e25c",
+      "value": "疏風解表 (Releases Exterior Wind)、調控頭面五官 (Command Point for Face/Nose/Mouth/Jaw)、開竅止痛 (Activates Channel & Alleviates Pain)、回陽固表 (Restores Yang & Regulates Sweating)。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).indications",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "indications",
+      "expect": "頭痛（陽明前額痛/正頭痛）、牙痛（下頜牙痛特效）、咽喉腫痛、腮腺炎、面癱、過敏性鼻炎、感冒發熱無汗/多汗、腹痛、便秘、閉經、滯產、小兒驚風、四肢痙攣疼痛。",
+      "expect_basis": "main@0f14e25c",
+      "value": "頭痛（陽明前額痛/正頭痛）、牙痛（下頜牙痛特效）、咽喉腫痛、腮腺炎、面癱、過敏性鼻炎、感冒發熱無汗/多汗、腹痛、便秘、閉經、小兒驚風、四肢痙攣疼痛。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).notes",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "notes",
+      "expect": "【課件考綱精華】① 頭面第一要穴（面口合谷收）：所有頭面五官、牙痛、過敏鼻炎首選。下頜牙痛用合谷 LI4，上頜牙痛配內庭 ST44。② 雙向調節汗腺：多汗（補合谷瀉復溜 KI7）、無汗（瀉合谷補復溜）。③ 四關穴 (LI4 + LR3)：強效行氣活血止痛。④ 孕婦禁針：強烈催產下胎。",
+      "expect_basis": "main@0f14e25c",
+      "value": "【課件考綱精華】① 頭面第一要穴（面口合谷收）：所有頭面五官、牙痛、過敏鼻炎首選。下頜牙痛用合谷 LI4，上頜牙痛配內庭 ST44。② 雙向調節汗腺：多汗（補合谷瀉復溜 KI7）、無汗（瀉合谷補復溜）。③ 四關穴 (LI4 + LR3)：強效行氣活血止痛。④ 孕婦禁針。三陰交與合谷傳統上有催產相關記載，也是傳統孕期慎用或禁針穴位；現有證據不足以證實其具有可靠的催產或引發流產作用。本教材註記不構成孕期施針授權。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).actions_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "actions_en",
+      "expect": "Dispel wind & release exterior; Clear heat & stop pain; Diffuse Lung & unblock orifices; Harmonize Ying & Wei; Promote labor & unblock menses",
+      "expect_basis": "main@0f14e25c",
+      "value": "Dispel wind & release exterior; Clear heat & stop pain; Diffuse Lung & unblock orifices; Harmonize Ying & Wei; Unblock menses",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).indications_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "indications_en",
+      "expect": "Headache; Eye redness & swelling; Toothache / Facial swelling; Sore throat; Common cold & fever; Dysmenorrhea / Delayed labor; Hemiplegia",
+      "expect_basis": "main@0f14e25c",
+      "value": "Headache; Eye redness & swelling; Toothache / Facial swelling; Sore throat; Common cold & fever; Dysmenorrhea; Hemiplegia",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[1].points_curriculum[3](LI4).notes_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[1].points_curriculum[3](LI4)",
+      "field": "notes_en",
+      "expect": "★ Hegu is the Yuan-Source, Four Command Point (Face/Mouth), and Four Gates point. Primary point on the body for headache, toothache, fever, and pain. Perpendicular 0.5-1.0 inch; ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+      "expect_basis": "main@0f14e25c",
+      "value": "★ Hegu is the Yuan-Source, Four Command Point (Face/Mouth), and Four Gates point. Primary point on the body for headache, toothache, fever, and pain. Perpendicular 0.5-1.0 inch; ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY. SP6 and LI4 have traditional associations with promoting labor and are traditionally cautioned against or contraindicated during pregnancy. Current evidence does not establish reliable labor-inducing or miscarriage-inducing effects. This textbook note does not authorize needling during pregnancy.",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[3].points_curriculum[5](SP6).actions",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[3].points_curriculum[5](SP6)",
+      "field": "actions",
+      "expect": "健脾益氣 (Tonifies SP & ST)、滋補肝腎 (Harmonizes Liver & Kidneys)、調經安胎/催產 (Regulates Menses & Labor)、通利下焦 (Benefits Lower Jiao & Genitals)、安神助眠 (Calms Spirit & Insomnia).",
+      "expect_basis": "main@0f14e25c",
+      "value": "健脾益氣 (Tonifies SP & ST)、滋補肝腎 (Harmonizes Liver & Kidneys)、調經 (Regulates Menses)、通利下焦 (Benefits Lower Jiao & Genitals)、安神助眠 (Calms Spirit & Insomnia).",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[3].points_curriculum[5](SP6).indications",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[3].points_curriculum[5](SP6)",
+      "field": "indications",
+      "expect": "腸鳴腹脹腹瀉、月經不調、崩漏、帶下、陰挺（子宮脫垂）、不孕症、滯產、遺精、陽痿、遺尿、尿頻、心悸、失眠、高血壓、下肢痿痺、蕁麻疹。",
+      "expect_basis": "main@0f14e25c",
+      "value": "腸鳴腹脹腹瀉、月經不調、崩漏、帶下、陰挺（子宮脫垂）、不孕症、遺精、陽痿、遺尿、尿頻、心悸、失眠、高血壓、下肢痿痺、蕁麻疹。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[3].points_curriculum[5](SP6).notes",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[3].points_curriculum[5](SP6)",
+      "field": "notes",
+      "expect": "【課件考綱精華】① 全身最重要穴位之一：脾肝腎三經總樞紐。婦科、男科、生殖、泌尿、失眠第一要穴。② ⚠️ 孕婦禁針（合按三陰交+合谷 LI4 有強烈催產作用致流產）。",
+      "expect_basis": "main@0f14e25c",
+      "value": "【課件考綱精華】① 全身最重要穴位之一：脾肝腎三經總樞紐。婦科、男科、生殖、泌尿、失眠第一要穴。② ⚠️ 孕婦禁針。三陰交與合谷傳統上有催產相關記載，也是傳統孕期慎用或禁針穴位；現有證據不足以證實其具有可靠的催產或引發流產作用。本教材註記不構成孕期施針授權。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[3].points_curriculum[5](SP6).notes_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[3].points_curriculum[5](SP6)",
+      "field": "notes_en",
+      "expect": "★ Sanyinjiao is the Meeting point of 3 Yin channels (Spleen, Liver, Kidney). Primary point on the body for gynecological, urinary, digestive, and insomnia disorders. Perpendicular 0.8-1.0 inch; ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+      "expect_basis": "main@0f14e25c",
+      "value": "★ Sanyinjiao is the Meeting point of 3 Yin channels (Spleen, Liver, Kidney). Primary point on the body for gynecological, urinary, digestive, and insomnia disorders. Perpendicular 0.8-1.0 inch; ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY. SP6 and LI4 have traditional associations with promoting labor and are traditionally cautioned against or contraindicated during pregnancy. Current evidence does not establish reliable labor-inducing or miscarriage-inducing effects. This textbook note does not authorize needling during pregnancy.",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).category",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "category",
+      "expect": "五輸穴之經穴 (Jing-River - 火穴) · 催產與後頭痛要穴",
+      "expect_basis": "main@0f14e25c",
+      "value": "五輸穴之經穴 (Jing-River - 火穴) · 後頭痛要穴",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).actions",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "actions",
+      "expect": "舒筋活絡、清頭明目、催產下胎 (Promotes Labor)",
+      "expect_basis": "main@0f14e25c",
+      "value": "舒筋活絡、清頭明目",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).indications",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "indications",
+      "expect": "後頭痛、項強、目眩、腰骶疼痛、足踝腫痛、癲癇、滯產（難產/催產）",
+      "expect_basis": "main@0f14e25c",
+      "value": "後頭痛、項強、目眩、腰骶疼痛、足踝腫痛、癲癇",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).notes",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "notes",
+      "expect": "【課件考綱精華】① 催產下胎要穴：滯產/難產使用；孕婦嚴禁針灸。② 後頭痛與腰骶痛。",
+      "expect_basis": "main@0f14e25c",
+      "value": "【課件考綱精華】① 孕婦嚴禁針灸。教材註記：傳統作用記載包括催產；傳統主治記載包括難產。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。② 後頭痛與腰骶痛。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).actions_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "actions_en",
+      "expect": "Clear heat & scatter wind; Relax sinews & invigorate channels; Unblock channels & relieve pain; Promote labor & descend fetus",
+      "expect_basis": "main@0f14e25c",
+      "value": "Clear heat & scatter wind; Relax sinews & invigorate channels; Unblock channels & relieve pain",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).indications_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "indications_en",
+      "expect": "Headache; Neck stiffness; Lumbar pain; Heel pain; Difficult labor",
+      "expect_basis": "main@0f14e25c",
+      "value": "Headache; Neck stiffness; Lumbar pain; Heel pain",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].points_curriculum[59](BL60).notes_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6].points_curriculum[59](BL60)",
+      "field": "notes_en",
+      "expect": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, headache, and promoting labor. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-0.8 inch.",
+      "expect_basis": "main@0f14e25c",
+      "value": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, and headache. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-0.8 inch. Course note: Traditionally described as promoting labor; traditional indications include difficult labor. These are traditional textbook descriptions and do not establish reliable clinical efficacy for labor induction or authorize needling during pregnancy. Suspected difficult labor or abnormal labor progression requires immediate obstetric assessment. Acupuncture must not delay obstetric care.",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).actions",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "actions",
+      "expect": "祛風清熱 (Dispels wind-damp)、通經活絡、下胎催產 (Promotes labor)、通乳 (Benefits breasts).",
+      "expect_basis": "main@0f14e25c",
+      "value": "祛風清熱 (Dispels wind-damp)、通經活絡、通乳 (Benefits breasts).",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).indications",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "indications",
+      "expect": "肩背酸痛、頸項強痛、乳腺炎 (Mastitis)、乳汁不下、難產、瘰癧。",
+      "expect_basis": "main@0f14e25c",
+      "value": "肩背酸痛、頸項強痛、乳腺炎 (Mastitis)、乳汁不下、瘰癧。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).actions_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "actions_en",
+      "expect": "Dispel wind & clear heat; Relax sinews & invigorate collaterals; Descend adverse Qi; Promote labor & unblock lactation; Reduce swelling & dissipate nodules",
+      "expect_basis": "main@0f14e25c",
+      "value": "Dispel wind & clear heat; Relax sinews & invigorate collaterals; Descend adverse Qi; Unblock lactation; Reduce swelling & dissipate nodules",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).indications_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "indications_en",
+      "expect": "Shoulder & back pain; Arm weakness / Frozen shoulder; Acute mastitis / Insufficient lactation; Difficult labor / Prolonged labor; Neck stiffness; Scrofula",
+      "expect_basis": "main@0f14e25c",
+      "value": "Shoulder & back pain; Arm weakness / Frozen shoulder; Acute mastitis / Insufficient lactation; Neck stiffness; Scrofula",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).notes",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "notes",
+      "expect": "【課件考綱精華】肩頸酸痛第一要穴；孕婦禁針；深刺易致氣胸。",
+      "expect_basis": "main@0f14e25c",
+      "value": "【課件考綱精華】肩頸酸痛第一要穴；孕婦禁針；深刺易致氣胸。教材註記：傳統作用記載包括催產、通乳；傳統主治記載包括難產及產程延長。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。",
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[10].points_curriculum[20](GB21).notes_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[10].points_curriculum[20](GB21)",
+      "field": "notes_en",
+      "expect": "★ Jianjing is a primary point for shoulder pain, acute mastitis, and promoting labor. Perpendicular 0.5-0.8 inch. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax.",
+      "expect_basis": "main@0f14e25c",
+      "value": "★ Jianjing is a primary point for shoulder pain and acute mastitis. Course figure: perpendicular 0.3–0.5 cun (textbook only, not an approved clinical safety range). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax. Course note: Traditionally described as promoting labor and lactation; traditional indications include difficult or prolonged labor. These are traditional textbook descriptions and do not establish reliable clinical efficacy for labor induction or authorize needling during pregnancy. Suspected difficult labor or abnormal labor progression requires immediate obstetric assessment. Acupuncture must not delay obstetric care.",
+      "reason": "SOL S11:經絡總表同步;英文深度 0.5–0.8 吋換成穴位卡已核准的說法",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].applications_zh",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6]",
+      "field": "applications_zh",
+      "expect": [
+        "主司疏風解表，清頭明目，通調太陽經氣，調理五臟六腑機能，止痛通絡。",
+        "委中（合穴/四總穴腰背委中求/清血熱）、背俞穴群（BL13-BL28 肺俞心俞肝俞脾俞腎俞等）、崑崙（經穴/難產急救/項背痛要穴）、申脈（八脈交會穴通陽蹻脈）、至陰（井穴/矯正胎位要穴）。"
+      ],
+      "expect_basis": "main@0f14e25c",
+      "value": [
+        "主司疏風解表，清頭明目，通調太陽經氣，調理五臟六腑機能，止痛通絡。",
+        "委中（合穴/四總穴腰背委中求/清血熱）、背俞穴群（BL13-BL28 肺俞心俞肝俞脾俞腎俞等）、崑崙（經穴/項背痛要穴）、申脈（八脈交會穴通陽蹻脈）、至陰（井穴/矯正胎位要穴）。"
+      ],
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.channels.channels[6].applications_en",
+      "op": "correct",
+      "collection": "channels",
+      "record_id": "channels[6]",
+      "field": "applications_en",
+      "expect": [
+        "Governs expelling wind and releasing the exterior, clearing head/eyes, regulating Taiyang Qi, treating organ disorders via Back-Shu points, and relieving back/leg pain.",
+        "Core points: BL 40 Weizhong (He-Sea / Command point for back & lumbar), Back-Shu series (BL 13 Feishu, BL 15 Xinshu, BL 18 Ganshu, BL 20 Pishu, BL 23 Shenshu), BL 60 Kunlun (neck/back pain & difficult labor), BL 62 Shenmai (Confluent to Yangqiao Vessel), BL 67 Zhiyin (Jing-Well / correcting fetal malposition)."
+      ],
+      "expect_basis": "main@0f14e25c",
+      "value": [
+        "Governs expelling wind and releasing the exterior, clearing head/eyes, regulating Taiyang Qi, treating organ disorders via Back-Shu points, and relieving back/leg pain.",
+        "Core points: BL 40 Weizhong (He-Sea / Command point for back & lumbar), Back-Shu series (BL 13 Feishu, BL 15 Xinshu, BL 18 Ganshu, BL 20 Pishu, BL 23 Shenshu), BL 60 Kunlun (neck/back pain), BL 62 Shenmai (Confluent to Yangqiao Vessel), BL 67 Zhiyin (Jing-Well / correcting fetal malposition)."
+      ],
+      "reason": "SOL S11:經絡總表同步",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nice.org.uk/guidance/ng207",
+          "citation": "NICE NG207 — Inducing labour"
+        },
+        {
+          "type": "url",
+          "url": "https://www.cochrane.org/evidence/CD002962_acupuncture-or-acupressure-induction-labour",
+          "citation": "Cochrane CD002962"
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.herbs.herb.dai_zhe_shi.modern_functions_detail_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.dai_zhe_shi",
+      "field": "modern_functions_detail_zh",
+      "expect": [
+        {
+          "tag": "降血壓",
+          "analysis_zh": "代赭石的降血壓作用，現代藥理學研究認為，主要歸因於其所含的大量氧化鐵成分。這些氧化鐵被證實能有效降低體內膽固醇水平，進而抑制動脈粥樣硬化斑塊的形成與發展，從根本上改善血管內皮功能，減少血管阻力，從而達到降低血壓的效果。臨牀觀察亦指出，代赭石不僅能有效降低高血壓患者的血壓水平，同時也能顯著改善血管的彈性，增加血管韌性，並有助於降低血液的黏稠度。血管彈性與血液黏稠度的改善，對於維持正常的血液循環壓力至關重要，能進一步協同降低血壓，減少心血管事件的風險，顯示其在心血管保護方面的潛在價值。"
+        },
+        {
+          "tag": "抗心律失常",
+          "analysis_zh": "代赭石，味苦性寒，歸心肝經。現代藥理分析指出，其抗心律失常作用可能與其重鎮安神、清熱涼血功效相關。研究推測其機制涉及穩定心肌細胞膜電位，透過影響鈉、鉀、鈣離子通道功能，降低心肌異常興奮性。此有助於改善心肌缺血、再灌注損傷誘發的心律失常。其鎮靜作用亦可減少神經興奮對心臟節律的干擾，與典籍中「驚悸」之治療相符。"
+        },
+        {
+          "tag": "抗發炎",
+          "analysis_zh": "代赭石的抗發炎功效，依現代藥理研究顯示，主要歸因於其主要有效成分——氧化鐵。作為代赭石的活性載體，氧化鐵在分子層面發揮作用，有效介入發炎反應路徑。研究指出，代赭石能顯著抑制體內促炎細胞因子（pro-inflammatory cytokines）的釋放。這些細胞因子，例如腫瘤壞死因子-α (TNF-α)、白介素-1β (IL-1β) 及白介素-6 (IL-6) 等，在發炎級聯反應中扮演關鍵角色，其過度釋放會導致組織損傷及疾病症狀惡化。透過調控這些發炎介質的產生與釋放，代赭石能有效減輕免疫反應的過度活化，緩和發炎介導的病理生理過程。此抑制作用有助於減輕細胞滲出、水腫及疼痛等發炎表徵，進而改善多種炎症性疾病的臨床症狀。"
+        },
+        {
+          "tag": "鎮痛",
+          "analysis_zh": "代赭石傳統用於鎮痛，如頭痛、牙痛、胃痛等。現代藥理學分析指出，代赭石主要成分為氧化鐵，其鎮痛機制複雜且仍在探索中。研究推測，其鎮痛作用可能與其重鎮降逆特性相關，這或許歸因於其物理重力作用或微量元素對神經系統的影響。潛在機制或涉及其對某些神經傳導物質的調控，產生輕微鎮靜或抗驚厥效果，進而幫助緩解疼痛。部分觀點認為，對於胃部疼痛，代赭石的止血、收斂及制酸作用或具效益。其所含的鐵及其他微量元素亦可能參與生物活性過程，間接影響疼痛閾值。"
+        }
+      ],
+      "expect_basis": "main@0f14e25c",
+      "value": [
+        {
+          "tag": "降血壓",
+          "analysis_zh": "代赭石的降血壓作用，現代藥理學研究認為，主要歸因於其所含的大量氧化鐵成分。這些氧化鐵被證實能有效降低體內膽固醇水平，進而抑制動脈粥樣硬化斑塊的形成與發展，從根本上改善血管內皮功能，減少血管阻力，從而達到降低血壓的效果。"
+        },
+        {
+          "tag": "抗心律失常",
+          "analysis_zh": "代赭石，味苦性寒，歸心肝經。現代藥理分析指出，其抗心律失常作用可能與其重鎮安神、清熱涼血功效相關。研究推測其機制涉及穩定心肌細胞膜電位，透過影響鈉、鉀、鈣離子通道功能，降低心肌異常興奮性。此有助於改善心肌缺血、再灌注損傷誘發的心律失常。其鎮靜作用亦可減少神經興奮對心臟節律的干擾，與典籍中「驚悸」之治療相符。"
+        },
+        {
+          "tag": "抗發炎",
+          "analysis_zh": "代赭石的抗發炎功效，依現代藥理研究顯示，主要歸因於其主要有效成分——氧化鐵。作為代赭石的活性載體，氧化鐵在分子層面發揮作用，有效介入發炎反應路徑。研究指出，代赭石能顯著抑制體內促炎細胞因子（pro-inflammatory cytokines）的釋放。這些細胞因子，例如腫瘤壞死因子-α (TNF-α)、白介素-1β (IL-1β) 及白介素-6 (IL-6) 等，在發炎級聯反應中扮演關鍵角色，其過度釋放會導致組織損傷及疾病症狀惡化。透過調控這些發炎介質的產生與釋放，代赭石能有效減輕免疫反應的過度活化，緩和發炎介導的病理生理過程。此抑制作用有助於減輕細胞滲出、水腫及疼痛等發炎表徵，進而改善多種炎症性疾病的臨床症狀。"
+        },
+        {
+          "tag": "鎮痛",
+          "analysis_zh": "代赭石傳統用於鎮痛，如頭痛、牙痛、胃痛等。現代藥理學分析指出，代赭石主要成分為氧化鐵，其鎮痛機制複雜且仍在探索中。研究推測，其鎮痛作用可能與其重鎮降逆特性相關，這或許歸因於其物理重力作用或微量元素對神經系統的影響。潛在機制或涉及其對某些神經傳導物質的調控，產生輕微鎮靜或抗驚厥效果，進而幫助緩解疼痛。部分觀點認為，對於胃部疼痛，代赭石的止血、收斂及制酸作用或具效益。其所含的鐵及其他微量元素亦可能參與生物活性過程，間接影響疼痛閾值。"
+        }
+      ],
+      "reason": "SOL S11:代赭石降血壓臨床句",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-3 / S11-4"
+        },
+        {
+          "type": "url",
+          "url": "https://herbaltcm.sn.polyu.edu.hk/herbal/hematite",
+          "citation": "PolyU — Hematite"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nricm.edu.tw/htcm/catalog/tcm_herbal_detailsd801.html?id=1051",
+          "citation": "NRICM — 代赭石"
+        }
+      ]
+    }
+  ]
+}
