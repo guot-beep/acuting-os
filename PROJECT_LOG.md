@@ -14,11 +14,12 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
-## 2026-12-30 — 20 條紅旗補登出處(Ting「登記並上線」)
+## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
 
-- 登記檔加 29 筆引文,逐字對過原網頁;紅旗文字與分級沒有動。MedlinePlus 放 `evidence`,NHS、AAFP、ACOG、OrthoInfo、Cleveland Clinic 不在白名單,放 `non_whitelist_evidence`。
-- 3 條仍有缺口,寫在該筆 `notes`:子宮肌瘤(腸道阻塞)、偏頭痛(神經缺損「持續」)、板機指(多指連到全身病因)。SOL 沒看過。
-
+- 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
+- 新守門 `validate-medical-release-gate.js`(ARCH-P1-11):每一處正式醫學資料變動都要對得到核准過的值。測試 22/22。
+- 隔離備案在 `claude/p0-isolation-standby-20261230`,沒有合併;全退會少 370 對提醒。
+- AG-A 前三輪的 staging 路徑補登在 `docs/ANTIGRAVITY_HANDOFF.md`。
 ## 2026-12-30 — 4 張病名卡的紅旗跟著改急診(Ting「病名卡那 4 條也改標急診」)
 
 - 胃痛、痞滿的胸、下顎、頸、手臂痛;嘔吐的劇烈頭痛合併頸僵;帶下病的疑似異位妊娠。分級改 `emergency`。
@@ -44,6 +45,11 @@
 - 還沒同步的(含待刪)留著,登出時與病例頁頂端說有幾筆,登入後自動補上雲端。從沒同步過、讀不懂的一律不動;只是斷線不算登出。
 - 規則在 `js/cloud-mirror.js` 規則 7;新增鏡像要在 `sources` 登記。登入期間本機仍有明文副本(這次不做加密)。
 - 測試:`scripts/test-mirror-signout.js`(CI,9 個負控)、`validate-save-integrity.js auth-mirror-*`(瀏覽器)。
+
+## 2026-12-30 — 20 條紅旗補登出處(Ting「登記並上線」)
+
+- 登記檔加 29 筆引文,逐字對過原網頁;紅旗文字與分級沒有動。MedlinePlus 放 `evidence`,NHS、AAFP、ACOG、OrthoInfo、Cleveland Clinic 不在白名單,放 `non_whitelist_evidence`。
+- 3 條仍有缺口,寫在該筆 `notes`:子宮肌瘤(腸道阻塞)、偏頭痛(神經缺損「持續」)、板機指(多指連到全身病因)。SOL 沒看過。
 
 ## 2026-12-29 — 清理搬上雲端之前的明文舊病例簿(Claude;Ting「做清理功能」)
 
