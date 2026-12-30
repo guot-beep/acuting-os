@@ -23,6 +23,10 @@
 - 待 Ting:B2–B10 改寫與 26 張卡舊警語(多半是放寬),對照表在 DRAFT_STATUS_20261230.md。
 - 治理視窗轉達:這類內容暫停推 main,等 Ting 決定。
 
+## 2026-12-30 — 膽管炎卡移除已撤市的 obeticholic acid(Ting 核准 SOL PBC1 定稿並推 main)
+
+- 原發性膽汁性膽管炎 western_context 中英各換一句:Ocaliva 2025-09 撤市、2025-11-24 FDA 撤銷核准;二線改列 elafibranor、seladelpar,並加失代償性肝硬化限制與急診／911 指示。
+- Ting 先核准的原稿沒有急診指示,SOL 臨床安全判 HOLD,改用 SOL 定稿後才入庫。出處補 5 筆。
 ## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
 
 - 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
