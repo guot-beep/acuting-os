@@ -6477,7 +6477,7 @@ button.k-modern-chip.is-active { outline: 2px solid var(--accent, #38bdf8); outl
   background: rgba(148, 163, 184, 0.12);
   border: 1px solid var(--line, rgba(148, 163, 184, 0.3));
 }
-.k-entity-chip small { font-size: 0.72rem; font-weight: 600; opacity: 0.7; }
+.k-entity-chip small { font-size: 0.72rem; font-weight: 600; opacity: 1; color: var(--ink); }
 
 /* 藥對 herb pairs */
 .k-pair-list { display: grid; gap: 0.7rem; }
