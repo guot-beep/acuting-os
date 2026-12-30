@@ -14,7 +14,7 @@
     "2026-12-25 Ting 裁定:Claude Code 是唯一正式整合負責人。每包加 integration 區塊(state / order / depends_on / owns / next);docs/INTEGRATION_QUEUE.md 由 scripts/build-integration-queue.js 產生。治理授權不等於臨床內容核准。"
   ],
   "updated_at": "2026-12-29",
-  "main_sha": "7e28ca4e",
+  "main_sha": "b69fc44b",
   "totals": {
     "packages": 52,
     "with_contract_patch": 49,
@@ -2027,7 +2027,7 @@
         "頸椎壓迫(Spurling)不另立新卡:併入既有 exam.cervical_compression(SOL 2026-12-28 去重),候選由 10 變 9",
         "第十七輪退的 3 條引文已補好(第十八輪核過,`bf4e7bc7`),退件清完;8 筆新來源的作者欄已換成真作者",
         "9 張 SOL 已裁(S6):內容 B 9;臨床安全 A 1、B 8。33 欄照定稿改好,操作步驟都換成講怎麼做的引句,在 data/staging/package22_sol_s6_20261229;入庫時一起登記 16 個新來源。Ting 還沒核准",
-        "Phalen 注意欄沒有支持的來源,validate-exam-standard 會擋;Neer、Hawkins、Jobe、Tinel、單絲的注意欄只有部分支持。題組 S8-3 等 SOL"
+        "S8-3 已裁:6 張注意欄換定稿,5 張標「無專屬文獻，一般臨床安全原則」。Phalen、Neer、Hawkins、Jobe 沒有專屬引文,validate-exam-standard 仍會擋;要不要讓檢查接受這個標示,等 Ting(SOL 說標示不等於豁免檢查)"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
@@ -2440,14 +2440,12 @@
       "scope": "77 欄安全句補英文:病症警訊 59 欄、中藥 18 味,共 152 句",
       "record_count": "77 條",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "pending",
       "integration_readiness": "on_hold",
       "blockers": [
-        "題組 S8-5 等 SOL 覆核英文",
-        "S8-4 四句中文急迫程度若改字,英文要跟著換",
-        "Ting 還沒核准"
+        "已由 sol_s8 取代:英文照 SOL S8 定稿改過,中英一起送。這包不要再套"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/bilingual_77_20261229",
@@ -2464,16 +2462,53 @@
         }
       },
       "integration": {
-        "state": "BLOCKED",
-        "order": 12,
+        "state": "SUPERSEDED",
+        "order": null,
         "depends_on": [],
-        "owns": [
-          "data/pathology/condition_canon_shortlist.json",
-          "data/herbs/herb_canon_shortlist.json"
-        ],
+        "owns": [],
         "source": "`claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/`",
-        "next": "等 S8 裁定,再送 Ting。畫面程式要一起上線,不然英文畫面不會變"
-      }
+        "next": "不做;改看 sol_s8"
+      },
+      "superseded_by": "sol_s8",
+      "superseded_patches": [
+        "english_gaps.patch.json"
+      ]
+    },
+    {
+      "package_id": "sol_s8",
+      "branch": "claude/integration-controller-20261229",
+      "base_main_sha": "6b68814e",
+      "scope": "SOL S8 修正稿:31 張病症卡安全句中英同步、18 味中藥禁忌英文、BL45 錯置配穴撤下、SP6 孕期用語",
+      "record_count": "154 條",
+      "source_verification": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "approved",
+      "integration_readiness": "integrated",
+      "blockers": [],
+      "integration_commits": [
+        "97de3cf7"
+      ],
+      "staging_dir": "data/staging/sol_s8_20261229",
+      "declared_status": "APPLIED",
+      "gate": {
+        "ready": 0,
+        "needs_approval": 0,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 0,
+          "ting": 0,
+          "sol": 0,
+          "clinical_safety": 0
+        },
+        "applied": 154
+      },
+      "integration": {
+        "state": "INTEGRATED",
+        "depends_on": [],
+        "owns": []
+      },
+      "architecture_review_note": "Ting 2026-12-29「核准，推上 main」"
     }
   ],
   "integration_conflicts": [
@@ -2594,7 +2629,6 @@
     "`codex/p09-global-integration-20261224` @ `7ba99ba6`、`codex/p11-school-study` @ `6032db65`:跟 main 比沒有檔案差異,不用併",
     "`claude/c8-rev2-rollback-20261224` @ `d13277a7`:退回用,不是候選",
     "AcuTing Play:不在這次授權範圍",
-    "`antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:驗收通過,已併進 `claude/integration-controller-20261229`,等 Ting 同意上 main",
     "`claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main",
     "`claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責",
     "`claude/arch-remediation-20261229`:搜尋修正已上 main;`codex/sol-ui-c517` @ `73635d61`:畫面整改,由該視窗負責,動 app.js"
