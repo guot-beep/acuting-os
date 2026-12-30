@@ -21,6 +21,10 @@
 - 與 AG-A 規格不同:rule out / r/o / 排除不當否定詞(還在懷疑);NEG-07 拿掉 Weber/Rinne 期望(來自症狀卡連結,與否定句無關)。
 - 家族史、多年前已好:只認「家族史:母親有…」與「三年前…已痊癒」這種寫清楚的。測試 `scripts/test-exam-negation.js`,已接 CI。
 
+## 2026-12-30 — 膽管炎卡移除已撤市的 obeticholic acid(Ting 核准 SOL PBC1 定稿並推 main)
+
+- 原發性膽汁性膽管炎 western_context 中英各換一句:Ocaliva 2025-09 撤市、2025-11-24 FDA 撤銷核准;二線改列 elafibranor、seladelpar,並加失代償性肝硬化限制與急診／911 指示。
+- Ting 先核准的原稿沒有急診指示,SOL 臨床安全判 HOLD,改用 SOL 定稿後才入庫。出處補 5 筆。
 ## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
 
 - 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
