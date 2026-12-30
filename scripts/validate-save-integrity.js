@@ -177,6 +177,24 @@ const SCENARIOS = {
     await page.unroute("**/__clinical/draft-key"); await page.waitForTimeout(5200); await page.type(TITLE, "!"); await page.waitForTimeout(200);
     same([await page.locator("#caseDraftBanner.draft-banner-error").count(), await page.evaluate(() => AcuTingDraftVault.report().unsaved)], [0, 0], "連上之後補寫,警告收掉");
   },
+  "auth-oldbook": async (s) => {
+    const page = await s.open(), K = "acuting-clinical-cases-v1", cloud = await s.book(), at = (sel) => page.locator(`dialog.old-casebook ${sel}`), local = () => page.evaluate((k) => localStorage.getItem(k), K);
+    const start = async (book) => { await page.evaluate(([k, v]) => { localStorage.setItem(k, v); localStorage.setItem("acuting-clinical-active", "v1"); }, [K, JSON.stringify(book)]); await reload(page); await page.waitForSelector("#acuting-old-casebook"); await page.locator("#acuting-old-casebook button").first().click(); await page.waitForSelector("dialog.old-casebook[open]"); };
+    const changed = structuredClone(cloud); changed[0].chiefComplaint = "ONLY ON DEVICE";
+    await start([...changed, { ...cloud[0], id: "gone-1", caseTitle: "LOST CASE" }]);
+    const words = await at("").first().evaluate((x) => x.textContent); same([/LOST CASE/.test(words), /ONLY ON DEVICE/.test(words), await at(".danger").isDisabled()], [true, true, true], "列出雲端沒有的;沒勾不能清");
+    for (const width of [1440, 768, 390]) { await page.setViewportSize({ width, height: 844 }); const over = await page.evaluate(() => { const b = document.querySelector("dialog.old-casebook"); return b.scrollWidth - b.clientWidth; }); if (over > 0) throw new Error(`${width}px 溢出 ${over}px`); if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, `oldbook-${width}.png`) }); }
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const [file] = await Promise.all([page.waitForEvent("download"), at("button").filter({ hasText: "下載這 1 筆" }).click()]); const got = JSON.parse(require("fs").readFileSync(await file.path(), "utf8")); same([got.schema_version, got.cases.map((c) => c.id)], [1, ["gone-1"]], "下載的可以用匯入合併");
+    await at(".old-ack input").check();
+    await s.rawPut(K, JSON.stringify(cloud.map((c, i) => (i ? c : { ...c, chiefComplaint: "CHANGED MEANWHILE" })))); await at(".danger").click();
+    same([(await local()) !== null, /什麼都沒清/.test(await at("").first().evaluate((x) => x.textContent))], [true, true], "看完之後雲端變了:不清,重新比");
+    await at("button").filter({ hasText: "先不要" }).click(); same((await local()) !== null, true, "先不要:留著");
+    s.auth.valid = "v2"; await page.locator("#acuting-old-casebook button").first().click(); same([await at(".danger").count(), (await local()) !== null], [0, true], "登入過期:不給清"); s.auth.valid = "v1"; await at("button").click();
+    const now = await s.book(); await start(now); same([await at(".old-ack").count(), await at(".danger").isEnabled()], [0, true], "全部都在雲端:不用勾"); await at(".danger").click();
+    same([await local(), await page.evaluate(() => localStorage.getItem("acuting-clinical-active")), await s.book(), /已清除/.test(await at("").first().evaluate((x) => x.textContent))], [null, null, now, true], "清掉本機、雲端一字不動");
+    await reload(page); same(await page.locator("#acuting-old-casebook").count(), 0, "清完不再提醒");
+  },
   "auth-old-and-broken": async (s) => {
     const page = await s.open(); const put = (ctx, days) => page.evaluate(([c, n]) => AcuTingDraftVault.put("acuting-draft-case-v1", { context: c, savedAt: new Date(Date.now() - n * 864e5).toISOString(), fields: { caseTitle: ["OLD " + c] } }), [ctx, days]);
     await put("fresh", 1); await put("old", 40); await put("new", 25); await put("broken", 2);

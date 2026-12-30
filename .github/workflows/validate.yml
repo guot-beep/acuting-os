@@ -445,6 +445,9 @@ jobs:
       # PRIV-02(2026-12-29):草稿加密後才落地;拿不到鑰匙不退回明文;過期、登出、換通行碼之後還原得回來;不自動刪。瀏覽器版在 validate-save-integrity.js auth-*。
       - name: unsaved drafts are encrypted at rest and never dropped silently
         run: node scripts/test-draft-vault.js
+      # 2026-12-29:搬上雲端前的明文舊病例簿 —— 雲端沒有的病例、SOAP、欄位一定要列出來;畫面流程在 validate-save-integrity.js auth-oldbook。
+      - name: old local casebook comparison never hides content missing from the cloud
+        run: node scripts/test-old-casebook.js
       # 首頁備份磁貼(2026-12-02 Phase A6 驗收補的閘門):在 vm 裡跑 app.js 真的 renderHomeQuickGrid,時間固定;
       # 天數捨去、>= 7 天才警示、沒病例不畫、字面寫「這台裝置」、點了匯出不跳頁、匯出後重畫。9 種故意弄壞全抓到。
       - name: home backup tile (days, 7-day threshold, this-device wording, click exports)
