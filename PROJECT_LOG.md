@@ -67,7 +67,7 @@
 - 過敏與用藥矛盾排診前單與結帳最上面,兩項紀錄都留。用藥沒填、沒認出來的藥名、只寫在文字欄的藥都會點名。
 - 測試:`node scripts/test-s9-safety-judgement.js`(加 `--self-test` 逐一弄壞 13 處)。SOL 標「建議」的沒做,等 Ting。
 
-## 2026-12-30 — 頭皮針 22 筆定位印成 [object Object](Ting「修好，推測試分支」;分支,未上線)(修 bug)
+## 2026-12-30 — 頭皮針 22 筆定位印成 [object Object](Ting「修好，推測試分支」「核准，推上 main」)(修 bug)
 
 - 起因:2026-07-31 資料把 location 改成 { zh, en },app.js 當文字用。在載入處(`enrichPoint`)統一轉成文字;醫學資料 0 變動。
 - 守門:`node scripts/test-point-location-text.js`(四族 659 筆、中英兩種畫面、負控 2)。
