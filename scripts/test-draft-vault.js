@@ -41,6 +41,13 @@ async function suite(src, server) {
     check("拿不到鑰匙:說沒備份、什麼都不寫、內容在記憶體", !r.ok && r.reason === "no-key" && s.writes === 0 && text(a, SOAP, "c:new") === SECRET_TEXT && a.report().unsaved === 1);
     online = true; t += 6000; await a.retry(); check("連上之後補寫", a.report().unsaved === 0 && s.getItem(VAULT) && !/虛構/.test(s.text()));
   });
+  await step("剛失敗就重新登入", async () => {
+    const s = disk(), t = Date.now(); let online = false, told = 0; const a = tab(s, () => (online ? K1 : null), () => t); await a.ready;   // 時間不動:一直在 5 秒內
+    await a.put(SOAP, draft("c:new", SECRET_TEXT)); a.onChange(() => { told = a.report().unsaved === 0 ? told + 1 : told; });
+    online = true; await a.retry(); check("5 秒內自動重試不去撞伺服器", a.report().unsaved === 1 && told === 0);
+    await a.seal(() => K1); await a.retry(); check("重新登入:立刻拿鑰匙、補寫,並通知畫面", a.report().open && a.report().unsaved === 0 && told > 0 && !/虛構/.test(s.text()));
+    s.full = true; await a.put(SOAP, draft("c:new", "空間不夠時打的")); told = 0; s.full = false; await a.retry(); check("有鑰匙、只是剛才寫不進去:補好也通知", a.report().unsaved === 0 && told > 0);
+  });
   await step("剛拿到鑰匙", async () => {
     const s = disk(), a = tab(s, () => K1); await a.ready; await a.put(CASE, draft("old", "舊的一份"));
     let online = false, t = Date.now(); const b = tab(s, () => (online ? K1 : null), () => t); await b.ready; await b.put(CASE, draft("new", "鎖著時打的"));
@@ -131,6 +138,8 @@ async function suite(src, server) {
     "明文不看結果就刪": ["if (ok && storage().getItem(kind) === raw)", "if (true)"],
     "別人的當成打不開": ["if (item.owner !== owner) { foreign++; continue; }", ""],
     "蓋掉別份": ["writeItems([item, ...readItems().filter((x) => x.id !== item.id)]);", "writeItems([item]);"],
+    "登入後還在等 5 秒": ["fetchKey = getKey || null; triedAt = -Infinity;", "fetchKey = getKey || null;"],
+    "補寫好了不說": ["if (r.some((x) => x.ok)) changed();", ""],
     "拿到鑰匙不先讀舊的": ["if (!hadKeys) await load();", ""],
   };
   for (const [name, [a, b]] of Object.entries(breaks)) {
@@ -142,6 +151,7 @@ async function suite(src, server) {
   const app = fs.readFileSync(path.join(ROOT, "app.js"), "utf8"), html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8"), at = (f) => html.indexOf(`src="${f}"`);
   say("app.js 不自己把草稿寫進 localStorage", !/localStorage\.setItem\((key|CASE_DRAFT_KEY|SOAP_DRAFT_KEY)/.test(app) && /AcuTingDraftVault\.put\(/.test(app));
   say("載入順序:草稿庫 → 雲端接頭 → 草稿畫面 → app.js", at("js/draft-vault.js") > 0 && at("js/draft-vault.js") < at("js/clinical-sqlite-backend.js") && at("js/clinical-sqlite-backend.js") < at("js/draft-vault-ui.js") && at("js/draft-vault-ui.js") < at("app.js"));
+  say("就地登入後重新拿鑰匙再補寫", /setInfo\(\{ authLost: false \}\); backend\.markStale\(\); onChange\(backend\.state\(\)\);\s+if \(vault\) vault\.seal\(draftKeyGetter\(transport\)\)\.then\(\(\) => vault\.retry\(\)\);/.test(fs.readFileSync(path.join(ROOT, "js/clinical-sqlite-backend.js"), "utf8")));
   say("Worker 有給鑰匙來源", /draftSecret: \(\) => createAuthStore\(db, \{\}\)\.draftSecret\(\)/.test(fs.readFileSync(path.join(ROOT, "src/worker.mjs"), "utf8")));
   console.log(`test-draft-vault: ${pass} PASS / ${fail} FAIL`);
   process.exitCode = fail ? 1 : 0;

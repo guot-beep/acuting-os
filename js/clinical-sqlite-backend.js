@@ -666,7 +666,7 @@
     if (vault) vault.seal(draftKeyGetter(transport));
     backend.signIn = () => renderPassphrasePrompt(transport, { onSignedIn: () => {
       backend.setInfo({ authLost: false }); backend.markStale(); onChange(backend.state());
-      if (vault) vault.retry();
+      if (vault) vault.seal(draftKeyGetter(transport)).then(() => vault.retry());   // 修 bug(STAB-P1-01):剛登入就重新拿鑰匙,不等上次失敗的 5 秒
     } });
     try { onChange(backend.state()); } catch (_) { /* */ }
     // 切換第一天:雲端空的、這台裝置有病例 → 問一句要不要上傳(見 renderSeedPrompt 的三條安全規則)

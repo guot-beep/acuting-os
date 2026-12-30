@@ -12201,6 +12201,12 @@ function wireDraftAutosave(form, key, getContext, bannerEl, getNewId) {
   };
   form.addEventListener("input", save);
   form.addEventListener("linkpicker:change", save);   // 選單選的卡片連結不會送 input
+  // 修 bug(STAB-P1-01):重新登入或連上之後在背景補寫好了,警告要自己收掉,不等下一次打字
+  window.AcuTingDraftVault?.onChange?.(() => {
+    if (!bannerEl?.classList.contains("draft-banner-error") || !form.closest("dialog")?.open) return;
+    const context = getContext();
+    if (AcuTingDraftVault.report().own.some((d) => d.kind === key && d.context === context && d.saved)) renderDraftBanner(bannerEl, null);
+  });
 }
 
 /* 錯誤只留種類,不留訊息:JSON 解析錯誤的訊息會夾一段原文(病歷)。 */
