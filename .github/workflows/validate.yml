@@ -377,6 +377,9 @@ jobs:
       # 安全摘要契約(2026-12-29):沒檢查、資料不足、已比對沒命中不准合併;SOAP 沿用標記不疊加。跑真的知識庫。
       - name: clinical safety summary contract and carried-forward SOAP marker
         run: node scripts/test-clinical-safety-summary.js
+      # 統一讀資料介面(2026-12-30):逐筆同答案,直接讀全域的地方不准變多。
+      - name: single knowledge read interface (parity, direct-read ceiling, negative controls)
+        run: node scripts/test-knowledge-read.js && node scripts/test-knowledge-read.js --self-test
       # SOL S9(2026-12-30):過敏判讀與交互檢查狀態只留一份,病例頁、結帳、診前單、匯出說法一致;含逐一弄壞的負控。
       - name: S9 shared safety judgement (allergy wording, interaction states, negative controls)
         run: node scripts/test-s9-safety-judgement.js && node scripts/test-s9-safety-judgement.js --self-test

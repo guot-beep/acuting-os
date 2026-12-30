@@ -77,7 +77,7 @@
   }
   // 依名稱找知識庫的方劑 / 中藥 id(建立、編輯品項時用;規則在 H.matchKnowledgeId,真值表測得到)
   function findKnowledgeId(kind, nameZh, nameEn) {
-    const recs = (window.ACUTING_KNOWLEDGE && window.ACUTING_KNOWLEDGE[kind === "formula" ? "formulas" : "herbs"] || {}).records || [];
+    const recs = window.AcuTingKnowledge?.records(kind === "formula" ? "formula" : "herb") || [];
     return H.matchKnowledgeId(recs, kind, nameZh, nameEn);
   }
 

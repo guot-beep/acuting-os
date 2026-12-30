@@ -18,6 +18,11 @@
 
 - 原發性膽汁性膽管炎 western_context 中英各換一句:Ocaliva 2025-09 撤市、2025-11-24 FDA 撤銷核准;二線改列 elafibranor、seladelpar,並加失代償性肝硬化限制與急診／911 指示。
 - Ting 先核准的原稿沒有急診指示,SOL 臨床安全判 HOLD,改用 SOL 定稿後才入庫。出處補 5 筆。
+## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
+
+- 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
+- `node scripts/test-knowledge-read.js`:29 類 3,483 筆逐筆跟原本同答案;直接讀 `ACUTING_KNOWLEDGE` 的次數設上限,只准調低(`app.js` 54)。
+- `app.js`、`knowledge.js`、`router.js`、`study-hub.js`、`patient-education-checkout.js` 等 Codex 提交後再改。
 
 ## 2026-12-30 — 兩處重複的安全判定改成一份(SOL S9;Ting「裁定回來後照 SOL 的改,全綠就上線」)(修 bug)
 
