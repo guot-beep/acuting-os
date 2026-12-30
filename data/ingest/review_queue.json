@@ -2027,7 +2027,7 @@
         "頸椎壓迫(Spurling)不另立新卡:併入既有 exam.cervical_compression(SOL 2026-12-28 去重),候選由 10 變 9",
         "第十七輪退的 3 條引文已補好(第十八輪核過,`bf4e7bc7`),退件清完;8 筆新來源的作者欄已換成真作者",
         "9 張 SOL 已裁(S6):內容 B 9;臨床安全 A 1、B 8。33 欄照定稿改好,操作步驟都換成講怎麼做的引句,在 data/staging/package22_sol_s6_20261229;入庫時一起登記 16 個新來源。Ting 還沒核准",
-        "Phalen 注意欄沒有支持的來源,validate-exam-standard 會擋;Neer、Hawkins、Jobe、Tinel、單絲的注意欄只有部分支持。題組 S8-3 等 SOL"
+        "S8-3 已裁:6 張注意欄換定稿,5 張標「無專屬文獻，一般臨床安全原則」。Phalen、Neer、Hawkins、Jobe 沒有專屬引文,validate-exam-standard 仍會擋;要不要讓檢查接受這個標示,等 Ting(SOL 說標示不等於豁免檢查)"
       ],
       "staging_dir": "data/staging/package22",
       "merges_clean_with_main": true,
@@ -2440,14 +2440,12 @@
       "scope": "77 欄安全句補英文:病症警訊 59 欄、中藥 18 味,共 152 句",
       "record_count": "77 條",
       "source_verification": "partial",
-      "sol_review": "pending",
+      "sol_review": "partial",
       "clinical_safety": "pending",
       "architecture_review": "pending",
       "integration_readiness": "on_hold",
       "blockers": [
-        "題組 S8-5 等 SOL 覆核英文",
-        "S8-4 四句中文急迫程度若改字,英文要跟著換",
-        "Ting 還沒核准"
+        "已由 sol_s8 取代:英文照 SOL S8 定稿改過,中英一起送。這包不要再套"
       ],
       "integration_commits": [],
       "staging_dir": "data/staging/bilingual_77_20261229",
@@ -2464,15 +2462,57 @@
         }
       },
       "integration": {
+        "state": "SUPERSEDED",
+        "order": null,
+        "depends_on": [],
+        "owns": [],
+        "source": "`claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/`",
+        "next": "不做;改看 sol_s8"
+      },
+      "superseded_by": "sol_s8",
+      "superseded_patches": [
+        "english_gaps.patch.json"
+      ]
+    },
+    {
+      "package_id": "sol_s8",
+      "branch": "claude/integration-controller-20261229",
+      "base_main_sha": "6b68814e",
+      "scope": "SOL S8 修正稿:31 張病症卡安全句中英同步、18 味中藥禁忌英文、BL45 錯置配穴撤下、SP6 孕期用語",
+      "record_count": "154 條",
+      "source_verification": "partial",
+      "sol_review": "approved",
+      "clinical_safety": "approved",
+      "architecture_review": "pending",
+      "integration_readiness": "on_hold",
+      "blockers": [
+        "Ting 還沒核准"
+      ],
+      "integration_commits": [],
+      "staging_dir": "data/staging/sol_s8_20261229",
+      "declared_status": "REVIEW_ONLY",
+      "gate": {
+        "ready": 0,
+        "needs_approval": 154,
+        "blocked": 0,
+        "awaiting": {
+          "architecture": 154,
+          "ting": 77,
+          "sol": 143,
+          "clinical_safety": 143
+        }
+      },
+      "integration": {
         "state": "BLOCKED",
         "order": 12,
         "depends_on": [],
         "owns": [
           "data/pathology/condition_canon_shortlist.json",
-          "data/herbs/herb_canon_shortlist.json"
+          "data/herbs/herb_canon_shortlist.json",
+          "data/acupoints/361.json"
         ],
-        "source": "`claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/`",
-        "next": "等 S8 裁定,再送 Ting。畫面程式要一起上線,不然英文畫面不會變"
+        "source": "`claude/integration-controller-20261229` `data/staging/sol_s8_20261229/`",
+        "next": "等 Ting 核准入庫;模擬入庫 187 支檢查 0 失敗"
       }
     }
   ],

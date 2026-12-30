@@ -57,6 +57,14 @@
 - NIH ODS 的維生素 D、B12 頁擋自動抓取(403),沒有繞過,也沒有重新核對卡片對它的引用。
 - 被引用到的 3 條英文備註補中文;`validate-interaction-check.js` 加 7 條,含「適應症寫高血壓就一定要有旗標」與負控。
 
+## 2026-12-29 — SOL S8 裁定回來,修正稿做好(Claude 整合視窗;未入庫、未上 main)
+- 裁定原文 `docs/research_packs/sol_batches_20261229/SOL_VERDICT_S8.md`(含四項補答)。
+- 修正稿 `data/staging/sol_s8_20261229/`:conditions 123、herbs 23、points 8,共 154 條,引擎擋下 0。取代 `bilingual_77_20261229`。
+- 病症 31 張:警訊中英同步。4.1、4.2 的 CIWA-Ar 分級與 benzodiazepines 保留;多發性硬化症、身體症狀障礙各加一條 911。24 個新出處核對過原句才掛上卡片;SAMHSA、stroke.org、WHO 三處網站擋程式讀取,Crohn's & Colitis UK 連結 404,都沒掛。
+- BL45:錯置的定位與三組配穴撤下(`combine_points_zh/en`、`clinical_pearls` 兩份副本一起),針刺與艾灸句留著。SP6:孕期禁針禁灸不變,刪宮縮、流產因果句。
+- 模擬入庫:187 支檢查 0 失敗、棘輪 PASS;真瀏覽器 31 張卡中英各 117 行,英文模式 0 行中文。
+- 沒做:SP6 中文針法寫「孕期避免常規針刺,特殊產科用途須另行專業評估」,比禁針輕,S8 沒問到;Phalen 等 4 張檢查卡的檢查規則等 Ting。
+
 ## 2026-12-29 — 交互檢查補「MAOI × 麻黃、人參」(Claude;Ting「補麻黃」)
 
 - 缺口:麻黃卡寫「正在使用 MAOI 者禁用」、人參卡寫「併用可能誘發躁狂」,但沒有旗標,苯乙肼配這兩味(或含它們的方)不會提醒。

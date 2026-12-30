@@ -4,14 +4,14 @@
 > 對照 main `8fb572c3`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 53 包:待整合 26、等交件 0、已入庫 9、已取代 9、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
+共 54 包:待整合 26、等交件 0、已入庫 9、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
 
 ## 合併順序
 
 | 順序 | package | 分支 @ SHA | SOL / 臨床安全 / 架構 | 相依 | 會寫的正式檔 | 待核准 | 現在卡在 |
 |---|---|---|---|---|---|---|---|
 | 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
-| 12 | `bilingual_77_20261229` | `claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/` | pending / pending / pending | — | `data/pathology/condition_canon_shortlist.json`、`data/herbs/herb_canon_shortlist.json` | 77 | 等 S8 裁定,再送 Ting。畫面程式要一起上線,不然英文畫面不會變 |
+| 12 | `sol_s8` | `claude/integration-controller-20261229` `data/staging/sol_s8_20261229/` | approved / approved / pending | — | `data/pathology/condition_canon_shortlist.json`、`data/herbs/herb_canon_shortlist.json`、`data/acupoints/361.json` | 154 | 等 Ting 核准入庫;模擬入庫 187 支檢查 0 失敗 |
 | 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
 | 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 107 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
 | 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
@@ -64,6 +64,7 @@
 | `package12_taxonomy_reconciliation` `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | package12_atomic |
 | `package12_main_safety_zh` `antigravity/p12-main65-safety-zh-translation-20261221` @ `387e9213` | c2_live_drug_monitoring_20261224、c3_live_drug_safety_20261224 |
 | `needling_direction_20261222` main `data/staging/needling_direction_20261222/` | needling_sol_20261229(SOL N1-Q3:SI14 改 0.3–0.6 寸、CV16 改皮下斜刺;原稿不要再套) |
+| `bilingual_77_20261229` `claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/` | sol_s8 |
 | P07、P13、P14、P17、P18(第 2–6 批)、P21 在 Antigravity 分支上的原始 patch | main 上的修正稿 `data/staging/queue_lift_20261223/`(各包 `claude_lift`)。P07 的中藥那份、P17 第 2 批的緊急更正沒有修正稿,仍用分支上的 |
 | P17 分支上的 `p17_urgent_sibling_safety_corrections.patch.json`(現在會被擋 8 條) | main 同名檔 `queue_lift_20261223/`(擋下 0) |
 | `data/staging/queue_lift_20261222/` 全部 3 份 | `queue_lift_20261223/` |
