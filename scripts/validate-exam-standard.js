@@ -5,6 +5,8 @@
  * 擋什麼(全部機器擋,不加規則文字):
  *   - 必填:id / 名稱 / 篩什麼 / 怎麼做 / 陽性長什麼樣,中英都要
  *   - procedure_en、positive_finding_en 一定要有 field_sources(逐字引句);limitations/cautions 有寫就要有
+ *     唯一例外(Ting 2026-12-29「接受這個標示」):延伸卡的 cautions 沒有專屬文獻時,中英文都以 GENERAL_SAFETY 標示結尾就放行;
+ *     只標一邊、標了又掛引句、用在 Core 卡或別的欄位,一律擋
  *   - accuracy 有數字 → 要有來源 + 引句,而且數字本身要出現在引句裡(不准抄錯或自己算)
  *   - if_positive:null 或「有來源」;action_tier 只有在 tier_basis 的引句寫了時效字眼時才准填
  *   - supports_condition_ids 指到存在、沒退役的 cond.*
@@ -22,6 +24,7 @@ const L = require("./lib/sourced-quote-checks.js");
 const REQUIRED = ["name_en", "name_zh", "screens_for_en", "screens_for_zh", "procedure_en", "procedure_zh", "positive_finding_en", "positive_finding_zh", "exam_type", "region"];
 const PAIRS = ["name", "screens_for", "procedure", "positive_finding", "limitations", "cautions"];
 const SOURCED = ["procedure_en", "positive_finding_en"];
+const GENERAL_SAFETY = { zh: "（無專屬文獻，一般臨床安全原則）", en: "(General clinical safety principle; no test-specific literature.)" };
 const TIERS = ["core_exam", "clinical_extension"];
 const CORE_TOTAL = 50; // D42:Core 分母固定,延伸卡再多也不變
 const STATUSES = ["draft", "source_checked", "clinically_reviewed"];
@@ -39,7 +42,7 @@ function validate(file, conds) {
   const labs = new Map();
   const names = new Map();
   for (const t of TIERS) if (!((file.tier_vocabulary || {})[t] || {}).zh || !file.tier_vocabulary[t].en) fail(`tier_vocabulary 缺 ${t} 的中英名稱`);
-  const stats = { cards: 0, core_exam: 0, clinical_extension: 0, if_positive_sourced: 0, if_positive_null: 0, tier_set: 0, accuracy_numeric: 0, supports_cond: 0, curriculum_refs: 0, exam_unsourced_referral: 0 };
+  const stats = { cards: 0, core_exam: 0, clinical_extension: 0, if_positive_sourced: 0, if_positive_null: 0, tier_set: 0, accuracy_numeric: 0, supports_cond: 0, curriculum_refs: 0, exam_unsourced_referral: 0, cautions_general_safety: 0 };
   for (const e of file.records || []) {
     stats.cards++;
     const w = e.id || "(沒有 id)";
@@ -58,7 +61,13 @@ function validate(file, conds) {
       refs.forEach((r, i) => L.checkQuoteRef(r, sources, `${w}.field_sources.${k}[${i}]`, fail));
     }
     for (const k of SOURCED) if (!(fs_[k] || []).length) fail(`${w}: ${k} 沒有 field_sources(怎麼做/陽性一定要有原文引句)`);
-    for (const k of ["limitations_en", "cautions_en"]) if (String(e[k] || "").trim() && !(fs_[k] || []).length) fail(`${w}: ${k} 有內容但沒有 field_sources`);
+    const text = (k) => String(e[k] || "").trim();
+    const labelled = ["zh", "en"].map((l) => text(`cautions_${l}`).endsWith(GENERAL_SAFETY[l]) && text(`cautions_${l}`) !== GENERAL_SAFETY[l]);
+    const general = labelled[0] && labelled[1] && e.tier === "clinical_extension" && !fs_.cautions_en && !fs_.cautions_zh;
+    const mentions = PAIRS.some((p) => ["zh", "en"].some((l) => text(`${p}_${l}`).includes(GENERAL_SAFETY[l])));
+    if (mentions && !general) fail(`${w}:「無專屬文獻」標示只准用在延伸卡的注意欄,中英文都要在句尾,而且不能同時掛引句`);
+    if (general) stats.cautions_general_safety++;
+    for (const k of ["limitations_en", "cautions_en"]) if (!(k === "cautions_en" && general) && (text(k) && !(fs_[k] || []).length)) fail(`${w}: ${k} 有內容但沒有 field_sources`);
     // curriculum
     const cr = Array.isArray(e.curriculum_refs) ? e.curriculum_refs : [];
     if (!TIERS.includes(e.tier)) fail(`${w}: tier「${e.tier}」要是 ${TIERS.join(" / ")}`);
@@ -134,7 +143,7 @@ function run() {
   }
   for (const e of errors) console.log(`FAIL ${e}`);
   console.log(`exam.* 卡 ${stats.cards} 張(Core ${stats.core_exam}/${CORE_TOTAL}、Clinical Extension ${stats.clinical_extension});SWCS2 Lab 覆蓋 ${stats.curriculum_refs}/50;連到 cond ${stats.supports_cond}/${stats.cards};` +
-    `if_positive 有來源 ${stats.if_positive_sourced}/${stats.cards}(null ${stats.if_positive_null});有分級 ${stats.tier_set}/${stats.cards};accuracy 有數字 ${stats.accuracy_numeric}/${stats.cards}`);
+    `if_positive 有來源 ${stats.if_positive_sourced}/${stats.cards}(null ${stats.if_positive_null});有分級 ${stats.tier_set}/${stats.cards};accuracy 有數字 ${stats.accuracy_numeric}/${stats.cards};注意欄標「無專屬文獻」${stats.cautions_general_safety} 張`);
   console.log(errors.length ? `validate-exam-standard: FAIL (${errors.length})` : "validate-exam-standard: PASS");
   process.exit(errors.length ? 1 : 0);
 }
@@ -144,7 +153,16 @@ function selfTest(file, conds) {
   const first = (f) => f.records.find((r) => r.if_positive && r.if_positive.action_tier);
   // 合成的延伸卡(只在記憶體):Core 照樣 50,這種正常情況必須是 0 錯誤
   const extension = (f, patch) => { f.records.push({ ...JSON.parse(JSON.stringify(f.records[0])), id: "exam.fixture_extension", name_en: "Fixture Extension", name_zh: "合成延伸", aliases: [], tier: "clinical_extension", curriculum_refs: [], ...patch }); };
+  const G = GENERAL_SAFETY;
+  const labelledCard = (f, patch, refs) => { extension(f, { cautions_zh: "劇痛時停止。" + G.zh, cautions_en: "Stop if severe pain occurs. " + G.en, ...patch }); const r = f.records[f.records.length - 1]; r.field_sources = { ...r.field_sources }; delete r.field_sources.cautions_en; delete r.field_sources.cautions_zh; if (refs) r.field_sources.cautions_en = refs; };
   const cases = [
+    ["注意欄沒引句也沒標示", (f) => labelledCard(f, { cautions_zh: "劇痛時停止。", cautions_en: "Stop if severe pain occurs." })],
+    ["標示只有中文", (f) => labelledCard(f, { cautions_en: "Stop if severe pain occurs." })],
+    ["標示只有英文", (f) => labelledCard(f, { cautions_zh: "劇痛時停止。" })],
+    ["只有標示、沒有內容", (f) => labelledCard(f, { cautions_zh: G.zh, cautions_en: G.en })],
+    ["標了無專屬文獻又掛引句", (f) => labelledCard(f, {}, f.records[0].field_sources.procedure_en)],
+    ["Core 卡用這個標示", (f) => { const r = f.records[0]; r.cautions_zh = "劇痛時停止。" + G.zh; r.cautions_en = "Stop if severe pain occurs. " + G.en; delete r.field_sources.cautions_en; }],
+    ["標示拿去用在限制欄", (f) => { const r = f.records[0]; r.limitations_zh = "不能單獨診斷。" + G.zh; r.limitations_en = "Not diagnostic alone. " + G.en; }],
     ["延伸卡帶課程編號", (f) => extension(f, { curriculum_refs: ["swcs2_lab#1"] })],
     ["延伸卡沒有 curriculum_refs 陣列", (f) => extension(f, { curriculum_refs: undefined })],
     ["延伸卡冒充 core_exam", (f) => extension(f, { tier: "core_exam" })],
@@ -177,6 +195,10 @@ function selfTest(file, conds) {
   const okPass = !okRun.errors.length && okRun.stats.core_exam === CORE_TOTAL && okRun.stats.clinical_extension === file.records.filter((r) => r.tier === "clinical_extension").length + 1;
   console.log(`${okPass ? "PASS" : "FAIL"} 正控「加一張延伸卡,Core 仍是 50」${okPass ? "" : " → " + okRun.errors.join(";")}`);
   if (!okPass) bad++;
+  const gen = clone(); labelledCard(gen, {});
+  const genErr = validate(gen, conds).errors;
+  console.log(`${genErr.length ? "FAIL" : "PASS"} 正控「延伸卡注意欄中英都標無專屬文獻」${genErr.length ? " → " + genErr.join(";") : ""}`);
+  if (genErr.length) bad++;
   for (const [name, mutate] of cases) {
     const f = clone();
     mutate(f);
@@ -184,9 +206,9 @@ function selfTest(file, conds) {
     console.log(`${n ? "PASS" : "FAIL"} 負控「${name}」→ ${n} 個錯誤`);
     if (!n) bad++;
   }
-  console.log(bad ? `validate-exam-standard --self-test: FAIL (${bad})` : `validate-exam-standard --self-test: PASS (${cases.length} 種破壞全部抓到,正控 1)`);
+  console.log(bad ? `validate-exam-standard --self-test: FAIL (${bad})` : `validate-exam-standard --self-test: PASS (${cases.length} 種破壞全部抓到,正控 2)`);
   process.exit(bad ? 1 : 0);
 }
 
 if (require.main === module) run();
-module.exports = { validate, CORE_TOTAL };
+module.exports = { validate, CORE_TOTAL, GENERAL_SAFETY };
