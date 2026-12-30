@@ -28,6 +28,10 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
+## 2026-12-30 — 膽管炎卡移除已撤市的 obeticholic acid(Ting 核准 SOL PBC1 定稿並推 main)
+
+- 原發性膽汁性膽管炎 western_context 中英各換一句:Ocaliva 2025-09 撤市、2025-11-24 FDA 撤銷核准;二線改列 elafibranor、seladelpar,並加失代償性肝硬化限制與急診／911 指示。
+- Ting 先核准的原稿沒有急診指示,SOL 臨床安全判 HOLD,改用 SOL 定稿後才入庫。出處補 5 筆。
 ## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
 
 - 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
