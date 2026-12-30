@@ -14,6 +14,12 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
+## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
+
+- 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
+- `node scripts/test-knowledge-read.js`:29 類 3,483 筆逐筆跟原本同答案;直接讀 `ACUTING_KNOWLEDGE` 的次數設上限,只准調低(`app.js` 54)。
+- `app.js`、`knowledge.js`、`router.js`、`study-hub.js`、`patient-education-checkout.js` 等 Codex 提交後再改。
+
 ## 2026-12-30 — 兩處重複的安全判定改成一份(SOL S9;Ting「裁定回來後照 SOL 的改,全綠就上線」)(修 bug)
 
 - 裁定原文:`docs/research_packs/sol_batches_20261229/SOL_VERDICT_S9.md`,15 條必改。過敏判讀只留 `js/avs.js` 一份,診前單照它分;交互檢查四種狀態只留 `js/clinical-safety-summary.js` 一份,病例頁、SOAP 表單、診前單、匯出同一句。

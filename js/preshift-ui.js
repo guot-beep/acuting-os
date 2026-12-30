@@ -130,7 +130,7 @@
       ${clinicalBriefHtml(view, {latestDateInHeader: s.lastVisit === view.last?.visitDate, safetyFirst: true,
         referenceCard: (kind,id) => {
           if (!window.ACUTING_KNOWLEDGE_API?.hasRecord?.(kind,id)) return null;
-          return window.ACUTING_KNOWLEDGE?.[kind==="formula"?"formulas":"herbs"]?.records?.find(r=>r.id===id);
+          return window.AcuTingKnowledge?.find(kind==="formula"?"formula":"herb",id);
         }, patientActions: hasFollowUp => `
       <div class="ps-actions ps-primary-action">
         <button type="button" class="ghost" data-ps-acupuncture>${ui("最近用穴 · Points","Recent points")}</button>
