@@ -97,6 +97,8 @@
     return mirrorInstance;
   }
 
+  window.AcuTingCloudMirror?.sources?.push(mirror);   // 登出時一起處理
+
   function readStore() {
     const M = mirror();
     let r;
@@ -454,6 +456,7 @@
       origin: originLabel(),
       // A5:存放模式。cloud = 正本在雲端;cloud-down = 有雲端服務但這次沒接上;local = 沒有雲端服務。
       mode: syncMode,
+      signedOut: !!window.AcuTingCloudMirror?.signedOut?.(),   // 登出後本機只剩待補的,筆數不是全部
       syncError,
       unsynced: sync ? sync.dirty + sync.deleted : 0
     };
@@ -551,7 +554,8 @@
     if (s.mode === "cloud") bits.push(`<strong>${esc(t("存在雲端(跟病例同一本,手機電腦都看得到)", "Stored in the cloud with your cases (phone and computer share it)"))}</strong>`);
     else if (s.mode === "cloud-down") bits.push(`<strong class="notes-transfer__pending">${esc(t(`雲端沒接上,${s.unsynced} 則改動先存在這台裝置,接上後自動補`, `Cloud not reached; ${s.unsynced} change(s) kept on this device, pushed automatically later`))}</strong>`);
     bits.push(`${esc(t("目前來源", "Current source"))} <code>${esc(s.origin)}</code>`);
-    bits.push(s.locked
+    if (s.mode === "cloud-down" && s.signedOut) bits.push(`<strong>${esc(t("登入後才看得到全部筆記", "Sign in to see all your notes"))}</strong>`);
+    else bits.push(s.locked
       ? `<strong class="notes-transfer__locked">${esc(t("筆記庫唯讀保護中(筆數無法信任)", "Notes store is read-only (count cannot be trusted)"))}</strong>`
       : `<strong>${s.count}</strong> ${esc(t("則筆記", s.count === 1 ? "note" : "notes"))}`);
     bits.push(s.lastExportAt
