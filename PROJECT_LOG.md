@@ -14,9 +14,9 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
-## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;未上 main,等 Ting)
+## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
 
-- 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行;缺的是 repo 紀錄,SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
+- 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
 - 新守門 `validate-medical-release-gate.js`(ARCH-P1-11):每一處正式醫學資料變動都要對得到核准過的值。測試 22/22。
 - 隔離備案在 `claude/p0-isolation-standby-20261230`,沒有合併;全退會少 370 對提醒。
 - AG-A 前三輪的 staging 路徑補登在 `docs/ANTIGRAVITY_HANDOFF.md`。

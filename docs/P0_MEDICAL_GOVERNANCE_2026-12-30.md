@@ -1,8 +1,10 @@
 # P0 醫學治理查核 — 四筆交互提醒 commit(2026-12-30)
 
-> MEASURED TREE: `origin/main` @ `b76fc937`。查核 Claude;SOL 派工由 Ting 轉來。**這份是查核,不是核准紀錄,也沒有代簽。**
+> MEASURED TREE: `origin/main` @ `b76fc937`。查核 Claude;SOL 派工由 Ting 轉來。**這份是查核,不是核准紀錄。** 核准紀錄在 `data/ingest/releases/interaction_*_20261229.json`。
 
 ## 結論
+
+**Ting 2026-12-30 確認:四筆是她核准的,維持上線,照原話補紀錄(「確認，補紀錄並併入」)。SOL 仍未審過內容。**
 
 四筆都在 main,也都在正式站。**推 main 之前都有 Ting 在對話裡的放行原話**,所以不是未核准外流。缺的是 repo 裡的紀錄:commit 標題停在「待 Ting 核准,未上 main」,`data/ingest/approvals/` 沒有檔。SOL 四筆都沒審過內容。
 
@@ -15,7 +17,7 @@
 
 來源:主線視窗的對話紀錄(session `823b7f3b`)。這份紀錄在 Ting 的電腦上,repo 裡查不到,AG-A 與 SOL 看不到是合理的。
 
-`5fa9610a` 那句是「CI 綠了就推」,不是「核准」兩個字;前一則訊息剛說 CI 綠了會請她核准。是否算數由 Ting 確認。
+`5fa9610a` 那句是「CI 綠了就推」,不是「核准」兩個字;前一則訊息剛說 CI 綠了會請她核准。Ting 2026-12-30 已確認算數。
 
 ## 其他草稿有沒有進 main
 
@@ -60,4 +62,4 @@ S7 有 5 處、九張檢查卡有 1 處,是入庫時在引擎外補改,當批有
 - **擋不住的**:紀錄可以被寫假;CI 在 push 之後才跑,正式站可能已經更新。要擋在前面,得在 GitHub 開 main 分支保護,這是 Ting 的設定。
 - AG 契約 `MEDICAL_RELEASE_GATE_CONTRACT.json` 裡另外的規則(37 個證型與 5 味藥缺 `review_status`、HOLD 清單等)還沒做。
 
-放行紀錄格式見 `data/ingest/releases/README.md`。四筆事件的放行紀錄**沒有補**,等 Ting 決定。
+放行紀錄格式見 `data/ingest/releases/README.md`。四筆事件的放行紀錄 2026-12-30 已補(92 處;放回當時範圍重播,守門 4/4 通過)。血清素、甲狀腺/鎮靜/血糖、麻黃三批還沒補。

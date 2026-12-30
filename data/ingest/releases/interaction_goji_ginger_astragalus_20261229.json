@@ -1,0 +1,119 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "interaction_goji_ginger_astragalus_20261229",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "landed_range": "485f936a..559cc274",
+  "note": "事後補登。推 main 之前 Ting 已放行;當時沒有寫進 repo。SOL 沒有審過這批內容。",
+  "basis": {
+    "ting": {
+      "quote": "核准，推上正式站",
+      "at": "2026-12-30T04:52:01Z",
+      "where": "主線視窗(session 823b7f3b)的對話",
+      "reconfirmed": {
+        "quote": "確認，補紀錄並併入",
+        "at": "2026-12-30",
+        "where": "P0 治理視窗(題目寫明四筆維持上線、SOL 未審)"
+      }
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ting_accepts_quote": "確認，補紀錄並併入"
+    }
+  },
+  "commits": [
+    "999ae0f8b6d9"
+  ],
+  "items": [
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "immune",
+      "field": "herb_flags",
+      "after_sha": "d6727ce24c21efff"
+    },
+    {
+      "file": "data/config/safety_flag_vocabulary.json",
+      "record_id": "immunosuppressant_review",
+      "field": "*",
+      "after_sha": "8833ff461a084865"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "safety_flags",
+      "after_sha": "ce50e6a982a91c46"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "source_citations",
+      "after_sha": "627a879765bfddf3"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "cautions_zh",
+      "after_sha": "6c30f2c9830c64bc"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "cautions_en",
+      "after_sha": "d95fd631ab6112a6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sheng_jiang",
+      "field": "field_sources",
+      "after_sha": "c5168bd1fc308c05"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "safety_flags",
+      "after_sha": "da91bec45748c491"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "cautions_zh",
+      "after_sha": "16bdcf63eff7703f"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "field_sources",
+      "after_sha": "105b9521424d2e0a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huang_qi",
+      "field": "cautions_en",
+      "after_sha": "5f0bcb7d98411c27"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gou_qi_zi",
+      "field": "safety_flags",
+      "after_sha": "cb4492a2f12b1850"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gou_qi_zi",
+      "field": "cautions_zh",
+      "after_sha": "6e71cfd04b6f6aa8"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gou_qi_zi",
+      "field": "field_sources",
+      "after_sha": "83fe10fa30778996"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gou_qi_zi",
+      "field": "cautions_en",
+      "after_sha": "d2e8ef48ad5c81a1"
+    }
+  ]
+}
