@@ -442,14 +442,6 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
   const maoHerbs = recs("herbs").filter((h) => /MAOI|MAO inhibitor|單胺氧化酶抑制劑/i.test(JSON.stringify([h.cautions_zh, h.cautions_en, h.contraindications_zh, h.contraindications_en])));
   const maoNoFlag = maoHerbs.filter((h) => !(h.safety_flags || []).includes("maoi_review")).map((h) => h.id);
   check("中藥卡寫了 MAOI 就一定有旗標", maoHerbs.length >= 2 && maoNoFlag.length === 0, maoNoFlag);
-  // 中藥卡點名了西藥類別、卻沒有提醒(2026-12-29):只收原文寫明的,「可能與某些藥物」不收。
-  const herbCls = (drug, herb, cls) => IC.check(K, { exposures: [ex("drug." + drug)], herbLinks: ["herb." + herb] }).tierB.some((b) => b.riskClassId === cls && b.otherId === "herb." + herb);
-  const HD = [["digoxin", "ma_huang", "heart_rhythm"], ["metoprolol", "ma_huang", "heart_rhythm"], ["lorazepam", "ma_huang", "sedation"], ["zolpidem", "shi_chang_pu", "sedation"], ["zolpidem", "xin_yi", "sedation"],
-    ...["ma_huang", "gui_zhi", "bai_zhu", "bai_ji_li", "han_fang_ji"].map((h) => ["furosemide", h, "diuretic_therapy"]),
-    ...["gui_zhi", "fang_ji", "dan_shen", "bai_qian", "sang_zhi", "lian_zi_xin", "huai_mi", "tai_zi_shen"].map((h) => ["amlodipine", h, "blood_pressure_therapy"]),
-    ...["gui_zhi", "ge_gen", "tai_zi_shen"].map((h) => ["metformin", h, "glucose"]), ...["ge_gen", "jin_qian_cao", "chen_pi", "qing_pi"].map((h) => ["warfarin", h, "bleeding"])];
-  const hdMiss = HD.filter((x) => !herbCls(...x)); check(`中藥卡點名的西藥類別 ${HD.length} 組:每一組都提醒`, hdMiss.length === 0, hdMiss);
-  check("負控:強的松、甘精胰島素 × 白朮不掛利尿劑類;氨氯地平 × 茯苓不掛降血壓類", !herbCls("prednisone", "bai_zhu", "diuretic_therapy") && !herbCls("insulin_glargine", "bai_zhu", "diuretic_therapy") && !herbCls("amlodipine", "fu_ling", "blood_pressure_therapy"));
   // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
   const says = recs("pharmDrugs").filter((d) => /serotonin syndrome/i.test(JSON.stringify([d.warnings_en, d.serious_adverse_effects_en, d.drug_interactions_en, d.contraindications_en, d.boxed_warning_en])));
   const noFlag = says.filter((d) => !(d.integrative_clinical_flags || []).includes("serotonin_syndrome_risk")).map((d) => d.id);

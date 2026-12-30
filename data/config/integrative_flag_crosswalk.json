@@ -33,7 +33,6 @@
     "hypercalcemia_risk": { "name_zh": "高血鈣風險", "name_en": "High calcium risk" },
     "vitamin_b12_lowering": { "name_zh": "可能降低維生素 B12", "name_en": "May lower vitamin B12" },
     "nsaid": { "name_zh": "非類固醇消炎藥", "name_en": "NSAID" },
-    "diuretic": { "name_zh": "利尿劑", "name_en": "Diuretic" },
     "warfarin_inr_monitoring": { "name_zh": "華法林:須監測 INR", "name_en": "Warfarin: INR monitoring" }
   },
   "supplement_flag_labels": {
@@ -141,14 +140,6 @@
   },
   "risk_classes": [
     {
-      "id": "diuretic_therapy",
-      "name_zh": "利尿劑類",
-      "name_en": "Diuretics",
-      "drug_flags": ["diuretic"],
-      "herb_flags": ["diuretic_medication_review"],
-      "supplement_flags": []
-    },
-    {
       "id": "warfarin_response",
       "name_zh": "華法林藥效類",
       "name_en": "Warfarin response",
@@ -161,7 +152,7 @@
       "name_zh": "降血壓用藥類",
       "name_en": "Blood pressure medication",
       "drug_flags": ["blood_pressure_medication"],
-      "herb_flags": ["antihypertensive_medication_review"],
+      "herb_flags": [],
       "supplement_flags": ["blood_pressure_medications_review"]
     },
     {
