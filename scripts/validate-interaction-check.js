@@ -450,6 +450,9 @@ check("styles.css:被藏的舊欄位真的不佔位(hidden 不被 label 的 disp
     ...["gui_zhi", "ge_gen", "tai_zi_shen"].map((h) => ["metformin", h, "glucose"]), ...["ge_gen", "jin_qian_cao", "chen_pi", "qing_pi"].map((h) => ["warfarin", h, "bleeding"])];
   const hdMiss = HD.filter((x) => !herbCls(...x)); check(`中藥卡點名的西藥類別 ${HD.length} 組:每一組都提醒`, hdMiss.length === 0, hdMiss);
   check("負控:強的松、甘精胰島素 × 白朮不掛利尿劑類;氨氯地平 × 茯苓不掛降血壓類", !herbCls("prednisone", "bai_zhu", "diuretic_therapy") && !herbCls("insulin_glargine", "bai_zhu", "diuretic_therapy") && !herbCls("amlodipine", "fu_ling", "blood_pressure_therapy"));
+  const HD3 = [["warfarin", "gou_qi_zi", "bleeding"], ["warfarin", "sheng_jiang", "bleeding"], ["warfarin", "huang_qi", "bleeding"], ["prednisone", "huang_qi", "immune"]];
+  check("枸杞、生薑、黃耆 × 抗凝血藥,黃耆 × 免疫抑制藥:有具名來源的都提醒", HD3.every((x) => herbCls(...x)), HD3.filter((x) => !herbCls(...x)));
+  check("負控:強的松 × 枸杞、生薑不掛免疫類", !herbCls("prednisone", "gou_qi_zi", "immune") && !herbCls("prednisone", "sheng_jiang", "immune"));
   // 藥卡警語或嚴重不良反應、交互作用寫到血清素症候群的,一定要有旗標 —— 以後新增藥卡漏標會在這裡紅。
   const says = recs("pharmDrugs").filter((d) => /serotonin syndrome/i.test(JSON.stringify([d.warnings_en, d.serious_adverse_effects_en, d.drug_interactions_en, d.contraindications_en, d.boxed_warning_en])));
   const noFlag = says.filter((d) => !(d.integrative_clinical_flags || []).includes("serotonin_syndrome_risk")).map((d) => d.id);
