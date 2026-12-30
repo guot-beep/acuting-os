@@ -14177,13 +14177,20 @@ function unwrapV1CasesPayload(parsed) {
   throw e;
 }
 
+/* 修 bug(2026-12-29):匯出 / 匯入原本直接看這台裝置的 localStorage。裝置上若還留著搬上雲端前的 v2 標記,
+ * 「匯出」拿到的是舊的本機資料,還把備份提醒歸零。有雲端就問雲端。 */
+function activeStoreKey(key) {
+  const b = window.AcuTingClinicalBackend;
+  return b && b.state().kind === "sqlite" ? b.readKey(key) : localStorage.getItem(key);
+}
+
 function exportClinicalCases() {
   // Codex C2B-R4 finding (P3.3): after the C2b pointer switch the world is
   // {patients + cases + all V2 rows}, and an export that only serializes
   // clinicalCases[] would silently drop the patients layer from every backup.
   // Pre-switch (pointer absent/v1) the legacy array export stays byte-stable
   // so existing backups and the import round-trip keep working unchanged.
-  const pointer = localStorage.getItem("acuting-clinical-active");
+  const pointer = activeStoreKey("acuting-clinical-active");
   let payload;
   if (pointer === "v2") {
     // SOL R-13:這裡過去是裸 JSON.parse。staging 一旦毀損就是未捕捉例外,
@@ -14192,7 +14199,7 @@ function exportClinicalCases() {
     // 在出事時再洩一次。失敗訊息只報長度,不轉述內容(與 clinical-store
     // 的 parseFailureDetail 同款規則)。
     let staging = null;
-    const rawStaging = localStorage.getItem(AcuTingClinicalStore.STAGING_KEY);
+    const rawStaging = activeStoreKey(AcuTingClinicalStore.STAGING_KEY);
     if (rawStaging) {
       try {
         staging = JSON.parse(rawStaging);
@@ -14295,7 +14302,7 @@ function importClinicalCases(event) {
       // backup exists to carry). In the v2 world it restores the FULL
       // envelope into staging; outside the v2 world it is refused outright.
       if (imported && !Array.isArray(imported) && imported.schema_version === 2 && Array.isArray(imported.cases)) {
-        const pointer = localStorage.getItem("acuting-clinical-active");
+        const pointer = activeStoreKey("acuting-clinical-active");
         // R10-D6:runtime-era 備份(runtime_revision ≥ 1)在 pointer 缺席時
         // 也必須可還原 —— 那正是「v2 keys 被清後靠備份復原」的場景;
         // restoreV2Envelope 會做自洽性驗證並自行補回 pointer。

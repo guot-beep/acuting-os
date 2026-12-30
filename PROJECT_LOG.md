@@ -15,6 +15,13 @@
 - 核准檔 `data/ingest/approvals/sol_s1_live__*.json`,裁定原文 `SOL_VERDICT_S1.md`。TE14 由針刺第三批處理。
 - 還沒處理:浮小麥「抗腫瘤」段列的是麥角菌成分;ST28 考試重點的下胎盤／死胎說法(SOL HOLD)。
 
+## 2026-12-29 — 清理搬上雲端之前的明文舊病例簿(Claude;Ting「做清理功能」)
+
+- 病例類頁面頂端提醒 → 跟雲端逐筆比對 → 列出雲端沒有的病例、SOAP、欄位 → 她按了才清(`js/old-casebook.js`)。不自動清、不寫雲端。
+- 有差異要先勾「看過了」;按下去再比一次,有變動就不清;登入過期或雲端是空的不給清。
+- 修 bug:裝置上若留著舊的 v2 標記,「匯出」會匯出舊的本機資料而不是雲端;現在有雲端就問雲端。
+- 測試:`scripts/test-old-casebook.js`(CI,7 個負控)、`validate-save-integrity.js auth-oldbook`(瀏覽器)。
+
 ## 2026-12-29 — 沒存完的草稿加密、登出按鈕、30 天提醒(Claude;Ting「PRIV-02 三項都照你建議做」)
 
 - 草稿加密後才寫進裝置,鑰匙由 Worker 發給登入過的瀏覽器、只放記憶體(`js/draft-vault.js`)。換通行碼後舊草稿仍打得開。
