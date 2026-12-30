@@ -99,6 +99,10 @@
           "確認服務的黑色視窗還開著(標題 acuting-clinical-sqlite),然後重新載入本頁再做一次。" +
           (r.error ? "\n(" + r.error + ")" : ""));
       }
+      if (r.status === 401 && readToken()) {               // 打到一半登入過期:字還在,登入完再按一次就好
+        authLost = true; onChange();
+        return new Error(tr("登入過期了,這次" + what + "**沒有**寫入(HTTP 401)。\n內容還在表單上:按「輸入通行碼」登入,再按一次儲存。", "Your sign-in has expired, so nothing was saved (HTTP 401).\nYour text is still on the form: sign in with \"Enter passcode\", then press Save again."));
+      }
       let msg = "";
       try { const j = JSON.parse(r.text); msg = j.message || j.error || ""; } catch (_) { /* 非 JSON */ }
       return new Error("SQLite 服務拒絕" + what + "(HTTP " + r.status + (msg ? ":" + msg : "") + ")。零寫入。");
@@ -225,13 +229,43 @@
   function tr(zh, en) {
     try { return global.localStorage.getItem("acuting-content-mode-v1") === "english" ? en : zh; } catch (_) { return zh; }
   }
-  const dismissButton = () => '<button type="button" data-dismiss style="margin-top:8px;width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;cursor:pointer;">' + tr("先看知識庫", "Browse the knowledge base") + '</button>';
+  const dismissButton = (label) => '<button type="button" data-dismiss style="margin-top:8px;width:100%;padding:11px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0f172a;cursor:pointer;">' + (label || tr("先看知識庫", "Browse the knowledge base")) + '</button>';
+  /* 病例表單是原生 <dialog>,開著的時候蓋住一切;要在它上面登入,框也得是 <dialog>。 */
+  function mountPrompt(wrap, inPlace) {
+    const d = global.document;
+    if (!inPlace) { d.body.appendChild(wrap); return; }
+    const host = d.createElement("dialog");
+    host.setAttribute("data-auth-host", "");
+    host.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;";
+    host.appendChild(wrap);
+    d.body.appendChild(host);
+    host.addEventListener("cancel", (ev) => { ev.preventDefault(); unmountPrompt(wrap); });
+    host.showModal();
+  }
+  function unmountPrompt(wrap) {
+    const host = wrap.parentNode;
+    if (host && host.hasAttribute && host.hasAttribute("data-auth-host")) { host.close(); host.remove(); } else wrap.remove();
+  }
+  /** 登入成功、要重新載入之前:鎖著的時候打的字只在記憶體,先拿鑰匙存成密文。 */
+  function reloadKeepingDrafts(transport) {
+    const go = () => { try { global.location.reload(); } catch (_) { /* */ } };
+    const V = global.AcuTingDraftVault;
+    if (!V || !V.report().unsaved) { go(); return; }
+    V.seal(draftKeyGetter(transport)).then(() => V.retry()).then(() => {
+      if (!V.report().unsaved || global.confirm(tr("有草稿還沒備份成功,重新載入就會不見。還是要載入嗎?", "Some drafts could not be backed up and will be lost on reload. Reload anyway?"))) go();
+    });
+  }
+  const draftKeyGetter = (transport) => () => {
+    const r = transport("GET", API + "/draft-key");
+    if (r.status !== 200) return null;
+    try { const j = JSON.parse(r.text); return j && j.service === MARKER && j.key ? { owner: j.owner, key: j.key } : null; } catch (_) { return null; }
+  };
   function makeDismissible(wrap) {
     const d = global.document;
     const before = d.activeElement;
     const close = () => {
       d.removeEventListener("keydown", onKey, true);
-      wrap.remove();                                       // 打到一半的通行碼跟著 DOM 一起丟掉
+      unmountPrompt(wrap);                                 // 打到一半的通行碼跟著 DOM 一起丟掉
       try { if (before && before !== d.body && before.focus) before.focus({ preventScroll: true }); } catch (_) { /* */ }
     };
     const onKey = (ev) => {
@@ -348,7 +382,7 @@
         code.value = ""; p1.value = ""; p2.value = "";     // 不留在 DOM 裡
         if (!writeToken(j.token)) { err.textContent = tr("瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。", "The browser will not store the access pass (private window?). Try a normal window."); return; }
         btn.textContent = tr("設定好了,重新載入…", "Done. Reloading…");
-        try { global.location.reload(); } catch (_) { /* */ }
+        reloadKeepingDrafts(transport);
         return;
       }
       if (r.status === 400) { err.textContent = tr((j && j.message) || "通行碼強度不夠,再想長一點的。", "That passcode is not accepted. Try a longer one."); return; }
@@ -366,6 +400,7 @@
 
   function renderPassphrasePrompt(transport, opts) {
     const d = global.document;
+    const inPlace = !!(opts && opts.onSignedIn);          // 打到一半過期:登入後接著寫,不重新載入
     if (!d || !d.body || d.getElementById(PROMPT_ID)) return;
     const wrap = d.createElement("div");
     wrap.id = PROMPT_ID;
@@ -375,13 +410,13 @@
     wrap.innerHTML =
       '<form style="background:#fff;max-width:420px;width:100%;border-radius:14px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35);font:15px/1.6 system-ui,-apple-system,&quot;Noto Sans TC&quot;,sans-serif;color:#0f172a;">' +
       '<h2 style="margin:0 0 6px;font-size:19px;">' + tr("輸入病例通行碼", "Enter the case passcode") + '</h2>' +
-      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">' + tr("這台裝置第一次開病例才要輸入,之後 30 天內免打。<br>知識庫(穴位、方劑、中藥)不需要通行碼。",
-        "You only need this the first time you open cases on this device. After that it lasts 30 days.<br>The knowledge base (points, formulas, herbs) needs no passcode.") + '</p>' +
+      '<p style="margin:0 0 14px;color:#475569;font-size:13.5px;">' + (inPlace ? tr("登入過期了。輸入通行碼就能接著寫,剛才打的字都還在。", "Your sign-in has expired. Enter the passcode to carry on. Everything you typed is still here.") : tr("這台裝置第一次開病例才要輸入,之後 30 天內免打。<br>知識庫(穴位、方劑、中藥)不需要通行碼。",
+        "You only need this the first time you open cases on this device. After that it lasts 30 days.<br>The knowledge base (points, formulas, herbs) needs no passcode.")) + '</p>' +
       '<input type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" ' +
       'style="width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border:1px solid #cbd5e1;border-radius:9px;" placeholder="' + tr("妳訂的那句話", "The phrase you chose") + '">' +
       '<p data-err style="margin:10px 0 0;color:#b91c1c;font-size:13.5px;min-height:1.2em;"></p>' +
       '<button type="submit" style="margin-top:12px;width:100%;padding:11px;font-size:16px;border:0;border-radius:9px;background:#1d4ed8;color:#fff;cursor:pointer;">' + tr("進入病例", "Open cases") + '</button>' +
-      dismissButton() +
+      dismissButton(inPlace ? tr("先不要", "Not now") : "") +
       '</form>';
     const form = wrap.querySelector("form");
     const input = wrap.querySelector("input");
@@ -403,8 +438,9 @@
       if (r.status === 200 && j && typeof j.token === "string" && j.token) {
         input.value = "";                                  // 通行碼不留在 DOM 裡
         if (!writeToken(j.token)) { err.textContent = tr("瀏覽器不讓我存通行證(無痕模式?)。換一般視窗再試。", "The browser will not store the access pass (private window?). Try a normal window."); return; }
+        if (inPlace) { unmountPrompt(wrap); opts.onSignedIn(); return; }
         btn.textContent = tr("好了,重新載入…", "Done. Reloading…");
-        try { global.location.reload(); } catch (_) { /* */ }
+        reloadKeepingDrafts(transport);
         return;
       }
       if (r.status === 429) { err.textContent = tr((j && j.message) || "試太多次了,等一下再試。", "Too many attempts. Wait a while, then try again."); return; }
@@ -413,7 +449,7 @@
       err.textContent = tr("伺服器回了非預期的結果(HTTP " + r.status + ")。把這個數字告訴 Claude。", "Unexpected server response (HTTP " + r.status + "). Give this number to Claude.");
     });
     makeDismissible(wrap);
-    d.body.appendChild(wrap);
+    mountPrompt(wrap, inPlace);
     try { input.focus(); } catch (_) { /* */ }
     if (opts && opts.onRendered) opts.onRendered(wrap);
   }
@@ -484,9 +520,14 @@
     return { read: boom, write: boom, readKey: boom, writeKey: boom, removeKey: boom, state: () => ({ kind: "sqlite-unavailable", message: message }) };
   }
 
+  let saidLost = false;
   function renderBadge(st) {
     const d = global.document;
     if (!d || !d.body) return;
+    if (!!st.authLost !== saidLost) {                      // 表單上的提示由 draft-vault-ui.js 畫
+      saidLost = !!st.authLost;
+      try { d.dispatchEvent(new global.CustomEvent(saidLost ? "acuting:auth-lost" : "acuting:auth-ok")); } catch (_) { /* 測試用的假 DOM */ }
+    }
     let el = d.getElementById(BADGE_ID);
     if (!el) {
       el = d.createElement("div");
@@ -496,6 +537,18 @@
         "padding:6px 10px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:min(440px,90vw);color:#fff;";
       d.body.appendChild(el);
     }
+    const paint = (text, label, act) => {
+      const mark = text + "|" + label;
+      if (el.badgeMark === mark && el.querySelector("button")) return;   // 每 10 秒會重畫:沒變就不動,焦點才不會掉
+      el.badgeMark = mark;
+      el.textContent = text;
+      const b = d.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.style.cssText = "margin-left:8px;min-height:32px;width:auto;padding:4px 12px;border:1px solid rgba(255,255,255,.7);border-radius:7px;background:transparent;color:#fff;font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;";
+      b.addEventListener("click", act);
+      el.appendChild(b);
+    };
     if (st.kind === "sqlite-unavailable") {
       el.style.background = "#7f1d1d";
       el.textContent = "⛔ 病例服務無法使用 — 唯讀保護中(重新整理;持續的話把訊息貼給 Claude)";
@@ -504,6 +557,11 @@
     }
     if (st.authLost) {
       el.style.background = "#7f1d1d";
+      if (readToken() && global.AcuTingClinicalBackend && global.AcuTingClinicalBackend.signIn) {
+        paint(tr("⛔ 登入已過期(現在不會寫入)", "⛔ Sign-in expired (nothing will be saved)"), tr("輸入通行碼", "Enter passcode"), () => global.AcuTingClinicalBackend.signIn());
+        el.title = "";
+        return;
+      }
       el.textContent = "⛔ 登入已過期 — 重新整理頁面重新登入(現在不會寫入)";
       el.title = "病例服務回 401/503;為了不把資料寫進錯的地方,存檔會被擋下直到重新登入。";
       return;
@@ -512,8 +570,10 @@
     const bad = !!(p && p.ok === false);
     const cloud = st.backend === "d1";
     el.style.background = bad ? "#78350f" : (cloud ? "#1e3a8a" : "#14532d");
-    el.textContent = (cloud ? "☁ D1" : "🗄 SQLite") + " · " + (st.db || "") + " · rev " + st.revision +
+    const words = (cloud ? "☁ D1" : "🗄 SQLite") + " · " + (st.db || "") + " · rev " + st.revision +
       (cloud && st.email ? " · " + st.email : "") + (bad ? " · ⚠ 查詢表未更新" : "");
+    if (cloud && readToken() && global.AcuTingDraftUI) paint(words, tr("登出", "Sign out"), () => global.AcuTingDraftUI.signOut());
+    else el.textContent = words;
     el.title = cloud
       ? "病例正本在 Cloudflare D1(手機與電腦是同一本);登入身分:" + (st.email || "?")
       : (bad
@@ -538,7 +598,9 @@
     const expectService = opts.expectService !== undefined ? !!opts.expectService : (declared === "d1" || declared === "sqlite");
     if (!expectService && !opts.force && !isLoopback(loc.hostname)) return { installed: false, why: "not-loopback" };
 
+    const vault = global.AcuTingDraftVault;
     const poisonNow = (msg) => {
+      if (vault) vault.seal(null);                         // 鎖著:草稿不准落地成明文
       const poison = poisonBackend(msg);
       store.setBackend(poison);
       global.AcuTingClinicalBackend = poison;
@@ -562,6 +624,7 @@
           const res = poisonNow(needsSetup
             ? "這個病例庫還沒設定通行碼。用設定碼完成第一次設定。"
             : "需要通行碼才能開病例。輸入之後這台裝置 30 天內免再打。");
+          if (!needsSetup) global.AcuTingClinicalBackend.signedOut = true;   // 沒有有效通行證(不是斷線):js/cloud-mirror.js 據此清本機明文副本
           const openPrompt = () => (needsSetup ? renderSetupPrompt : renderPassphrasePrompt)(transport, opts);
           try {
             renderLockEntry(needsSetup, openPrompt);       // 先放好「再叫出來」的入口,再跳框
@@ -600,6 +663,11 @@
     }
     store.setBackend(backend);
     global.AcuTingClinicalBackend = backend;
+    if (vault) vault.seal(draftKeyGetter(transport));
+    backend.signIn = () => renderPassphrasePrompt(transport, { onSignedIn: () => {
+      backend.setInfo({ authLost: false }); backend.markStale(); onChange(backend.state());
+      if (vault) vault.retry();
+    } });
     try { onChange(backend.state()); } catch (_) { /* */ }
     // 切換第一天:雲端空的、這台裝置有病例 → 問一句要不要上傳(見 renderSeedPrompt 的三條安全規則)
     if (opts.seedPrompt !== false) { try { renderSeedPrompt(backend, opts.onSeed); } catch (_) { /* 上傳提示壞掉不能害 app 起不來 */ } }
@@ -621,6 +689,7 @@
             return;
           }
           backend.setInfo({ authLost: false, email: j.email !== undefined ? j.email : backend.state().email });
+          if (vault && vault.report().unsaved) vault.retry();   // 剛才斷線或拿不到鑰匙:連上就補寫
           const st = backend.state();
           st.projection = j.projection || st.projection;
           if (Number.isSafeInteger(j.revision) && j.revision !== st.revision) backend.markStale();
@@ -632,7 +701,7 @@
     return { installed: true, revision: backend.state().revision, db: ping.db, backend: ping.backend || "sqlite", email: ping.email || null };
   }
 
-  global.AcuTingClinicalSqliteBackend = { install, makeBackend, poisonBackend, renderBadge, renderPassphrasePrompt, renderSetupPrompt, renderSeedPrompt, localBookSummary, MARKER, API, CONFLICT_BACKUP_KEY, TOKEN_KEY, SEED_ID, CLINICAL_WORKSPACES };
+  global.AcuTingClinicalSqliteBackend = { install, makeBackend, poisonBackend, clearToken, renderBadge, renderPassphrasePrompt, renderSetupPrompt, renderSeedPrompt, localBookSummary, MARKER, API, CONFLICT_BACKUP_KEY, TOKEN_KEY, SEED_ID, CLINICAL_WORKSPACES };
 
   // 瀏覽器裡自動安裝(script 是 defer,store 已在前面載好)。Node 測試環境只匯出,不自動跑。
   if (global.document && global.XMLHttpRequest && global.location) {
@@ -644,6 +713,7 @@
       const msg = String((e && e.message) || e);
       let declared = false;
       try { declared = !!global.document.querySelector('meta[name="acuting-clinical-backend"]'); } catch (_) { declared = false; }
+      if (declared && global.AcuTingDraftVault) global.AcuTingDraftVault.seal(null);
       if (declared && global.AcuTingClinicalStore) {
         const poison = poisonBackend("雲端病例連接器啟動失敗(" + msg + ")—— 唯讀保護。重新整理;若持續,把這段貼給 Claude。");
         global.AcuTingClinicalStore.setBackend(poison);

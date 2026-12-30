@@ -999,7 +999,7 @@
             </div>
           </details>
         </div>
-        <div id="caseSaveError" class="save-error-msg" hidden></div>
+        <div id="caseSaveError" class="save-error-msg" role="alert" aria-atomic="true" hidden></div>
         <div class="dialog-actions">
           <button id="deleteCaseBtn" class="danger" type="button" data-mode-text data-bilingual="刪除病例" data-english="Delete case">刪除病例</button>
           <span></span>
@@ -1214,7 +1214,7 @@
           </fieldset>
         </div>
         <section id="soapCarryReview" class="soap-carry-review" role="status" tabindex="-1" hidden></section>
-        <div id="soapSaveError" class="save-error-msg" hidden></div>
+        <div id="soapSaveError" class="save-error-msg" role="alert" aria-atomic="true" hidden></div>
         <div class="dialog-actions">
           <button id="deleteSoapBtn" class="danger" type="button" data-mode-text data-bilingual="刪除 SOAP" data-english="Delete SOAP">刪除 SOAP</button>
           <span></span>
@@ -1402,12 +1402,15 @@
     <script defer src="data/tung/point_index.js"></script>
     <script defer src="data/auricular/gb93_index.js"></script>
     <script defer src="data/auricular/gb93_worklist.js"></script>
+    <script defer src="js/knowledge-read.js"></script>
     <script defer src="js/review.js"></script>
     <script defer src="js/cloud-mirror.js"></script>
     <script defer src="js/keep-typing.js"></script>
     <script defer src="js/notes.js"></script>
     <script defer src="js/clinical-store.js"></script>
+    <script defer src="js/draft-vault.js"></script>
     <script defer src="js/clinical-sqlite-backend.js"></script>
+    <script defer src="js/draft-vault-ui.js"></script>
     <script defer src="js/avs.js"></script>
     <script defer src="js/previsit-validator.js"></script>
     <script defer src="js/practice-audit.js"></script>
@@ -1437,6 +1440,7 @@
     <script defer src="js/supplement-card.js"></script>
     <script defer src="js/clinical-safety-summary.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="js/old-casebook.js"></script>
     <script defer src="js/router.js"></script>
     <script defer src="js/knowledge-explorer.js"></script>
     <script defer src="js/drug-target-query.js"></script>

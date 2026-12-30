@@ -32,7 +32,7 @@ import { createJwksCache, jwksFetcher, verifyAccessJwt } from "./access-jwt.mjs"
 import { createAuthStore, sourceKey } from "./auth-store.mjs";
 import { verifyPassphrase, makePassphraseRecord, issueToken, verifyToken, rateLimitVerdict, DEFAULT_ITERATIONS } from "./passphrase-auth.mjs";
 
-const VERSION = "d1-1.2.0";
+const VERSION = "d1-1.3.0";
 let jwksCache = null, jwksFor = null;   // 每個 isolate 一份
 
 export function buildPassphraseAuth(env, dbAdapter) {
@@ -139,6 +139,7 @@ function buildHandler(env) {
     core,
     ensureSchema: () => core.ensureSchema(),
     passphraseAuth: buildPassphraseAuth(env, db),
+    draftSecret: () => createAuthStore(db, {}).draftSecret(),   // clinical_meta 由 ensureSchema 建好才會走到這裡
     authConfigured: accessConfigured,
     devBypass: env.DEV_AUTH_BYPASS === "1",
     verify: (token) => verifyAccessJwt(token, { teamDomain, aud, jwks: jwksCache, allowedEmails: allowed, allowedServiceNames: allowedSvc }),

@@ -1,7 +1,7 @@
 /* Ocean Flow / Phase B2: presentation only. Validation and interpretation stay in prepost.js. */
 (function () {
   "use strict";
-  const records = () => globalThis.ACUTING_KNOWLEDGE?.outcomeMetrics?.records || [];
+  const records = () => window.AcuTingKnowledge?.records("metric") || [];
   const defs = () => window.AcuTingPrePost.metricDefs(records());
   const en = () => typeof contentMode !== "undefined" && contentMode === "english";
   const t = (zh, english) => en() ? english : zh;

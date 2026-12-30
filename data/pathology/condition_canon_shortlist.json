@@ -14322,12 +14322,14 @@
       "summary_zh": "屈指肌腱與 A1 滑車間的狹窄性腱鞘炎，肌腱通過受阻。症狀為手指屈伸時卡頓、彈響，晨間僵硬，嚴重時手指鎖在屈曲位需被動扳開。",
       "summary_en": "Stenosing tenosynovitis between the flexor tendon and the A1 pulley, obstructing tendon glide. Causes catching or snapping on finger movement, morning stiffness, and in severe cases the finger locks in flexion requiring passive release.",
       "red_flags_zh": [
-        "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
+        "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+        "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
         "手部外傷後出現新發手指卡鎖或無法主動屈曲，應當日接受醫療或手外科評估，以排除屈肌腱及其他結構損傷。若為穿刺傷，亦應評估異物殘留及感染；由醫師決定是否需要影像檢查。不要強行扳開手指。",
         "多指同時受累 → 考慮糖尿病、類風濕等全身病因"
       ],
       "red_flags_en": [
-        "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)",
+        "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever.",
+        "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation.",
         "New finger locking or inability to actively flex a finger following hand trauma warrants same-day medical or hand-surgery evaluation for flexor tendon or other structural injury. Penetrating injuries also require assessment for retained foreign bodies and infection, with imaging selected as clinically indicated. Do not forcibly unlock the finger.",
         "Multiple fingers involved → consider systemic causes such as diabetes or rheumatoid arthritis"
       ],
@@ -14686,6 +14688,7 @@
       ],
       "red_flag_refs": [
         "rf.trigger_finger.legacy01",
+        "rf.trigger_finger.local_swelling_same_day",
         "rf.trigger_finger.legacy02",
         "rf.trigger_finger.legacy03"
       ],
@@ -17114,14 +17117,16 @@
       "summary_zh": "跟腱因過度使用而退化性病變，分為腱中段型與跟骨止端型。症狀為跟腱疼痛僵硬，運動初期加重、熱身後略緩，局部可增厚壓痛。",
       "summary_en": "Overuse degeneration of the Achilles tendon, either mid-portion or insertional. Presents with tendon pain and stiffness worse at the start of activity and easing with warm-up, often with local thickening and tenderness.",
       "red_flags_zh": [
-        "突發後跟「被踢」感、無法墊腳、Thompson 測試陽性 → 跟腱斷裂，需轉介",
+        "若突然出現跟腱部位劇痛、斷裂聲或斷裂感、蹬地無力或無法以患足承重，應警覺跟腱斷裂。停止患部負重，立即前往急診；若仍在使用全身性氟喹諾酮類抗生素，應立即停用並通知處方醫師，但不得因此延誤急診。",
         "紅熱腫脹合併發燒 → 排除感染",
-        "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺"
+        "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+        "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。"
       ],
       "red_flags_en": [
-        "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+        "Sudden severe Achilles tendon pain, a popping or snapping sensation, loss of push-off strength, or inability to bear weight on the affected foot should raise suspicion for Achilles tendon rupture. Avoid weight-bearing and seek immediate emergency department evaluation. If systemic fluoroquinolone treatment is ongoing, discontinue it immediately and notify the prescribing clinician without delaying emergency care.",
         "Redness, warmth and swelling with fever → rule out infection",
-        "On fluoroquinolone antibiotics → heightened rupture risk, stay alert"
+        "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed.",
+        "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop."
       ],
       "western_context_zh": "核心治療為離心式小腿訓練與負荷管理。為退化非發炎，不建議局部類固醇注射於腱體（增加斷裂風險）。恢復以月計。",
       "western_context_en": "The cornerstone is eccentric calf loading and load management. Being degenerative rather than inflammatory, corticosteroid injection into the tendon body is discouraged (rupture risk). Recovery is measured in months.",
@@ -17142,7 +17147,8 @@
       "red_flag_refs": [
         "rf.achilles_tendinopathy.legacy01",
         "rf.achilles_tendinopathy.legacy02",
-        "rf.achilles_tendinopathy.legacy03"
+        "rf.achilles_tendinopathy.legacy03",
+        "rf.achilles_tendinopathy.after_fluoroquinolone_course"
       ],
       "etiology_en": "Achilles tendinopathy commonly results from overuse due to prolonged standing or walking, strenuous exercise, or repetitive plantarflexion movements (running, jumping sports), and falls within the TCM categories of \"sinew injury\" and \"sinew bi.\" The Foot Taiyang Bladder channel runs down the back of the calf to the heel; prolonged overuse subjects the sinew-channels around the Achilles tendon to repeated strain, impairing the flow of qi and blood — \"where there is no free flow there is pain.\" The Liver governs the sinews and the Kidney governs the bones; as Liver-Kidney essence and blood gradually decline with age, the Achilles tendon becomes undernourished and more prone to this condition, presenting as swelling and pain behind the heel, morning stiffness that eases with movement but worsens again with excessive loading. In protracted cases a thickened nodular area of the tendon may be palpable, and in severe cases there is risk of rupture.",
       "western_pathology_en": "Achilles tendinopathy is an overuse-related degenerative condition (tendinosis) of the Achilles tendon itself, characterized pathologically by disorganized collagen fibers, mucoid degeneration, and neovascularization rather than classic inflammation. It most commonly occurs approximately 2-6 cm proximal to the calcaneal insertion, a region of relatively poor blood supply (the \"watershed zone\") with limited healing capacity. Risk factors include a sudden increase in running or jumping load, tight gastrocnemius-soleus muscles, obesity, and fluoroquinolone antibiotic use. Clinically it presents as gradually worsening pain behind the heel, morning stiffness, localized tendon thickening or a tender nodule, and — under severe overload — a risk of Achilles tendon rupture.",
@@ -78470,8 +78476,8 @@
       "authored_by": "model_draft",
       "summary_zh": "原發性膽汁性膽管炎是一種慢性自體免疫性肝病,免疫系統攻擊並漸進性破壞肝內小型膽管,導致膽汁滯留(cholestasis)進而損害肝臟,好發於中老年女性;逾半數患者診斷時無症狀,常因常規抽血發現鹼性磷酸酶(ALP)升高而意外診斷,典型症狀包括疲倦與皮膚搔癢。",
       "summary_en": "Primary biliary cholangitis (PBC) is a chronic autoimmune liver disease in which the immune system attacks and progressively destroys small intrahepatic bile ducts, leading to cholestasis and liver injury. It predominantly affects middle-aged and older women; more than half of patients are asymptomatic at diagnosis, often discovered incidentally through elevated alkaline phosphatase (ALP) on routine bloodwork, with fatigue and pruritus being the classic symptoms when present.",
-      "western_context_zh": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對 UDCA 反應不佳者可考慮加用 obeticholic acid 等第二線藥物;長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。",
-      "western_context_en": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). Patients with inadequate UDCA response may be considered for second-line agents such as obeticholic acid. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction.",
+      "western_context_zh": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對熊去氧膽酸（UDCA）反應不佳的成年患者，可由肝膽專科評估加用 elafibranor 或 seladelpar；無法耐受 UDCA 者，可評估使用其中一種藥物作為單藥治療。兩者均不建議用於失代償性肝硬化患者。Obeticholic acid（Ocaliva）因上市後試驗未能確認臨床效益及嚴重肝臟安全疑慮，製造商於 2025 年 9 月應 FDA 要求宣布撤出美國市場，FDA 並於同年 11 月 24 日正式撤銷其核准。仍在服用者應立即聯絡原處方醫師或肝膽專科，確認停藥及後續治療計畫，不可自行更換藥物。若出現新發或迅速加重的黃疸、腹水，或新發意識混亂，應立即前往急診；若突發意識改變、難以喚醒或無法安全送醫，應立即撥打 911，不可因等待專科回覆而延誤急救。長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。",
+      "western_context_en": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). For adults with an inadequate response to ursodeoxycholic acid (UDCA), a liver specialist may consider adding elafibranor or seladelpar. For those unable to tolerate UDCA, either agent may be considered as monotherapy. Neither agent is recommended for patients with decompensated cirrhosis. Following failure of a postmarketing trial to confirm clinical benefit and concerns about serious liver injury, the manufacturer announced the withdrawal of obeticholic acid (Ocaliva) from the US market in September 2025 at the FDA's request. The FDA formally withdrew its approval on November 24, 2025. Patients still taking obeticholic acid should immediately contact their prescribing clinician or liver specialist to establish a discontinuation and subsequent treatment plan and should not switch medications on their own. New or rapidly worsening jaundice or ascites, or new-onset confusion, requires immediate emergency department evaluation. Call 911 for sudden changes in mental status, difficulty awakening, or when safe transportation is not possible. Do not delay emergency care while awaiting a specialist's response. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction.",
       "western_pathology_zh": "病理機轉為 T 細胞媒介之自體免疫反應,選擇性攻擊肝內中小型膽管上皮細胞的粒線體丙酮酸去氫酶複合體,導致膽管進行性發炎與破壞、膽汁排出受阻;長期膽汁滯留造成肝內銅與膽酸蓄積,加重肝細胞損傷,最終可進展為肝纖維化與肝硬化。診斷依據需符合下列至少兩項:持續性膽汁滯留生化證據(ALP 升高超過正常上限 1.5 倍以上達六個月以上)、血清抗粒線體抗體(AMA)陽性(效價 >1:40,見於約 95% 病例)、以及肝臟切片病理呈現符合原發性膽汁性膽管炎之非化膿性破壞性膽管炎特徵;AMA 陰性者則需以肝切片確診。",
       "western_pathology_en": "The pathophysiology involves a T-cell-mediated autoimmune response that selectively targets the mitochondrial pyruvate dehydrogenase complex on the epithelium of small-to-medium intrahepatic bile ducts, causing progressive ductal inflammation and destruction with impaired bile flow. Chronic cholestasis leads to accumulation of copper and bile acids within the liver, compounding hepatocyte injury, and can eventually progress to fibrosis and cirrhosis. Diagnosis requires meeting at least two of: biochemical evidence of persistent cholestasis (ALP >1.5x upper limit of normal for at least 6 months), positive serum anti-mitochondrial antibody (AMA titer >1:40, present in ~95% of cases), and liver biopsy showing histologic features of non-suppurative destructive cholangitis consistent with PBC; AMA-negative patients require biopsy for diagnosis confirmation.",
       "red_flags_zh": [
@@ -78555,10 +78561,20 @@
           "Mayo Clinic: Primary biliary cholangitis — Symptoms & causes (mayoclinic.org, retrieved 2026-08, via search)"
         ],
         "western_context_zh": [
-          "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+          "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+          "Federal Register 2025-11-24, FR Doc 2025-20767: FDA withdrawal of approval of OCALIVA (obeticholic acid) (govinfo.gov, retrieved 2026-12-30)",
+          "NIH MedlinePlus: Cirrhosis; Unconsciousness (medlineplus.gov, emergency signs; cited by SOL PBC1 2026-12-30)",
+          "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+          "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+          "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
         ],
         "western_context_en": [
-          "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+          "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+          "Federal Register 2025-11-24, FR Doc 2025-20767: FDA withdrawal of approval of OCALIVA (obeticholic acid) (govinfo.gov, retrieved 2026-12-30)",
+          "NIH MedlinePlus: Cirrhosis; Unconsciousness (medlineplus.gov, emergency signs; cited by SOL PBC1 2026-12-30)",
+          "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+          "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+          "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
         ],
         "western_pathology_zh": [
           "PMC: Diagnosis and Treatment of Primary Biliary Cholangitis — Patient-Friendly Summary of the 2018 AASLD Practice Guidance (NCBI, retrieved 2026-08, via search)"

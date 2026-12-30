@@ -59,12 +59,12 @@
   const providerOf = (P, n) => (n ? str(P.splitSupervisorField(n.referralOrSupervisorQuestion).provider) : "");
   const listOf = (v) => arr(v).map(str).map((s) => s.trim()).filter(Boolean);
 
-  /** 交互檢查到底有沒有比(2026-12-24 修正:用藥清單是空的時候,過去也寫「已比對」)。ic = summarizeCase 的 interaction */
+  /** 交互檢查到底有沒有比:狀態與用語只有一份,在 js/clinical-safety-summary.js(SOL S9-2:所有畫面與匯出共用四種狀態)。 */
   function interactionState(ic) {
-    if (!ic) return { checked: false, note: "沒有跑(模組或知識庫沒載入,不代表沒有交互作用)" };
-    if (!ic.hasMedicine) return { checked: false, note: "沒有比對(用藥清單裡沒有西藥,沒有東西可比;不代表安全)" };
-    if (!ic.hasOtherSide) return { checked: false, note: "沒有比對(上次就診沒有連到卡片的處方,也沒有補充劑;不代表安全)" };
-    return { checked: true, note: ic.notComparedText ? "已比對,但有幾項沒有比對到(見下)" : "已比對(結果見下)" };
+    const S = globalThis.AcuTingClinicalSafetySummary || (typeof require === "function" ? require("./clinical-safety-summary.js") : null);
+    if (!S) return { state: "not_checked", complete: false, checked: false, note: "沒有檢查，請確認原因。" };
+    const r = S.interactionState(ic), [zh, en] = S.describeState(r);
+    return { state: r.state, complete: r.complete, checked: r.state !== "not_checked", note: `${zh} / ${en}` };
   }
 
   function patientEntry(item, pick, o) {
@@ -98,8 +98,10 @@
         structuredMeds: condition("結構化用藥"),
         // summarizeCase 的注意事項(旗標原文、文字提到、可能是否定句 / 家人的),每條帶出處
         attention: arr(s.attention).map((a) => ({ level: str(a.level), label: str(a.label), source: str(a.source), snippet: str(a.snippet),
-          negated: !!a.negated, family: !!a.family })),
+          negated: !!a.negated, family: !!a.family, conflict: !!a.conflict })),
         // D38 交互檢查有沒有真的比:沒跑、沒有西藥、上次沒有處方可比都不算比過(interactionNote 寫是哪一種)
+        interactionStatus: interactionState(s.interaction).state,
+        interactionComplete: interactionState(s.interaction).complete,
         interactionChecked: interactionState(s.interaction).checked,
         interactionNote: interactionState(s.interaction).note,
         problems: arr(s.drafts && s.drafts.problems).map((p) => ({ level: str(p.level), text: str(p.text), source: str(p.source) })),
@@ -184,10 +186,11 @@
         .filter(Boolean), "");
       const sf = p.safety;
       L.push("**安全 Safety**");
-      L.push(...[...sf.flags.map((f) => `- ⚑ ${f}`),
+      L.push(...[...sf.attention.filter((a) => a.conflict).map((a) => `- ‼ ${a.label}(${a.source})`), ...sf.flags.map((f) => `- ⚑ ${f}`),
         bullet("過敏:", [sf.allergies.status, sf.allergies.text].filter(Boolean).join(" · ")),
         bullet("目前用藥:", sf.currentMeds), bullet("結構化用藥:", sf.structuredMeds),
         `- 中藥 × 西藥交互檢查:${sf.interactionNote}`,
+        "- 這是匯出當時的結果。之後用藥或處方若有變更，請重新比對。 / Result at export time. If medications or prescriptions change, repeat the check.",
         ...sf.problems.map((x) => `- ${x.level === "high" ? "‼ " : ""}${indent(x.text)}(${x.source})`),
         ...sf.attention.filter((a) => a.level !== "flag").map((a) => `- 確認:${a.label}(${a.source}${a.snippet ? `:「${a.snippet}」` : ""}${a.negated ? ",可能是否定句" : ""}${a.family ? ",可能是家人的" : ""})`)]
         .filter(Boolean), "");

@@ -1,3 +1,9 @@
+## 2026-12-30 — 9 穴配穴段的自身定位更正 18 處(Ting「核准 9 穴定位更正，推上 main」)
+
+- 厥陰俞、督俞、膽俞、氣海俞、大腸俞、關元俞、魄戶、期門、乳根:配穴段把本穴的椎體或肋間隙寫錯,跟同卡定位欄相反;照 AP Point Book 改。魄戶另把旁開 1.5 寸改 3 寸。
+- 缺盆英文考試重點(殘骸)的重譯稿 2 條沒有核准,留在 `data/staging/own_location_20261230/`。
+- 肺俞的配穴段還有一處把膏肓寫成第 7 胸椎(應為第 4),沒改。
+
 ## 2026-12-29 — 4 張病名卡的紅旗換成已核准新句(Ting「換新句並推上 main」)
 
 - 月經先期、月經後期、癥瘕、胎位不正各一條:原本抄登記檔舊句「儘速就醫」,改成急診／立即產科評估,分級同步改急診。
@@ -8,12 +14,108 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
+## 2026-12-30 — SOL S10 入庫 101 條(Ting「上」)
+
+- 杏仁:刪苦杏仁苷抗癌標籤與機轉,注意事項最前面加三條氰化物警告。紫蘇子、佛手、高良薑、代赭石:刪「臨床用於治療腫瘤」,加不可取代標準治療;代赭石另加微量砷。
+- 浮小麥:刪降血壓、降血脂、降膽固醇(膽固醇是 Claude 一併刪的),加不可取代或自行停藥。
+- 紅旗:板機指 legacy01 改字、新增局部腫脹當日評估;跟腱 legacy01、legacy03 改字,新增氟喹諾酮療程後條目。總數 195→197。跟腱斷裂引的 AAOS 頁連不上,沒核對。
+- 三陰交、崑崙、合谷、會陰:孕期禁針寫法統一,拿掉未證實的因果說法;合谷禁灸保留。
+- 還沒做:其餘抗腫瘤卡 169 張見 `S10_3_WORKLIST.md`;P17 這四穴要重接。
+
+## 2026-12-30 — 膽管炎卡移除已撤市的 obeticholic acid(Ting 核准 SOL PBC1 定稿並推 main)
+
+- 原發性膽汁性膽管炎 western_context 中英各換一句:Ocaliva 2025-09 撤市、2025-11-24 FDA 撤銷核准;二線改列 elafibranor、seladelpar,並加失代償性肝硬化限制與急診／911 指示。
+- Ting 先核准的原稿沒有急診指示,SOL 臨床安全判 HOLD,改用 SOL 定稿後才入庫。出處補 5 筆。
+## 2026-12-30 — 統一讀資料介面第一批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
+
+- 新增 `js/knowledge-read.js`(`AcuTingKnowledge.ready / records / find`),契約 `docs/KNOWLEDGE_READ_CONTRACT.md`。改接 5 支:藥櫃、前後測、診前單、學習佇列、補充劑小卡。畫面與資料不變。
+- `node scripts/test-knowledge-read.js`:29 類 3,483 筆逐筆跟原本同答案;直接讀 `ACUTING_KNOWLEDGE` 的次數設上限,只准調低(`app.js` 54)。
+- `app.js`、`knowledge.js`、`router.js`、`study-hub.js`、`patient-education-checkout.js` 等 Codex 提交後再改。
+
+## 2026-12-30 — 兩處重複的安全判定改成一份(SOL S9;Ting「裁定回來後照 SOL 的改,全綠就上線」)(修 bug)
+
+- 裁定原文:`docs/research_packs/sol_batches_20261229/SOL_VERDICT_S9.md`,15 條必改。過敏判讀只留 `js/avs.js` 一份,診前單照它分;交互檢查四種狀態只留 `js/clinical-safety-summary.js` 一份,病例頁、SOAP 表單、診前單、匯出同一句。
+- 改掉的錯:「過敏:阿斯匹靈」結帳會列成在用;「warfarin allergy」診前單當成在用;一項都沒比卻寫「已比對」;狀態沒填寫成「沒有西藥」;沒有用藥時病例頁整張不畫;手打西藥後舊的比對結果留在畫面上。
+- 過敏與用藥矛盾排診前單與結帳最上面,兩項紀錄都留。用藥沒填、沒認出來的藥名、只寫在文字欄的藥都會點名。
+- 測試:`node scripts/test-s9-safety-judgement.js`(加 `--self-test` 逐一弄壞 13 處)。SOL 標「建議」的沒做,等 Ting。
+
+## 2026-12-30 — P0 醫學治理查核與放行守門(Claude;Ting「確認，補紀錄並併入」)
+
+- 四筆標題寫「待 Ting 核准」的交互提醒(999ae0f8、56edaee3、5fa9610a、981779c2)在 main 與正式站。推之前都有 Ting 在對話裡放行,2026-12-30 再確認並維持上線;紀錄補在 `data/ingest/releases/`(4 份 92 處),SOL 沒審過。全文 `docs/P0_MEDICAL_GOVERNANCE_2026-12-30.md`。
+- 新守門 `validate-medical-release-gate.js`(ARCH-P1-11):每一處正式醫學資料變動都要對得到核准過的值。測試 22/22。
+- 隔離備案在 `claude/p0-isolation-standby-20261230`,沒有合併;全退會少 370 對提醒。
+- AG-A 前三輪的 staging 路徑補登在 `docs/ANTIGRAVITY_HANDOFF.md`。
+## 2026-12-30 — 4 張病名卡的紅旗跟著改急診(Ting「病名卡那 4 條也改標急診」)
+
+- 胃痛、痞滿的胸、下顎、頸、手臂痛;嘔吐的劇烈頭痛合併頸僵;帶下病的疑似異位妊娠。分級改 `emergency`。
+- 建議句原是「儘速就醫評估」,跟新標籤相反,同步改「立即急診」(痞滿保留「評估心臟疾病」),中英都改。徵象、理由、來源沒動。SOL 沒有看過。
+
+## 2026-12-30 — 8 條紅旗分級改「急診轉介」(Ting「改標急診」)
+
+- 膝關節炎、髕股疼痛、半月板損傷、髖關節炎的關節紅熱合併發燒;慢性骨盆腔發炎的疑似異位妊娠;噁心嘔吐的劇烈頭痛合併頸僵;功能性消化不良的胸、下顎、頸、手臂痛與呼吸困難。原標「儘速就醫」,比同類紅旗輕。
+- 只改登記檔的 `tier` 與 `tier_basis`,紅旗內文沒動。SOL 沒有看過這 8 條,已向 Ting 說明;`tier_basis` 照實寫,也沒有登記 SOL 核准。
+- 同時核對登記檔 197 條有出處的紅旗、303 句引文(唯讀):177 條沒看到缺口,18 條出處只支持一部分,2 條因來源讀不到未定。
+- 病名卡胃痛、痞滿、嘔吐、帶下病同樣的 4 條,接著也改(見上一則)。
+
 ## 2026-12-29 — SOL S1 線上修正入庫 281 條(Ting「核准，推上 main」)
 
 - 紅旗 91 條 46 張卡、中藥 19 條 3 味(浮小麥、桑寄生、知母)、穴位 171 條 51 穴(長強撤直刺指示、50 穴補英文孕期警告)。
 - 另有 8 格是其中 4 句在 `red_flag_registry.json` 的同句副本,一起改;兩支凍結匯出檔檢查加這 4 句的具名例外(一字不差才過)。
 - 核准檔 `data/ingest/approvals/sol_s1_live__*.json`,裁定原文 `SOL_VERDICT_S1.md`。TE14 由針刺第三批處理。
 - 還沒處理:浮小麥「抗腫瘤」段列的是麥角菌成分;ST28 考試重點的下胎盤／死胎說法(SOL HOLD)。
+
+## 2026-12-30 — 登出或登入過期時清掉筆記的本機明文副本(Claude;Ting「照建議做」)
+
+- 我的臨床筆記、學習佇列答案、知識缺口:已同步的副本與第一次合併前的備份清掉,登入後自動抓回來。
+- 還沒同步的(含待刪)留著,登出時與病例頁頂端說有幾筆,登入後自動補上雲端。從沒同步過、讀不懂的一律不動;只是斷線不算登出。
+- 規則在 `js/cloud-mirror.js` 規則 7;新增鏡像要在 `sources` 登記。登入期間本機仍有明文副本(這次不做加密)。
+- 測試:`scripts/test-mirror-signout.js`(CI,9 個負控)、`validate-save-integrity.js auth-mirror-*`(瀏覽器)。
+
+## 2026-12-30 — 20 條紅旗補登出處(Ting「登記並上線」)
+
+- 登記檔加 29 筆引文,逐字對過原網頁;紅旗文字與分級沒有動。MedlinePlus 放 `evidence`,NHS、AAFP、ACOG、OrthoInfo、Cleveland Clinic 不在白名單,放 `non_whitelist_evidence`。
+- 3 條仍有缺口,寫在該筆 `notes`:子宮肌瘤(腸道阻塞)、偏頭痛(神經缺損「持續」)、板機指(多指連到全身病因)。SOL 沒看過。
+
+## 2026-12-29 — 清理搬上雲端之前的明文舊病例簿(Claude;Ting「做清理功能」)
+
+- 病例類頁面頂端提醒 → 跟雲端逐筆比對 → 列出雲端沒有的病例、SOAP、欄位 → 她按了才清(`js/old-casebook.js`)。不自動清、不寫雲端。
+- 有差異要先勾「看過了」;按下去再比一次,有變動就不清;登入過期或雲端是空的不給清。
+- 修 bug:裝置上若留著舊的 v2 標記,「匯出」會匯出舊的本機資料而不是雲端;現在有雲端就問雲端。
+- 測試:`scripts/test-old-casebook.js`(CI,7 個負控)、`validate-save-integrity.js auth-oldbook`(瀏覽器)。
+
+
+## 2026-12-29 — 病症頁加速:3.2 秒 → 0.9 秒(Claude;Ting「病症頁加速全綠就上線」,凍結例外)
+
+- 慢在瀏覽器一次排版 839 張完整卡片,不是資料或程式。改成還沒捲到的卡先不排版;卡片數與文字量前後相同(839 張、1,612,252 字)。
+- 從搜尋或連結開病症卡:改成直接跳過去並對準,不再用慢動畫;她自己捲動就停止對準。
+- 重現:`node scripts/validate-lazy-grid-wiring.js --self-test`(9 條)。
+## 2026-12-29 — 枸杞、生薑、黃耆 × 抗凝血藥,黃耆 × 免疫抑制藥:有具名來源的先做草稿(Claude 主線)
+
+- 42 條含糊的中藥 × 西藥警語送 SOL(題組加題號,另加 H43 黃耆 × 免疫抑制藥);ChatGPT 用量用完,SOL **還沒答**,12/30 00:44 恢復後續問。
+- 先查來源時讀到 MSK、NCCIH 與兩篇個案(PMID 11675844、14742762)有寫明的,三張卡各補警語與旗標;每句寫出證據強弱。這三味是 Claude 讀原文做的草稿,不是 SOL 裁定。
+- 新旗標 `immunosuppressant_review` 接到原有「免疫抑制類」。原警語一字未刪。
+- 待 SOL:黃耆卡寫「升血壓」,MSK 寫黃耆可能降血壓,方向相反;H40 丹參 × 地高辛是檢驗干擾還是藥效疊加。
+
+## 2026-12-29 — 沒存完的草稿加密、登出按鈕、30 天提醒(Claude;Ting「PRIV-02 三項都照你建議做」)
+
+- 草稿加密後才寫進裝置,鑰匙由 Worker 發給登入過的瀏覽器、只放記憶體(`js/draft-vault.js`)。換通行碼後舊草稿仍打得開。
+- 打到一半登入過期:就地輸入通行碼接著寫,不重新載入。左下徽章有「登出」;有草稿先問怎麼處理。
+- 草稿放 30 天,剩 7 天開始提醒;到期不自動刪。原本第 13 份會默默擠掉最舊的,已拿掉。
+- 還沒處理:各裝置上搬雲端之前的明文舊病例簿,要不要清等 Ting。
+
+## Codex rectification 02 — A11Y-03/04 checkpoint
+
+- Save error alert containers 0 → 2; chip opacity .7 → 1, existing ink token.
+- Chromium 3 widths × 2 languages: 6 DOM/computed-style cells PASS.
+- validate-interactions failures 0; diff check exit 0.
+- AG acceptance initialization timed out twice; screen-reader and composited contrast acceptance remain pending.
+- Next: resolve AG fixture initialization and continue A11Y-01/02/05. Details in docs/CODEX_PRODUCT_RECTIFICATION_02.md.
+
+## 2026-12-29 — Codex SOL UI/UX 隔離回歸，供 Claude 整合
+- 知識樹明示 5 組缺卡與 2 張孤島，直接關聯 6,434 → 6,434，未改知識庫。
+- SWCS 單入口 → Core 50 與未開放 Extension 10，英文介面沿用既有欄位。
+- [study-cee] PASS 2906 項，PASS c8-rc-integration:226/226，安全另列 36 張卡 211 句。
+- 仍缺浮小麥禁忌英譯，保留原文與警示。整合與驗收見 [交接](docs/AI_TEAM_HANDOFF.md#sol-c517)。
 
 ## 2026-12-29 — SOL S7 五題入庫 35 條(Ting「核准，推上 main」)
 
@@ -30,6 +132,10 @@
 - PRIV-02 只有設計稿 `docs/PRIV02_DRAFT_SAFETY_DESIGN_2026-12-29.md`,等 Ting 核准。
 - 沒動 Worker、沒部署、沒解除凍結。
 
+## 2026-12-30 — 九張臨床延伸檢查卡入庫(Claude 整合視窗;Ting「核准，推上 main」)
+- Neer、Hawkins-Kennedy、Jobe、Lachman、Thessaly、Phalen、Tinel、10 g 單絲、128 Hz 音叉,連同 16 個來源寫進 `data/exams/clinical_exams.json`(`749c337c`)。原有 50 張一字未變;Core 50/50、延伸 9 張分開算。
+- 內容依 SOL S6、S8-3;五張注意欄標「無專屬文獻，一般臨床安全原則」。P22 的 27 條連結沒動,仍排在 P13 後面。
+
 ## 2026-12-29 — 中藥卡點名西藥、系統卻沒提醒:補 18 張 24 個旗標(Claude 主線)
 
 - 掃 366 張中藥卡的禁忌與注意,找「點名西藥類別、實跑引擎卻沒有提醒」的;115 筆候選裡有不少只是「這味藥利尿」,不是併用警告。
@@ -43,6 +149,10 @@
 - 以前在別頁之間切換也會重畫藏著的病例列表。查過每一條跳進病例的路都會在到達時重畫,所以離開時那次是白做。
 - 存檔、匯入、切語言照舊立刻更新;病例 → 知識卡 → 上一頁照舊保留閱讀位置。
 - 重現:`node scripts/validate-lazy-cards-wiring.js --self-test`(30 條)。
+
+## 2026-12-29 — 檢查卡的注意欄可以誠實標「無專屬文獻」(Claude 整合視窗;Ting「接受這個標示」)
+- `scripts/validate-exam-standard.js`:延伸卡的注意欄沒有專屬文獻時,中英文都以固定標示結尾就放行。只標一邊、只有標示沒內容、標了又掛引句、用在 Core 卡或限制欄,一律擋(負控 23→30 種)。
+- 九張延伸檢查卡的稿(`package22_sol_s6_20261229`)模擬加入後通過,Core 50/50 不變。正式資料沒動,九張等 Ting 核准。
 
 ## 2026-12-29 — 換頁只畫目的地頁、對照表連結修好(Claude;Ting「繼續做派工單的 P1 架構整改」,凍結例外)
 

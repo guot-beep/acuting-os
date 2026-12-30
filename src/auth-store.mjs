@@ -67,16 +67,20 @@ export function createAuthStore(db, opts) {
    * 安全性代價 = 0:能讀到這個秘密的人必須先能讀 D1,而那時病例本身早就在他手上了 ——
    *   秘密保護的是「沒有 D1 存取權的人不能偽造通行證」,這一點在存 D1 的情況下仍然成立。
    * 換秘密 = 刪掉這一列(或把 CLINICAL_PASS_VERSION +1),所有裝置下次要重打通行碼。 */
-  async function tokenSecret() {
-    const row = await db.first(`SELECT value FROM clinical_meta WHERE key = 'token_secret'`);
+  const tokenSecret = () => ownSecret("token_secret");
+  /* 草稿鑰匙的來源(PRIV-02):跟通行碼、簽證秘密都無關 —— 換通行碼、換簽證秘密之後,舊草稿仍打得開。
+   * 刪掉這一列 = 所有裝置上還沒存完的草稿永遠打不開。 */
+  const draftSecret = () => ownSecret("draft_secret");
+  async function ownSecret(name) {
+    const row = await db.first(`SELECT value FROM clinical_meta WHERE key = ?`, [name]);
     if (row && row.value && String(row.value).length >= 32) return String(row.value);
     const bytes = crypto.getRandomValues(new Uint8Array(32));
     let s = ""; for (const b of bytes) s += String.fromCharCode(b);
     const secret = btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     /* INSERT OR IGNORE:兩個請求同時第一次登入時,只有一個會寫進去,另一個讀回同一個值 ——
      * 兩邊各自產生秘密會讓先發出的通行證當場失效。 */
-    await db.batch([{ sql: `INSERT OR IGNORE INTO clinical_meta (key, value) VALUES ('token_secret', ?)`, params: [secret] }]);
-    const after = await db.first(`SELECT value FROM clinical_meta WHERE key = 'token_secret'`);
+    await db.batch([{ sql: `INSERT OR IGNORE INTO clinical_meta (key, value) VALUES (?, ?)`, params: [name, secret] }]);
+    const after = await db.first(`SELECT value FROM clinical_meta WHERE key = ?`, [name]);
     return after && after.value ? String(after.value) : secret;
   }
 
@@ -118,5 +122,5 @@ export function createAuthStore(db, opts) {
     return { ...rec, passVersion: nextVersion };
   }
 
-  return { ensureSchema, recentFails, recordFail, clearFails, stats, tokenSecret, passRecord, setupEpoch, savePassRecord };
+  return { ensureSchema, recentFails, recordFail, clearFails, stats, tokenSecret, draftSecret, passRecord, setupEpoch, savePassRecord };
 }

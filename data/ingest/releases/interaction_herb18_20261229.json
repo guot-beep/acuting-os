@@ -1,0 +1,197 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "interaction_herb18_20261229",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "landed_range": "2f8d395e..8fb572c3",
+  "note": "事後補登。推 main 之前 Ting 已放行;當時沒有寫進 repo。SOL 沒有審過這批內容。",
+  "basis": {
+    "ting": {
+      "quote": "核准，推上正式站",
+      "at": "2026-12-30T00:14:17Z",
+      "where": "主線視窗(session 823b7f3b)的對話",
+      "reconfirmed": {
+        "quote": "確認，補紀錄並併入",
+        "at": "2026-12-30",
+        "where": "P0 治理視窗(題目寫明四筆維持上線、SOL 未審)"
+      }
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ting_accepts_quote": "確認，補紀錄並併入"
+    }
+  },
+  "commits": [
+    "56edaee391c4"
+  ],
+  "items": [
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "#drug_flag_labels",
+      "field": "value",
+      "after_sha": "192e0e1183016870"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "blood_pressure_therapy",
+      "field": "herb_flags",
+      "after_sha": "0d15fe108327e569"
+    },
+    {
+      "file": "data/config/integrative_flag_crosswalk.json",
+      "record_id": "diuretic_therapy",
+      "field": "*",
+      "after_sha": "1765c4357e1162c9"
+    },
+    {
+      "file": "data/config/safety_flag_vocabulary.json",
+      "record_id": "antihypertensive_medication_review",
+      "field": "*",
+      "after_sha": "d22ed72a0592cca1"
+    },
+    {
+      "file": "data/config/safety_flag_vocabulary.json",
+      "record_id": "diuretic_medication_review",
+      "field": "*",
+      "after_sha": "f1ddea9b8fc5fdc3"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ma_huang",
+      "field": "safety_flags",
+      "after_sha": "fafa665de2ac19c0"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gui_zhi",
+      "field": "safety_flags",
+      "after_sha": "8e6f1ed19991d22b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ge_gen",
+      "field": "safety_flags",
+      "after_sha": "da7aaa5fadac1ea9"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fang_ji",
+      "field": "safety_flags",
+      "after_sha": "d7021f5238785567"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.jin_qian_cao",
+      "field": "safety_flags",
+      "after_sha": "635f42de69ba2e7a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.chen_pi",
+      "field": "safety_flags",
+      "after_sha": "e0a66c311a1c1e24"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.qing_pi",
+      "field": "safety_flags",
+      "after_sha": "38ce0a54d4c6351a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dan_shen",
+      "field": "safety_flags",
+      "after_sha": "a47ddfdf59694413"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.shi_chang_pu",
+      "field": "safety_flags",
+      "after_sha": "93ca306d1f6d33a9"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_zhu",
+      "field": "safety_flags",
+      "after_sha": "9afd666808b900ec"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.tai_zi_shen",
+      "field": "safety_flags",
+      "after_sha": "390cc66e73262d31"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xin_yi",
+      "field": "safety_flags",
+      "after_sha": "5262c861fa3d6fb2"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_ji_li",
+      "field": "safety_flags",
+      "after_sha": "803b7e6d021c2361"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.han_fang_ji",
+      "field": "safety_flags",
+      "after_sha": "5c045215df9da79b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_qian",
+      "field": "safety_flags",
+      "after_sha": "df1df8a5a37fdf0b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.huai_mi",
+      "field": "safety_flags",
+      "after_sha": "e0f4c0a3f84f0c0d"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.lian_zi_xin",
+      "field": "safety_flags",
+      "after_sha": "1ef61c5ae0d83411"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.sang_zhi",
+      "field": "safety_flags",
+      "after_sha": "4f0fec8645a35145"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.furosemide",
+      "field": "integrative_clinical_flags",
+      "after_sha": "fc6c65513dd540fa"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.hydrochlorothiazide",
+      "field": "integrative_clinical_flags",
+      "after_sha": "422217020e059aa0"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.spironolactone",
+      "field": "integrative_clinical_flags",
+      "after_sha": "a5d535ef439e9afc"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.acetazolamide",
+      "field": "integrative_clinical_flags",
+      "after_sha": "7caf0c5db8a5c940"
+    },
+    {
+      "file": "data/pharmacology/drugs.json",
+      "record_id": "drug.mannitol",
+      "field": "integrative_clinical_flags",
+      "after_sha": "91d0c6cb11a460d4"
+    }
+  ]
+}

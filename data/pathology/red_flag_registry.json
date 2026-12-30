@@ -574,7 +574,8 @@
       "entity_id": "cond.nausea_vomiting",
       "trigger_zh": "劇烈頭痛伴隨頸部僵硬",
       "trigger_en": "Severe headache and stiff neck",
-      "tier": "urgent_referral",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); matches rf.tension_headache.legacy02 and rf.migraine.legacy03 (emergency_referral); not reviewed by SOL",
       "evidence": [
         {
           "source_url": "https://medlineplus.gov/nauseaandvomiting.html",
@@ -849,6 +850,18 @@
           "supports_flag_zh": "急劇雄性素上升或男性化需排除分泌雄性素之腫瘤",
           "supports_flag_en": "Rapid virilization or steeply rising androgens — rule out an androgen-secreting tumor",
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/007622.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Excessive or unwanted hair in women",
+          "section": "Causes",
+          "quote_en": "If these symptoms start suddenly, you may have a tumor that releases male hormones.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "急劇出現時需排除腫瘤",
+          "supports_flag_zh": "急劇雄性素上升或男性化需排除分泌雄性素之腫瘤",
+          "supports_flag_en": "Rapid virilization or steeply rising androgens — rule out an androgen-secreting tumor",
+          "supplement": "red_flag_sources_20_20261230"
         }
       ],
       "tier": "urgent_referral",
@@ -1087,7 +1100,22 @@
         }
       ],
       "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.acog.org/womens-health/faqs/uterine-fibroids",
+          "source_org": "ACOG",
+          "page_title": "Uterine Fibroids",
+          "section": "Symptoms — Pressure",
+          "quote_en": "Constipation, rectal pain, or difficult bowel movements",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "排便困難",
+          "supports_flag_zh": "壓迫症狀導致排尿或排便困難",
+          "supports_flag_en": "Mass effect causing urinary or bowel obstruction",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ],
+      "notes": "出處缺口:找到的來源只寫便祕、排便困難,沒有寫到腸道阻塞(英文 trigger 的 bowel obstruction)。"
     },
     {
       "id": "rf.primary_dysmenorrhea.legacy01",
@@ -1213,7 +1241,21 @@
         }
       ],
       "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/symptoms/period-pain/",
+          "source_org": "NHS",
+          "page_title": "Period pain",
+          "section": "Urgent advice",
+          "quote_en": "your pelvic pain or period pain is severe or worse than usual, and painkillers have not helped",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "止痛無效且加重",
+          "supports_flag_zh": "止痛無效且進行性加重需進一步影像評估",
+          "supports_flag_en": "Pain unresponsive to analgesia and progressively worsening — pursue imaging",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.pms.legacy01",
@@ -1593,7 +1635,21 @@
         }
       ],
       "tier": "routine_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://my.clevelandclinic.org/health/diseases/16561-ashermans-syndrome",
+          "source_org": "Cleveland Clinic",
+          "page_title": "Asherman's Syndrome",
+          "section": "Symptoms",
+          "quote_en": "Very light periods (hypomenorrhea)",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "經量減少",
+          "supports_flag_zh": "近期子宮腔手術後經量驟減提示宮腔沾黏",
+          "supports_flag_en": "Sharp drop in flow after recent uterine surgery suggests intrauterine adhesions",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.oligomenorrhea.legacy03",
@@ -2738,7 +2794,34 @@
         }
       ],
       "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+          "source_org": "NHS",
+          "page_title": "Vomiting and morning sickness",
+          "section": "Non-urgent advice: Call your midwife, GP or 111",
+          "quote_en": "have a high temperature",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "發燒",
+          "supports_flag_zh": "發燒或腹痛提示其他病因",
+          "supports_flag_en": "Fever or abdominal pain suggests another cause",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/",
+          "source_org": "NHS",
+          "page_title": "Vomiting and morning sickness",
+          "section": "Non-urgent advice: Call your midwife, GP or 111",
+          "quote_en": "have tummy (abdominal) pain",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "腹痛",
+          "supports_flag_zh": "發燒或腹痛提示其他病因",
+          "supports_flag_en": "Fever or abdominal pain suggests another cause",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ],
+      "notes": "NHS 把發燒、腹痛列在「非緊急」聯絡助產士或 GP,比本卡分級輕;Ting 2026-12-30 核准登記出處,分級不動。"
     },
     {
       "id": "rf.breech_presentation.legacy01",
@@ -3220,8 +3303,8 @@
           "supplement": "cond_batch4_gyn_red_flag_provenance_supplement"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); matches the emergency_referral tier of the other suspected-ectopic flags; not reviewed by SOL"
     },
     {
       "id": "rf.pid_chronic.legacy03",
@@ -3447,7 +3530,21 @@
         }
       ],
       "tier": "routine_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://my.clevelandclinic.org/health/diseases/16561-ashermans-syndrome",
+          "source_org": "Cleveland Clinic",
+          "page_title": "Asherman's Syndrome",
+          "section": "Symptoms",
+          "quote_en": "Very light periods (hypomenorrhea)",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "經量減少",
+          "supports_flag_zh": "有子宮腔手術史且經量驟減提示宮腔沾黏，需宮腔評估",
+          "supports_flag_en": "Prior uterine surgery with a sharp drop in flow suggests intrauterine adhesions — assess the cavity",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.thin_endometrium.legacy02",
@@ -3610,7 +3707,21 @@
         }
       ],
       "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence"
+      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/symptoms/period-pain/",
+          "source_org": "NHS",
+          "page_title": "Period pain",
+          "section": "Urgent advice",
+          "quote_en": "your pelvic pain or period pain is severe or worse than usual, and painkillers have not helped",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "止痛無效或加重",
+          "supports_flag_zh": "進行性加重或止痛無效之痛經需影像與專科評估",
+          "supports_flag_en": "Progressive or analgesia-resistant pain — imaging and specialist evaluation",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.secondary_dysmenorrhea.legacy02",
@@ -3760,7 +3871,21 @@
       ],
       "tier": "emergency_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/conditions/back-pain/",
+          "source_org": "NHS",
+          "page_title": "Back pain",
+          "section": "Immediate action required: Call 999 or go to A&E",
+          "quote_en": "a loss of feeling around your genitals or anus",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "鞍區麻木",
+          "supports_flag_zh": "鞍區麻木、大小便失禁 → 馬尾症候群，急診",
+          "supports_flag_en": "Saddle anaesthesia, bowel/bladder incontinence → cauda equina, emergency",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.chronic_low_back_pain.legacy02",
@@ -3793,6 +3918,42 @@
           "retrieved_at": "2026-08-08",
           "supports_flag_zh": "夜間痛、體重減輕、癌症病史 → 排除轉移或腫瘤",
           "supports_flag_en": "Night pain, weight loss, cancer history → rule out metastasis or tumour"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/007425.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Low back pain - acute",
+          "section": "When to Contact a Medical Professional",
+          "quote_en": "Pain that wakes you up at night",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "夜間痛",
+          "supports_flag_zh": "夜間痛、體重減輕、癌症病史 → 排除轉移或腫瘤",
+          "supports_flag_en": "Night pain, weight loss, cancer history → rule out metastasis or tumour",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/007425.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Low back pain - acute",
+          "section": "When to Contact a Medical Professional",
+          "quote_en": "You have been losing weight unintentionally",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "體重減輕",
+          "supports_flag_zh": "夜間痛、體重減輕、癌症病史 → 排除轉移或腫瘤",
+          "supports_flag_en": "Night pain, weight loss, cancer history → rule out metastasis or tumour",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/007425.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Low back pain - acute",
+          "section": "When to Contact a Medical Professional",
+          "quote_en": "A history of cancer",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "癌症病史",
+          "supports_flag_zh": "夜間痛、體重減輕、癌症病史 → 排除轉移或腫瘤",
+          "supports_flag_en": "Night pain, weight loss, cancer history → rule out metastasis or tumour",
+          "supplement": "red_flag_sources_20_20261230"
         }
       ],
       "tier": "urgent_referral",
@@ -3935,7 +4096,21 @@
       ],
       "tier": "emergency_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/conditions/back-pain/",
+          "source_org": "NHS",
+          "page_title": "Back pain",
+          "section": "Immediate action required: Call 999 or go to A&E",
+          "quote_en": "a loss of feeling around your genitals or anus",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "鞍區麻木",
+          "supports_flag_zh": "馬尾徵象（鞍麻、失禁）→ 急診",
+          "supports_flag_en": "Cauda equina signs (saddle numbness, incontinence) → emergency",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.acute_lumbar_sprain.legacy03",
@@ -3987,7 +4162,21 @@
       ],
       "tier": "emergency_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/conditions/slipped-disc/",
+          "source_org": "NHS",
+          "page_title": "Slipped disc",
+          "section": "Immediate action required: Call 999 or go to A&E",
+          "quote_en": "numbness around your bottom or genitals",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "鞍區麻木",
+          "supports_flag_zh": "馬尾症候群（鞍麻、失禁、雙側無力）→ 急診手術",
+          "supports_flag_en": "Cauda equina syndrome (saddle numbness, incontinence, bilateral weakness) → emergency surgery",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.lumbar_disc_herniation.legacy02",
@@ -4088,7 +4277,21 @@
       ],
       "tier": "emergency_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/conditions/sciatica/",
+          "source_org": "NHS",
+          "page_title": "Sciatica",
+          "section": "Immediate action required: Go to A&E or call 999",
+          "quote_en": "have numbness around or under your genitals, or around your bottom (anus)",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "鞍區麻木",
+          "supports_flag_zh": "鞍區麻木、大小便失禁或滯留、雙下肢無力 → 馬尾症候群，急診轉介",
+          "supports_flag_en": "Saddle anaesthesia, bowel or bladder incontinence/retention, bilateral leg weakness → cauda equina syndrome, emergency referral",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.sciatica.legacy02",
@@ -4194,7 +4397,21 @@
       ],
       "tier": "urgent_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2016/0501/p746",
+          "source_org": "AAFP",
+          "page_title": "Nonoperative Management of Cervical Radiculopathy",
+          "section": "Disk herniation types",
+          "quote_en": "results in weakness and potentially muscle atrophy",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "無力與肌肉萎縮(神經根受壓)",
+          "supports_flag_zh": "進行性上肢無力或萎縮 → 神經根/脊髓受壓",
+          "supports_flag_en": "Progressive arm weakness or wasting → root/cord compression",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.cervical_spondylosis.legacy03",
@@ -4404,7 +4621,33 @@
       ],
       "tier": "urgent_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.nhs.uk/symptoms/shoulder-pain/",
+          "source_org": "NHS",
+          "page_title": "Shoulder pain",
+          "section": "Urgent advice",
+          "quote_en": "your arm or shoulder has changed shape or is badly swollen",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "畸形",
+          "supports_flag_zh": "外傷後突發無力或畸形 → 排除旋轉肌撕裂或骨折",
+          "supports_flag_en": "Sudden weakness or deformity after trauma → rule out rotator cuff tear or fracture",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://www.nhs.uk/symptoms/shoulder-pain/",
+          "source_org": "NHS",
+          "page_title": "Shoulder pain",
+          "section": "Urgent advice",
+          "quote_en": "These can be signs of something serious, like a broken or dislocated bone, or a torn (ruptured) ligament or tendon.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "骨折、肌腱撕裂",
+          "supports_flag_zh": "外傷後突發無力或畸形 → 排除旋轉肌撕裂或骨折",
+          "supports_flag_en": "Sudden weakness or deformity after trauma → rule out rotator cuff tear or fracture",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.frozen_shoulder.legacy02",
@@ -4456,7 +4699,21 @@
       ],
       "tier": "urgent_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2019/0301/p297",
+          "source_org": "AAFP",
+          "page_title": "Adhesive Capsulitis: Diagnosis and Management",
+          "section": "Differential diagnosis — rotator cuff tendinopathy or tear",
+          "quote_en": "Passive range of motion is preserved",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "旋轉肌問題時被動活動不受限",
+          "supports_flag_zh": "被動活動不受限卻無力 → 可能是旋轉肌問題而非冰凍肩",
+          "supports_flag_en": "Full passive range but weakness → likely rotator cuff, not adhesive capsulitis",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.rotator_cuff.legacy01",
@@ -4914,8 +5171,8 @@
     {
       "id": "rf.trigger_finger.legacy01",
       "entity_id": "cond.trigger_finger",
-      "trigger_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-      "trigger_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)",
+      "trigger_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+      "trigger_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4924,24 +5181,24 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Tenosynovitis",
-          "section": "Symptoms",
-          "quote_en": "Fever, swelling, and redness may indicate an infection.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+          "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+          "source_org": "AAFP",
+          "page_title": "Acute Hand Infections",
+          "section": "Pyogenic Flexor Tenosynovitis",
+          "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
         },
         {
-          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Tenosynovitis",
-          "section": "Causes / Treatment",
-          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis may be an emergency requiring surgery.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
         }
       ],
       "tier": "emergency_referral",
@@ -4988,7 +5245,34 @@
       ],
       "tier": "routine_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.orthoinfo.org/bodypart/hand-wrist/trigger-finger/",
+          "source_org": "OrthoInfo (AAOS)",
+          "page_title": "Trigger Finger",
+          "section": "Main text",
+          "quote_en": "It can occur in one or multiple fingers and in one or both hands.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "多指受累",
+          "supports_flag_zh": "多指同時受累 → 考慮糖尿病、類風濕等全身病因",
+          "supports_flag_en": "Multiple fingers involved → consider systemic causes such as diabetes or rheumatoid arthritis",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://www.orthoinfo.org/bodypart/hand-wrist/trigger-finger/",
+          "source_org": "OrthoInfo (AAOS)",
+          "page_title": "Trigger Finger",
+          "section": "Main text",
+          "quote_en": "People with certain medical conditions, such as diabetes, rheumatoid arthritis",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "糖尿病、類風濕",
+          "supports_flag_zh": "多指同時受累 → 考慮糖尿病、類風濕等全身病因",
+          "supports_flag_en": "Multiple fingers involved → consider systemic causes such as diabetes or rheumatoid arthritis",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ],
+      "notes": "出處缺口:同一頁分別提到多指與糖尿病、類風濕,沒有把多指受累連到這些全身病因。"
     },
     {
       "id": "rf.knee_osteoarthritis.legacy01",
@@ -5023,8 +5307,8 @@
           "supports_flag_en": "Red, hot, severely painful joint with fever → rule out septic arthritis or gout (emergency)"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5085,6 +5369,30 @@
           "retrieved_at": "2026-08-08",
           "supports_flag_zh": "晨僵超過一小時、多關節對稱 → 排除類風濕性關節炎",
           "supports_flag_en": "Morning stiffness over an hour, symmetric polyarthritis → rule out rheumatoid arthritis"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000431.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Rheumatoid arthritis",
+          "section": "Symptoms",
+          "quote_en": "Morning stiffness, which lasts more than 1 hour, is common.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "晨僵超過一小時",
+          "supports_flag_zh": "晨僵超過一小時、多關節對稱 → 排除類風濕性關節炎",
+          "supports_flag_en": "Morning stiffness over an hour, symmetric polyarthritis → rule out rheumatoid arthritis",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000431.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Rheumatoid arthritis",
+          "section": "Symptoms",
+          "quote_en": "Joint pain is often felt in the same joint on both sides of the body.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "對稱",
+          "supports_flag_zh": "晨僵超過一小時、多關節對稱 → 排除類風濕性關節炎",
+          "supports_flag_en": "Morning stiffness over an hour, symmetric polyarthritis → rule out rheumatoid arthritis",
+          "supplement": "red_flag_sources_20_20261230"
         }
       ],
       "tier": "routine_referral",
@@ -5178,8 +5486,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out septic arthritis"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5235,8 +5543,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out infection"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5376,7 +5684,21 @@
       ],
       "tier": "routine_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "non_whitelist_evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2011/0915/p676",
+          "source_org": "AAFP",
+          "page_title": "Diagnosis and Treatment of Plantar Fasciitis",
+          "section": "Differential diagnosis — systemic arthritides",
+          "quote_en": "Multiple joint pain, bilateral heel pain",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "雙側跟痛合併其他關節症狀",
+          "supports_flag_zh": "雙側跟痛合併其他關節症狀 → 考慮發炎性關節病（如僵直性脊椎炎）",
+          "supports_flag_en": "Bilateral heel pain with other joint symptoms → consider inflammatory arthropathy (e.g. ankylosing spondylitis)",
+          "supplement": "red_flag_sources_20_20261230"
+        }
+      ]
     },
     {
       "id": "rf.plantar_fasciitis.legacy03",
@@ -5408,8 +5730,8 @@
     {
       "id": "rf.achilles_tendinopathy.legacy01",
       "entity_id": "cond.achilles_tendinopathy",
-      "trigger_zh": "突發後跟「被踢」感、無法墊腳、Thompson 測試陽性 → 跟腱斷裂，需轉介",
-      "trigger_en": "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+      "trigger_zh": "若突然出現跟腱部位劇痛、斷裂聲或斷裂感、蹬地無力或無法以患足承重，應警覺跟腱斷裂。停止患部負重，立即前往急診；若仍在使用全身性氟喹諾酮類抗生素，應立即停用並通知處方醫師，但不得因此延誤急診。",
+      "trigger_en": "Sudden severe Achilles tendon pain, a popping or snapping sensation, loss of push-off strength, or inability to bear weight on the affected foot should raise suspicion for Achilles tendon rupture. Avoid weight-bearing and seek immediate emergency department evaluation. If systemic fluoroquinolone treatment is ongoing, discontinue it immediately and notify the prescribing clinician without delaying emergency care.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5418,7 +5740,8 @@
       "authored_by": "migration:claude",
       "evidence": [],
       "notes": "Whitelisted provenance search RAN (Task C, accepted 2026-08-08) and found no whole-claim official support. Pages checked: [\"https://medlineplus.gov/ency/patientinstructions/000546.htm\",\"https://medlineplus.gov/ency/patientinstructions/000836.htm\",\"https://medlineplus.gov/druginfo/meds/a697040.html\"]. Human provenance backlog — do not delete, do not invent.",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "tier": "emergency_referral"
     },
     {
       "id": "rf.achilles_tendinopathy.legacy02",
@@ -5450,8 +5773,8 @@
     {
       "id": "rf.achilles_tendinopathy.legacy03",
       "entity_id": "cond.achilles_tendinopathy",
-      "trigger_zh": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
-      "trigger_en": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert",
+      "trigger_zh": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+      "trigger_en": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5460,14 +5783,14 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/druginfo/meds/a697040.html",
-          "source_org": "MedlinePlus Drug Information",
-          "page_title": "Levofloxacin",
-          "section": "IMPORTANT WARNING",
-          "quote_en": "taking levofloxacin increases the risk that you will develop tendinitis (swelling of a fibrous tissue that connects a bone to a muscle) or have a tendon rupture",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
-          "supports_flag_en": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert"
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "source_org": "DailyMed (FDA label)",
+          "page_title": "Ciprofloxacin tablets",
+          "section": "5.2 Tendinitis and Tendon Rupture",
+          "quote_en": "Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+          "supports_flag_en": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed."
         }
       ],
       "tier": "urgent_referral",
@@ -5559,8 +5882,8 @@
           "supports_flag_en": "Red, hot joint with fever → rule out septic arthritis"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); same sign as rf.de_quervain.legacy01 (emergency_referral); not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -5663,6 +5986,54 @@
           "retrieved_at": "2026-08-08",
           "supports_flag_zh": "發燒、體重減輕、關節腫脹、皮疹 → 排除發炎性/自體免疫疾病",
           "supports_flag_en": "Fever, weight loss, joint swelling, rash → rule out inflammatory/autoimmune disease"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000435.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Systemic lupus erythematosus",
+          "section": "Symptoms",
+          "quote_en": "Fever with no other cause",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "發燒",
+          "supports_flag_zh": "發燒、體重減輕、關節腫脹、皮疹 → 排除發炎性/自體免疫疾病",
+          "supports_flag_en": "Fever, weight loss, joint swelling, rash → rule out inflammatory/autoimmune disease",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000435.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Systemic lupus erythematosus",
+          "section": "Symptoms",
+          "quote_en": "Everyone with SLE has joint pain and swelling at some time.",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "關節腫脹",
+          "supports_flag_zh": "發燒、體重減輕、關節腫脹、皮疹 → 排除發炎性/自體免疫疾病",
+          "supports_flag_en": "Fever, weight loss, joint swelling, rash → rule out inflammatory/autoimmune disease",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000435.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Systemic lupus erythematosus",
+          "section": "Symptoms",
+          "quote_en": "Skin rash",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "皮疹",
+          "supports_flag_zh": "發燒、體重減輕、關節腫脹、皮疹 → 排除發炎性/自體免疫疾病",
+          "supports_flag_en": "Fever, weight loss, joint swelling, rash → rule out inflammatory/autoimmune disease",
+          "supplement": "red_flag_sources_20_20261230"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000435.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Systemic lupus erythematosus",
+          "section": "Symptoms",
+          "quote_en": "Weight loss",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "體重減輕",
+          "supports_flag_zh": "發燒、體重減輕、關節腫脹、皮疹 → 排除發炎性/自體免疫疾病",
+          "supports_flag_en": "Fever, weight loss, joint swelling, rash → rule out inflammatory/autoimmune disease",
+          "supplement": "red_flag_sources_20_20261230"
         }
       ],
       "tier": "routine_referral",
@@ -6006,11 +6377,24 @@
           "retrieved_at": "2026-08-08",
           "supports_flag_zh": "頭痛型態明顯改變、進行性惡化、神經缺損持續 → 影像評估",
           "supports_flag_en": "Marked change in pattern, progressive worsening, persistent deficit → image"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/000709.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Migraine",
+          "section": "Exams and Tests",
+          "quote_en": "Your provider may order a brain CT or MRI scan if you have certain neurologic symptoms with your migraine",
+          "retrieved_at": "2026-12-30",
+          "supports_part_zh": "神經症狀時做影像評估",
+          "supports_flag_zh": "頭痛型態明顯改變、進行性惡化、神經缺損持續 → 影像評估",
+          "supports_flag_en": "Marked change in pattern, progressive worsening, persistent deficit → image",
+          "supplement": "red_flag_sources_20_20261230"
         }
       ],
       "tier": "emergency_referral",
       "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "notes": "出處缺口:找到的來源寫某些神經症狀可能要做影像,沒有寫「持續」的神經缺損。"
     },
     {
       "id": "rf.migraine.legacy03",
@@ -6156,8 +6540,8 @@
           "supports_flag_en": "Pain in the chest, jaw, neck, or arm"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); possible cardiac or respiratory emergency; the cited NIDDK page says see a doctor right away; not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -6264,8 +6648,8 @@
           "supports_flag_en": "Shortness of breath"
         }
       ],
-      "tier": "urgent_referral",
-      "tier_basis": "derived: max accepted Task C suggested_tier across this flag's evidence",
+      "tier": "emergency_referral",
+      "tier_basis": "tier set by Ting 2026-12-30 (was urgent_referral); possible cardiac or respiratory emergency; the cited NIDDK page says see a doctor right away; not reviewed by SOL",
       "provenance_review": "task_c_accepted_2026-08-08"
     },
     {
@@ -6629,6 +7013,58 @@
       ],
       "review_status": "draft",
       "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.trigger_finger.local_swelling_same_day",
+      "entity_id": "cond.trigger_finger",
+      "trigger_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+      "trigger_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+          "source_org": "AAFP",
+          "page_title": "Acute Hand Infections",
+          "section": "Pyogenic Flexor Tenosynovitis",
+          "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+          "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+        },
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+          "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S10)"
+    },
+    {
+      "id": "rf.achilles_tendinopathy.after_fluoroquinolone_course",
+      "entity_id": "cond.achilles_tendinopathy",
+      "trigger_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+      "trigger_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "source_org": "DailyMed (FDA label)",
+          "page_title": "Ciprofloxacin tablets",
+          "section": "5.2 Tendinitis and Tendon Rupture",
+          "quote_en": "Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+          "supports_flag_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S10)"
     }
   ]
 }

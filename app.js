@@ -1485,10 +1485,35 @@ function canOpenKnowledgeRecord(kind, id) {
  * 等它們跑完再排 rAF:grid 已畫好、router 的捲動已排在前面。
  *
  * 查不到卡(id 打錯、卡退役、樣板沒印 data-record-id)時使用者看到什麼:停在該區塊頂端,同以前;不另外報錯。 */
+/* 病症頁沒捲到的卡還沒排版(styles.css 的 content-visibility),高度是估的:慢動畫捲過去,途中的卡補上真正高度,
+   終點就跑掉(2026-12-29 量到偏 8,750px)。所以直接跳,再對準到位置不動為止;她一動手捲動或按鍵就停,不跟她搶。 */
+function landOnLazyCard(card) {
+  const stopOn = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const until = performance.now() + 4000;
+  let still = 0, last = null, stopped = false;
+  const stop = () => { stopped = true; stopOn.forEach((e) => window.removeEventListener(e, stop)); };
+  stopOn.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+  // 要等畫面真的畫過(排版在畫的時候才補);分頁在背景時不會畫,用計時器墊底。
+  const nextFrame = (fn) => { let done = false; const go = () => { if (!done) { done = true; fn(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 500); };
+  const align = () => {
+    if (stopped || !card.isConnected) return stop();
+    card.scrollIntoView({ block: card.offsetHeight > window.innerHeight * 0.7 ? "start" : "center" });
+    const top = Math.round(card.getBoundingClientRect().top);
+    still = top === last ? still + 1 : 0;
+    last = top;
+    if (still >= 5 || performance.now() > until) return stop();
+    nextFrame(align);
+  };
+  align();
+}
+
 function goToSectionAndFlashCard(sectionId, recordId) {
   const flashCard = () => {
     const card = document.querySelector(`[data-record-id="${(window.CSS && CSS.escape) ? CSS.escape(recordId) : recordId}"]`);
-    if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600); }
+    if (!card) return;
+    if (card.closest(".k-dx-group")) landOnLazyCard(card);
+    else card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("gr-flash"); setTimeout(() => card.classList.remove("gr-flash"), 1600);
   };
   window.addEventListener("hashchange", () => requestAnimationFrame(flashCard), { once: true });
   goToSection(sectionId);
@@ -1722,6 +1747,8 @@ soapForm.addEventListener("linkpicker:change", (e) => {
   if (["formulaLinks", "herbLinks", "medicationLinks"].includes(e.target?.name)) updateSoapInteractionHits();
   if (e.target?.name === "symptomLinks") updateSoapExamDerived();
 });
+// 手打「西藥」也要重算,舊結果不准留在畫面上(SOL S9-3)
+soapForm.addEventListener("input", (e) => { if (e.target?.name === "westernMeds") updateSoapInteractionHits(); });
 // D38 第 1 期:S/O 文字改了 → 重算紅旗組合與建議(防抖);檢查列與轉診決定改了 → 立即重算轉診依據。
 soapForm.addEventListener("input", (e) => {
   if (["subjective", "objective"].includes(e.target?.name)) scheduleSoapExamDerived();
@@ -2927,6 +2954,8 @@ function renderHomeQuickGrid() {
         ? (en ? "cloud · same on phone & computer" : "雲端 · 手機電腦同一本")
       : notesSummary.mode === "cloud-down" && notesSummary.unsynced
         ? (en ? `${notesSummary.unsynced} waiting for cloud` : `${notesSummary.unsynced} 則待補上雲端`)
+      : notesSummary.mode === "cloud-down" && notesSummary.signedOut
+        ? (en ? "sign in to see your notes" : "登入後才看得到")
       : notesSummary.mode === "cloud-down"
         ? (en ? "cloud not reached · this device only" : "雲端沒接上 · 只算這台裝置")
       : notesSummary.pending
@@ -2937,7 +2966,7 @@ function renderHomeQuickGrid() {
     tiles.push({
       href: "#notesTransferPanel",
       eyebrow: en ? "My notes" : "我的筆記",
-      title: notesSummary.locked ? "!" : String(notesSummary.count),
+      title: notesSummary.locked ? "!" : notesSummary.mode === "cloud-down" && notesSummary.signedOut ? "🔒" : String(notesSummary.count),
       sub
     });
   }
@@ -4855,7 +4884,7 @@ function renderCards(filtered) {
         </div>
         <span class="code-pill">${point.code}</span>
       </div>
-      <p>${escapeHtml(contentMode === "english" ? (point.locationEn || `English location unavailable · ${point.location || "—"}`) : point.location)}</p>
+      <p>${escapeHtml(contentMode === "english" ? pointLocationEnglish(point) : point.location)}</p>
       <div class="tag-row">${cardTags(point).map(tag).join("")}</div>
       <div class="card-action-row">
         <span>${contentMode === "english" ? "Open point page" : "開啟單穴頁"}</span>
@@ -5036,10 +5065,10 @@ function renderDetail(point) {
           </div>
           <div class="hero-fact-grid">
             ${isAuricularPoint(point) ? `
-              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Ear Anatomy Zone" : "耳區解剖分區", contentMode === "english" ? regionEn(point) : (point.region || "耳穴分區"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
             ` : `
               ${heroFact(contentMode === "english" ? "Channel" : "所屬經絡", contentMode === "english" ? shortMeridianEn(point) : shortMeridian(point), point.code)}
-              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? (point.locationEn || point.location) : point.location)}
+              ${heroFact(contentMode === "english" ? "Region" : "身體部位", contentMode === "english" ? regionEn(point) : (point.region || "未分類"), contentMode === "english" ? pointLocationEnglish(point) : point.location)}
               ${heroFact(contentMode === "english" ? "Needling" : "針刺/手法", shortTechnique(point), contentMode === "english" ? "Verify with professional sources and clinical training" : "依專業來源與臨床訓練判斷")}
               ${moxaHeroFact(point)}
             `}
@@ -5927,10 +5956,17 @@ function pointIntro(point) {
   return introParts.join("\n\n");
 }
 
+function pointLocationEnglish(point) {
+  const en=String(point.locationEn || "").trim();
+  if (!en) return point.location ? `English location unavailable · Original text: Chinese · ${point.location}` : "Location unavailable";
+  // Only unwrap an English zone already supplied in the auricular location field.
+  const value=isAuricularPoint(point) ? en.replace(/^In the [一-鿿]+ \(([a-zA-Z ,'.\/-]+)\) area of the auricle/, "In the $1 area of the auricle") : en;
+  return /[一-鿿]/.test(value) ? "Includes Chinese source text · " + value : value;
+}
 function pointLocationArticle(point) {
   if (contentMode === "english") {
     return [
-      `LOCATION:\n${point.locationEn || point.location || "Located along corresponding Master Tung zone & anatomical landmarks."}`,
+      `LOCATION:\n${pointLocationEnglish(point)}`,
       point.notesEn ? `NOTES:\n${point.notesEn}` : "",
       `Code and Region:\n${formatStandardMeta(point)}`,
       point.anatomyEn ? `Anatomy & Reaction Areas:\n${point.anatomyEn}` : `Anatomy Terms:\n${formatAnatomy(point.anatomy, "english")}`
@@ -7795,16 +7831,24 @@ function renderInteractionCheckCard(item, opts = {}) {
   const K = globalThis.ACUTING_KNOWLEDGE;
   const exposures = [...(item.agentExposures || []), ...(opts.extraExposures || [])];
   const active = exposures.filter((e) => e && (e.status === "current" || e.status === "prn"));
-  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
-  if (!active.length && !(IC && exposures.some(IC.isUnsure))) {
-    // 病例頁:沒有目前用藥、也沒有狀態不明的 → 整張不畫(用藥區自己會說「尚未記錄用藥」)
-    return opts.live ? `<section class="interaction-check interaction-check-live">${head}<p class="interaction-unchecked">⊘ 沒有比對:病例頁「用藥」區沒有目前用藥,這張處方也沒選西藥。</p></section>` : "";
-  }
-  if (!IC || !K) return `<section class="interaction-check">${head}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const P = window.AcuTingPreshift;
-  const last = opts.rx ? null : (P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null);
+  const lastNote = P && typeof P.lastNoteOf === "function" ? P.lastNoteOf(item) : null;
+  const last = opts.rx ? null : lastNote;
   const rx = opts.rx || (last ? { formulaLinks: last.formulaLinks || [], herbLinks: last.herbLinks || [], rxText: last.formulaHerbs || "" } : { formulaLinks: [], herbLinks: [] });
-  const r = IC.check(K, { exposures, ...rx });
+  // 用藥文字欄裡沒連到藥卡的藥名也要列出來(SOL S9-2b)。表單上用表單現在的字
+  const medText = [item.currentMeds, opts.medText ?? lastNote?.westernMeds].filter(Boolean).join("\n");
+  const r = IC && K ? IC.check(K, { exposures, ...rx, medText }) : null;
+  // 狀態一句話:跟診前單、匯出共用 js/clinical-safety-summary.js(SOL S9-2a)
+  const S = window.AcuTingClinicalSafetySummary, state = S ? S.interactionState(r) : null;
+  const [stateZh, stateEn] = S ? S.describeState(state) : ["沒有檢查，請確認原因。", "Not checked. Review the reason."];
+  const stateLine = `<p class="${state && state.complete ? "interaction-scope" : "interaction-unchecked"}" data-interaction-state="${escapeHtml(state ? state.state : "not_checked")}">${modeSpan(stateZh, stateEn)}</p>`;
+  const textOnly = r && r.medText.length ? `<p class="interaction-unchecked">⊘ ${modeSpan(`只有文字、沒有比對:${r.medText.map((x) => x.name).join("、")}`, `Text only, not checked: ${r.medText.map((x) => x.name).join(", ")}`)}</p>` : "";
+  const head = `<div class="timeline-head"><strong>交互檢查 Interaction check${opts.live ? "(即時)" : ""}</strong></div>`;
+  if (r && !active.length && !exposures.some(IC.isUnsure)) {
+    // 沒有目前用藥可比 → 只印狀態與原因。過去病例頁整張不畫,看起來像查過沒事(SOL S9-3)
+    return `<section class="interaction-check${opts.live ? " interaction-check-live" : ""}">${head}${stateLine}${textOnly}</section>`;
+  }
+  if (!r) return `<section class="interaction-check">${head}${stateLine}<p class="interaction-unchecked">⊘ 交互檢查沒有執行:模組未載入</p></section>`;
   const T = IC.TEXT;
   const rxWhen = opts.rxWhen || (last ? (last.visitDate ? `${last.visitDate} 的處方` : "最近一次 SOAP 的處方") : "還沒有 SOAP 處方");
   const srcHtml = (sources) => sources.map((s) => {
@@ -7818,6 +7862,7 @@ function renderInteractionCheckCard(item, opts = {}) {
   const parts = [];
   // 「沒得比」的行:名字 + 缺哪一塊。跟「比過、沒有符合」分開畫,不然前者會被讀成後者。
   const gapLine = (text) => `<p class="interaction-unchecked">⊘ ${escapeHtml(text)}</p>`;
+  parts.push(stateLine, textOnly);
   parts.push(`<p class="interaction-scope"><small>目前用藥 × ${escapeHtml(rxWhen)}與病人在用的補充劑。處方只比對有連到卡片的方劑和中藥,不讀文字。只列配對與來源,不判斷嚴重度;判斷是醫師的。</small></p>`);
   const unchecked = [...r.unsure.map((u) => ({ name: u.name, reason: u.text })), ...r.drugs.filter((d) => !d.checked)];
   if (unchecked.length) {
@@ -7872,7 +7917,7 @@ function soapInteractionHitsHtml(activeCase, form) {
   const listed = new Set((activeCase.agentExposures || []).filter((e) => e && (e.status === "current" || e.status === "prn")).map((e) => e.agentId));
   const extraExposures = vals("medicationLinks").filter((id) => !listed.has(id))
     .map((id) => ({ id: `soap_form_${id}`, agentId: id, agentType: "drug", status: "current" }));
-  return renderInteractionCheckCard(activeCase, { rx, extraExposures, live: true, rxWhen: "這張表單正在選的處方" });
+  return renderInteractionCheckCard(activeCase, { rx, extraExposures, live: true, medText: String(form.elements.westernMeds?.value || ""), rxWhen: "這張表單正在選的處方" });
 }
 
 /* 表單瘦身(Ting 2026-11-29「強力優化表單…有一些太冗長」):不常用的欄位收進 <details>,舊的自由文字欄在空的時候藏起來。
@@ -11005,7 +11050,8 @@ function clinicalBriefView(item, date = localDateISO(), before = false) {
         // 處方欄原文只用來判斷「有寫處方、但沒連到卡片」;標明沒確認有開的(unconfirmedRx)不算,跟病例頁採用處方同一條規則
         const text = (last && last.formulaHerbs) || "";
         const rxText = text && window.AcuTingAutoLink?.unconfirmedRx?.(text) ? "" : text;
-        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText });
+        return IC.check(K, { exposures: item.agentExposures || [], formulaLinks: (last && last.formulaLinks) || [], herbLinks: (last && last.herbLinks) || [], rxText,
+          medText: [item.currentMeds, last && last.westernMeds].filter(Boolean).join("\n") });
       },
       // D38 第 1 期:上次陽性檢查 / 紅旗組合 → 本次要問。模組沒載入 → 回 [],這段不出現。
       examQuestions: (last) => {
@@ -11490,6 +11536,7 @@ function knowledgeGapExportText() {
 }
 
 if (typeof window !== "undefined") {
+  window.AcuTingCloudMirror?.sources?.push(getKnowledgeGapMirror);   // 登出時一起處理(js/cloud-mirror.js 規則 7)
   window.AcuTingKnowledgeGaps = {
     list: readKnowledgeGaps,
     clear() { writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf)); },
@@ -12124,27 +12171,10 @@ function restoreFormDraft(form, fields) {
 function draftContextOf(key) {
   return key === SOAP_DRAFT_KEY ? `${selectedCaseId || ""}:${editingSoapId || "new"}` : editingCaseId || "new";
 }
-function allDrafts(key) {
-  try {
-    const p = JSON.parse(localStorage.getItem(key) || "null");
-    if (p && p.fields) return { [p.context]: p };   // 舊版:只有一格
-    return (p && p.drafts) || {};
-  } catch {
-    return {};
-  }
-}
-/* 打字當下就把「這一筆的表單」拍下來(draftPending)並寫進去;沒寫成的留到關頁前再試一次。 */
-function flushDraft(key, form) {
-  const mine = form.draftPending;
-  if (!mine) return { ok: true };
-  const res = writeDraft(key, mine);
-  if (res.ok) form.draftPending = null;
-  return res;
-}
+/* 草稿存在哪裡、怎麼加密:js/draft-vault.js(PRIV-02)。讀是同步的,寫是非同步的。 */
 function readDraft(key) {
-  flushDraft(key, key === SOAP_DRAFT_KEY ? soapForm : caseForm);
   const context = draftContextOf(key);
-  const d = allDrafts(key)[context];
+  const d = AcuTingDraftVault.all(key)[context];
   if (!d || !d.fields) return null;
   if (/(^|:)new$/.test(context) || !window.AcuTingKeepTyping) return { ...d, context };   // 新的一筆:沒有存好的內容會被蓋掉
   const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
@@ -12156,60 +12186,37 @@ function readDraft(key) {
   return { ...d, context, fields: window.AcuTingKeepTyping.mergeFields(d.fields, d.base || null, serializeFormDraft(form), kindOf, DRAFT_ROWS_KEY) };
 }
 
-/* 自動存檔失敗過去只有 console.error。無痕模式的 setItem 一律拋例外,
- * 額度被病例吃滿也會拋 —— 她打了 20 分鐘 SOAP、每一次自動存檔都失敗、
- * 畫面上零提示;誤關對話框後回來,還原橫幅不會出現,而那看起來就跟
- * 「本來就沒有草稿」一模一樣。
- * 回傳成功與否,由呼叫端掛到畫面上;絕不假裝存過了。 */
-function writeDraft(key, mine) {
-  const { context } = mine;
-  try {
-    const rest = Object.entries(allDrafts(key)).filter(([c]) => c !== context).sort((a, b) => String(b[1].savedAt).localeCompare(String(a[1].savedAt))).slice(0, 11);
-    try { localStorage.setItem(key, JSON.stringify({ drafts: Object.fromEntries([[context, mine], ...rest]) })); }
-    catch { localStorage.setItem(key, JSON.stringify({ drafts: { [context]: mine } })); }   // 空間不夠:至少留住正在寫的這份
-    return { ok: true };
-  } catch (e) {
-    console.error(`draft autosave failed (${key}): ${errorKind(e)}`);
-    return { ok: false, message: String((e && e.message) || e) };
-  }
+function clearDraft(key) {
+  AcuTingDraftVault.remove(key, draftContextOf(key));
 }
 
-function clearDraft(key) {
-  // 還沒寫成的快照要一起丟掉,不然存好之後會冒出一份「未儲存草稿」
-  const form = key === SOAP_DRAFT_KEY ? soapForm : caseForm;
-  if (form.draftPending && form.draftPending.context === draftContextOf(key)) form.draftPending = null;
-  try {
-    const drafts = allDrafts(key);
-    delete drafts[draftContextOf(key)];
-    if (Object.keys(drafts).length) localStorage.setItem(key, JSON.stringify({ drafts })); else localStorage.removeItem(key);
-  } catch { /* best-effort only */ }
+/* 沒寫成的原因要說人話:這條橫幅講的是「誤關就救不回來」,所以在她還在打字時就要出現。 */
+function draftFailureText(reason) {
+  if (reason === "no-key") return modeText("⚠ 現在沒有備份:拿不到草稿的鑰匙(沒登入或斷線)。字還在畫面上,請先不要關掉這一頁。", "⚠ No backup right now: the draft key is unavailable (signed out or offline). Your text is still on screen. Please keep this page open.");
+  return modeText(`⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉這一頁就救不回來了。請先按「儲存」。(${reason})`, `⚠ Autosave failed, so this draft has no backup. If you close this page now it is lost. Please press Save first. (${reason})`);
 }
 
 // 修 bug(STATE-03):每一次輸入當下就寫。原本等一秒才寫,那一秒內重新整理、當機或手機收掉分頁,字就沒了;
 // 瀏覽器的關閉事件不保證會來,所以不拿它當主要手段,只在上一次沒寫成(空間不夠)時多試一次。
-// 12 份草稿時每個字 P95 約 12 ms(scripts/validate-save-integrity.js draft-cost)。
+// PRIV-02 之後多一道加密,所以是「幾毫秒內」寫進去,不是同一瞬間(scripts/validate-save-integrity.js draft-*)。
 // getContext() is called at write time (not bind time) so it always reflects
 // whichever case/SOAP note is currently open in the dialog.
 function wireDraftAutosave(form, key, getContext, bannerEl, getNewId) {
-  let warned = false;   // 只警告一次,不要每個字重畫同一句
   const save = () => {
     if (!form.closest("dialog")?.open) return;   // 關掉對話框時欄位還會補送 change:剛存好的不要又變成草稿
-    form.draftPending = { context: getContext(), savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null };
-    const res = flushDraft(key, form);
-    if (res.ok) { warned = false; return; }
-    if (warned || !bannerEl) return;
-    warned = true;
-    // 這條橫幅講的是「誤關對話框就救不回來」,所以它必須在她還在打字時
-    // 就出現,而不是等到關掉之後才發現沒有草稿可還原。
-    bannerEl.hidden = false;
-    bannerEl.classList.add("draft-banner-error");
-    bannerEl.textContent = `⚠ 自動存檔失敗,這份草稿沒有備份 —— 現在關掉對話框就救不回來了。請先按「儲存」。(${res.message})`;
+    const context = getContext();
+    AcuTingDraftVault.put(key, { context, savedAt: new Date().toISOString(), newId: getNewId() || undefined, fields: serializeFormDraft(form), base: form.draftBase || null }).then((res) => {
+      if (!bannerEl || !form.closest("dialog")?.open || getContext() !== context) return;
+      const warning = bannerEl.classList.contains("draft-banner-error");
+      if (res.ok) { if (warning) renderDraftBanner(bannerEl, null); return; }   // 又寫得進去了:警告要收掉
+      if (warning) return;   // 不要每個字重畫同一句
+      bannerEl.hidden = false;
+      bannerEl.classList.add("draft-banner-error");
+      bannerEl.textContent = draftFailureText(res.reason);
+    });
   };
   form.addEventListener("input", save);
   form.addEventListener("linkpicker:change", save);   // 選單選的卡片連結不會送 input
-  const retry = () => { flushDraft(key, form); };
-  window.addEventListener("pagehide", retry);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") retry(); });
 }
 
 /* 錯誤只留種類,不留訊息:JSON 解析錯誤的訊息會夾一段原文(病歷)。 */
@@ -13724,10 +13731,10 @@ function renderAvsMedExclusions(kase) {
  * 內容是「病歷寫了什麼、要確認什麼」,不是停藥、改藥或能不能治療的建議。 */
 const avsDrugRecords = () => globalThis.ACUTING_KNOWLEDGE?.pharmDrugs?.records || [];
 function renderAvsSafetyReview(kase, note) {
-  const tones = modeText({ conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", unresolved: "沒有對應規則", cleared: "不提醒" },
-    { conflict: "⚠ Conflict", active: "● Current", review: "? Confirm", allergy: "Allergy", unresolved: "No rule", cleared: "No reminder" });
+  const tones = modeText({ conflict: "⚠ 資料矛盾", active: "● 目前有", review: "? 要確認", allergy: "過敏", meds: "用藥紀錄", unresolved: "沒有對應規則", cleared: "不提醒" },
+    { conflict: "⚠ Conflict", active: "● Current", review: "? Confirm", allergy: "Allergy", meds: "Medication record", unresolved: "No rule", cleared: "No reminder" });
   const lines = AcuTingAVS.describeSafety(AcuTingAVS.assessSafety({ kase, note, drugs: avsDrugRecords() }), modeText("zh", "en"));
-  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>${modeText("來源:", "Source: ")}${escapeHtml(l.sources.join(modeText("、", "; ")))}</small></div>`;
+  const row = (l) => `<div class="${l.tone === "conflict" || l.tone === "review" || l.tone === "meds" ? "avs-co-warn" : "avs-co-note"}" data-avs-safety="${escapeAttribute(l.tone)}"><strong>${escapeHtml(tones[l.tone])}</strong> ${escapeHtml(l.text)}<br><small>${modeText("來源:", "Source: ")}${escapeHtml(l.sources.join(modeText("、", "; ")))}</small></div>`;
   const shown = lines.filter((l) => l.tone !== "cleared"), cleared = lines.filter((l) => l.tone === "cleared");
   return `<section class="avs-co-section" id="avsSafetyReview">
         <h3>${modeText("安全確認 Safety check(僅醫師端,不印給病人)", "Safety check (for you only; not printed)")}</h3>
@@ -14217,13 +14224,20 @@ function unwrapV1CasesPayload(parsed) {
   throw e;
 }
 
+/* 修 bug(2026-12-29):匯出 / 匯入原本直接看這台裝置的 localStorage。裝置上若還留著搬上雲端前的 v2 標記,
+ * 「匯出」拿到的是舊的本機資料,還把備份提醒歸零。有雲端就問雲端。 */
+function activeStoreKey(key) {
+  const b = window.AcuTingClinicalBackend;
+  return b && b.state().kind === "sqlite" ? b.readKey(key) : localStorage.getItem(key);
+}
+
 function exportClinicalCases() {
   // Codex C2B-R4 finding (P3.3): after the C2b pointer switch the world is
   // {patients + cases + all V2 rows}, and an export that only serializes
   // clinicalCases[] would silently drop the patients layer from every backup.
   // Pre-switch (pointer absent/v1) the legacy array export stays byte-stable
   // so existing backups and the import round-trip keep working unchanged.
-  const pointer = localStorage.getItem("acuting-clinical-active");
+  const pointer = activeStoreKey("acuting-clinical-active");
   let payload;
   if (pointer === "v2") {
     // SOL R-13:這裡過去是裸 JSON.parse。staging 一旦毀損就是未捕捉例外,
@@ -14232,7 +14246,7 @@ function exportClinicalCases() {
     // 在出事時再洩一次。失敗訊息只報長度,不轉述內容(與 clinical-store
     // 的 parseFailureDetail 同款規則)。
     let staging = null;
-    const rawStaging = localStorage.getItem(AcuTingClinicalStore.STAGING_KEY);
+    const rawStaging = activeStoreKey(AcuTingClinicalStore.STAGING_KEY);
     if (rawStaging) {
       try {
         staging = JSON.parse(rawStaging);
@@ -14335,7 +14349,7 @@ function importClinicalCases(event) {
       // backup exists to carry). In the v2 world it restores the FULL
       // envelope into staging; outside the v2 world it is refused outright.
       if (imported && !Array.isArray(imported) && imported.schema_version === 2 && Array.isArray(imported.cases)) {
-        const pointer = localStorage.getItem("acuting-clinical-active");
+        const pointer = activeStoreKey("acuting-clinical-active");
         // R10-D6:runtime-era 備份(runtime_revision ≥ 1)在 pointer 缺席時
         // 也必須可還原 —— 那正是「v2 keys 被清後靠備份復原」的場景;
         // restoreV2Envelope 會做自洽性驗證並自行補回 pointer。

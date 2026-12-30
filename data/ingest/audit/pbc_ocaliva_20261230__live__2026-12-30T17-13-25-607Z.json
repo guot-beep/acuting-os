@@ -1,0 +1,71 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "pbc_ocaliva_20261230",
+  "batch": "live",
+  "branch": "claude/pbc-ocaliva-live-20261230",
+  "base_main_sha": "2674970d",
+  "applied_at": "2026-12-30T17:13:25.609Z",
+  "files": [
+    "data/pathology/condition_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "path": "western_context_zh",
+      "before": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對 UDCA 反應不佳者可考慮加用 obeticholic acid 等第二線藥物;長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。",
+      "before_absent": false,
+      "after": "西醫標準一線治療為口服 ursodeoxycholic acid(UDCA)以延緩疾病進展,治療反應以肝功能(尤其 ALP、膽紅素)定期追蹤評估;對熊去氧膽酸（UDCA）反應不佳的成年患者，可由肝膽專科評估加用 elafibranor 或 seladelpar；無法耐受 UDCA 者，可評估使用其中一種藥物作為單藥治療。兩者均不建議用於失代償性肝硬化患者。Obeticholic acid（Ocaliva）因上市後試驗未能確認臨床效益及嚴重肝臟安全疑慮，製造商於 2025 年 9 月應 FDA 要求宣布撤出美國市場，FDA 並於同年 11 月 24 日正式撤銷其核准。仍在服用者應立即聯絡原處方醫師或肝膽專科，確認停藥及後續治療計畫，不可自行更換藥物。若出現新發或迅速加重的黃疸、腹水，或新發意識混亂，應立即前往急診；若突發意識改變、難以喚醒或無法安全送醫，應立即撥打 911，不可因等待專科回覆而延誤急救。長期追蹤項目包括骨密度檢測(因脂溶性維生素吸收不良增加骨質疏鬆風險)、上消化道內視鏡篩檢食道靜脈曲張(進展至肝硬化者),病情惡化或出現肝衰竭徵象則轉診肝臟移植評估。此處僅為文件對照用語,非治療指示。"
+    },
+    {
+      "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "path": "field_sources.western_context_zh",
+      "before": [
+        "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+      ],
+      "before_absent": false,
+      "after": [
+        "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+        "Federal Register 2025-11-24, FR Doc 2025-20767: FDA withdrawal of approval of OCALIVA (obeticholic acid) (govinfo.gov, retrieved 2026-12-30)",
+        "NIH MedlinePlus: Cirrhosis; Unconsciousness (medlineplus.gov, emergency signs; cited by SOL PBC1 2026-12-30)",
+        "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+        "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+        "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
+      ]
+    },
+    {
+      "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.western_context_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "path": "western_context_en",
+      "before": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). Patients with inadequate UDCA response may be considered for second-line agents such as obeticholic acid. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction.",
+      "before_absent": false,
+      "after": "The Western standard first-line treatment is oral ursodeoxycholic acid (UDCA) to slow disease progression, with treatment response monitored via periodic liver function tests (especially ALP and bilirubin). For adults with an inadequate response to ursodeoxycholic acid (UDCA), a liver specialist may consider adding elafibranor or seladelpar. For those unable to tolerate UDCA, either agent may be considered as monotherapy. Neither agent is recommended for patients with decompensated cirrhosis. Following failure of a postmarketing trial to confirm clinical benefit and concerns about serious liver injury, the manufacturer announced the withdrawal of obeticholic acid (Ocaliva) from the US market in September 2025 at the FDA's request. The FDA formally withdrew its approval on November 24, 2025. Patients still taking obeticholic acid should immediately contact their prescribing clinician or liver specialist to establish a discontinuation and subsequent treatment plan and should not switch medications on their own. New or rapidly worsening jaundice or ascites, or new-onset confusion, requires immediate emergency department evaluation. Call 911 for sudden changes in mental status, difficulty awakening, or when safe transportation is not possible. Do not delay emergency care while awaiting a specialist's response. Long-term monitoring includes bone density testing (due to increased osteoporosis risk from fat-soluble vitamin malabsorption) and upper endoscopy to screen for esophageal varices in those who progress to cirrhosis; deterioration or signs of liver failure prompt referral for liver transplant evaluation. Documentation context only, not a treatment instruction."
+    },
+    {
+      "item_id": "pbc_ocaliva_20261230.cond.primary_biliary_cholangitis.field_sources.western_context_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.primary_biliary_cholangitis",
+      "path": "field_sources.western_context_en",
+      "before": [
+        "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)"
+      ],
+      "before_absent": false,
+      "after": [
+        "Mayo Clinic: Primary biliary cholangitis — Diagnosis & treatment (mayoclinic.org, retrieved 2026-08, via search)",
+        "Federal Register 2025-11-24, FR Doc 2025-20767: FDA withdrawal of approval of OCALIVA (obeticholic acid) (govinfo.gov, retrieved 2026-12-30)",
+        "NIH MedlinePlus: Cirrhosis; Unconsciousness (medlineplus.gov, emergency signs; cited by SOL PBC1 2026-12-30)",
+        "AGA/AASLD Clinical Practice Guideline on Management of Primary Biliary Cholangitis, Gastroenterology 2026 (PMID 42914292, doi:10.1053/j.gastro.2026.08.025; abstract, retrieved 2026-12-30)",
+        "US prescribing information: IQIRVO (elafibranor) 2026-08-11 and LIVDELZI (seladelpar) 2026-02-03, section 1 (retrieved 2026-12-30)",
+        "HCPLive 2025-09-11: Intercept withdraws obeticholic acid (Ocaliva) from the US market after an FDA request (hcplive.com, retrieved 2026-12-30)"
+      ]
+    }
+  ]
+}

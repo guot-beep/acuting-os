@@ -1729,7 +1729,8 @@
       ],
       "safety_flags": [
         "heat_sign_review",
-        "medication_review"
+        "medication_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "生薑是中藥，別名:百辣雲,因地辛,薑母,生薑,炎涼小子,薑根,蜜炙薑,生薑汁,勾裝指,鮮生薑,薑, 功效:主風寒感冒；惡寒發熱；頭痛鼻塞；嘔吐；痰飲喘咳；脹滿；泄瀉。散風寒。止咳化痰,補陽,抗氧化,抗潰瘍作用,抗癌,,減肥減重,止嘔,解表,降氣,健脾胃,抗菌、抗病毒,抗發炎,降血壓,解毒...等等。",
       "modern_use_tags": [
@@ -1857,6 +1858,11 @@
         {
           "name": "NCBAHM 2026 CH Content Outline",
           "scope": "Domain I.A"
+        },
+        {
+          "name": "Memorial Sloan Kettering・Ginger",
+          "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
+          "scope": "與抗凝血藥等併用的交互作用(2026-12-29 核對)"
         }
       ],
       "exact_source_url": "https://cloudtcm.com/herb/6",
@@ -1864,7 +1870,8 @@
       "public_safe": false,
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
-        "現有來源未提供可核實的特定藥物交互作用數字；不沿用舊資料中未具精確來源的抗凝血、降壓或降糖斷言。"
+        "現有來源未提供可核實的特定藥物交互作用數字；不沿用舊資料中未具精確來源的抗凝血、降壓或降糖斷言。",
+        "服用抗凝血藥或抗血小板藥者：薑的補充劑可能增加出血風險，但系統性回顧認為證據尚無定論；另有一例長期服用 phenprocoumon 者使用薑製品數週後 INR 升到 10 並流鼻血。資料來自薑製品與補充劑，不是煎劑用量（MSK；2004 個案）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/6",
       "safety_fetched_at": "2026-07-23T07:24:58.288Z",
@@ -2109,7 +2116,8 @@
         "Contraindicated in Yin deficiency with Heat signs."
       ],
       "cautions_en": [
-        "Current reviewed sources provide no verifiable numeric drug-interaction guidance; prior unsourced assertions about anticoagulants, antihypertensives or glucose-lowering drugs are not promoted."
+        "Current reviewed sources provide no verifiable numeric drug-interaction guidance; prior unsourced assertions about anticoagulants, antihypertensives or glucose-lowering drugs are not promoted.",
+        "Taking an anticoagulant or antiplatelet drug: ginger supplements may increase bleeding risk, although a systematic review found the evidence inconclusive; one patient on long-term phenprocoumon developed an INR up to 10 and epistaxis after several weeks of ginger products. These data come from ginger products and supplements, not decoction doses (MSK; 2004 case report)."
       ],
       "exam_importance": "★ Chenoweth 課件重點：兼具溫中止嘔與解毒作用的辛溫解表藥；對應 NCBAHM 2026 CH 考綱 Domain I.A。",
       "exam_pearl": "四個辨識點：風寒初起、胃寒嘔吐、風寒咳嗽、解半夏／南星及魚蟹毒；生薑配大棗調和營衛。",
@@ -2166,10 +2174,14 @@
           "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html"
         ],
         "cautions_zh": [
-          "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html"
+          "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html",
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
+          "https://pubmed.ncbi.nlm.nih.gov/14742762/"
         ],
         "cautions_en": [
-          "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html"
+          "https://www.americandragon.com/Individualherbsupdate/ShengJiang.html",
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/ginger",
+          "https://pubmed.ncbi.nlm.nih.gov/14742762/"
         ],
         "exam_importance": [
           "NCBAHM 2026 Chinese Herbology Content Outline, Domain I.A",
@@ -46209,7 +46221,6 @@
         "抗氧化",
         "降膽固醇",
         "保肝利膽",
-        "防癌抗腫瘤",
         "提升免疫力",
         "保護心臟健康",
         "改善消化系統",
@@ -46219,7 +46230,6 @@
         "鎮咳作用",
         "抗炎鎮痛",
         "鎮痛",
-        "抗腫瘤",
         "潤腸通便"
       ],
       "related_formulas": [
@@ -46278,7 +46288,6 @@
           "驅蟲殺蟲",
           "降膽固醇",
           "保肝利膽",
-          "防癌抗腫瘤",
           "提升免疫力",
           "保護心臟健康",
           "改善消化系統",
@@ -46289,7 +46298,6 @@
           "抗炎鎮痛",
           "鎮痛",
           "其他功效",
-          "抗腫瘤",
           "潤腸通便"
         ]
       },
@@ -46307,7 +46315,6 @@
           "驅蟲殺蟲",
           "降膽固醇",
           "保肝利膽",
-          "防癌抗腫瘤",
           "提升免疫力",
           "保護心臟健康",
           "改善消化系統",
@@ -46318,12 +46325,11 @@
           "抗炎鎮痛",
           "鎮痛",
           "其他功效",
-          "抗腫瘤",
           "潤腸通便"
         ]
       },
       "dosage": "{\"一般建議\":\"\\n\\n內服：煎湯，3-10g；或入丸、散。外用：搗敷。\\n\\n\",\"特殊說明\":\"\"}",
-      "cautions": "杏仁注意事項重點\n**孕婦慎食：**過量攝取可能對胎兒造成不利影響。\n**藥性相剋：**與黃耆、黃芩、葛根、蘘草相剋。\n**肺虛熱咳者忌食：**會加重症狀。\n**元氣虛陷者忌服：**以免過於洩下。\n**血虛者禁用：**會加重血虛。\n**虛咳便祕者忌之：**會加重症狀。\n**小毒慎用：**用量過大可能中毒。\n**過敏體質者：**可能產生過敏反應，應避免食用。\n**消化不良者：**可能加重消化不適。\n**甲狀腺疾病者：**可能抑制甲狀腺功能，應避免過量食用。\n**兒童慎食：**消化系統較弱，應避免過量食用。\n**陰虛咳嗽及大便溏泄者禁用：**會加重症狀。",
+      "cautions": "杏仁注意事項重點\n苦杏仁苷（amygdalin）及其相關製劑 laetrile 未證實具有人體抗癌療效，且可能造成致命的氰化物中毒，不得用於癌症治療。「維生素 B17」是非正式稱呼，並不是真正的維生素。\n苦杏仁苷可在體內釋放氰化物。不得自行使用高濃度苦杏仁苷或 laetrile 製劑，亦應避免與高劑量口服維生素 C 或其他含氰苷的果仁及製劑併用，以免增加中毒風險。\n疑似氰化物中毒的症狀包括頭痛、頭暈、噁心、嘔吐、呼吸困難、意識混亂、昏厥或抽搐。疑似暴露後出現中毒症狀，立即撥打 911；疑似過量或誤食但尚無症狀，立即聯絡美國毒物中心 1-800-222-1222，不要等待症狀出現或自行催吐。\n**孕婦慎食：**過量攝取可能對胎兒造成不利影響。\n**藥性相剋：**與黃耆、黃芩、葛根、蘘草相剋。\n**肺虛熱咳者忌食：**會加重症狀。\n**元氣虛陷者忌服：**以免過於洩下。\n**血虛者禁用：**會加重血虛。\n**虛咳便祕者忌之：**會加重症狀。\n**小毒慎用：**用量過大可能中毒。\n**過敏體質者：**可能產生過敏反應，應避免食用。\n**消化不良者：**可能加重消化不適。\n**甲狀腺疾病者：**可能抑制甲狀腺功能，應避免過量食用。\n**兒童慎食：**消化系統較弱，應避免過量食用。\n**陰虛咳嗽及大便溏泄者禁用：**會加重症狀。",
       "source_urls": [
         "https://cloudtcm.com/herb/3"
       ],
@@ -46332,6 +46338,9 @@
       "public_safe": false,
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
+        "苦杏仁苷（amygdalin）及其相關製劑 laetrile 未證實具有人體抗癌療效，且可能造成致命的氰化物中毒，不得用於癌症治療。「維生素 B17」是非正式稱呼，並不是真正的維生素。",
+        "苦杏仁苷可在體內釋放氰化物。不得自行使用高濃度苦杏仁苷或 laetrile 製劑，亦應避免與高劑量口服維生素 C 或其他含氰苷的果仁及製劑併用，以免增加中毒風險。",
+        "疑似氰化物中毒的症狀包括頭痛、頭暈、噁心、嘔吐、呼吸困難、意識混亂、昏厥或抽搐。疑似暴露後出現中毒症狀，立即撥打 911；疑似過量或誤食但尚無症狀，立即聯絡美國毒物中心 1-800-222-1222，不要等待症狀出現或自行催吐。",
         "孕婦慎食：過量攝取可能對胎兒造成不利影響。",
         "藥性相剋：與黃耆、黃芩、葛根、蘘草相剋。",
         "肺虛熱咳者忌食：會加重症狀。",
@@ -46360,7 +46369,6 @@
         "抗氧化",
         "降膽固醇",
         "保肝利膽",
-        "防癌抗腫瘤",
         "提升免疫力",
         "保護心臟健康",
         "改善消化系統",
@@ -46370,7 +46378,6 @@
         "鎮咳作用",
         "抗炎鎮痛",
         "鎮痛",
-        "抗腫瘤",
         "潤腸通便"
       ],
       "modern_functions_source": "cloudtcm_herb_tag_analysis",
@@ -46387,10 +46394,6 @@
         {
           "tag": "保肝利膽",
           "analysis_zh": "杏仁在保肝利膽方面的藥理功效，主要歸因於其豐富的營養成分和特定的植物化合物。杏仁含有多種**抗氧化劑**，如維生素E和多酚類化合物。這些成分能夠幫助肝臟抵抗氧化壓力，減少自由基對肝細胞的損害。肝臟是身體主要的解毒器官，經常面臨各種毒素和代謝廢物的挑戰。抗氧化劑的存在有助於維持肝細胞的完整性和功能，從而間接支持肝臟的解毒作用。\n\n杏仁富含**膳食纖維**，特別是不可溶性纖維。雖然這類纖維主要作用於腸道，但健康的腸道環境對肝臟功能有著直接影響。腸道菌群的平衡以及腸道健康的維護，能減少有害物質經由腸肝循環進入肝臟，從而減輕肝臟的負擔。\n\n此外，杏仁中的**不飽和脂肪酸**，尤其是單元不飽和脂肪酸，對肝臟健康也有益。它們有助於調節血脂，降低肝臟脂肪堆積的風險，進而預防脂肪肝的形成。脂肪肝是目前常見的肝臟疾病之一，而透過飲食來管理脂肪攝取，對維護肝臟健康至關重要。\n\n杏仁還含有**鎂**等多種礦物質，這些礦物質在多種酶的活性中扮演重要角色，其中包括參與肝臟解毒過程的酶。雖然杏仁本身不直接作為利膽劑，但其整體營養組成有助於維持肝臟的正常功能，間接支持膽汁的生成和排出，促進肝膽系統的協調運作。"
-        },
-        {
-          "tag": "防癌抗腫瘤",
-          "analysis_zh": "杏仁在防癌抗腫瘤方面的藥理功效，主要歸因於其豐富的生物活性成分。杏仁含有多種**抗氧化劑**，如**維生素E**和**多酚類化合物**（如類黃酮）。這些強效的抗氧化劑能夠有效中和體內的自由基，減少氧化壓力對細胞DNA的損害。DNA損傷是細胞癌變的關鍵啟動因素之一，因此，透過減少氧化損傷，杏仁有助於降低細胞惡性轉化的風險。\n\n此外，杏仁中的**苦杏仁苷**（Laetrile，或稱維生素B17）是其在抗腫瘤研究中備受關注的成分。儘管其確切的抗癌機制仍在研究中，部分理論認為，苦杏仁苷在體內被酶分解後能釋放出氰化物，選擇性地作用於癌細胞。然而，對於苦杏仁苷的防癌抗癌功效，科學界仍存在爭議，需要更多嚴謹的臨床研究來證實其有效性和安全性。\n\n杏仁也富含**膳食纖維**，特別是不可溶性纖維。膳食纖維能促進腸道蠕動，縮短食物殘渣在腸道停留的時間，減少致癌物質與腸壁接觸的機會，從而有助於預防結直腸癌。健康的腸道環境對於整體免疫功能的維持也至關重要，而良好的免疫功能在識別和清除癌細胞方面扮演著關鍵角色。\n\n杏仁提供的多種**礦物質**如硒和鋅，也可能間接參與防癌機制。硒是多種抗癌酶的重要組成部分，而鋅則對細胞增殖和分化有調節作用。綜合來看，杏仁透過多種途徑，包括抗氧化、潛在的細胞毒性作用以及改善腸道健康，展現出其在防癌抗腫瘤方面的潛力。"
         },
         {
           "tag": "提升免疫力",
@@ -46431,10 +46434,6 @@
         {
           "tag": "其他功效",
           "analysis_zh": "**體內過程 (藥動學)**\n\n*   **吸收、分布、代謝、排泄 (ADME)：** 苦杏仁苷在人體內的藥動學研究顯示，其過程符合開放二室模型。這意味著藥物在體內的分布並非均勻一致，而是可以區分為中央室（例如血液）和周邊室（例如組織）。\n*   **半衰期：** 靜脈給藥後，苦杏仁苷的分布半衰期較短，約為 6.2 分鐘，表示藥物迅速從血液轉移到其他組織。消除相的半衰期則較長，約為 120.3 分鐘，說明藥物從體內清除的速度相對較慢。\n*   **清除率：** 平均清除率約為 99.3 ml/min，反映了單位時間內體內藥物被清除的體積。\n*   **排泄途徑：** 研究指出，腎小球濾過是苦杏仁苷的主要排泄方式，表示藥物主要通過腎臟從尿液中排出。動物實驗也證實了這一點，靜脈注射苦杏仁苷後，大部分藥物以原形從尿液中排出。家兔實驗顯示，48小時內尿中排出的原形藥物佔給藥劑量的 62% 或 71.4%。\n*   **代謝產物：** 苦杏仁苷在體內可以水解產生苯甲醛，但具體的水解途徑和酶學機制尚需更深入的研究。\n*   **生物利用度：** 苦杏仁苷口服易在胃腸道分解出氫氰酸，故毒性比靜脈注射大。\n\n**毒性研究 (毒理學)：**\n\n*   **毒性機制：** 苦杏仁苷的毒性主要源於其分解產物氫氰酸。氫氰酸能抑制細胞色素氧化酶，阻斷細胞的氧化反應，導致組織窒息。\n*   **中毒劑量：** 人體過量服用苦杏仁苷可能引起中毒，兒童的敏感性更高。具體中毒劑量因個體差異而異。\n*   **毒性反應：** 中毒症狀包括眩暈、頭痛、呼吸急促、惡心、嘔吐、紫紺、昏迷、驚厥等。嚴重中毒可能導致死亡。\n*   **長期毒性：** 長期口服或靜脈注射苦杏仁苷可能引起毒性反應，主要表現為消化系統症狀。此外，還可能出現心電圖T波改變、房性早搏等心臟毒性。\n*   **動物實驗：** 動物實驗提供了苦杏仁苷的LD50（半數致死量）和最大耐受量數據，顯示了不同給藥途徑下毒性的差異。灌胃給藥的毒性明顯高於靜脈注射，這與苦杏仁苷在胃腸道分解產生氫氰酸有關。"
-        },
-        {
-          "tag": "抗腫瘤",
-          "analysis_zh": "杏仁的抗腫瘤作用，在現代藥理研究中主要體現在以下幾個方面：\n\n1.  **體外實驗抑制癌細胞生長：** 杏仁熱水提取物粗製劑對人子宮頸癌 JTC-26 株的抑制率可達 50%~70%。\n2.  **成分的微弱抗癌活性：** 氫氰酸、苯甲醛、以及苦杏仁苷，單獨在體外實驗中均顯示出微弱的抗癌作用。\n3.  **組合增效作用：** 氫氰酸與苯甲醛，或苦杏仁苷與β-葡萄糖苷酶，在組合使用時可顯著提高抗癌效果。\n4.  **動物實驗抑制腫瘤生長，延長生存期：**\n    *   小鼠自由攝食苦杏仁可抑制艾氏腹水癌的生長，並延長生存期。\n    *   給移植人腺性上皮瘤的小鼠給予500mg/kg的苦杏仁，可以延長鼠生命長達1倍，並減緩肉瘤的生長。\n    *   對於接種W265癌肉瘤的大鼠，使用苦杏仁苷治療，相比對照組，可顯著延長生存期（苦杏仁苷組為33天，苦杏仁苷加β-葡萄糖苷酶組為41天，而對照組為23天）。\n5.  **氫氰酸的抑制腫瘤作用：** 幼年大鼠長期吸入氫氰酸蒸氣，雖會停止體重增長，但能延緩移植性大鼠 Jensen 肉瘤的生長，甚至使腫瘤退化。\n6.  **預防和治療肝癌：** 苦杏仁苷具有預防和治療二甲基亞硝胺誘導的肝癌的作用，並能使腫瘤病灶縮小。"
         },
         {
           "tag": "潤腸通便",
@@ -46520,7 +46519,6 @@
         "Antioxidant activity",
         "Cholesterol-lowering activity",
         "Hepatoprotective and cholagogic activity",
-        "Antitumor and cancer-preventive activity",
         "Immune-enhancing activity",
         "Cardioprotective activity",
         "Improves digestive function",
@@ -46530,10 +46528,12 @@
         "Antitussive activity",
         "Anti-inflammatory and analgesic activity",
         "Analgesic activity",
-        "Antitumor activity",
         "Moistening laxative activity"
       ],
       "cautions_en": [
+        "Amygdalin and related laetrile preparations have not demonstrated anticancer efficacy in humans and may cause fatal cyanide poisoning. They must not be used to treat cancer. “Vitamin B17” is an informal name, not a recognized vitamin.",
+        "Amygdalin can release cyanide in the body. Do not self-administer concentrated amygdalin or laetrile preparations. Avoid combining them with high-dose oral vitamin C or other cyanogenic kernels or preparations because of the increased risk of poisoning.",
+        "Possible symptoms of cyanide poisoning include headache, dizziness, nausea, vomiting, difficulty breathing, confusion, fainting, or seizures. If symptoms develop after suspected exposure, call 911 immediately. For suspected overdose or accidental ingestion without symptoms, immediately contact U.S. Poison Control at 1-800-222-1222. Do not wait for symptoms or induce vomiting.",
         "Use cautiously in pregnancy — excessive intake may adversely affect the fetus.",
         "Pharmacologically incompatible (mutually restrains) with Huang Qi, Huang Qin, Ge Gen, and Rang Cao.",
         "Contraindicated in Lung deficiency with Heat cough — may aggravate symptoms.",
@@ -51224,7 +51224,9 @@
       "safety_flags": [
         "hypertension_review",
         "autoimmune_review",
-        "pregnancy_review"
+        "pregnancy_review",
+        "anticoagulant_review",
+        "immunosuppressant_review"
       ],
       "clinical_use_note": "黃耆黃芪是中藥，別名:炙黃耆,生黃耆,百藥棉,棉耆,戴糝,戴椹,蜀脂,北黃耆。功效:補氣固表,利尿托毒,排膿,斂瘡生肌,用於氣虛乏力,癰疽難潰,久潰不斂,血虛痿黃,內熱消渴。清熱利尿,排膿,解毒,化腐生肌,補中益氣,提升免疫力,減少心血管疾病,固表止汗,抗氧化,止血,固表止汗,生津止渴,降血糖,健脾胃,抗菌、抗病毒,抗癌...",
       "modern_use_tags": [
@@ -51325,7 +51327,9 @@
         "陰虛火旺者：黃耆性溫熱，適合用於氣虛體質者，但對於陰虛火旺體質者應避免使用，以免加重症狀。",
         "患有高血壓者：黃耆有升血壓的作用，所以對於患有高血壓的人應謹慎使用。",
         "懷孕或哺乳期婦女：對於孕婦或哺乳期婦女，黃耆的安全性尚不明確，建議在醫生的指導下使用。",
-        "與某些藥物相互作用：黃耆中的某些成分可能與某些藥物發生相互作用，因此在使用時應避免與某些藥物同時使用，如抗凝血藥、降血糖藥等。"
+        "與某些藥物相互作用：黃耆中的某些成分可能與某些藥物發生相互作用，因此在使用時應避免與某些藥物同時使用，如抗凝血藥、降血糖藥等。",
+        "服用華法林等抗凝血藥者：黃耆成分有抗凝血作用，可能增加出血風險，臨床意義未明（MSK）。",
+        "服用免疫抑制藥者：黃耆可能減弱藥效；有一位腎病症候群病人併用含黃耆的中藥顆粒後，tacrolimus 濃度降低近 50%。併用前先與開藥醫師確認（MSK；NCCIH）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1081",
       "safety_fetched_at": "2026-07-23T07:25:32.231Z",
@@ -51548,10 +51552,14 @@
           "https://cloudtcm.com/herb/1081"
         ],
         "cautions_zh": [
-          "https://cloudtcm.com/herb/1081"
+          "https://cloudtcm.com/herb/1081",
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/astragalus",
+          "https://www.nccih.nih.gov/health/astragalus"
         ],
         "cautions_en": [
-          "https://cloudtcm.com/herb/1081"
+          "https://cloudtcm.com/herb/1081",
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/astragalus",
+          "https://www.nccih.nih.gov/health/astragalus"
         ],
         "classical_text_zh": [
           "model_recalled — 待對照原典/雲端中醫"
@@ -51585,7 +51593,9 @@
         "Yin deficiency with effulgent fire: the warm nature suits qi deficiency and may aggravate yin-deficient heat.",
         "Hypertension: use with caution — Huang Qi can raise blood pressure.",
         "Pregnancy and lactation: safety not established; use only under physician guidance.",
-        "Drug interactions: may interact with anticoagulants and hypoglycemic drugs — avoid concurrent use without supervision."
+        "Drug interactions: may interact with anticoagulants and hypoglycemic drugs — avoid concurrent use without supervision.",
+        "Taking warfarin or another anticoagulant: astragalus constituents have anticoagulant properties and may increase bleeding risk; clinical significance is not known (MSK).",
+        "Taking an immunosuppressant: astragalus may make it less effective; in one patient with nephrotic syndrome, herbal granules containing astragalus were associated with a nearly 50% reduction in tacrolimus concentration. Confirm with the prescriber before combining (MSK; NCCIH)."
       ],
       "contraindications_zh": [
         "表邪未解(感冒急性期)不可用",
@@ -57977,7 +57987,8 @@
       ],
       "safety_flags": [
         "blood_sugar_review",
-        "pregnancy_review"
+        "pregnancy_review",
+        "anticoagulant_review"
       ],
       "clinical_use_note": "枸杞子是中藥，別名:枸杞紅實,紅耳墜,紅青椒,津枸杞,苟起子,枸地芽子,西枸杞,枸蹄子,枸杞豆,狗奶子,構蹄子,血枸子,, 功效:滋補肝腎，益精明目。 用於虛勞精虧，腰膝酸痛，眩暈耳鳴，內熱消渴，血虛萎黃，目昏不明。",
       "modern_use_tags": [
@@ -58064,7 +58075,8 @@
         "脾胃虛寒者應少食或不宜食用。",
         "痰濕體質者不宜多食。",
         "孕婦應在醫生的指導下食用。",
-        "與抗凝血藥物、降壓藥物等藥物併用時應注意適量。"
+        "與抗凝血藥物、降壓藥物等藥物併用時應注意適量。",
+        "服用華法林等抗凝血藥者：有數例食用枸杞製品後 INR 升高的個案（其中一例連喝濃縮枸杞茶 4 天後 INR 4.1，停茶後回到 2.4）。併用前先告知開藥醫師並安排監測 INR（MSK；Lam 2001）。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1048",
       "safety_fetched_at": "2026-07-23T07:25:37.984Z",
@@ -58177,7 +58189,9 @@
           "https://cloudtcm.com/herb/1048"
         ],
         "cautions_zh": [
-          "https://cloudtcm.com/herb/1048"
+          "https://cloudtcm.com/herb/1048",
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lycium",
+          "https://pubmed.ncbi.nlm.nih.gov/11675844/"
         ],
         "actions_en": [
           "translated: 本卡 functions_zh 逐條忠實翻譯(帳本 docs/research_packs/HERB_EN_BACKFILL_2026-08-19.json,紅線5 同長同序)"
@@ -58191,6 +58205,10 @@
         "modern_functions_en": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
         "part_used_en": [
           "curriculum/herbs/pinyin_latin_herb_list.csv#row355"
+        ],
+        "cautions_en": [
+          "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/lycium",
+          "https://pubmed.ncbi.nlm.nih.gov/11675844/"
         ]
       },
       "card_grade": "partial",
@@ -58219,7 +58237,8 @@
         "In Spleen-Stomach Deficiency-Cold, reduce intake or avoid use.",
         "Avoid excessive intake in a Phlegm-Damp constitution.",
         "Pregnant women should use only under a physician's guidance.",
-        "Concurrent use with anticoagulant or antihypertensive medications requires attention to appropriate dosage."
+        "Concurrent use with anticoagulant or antihypertensive medications requires attention to appropriate dosage.",
+        "Taking warfarin or another anticoagulant: a few cases of elevated INR have been reported after Lycium products (in one, INR reached 4.1 after 4 days of concentrated Lycium tea and returned to 2.4 after stopping). Tell the prescriber and arrange INR monitoring before combining (MSK; Lam 2001)."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -64484,10 +64503,7 @@
         "退虛熱",
         "促進腸道健康",
         "降血糖",
-        "降膽固醇",
-        "營養豐富",
-        "降血壓",
-        "降血脂"
+        "營養豐富"
       ],
       "related_formulas": [
         "formula.mu_li_san",
@@ -64501,7 +64517,7 @@
         "gluten_review",
         "pregnancy_review"
       ],
-      "clinical_use_note": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+      "clinical_use_note": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
       "modern_use_tags": [
         "diarrhea_context",
         "sweating_context",
@@ -64531,30 +64547,24 @@
           "退虛熱",
           "促進腸道健康",
           "降血糖",
-          "降膽固醇",
-          "營養豐富",
-          "降血壓",
-          "降血脂"
+          "營養豐富"
         ]
       },
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+        "summary_zh": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
         "functions_zh": [
           "固表止汗",
           "益氣",
           "退虛熱",
           "促進腸道健康",
           "降血糖",
-          "降膽固醇",
-          "營養豐富",
-          "降血壓",
-          "降血脂"
+          "營養豐富"
         ]
       },
       "dosage": "{\r\n  \"一般建議\": \"15-30克\",\r\n  \"食療用量範圍\": \"15-50克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；可作主食食用\"\r\n}",
-      "cautions": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。\n浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+      "cautions": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。\n浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。\n目前尚無足夠可靠的人體臨床證據證實浮小麥具有治療高血壓或血脂異常的效果。不得以本品取代處方降血壓藥或降血脂藥；任何藥物減量或停用均須先諮詢處方醫療人員。",
       "source_urls": [
         "https://cloudtcm.com/herb/1036"
       ],
@@ -64565,7 +64575,8 @@
       "cautions_zh": [
         "浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。",
         "大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。",
-        "浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。"
+        "浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+        "目前尚無足夠可靠的人體臨床證據證實浮小麥具有治療高血壓或血脂異常的效果。不得以本品取代處方降血壓藥或降血脂藥；任何藥物減量或停用均須先諮詢處方醫療人員。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1036",
       "safety_fetched_at": "2026-07-23T07:25:44.233Z",
@@ -64578,10 +64589,7 @@
       "modern_functions_zh": [
         "促進腸道健康",
         "降血糖",
-        "降膽固醇",
-        "營養豐富",
-        "降血壓",
-        "降血脂"
+        "營養豐富"
       ],
       "modern_functions_source": "cloudtcm_herb_tag_analysis",
       "modern_functions_source_url": "https://cloudtcm.com/herb/1036",
@@ -64595,20 +64603,8 @@
           "analysis_zh": "浮小麥在分析其對血糖調控的藥理功效上，展現出獨特潛力。其核心優勢源於所含糖類的緩慢釋放特性。這種穩定的能量釋放機制，能有效避免血糖濃度在進食後急劇升高，對於維持體內血糖波動的平穩性至關重要，進而為糖尿病患者的血糖控制提供實質助益。\n\n在藥理學實驗層面，浮小麥的降血糖作用已獲得科學驗證。動物實驗明確證實，浮小麥提取物具有顯著的降血糖效果，為其在血糖管理領域的應用奠定了基礎。更為關鍵的是，在人體試驗中，浮小麥亦顯示出可靠的降血糖功效。一項具體研究指出，受試者在持續服用浮小麥提取物達十二週後，其空腹血糖水平和餐後血糖數值均呈現顯著降低。空腹血糖的改善，反映了長期血糖調控的進步；而餐後血糖的下降，則直接體現了浮小麥對於食物攝取後血糖急升的有效抑制。這些實驗結果共同指向浮小麥作為一種潛在的輔助物質，在糖尿病的血糖管理策略中，具備其特定的藥理價值。"
         },
         {
-          "tag": "降膽固醇",
-          "analysis_zh": "浮小麥，在現代藥理學研究中日益受到關注，其在調節血脂、特別是降低膽固醇方面的功效，主要歸因於其所蘊含豐富的植物固醇。這類天然化合物在化學結構上與人體膽固醇高度相似，正是這種結構上的類同性，賦予了浮小麥獨特的藥理作用機制。\n\n當浮小麥作為膳食攝入時，其內含的植物固醇會進入消化道，特別是小腸。在此關鍵部位，植物固醇不會被腸道大量吸收，卻能與膳食中的膽固醇展開一場「競爭」。這種競爭主要發生在腸道細胞表面，針對可吸收膽固醇的特定轉運蛋白和吸收位點。植物固醇憑藉其結構相似性，會優先佔據這些有限的吸收通道，有效阻礙或減少了膳食膽固醇被腸道絨毛細胞吸收入血液的機會。\n\n結果是，大部分未能被吸收的膽固醇將無法進入人體循環，而是隨著糞便排出體外。這種競爭性抑制機制直接導致了血液中總膽固醇水平的下降，尤其是與心血管疾病風險密切相關的低密度脂蛋白膽固醇（LDL-C）濃度得以顯著降低。換言之，浮小麥透過從源頭——腸道吸收環節——干預膽固醇進入體內的過程，而非直接作用於肝臟合成或代謝。這種作用方式為維持健康的血脂狀態提供了一種天然且溫和的途徑，有助於預防高膽固醇血症，間接維護心血管系統的健康。"
-        },
-        {
           "tag": "營養豐富",
-          "analysis_zh": "浮小麥，作為一種具有歷史底蘊的穀物，其藥理功效在「營養豐富」層面展現出獨特價值。它囊括了豐沛的維生素B羣、鎂、鋅、鐵、鉀等多元礦物質，以及優質蛋白質、膳食纖維與多種天然抗氧化物質，為身體提供了全面的營養基石。\n\n浮小麥中豐富的膳食纖維是其促進消化的核心要素。這些纖維能顯著增加糞便體積，軟化糞便，有效預防並緩解便秘，同時減少胃腸脹氣，維護腸道微生物群的平衡，對消化系統的健康運轉至關重要。其富含的複合碳水化合物與纖維，賦予浮小麥較低的升糖指數，能有效平穩餐後血糖波動，對於血糖管理需求者，提供了一種穩定且持續的能量來源，避免血糖急劇升降對身體造成的負擔。\n\n不僅於此，浮小麥內含的抗氧化物質，如多酚類化合物，能有效清除體內自由基，減少氧化應激對細胞的損傷，從而強化細胞免疫功能，提升身體對病原體的抵禦能力，降低慢性疾病的發生風險。值得一提的是，浮小麥中存在的植物固醇，被認為能夠競爭性地抑制膽固醇吸收，有助於降低血液中「壞膽固醇」（低密度脂蛋白膽固醇）的水平，進而對維護心血管健康、預防動脈粥樣硬化具有積極意義。此外，其所含的葉酸，作為關鍵的B族維生素之一，對於神經系統的正常運作與認知功能至關重要，有助於保護大腦健康，甚至可能在預防老年癡呆症方面發揮潛在作用。這些多元且豐富的營養成分，共同烘托出浮小麥在提升整體健康方面的顯著藥理功效。"
-        },
-        {
-          "tag": "降血壓",
-          "analysis_zh": "浮小麥在降血壓方面展現多重藥理功效，適用於高血壓患者，其主要作用機制源於所含的豐富生物活性成分。\n\n浮小麥富含膳食纖維與植物固醇。膳食纖維能吸附腸道中的膽固醇，減少其吸收；植物固醇則可競爭性抑制膽固醇吸收。兩者協同作用，有助於降低血液中膽固醇水平，改善血脂狀況，進而減輕血管負擔，對血壓產生正面影響。\n\n鎂元素在浮小麥中的存在，是其降壓的關鍵因素之一。鎂能促進血管平滑肌鬆弛，使血管擴張，從而直接降低外周血管阻力，有助於血壓的穩定。\n\n鉀離子也是浮小麥的重要成分。鉀能有效促進腎臟排出體內過多的鈉離子和水分，維持體內電解質與水分平衡。透過排鈉利尿作用，能減輕血容量壓力，對因高鈉攝入導致的血壓升高有顯著的緩解作用。\n\n此外，浮小麥亦含有多種抗氧化劑。這些抗氧化物質能清除自由基，保護血管內皮細胞免受氧化應激損傷，維持血管壁的彈性和完整性。健康的血管內皮功能對於調節血壓至關重要，有助於保持血管正常舒縮反應，從而起到保護心血管、穩定血壓的作用。浮小麥透過這些多元機制，共同實現其降血壓的潛在效益。"
-        },
-        {
-          "tag": "降血脂",
-          "analysis_zh": "浮小麥在降低血脂方面展現多重藥理功效。其富含膳食纖維，這是發揮降血脂作用的關鍵因素之一。該膳食纖維能顯著降低血液中的總膽固醇及甘油三酯水平，研究表明，每日攝取60-80克浮小麥，可使總膽固醇降低10-15%，甘油三酯降低10-20%。\n\n膳食纖維的另一重要機制在於促進膽汁酸的排泄。膽汁酸是體內膽固醇代謝的最終產物，其經由腸道排出體外有助於維持血脂平衡。浮小麥中的膳食纖維能與膽汁酸結合，形成難以被腸道再吸收的複合物，從而加速膽汁酸隨糞便排出體外，間接降低了血液中膽固醇的含量。\n\n此外，浮小麥中特有的皂苷成分對於抑制膽固醇吸收亦具顯著作用。皂苷是一種天然植物化合物，它能夠與膳食中的膽固醇結合，形成不溶性的複合物。這類複合物無法被人體消化道吸收，因此能有效減少外源性膽固醇進入血液循環。研究指出，皂苷可使膽固醇的吸收率降低高達20-30%。\n\n綜合而言，浮小麥透過膳食纖維降低血脂、促進膽汁酸排泄以及皂苷抑制膽固醇吸收等多重途徑，協同作用於血脂代謝。這不僅有效降低了總膽固醇、低密度脂蛋白膽固醇及甘油三酯水平，同時也有潛力提升對心血管健康有益的高密度脂蛋白膽固醇水平，從而降低心血管疾病的風險。"
+          "analysis_zh": "浮小麥，作為一種具有歷史底蘊的穀物，其藥理功效在「營養豐富」層面展現出獨特價值。它囊括了豐沛的維生素B羣、鎂、鋅、鐵、鉀等多元礦物質，以及優質蛋白質、膳食纖維與多種天然抗氧化物質，為身體提供了全面的營養基石。\n\n浮小麥中豐富的膳食纖維是其促進消化的核心要素。這些纖維能顯著增加糞便體積，軟化糞便，有效預防並緩解便秘，同時減少胃腸脹氣，維護腸道微生物群的平衡，對消化系統的健康運轉至關重要。其富含的複合碳水化合物與纖維，賦予浮小麥較低的升糖指數，能有效平穩餐後血糖波動，對於血糖管理需求者，提供了一種穩定且持續的能量來源，避免血糖急劇升降對身體造成的負擔。\n\n不僅於此，浮小麥內含的抗氧化物質，如多酚類化合物，能有效清除體內自由基，減少氧化應激對細胞的損傷，從而強化細胞免疫功能，提升身體對病原體的抵禦能力，降低慢性疾病的發生風險。此外，其所含的葉酸，作為關鍵的B族維生素之一，對於神經系統的正常運作與認知功能至關重要，有助於保護大腦健康，甚至可能在預防老年癡呆症方面發揮潛在作用。這些多元且豐富的營養成分，共同烘托出浮小麥在提升整體健康方面的顯著藥理功效。"
         }
       ],
       "aliases_zh": [],
@@ -64684,15 +64680,13 @@
       "modern_functions_en": [
         "Promotes gut health",
         "Hypoglycemic activity",
-        "Cholesterol-lowering activity",
-        "Rich in nutrients",
-        "Antihypertensive activity",
-        "Lipid-lowering activity"
+        "Rich in nutrients"
       ],
       "cautions_en": [
         "Fu Xiao Mai is traditionally used for deficiency-related spontaneous sweating, night sweats, and deficiency heat. It is not a diaphoretic and should not be self-administered solely for restlessness or absence of sweating.",
         "Profuse sweating accompanied by altered consciousness, fainting, low blood pressure, or other signs of shock requires an immediate call to 911. Fu Xiao Mai must not replace emergency care.",
-        "There is insufficient clinical evidence to support the use of Fu Xiao Mai for cancer treatment. It must not replace or delay standard cancer care. Patients with cancer should consult their oncology care team before using Fu Xiao Mai."
+        "There is insufficient clinical evidence to support the use of Fu Xiao Mai for cancer treatment. It must not replace or delay standard cancer care. Patients with cancer should consult their oncology care team before using Fu Xiao Mai.",
+        "There is currently insufficient reliable human clinical evidence that Fu Xiao Mai effectively treats hypertension or dyslipidemia. It must not replace prescribed antihypertensive or lipid-lowering medications. Consult the prescribing healthcare professional before reducing or discontinuing any medication."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -64778,8 +64772,7 @@
         "降血壓",
         "抗心律失常",
         "抗發炎",
-        "鎮痛",
-        "抗腫瘤"
+        "鎮痛"
       ],
       "related_formulas": [
         "formula.bu_yang_huan_wu_tang",
@@ -64790,7 +64783,7 @@
         "pregnancy_review",
         "heavy_metal_quality_review"
       ],
-      "clinical_use_note": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛、抗腫瘤等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n5. 抗腫瘤\n代赭石具有抗腫瘤作用。臨床研究表明，代赭石可以有效抑制腫瘤細胞的生長和增殖，並且可以提高腫瘤患者的免疫力。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+      "clinical_use_note": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
       "modern_use_tags": [
         "source_review_pending"
       ],
@@ -64832,14 +64825,13 @@
           "抗心律失常",
           "抗發炎",
           "鎮痛",
-          "抗腫瘤",
           "鎮靜安神"
         ]
       },
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛、抗腫瘤等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n5. 抗腫瘤\n代赭石具有抗腫瘤作用。臨床研究表明，代赭石可以有效抑制腫瘤細胞的生長和增殖，並且可以提高腫瘤患者的免疫力。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+        "summary_zh": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
         "functions_zh": [
           "通經",
           "平肝息風",
@@ -64853,12 +64845,11 @@
           "抗心律失常",
           "抗發炎",
           "鎮痛",
-          "抗腫瘤",
           "鎮靜安神"
         ]
       },
       "dosage": "{\"一般建議\":\"\\n\\n內服：煎湯，0.3-1兩；或入丸、散。\\n\\n\",\"食療用量範圍\":\"\",\"特殊說明\":\"\"}",
-      "cautions": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+      "cautions": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。\n代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。",
       "source_urls": [
         "https://cloudtcm.com/herb/1006"
       ],
@@ -64874,7 +64865,9 @@
         "畏天雄：《本草經集註》記載與天雄相剋。",
         "乾薑為使：《藥性論》記載使用時宜配合乾薑使用。",
         "畏附子：《日華子本草》記載與附子相剋。",
-        "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。"
+        "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
+        "代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1006",
       "safety_fetched_at": "2026-07-23T07:25:44.527Z",
@@ -64894,8 +64887,7 @@
         "降血壓",
         "抗心律失常",
         "抗發炎",
-        "鎮痛",
-        "抗腫瘤"
+        "鎮痛"
       ],
       "modern_functions_source": "cloudtcm_herb_tag_analysis",
       "modern_functions_source_url": "https://cloudtcm.com/herb/1006",
@@ -64915,10 +64907,6 @@
         {
           "tag": "鎮痛",
           "analysis_zh": "代赭石傳統用於鎮痛，如頭痛、牙痛、胃痛等。現代藥理學分析指出，代赭石主要成分為氧化鐵，其鎮痛機制複雜且仍在探索中。研究推測，其鎮痛作用可能與其重鎮降逆特性相關，這或許歸因於其物理重力作用或微量元素對神經系統的影響。潛在機制或涉及其對某些神經傳導物質的調控，產生輕微鎮靜或抗驚厥效果，進而幫助緩解疼痛。部分觀點認為，對於胃部疼痛，代赭石的止血、收斂及制酸作用或具效益。其所含的鐵及其他微量元素亦可能參與生物活性過程，間接影響疼痛閾值。"
-        },
-        {
-          "tag": "抗腫瘤",
-          "analysis_zh": "代赭石在現代藥理研究中展現出顯著的抗腫瘤潛力。臨床研究證實，其可應用於胃癌、肺癌、肝癌、乳腺癌等多元腫瘤的治療。代赭石的核心抗腫瘤機制體現於多個層面：首先，它能有效抑制腫瘤細胞的異常生長與增殖，可能透過干擾細胞週期進程或特定信號傳導通路實現。其次，代赭石能誘導腫瘤細胞啟動程序性細胞死亡，即凋亡，從而清除病變細胞。再者，對腫瘤血管生成的抑制是其另一關鍵作用。由於腫瘤的擴張與轉移高度依賴於新生血管提供養分，代赭石能阻斷此供應過程，限制腫瘤的生存與發展。此外，代赭石還能增強宿主自身的免疫功能，活化機體抗腫瘤反應，這不僅有助於直接攻擊癌細胞，亦能提升患者整體的生活品質。這些多靶點作用共同構成了代赭石在腫瘤治療領域的潛力基礎。"
         }
       ],
       "aliases_zh": [],
@@ -64984,8 +64972,7 @@
         "Antihypertensive activity",
         "Antiarrhythmic activity",
         "Anti-inflammatory activity",
-        "Analgesic activity",
-        "Antitumor activity"
+        "Analgesic activity"
       ],
       "cautions_en": [
         "Use cautiously in pregnancy — Depei Bencao records trace arsenic content, unsuitable for pregnant patients.",
@@ -64995,7 +64982,9 @@
         "Antagonistic with Tian Xiong — per Bencao Jing Ji Zhu.",
         "Gan Jiang (dried Ginger) serves as its guiding herb — per Yao Xing Lun.",
         "Antagonistic with Fu Zi — per Ri Hua Zi Ben Cao.",
-        "Contraindicated in impotence — per Bencao Meng Quan."
+        "Contraindicated in impotence — per Bencao Meng Quan.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use.",
+        "Haematitum is a mineral medicinal substance that may contain trace arsenic or other harmful elements. Use only products that meet applicable quality and contaminant limits, and avoid unsupervised prolonged or excessive use."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -65412,7 +65401,7 @@
         "行氣止痛",
         "鎮痛解熱",
         "止痛功效",
-        "抗氧化抗腫瘤",
+        "抗氧化",
         "抗菌",
         "抗發炎"
       ],
@@ -65425,7 +65414,7 @@
         "pregnancy_review",
         "heat_sign_review"
       ],
-      "clinical_use_note": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化、抗腫瘤等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化、抗腫瘤：高良薑具有抗氧化、抗腫瘤作用。臨床上可用於治療腫瘤等疾病。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n抗腫瘤作用：高良薑具有抗腫瘤作用，可抑制腫瘤細胞的生長和轉移。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n腫瘤：高良薑可用於治療肺癌、胃癌、肝癌等。常用方劑有高良薑湯、高良薑散等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
+      "clinical_use_note": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化：高良薑具有抗氧化作用。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
       "modern_use_tags": [
         "cold_pain_context",
         "digestive_cold_context",
@@ -65462,7 +65451,7 @@
           "溫中散寒",
           "行氣止痛",
           "鎮痛解熱",
-          "抗氧化抗腫瘤",
+          "抗氧化",
           "抗菌",
           "抗發炎"
         ]
@@ -65470,7 +65459,7 @@
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化、抗腫瘤等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化、抗腫瘤：高良薑具有抗氧化、抗腫瘤作用。臨床上可用於治療腫瘤等疾病。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n抗腫瘤作用：高良薑具有抗腫瘤作用，可抑制腫瘤細胞的生長和轉移。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n腫瘤：高良薑可用於治療肺癌、胃癌、肝癌等。常用方劑有高良薑湯、高良薑散等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
+        "summary_zh": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化：高良薑具有抗氧化作用。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
         "functions_zh": [
           "溫裡溫中",
           "止嘔",
@@ -65484,13 +65473,13 @@
           "溫中散寒",
           "行氣止痛",
           "鎮痛解熱",
-          "抗氧化抗腫瘤",
+          "抗氧化",
           "抗菌",
           "抗發炎"
         ]
       },
       "dosage": "{\r\n  \"一般建議\": \"3-6克\",\r\n  \"食療用量範圍\": \"3-9克\",\r\n  \"特殊說明\": \"入湯劑常規煎煮即可；陰虛火旺者忌用\"\r\n}",
-      "cautions": "中藥「高良薑」的注意事項重點：\n陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。\n胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。",
+      "cautions": "中藥「高良薑」的注意事項重點：\n陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。\n胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
       "source_urls": [
         "https://cloudtcm.com/herb/1042"
       ],
@@ -65500,7 +65489,8 @@
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
         "陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。",
-        "胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。"
+        "胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/1042",
       "safety_fetched_at": "2026-07-23T07:25:45.072Z",
@@ -65520,7 +65510,7 @@
       ],
       "modern_functions_zh": [
         "止痛功效",
-        "抗氧化抗腫瘤",
+        "抗氧化",
         "抗菌",
         "抗發炎"
       ],
@@ -65532,8 +65522,8 @@
           "analysis_zh": "高良薑的止痛作用主要歸因於其內含的揮發油及薑辣素等活性成分。這些化合物經證實具備顯著的抗炎與鎮痛功效。從現代藥理學角度分析，其核心機制在於有效抑制體內前列腺素的生物合成。前列腺素是一類由細胞膜磷脂衍生而來的類脂化合物，在炎症反應中扮演關鍵角色，能促進疼痛、發熱及水腫等症狀的發生，並會增強痛覺神經末梢對刺激的敏感性。高良薑的活性成分透過干預此路徑，減少前列腺素的產生，從而直接降低炎症反應所引發的疼痛訊號傳遞，具有阻斷疼痛產生源頭的潛力。此作用機制與許多非類固醇消炎止痛藥（NSAIDs）相似，使其在緩解因炎症機制引起的各種疼痛，例如肌肉骨骼疼痛、消化道炎症相關疼痛，甚至某些神經性疼痛中，展現出藥理學基礎。"
         },
         {
-          "tag": "抗氧化抗腫瘤",
-          "analysis_zh": "現代藥理分析高良薑功效顯示，其所含薑辣素與薑烯酚等成分具顯著抗氧化活性，能有效清除自由基，並可抑制腫瘤細胞生長與增殖。此外，高良薑中的二羥基查耳酮及薑黃素等活性物質亦展現抗腫瘤潛力，能誘導腫瘤細胞凋亡，並抑制癌細胞的血管新生。"
+          "tag": "抗氧化",
+          "analysis_zh": "現代藥理分析高良薑功效顯示，其所含薑辣素與薑烯酚等成分具顯著抗氧化活性，能有效清除自由基。"
         },
         {
           "tag": "抗菌",
@@ -65617,13 +65607,14 @@
       ],
       "modern_functions_en": [
         "Analgesic activity",
-        "Antioxidant and antitumor activity",
+        "Antioxidant activity",
         "Antibacterial activity",
         "Anti-inflammatory activity"
       ],
       "cautions_en": [
         "Contraindicated in Yin deficiency with Heat — Gao Liang Jiang is pungent and hot in nature, and it readily aggravates Heat and damages Yin.",
-        "Contraindicated in vomiting due to Stomach Fire, Summerheat-damage cholera, Fire-Heat diarrhea, and Heart-deficiency pain — Gao Liang Jiang is pungent and hot and readily aggravates these conditions."
+        "Contraindicated in vomiting due to Stomach Fire, Summerheat-damage cholera, Fire-Heat diarrhea, and Heart-deficiency pain — Gao Liang Jiang is pungent and hot and readily aggravates these conditions.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -66175,8 +66166,7 @@
         "抗氧化",
         "降血脂",
         "降血糖",
-        "降血壓",
-        "抗腫瘤"
+        "降血壓"
       ],
       "related_formulas": [
         "formula.yue_ju_wan",
@@ -66186,7 +66176,7 @@
       "safety_flags": [
         "pregnancy_review"
       ],
-      "clinical_use_note": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓、抗腫瘤等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n抗腫瘤\n佛手柑中含有黃酮類成分，黃酮類成分具有抗腫瘤作用。臨床上常用佛手柑治療腫瘤。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
+      "clinical_use_note": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
       "modern_use_tags": [
         "bloating_context",
         "gerd_context",
@@ -66216,14 +66206,13 @@
           "抗氧化",
           "降血脂",
           "降血糖",
-          "降血壓",
-          "抗腫瘤"
+          "降血壓"
         ]
       },
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓、抗腫瘤等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n抗腫瘤\n佛手柑中含有黃酮類成分，黃酮類成分具有抗腫瘤作用。臨床上常用佛手柑治療腫瘤。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
+        "summary_zh": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
         "functions_zh": [
           "理氣行氣",
           "止咳化痰",
@@ -66231,12 +66220,11 @@
           "抗氧化",
           "降血脂",
           "降血糖",
-          "降血壓",
-          "抗腫瘤"
+          "降血壓"
         ]
       },
       "dosage": "{\r\n  \"一般建議\": \"乾品每日3-10克，鮮品10-30克\",\r\n  \"食療用量範圍\": \"鮮品15-30克，乾品6-12克\",\r\n  \"特殊說明\": \"入湯劑宜後下，以保留揮發油成分；食療用量可根據體質和症狀輕重調整\"\r\n}",
-      "cautions": "佛手柑注意事項：\n**體質虛弱者不宜服用：**佛手柑性偏寒涼，體質虛弱者服用後可能導致腹瀉、腹痛等症狀。\n**痢疾、氣虛者不宜服用：**佛手柑具有下氣作用，痢疾患者或氣虛者服用後會加重病情。\n**腸胃功能較弱者慎用：**佛手柑的揮發油成分可能會刺激腸胃，腸胃功能較弱者容易出現腹瀉等不適。\n**過量服用會傷胃：**佛手柑中的揮發油成分過量服用會對胃黏膜造成刺激，引起胃痛、噁心等症狀。\n**與某些藥物會產生交互作用：**佛手柑中的呋喃香豆素成分可能會影響藥物代謝，與某些藥物（如華法林、環孢素）併用時可能增加藥物濃度，導致不良反應。",
+      "cautions": "佛手柑注意事項：\n**體質虛弱者不宜服用：**佛手柑性偏寒涼，體質虛弱者服用後可能導致腹瀉、腹痛等症狀。\n**痢疾、氣虛者不宜服用：**佛手柑具有下氣作用，痢疾患者或氣虛者服用後會加重病情。\n**腸胃功能較弱者慎用：**佛手柑的揮發油成分可能會刺激腸胃，腸胃功能較弱者容易出現腹瀉等不適。\n**過量服用會傷胃：**佛手柑中的揮發油成分過量服用會對胃黏膜造成刺激，引起胃痛、噁心等症狀。\n**與某些藥物會產生交互作用：**佛手柑中的呋喃香豆素成分可能會影響藥物代謝，與某些藥物（如華法林、環孢素）併用時可能增加藥物濃度，導致不良反應。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
       "source_urls": [
         "https://cloudtcm.com/herb/4183"
       ],
@@ -66245,7 +66233,8 @@
       "public_safe": false,
       "source_type": "sourced_cloudtcm_record",
       "cautions_zh": [
-        "痢久氣虛者慎用。"
+        "痢久氣虛者慎用。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
       ],
       "safety_source_url": "https://cloudtcm.com/herb/4183",
       "safety_fetched_at": "2026-07-23T07:25:45.640Z",
@@ -66259,8 +66248,7 @@
         "抗菌活性（體外）",
         "抗氧化活性（體外）",
         "調節脂質代謝（體外）",
-        "糖代謝調節活性（體外）",
-        "抗腫瘤活性（體外）"
+        "糖代謝調節活性（體外）"
       ],
       "modern_functions_source": "cloudtcm_herb_tag_analysis",
       "modern_functions_source_url": "https://cloudtcm.com/herb/4183",
@@ -66284,10 +66272,6 @@
         {
           "tag": "降血壓",
           "analysis_zh": "佛手柑的降血壓功效，現代藥理研究指出其黃酮類成分為主要活性物質。這些黃酮類成分能有效降低血管緊張度，促進血管舒張，直接導致血壓下降。此外，它們還能抑制血管平滑肌細胞過度增殖，有助於維持血管壁的正常厚度與彈性，改善血流。更重要的是，黃酮類成分能刺激血管內皮細胞釋放更多一氧化氮（NO），NO作為重要的血管舒張因子，能進一步放鬆血管，促進血液循環，從而達到降低血壓的效果。"
-        },
-        {
-          "tag": "抗腫瘤",
-          "analysis_zh": "佛手柑的抗腫瘤功效主要源於其所含的黃酮類化合物。現代藥理學研究指出，這些黃酮類成分能透過多種機制直接抑制癌細胞生長。它們可以誘導腫瘤細胞凋亡，阻斷細胞增殖週期，並抑制腫瘤血管新生，從而切斷腫瘤養分供應。此外，黃酮類化合物亦可能調控癌細胞內與生存、增殖和轉移相關的訊號通路，例如MEK/ERK、PI3K/Akt等。佛手柑的抗氧化特性有助於清除體內自由基，減少DNA損傷，降低癌症風險。其抗炎作用則可減輕腫瘤微環境中的慢性炎症反應，因炎症是促進腫瘤發展的重要因素。透過增強人體免疫力，佛手柑亦能間接協助機體識別並清除異常細胞，發揮輔助抗腫瘤作用。"
         }
       ],
       "aliases_zh": [],
@@ -66356,8 +66340,7 @@
         "Antibacterial activity (in vitro)",
         "Antioxidant activity (in vitro)",
         "Lipid-metabolism-modulating activity (in vitro)",
-        "Glucose-metabolism-modulating activity (in vitro)",
-        "Antitumor activity (in vitro)"
+        "Glucose-metabolism-modulating activity (in vitro)"
       ],
       "import_artifacts": [
         {
@@ -66410,7 +66393,8 @@
         }
       ],
       "cautions_en": [
-        "Use cautiously in chronic dysentery with Qi deficiency."
+        "Use cautiously in chronic dysentery with Qi deficiency.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
       ],
       "dosage_normalized": {
         "original_shape": "json_string",
@@ -77363,7 +77347,8 @@
         "孕婦慎用：紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。",
         "與其他藥物相互作用：紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。",
         "過量服用可能腹瀉：紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。",
-        "避免生食：生紫蘇子有毒，服用前必須經過炒製或煎煮。"
+        "避免生食：生紫蘇子有毒，服用前必須經過炒製或煎煮。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
       ],
       "study_tags": [
         "單味中藥",
@@ -77429,7 +77414,8 @@
         "Use cautiously in pregnancy — Su Zi is acrid and warm with a Blood-invigorating, stasis-resolving action that may cause miscarriage.",
         "May interact with other medications — consult a physician or pharmacist before use.",
         "Overdose may cause diarrhea — Su Zi's moistening laxative action can lead to diarrhea if taken in excess.",
-        "Avoid raw consumption — raw Su Zi is toxic; it must be dry-fried or decocted before use."
+        "Avoid raw consumption — raw Su Zi is toxic; it must be dry-fried or decocted before use.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
       ],
       "actions_en": [
         "Directs Qi downward and transforms Phlegm; stops coughing and calms wheezing; moistens the intestines and unblocks the bowels"
@@ -77439,7 +77425,7 @@
       ],
       "safety_source_url": "https://www.americandragon.com/Individualherbsupdate/ZiSuZi.html",
       "review_status_note_zh": "2026-08-28 訂正:review_status 原值為 \"sourced_cloudtcm_record\"，那是來源描述不是審核狀態，落在受控詞彙(draft / source_checked / skeleton / skeleton_unreviewed / deprecated)之外，卡片右上的狀態標籤因此直接印出生 enum 字串。CloudTCM 出處已完整保存在 exact_source_url / source_urls，改欄不影響出處可追溯。內容未經人審，依憲法「新內容 review_status:draft」改為 draft。",
-      "cautions": "紫蘇子的注意事項重點：\n**氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：**紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。\n**孕婦慎用：**紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。\n**與其他藥物相互作用：**紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。\n**過量服用可能腹瀉：**紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。\n**避免生食：**生紫蘇子有毒，服用前必須經過炒製或煎煮。",
+      "cautions": "紫蘇子的注意事項重點：\n**氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：**紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。\n**孕婦慎用：**紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。\n**與其他藥物相互作用：**紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。\n**過量服用可能腹瀉：**紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。\n**避免生食：**生紫蘇子有毒，服用前必須經過炒製或煎煮。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
       "channels_entered": [
         "大腸經",
         "脾經",
@@ -77448,7 +77434,7 @@
       "chinese_depth_track": {
         "review_status": "draft",
         "source_status": "cloudtcm_or_institution_review_pending",
-        "summary_zh": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖、抗腫瘤等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n抗腫瘤：紫蘇子有抗腫瘤的作用，臨床常用於治療肺癌、乳腺癌等腫瘤。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。\n抗腫瘤作用：紫蘇子中的多糖具有抗腫瘤作用，能抑制腫瘤細胞增殖，誘導腫瘤細胞凋亡。",
+        "summary_zh": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。",
         "functions_zh": [
           "止咳化痰",
           "止咳平喘",
@@ -77457,13 +77443,12 @@
           "潤腸通便",
           "降血脂",
           "降血糖",
-          "抗腫瘤",
           "抗菌",
           "抗發炎",
           "抗氧化"
         ]
       },
-      "clinical_use_note": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖、抗腫瘤等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n抗腫瘤：紫蘇子有抗腫瘤的作用，臨床常用於治療肺癌、乳腺癌等腫瘤。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。\n抗腫瘤作用：紫蘇子中的多糖具有抗腫瘤作用，能抑制腫瘤細胞增殖，誘導腫瘤細胞凋亡。",
+      "clinical_use_note": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。",
       "cloudtcm_url": "https://cloudtcm.com/herb/1254",
       "english_exam_track": {
         "review_status": "draft",
@@ -77490,7 +77475,6 @@
           "潤腸通便",
           "降血脂",
           "降血糖",
-          "抗腫瘤",
           "抗菌",
           "抗發炎",
           "抗氧化"
@@ -77504,7 +77488,6 @@
         "潤腸通便",
         "降血脂",
         "降血糖",
-        "抗腫瘤",
         "抗菌",
         "抗發炎",
         "抗化"
@@ -77523,10 +77506,6 @@
           "analysis_zh": "紫蘇子在現代藥理研究中，其降血糖功效透過多種活性成分及其機制具體展現。紫蘇子油是其中一種關鍵成分，它能有效抑制肝臟葡萄糖的輸出，直接降低血液中的葡萄糖水平。此外，紫蘇子多糖則能增強機體對胰島素的敏感性，從而促進細胞對葡萄糖的有效攝取與利用。而紫蘇子皁苷的降血糖作用則體現在其抑制α-葡萄糖苷酶的活性上，這種酶在消化道中負責分解複雜碳水化合物，透過抑制其活性，可延緩葡萄糖的吸收速度，顯著降低餐後血糖的升高幅度。這些成分透過各自的藥理途徑協同作用，賦予紫蘇子顯著的降血糖效能。臨牀應用上，紫蘇子亦常與其他藥材配伍，用於糖尿病等病症的輔助治療。同時，紫蘇子還兼具降血脂、抗氧化及抗炎等多元生物活性。"
         },
         {
-          "tag": "抗腫瘤",
-          "analysis_zh": "紫蘇子現代藥理研究證實其抗腫瘤功效，主要歸因於所含紫蘇醛、紫蘇油及紫蘇多糖等活性成分。紫蘇醛可能透過誘導癌細胞凋亡及抑制腫瘤血管新生發揮作用。紫蘇油，特別是其中的不飽和脂肪酸，顯示出對多種腫瘤細胞的抑制活性。紫蘇多糖則被認為具有免疫調節功能，可增強機體對腫瘤的抵抗力。這些成分協同作用，抑制腫瘤細胞增殖與生長。臨床上，紫蘇子已應用於輔助治療肺癌、乳腺癌等，有助改善患者症狀並提高生存品質。"
-        },
-        {
           "tag": "抗菌",
           "analysis_zh": "揮發油為紫蘇子抗菌功效之關鍵，富含紫蘇醛、檸檬烯等多種萜類化合物。這些成分透過破壞細菌細胞膜結構、干擾其代謝酶系統及抑制核酸蛋白質合成，致細菌生長受阻或滅活。現代藥理研究證實，紫蘇子揮發油對金黃色葡萄球菌、白喉桿菌及肺炎雙球菌等病原體，均展現顯著體外抑制作用，彰顯其廣譜抗菌潛力。"
         },
@@ -77543,7 +77522,6 @@
         "Moistening laxative activity",
         "Lipid-lowering activity",
         "Hypoglycemic activity",
-        "Antitumor activity",
         "Antibacterial activity",
         "Anti-inflammatory activity",
         "Antioxidant activity"
@@ -77554,7 +77532,6 @@
         "潤腸通便",
         "降血脂",
         "降血糖",
-        "抗腫瘤",
         "抗菌",
         "抗發炎",
         "抗化"

@@ -41,6 +41,7 @@
     });
     return mirror;
   }
+  window.AcuTingCloudMirror?.sources?.push(getMirror);   // 登出時一起處理
   let lastLoad = { mode: "local", error: null, locked: null };
   function loadState() {
     const M = getMirror();
@@ -72,9 +73,8 @@
   function linkIdx() { try { return typeof autoLinkIndexes === "function" ? autoLinkIndexes() : null; } catch (_) { return null; } }
   function linkLabel(link) {
     const [kind, ...rest] = link.split(":"); const id = rest.join(":");
-    const K = globalThis.ACUTING_KNOWLEDGE || {};
     if (kind === "point") return id;
-    const rec = ((K[kind === "formula" ? "formulas" : "herbs"] || {}).records || []).find((r) => r.id === id);
+    const rec = globalThis.AcuTingKnowledge?.find(kind === "formula" ? "formula" : "herb", id);
     return rec ? tr(rec.name_zh || rec.name || id, rec.name_en || rec.pinyin || id) : id;
   }
   function openLink(link) {
