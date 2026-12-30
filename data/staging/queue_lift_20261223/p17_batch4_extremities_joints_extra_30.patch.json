@@ -279,7 +279,7 @@
       "record_id": "LU8",
       "field": "cautions_zh",
       "value": [
-        "腕橫紋上 1 寸橈動脈橈側，直刺 0.3-0.5 寸。",
+        "腕橫紋上 1 寸橈動脈橈側，直刺 0.1-0.3 寸。",
         "避開橈動脈。",
         "課本 AP Point Book（PDF 第 26 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion applicable」。",
         "危險解剖結構：直接位於橈骨莖突內側「橈動脈」搏動處（寸口關脈位）及橈神經淺支！針刺前必先以指腹輕觸並推開橈動脈，嚴禁盲目直刺動脈！",
@@ -308,10 +308,11 @@
       ],
       "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "expect": [
-        "腕橫紋上 1 寸橈動脈橈側，直刺 0.3-0.5 寸。",
+        "腕橫紋上 1 寸橈動脈橈側，直刺 0.1-0.3 寸。",
         "避開橈動脈。",
         "課本 AP Point Book（PDF 第 26 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion applicable」。"
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.LU8.cautions_en",
@@ -319,8 +320,8 @@
       "record_id": "LU8",
       "field": "cautions_en",
       "value": [
-        "1 cun above wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery.",
-        "Avoid the radial artery.",
+        "1 cun above wrist crease, radial side of the radial artery; perpendicular 0.1-0.3 cun.",
+        "Avoid radial artery.",
         "AP Point Book (course text, PDF p. 26): \"classically not recommended to moxa\"; LU channel handout (PDF p. 2): \"Moxibustion applicable\".",
         "Hazardous anatomy: Lies DIRECTLY over the radial artery and superficial branch of the radial nerve proximal to the radial styloid; ALWAYS palpate and displace the radial artery before shallow insertion.",
         "CNT & classical cautions: Classically contraindicated for direct moxibustion (Jia Yi Jing) due to superficial arterial heat injury.",
@@ -348,9 +349,11 @@
       ],
       "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
       "expect": [
-        "1 cun above wrist crease; perpendicular 0.3-0.5 cun. Avoid radial artery.",
+        "1 cun above wrist crease, radial side of the radial artery; perpendicular 0.1-0.3 cun.",
+        "Avoid radial artery.",
         "AP Point Book (course text, PDF p. 26): \"classically not recommended to moxa\"; LU channel handout (PDF p. 2): \"Moxibustion applicable\"."
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.LU8.danger",
@@ -1458,11 +1461,11 @@
     },
     {
       "item_id": "package17.batch4.TE14.cautions_zh",
-      "op": "fill",
+      "op": "deepen",
       "record_id": "TE14",
       "field": "cautions_zh",
       "value": [
-        "位於肩峰後下方凹陷處。",
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。",
         "危險解剖結構：位於肩峰後下方凹陷，深層緊鄰「盂肱關節囊後壁」、肩峰下滑囊、腋神經與旋肱後動脈（四邊孔出口處）；向內下方深刺易傷腋神經或穿入肩關節腔。",
         "CNT 與臨床安全：嚴守 CNT 無菌操作以防關節腔感染；避免向內下方過度深刺或穿透四邊孔神經血管束；人工肩關節置換或免疫抑制病人採淺刺或遠端取穴。"
       ],
@@ -1486,7 +1489,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "2026-12-24 Claude:「遵循正典英文卡片…」沒有內容,換成對應英文第一行的定位;深度另列 SOL 題組 N6-Q4。"
+      "reason": "2026-12-24 Claude:「遵循正典英文卡片…」沒有內容,換成對應英文第一行的定位;深度另列 SOL 題組 N6-Q4。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
+      "expect": [
+        "針刺須遵循清潔針具技術及穴位特定的解剖安全要求。孕期或身體虛弱者須由合格臨床人員進行個別化安全評估。"
+      ]
     },
     {
       "item_id": "package17.batch4.TE14.cautions_en",
@@ -1494,7 +1500,7 @@
       "record_id": "TE14",
       "field": "cautions_en",
       "value": [
-        "Posterior-inferior to acromion; perpendicular/oblique 0.8-1.5 cun.",
+        "Posterior-inferior to acromion; perpendicular 0.7-1.0 cun. Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician.",
         "Hazardous anatomy: Located posterior-inferior to the acromion directly overlying the posterior glenohumeral joint capsule, axillary nerve, and posterior circumflex humeral artery exiting the quadrangular space.",
         "CNT & clinical safety: Strict CNT asepsis to prevent septic joint infection; avoid deep inferomedial penetration toward the axillary nerve/quadrangular space and avoid intra-articular depth near shoulder prostheses."
       ],
@@ -1518,7 +1524,10 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en.（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
+      "expect": [
+        "Posterior-inferior to acromion; perpendicular 0.7-1.0 cun. Needling must follow Clean Needle Technique and point-specific anatomical safety requirements. Patients who are pregnant or physically frail require individualized safety assessment by a qualified clinician."
+      ]
     },
     {
       "item_id": "package17.batch4.TE14.danger",
@@ -1589,7 +1598,7 @@
       "value": [
         "避開動脈，《黃帝內經素問·刺禁論》：「刺陰股中大脈，血出不止」",
         "危險解剖結構：位於大腿內側縫匠肌與股內側肌間，深層緊貼股動靜脈（進入內收肌管 Hunter canal 處）與隱神經！深刺偏後內極易穿刺「股動脈」導致嚴重股部深層血腫！",
-        "CNT 與安全邊界：進針前必觸診股動脈搏動方向並嚴格控制淺中深度（0.5–1.0 寸）避開動脈；服用抗凝血劑（華法林／DOACs）或嚴重靜脈曲張者應避開此區！"
+        "CNT 與安全邊界：進針前必觸診股動脈搏動方向並嚴格控制淺中深度避開動脈；服用抗凝血劑（華法林／DOACs）或嚴重靜脈曲張者應避開此區！"
       ],
       "sources": [
         {
@@ -1615,11 +1624,11 @@
     },
     {
       "item_id": "package17.batch4.SP11.cautions_en",
-      "op": "correct",
+      "op": "deepen",
       "record_id": "SP11",
       "field": "cautions_en",
       "value": [
-        "6 cun above SP10; perpendicular 0.5-1.0 cun. Avoid the artery. Su Wen (Ci Jin Lun): piercing the large vessel of the inner thigh causes bleeding that does not stop.",
+        "Avoid the artery. Huangdi Neijing Suwen, Cihe-Jin (Prohibitions on Needling): puncturing the large vessel of the inner thigh causes unstoppable bleeding.",
         "Hazardous anatomy: Located on the medial thigh directly over the subsartorial/adductor canal (Hunter canal) containing the FEMORAL ARTERY, femoral vein, and saphenous nerve; deep needling risks femoral arterial hemorrhage.",
         "CNT & safety boundary: Palpate for femoral arterial pulsation and keep insertion conservative away from vessels; avoid needling in anticoagulated patients or over medial thigh varicosities/suspected DVT."
       ],
@@ -1645,8 +1654,9 @@
       ],
       "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
       "expect": [
-        "6 cun above SP10; perpendicular 0.5-1.0 cun."
-      ]
+        "Avoid the artery. Huangdi Neijing Suwen, Cihe-Jin (Prohibitions on Needling): puncturing the large vessel of the inner thigh causes unstoppable bleeding."
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.SP11.danger",
@@ -1718,8 +1728,9 @@
         "重要血管區，避開股動脈",
         "孕期、腹股溝腫塊或血管病變需專業操作。",
         "⚠️ 避開股靜脈與股動脈。",
+        "疑似深靜脈血栓（DVT）時，暫停本次針灸治療，不得針刺疑似患側，應立即安排當日醫療評估。若無法及時取得當日評估，須立即前往急診。若出現呼吸困難、胸痛、咳血或暈厥等疑似肺栓塞症狀，須立即撥打 911。",
         "危險解剖結構：位於腹股溝韌帶外側股動脈搏動外側緣，直接緊鄰「股動脈、股靜脈、股神經」及精索／子宮圓韌帶，深部近腹膜腔！為下肢最高風險血管穴位之一！",
-        "CNT 與臨床禁忌：進針前必先明確觸診股動脈搏動並避於外側極淺刺（0.5–0.8 寸），抗凝血劑使用者、腹股溝疝氣、淋巴結腫大或股動脈血管介入術後嚴禁針刺！"
+        "CNT 與臨床禁忌：進針前必先明確觸診股動脈搏動並避開動脈，抗凝血劑使用者、腹股溝疝氣、淋巴結腫大或股動脈血管介入術後嚴禁針刺！"
       ],
       "sources": [
         {
@@ -1741,7 +1752,13 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh.（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
+      "expect": [
+        "重要血管區，避開股動脈",
+        "孕期、腹股溝腫塊或血管病變需專業操作。",
+        "⚠️ 避開股靜脈與股動脈。",
+        "疑似深靜脈血栓（DVT）時，暫停本次針灸治療，不得針刺疑似患側，應立即安排當日醫療評估。若無法及時取得當日評估，須立即前往急診。若出現呼吸困難、胸痛、咳血或暈厥等疑似肺栓塞症狀，須立即撥打 911。"
+      ]
     },
     {
       "item_id": "package17.batch4.SP12.cautions_en",
@@ -1749,9 +1766,10 @@
       "record_id": "SP12",
       "field": "cautions_en",
       "value": [
-        "3.5 cun lateral to CV2; perpendicular 0.5-1.0 cun. Avoid femoral vessels.",
-        "Pregnancy, groin masses or vascular disease: professional needling only.",
-        "⚠️ Avoid the femoral vein and femoral artery.",
+        "3.5 cun lateral to CV2; needling depth not approved; follow the needling warning on this card. Major vessel area; avoid the femoral artery.",
+        "Pregnancy, a groin mass or vascular disease requires a professional practitioner.",
+        "⚠️ Avoid the femoral vein and artery.",
+        "If deep vein thrombosis (DVT) is suspected, suspend the current acupuncture treatment, do not needle the suspected affected limb or area, and immediately arrange same-day medical assessment. If timely same-day assessment is unavailable, seek immediate emergency department evaluation. Call 911 immediately for symptoms suggesting pulmonary embolism, including difficulty breathing, chest pain, coughing up blood, or fainting.",
         "Hazardous anatomy: Located at the inguinal crease lateral to the femoral artery pulse — IMMEDIATELY adjacent to the FEMORAL ARTERY, femoral vein, femoral nerve, spermatic cord/round ligament, and deep peritoneal cavity.",
         "CNT & contraindications: Mandatory pre-needling femoral pulse palpation; strictly AVOID needling in anticoagulation, inguinal/femoral hernia, enlarged inguinal lymphadenopathy, or prior femoral vascular grafts/catheterization."
       ],
@@ -1775,9 +1793,12 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
       "expect": [
-        "3.5 cun lateral to CV2; perpendicular 0.5-1.0 cun. Avoid femoral vessels."
+        "3.5 cun lateral to CV2; needling depth not approved; follow the needling warning on this card. Major vessel area; avoid the femoral artery.",
+        "Pregnancy, a groin mass or vascular disease requires a professional practitioner.",
+        "⚠️ Avoid the femoral vein and artery.",
+        "If deep vein thrombosis (DVT) is suspected, suspend the current acupuncture treatment, do not needle the suspected affected limb or area, and immediately arrange same-day medical assessment. If timely same-day assessment is unavailable, seek immediate emergency department evaluation. Call 911 immediately for symptoms suggesting pulmonary embolism, including difficulty breathing, chest pain, coughing up blood, or fainting."
       ]
     },
     {
@@ -1880,7 +1901,7 @@
       "record_id": "ST35",
       "field": "cautions_en",
       "value": [
-        "Flexed knee patellar ligament depression; perpendicular 0.8-1.0 cun.",
+        "Flexed knee patellar ligament depression; perpendicular 0.7-1.0 cun. Locate only with the knee flexed; the position shifts when the knee is extended.",
         "Do not needle when the joint is infected or has an effusion.",
         "Hazardous anatomy: Located in the lateral infrapatellar depression entering DIRECTLY into the knee joint cavity/infrapatellar fat pad; published human case reports document severe SEPTIC KNEE ARTHRITIS after breaches in asepsis.",
         "CNT & high-risk contraindications: Strictest CNT asepsis mandatory; CONTRAINDICATED for deep joint-cavity needling in total knee arthroplasty (TKA), acute hot effused knee (rule out septic arthritis/gout!), or severe immunosuppression."
@@ -1907,8 +1928,10 @@
       ],
       "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
       "expect": [
-        "Flexed knee patellar ligament depression; perpendicular 0.8-1.0 cun."
-      ]
+        "Flexed knee patellar ligament depression; perpendicular 0.7-1.0 cun. Locate only with the knee flexed; the position shifts when the knee is extended.",
+        "Do not needle when the joint is infected or has an effusion."
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.ST35.danger",
@@ -1980,7 +2003,7 @@
         "強壯穴，體虛者初次治療宜輕刺激，避免暈針",
         "急腹症需先排除外科急症",
         "危險解剖結構：位於脛骨前肌內，極深層緊鄰「脛前動脈、脛前靜脈與腓深神經」（行於骨間膜前方）；雖為最常用強壯保健穴，但於瘦削病人深刺偏外後仍可能觸及深部血管神經。",
-        "CNT 與臨床證據：依體型調整深度（一般 1.0–1.5 寸），針後若見皮下瘀青即加壓止血；糖尿病周邊神經病變下肢感覺遲鈍者施灸（尤其直接疤痕灸／溫灸）極易致重度燙傷潰瘍，須嚴格控溫或免灸！"
+        "CNT 與臨床證據：依體型調整深度，針後若見皮下瘀青即加壓止血；糖尿病周邊神經病變下肢感覺遲鈍者施灸（尤其直接疤痕灸／溫灸）極易致重度燙傷潰瘍，須嚴格控溫或免灸！"
       ],
       "sources": [
         {
@@ -2006,14 +2029,14 @@
     },
     {
       "item_id": "package17.batch4.ST36.cautions_en",
-      "op": "correct",
+      "op": "deepen",
       "record_id": "ST36",
       "field": "cautions_en",
       "value": [
-        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 1.0-1.5 cun. Strong tonifying point: use mild stimulation for the first treatment of weak patients, to avoid needle fainting.",
-        "Acute abdomen: rule out a surgical emergency first.",
+        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 0.5-1.2 cun. Use light stimulation at the first treatment of a deficient patient, to avoid needle fainting.",
+        "In acute abdomen, rule out a surgical emergency first.",
         "Hazardous anatomy: Located in tibialis anterior muscle; deeply near the interosseous membrane lie the anterior tibial artery, anterior tibial veins, and deep fibular (peroneal) nerve.",
-        "CNT & evidence tier: Adjust depth to limb bulk (typically 1.0-1.5 cun); avoid direct/unmonitored moxibustion in diabetic peripheral neuropathy or PAD due to severe burn/ulcer risk (high clinical evidence base for GI motility/pain adjuncts)."
+        "CNT & evidence tier: Adjust depth to limb bulk; avoid direct/unmonitored moxibustion in diabetic peripheral neuropathy or PAD due to severe burn/ulcer risk (high clinical evidence base for GI motility/pain adjuncts)."
       ],
       "sources": [
         {
@@ -2037,8 +2060,10 @@
       ],
       "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
       "expect": [
-        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 1.0-1.5 cun."
-      ]
+        "3 cun below ST35, 1 finger lateral to tibia crest; perpendicular 0.5-1.2 cun. Use light stimulation at the first treatment of a deficient patient, to avoid needle fainting.",
+        "In acute abdomen, rule out a surgical emergency first."
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.ST36.danger",
@@ -2139,7 +2164,7 @@
       "record_id": "GB30",
       "field": "cautions_en",
       "value": [
-        "Lateral 1/3 of line between greater trochanter & sacral hiatus; perpendicular 2.0-3.0 cun.",
+        "Know the anatomy of the deep gluteal region; avoid overstimulating the sciatic nerve.",
         "Hazardous anatomy: Located deep in the gluteal piriformis region directly over the SCIATIC NERVE trunk and inferior gluteal vessels; aggressive repeated deep thrusting chasing electric shocks risks iatrogenic sciatic nerve injury or deep gluteal hematoma.",
         "CNT & clinical safety: Position lateral recumbent; if radiating sciatic sensation occurs, stop advancing and withdraw slightly — NEVER repeatedly jab the nerve; high caution for deep gluteal hematoma in anticoagulated patients."
       ],
@@ -2163,7 +2188,11 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en."
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en.",
+      "expect": [
+        "Know the anatomy of the deep gluteal region; avoid overstimulating the sciatic nerve."
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch4.GB30.danger",
@@ -2262,8 +2291,8 @@
       "record_id": "LR12",
       "field": "cautions_en",
       "value": [
-        "Inferior to pubic tubercle; perpendicular 0.5-0.8 cun. ⚠️ Avoid femoral vessels. Wang Bing's commentary on the Su Wen: may be moxaed but not needled.",
-        "⚠️ Avoid the femoral vein and femoral artery.",
+        "Groin region; needling direction and depth not approved. Avoid the artery. Wang Bing's note to Suwen, Qifu Lun: \"may be treated with moxibustion but not needled\".",
+        "⚠️ Avoid the femoral vein and artery.",
         "Hazardous anatomy: Located in the inguinal groove directly over the FEMORAL ARTERY, femoral vein, spermatic cord (men)/round ligament (women), and ilioinguinal nerve — one of the highest-risk vascular points on the lower limb.",
         "CNT & classical contraindication: Both classical texts and modern manuals (Deadman) advise avoiding needling LR12 due to direct femoral artery/vein and spermatic cord hazard; prefer safe distal Liver points (LR3/LR8)."
       ],
@@ -2287,41 +2316,11 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
       "expect": [
-        "Inferior to pubic tubercle; perpendicular 0.5-0.8 cun. ⚠️ Avoid femoral vessels."
+        "Groin region; needling direction and depth not approved. Avoid the artery. Wang Bing's note to Suwen, Qifu Lun: \"may be treated with moxibustion but not needled\".",
+        "⚠️ Avoid the femoral vein and artery."
       ]
-    },
-    {
-      "item_id": "package17.batch4.LR12.danger",
-      "op": "deepen",
-      "record_id": "LR12",
-      "field": "danger",
-      "value": [
-        "Femoral artery immediately medial — palpate and avoid.",
-        "EXTREME VASCULAR RISK: Directly overlies femoral artery/vein and spermatic cord — generally contraindicated for needling in modern clinical practice."
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
-          "locator": "Point Anatomy & Cautions",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "guideline",
-          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
-          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "who",
-          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
-          "locator": "Standard Anatomical Localization",
-          "verified_at": "2026-12-18"
-        }
-      ],
-      "reason": "Append concise high-risk neurovascular/joint/pregnancy warning while preserving existing danger items."
     },
     {
       "item_id": "package17.batch4.LR12.sources",

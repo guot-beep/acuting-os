@@ -81,7 +81,7 @@
         "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
         "⚠️ 孕婦嚴禁針刺！",
         "直刺過深有刺破肺尖致氣胸風險。",
-        "孕婦嚴禁針刺（肩井穴降氣下行，針刺極易激發強烈宮縮致流產或早產）。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。",
         "嚴禁向肺尖方向垂直深刺！安全潔針技術（CCAHM CNT 第 7 版／Peuker 解剖安全原則）：以押手捏起上斜方肌肌腹使其脫離胸廓，沿前後向斜刺或橫刺並嚴格限於捏起肌腹內，深度須依個別體型評估。",
         "紅旗與急診處置：針刺當下或拔針後數小時至 72 小時以上出現胸痛、吸氣加劇之胸膜痛、呼吸困難、持續乾咳或心搏過速 -> 高度懷疑氣胸，切勿觀望，立即撥打 911 送急診影像評估。"
       ],
@@ -145,9 +145,9 @@
         "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
         "⚠️ 孕婦嚴禁針刺！",
         "直刺過深有刺破肺尖致氣胸風險。",
-        "孕婦嚴禁針刺（肩井穴降氣下行，針刺極易激發強烈宮縮致流產或早產）。"
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for GB21 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for GB21 into native patch while preserving all existing cautions_zh items.（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.GB21.cautions_en",
@@ -155,11 +155,11 @@
       "record_id": "GB21",
       "field": "cautions_en",
       "value": [
-        "Highest point of shoulder; oblique/transverse 0.3-0.5 cun within pinched upper trapezius only (NEVER perpendicular downward). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (pneumothorax risk).",
-        "⚠️ Needling is strictly contraindicated in pregnancy.",
-        "Deep perpendicular needling can puncture the lung apex and cause pneumothorax.",
-        "Strictly contraindicated in pregnancy: this point strongly directs Qi downward, and needling can trigger strong uterine contractions, miscarriage or preterm labor.",
-        "DO NOT needle deeply perpendicularly downward toward the lung apex! Safe CNT technique (CCAHM CNT 7th ed. / Peuker): grasp and lift the upper trapezius muscle belly away from the thorax with the non-needling hand and needle obliquely/transversely (anterior-to-posterior or posterior-to-anterior) strictly within the lifted muscle belly; never advance beyond individualized muscle thickness. Remove conflicting \"perpendicular 0.5–0.8 cun\" draft text.",
+        "Highest point of shoulder; needling depth not approved; follow the needling warning on this card. The lung apex lies directly beneath; do not needle deeply, to avoid pneumothorax.",
+        "⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Overly deep perpendicular insertion can puncture the lung apex and cause pneumothorax.",
+        "Contraindicated for needling during pregnancy. GB21 is traditionally listed as a forbidden acupuncture point during pregnancy, and this system maintains this pregnancy-related needling contraindication.",
+        "DO NOT needle deeply perpendicularly downward toward the lung apex! Safe CNT technique (CCAHM CNT 7th ed. / Peuker): grasp and lift the upper trapezius muscle belly away from the thorax with the non-needling hand and needle obliquely/transversely (anterior-to-posterior or posterior-to-anterior) strictly within the lifted muscle belly; never advance beyond individualized muscle thickness.",
         "RED FLAGS & EMERGENCY ACTION: Chest pain, sharp pleuritic pain, dyspnea, persistent cough, tachycardia, or unilateral decreased breath sounds during or up to 72+ hours after needling -> SUSPECT PNEUMOTHORAX, DO NOT WAIT, CALL 911 / IMMEDIATE ED CHEST IMAGING."
       ],
       "sources": [
@@ -219,9 +219,12 @@
         }
       ],
       "expect": [
-        "Highest point of shoulder; perpendicular 0.5-0.8 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (pneumothorax risk)."
+        "Highest point of shoulder; needling depth not approved; follow the needling warning on this card. The lung apex lies directly beneath; do not needle deeply, to avoid pneumothorax.",
+        "⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Overly deep perpendicular insertion can puncture the lung apex and cause pneumothorax.",
+        "Contraindicated for needling during pregnancy. GB21 is traditionally listed as a forbidden acupuncture point during pregnancy, and this system maintains this pregnancy-related needling contraindication."
       ],
-      "reason": "Correct unsafe perpendicular insertion depth in canonical GB21.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Correct unsafe perpendicular insertion depth in canonical GB21.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.GB21.sources",
@@ -350,7 +353,7 @@
       "record_id": "ST12",
       "field": "cautions_zh",
       "value": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）—— 嚴格控制在 0.3–0.5 吋",
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）；課件的 0.3–0.5 吋僅留考試註記，未核准為安全深度",
         "避開鎖骨下動脈（課件明列 Avoid Artery）",
         "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。",
         "嚴禁深部直刺；多數 CNT 安全規範僅限淺斜刺或改以指壓／非侵入療法，務必避開動脈搏動並嚴防向鎖骨後下方深探。",
@@ -395,11 +398,11 @@
         }
       ],
       "expect": [
-        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）—— 嚴格控制在 0.3–0.5 吋",
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列 Could puncture lung）；課件的 0.3–0.5 吋僅留考試註記，未核准為安全深度",
         "避開鎖骨下動脈（課件明列 Avoid Artery）",
         "⚠️ 嚴禁向內深刺以免刺傷肺尖致氣胸。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for ST12 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for ST12 into native patch while preserving all existing cautions_zh items.（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.ST12.cautions_en",
@@ -407,9 +410,9 @@
       "record_id": "ST12",
       "field": "cautions_en",
       "value": [
-        "Supraclavicular fossa midpoint; shallow oblique 0.2-0.3 cun or non-invasive acupressure only (NEVER deep perpendicular over lung apex/subclavian vessels). ⚠️ Deep insertion risks pneumothorax.",
+        "Supraclavicular fossa midpoint; needling depth not approved; follow the needling warning on this card. ⚠️ Deep needling can puncture the lung and cause pneumothorax (course text: \"Could puncture lung\"). The course figure of 0.3–0.5 inch is kept as an exam note only and is not approved as a safe depth.",
         "Avoid the subclavian artery (course text: \"Avoid Artery\").",
-        "⚠️ Never needle deeply inward: risk of puncturing the lung apex and causing pneumothorax.",
+        "⚠️ Deep medial insertion contraindicated: it can puncture the lung apex and cause pneumothorax.",
         "Avoid deep perpendicular insertion; many CNT safety guidelines restrict ST12 to superficial oblique insertion or palpation/acupressure/non-insertive techniques, strictly avoiding deep supraclavicular probing and arterial pulsation.",
         "RED FLAGS & EMERGENCY ACTION: Immediate or delayed chest pain/dyspnea (pneumothorax), expanding supraclavicular hematoma/bruit (subclavian injury), or sudden electric shock pain/arm weakness (brachial plexus) -> withdraw immediately; 911/ED for respiratory or vascular signs."
       ],
@@ -452,9 +455,11 @@
         }
       ],
       "expect": [
-        "Supraclavicular fossa midpoint; perpendicular 0.3-0.5 cun. ⚠️ Deep insertion risks pneumothorax."
+        "Supraclavicular fossa midpoint; needling depth not approved; follow the needling warning on this card. ⚠️ Deep needling can puncture the lung and cause pneumothorax (course text: \"Could puncture lung\"). The course figure of 0.3–0.5 inch is kept as an exam note only and is not approved as a safe depth.",
+        "Avoid the subclavian artery (course text: \"Avoid Artery\").",
+        "⚠️ Deep medial insertion contraindicated: it can puncture the lung apex and cause pneumothorax."
       ],
-      "reason": "Correct unsafe perpendicular insertion depth in canonical ST12.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Correct unsafe perpendicular insertion depth in canonical ST12.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.ST12.sources",
@@ -3318,10 +3323,10 @@
       "record_id": "ST1",
       "field": "cautions_en",
       "value": [
-        "Between eyeball & infraorbital margin; perpendicular 0.3-0.7 cun. ⚠️ Avoid deep orbital insertion.",
-        "Not recommended to moxa (listed in the course text).",
-        "Press after withdrawing the needle to prevent bruising around the eye.",
-        "⚠️ Never needle deeply into the orbit: risk of injuring the eyeball or optic nerve.",
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured.",
         "SPECIALIST-ONLY ADVANCED POINT: Patient gazes upward (or eyes closed), gently push eyeball slightly upward and slide fine needle slowly along the inferior bony orbital rim — ZERO lifting/thrusting/twirling, NO electroacupuncture, NO moxibustion; press firmly with sterile cotton upon withdrawal; AVOID in anticoagulated/antiplatelet patients, glaucoma, high myopia, or non-specialist hands (prefer safer distal/extra-orbital points).",
         "RED FLAGS & EMERGENCY ACTION: Acute eye pain, proptosis/rapid orbital swelling, vision loss/blurring, or diplopia -> IMMEDIATE 911 / EMERGENCY OPHTHALMOLOGY."
       ],
@@ -3358,9 +3363,13 @@
         }
       ],
       "expect": [
-        "Between eyeball & infraorbital margin; perpendicular 0.3-0.7 cun. ⚠️ Avoid deep orbital insertion."
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured."
       ],
-      "reason": "Deepen ST1.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen ST1.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch1_native.ST1.sources",
@@ -3840,8 +3849,8 @@
       "record_id": "LR13",
       "field": "cautions_en",
       "value": [
-        "Lower border of 11th rib end; shallow oblique 0.3-0.5 cun along abdominal wall after palpation (NEVER deep perpendicular over liver/spleen). ⚠️ Avoid liver/spleen puncture.",
-        "⚠️ Avoid deep needling into the liver (right) or spleen (left).",
+        "Lower border of 11th rib end; needling depth not approved; follow the needling warning on this card. The liver (right) and spleen (left) lie beneath; deep needling is especially prohibited when either is enlarged.",
+        "⚠️ Avoid the liver (right) and spleen (left); no deep needling.",
         "Palpate costal margin for hepatomegaly/splenomegaly BEFORE needling; prefer shallow oblique/transverse insertion along the abdominal wall rather than deep perpendicular insertion, especially on the left side or in thin/anticoagulated patients.",
         "RED FLAGS & EMERGENCY ACTION: Acute RUQ/LUQ abdominal pain, left shoulder-tip referred pain (Kehr sign — splenic bleed!), abdominal rigidity, or hypotension/tachycardia -> immediate 911/ED."
       ],
@@ -3872,9 +3881,10 @@
         }
       ],
       "expect": [
-        "Lower border of 11th rib end; perpendicular 0.8-1.0 cun. ⚠️ Avoid liver/spleen puncture."
+        "Lower border of 11th rib end; needling depth not approved; follow the needling warning on this card. The liver (right) and spleen (left) lie beneath; deep needling is especially prohibited when either is enlarged.",
+        "⚠️ Avoid the liver (right) and spleen (left); no deep needling."
       ],
-      "reason": "Correct unsafe perpendicular insertion depth in canonical LR13.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Correct unsafe perpendicular insertion depth in canonical LR13.cautions_en[0] and pair with P17 Batch 1 CNT guidance & red flags in 1:1 length parity with cautions_zh. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.LR13.sources",
@@ -4011,9 +4021,9 @@
       "record_id": "LR14",
       "field": "cautions_en",
       "value": [
-        "6th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax/liver risk). Seek immediate care for chest pain or breathing difficulty.",
-        "⚠️ Never needle deeply and perpendicularly: risk of pneumothorax or injury to the liver or spleen.",
-        "REPLACE UNSAFE PERPENDICULAR DRAFT: Needle STRICTLY OBLIQUELY OR TRANSVERSELY (subcutaneously along the 6th rib/intercostal space) — NEVER perpendicular insertion at LR14!",
+        "6th intercostal space; oblique 0.3-0.5 cun. Avoid deep needling in the chest and hypochondriac region; chest pain or difficulty breathing needs immediate medical care.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can cause pneumothorax or injure the liver or spleen.",
+        "Needle STRICTLY OBLIQUELY OR TRANSVERSELY (subcutaneously along the 6th rib/intercostal space) — NEVER perpendicular insertion at LR14!",
         "RED FLAGS & EMERGENCY ACTION: Chest/costal pleuritic pain, dyspnea (pneumothorax), or acute RUQ/LUQ pain with hypotension (hepatic/splenic hemorrhage) -> immediate 911/ED."
       ],
       "sources": [
@@ -4049,9 +4059,10 @@
         }
       ],
       "expect": [
-        "6th intercostal space; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax/liver risk)."
+        "6th intercostal space; oblique 0.3-0.5 cun. Avoid deep needling in the chest and hypochondriac region; chest pain or difficulty breathing needs immediate medical care.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can cause pneumothorax or injure the liver or spleen."
       ],
-      "reason": "Deepen LR14.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen LR14.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.LR14.sources",
@@ -4183,8 +4194,8 @@
       "record_id": "SP21",
       "field": "cautions_en",
       "value": [
-        "6th intercostal space on mid-axillary line; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk).",
-        "⚠️ Never needle deeply and perpendicularly: risk of puncturing the lung and causing pneumothorax.",
+        "6th intercostal space on mid-axillary line; oblique 0.3-0.5 cun. Deep needling is strictly prohibited, to avoid puncturing the lung.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
         "Strictly shallow OBLIQUE or TRANSVERSE insertion along the rib/intercostal space ONLY; NEVER perpendicular deep insertion.",
         "RED FLAGS & EMERGENCY ACTION: Lateral chest pain, dyspnea, cough -> immediate 911/ED for suspected pneumothorax."
       ],
@@ -4215,9 +4226,10 @@
         }
       ],
       "expect": [
-        "6th intercostal space on mid-axillary line; oblique 0.5-0.8 cun. ⚠️ Deep perpendicular insertion contraindicated (pneumothorax risk)."
+        "6th intercostal space on mid-axillary line; oblique 0.3-0.5 cun. Deep needling is strictly prohibited, to avoid puncturing the lung.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
       ],
-      "reason": "Deepen SP21.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen SP21.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）"
     },
     {
       "item_id": "package17.batch1_native.SP21.sources",
@@ -4264,7 +4276,7 @@
       "field": "danger",
       "value": [
         "PREGNANCY CONTRAINDICATION (Traditional TCM / CCAHM CNT / NCBAHM Exam Standard): Classically classified as a \"forbidden point\" in pregnancy (strongly moves Qi/Blood; reserved only for trained labor induction). Evidence-tier note: modern systematic reviews (Park 2014; Carr 2015; Clarkson 2015) found no statistically elevated miscarriage rate in trials including LI4, YET standard clinical governance, informed consent, and US board/CNT rules STILL prohibit routine LI4 needling in pregnancy.",
-        "RADIAL ARTERY (deep branch diving between 1st and 2nd metacarpals to form deep palmar arch) and superficial radial nerve branches -> deep wrist-angled or 2–3 cun through-needling risks deep palmar hematoma (especially on anticoagulants!)."
+        "RADIAL ARTERY (deep branch diving between 1st and 2nd metacarpals to form deep palmar arch) and superficial radial nerve branches -> deep wrist-angled or through-needling risks deep palmar hematoma (especially on anticoagulants!)."
       ],
       "sources": [
         {
@@ -4586,9 +4598,9 @@
       "record_id": "SP6",
       "field": "cautions_en",
       "value": [
-        "3 cun above medial malleolus; perpendicular 0.8-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
-        "⚠️ Strictly contraindicated in pregnancy: needling can trigger uterine contractions and miscarriage.",
-        "Strictly contraindicated in pregnancy: the three foot Yin channels meet here, and needling can trigger strong contractions, miscarriage or preterm labor.",
+        "Needling and moxa are contraindicated in pregnancy.",
+        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
+        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth.",
         "Avoid during routine pregnancy care; palpate and avoid visible saphenous varicosities; insert just posterior to the medial border of the tibia without deep aggressive posterior probing into the posterior tibial neurovascular bundle; caution in lower-extremity DVT, severe peripheral arterial disease (PAD), or lymphedema.",
         "RED FLAGS & EMERGENCY ACTION: Unilateral calf swelling/warmth/erythema (rule out DVT — never needle or massage!), radiating electric shock into sole of foot (tibial nerve -> withdraw immediately), or obstetric warning signs in pregnancy."
       ],
@@ -4631,9 +4643,12 @@
         }
       ],
       "expect": [
-        "3 cun above medial malleolus; perpendicular 0.8-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+        "Needling and moxa are contraindicated in pregnancy.",
+        "3 cun above medial malleolus; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY (needling may readily trigger uterine contractions and miscarriage).",
+        "Needling is strictly contraindicated in pregnancy: this point joins the three leg Yin channels, and needling may trigger strong uterine contractions leading to miscarriage or preterm birth."
       ],
-      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen SP6.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch1_native.SP6.sources",

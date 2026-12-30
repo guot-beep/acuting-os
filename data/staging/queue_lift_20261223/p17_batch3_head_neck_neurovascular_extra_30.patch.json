@@ -197,12 +197,13 @@
       "record_id": "ST5",
       "field": "cautions_en",
       "value": [
-        "Anterior to angle of mandible; perpendicular 0.3-0.5 cun. Avoid facial vessels.",
-        "Avoid the facial artery and vein.",
+        "Avoid the facial artery; its pulse is palpable at the point (course text: \"Avoid the artery\"). Oblique 0.3-0.5 cun.",
+        "Anterior to angle of mandible. Avoid facial vessels.",
         "Palpate and avoid the facial artery pulse before insertion; compress promptly upon withdrawal to prevent facial hematoma, especially in anticoagulated patients."
       ],
       "expect": [
-        "Anterior to angle of mandible; perpendicular 0.3-0.5 cun. Avoid facial vessels."
+        "Avoid the facial artery; its pulse is palpable at the point (course text: \"Avoid the artery\"). Oblique 0.3-0.5 cun.",
+        "Anterior to angle of mandible. Avoid facial vessels."
       ],
       "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
       "sources": [
@@ -224,7 +225,8 @@
           "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2003 Jun;21(1-2):2-8 (head and neck anatomy)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12924840/"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch3.ST5.cautions_zh",
@@ -1475,13 +1477,13 @@
       "record_id": "GV14",
       "field": "cautions_en",
       "value": [
-        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun. Avoid deep needling at the cervicothoracic junction; use caution in patients with spinal disease.",
+        "Below C7 spinous process; slightly superior-oblique 0.5-1.0 cun.",
         "Insert slightly obliquely superiorly or at conservative midline depth strictly superficial to the ligamentum flavum; avoid deep perpendicular thrusting, especially in anticoagulated patients (spinal epidural hematoma hazard!)."
       ],
       "expect": [
-        "Below C7 spinous process; perpendicular/slightly upward 0.5-1.0 cun."
+        "Below C7 spinous process; slightly superior-oblique 0.5-1.0 cun."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-24 Claude:英文第一行只有定位與深度,補上中文第一條警告的英文。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
       "sources": [
         {
           "type": "who",
@@ -1790,15 +1792,17 @@
       "record_id": "HT1",
       "field": "cautions_en",
       "value": [
-        "Axillary fossa location; avoid axillary artery and median/ulnar nerves.",
-        "Swollen local lymph nodes must be evaluated first.",
-        "In the hollow of the axilla; avoid the axillary artery and the median and ulnar nerves.",
+        "Near the axillary artery and brachial plexus; avoid deep needling and strong stimulation.",
+        "Enlarged local lymph nodes need evaluation first.",
+        "In the axillary fossa, avoid the axillary artery and the median and ulnar nerves; do not needle without professional assessment. Depth not approved.",
         "Palpate and displace the axillary artery carefully; needle conservatively WITHOUT deep medial/posterior probing; avoid vigorous manipulation or electroacupuncture; contraindicated in axillary lymphedema/post-axillary lymph node dissection!"
       ],
       "expect": [
-        "Axillary fossa location; avoid axillary artery and median/ulnar nerves."
+        "Near the axillary artery and brachial plexus; avoid deep needling and strong stimulation.",
+        "Enlarged local lymph nodes need evaluation first.",
+        "In the axillary fossa, avoid the axillary artery and the median and ulnar nerves; do not needle without professional assessment. Depth not approved."
       ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:卡上針法 0.3–0.5 寸、課件 0.5–1.0 寸互相打架,等 SOL(N6-Q4);英文先不印較深的數字。",
+      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。 2026-12-24 Claude:卡上針法 0.3–0.5 寸、課件 0.5–1.0 寸互相打架,等 SOL(N6-Q4);英文先不印較深的數字。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
       "sources": [
         {
           "type": "who",
@@ -1840,15 +1844,15 @@
       "value": [
         "腋動脈與神經叢附近，避免深刺和強刺激",
         "局部淋巴結腫大需先評估。",
-        "腋窩凹陷處，直刺 0.5-1.0 寸；避開腋動脈及正中、尺神經。",
+        "腋窩凹陷處，避開腋動脈及正中、尺神經；未完成專業評估不針刺，深度未核准。",
         "必先觸診避開腋動脈搏動並保守進針，嚴禁向內側胸壁深刺（防氣胸與臂神經叢傷）；乳癌腋窩淋巴結清掃後淋巴水腫患肢禁針！"
       ],
       "expect": [
         "腋動脈與神經叢附近，避免深刺和強刺激",
         "局部淋巴結腫大需先評估。",
-        "腋窩凹陷處，直刺 0.5-1.0 寸；避開腋動脈及正中、尺神經。"
+        "腋窩凹陷處，避開腋動脈及正中、尺神經；未完成專業評估不針刺，深度未核准。"
       ],
-      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
+      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。（2026-12-29 重接:保留線上 SOL 裁過的現值,只接新句）",
       "sources": [
         {
           "type": "who",
@@ -1935,92 +1939,6 @@
       "value": [
         "MEDIAN NERVE lies directly between the palmaris longus and flexor carpi radialis tendons, with anterior interosseous vessels deep."
       ],
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
-          "url": "https://iris.who.int/handle/10665/353407"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
-          "url": "https://www.ccahm.org/"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
-        },
-        {
-          "type": "pubmed",
-          "id": "39460372",
-          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch3.PC6.cautions_en",
-      "op": "deepen",
-      "record_id": "PC6",
-      "field": "cautions_en",
-      "value": [
-        "Between tendons; avoid median nerve trunk. Withdraw slightly if electric sensation occurs.",
-        "May be used for nausea in pregnancy, but only with light stimulation; be careful when combining it with other strongly stimulating points.",
-        "Between the palmaris longus and flexor carpi radialis tendons; avoid the median nerve trunk and withdraw slightly if tingling or an electric sensation occurs.",
-        "Insert smoothly between tendons without aggressive lifting/thrusting; if sharp electric-shock pain radiates into digits 1–3 (direct median nerve contact!), immediately withdraw slightly to avoid iatrogenic median neurapraxia."
-      ],
-      "expect": [
-        "Between tendons; avoid median nerve trunk. Withdraw slightly if electric sensation occurs."
-      ],
-      "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
-      "sources": [
-        {
-          "type": "who",
-          "id": "WHO-WPRO-2008",
-          "locator": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
-          "url": "https://iris.who.int/handle/10665/353407"
-        },
-        {
-          "type": "guideline",
-          "id": "CCAHM-CNT-7E",
-          "locator": "CCAHM Clean Needle Technique Manual, 7th Edition",
-          "url": "https://www.ccahm.org/"
-        },
-        {
-          "type": "pubmed",
-          "id": "14740809",
-          "locator": "Peuker E, Cummings M. Acupunct Med. 2003 Dec;21(4):122-132 (upper and lower extremity anatomy)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/14740809/"
-        },
-        {
-          "type": "pubmed",
-          "id": "39460372",
-          "locator": "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention)",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/39460372/"
-        }
-      ]
-    },
-    {
-      "item_id": "package17.batch3.PC6.cautions_zh",
-      "op": "deepen",
-      "record_id": "PC6",
-      "field": "cautions_zh",
-      "value": [
-        "針下為正中神經走行，出現電擊感屬正常，但不宜反覆強刺激以免神經損傷",
-        "孕婦可用於止嘔，但需輕刺激；合併其他強刺激穴需謹慎",
-        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。",
-        "於掌長肌與橈側腕屈肌腱間平穩進針，禁暴力提插；若出現竄向第 1–3 指之劇烈電擊痛須立即微退針避開正中神經。"
-      ],
-      "expect": [
-        "針下為正中神經走行，出現電擊感屬正常，但不宜反覆強刺激以免神經損傷",
-        "孕婦可用於止嘔，但需輕刺激；合併其他強刺激穴需謹慎",
-        "掌長肌腱與橈側腕屈肌腱之間，避開正中神經幹，刺入出現麻電感時應微退針。"
-      ],
-      "reason": "補強神經血管與潔針安全慎用條目並對齊中英陣列長度。",
       "sources": [
         {
           "type": "who",
@@ -2829,11 +2747,11 @@
       "record_id": "GB34",
       "field": "cautions_en",
       "value": [
-        "Depression anterior-inferior to fibular head; perpendicular 1.0-1.5 cun.",
-        "Insert smoothly anterior-inferior to the fibular head avoiding deep posterior probing around the fibular neck; if sharp electric shock radiates into the lateral leg/dorsum of foot, immediately withdraw and reposition to prevent common fibular nerve palsy."
+        "Depression anterior-inferior to fibular head; perpendicular 0.8-1.2 cun.",
+        "Insert smoothly anterior-inferior to the fibular head avoiding deep posterior probing around the fibular neck; if sharp electric shock radiates into the lateral leg/dorsum of foot, immediately withdraw to prevent common fibular nerve palsy."
       ],
       "expect": [
-        "Depression anterior-inferior to fibular head; perpendicular 1.0-1.5 cun."
+        "Depression anterior-inferior to fibular head; perpendicular 0.8-1.2 cun."
       ],
       "reason": "Deepen anatomical neurovascular/CNT cautions and equalize bilingual array length.",
       "sources": [
@@ -2861,7 +2779,8 @@
           "locator": "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions)",
           "url": "https://pubmed.ncbi.nlm.nih.gov/11829156/"
         }
-      ]
+      ],
+      "expect_basis": "main@658d6727"
     },
     {
       "item_id": "package17.batch3.GB34.cautions_zh",
