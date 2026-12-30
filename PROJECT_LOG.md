@@ -20,6 +20,33 @@
 - 核准檔 `data/ingest/approvals/sol_s1_live__*.json`,裁定原文 `SOL_VERDICT_S1.md`。TE14 由針刺第三批處理。
 - 還沒處理:浮小麥「抗腫瘤」段列的是麥角菌成分;ST28 考試重點的下胎盤／死胎說法(SOL HOLD)。
 
+## 2026-12-29 — 存檔穩定化:重複病例、草稿遺失、console 病人資料、英文頂端格警告(Claude;SOL CLAUDE-STABILITY-01)
+- 在 main 7e28ca4e 重現後才修。STATE-04、STATE-03、PRIV-01:edc00afd;SAFE-02:a19b43a6。SAFE-01(de87db0a)已由整合控制器併入 main,覆核 59/59、13/13、355/355。SAFE-03(GV1 英文解剖)維持 HOLD,沒動。
+- 比報告多找到的:寫進去但回應丟了會說「沒有寫入」;兩個分頁還原同一份草稿會變兩筆;SAFE-02 是 948 穴漏 912 穴,不只 GV1;草稿還原失敗時 console 會帶出一段病歷原文。
+- 測試:`scripts/test-save-idempotency.js`(進 CI)、`scripts/validate-save-integrity.js`(要瀏覽器,10 個情境)。
+- PRIV-02 只有設計稿 `docs/PRIV02_DRAFT_SAFETY_DESIGN_2026-12-29.md`,等 Ting 核准。
+- 沒動 Worker、沒部署、沒解除凍結。
+
+## 2026-12-29 — 中藥卡點名西藥、系統卻沒提醒:補 18 張 24 個旗標(Claude 主線)
+
+- 掃 366 張中藥卡的禁忌與注意,找「點名西藥類別、實跑引擎卻沒有提醒」的;115 筆候選裡有不少只是「這味藥利尿」,不是併用警告。
+- 只接原文寫明對象與後果(或明寫慎用、避免)的:麻黃、桂枝、葛根、丹參、防己、漢防己、白朮、白蒺藜、石菖蒲、辛夷、金錢草、陳皮、青皮、白前、桑枝、蓮子心、槐米、太子參。
+- 新旗標 `antihypertensive_medication_review`、`diuretic_medication_review`;新類別「利尿劑類」(5 張藥卡)。沒有借用脫水與電解質旗標,因為那會讓白朮對強的松、胰島素也跳提醒。
+- 只寫「可能與某些藥物交互作用」的 42 列 26 味沒有接,列在 `data/staging/herb_drug_alerts_20261229/QUESTIONS_FOR_SOL.md`。
+- 警語文字一字未改。`validate-interaction-check.js` 加 2 條,含負控。
+
+## 2026-12-29 — 病例頁與病人頁只在要進去時才畫(Claude;Ting「查病例列表換頁重畫的問題」,凍結例外)
+
+- 以前在別頁之間切換也會重畫藏著的病例列表。查過每一條跳進病例的路都會在到達時重畫,所以離開時那次是白做。
+- 存檔、匯入、切語言照舊立刻更新;病例 → 知識卡 → 上一頁照舊保留閱讀位置。
+- 重現:`node scripts/validate-lazy-cards-wiring.js --self-test`(30 條)。
+
+## 2026-12-29 — 換頁只畫目的地頁、對照表連結修好(Claude;Ting「繼續做派工單的 P1 架構整改」,凍結例外)
+
+- 換頁時不再重畫藏著的經脈頁、資料品質頁與穴位目錄(以前去病例頁、回首頁都會重建 947 張穴位卡)。
+- 七份 `formatCell` 收成一份;210 條穴位連結以前因為寫錯字從來沒出現,現在都能點。
+- 盤點結果與還沒做的事在 `docs/ARCHITECTURE_REMEDIATION_PLAN_2026-12-29.md` §8;重複的安全判定只列出,沒有改規則。
+
 ## 2026-12-29 — 搜尋缺口:代碼寫法、補充劑、檢查卡、藥物分類(Claude;Ting「開始做 SOL 派工單的搜尋缺口」,凍結例外)
 
 - LI-4、DU1、UB40、Ren 12、Liv 3、EXUE12 這些寫法都開到對的穴;P6 以前開三陰交,現在開內關。

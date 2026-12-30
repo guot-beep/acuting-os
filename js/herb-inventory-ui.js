@@ -518,7 +518,7 @@
   function reviewHtml() {
     try { return reviewHtmlInner(); }
     catch (e) {
-      try { console.error("半年回顧:", e); } catch (_) { /* */ }
+      try { console.error("半年回顧:", (e && e.name) || "Error"); } catch (_) { /* */ }
       return `<section class="hi-panel hi-error"><b>半年回顧算到一半出錯了</b><p>${esc(e && e.message || e)}</p><p class="hi-hint">其他分頁不受影響;沒有寫入任何東西。</p></section>`;
     }
   }
