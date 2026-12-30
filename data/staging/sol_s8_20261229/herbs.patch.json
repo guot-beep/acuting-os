@@ -1,0 +1,625 @@
+{
+ "contract": "acuting-knowledge-patch-v1",
+ "package_id": "sol_s8",
+ "batch": "herbs",
+ "branch": "claude/integration-controller-20261229",
+ "base_main_sha": "6b68814e",
+ "status": "REVIEW_ONLY",
+ "scope": "18 味中藥禁忌補英文;5 味孕期句刪去未證實的流產機制,禁用等級不變。",
+ "created_at": "2026-12-29",
+ "items": [
+  {
+   "item_id": "sol_s8.herb.chi_shi_zhi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.chi_shi_zhi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Use with caution in pregnancy.",
+    "Contraindicated in acute damp-heat diarrhea and dysentery.",
+    "Traditionally incompatible with Guan Gui (Rou Gui / Cinnamon Bark) per the Nineteen Antagonisms (Shi Jiu Wei)."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 60 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.chuan_niu_xi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.chuan_niu_xi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Contraindicated in heavy menstrual bleeding (menorrhagia)."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 61 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.chuan_xiong.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.chuan_xiong",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Use with caution in Yin deficiency with Fire exuberance and in heavy menstrual bleeding.",
+    "Use with caution in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p14"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 62 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.e_zhu.contraindications_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "herbs",
+   "record_id": "herb.e_zhu",
+   "field": "safety_info.contraindications_zh",
+   "expect": [
+    "孕婦禁用（引發子宮收縮流產）",
+    "體虛及月經過多者禁用"
+   ],
+   "expect_basis": "main@6b68814e",
+   "value": [
+    "孕婦禁用。",
+    "體虛及月經過多者禁用"
+   ],
+   "reason": "換成 SOL S8 定稿:63.1",
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 63.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.e_zhu.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.e_zhu",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Contraindicated in constitutional deficiency/debility and heavy menstrual bleeding."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 63.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.he_zi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.he_zi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in unresolved exterior patterns from external contraction (risk of trapping the pathogen).",
+    "Contraindicated in excess Heat with accumulation and stagnation."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 64 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.hong_hua.contraindications_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "herbs",
+   "record_id": "herb.hong_hua",
+   "field": "safety_info.contraindications_zh",
+   "expect": [
+    "孕婦禁用（引發子宮收縮與流產）",
+    "出血性疾病者禁用"
+   ],
+   "expect_basis": "main@6b68814e",
+   "value": [
+    "孕婦禁用。",
+    "出血性疾病者禁用"
+   ],
+   "reason": "換成 SOL S8 定稿:65.1",
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 65.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.hong_hua.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.hong_hua",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Contraindicated in bleeding disorders."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 65.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.hu_zhang.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.hu_zhang",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy (invigorates Blood and promotes menstruation).",
+    "Use with caution in Spleen-Stomach deficiency-cold with diarrhea."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 66 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.jiang_huang.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.jiang_huang",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Use with caution in Blood deficiency without Blood stasis.",
+    "Contraindicated in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 67 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.niu_xi.contraindications_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "herbs",
+   "record_id": "herb.niu_xi",
+   "field": "safety_info.contraindications_zh",
+   "expect": [
+    "孕婦禁用（引血下行引發流產）",
+    "月經過多及中氣下陷者禁用"
+   ],
+   "expect_basis": "main@6b68814e",
+   "value": [
+    "孕婦禁用。",
+    "月經過多及中氣下陷者禁用"
+   ],
+   "reason": "換成 SOL S8 定稿:68.1",
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 68.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.niu_xi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.niu_xi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Contraindicated in heavy menstrual bleeding and sinking of Middle Qi."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 68.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.ru_xiang.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.ru_xiang",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Use with caution in patients with weak Stomach prone to vomiting.",
+    "Contraindicated in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 69 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.san_leng.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.san_leng",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Contraindicated in heavy menstrual bleeding and constitutional deficiency."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 70 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.tao_ren.contraindications_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "herbs",
+   "record_id": "herb.tao_ren",
+   "field": "safety_info.contraindications_zh",
+   "expect": [
+    "孕婦禁用（具強效通經下胎作用）",
+    "便溏者慎用"
+   ],
+   "expect_basis": "main@6b68814e",
+   "value": [
+    "孕婦禁用。",
+    "便溏者慎用"
+   ],
+   "reason": "換成 SOL S8 定稿:71.1",
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 71.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.tao_ren.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.tao_ren",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Use with caution in loose stools."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p15"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 71.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.wu_ling_zhi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.wu_ling_zhi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Traditionally considered incompatible with Ren Shen (Ginseng) under the Nineteen Antagonisms (Shi Jiu Wei).",
+    "Contraindicated in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 72 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.wu_mei.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.wu_mei",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in acute common cold with exterior pattern.",
+    "Contraindicated in acute gastroenteritis presenting with an excess-Heat pattern of diarrhea or dysentery."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 73 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.wu_wei_zi.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.wu_wei_zi",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in early-stage exterior patterns (risk of trapping the pathogen).",
+    "Contraindicated in Liver Fire exuberance and excess Heat with accumulation and stagnation."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": [
+      "curriculum/herbs/materia_medica_abbreviated_chenoweth.pdf#p36"
+     ],
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 74 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.yi_mu_cao.contraindications_zh",
+   "revision": 1,
+   "op": "correct",
+   "collection": "herbs",
+   "record_id": "herb.yi_mu_cao",
+   "field": "safety_info.contraindications_zh",
+   "expect": [
+    "孕婦禁用（強效收縮子宮誘發流產）",
+    "血虛無瘀者慎用"
+   ],
+   "expect_basis": "main@6b68814e",
+   "value": [
+    "孕婦禁用。",
+    "血虛無瘀者慎用"
+   ],
+   "reason": "換成 SOL S8 定稿:75.1",
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 75.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.yi_mu_cao.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.yi_mu_cao",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Contraindicated in pregnancy.",
+    "Use with caution in Blood deficiency without Blood stasis."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 75.1",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.yu_jin.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.yu_jin",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Traditionally considered incompatible with Ding Xiang (Clove) under the Nineteen Antagonisms (Shi Jiu Wei).",
+    "Use with caution in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 76 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "item_id": "sol_s8.herb.ze_lan.contraindications_en",
+   "revision": 1,
+   "op": "fill",
+   "collection": "herbs",
+   "record_id": "herb.ze_lan",
+   "field": "safety_info.contraindications_en",
+   "expect": null,
+   "value": [
+    "Use with caution in the absence of Blood stasis.",
+    "Use with caution in pregnancy."
+   ],
+   "sources": [
+    {
+     "type": "curriculum",
+     "id": "curriculum/herbs/materia_medica_abbreviated_chenoweth.md",
+     "locator": "herb_field_sources"
+    },
+    {
+     "type": "guideline",
+     "locator": "SOL_VERDICT_S8.md S8-5 第 77 欄",
+     "verified_at": "2026-12-29"
+    }
+   ]
+  }
+ ]
+}

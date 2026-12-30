@@ -1,17 +1,16 @@
 # 統一整合佇列
 
 > 由 `node scripts/build-integration-queue.js` 產生,不要手改;正本是 `data/ingest/review_queue.json`。
-> 對照 main `7e28ca4e`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
+> 對照 main `b69fc44b`,更新 2026-12-29。唯一正式整合負責人:Claude Code(Ting 2026-12-25 裁定)。
 > **排進佇列不等於核准。** 每一條仍要逐條核准(`data/ingest/approvals/`)才入庫;治理授權不是臨床內容核准。
 
-共 53 包:待整合 26、等交件 0、已入庫 9、已取代 9、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
+共 54 包:待整合 25、等交件 0、已入庫 10、已取代 10、研究文件 9。待核准 3828 條、閘門擋下 0 條、退件 38 條、可直接入庫 0 條。
 
 ## 合併順序
 
 | 順序 | package | 分支 @ SHA | SOL / 臨床安全 / 架構 | 相依 | 會寫的正式檔 | 待核准 | 現在卡在 |
 |---|---|---|---|---|---|---|---|
 | 11 | `pregnancy_en_20261223` | main `data/staging/pregnancy_en_20261223/` | partial / pending / approved | — | `data/acupoints/361.json` | 14 | 6 條等 SOL 補裁;BL31–34 的 8 條等 Ting |
-| 12 | `bilingual_77_20261229` | `claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/` | pending / pending / pending | — | `data/pathology/condition_canon_shortlist.json`、`data/herbs/herb_canon_shortlist.json` | 77 | 等 S8 裁定,再送 Ting。畫面程式要一起上線,不然英文畫面不會變 |
 | 20 | `package07` | `antigravity/p07-herbal-safety-native-patch-20261221` @ `2491dd49` | in_review / pending / approved | — | `data/herbs/formulas.json`、`data/herbs/herb_canon_shortlist.json`、`data/pharmacology/drugs.json` | 48 | 等 SOL 與 Ting;阿托品重交稿待複審 |
 | 30 | `package17` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229` | `data/acupoints/361.json` | 107 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
 | 31 | `package17_batch2` | `claude/sol-e3-fix-20261229` @ `a766620a` | partial / pending / approved | `needling_sol_20261229`、`package17` | `data/acupoints/361.json` | 131 | 題組 N1–N6 已裁;等 needling_sol_20261229 入庫後換現值、重出稿再送 Ting |
@@ -64,6 +63,7 @@
 | `package12_taxonomy_reconciliation` `antigravity/p12-taxonomy-reconciliation-20261217` @ `e19b7a43` | package12_atomic |
 | `package12_main_safety_zh` `antigravity/p12-main65-safety-zh-translation-20261221` @ `387e9213` | c2_live_drug_monitoring_20261224、c3_live_drug_safety_20261224 |
 | `needling_direction_20261222` main `data/staging/needling_direction_20261222/` | needling_sol_20261229(SOL N1-Q3:SI14 改 0.3–0.6 寸、CV16 改皮下斜刺;原稿不要再套) |
+| `bilingual_77_20261229` `claude/integration-controller-20261229` `data/staging/bilingual_77_20261229/` | sol_s8 |
 | P07、P13、P14、P17、P18(第 2–6 批)、P21 在 Antigravity 分支上的原始 patch | main 上的修正稿 `data/staging/queue_lift_20261223/`(各包 `claude_lift`)。P07 的中藥那份、P17 第 2 批的緊急更正沒有修正稿,仍用分支上的 |
 | P17 分支上的 `p17_urgent_sibling_safety_corrections.patch.json`(現在會被擋 8 條) | main 同名檔 `queue_lift_20261223/`(擋下 0) |
 | `data/staging/queue_lift_20261222/` 全部 3 份 | `queue_lift_20261223/` |
@@ -89,6 +89,7 @@
 - `sol_e4_20261229`:`7d997e7e`
 - `needling_sol_20261229`:`6df12252`
 - `sol_redflags_20261229`:`6df12252`
+- `sol_s8`:`97de3cf7`
 - P20 三張補充劑(鉀、左旋麩醯胺酸、左旋離胺酸):`0674374a`
 - P08 衛教模組 4 個進資料庫,沒有接畫面:`c609e3cb`、`c3366eb4`
 - P21 灸法 54 條:線上已有(`03e1d73b`),不採用
@@ -104,7 +105,6 @@
 - `codex/p09-global-integration-20261224` @ `7ba99ba6`、`codex/p11-school-study` @ `6032db65`:跟 main 比沒有檔案差異,不用併
 - `claude/c8-rev2-rollback-20261224` @ `d13277a7`:退回用,不是候選
 - AcuTing Play:不在這次授權範圍
-- `antigravity/ag-20261229-autonomous-qa-fixes` @ `de87db0a`:驗收通過,已併進 `claude/integration-controller-20261229`,等 Ting 同意上 main
 - `claude/supp-three-pairs-20261229` @ `981779c2`:三組補充劑提醒,已上 main
 - `claude/sol-e3-fix-20261229` @ `a1333dab`:E1–E5 待審稿與第十八到二十輪交接,主線負責
 - `claude/arch-remediation-20261229`:搜尋修正已上 main;`codex/sol-ui-c517` @ `73635d61`:畫面整改,由該視窗負責,動 app.js

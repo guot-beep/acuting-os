@@ -8,7 +8,7 @@
   "items": [
     {
       "item_id": "package22.batch2.exam.neer_impingement",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.neer_impingement",
       "record": {
@@ -35,8 +35,8 @@
         "positive_finding_zh": "被動抬高患臂時重現病人熟悉的肩部疼痛。陽性不能單獨確定受損組織，陰性亦不能排除旋轉肌袖病變。",
         "limitations_en": "Meta-analysis (Hegedus 2012, PMID 22773322) found pooled sensitivity 72% and specificity 60% for subacromial impingement. No single shoulder physical exam test establishes a pathognomonic diagnosis; combine with Hawkins-Kennedy, painful arc, resisted strength testing, and clinical history. Common confounders include adhesive capsulitis, osteoarthritis, and labral pathology.",
         "limitations_zh": "統合分析顯示對肩峰下夾擠的合併敏感度為 72%、特異度為 60%（Hegedus 2012，PMID 22773322）。任何單一肩部理學檢查皆不足以單獨判定特定病灶，須合併 Hawkins-Kennedy、疼痛弧、阻力肌力測試與完整病史判讀；關節囊沾黏、關節炎及盂唇病變皆可造成假陽性。",
-        "cautions_en": "Do not perform this provocative test in suspected acute fracture, dislocation, or gross shoulder instability. In patients with severe osteoporosis or following shoulder surgery, respect movement restrictions and guidance from the treating medical team. Stop immediately if severe pain or abnormal resistance occurs.",
-        "cautions_zh": "疑似急性骨折、脫臼或明顯肩關節不穩定者，不應進行本誘發試驗。嚴重骨質疏鬆或肩部術後患者，須依活動限制及相關醫療團隊指示評估。任何劇痛或異常阻力出現時立即停止。",
+        "cautions_en": "Do not perform this provocative test when an acute shoulder fracture, unreduced dislocation, or significant joint instability is suspected. Follow postoperative movement restrictions established by the surgical or rehabilitation team. Do not force shoulder movement; stop immediately if severe pain occurs. (General clinical safety principle; no test-specific literature.)",
+        "cautions_zh": "疑似急性肩部骨折、尚未復位的脫臼或明顯關節不穩定時，不應進行本誘發試驗。術後病人須遵守外科或復健團隊的活動限制，不可強迫肩關節活動；若出現劇痛，立即停止。（無專屬文獻，一般臨床安全原則）",
         "accuracy": {
           "sensitivity": "72%",
           "specificity": "60%",
@@ -64,12 +64,6 @@
             {
               "source": "pm_hegedus2012",
               "quote_en": "Combinations of ShPE tests provide better accuracy, but marginally so. These findings seem to provide support for stressing a comprehensive clinical examination including history and physical examination."
-            }
-          ],
-          "cautions_en": [
-            {
-              "source": "sp_rotator_cuff_anat",
-              "quote_en": "The glenohumeral joint is a ball-and-socket joint composed of a large spherical humeral head and a relatively small glenoid cavity. This configuration provides substantial mobility but limited intrinsic stability."
             }
           ]
         },
@@ -105,7 +99,7 @@
     },
     {
       "item_id": "package22.batch2.exam.hawkins_kennedy",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.hawkins_kennedy",
       "record": {
@@ -132,8 +126,8 @@
         "positive_finding_zh": "被動內旋時重現病人熟悉的肩部疼痛。陽性不能單獨判定肩峰下疼痛症候群，陰性亦不能排除旋轉肌袖病變。",
         "limitations_en": "Meta-analysis (Hegedus 2012, PMID 22773322) reported pooled sensitivity 79% and specificity 59% for subacromial impingement. Low specificity means a single positive test cannot establish a pathognomonic diagnosis; combine with painful arc, Neer sign, resisted strength testing, and patient history.",
         "limitations_zh": "統合分析顯示對肩峰下夾擠的合併敏感度為 79%、特異度為 59%（Hegedus 2012，PMID 22773322）。特異度偏低故單一陽性絕不可視為獨立判定依據，須搭配疼痛弧、Neer 徵象、肌力測試與病史綜合判讀。",
-        "cautions_en": "Do not perform this test in suspected acute fracture, shoulder dislocation, or gross instability. Follow postoperative movement restrictions specified by the surgical team. Do not apply forceful internal rotation; stop immediately if severe pain or abnormal resistance occurs.",
-        "cautions_zh": "疑似急性骨折、肩關節脫臼或明顯不穩定者禁測。肩部術後須遵守手術團隊的活動限制。不可施加強力內旋；出現劇痛或異常阻力時立即停止。",
+        "cautions_en": "Do not perform this provocative test when an acute shoulder fracture, unreduced dislocation, or significant joint instability is suspected. Follow postoperative movement restrictions, do not force shoulder internal rotation, and stop immediately if severe pain occurs. (General clinical safety principle; no test-specific literature.)",
+        "cautions_zh": "疑似急性肩部骨折、尚未復位的脫臼或明顯關節不穩定時，不應進行本誘發試驗。遵守術後活動限制，不可強迫肩關節內旋；若出現劇痛，立即停止。（無專屬文獻，一般臨床安全原則）",
         "accuracy": {
           "sensitivity": "79%",
           "specificity": "59%",
@@ -161,12 +155,6 @@
             {
               "source": "pm_hegedus2012",
               "quote_en": "Combinations of ShPE tests provide better accuracy, but marginally so. These findings seem to provide support for stressing a comprehensive clinical examination including history and physical examination."
-            }
-          ],
-          "cautions_en": [
-            {
-              "source": "sp_rotator_cuff_anat",
-              "quote_en": "The glenohumeral joint is a ball-and-socket joint composed of a large spherical humeral head and a relatively small glenoid cavity. This configuration provides substantial mobility but limited intrinsic stability."
             }
           ]
         },
@@ -202,7 +190,7 @@
     },
     {
       "item_id": "package22.batch2.exam.empty_can_jobe",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.empty_can_jobe",
       "record": {
@@ -229,8 +217,8 @@
         "positive_finding_zh": "抵抗向下阻力時出現無力、疼痛或兩者併見。在 80 位以 MRI 為參考標準的肩痛世代研究中（PMID 37547080），單臂以無力判定具最高敏感度（84.4%），雙臂以無力併疼痛判定具最高特異度（66.7%）。",
         "limitations_en": "In an MRI-referenced study of 80 patients with shoulder pain, 32 had full-thickness supraspinatus tears. Single-arm and double-arm Jobe testing showed accuracy of 46.25%–60%, sensitivity of 46.9%–84.4%, specificity of 25%–66.7%, and a maximum positive likelihood ratio of 1.5. Pain-related inhibition may mimic true weakness, and a normal result does not exclude a tear. Suspected full-thickness tears warrant medical evaluation to determine appropriate imaging.",
         "limitations_zh": "一項包括 80 位肩痛患者的 MRI 對照研究中，32 位有棘上肌全層撕裂。單臂及雙臂 Jobe 試驗之準確度為 46.25%–60%、敏感度 46.9%–84.4%、特異度 25%–66.7%，最高陽性似然比為 1.5。疼痛造成的肌力抑制可能模擬真正無力，正常結果亦不能排除撕裂。疑有全層撕裂時，應轉介醫療評估，由醫師決定適當影像檢查。",
-        "cautions_en": "Apply gradual isometric resistance only; stop immediately if acute severe pain or glenohumeral instability/giving-way occurs, and avoid in acute shoulder trauma or suspected fracture.",
-        "cautions_zh": "僅施予漸進等長阻力；遇急性劇痛或肩關節不穩失力立即停止，急性肩外傷或疑似骨折者禁測。",
+        "cautions_en": "Do not perform this resisted test when an acute shoulder fracture, unreduced dislocation, or significant joint instability is suspected. Follow postoperative resistance and movement restrictions. Do not apply forced resistance; stop immediately if severe pain occurs. (General clinical safety principle; no test-specific literature.)",
+        "cautions_zh": "疑似急性肩部骨折、尚未復位的脫臼或明顯關節不穩定時，不應進行本抗阻試驗。遵守術後抗阻及活動限制，不可強行施加阻力；若出現劇痛，立即停止。（無專屬文獻，一般臨床安全原則）",
         "accuracy": {
           "sensitivity": "46.9%–84.4%",
           "specificity": "25%–66.7%",
@@ -262,12 +250,6 @@
             {
               "source": "pm_jobe2023",
               "quote_en": "Double-arm testing with pain had the highest accuracy (60%), with the highest positive likelihood ratio (1.5)."
-            }
-          ],
-          "cautions_en": [
-            {
-              "source": "sp_rotator_cuff_anat",
-              "quote_en": "Rotator cuff pathology is a frequent cause of shoulder pain, weakness, impaired overhead function, and glenohumeral instability."
             }
           ]
         },
@@ -517,7 +499,7 @@
     },
     {
       "item_id": "package22.batch2.exam.phalen_test",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.phalen_test",
       "record": {
@@ -543,8 +525,8 @@
         "positive_finding_zh": "60 秒內於正中神經支配區（掌側拇指、食指、中指及無名指橈側半）誘發麻木或針刺感。陰性結果絕不可排除腕隧道症候群。",
         "limitations_en": "A 2023 meta-analysis of seven studies involving 604 patients found pooled sensitivity of 0.57 (95% CI 0.44–0.68) and specificity of 0.67 (95% CI 0.52–0.79). The Phalen test cannot independently confirm or exclude carpal tunnel syndrome. Integrate history, sensorimotor examination, and clinical assessment tools such as CTS-6, with electrodiagnostic or other testing when indicated.",
         "limitations_zh": "2023 年包含 7 項研究、604 位患者的統合分析顯示，Phalen 試驗合併敏感度為 0.57（95% CI 0.44–0.68），特異度為 0.67（95% CI 0.52–0.79）。不能單獨用於判定或排除腕隧道症候群。應結合病史、感覺運動檢查及 CTS-6 等臨床評估工具；必要時進行神經傳導或其他檢查。",
-        "cautions_en": "Do not perform this provocative maneuver in suspected acute wrist fracture or gross joint instability. Do not force wrist flexion in patients with severe arthritis or restricted wrist movement. Stop immediately if severe pain or marked symptom aggravation occurs.",
-        "cautions_zh": "疑似急性腕部骨折或明顯關節不穩定者，不應進行本誘發試驗。重度腕關節炎或屈腕受限者不可強行屈曲；若出現劇痛或明顯症狀加重，立即停止。",
+        "cautions_en": "Do not perform this provocative test if an acute wrist fracture or significant joint instability is suspected. Do not force wrist flexion in patients with severe wrist arthritis or restricted wrist flexion. Stop immediately if severe pain or marked symptom aggravation occurs. (General clinical safety principle; no test-specific literature.)",
+        "cautions_zh": "疑似急性腕部骨折或明顯關節不穩定者，不應進行本誘發試驗。重度腕關節炎或屈腕受限者不可強行屈曲；若出現劇痛或明顯症狀加重，立即停止。（無專屬文獻，一般臨床安全原則）",
         "accuracy": {
           "sensitivity": "0.57",
           "specificity": "0.67",
@@ -621,7 +603,7 @@
     },
     {
       "item_id": "package22.batch2.exam.tinel_wrist",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.tinel_wrist",
       "record": {
@@ -647,8 +629,8 @@
         "positive_finding_zh": "向遠端正中神經支配指（拇指、食指、中指或無名指橈側）放射之觸電感或麻刺感。因敏感度偏低至中等，陰性結果絕不可排除腕隧道症候群。",
         "limitations_en": "A 2026 meta-analysis of 16 studies involving 2,471 participants reported pooled sensitivity and specificity of 62.1% and 78.9% for reflex hammer percussion, compared with 40.0% and 86.1% for fingertip percussion. Percussion technique affects diagnostic accuracy. A negative result does not exclude carpal tunnel syndrome. Integrate comprehensive clinical assessment and electrodiagnostic testing when indicated.",
         "limitations_zh": "2026 年涵蓋 16 項研究、2,471 位參與者的統合分析顯示，叩診錘組合併敏感度為 62.1%、特異度為 78.9%；指腹叩擊組分別為 40.0% 及 86.1%。不同叩擊方式會影響診斷效度。陰性不能排除腕隧道症候群，應結合完整臨床評估，必要時進行神經傳導檢查。",
-        "cautions_en": "Use gentle percussion only, avoiding open wounds, acute fractures, and infected areas. Stop immediately if severe pain or marked symptom aggravation occurs. Do not base the diagnosis or surgical decision on Tinel sign alone.",
-        "cautions_zh": "僅施以輕柔叩擊，避開開放傷口、急性骨折及感染部位。若誘發劇痛或明顯症狀加重，立即停止。不可單憑 Tinel 徵象決定診斷或手術。",
+        "cautions_en": "Avoid direct percussion over open wounds, suspected acute fractures, or areas of local infection. Stop immediately if severe pain or marked symptom aggravation occurs. Do not establish a diagnosis or determine the need for surgery based solely on Tinel's sign. (General clinical safety principle; no test-specific literature.)",
+        "cautions_zh": "避免直接叩擊開放性傷口、疑似急性骨折或局部感染部位；若出現劇痛或明顯症狀加重，立即停止。不可單憑 Tinel 徵象確立診斷或決定是否進行手術。（無專屬文獻，一般臨床安全原則）",
         "accuracy": {
           "sensitivity": "62.1% (tendon hammer) / 40.0% (fingertip)",
           "specificity": "78.9% (tendon hammer) / 86.1% (fingertip)",
@@ -722,7 +704,7 @@
     },
     {
       "item_id": "package22.batch2.exam.monofilament_10g",
-      "revision": 3,
+      "revision": 4,
       "op": "add_record",
       "record_id": "exam.monofilament_10g",
       "record": {
@@ -750,8 +732,8 @@
         "positive_finding_zh": "每個測點三次回答中，至少兩次錯誤提示該處保護性感覺喪失。異常者應接受進一步足部風險評估；正常結果不能排除早期或小纖維糖尿病周邊神經病變。",
         "limitations_en": "A 2017 meta-analysis of eight studies using nerve conduction studies as the reference standard reported pooled sensitivity of 0.53 and specificity of 0.88 for detecting diabetic peripheral neuropathy. A 2023 Norwegian study of 506 referred patients reported sensitivity of 0.60 and specificity of 0.82, with performance affected by sex, age, and neuropathic pain. This examination primarily screens protective sensation and foot-ulcer risk. It should not be used alone to exclude diabetic peripheral neuropathy and should be combined with vibration and pinprick or temperature sensation assessment.",
         "limitations_zh": "2017 年統合分析中，8 項以神經傳導檢查為參考標準的研究顯示，單絲偵測糖尿病周邊神經病變之合併敏感度為 0.53、特異度為 0.88。2023 年挪威 506 位轉介患者研究的敏感度為 0.60、特異度為 0.82，且診斷表現受到性別、年齡及神經痛等因素影響。本檢查主要用於保護性感覺與足潰瘍風險篩檢，不應單獨用於排除糖尿病周邊神經病變，應結合震動覺及針刺覺或溫度覺評估。",
-        "cautions_en": "Do not apply the filament directly over ulcers, calluses, scars, necrotic tissue, or infected wounds, and do not slide it across the skin. Verify filament function and replace it according to manufacturer instructions and examination protocols. In patients with loss of protective sensation, avoid hot packs, moxibustion, and other potentially burn-producing thermal stimulation over areas of impaired sensation.",
-        "cautions_zh": "不可直接於潰瘍、厚繭、疤痕、壞死組織或感染傷口施測，也不可沿皮膚滑動單絲。須依製造商及檢查規範確認單絲功能並適時更換。保護性感覺喪失者，應避免在感覺受損部位施行熱敷、艾灸及其他可能造成燙傷的熱刺激。",
+        "cautions_en": "Do not apply the monofilament directly over ulcers, calluses, scars, necrotic tissue, or infected wounds. Do not allow the monofilament to slide across the skin. Verify proper monofilament function before use and allow adequate recovery time or replace it according to the manufacturer's instructions. Patients with loss of protective sensation in the feet should avoid direct heat application, heating pads, and hot-water bottles. Because of the risk of thermal injury, AcuTing OS also requires avoiding moxibustion or warm needling over insensate areas.",
+        "cautions_zh": "不可直接在潰瘍、繭、疤痕、壞死組織或感染傷口上施測，亦不可讓單絲沿皮膚滑動。使用前須確認單絲功能正常，並依製造商指示適時休置或更換。足部保護性感覺喪失者應避免直接熱敷、使用加熱墊或熱水袋。基於燙傷風險，AcuTing OS 亦要求避免在感覺缺失部位施灸或溫針。",
         "accuracy": {
           "sensitivity": "0.53",
           "specificity": "0.88",
