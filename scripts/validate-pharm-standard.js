@@ -94,9 +94,6 @@ const INTEGRATIVE_CLINICAL_FLAGS = new Set([
   'mao_inhibitor',
   'contains_carbidopa_levodopa',
   'thyroid_hormone_therapy',
-  'blood_pressure_medication',
-  'hypercalcemia_risk',
-  'vitamin_b12_lowering',
 ]);
 
 const VERIFICATION_STATUSES = new Set([
