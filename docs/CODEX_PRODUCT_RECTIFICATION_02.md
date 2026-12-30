@@ -43,6 +43,14 @@ Keep existing Tier A/B/C and every warning verbatim. Group by existing clinical 
 
 ## Next actions
 
+### A11Y-03 Chromium evidence on 97a4ce2f
+
+Run `node scripts/inspect-save-alert-accessibility.js` with local Playwright and Chromium. The script opens only the in-memory practice server and strips production education scripts from the test page. It records the two accessible alerts and the mutations after a repeated invalid submit in `tmp/a11y-save-alerts.json`.
+
+Case and SOAP forms each expose one alert in the Chromium accessibility tree. Correcting the invalid field hides the alert, and the synthetic case-store revision stays unchanged. Repeating the same invalid submit creates one `childList` mutation per alert even though its text is identical. Screen reader speech remains NOT_TESTED. The SOAP check sets the synthetic Subjective field to required in the browser to exercise native validation.
+
+Claude owns the active app.js changes. The integration follow-up is to suppress identical error text updates while the alert is already visible, then check both repeat-submit and correction with a screen reader. This checkpoint does not change the product code or Mode B.
+
 ### A11Y-03/04 implementation checkpoint
 
 The Codex owner packet has now been read. Current implementation adds a single implicit assertive alert (`role=alert`, `aria-atomic=true`, no redundant aria-live) to each of the two existing save-error containers. It removes opacity from entity-chip small text and uses the existing `--ink` token. No form storage or event handlers changed. Screen-reader repeated-announcement acceptance is still NOT_TESTED.
