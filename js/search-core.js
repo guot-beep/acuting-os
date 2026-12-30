@@ -45,7 +45,9 @@
   }
 
   /* ---- 臨床縮寫 → 指定的卡 ----  0 = 當成這張卡的名字;1 = 列出來但讓真的叫這個名字的排前面。
-   * 整個查詢等於縮寫才算。指到的 id 不存在會讓測試紅。 */
+   * 整個查詢等於縮寫才算。指到的 id 不存在會讓測試紅。
+   * 2026-12-30 補一批:以前 MI 開到偏頭痛、HA 開到橋本氏、RLS 開到珍珠母(只比到字母)。
+   * 兩種以上常用意思的縮寫不給 0(AD = 阿茲海默或異位性皮膚炎);太多意思的(CA、GB、LE、LOC、SI)不收。 */
   const ABBREVIATIONS = {
     lbp: { "sym.low_back_pain": 0, "cond.chronic_low_back_pain": 1 },
     htn: { "cond.hypertension": 0 },
@@ -55,7 +57,57 @@
     uri: { "cond.common_cold": 0 },
     sob: { "sym.shortness_of_breath": 0 },
     tmj: { "cond.tmd": 1 },
+    // 心腦血管
+    mi: { "cond.myocardial_infarction": 0 }, ami: { "cond.myocardial_infarction": 0 },
+    cva: { "cond.acute_ischemic_stroke": 0, "cond.stroke_rehab": 1 },
+    vte: { "cond.deep_vein_thrombosis": 0, "cond.pulmonary_embolism": 0 },
+    pad: { "cond.peripheral_arterial_disease": 0 }, pvd: { "cond.peripheral_arterial_disease": 0 },
+    hld: { "cond.dyslipidemia": 0 },
+    cp: { "sym.chest_pain": 0 }, doe: { "sym.shortness_of_breath": 0 },
+    // 神經、精神
+    ha: { "sym.headache": 0 }, ad: { "cond.alzheimer_disease": 1, "cond.eczema": 1 }, pd: { "cond.parkinsons": 0 },
+    rls: { "cond.restless_legs": 0 }, tn: { "cond.trigeminal_neuralgia": 0 }, phn: { "cond.postherpetic_neuralgia": 0 },
+    mdd: { "cond.depression": 0 },
+    // 肌肉骨骼、風濕
+    djd: { "cond.generalized_osteoarthritis": 0, "cond.knee_osteoarthritis": 1, "cond.hip_osteoarthritis": 1 },
+    hnp: { "cond.lumbar_disc_herniation": 0 }, ddd: { "cond.lumbar_disc_herniation": 1 },
+    tos: { "cond.thoracic_outlet_syndrome": 0 }, wad: { "cond.whiplash": 0 }, rct: { "cond.rotator_cuff": 0 },
+    pfps: { "cond.patellofemoral_pain": 0 }, sle: { "cond.systemic_lupus_erythematosus": 0 },
+    fms: { "cond.fibromyalgia": 0 }, fm: { "cond.fibromyalgia": 0 }, cfs: { "cond.chronic_fatigue": 0 },
+    // 消化、泌尿、生殖、其他
+    pud: { "cond.peptic_ulcer": 0 }, uc: { "cond.ulcerative_colitis": 0 },
+    "n/v": { "cond.nausea_vomiting": 0, "sym.nausea": 1 }, "n&v": { "cond.nausea_vomiting": 0, "sym.nausea": 1 },
+    uti: { "cond.cystitis": 0, "cond.recurrent_uti": 1, "cond.pyelonephritis": 1 },
+    pid: { "cond.acute_pid": 0, "cond.pid_chronic": 1 }, ic: { "cond.interstitial_cystitis": 0 },
+    ed: { "cond.erectile_dysfunction": 0, "sym.erectile_dysfunction": 1 }, dub: { "cond.abnormal_uterine_bleeding": 0 },
+    dm1: { "cond.type_1_diabetes": 0 }, t1dm: { "cond.type_1_diabetes": 0 },
+    hz: { "cond.herpes_zoster": 0 }, ar: { "cond.allergic_rhinitis": 0 }, urti: { "cond.common_cold": 0 },
   };
+
+  /* ---- 病人的說法 → 指定的卡 ----(2026-12-30)規則跟縮寫一樣:整個查詢等於這句話才算,0 = 就是這張卡,1 = 列出來。
+   * 只收「卡在、但換個講法就找不到或開錯」的:高血脂以前開到腎病症候群、帕金森開到自律神經失調、痘痘找不到。
+   * 這是找卡用的,不是診斷;卡片的名字與別名沒有改。 */
+  const PLAIN_TERMS = {
+    "胃酸逆流": { "sym.reflux": 0, "cond.gerd": 1 }, "acid reflux": { "sym.reflux": 0, "cond.gerd": 1 },
+    "手麻": { "sym.numbness": 0, "cond.carpal_tunnel": 1 }, "腳麻": { "sym.numbness": 0 }, "tingling": { "sym.numbness": 0 },
+    "板機指": { "cond.trigger_finger": 0 },
+    "痘痘": { "cond.acne": 0 }, "青春痘": { "cond.acne": 0 },
+    "疲倦": { "sym.fatigue": 0 }, "can't sleep": { "sym.insomnia": 0, "cond.insomnia": 1 },
+    "頻尿": { "sym.urinary_frequency": 0 }, "經血過多": { "sym.heavy_menstrual_bleeding": 0, "cond.menorrhagia": 1 },
+    "irregular periods": { "sym.irregular_menses": 0, "cond.irregular_menstruation": 1 },
+    "hot flashes": { "sym.hot_flash": 0 }, "hay fever": { "cond.allergic_rhinitis": 0 },
+    "ringing in ears": { "sym.tinnitus": 0, "cond.tinnitus": 1 }, "ringing in the ears": { "sym.tinnitus": 0, "cond.tinnitus": 1 },
+    "leg cramps": { "sym.muscle_cramp": 0 }, "cold feet": { "sym.cold_extremities": 0 },
+    "high blood pressure": { "cond.hypertension": 0 },
+    "高血脂": { "cond.dyslipidemia": 0 }, "high cholesterol": { "cond.dyslipidemia": 0, "cond.familial_hypercholesterolemia": 1 },
+    "帕金森": { "cond.parkinsons": 0 }, "帕金森氏症": { "cond.parkinsons": 0 },
+    "weight gain": { "cond.obesity": 1 }, "jaw pain": { "cond.tmd": 1 },
+  };
+  // 整個查詢 → { 卡 id: 分數 };手機鍵盤的彎撇號(can’t)當成直的
+  function directCards(q) {
+    const k = q.replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ");
+    return Object.hasOwn(ABBREVIATIONS, k) ? ABBREVIATIONS[k] : Object.hasOwn(PLAIN_TERMS, k) ? PLAIN_TERMS[k] : null;
+  }
 
   /* ---- 藥物分類 ----  卡上的分類名、括號裡的縮寫(「…(MAOIs)」)、id 名,加上這幾個卡上沒寫的通稱。
    * 只比開頭,不比中間:「Non-NSAID analgesic」不是 NSAID,「Nonbenzodiazepine」不是 benzodiazepine。 */
@@ -215,7 +267,7 @@
   function search(rawQuery, sources) {
     const q = String(rawQuery || "").trim().toLowerCase();
     if (q.length < 1) return null;
-    const sq = squash(q), code = pointCode(q), abbr = Object.hasOwn(ABBREVIATIONS, q) ? ABBREVIATIONS[q] : null, out = {};
+    const sq = squash(q), code = pointCode(q), abbr = directCards(q), out = {};
     for (const key of RESULT_KEYS) {
       const list = key === "points" ? sources.points : key === "cases" ? sources.cases : sources.records(COLLECTION[key]);
       const scored = [];
@@ -256,7 +308,7 @@
     return { id: rec.id };
   }
 
-  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, ABBREVIATIONS, CLASS_TERMS };
+  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, ABBREVIATIONS, PLAIN_TERMS, CLASS_TERMS };
   global.AcuTingSearch = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
