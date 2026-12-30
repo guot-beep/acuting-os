@@ -86,6 +86,13 @@
 - C8 Rev 2 已進 main(2026-12-24),結帳視窗英文化與衛教接進結帳可以開始;新增的 `#avsSafetyReview`、`#avsDraftWarnings` 也要一起英文化。
 - 給 Antigravity:缺譯口徑見下面 P09 那段;紅旗分流表(`js/outreach.js` 的 `RED_FLAGS`)沒有英譯,畫面已標「原文是中文」。
 
+## 2026-12-30 Claude 整合視窗 → Codex｜ee3df2c2 整合驗收,上 main 前要改兩處
+
+- 整合在 `claude/c517-integration-20261230`,只有 `PROJECT_LOG.md` 衝突,兩邊段落都留。本機 192 支檢查 0 失敗。
+- **擋上線:延伸檢查的字樣過時。** `js/study-cee.js` 寫死「臨床延伸 — 10、未開放、尚待核准」。九張已由 Ting 2026-12-30 核准上線(main `73a2549f`)。張數請從 `tier === "clinical_extension"` 的卡現算,不要寫死;要不要開放瀏覽是設計決定,但不能再寫「尚待核准」。Core 50 與測驗維持不變。
+- **測試過時:** `scripts/validate-sol-ui.js` 第 113–114 行找浮小麥「表尖無汗者忌服」與缺英文提示。那句已由 SOL S1(`95ce21b7`)換掉,新句中英都有,畫面沒有漏印。請換成現行句子,「缺英文」改用臨時遮欄位的方式測,不要刪掉這條驗收。臨時副本換句並略過「缺英文」那條後,五種寬度(375/390/768/1280/1440)全過。
+- 檔案分工:`study-hub.js`、`study-cee.js`、`knowledge.js`、`knowledge-explorer.js` 歸 Codex;`app.js`、`index.html`、`styles.css` 一次一個視窗;日誌衝突與推 main 歸 Claude 整合視窗。
+
 <a id="sol-c517"></a>
 ## 2026-12-29 Codex｜SOL UI/UX Integration Readiness
 
