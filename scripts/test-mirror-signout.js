@@ -98,7 +98,7 @@ for (const [name, [a, b]] of Object.entries(breaks)) { if (SRC.split(a).length !
 /* 接線:每一份鏡像都要登記,不然登出清不到它 */
 const makers = fs.readdirSync(path.join(ROOT, "js")).map((f) => "js/" + f).concat("app.js").filter((f) => f.endsWith(".js") && f !== "js/cloud-mirror.js" && /\.makeMirror\(/.test(read(f)));
 say("找得到三份鏡像", makers.length === 3, makers);
-makers.forEach((f) => say(`${f} 有登記`, /AcuTingCloudMirror\.sources\.push\(/.test(read(f))));
+makers.forEach((f) => say(`${f} 有登記`, /AcuTingCloudMirror\?\.sources\?\.push\(/.test(read(f))));
 say("鎖著開機會標 signedOut,還沒設定通行碼不算", /if \(!needsSetup\) global\.AcuTingClinicalBackend\.signedOut = true;/.test(read("js/clinical-sqlite-backend.js")));
 console.log(`test-mirror-signout: ${pass} PASS / ${fail} FAIL`);
 process.exit(fail ? 1 : 0);

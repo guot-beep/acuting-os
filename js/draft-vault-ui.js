@@ -15,7 +15,8 @@
   const el = (tag, text, attrs) => { const e = d.createElement(tag); if (text) e.textContent = text; for (const k in attrs || {}) e.setAttribute(k, attrs[k]); return e; };
   const button = (text, act, cls) => { const b = el("button", text, { type: "button", class: cls || "ghost" }); b.addEventListener("click", act); return b; };
 
-  const M = global.AcuTingCloudMirror || { signedOut: () => false, leftAll: () => ({ count: 0, unreadable: 0 }), trimAll() {}, syncAll() { return this.leftAll(); } };
+  const CM = global.AcuTingCloudMirror, M = CM && CM.trimAll ? CM : {   // 部署當下可能配到快取的舊版:少清一次,不能整頁壞掉
+     signedOut: () => false, leftAll: () => ({ count: 0, unreadable: 0 }), trimAll() {}, syncAll() { return this.leftAll(); } };
   const leftText = (r) => [
     r.count && tr(`有 ${r.count} 筆筆記或學習紀錄還沒存到雲端,先留在這台裝置(沒加密)。登入後會自動補上去。`, `${r.count} note${r.count > 1 ? "s or learning entries have" : " or learning entry has"} not reached the cloud. Kept on this device, unencrypted, and uploaded after you sign in.`),
     r.unreadable && tr(`有 ${r.unreadable} 份筆記或學習紀錄的本機副本讀不懂,沒有清掉。`, `${r.unreadable} local cop${r.unreadable > 1 ? "ies" : "y"} of notes or learning entries could not be read and ${r.unreadable > 1 ? "were" : "was"} not cleared.`),

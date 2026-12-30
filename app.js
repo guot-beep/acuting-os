@@ -11517,7 +11517,7 @@ function knowledgeGapExportText() {
 }
 
 if (typeof window !== "undefined") {
-  if (window.AcuTingCloudMirror) window.AcuTingCloudMirror.sources.push(getKnowledgeGapMirror);   // 登出時一起處理(js/cloud-mirror.js 規則 7)
+  window.AcuTingCloudMirror?.sources?.push(getKnowledgeGapMirror);   // 登出時一起處理(js/cloud-mirror.js 規則 7)
   window.AcuTingKnowledgeGaps = {
     list: readKnowledgeGaps,
     clear() { writeKnowledgeGaps([], [], readKnowledgeGaps().map(knowledgeGapKeyOf)); },

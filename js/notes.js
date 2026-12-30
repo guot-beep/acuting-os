@@ -97,7 +97,7 @@
     return mirrorInstance;
   }
 
-  if (window.AcuTingCloudMirror) window.AcuTingCloudMirror.sources.push(mirror);   // 登出時一起處理
+  window.AcuTingCloudMirror?.sources?.push(mirror);   // 登出時一起處理
 
   function readStore() {
     const M = mirror();
@@ -456,7 +456,7 @@
       origin: originLabel(),
       // A5:存放模式。cloud = 正本在雲端;cloud-down = 有雲端服務但這次沒接上;local = 沒有雲端服務。
       mode: syncMode,
-      signedOut: !!(window.AcuTingCloudMirror && window.AcuTingCloudMirror.signedOut()),   // 登出後本機只剩待補的,筆數不是全部
+      signedOut: !!window.AcuTingCloudMirror?.signedOut?.(),   // 登出後本機只剩待補的,筆數不是全部
       syncError,
       unsynced: sync ? sync.dirty + sync.deleted : 0
     };
