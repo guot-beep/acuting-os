@@ -73,8 +73,79 @@
   }
 
   // ---- 文字比對(跟診前單同一種作法:標「文字提到」並附原句) ----------------------
-  const NEG_ZH = /(無|沒有|沒|否認|不)\s*$/;
-  const NEG_EN = /\b(no|denies|denied|without|not)\s+$/i;
+  /* 否定句判讀(ARCH-P1-06)。同一支函式也餵紅旗,所以兩種錯不對稱:
+   * 多提示一項檢查只是吵,把真症狀當成「沒有」會漏掉紅旗。
+   * → 整串看得懂是「否定 + 並列症狀」才算否定,看不懂一律照樣提示。
+   * 刻意不當否定詞:rule out / r/o / 排除(還在懷疑,不是沒有)、no new / 不只。 */
+  const HARD_STOP = /[.;!?。；！？\n\r]/;
+  // 強否定詞後面一定接症狀清單;弱否定詞(無/沒/no)後面常是別的話(無汗、沒胃口、no relief)。
+  const STRONG = "\\b(?:denies|denied|deny|denying|negative\\s+for|free\\s+of|absence\\s+of)\\b\\s*[:：]?|否認|否认|未見|未见|不伴有?|無伴有?";
+  const WEAK = "\\b(?:no|without)\\b|(?:並|并)?(?<!有)(?:沒有|没有)|(?:並|并)?(?<![有四])[無无](?![力法汗名意論论奈緣缘故比])|(?<!有)[沒没](?!有)";
+  const NEXT_ONLY = "\\bnot\\b|(?<![動动])不(?!伴)";          // 只否定緊接的那個詞,不往後延伸
+  const CUES = new RegExp(`(${STRONG})|(${WEAK})|(${NEXT_ONLY})`, "ig");
+  const DOUBLE_NEG = /(?:\b(?:not|cannot|never|no\s+longer)|n['’]t)\s+(?:\w+\s+)?$|(?:不|非|無法|无法|沒有|没有|沒|没|未|不能|不是)\s*$/i;
+  const PIVOT = /\b(?:but|however|except|although|though|yet|still|only|just|other\s+than|besides|apart\s+from|aside\s+from|reports?|endorses?|complain\w*|presents?|has|have|had|is|are|was|were|notes|admits|now|currently|patient|pt)\b|但|不過|不过|惟|然而|仍|除了|除外|只|僅|仅|卻|却|反而|而且|且|伴|出現|出现|主訴|主诉|合併|合并|患者|本人|目前|今日|有/i;
+  const SEP = /\s*(?:(?:[,，、\/&]|\b(?:and|or|nor)\b|[或與与及和])\s*)+/gi;
+  const OR = /\b(?:or|nor)\b|或/i;
+  const MOD = "any|significant|obvious|acute|associated|unilateral|bilateral|left|right|upper|lower|extremity|extremities|limb|leg|arm|hand|foot|facial|calf|任何|明顯|明显|急性|的|上肢|下肢|四肢|肢體|肢体|單側|单侧|雙側|双侧|左側?|左侧|右側?|右侧";
+  const MOD_WEAK = new RegExp(`^(?:\\s|${MOD})*$`, "i");
+  const MOD_STRONG = new RegExp(`^(?:\\s|${MOD}|severe|嚴重|严重)*$`, "i");
+  const SIDE_FIRST = /^\s*(?:left|right|左|右)/i;
+  // 清單前面每一項都要是認得的症狀名,後面的才跟著算否定(「否認用藥、胸痛」「未見好轉、胸痛」不算)。
+  const ITEM = /(?:pain|aches?|headaches?|swelling|weakness|numbness|tingling|fevers?|chills|nausea|vomiting|diarrhea|dizziness|vertigo|tinnitus|hearing loss|vision loss|diplopia|shortness of breath|dyspnea|cough|rash|bleeding|hematochezia|melena|weight loss|dysarthria|dysphagia|ataxia|constipation|obstipation|facial droop|incontinence|edema|palpitations?|syncope|痛|麻|麻木|腫|肿|腫脹|肿胀|水腫|水肿|無力|无力|發燒|发烧|發熱|发热|畏寒|惡寒|恶寒|噁心|恶心|嘔吐|呕吐|腹瀉|腹泻|頭暈|头晕|眩暈|眩晕|耳鳴|耳鸣|咳嗽|便血|血便|出血|呼吸困難|呼吸困难|心悸)$/i;
+  // 外傷跟頸痛等配對就是紅旗,「無外傷、頸痛」含糊 → 只有明寫「或」的清單才讓外傷帶著後面一起否定。
+  const TRAUMA = /(?:trauma|injury|外傷|外伤)$/i;
+  // 清單後段帶著病程或變化 → 那是在描述現在的症狀,不是在列「沒有」。
+  const ONGOING = /\bx\s*\d|\b(?:for|since|when|while|after|worse\w*|started|began|today|yesterday|ongoing|constant|persistent|present|daily)\b|\d+\s*(?:d|days?|wks?|weeks?|mos?|months?|hrs?|hours?)\b|[一二兩两三四五六七八九十半幾几數数\d]+\s*(?:天|日|週|周|個?月|个月|年|小時|小时)|\bsevere\b|明顯|明显|劇烈|剧烈|嚴重|严重|加重|加劇|加剧|變嚴重|变严重|持續|持续|反覆|反复|昨|今|剛|刚|開始|开始/i;
+  const POST_NEG = /^\s*(?:[(（]\s*[-−–]\s*[)）]|[(（]?(?:陰性|阴性)[)）]?|[:：]\s*(?:none|no|negative|denied|無|无|沒有|没有|否認|否认|陰性|阴性)|(?<=\s)(?:negative|absent|denied))(?=\s*(?:[,，、\/]|$|(?:and|or)\b))/i;
+  const PLUS = /[(（]\s*\+\s*[)）]/;
+  const FAMILY_HEAD = /^\s*(?:family\s+history\b|fhx?\b|家族(?:病)?史)/i;
+  const RELATIVE = /\b(?:father|mother|brother|sister|parents?|grand\w+|aunt|uncle)\b|父|母|兄|弟|姊|姐|妹|祖|family\s+history\s+of/i;
+  const YEARS_AGO = /\b\d+\s+years?\s+ago\b|[一二兩两三四五六七八九十幾几數数\d]+\s*年前/i;
+  const RESOLVED = /(?<!not\s|never\s|not\sfully\s|never\sfully\s)\b(?:fully\s+)?resolved\b|(?<![未沒没不])(?:已|完全)(?:經|经)?(?:痊癒|痊愈|恢復|恢复|緩解|缓解)/i;
+  const ACTIVE = /\b(?:current\w*|now|flar\w*|worse\w*|active|again|recur\w*|today|still|ongoing|since)\b|今|目前|現在|现在|加重|復發|复发|又|再|仍|近日|最近/i;
+
+  // t[start..end) 這個詞在原文裡是不是被說成「沒有」(或只屬於家人/多年前已好)
+  function isNegated(t, start, end) {
+    let from = start, to = end;
+    while (from > 0 && start - from < 400 && !HARD_STOP.test(t[from - 1])) from--;   // 上限只防長文變慢;超過就當看不懂
+    while (to < t.length && to - end < 400 && !HARD_STOP.test(t[to])) to++;
+    const pre = t.slice(from, start), post = t.slice(end, to), clause = t.slice(from, to);
+    if (POST_NEG.test(post) && !PLUS.test(clause)) return true;
+
+    if (FAMILY_HEAD.test(clause) && RELATIVE.test(pre.split(/[,，]/).pop()) && !/\b(?:patient|pt)\b|患者|病人|本人/i.test(clause) && !ONGOING.test(post)) return true;
+    const phrase = pre.split(/[,，]/).pop() + t.slice(start, end) + post.split(/[,，]/)[0];   // 這個詞所在的那一小段
+    if (YEARS_AGO.test(phrase) && RESOLVED.test(post) && !ACTIVE.test(clause)) return true;
+
+    let cue = null, m;
+    CUES.lastIndex = 0;
+    while ((m = CUES.exec(pre))) cue = { at: m.index, end: m.index + m[0].length, strong: !!m[1], nextOnly: !!m[3], en: /[a-z]/i.test(m[0]) };
+    if (!cue || (start - from >= 400 && cue.at < 20) || DOUBLE_NEG.test(pre.slice(0, cue.at))) return false;
+    const body = pre.slice(cue.end);
+    if (cue.nextOnly) return !body.trim();
+    if (PIVOT.test(body)) return false;
+
+    const items = body.split(new RegExp(SEP.source, "gi")), seps = body.match(SEP) || [];
+    const own = items.pop();
+    if (!(cue.strong ? MOD_STRONG : MOD_WEAK).test(own)) return false;
+    if (!items.length) return true;                                    // 否定詞直接接這個症狀
+    if (!items.every((x) => ITEM.test(x.trim()) || TRAUMA.test(x.trim()))) return false;
+
+    // 同一串清單後面還剩什麼:到轉折或下一個否定詞為止
+    let rest = post;
+    for (const re of [PIVOT, new RegExp(CUES.source, "i")]) { const x = rest.search(re); if (x >= 0) rest = rest.slice(0, x); }
+    const tail = rest.replace(new RegExp("(?:" + SEP.source + ")$", "i"), "");
+    const all = seps.concat(tail.match(SEP) || []);
+    const endsWithOr = OR.test(all[all.length - 1]);                  // 「A, B, or C」整串才算;「A or B, C」的 C 是另一件事
+    if (!endsWithOr && items.some((x) => TRAUMA.test(x.trim()))) return false;
+    if (!cue.strong && seps.some((x) => /\band\b|&|[與与及和]/i.test(x))) return false;   // 「無發燒及胸痛」含糊
+    if (!seps.some((x) => /[,，]/.test(x))) return !ONGOING.test(rest.split(/[,，]/)[0]);
+    // 逗號最含糊(「無胸痛,左小腿腫」是一有一無):要以「或」收尾,或英文 denies 用逗號列了三項以上,才當成同一串
+    if (ONGOING.test(rest)) return false;
+    if (SIDE_FIRST.test(own) && !OR.test(seps[seps.length - 1])) return false;
+    return endsWithOr || (cue.strong && cue.en && all.length >= 2 && !all.some((x) => OR.test(x)));
+  }
+
   function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
   function textHits(text, terms) {
@@ -88,8 +159,7 @@
       const re = ascii ? new RegExp(`\\b${escRe(raw)}\\b`, "ig") : new RegExp(escRe(raw), "g");
       let m;
       while ((m = re.exec(t))) {
-        const before = t.slice(Math.max(0, m.index - 10), m.index);
-        if ((ascii ? NEG_EN : NEG_ZH).test(before)) continue;
+        if (isNegated(t, m.index, m.index + m[0].length)) continue;
         const start = Math.max(0, m.index - 12);
         const end = Math.min(t.length, m.index + m[0].length + 12);
         hits.push({ term: raw, snippet: (start > 0 ? "…" : "") + t.slice(start, end).replace(/\s+/g, " ") + (end < t.length ? "…" : "") });
@@ -259,7 +329,7 @@
   const api = {
     TEXT, RESULTS, SIDES, SIDE_LABELS, DECISIONS, DECISION_LABELS,
     examById, patternById, isRetired, resultLabel, tierLabel, resolveSource,
-    textHits, symIdsFromText, suggestExams, matchPatterns, referralItems, previsitQuestions,
+    isNegated, textHits, symIdsFromText, suggestExams, matchPatterns, referralItems, previsitQuestions,
     normalizeFinding, normalizeDecision,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
