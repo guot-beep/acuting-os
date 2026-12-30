@@ -14,6 +14,12 @@
 - 子宮肌瘤與月經不規則的大量出血、胎位不正的胎動減少:內文已是立即急診／立即產科評估,標籤原本仍是「儘速就醫」。
 - SOL 沒有單獨裁標籤;`tier_basis` 照實改寫,不再寫成由舊證據推算。
 
+## 2026-12-30 — 正式站加瀏覽器安全標頭(PRIV-04;Claude;Ting「繼續」;分支,未上線)
+- 新檔 `_headers`,build-site.js 帶進 dist/,Cloudflare 照它加標頭:頁面的網路請求只准送回自己的站、不准被別的網站嵌入、點外部連結不帶來源網址。
+- 外部來源只放行兩個:Google 字型、董氏穴位圖解(mastertungacupuncture.org)。要接新的外部圖片或 API,先改 `_headers`。
+- 沒擋的:頁內行內程式(`'unsafe-inline'`,現有 onclick 與診前問卷要用)與開新視窗到別站。這是多一層防護,不是保證。
+- 驗證:`node scripts/test-security-headers.js`(進 CI);真瀏覽器 `node scripts/validate-save-integrity.js headers`,其他情境也一律檢查沒有誤擋。
+
 ## 2026-12-30 — 統一讀資料介面第二批(Ting「S9 上線後繼續做統一讀資料介面」;分支,未上線)(修正)
 
 - `app.js` 直接讀 `ACUTING_KNOWLEDGE` 從 54 處降到 9 處,剩下的都是把整份知識庫交給引擎;`router.js`、`patient-education-checkout.js` 也改接。畫面與資料不變。

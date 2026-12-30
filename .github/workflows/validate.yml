@@ -160,6 +160,9 @@ jobs:
       - name: dist builds and ref-scan guards run
         run: node scripts/build-site.js
 
+      - name: security headers stay tight and are deployed
+        run: node scripts/test-security-headers.js
+
       - name: app.js parses
         run: node --check app.js
 

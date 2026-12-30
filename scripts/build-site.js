@@ -88,6 +88,9 @@ for (const rel of files) {
   console.log(`  ${mb.toFixed(2).padStart(6)} MB  ${rel}`);
 }
 
+/* 瀏覽器安全標頭(PRIV-04):index.html 不會引用它,要自己帶進 dist/。Cloudflare 讀它、不會把它當網頁送出去。 */
+fs.copyFileSync(path.join(ROOT, "_headers"), path.join(OUT, "_headers"));
+
 if (missing.length) {
   console.error(`\nFAIL — referenced by ${ENTRY} but missing:`);
   missing.forEach((m) => console.error("  " + m));
