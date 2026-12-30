@@ -1,0 +1,1958 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s10",
+  "batch": "live",
+  "branch": "claude/sol-e3-fix-20261229",
+  "base_main_sha": "2674970d",
+  "applied_at": "2026-12-30T17:14:51.405Z",
+  "files": [
+    "data/herbs/herb_canon_shortlist.json",
+    "data/acupoints/361.json",
+    "data/pathology/red_flag_registry.json",
+    "data/pathology/condition_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s10.herb.xing_ren.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "functions",
+      "before": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "驅蟲殺蟲",
+        "抗氧化",
+        "降膽固醇",
+        "保肝利膽",
+        "防癌抗腫瘤",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "抗腫瘤",
+        "潤腸通便"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "驅蟲殺蟲",
+        "抗氧化",
+        "降膽固醇",
+        "保肝利膽",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "潤腸通便"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "抗氧化",
+        "驅蟲殺蟲",
+        "降膽固醇",
+        "保肝利膽",
+        "防癌抗腫瘤",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "其他功效",
+        "抗腫瘤",
+        "潤腸通便"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "抗氧化",
+        "驅蟲殺蟲",
+        "降膽固醇",
+        "保肝利膽",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "其他功效",
+        "潤腸通便"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "抗氧化",
+        "驅蟲殺蟲",
+        "降膽固醇",
+        "保肝利膽",
+        "防癌抗腫瘤",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "其他功效",
+        "抗腫瘤",
+        "潤腸通便"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "通便",
+        "止咳平喘",
+        "降氣",
+        "生津止渴",
+        "抗氧化",
+        "驅蟲殺蟲",
+        "降膽固醇",
+        "保肝利膽",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "其他功效",
+        "潤腸通便"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "modern_functions_zh",
+      "before": [
+        "抗氧化",
+        "降膽固醇",
+        "保肝利膽",
+        "防癌抗腫瘤",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "抗腫瘤",
+        "潤腸通便"
+      ],
+      "before_absent": false,
+      "after": [
+        "抗氧化",
+        "降膽固醇",
+        "保肝利膽",
+        "提升免疫力",
+        "保護心臟健康",
+        "改善消化系統",
+        "降血糖",
+        "營養豐富",
+        "促進骨骼健康",
+        "鎮咳作用",
+        "抗炎鎮痛",
+        "鎮痛",
+        "潤腸通便"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "modern_functions_en",
+      "before": [
+        "Antioxidant activity",
+        "Cholesterol-lowering activity",
+        "Hepatoprotective and cholagogic activity",
+        "Antitumor and cancer-preventive activity",
+        "Immune-enhancing activity",
+        "Cardioprotective activity",
+        "Improves digestive function",
+        "Hypoglycemic activity",
+        "Rich in nutrients",
+        "Promotes bone health",
+        "Antitussive activity",
+        "Anti-inflammatory and analgesic activity",
+        "Analgesic activity",
+        "Antitumor activity",
+        "Moistening laxative activity"
+      ],
+      "before_absent": false,
+      "after": [
+        "Antioxidant activity",
+        "Cholesterol-lowering activity",
+        "Hepatoprotective and cholagogic activity",
+        "Immune-enhancing activity",
+        "Cardioprotective activity",
+        "Improves digestive function",
+        "Hypoglycemic activity",
+        "Rich in nutrients",
+        "Promotes bone health",
+        "Antitussive activity",
+        "Anti-inflammatory and analgesic activity",
+        "Analgesic activity",
+        "Moistening laxative activity"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦慎食：過量攝取可能對胎兒造成不利影響。",
+        "藥性相剋：與黃耆、黃芩、葛根、蘘草相剋。",
+        "肺虛熱咳者忌食：會加重症狀。",
+        "元氣虛陷者忌服：以免過於洩下。",
+        "血虛者禁用：會加重血虛。",
+        "虛咳便祕者忌之：會加重症狀。",
+        "小毒慎用：用量過大可能中毒。",
+        "過敏體質者：可能產生過敏反應，應避免食用。",
+        "消化不良者：可能加重消化不適。",
+        "甲狀腺疾病者：可能抑制甲狀腺功能，應避免過量食用。",
+        "兒童慎食：消化系統較弱，應避免過量食用。",
+        "陰虛咳嗽及大便溏泄者禁用：會加重症狀。"
+      ],
+      "before_absent": false,
+      "after": [
+        "苦杏仁苷（amygdalin）及其相關製劑 laetrile 未證實具有人體抗癌療效，且可能造成致命的氰化物中毒，不得用於癌症治療。「維生素 B17」是非正式稱呼，並不是真正的維生素。",
+        "苦杏仁苷可在體內釋放氰化物。不得自行使用高濃度苦杏仁苷或 laetrile 製劑，亦應避免與高劑量口服維生素 C 或其他含氰苷的果仁及製劑併用，以免增加中毒風險。",
+        "疑似氰化物中毒的症狀包括頭痛、頭暈、噁心、嘔吐、呼吸困難、意識混亂、昏厥或抽搐。疑似暴露後出現中毒症狀，立即撥打 911；疑似過量或誤食但尚無症狀，立即聯絡美國毒物中心 1-800-222-1222，不要等待症狀出現或自行催吐。",
+        "孕婦慎食：過量攝取可能對胎兒造成不利影響。",
+        "藥性相剋：與黃耆、黃芩、葛根、蘘草相剋。",
+        "肺虛熱咳者忌食：會加重症狀。",
+        "元氣虛陷者忌服：以免過於洩下。",
+        "血虛者禁用：會加重血虛。",
+        "虛咳便祕者忌之：會加重症狀。",
+        "小毒慎用：用量過大可能中毒。",
+        "過敏體質者：可能產生過敏反應，應避免食用。",
+        "消化不良者：可能加重消化不適。",
+        "甲狀腺疾病者：可能抑制甲狀腺功能，應避免過量食用。",
+        "兒童慎食：消化系統較弱，應避免過量食用。",
+        "陰虛咳嗽及大便溏泄者禁用：會加重症狀。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "cautions_en",
+      "before": [
+        "Use cautiously in pregnancy — excessive intake may adversely affect the fetus.",
+        "Pharmacologically incompatible (mutually restrains) with Huang Qi, Huang Qin, Ge Gen, and Rang Cao.",
+        "Contraindicated in Lung deficiency with Heat cough — may aggravate symptoms.",
+        "Contraindicated in sinking original-Qi deficiency — to avoid excessive downward draining.",
+        "Contraindicated in Blood deficiency — may worsen Blood deficiency.",
+        "Contraindicated in deficiency cough with constipation — may aggravate symptoms.",
+        "Use cautiously — mildly toxic; excessive dosage may cause poisoning.",
+        "Allergy-prone individuals: may cause allergic reactions — avoid consumption.",
+        "Individuals with indigestion: may aggravate digestive discomfort.",
+        "Individuals with thyroid disease: may suppress thyroid function — avoid excessive intake.",
+        "Use cautiously in children — their digestive system is weaker; avoid excessive intake.",
+        "Contraindicated in Yin-deficiency cough and loose stools — may aggravate symptoms."
+      ],
+      "before_absent": false,
+      "after": [
+        "Amygdalin and related laetrile preparations have not demonstrated anticancer efficacy in humans and may cause fatal cyanide poisoning. They must not be used to treat cancer. “Vitamin B17” is an informal name, not a recognized vitamin.",
+        "Amygdalin can release cyanide in the body. Do not self-administer concentrated amygdalin or laetrile preparations. Avoid combining them with high-dose oral vitamin C or other cyanogenic kernels or preparations because of the increased risk of poisoning.",
+        "Possible symptoms of cyanide poisoning include headache, dizziness, nausea, vomiting, difficulty breathing, confusion, fainting, or seizures. If symptoms develop after suspected exposure, call 911 immediately. For suspected overdose or accidental ingestion without symptoms, immediately contact U.S. Poison Control at 1-800-222-1222. Do not wait for symptoms or induce vomiting.",
+        "Use cautiously in pregnancy — excessive intake may adversely affect the fetus.",
+        "Pharmacologically incompatible (mutually restrains) with Huang Qi, Huang Qin, Ge Gen, and Rang Cao.",
+        "Contraindicated in Lung deficiency with Heat cough — may aggravate symptoms.",
+        "Contraindicated in sinking original-Qi deficiency — to avoid excessive downward draining.",
+        "Contraindicated in Blood deficiency — may worsen Blood deficiency.",
+        "Contraindicated in deficiency cough with constipation — may aggravate symptoms.",
+        "Use cautiously — mildly toxic; excessive dosage may cause poisoning.",
+        "Allergy-prone individuals: may cause allergic reactions — avoid consumption.",
+        "Individuals with indigestion: may aggravate digestive discomfort.",
+        "Individuals with thyroid disease: may suppress thyroid function — avoid excessive intake.",
+        "Use cautiously in children — their digestive system is weaker; avoid excessive intake.",
+        "Contraindicated in Yin-deficiency cough and loose stools — may aggravate symptoms."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.xing_ren.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.xing_ren",
+      "path": "cautions",
+      "before": "杏仁注意事項重點\n**孕婦慎食：**過量攝取可能對胎兒造成不利影響。\n**藥性相剋：**與黃耆、黃芩、葛根、蘘草相剋。\n**肺虛熱咳者忌食：**會加重症狀。\n**元氣虛陷者忌服：**以免過於洩下。\n**血虛者禁用：**會加重血虛。\n**虛咳便祕者忌之：**會加重症狀。\n**小毒慎用：**用量過大可能中毒。\n**過敏體質者：**可能產生過敏反應，應避免食用。\n**消化不良者：**可能加重消化不適。\n**甲狀腺疾病者：**可能抑制甲狀腺功能，應避免過量食用。\n**兒童慎食：**消化系統較弱，應避免過量食用。\n**陰虛咳嗽及大便溏泄者禁用：**會加重症狀。",
+      "before_absent": false,
+      "after": "杏仁注意事項重點\n苦杏仁苷（amygdalin）及其相關製劑 laetrile 未證實具有人體抗癌療效，且可能造成致命的氰化物中毒，不得用於癌症治療。「維生素 B17」是非正式稱呼，並不是真正的維生素。\n苦杏仁苷可在體內釋放氰化物。不得自行使用高濃度苦杏仁苷或 laetrile 製劑，亦應避免與高劑量口服維生素 C 或其他含氰苷的果仁及製劑併用，以免增加中毒風險。\n疑似氰化物中毒的症狀包括頭痛、頭暈、噁心、嘔吐、呼吸困難、意識混亂、昏厥或抽搐。疑似暴露後出現中毒症狀，立即撥打 911；疑似過量或誤食但尚無症狀，立即聯絡美國毒物中心 1-800-222-1222，不要等待症狀出現或自行催吐。\n**孕婦慎食：**過量攝取可能對胎兒造成不利影響。\n**藥性相剋：**與黃耆、黃芩、葛根、蘘草相剋。\n**肺虛熱咳者忌食：**會加重症狀。\n**元氣虛陷者忌服：**以免過於洩下。\n**血虛者禁用：**會加重血虛。\n**虛咳便祕者忌之：**會加重症狀。\n**小毒慎用：**用量過大可能中毒。\n**過敏體質者：**可能產生過敏反應，應避免食用。\n**消化不良者：**可能加重消化不適。\n**甲狀腺疾病者：**可能抑制甲狀腺功能，應避免過量食用。\n**兒童慎食：**消化系統較弱，應避免過量食用。\n**陰虛咳嗽及大便溏泄者禁用：**會加重症狀。"
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "functions",
+      "before": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗腫瘤",
+        "抗菌",
+        "抗發炎",
+        "抗化"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗菌",
+        "抗發炎",
+        "抗化"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗腫瘤",
+        "抗菌",
+        "抗發炎",
+        "抗氧化"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗菌",
+        "抗發炎",
+        "抗氧化"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗腫瘤",
+        "抗菌",
+        "抗發炎",
+        "抗氧化"
+      ],
+      "before_absent": false,
+      "after": [
+        "止咳化痰",
+        "止咳平喘",
+        "潤肺",
+        "降氣",
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗菌",
+        "抗發炎",
+        "抗氧化"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "modern_functions_zh",
+      "before": [
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗腫瘤",
+        "抗菌",
+        "抗發炎",
+        "抗化"
+      ],
+      "before_absent": false,
+      "after": [
+        "潤腸通便",
+        "降血脂",
+        "降血糖",
+        "抗菌",
+        "抗發炎",
+        "抗化"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "modern_functions_en",
+      "before": [
+        "Moistening laxative activity",
+        "Lipid-lowering activity",
+        "Hypoglycemic activity",
+        "Antitumor activity",
+        "Antibacterial activity",
+        "Anti-inflammatory activity",
+        "Antioxidant activity"
+      ],
+      "before_absent": false,
+      "after": [
+        "Moistening laxative activity",
+        "Lipid-lowering activity",
+        "Hypoglycemic activity",
+        "Antibacterial activity",
+        "Anti-inflammatory activity",
+        "Antioxidant activity"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "clinical_use_note",
+      "before": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖、抗腫瘤等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n抗腫瘤：紫蘇子有抗腫瘤的作用，臨床常用於治療肺癌、乳腺癌等腫瘤。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。\n抗腫瘤作用：紫蘇子中的多糖具有抗腫瘤作用，能抑制腫瘤細胞增殖，誘導腫瘤細胞凋亡。",
+      "before_absent": false,
+      "after": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。"
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖、抗腫瘤等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n抗腫瘤：紫蘇子有抗腫瘤的作用，臨床常用於治療肺癌、乳腺癌等腫瘤。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。\n抗腫瘤作用：紫蘇子中的多糖具有抗腫瘤作用，能抑制腫瘤細胞增殖，誘導腫瘤細胞凋亡。",
+      "before_absent": false,
+      "after": "紫蘇子，為脣形科紫蘇一年生草本植物紫蘇的乾燥成熟果實。主產於江蘇、安徽、浙江、河南、山東等地。秋季果實成熟時採收，除去雜質，曬乾。\n性味辛、溫，歸肺、脾經。功效降氣消痰，平喘止咳，潤腸通便。\n主治肺熱咳嗽，痰多氣喘，腸燥便祕。\n現代研究表明，紫蘇子含有揮髮油、黃酮類、多糖等成分，具有抗菌、抗炎、抗氧化、降血脂降血糖等作用。\n常用功效\n止咳平喘：紫蘇子有良好的止咳平喘作用，臨床常用於治療肺熱咳嗽、痰多氣喘等症。\n潤腸通便：紫蘇子有潤腸通便的作用，臨床常用於治療腸燥便祕等症。\n降血脂：紫蘇子有降低血脂的作用，臨床常用於治療高脂血症等症。\n降血糖：紫蘇子有降低血糖的作用，臨床常用於治療糖尿病等症。\n現代研究\n抗菌作用：紫蘇子中的揮髮油具有抗菌作用，對金黃色葡萄球菌、白喉桿菌、肺炎雙球菌等均有抑制作用。\n抗炎作用：紫蘇子中的黃酮類成分具有抗炎作用，對小鼠蛋清性足腫、角叉菜膠性足腫等均有抑制作用。\n抗氧化作用：紫蘇子中的多糖具有抗氧化作用，能清除體內自由基，延緩衰老。\n降血脂作用：紫蘇子中的多糖具有降血脂作用，能降低血清總膽固醇、三酸甘油酯、低密度脂蛋白膽固醇水平，提高高密度脂蛋白膽固醇水平。\n降血糖作用：紫蘇子中的多糖具有降血糖作用，能降低血糖水平，改善胰島素抵抗。"
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "cautions_zh",
+      "before": [
+        "脾虛便溏者慎用",
+        "氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。",
+        "孕婦慎用：紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。",
+        "與其他藥物相互作用：紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。",
+        "過量服用可能腹瀉：紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。",
+        "避免生食：生紫蘇子有毒，服用前必須經過炒製或煎煮。"
+      ],
+      "before_absent": false,
+      "after": [
+        "脾虛便溏者慎用",
+        "氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。",
+        "孕婦慎用：紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。",
+        "與其他藥物相互作用：紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。",
+        "過量服用可能腹瀉：紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。",
+        "避免生食：生紫蘇子有毒，服用前必須經過炒製或煎煮。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "cautions_en",
+      "before": [
+        "Use cautiously in Spleen deficiency with loose stools.",
+        "Not suitable in Qi-deficiency chronic cough, Yin-deficiency wheezing with rebellious Qi, or Spleen-deficiency loose stools — Su Zi's dispersing action may aggravate symptoms in these deficiency patterns that cannot tolerate strong dispersal.",
+        "Use cautiously in pregnancy — Su Zi is acrid and warm with a Blood-invigorating, stasis-resolving action that may cause miscarriage.",
+        "May interact with other medications — consult a physician or pharmacist before use.",
+        "Overdose may cause diarrhea — Su Zi's moistening laxative action can lead to diarrhea if taken in excess.",
+        "Avoid raw consumption — raw Su Zi is toxic; it must be dry-fried or decocted before use."
+      ],
+      "before_absent": false,
+      "after": [
+        "Use cautiously in Spleen deficiency with loose stools.",
+        "Not suitable in Qi-deficiency chronic cough, Yin-deficiency wheezing with rebellious Qi, or Spleen-deficiency loose stools — Su Zi's dispersing action may aggravate symptoms in these deficiency patterns that cannot tolerate strong dispersal.",
+        "Use cautiously in pregnancy — Su Zi is acrid and warm with a Blood-invigorating, stasis-resolving action that may cause miscarriage.",
+        "May interact with other medications — consult a physician or pharmacist before use.",
+        "Overdose may cause diarrhea — Su Zi's moistening laxative action can lead to diarrhea if taken in excess.",
+        "Avoid raw consumption — raw Su Zi is toxic; it must be dry-fried or decocted before use.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.zi_su_zi.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.zi_su_zi",
+      "path": "cautions",
+      "before": "紫蘇子的注意事項重點：\n**氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：**紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。\n**孕婦慎用：**紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。\n**與其他藥物相互作用：**紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。\n**過量服用可能腹瀉：**紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。\n**避免生食：**生紫蘇子有毒，服用前必須經過炒製或煎煮。",
+      "before_absent": false,
+      "after": "紫蘇子的注意事項重點：\n**氣虛久嗽、陰虛喘逆、脾虛便滑者不宜服用：**紫蘇子具有疏泄作用，這些體質的人容易虛不受補，服用紫蘇子可能加重症狀。\n**孕婦慎用：**紫蘇子性味辛溫，有活血化瘀的作用，孕婦服用可能會導致流產。\n**與其他藥物相互作用：**紫蘇子可能會與某些藥物產生相互作用，服用前應諮詢醫師或藥師。\n**過量服用可能腹瀉：**紫蘇子有潤腸通便的作用，過量服用可能導致腹瀉。\n**避免生食：**生紫蘇子有毒，服用前必須經過炒製或煎煮。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "functions",
+      "before": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓",
+        "抗腫瘤"
+      ],
+      "before_absent": false,
+      "after": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓",
+        "抗腫瘤"
+      ],
+      "before_absent": false,
+      "after": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓",
+        "抗腫瘤"
+      ],
+      "before_absent": false,
+      "after": [
+        "理氣行氣",
+        "止咳化痰",
+        "抗菌",
+        "抗氧化",
+        "降血脂",
+        "降血糖",
+        "降血壓"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "modern_functions_zh",
+      "before": [
+        "抗菌活性（體外）",
+        "抗氧化活性（體外）",
+        "調節脂質代謝（體外）",
+        "糖代謝調節活性（體外）",
+        "抗腫瘤活性（體外）"
+      ],
+      "before_absent": false,
+      "after": [
+        "抗菌活性（體外）",
+        "抗氧化活性（體外）",
+        "調節脂質代謝（體外）",
+        "糖代謝調節活性（體外）"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "modern_functions_en",
+      "before": [
+        "Antibacterial activity (in vitro)",
+        "Antioxidant activity (in vitro)",
+        "Lipid-metabolism-modulating activity (in vitro)",
+        "Glucose-metabolism-modulating activity (in vitro)",
+        "Antitumor activity (in vitro)"
+      ],
+      "before_absent": false,
+      "after": [
+        "Antibacterial activity (in vitro)",
+        "Antioxidant activity (in vitro)",
+        "Lipid-metabolism-modulating activity (in vitro)",
+        "Glucose-metabolism-modulating activity (in vitro)"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "clinical_use_note",
+      "before": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓、抗腫瘤等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n抗腫瘤\n佛手柑中含有黃酮類成分，黃酮類成分具有抗腫瘤作用。臨床上常用佛手柑治療腫瘤。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
+      "before_absent": false,
+      "after": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。"
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓、抗腫瘤等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n抗腫瘤\n佛手柑中含有黃酮類成分，黃酮類成分具有抗腫瘤作用。臨床上常用佛手柑治療腫瘤。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。",
+      "before_absent": false,
+      "after": "中藥佛手柑主治舒肝理氣；和胃化痰。主肝氣鬱結之脅痛、胸悶；肝胃不和、脾胃氣滯之脘腹脹痛、暖氣、惡心；久咳痰多。\n現代研究表明，佛手柑有鎮靜、抗菌、抗炎、抗氧化、降血脂、降血糖、降血壓等作用。\n鎮靜\n佛手柑中含有揮髮油，揮髮油具有鎮靜作用。臨床上常用佛手柑治療神經衰弱、失眠等症。\n抗菌\n佛手柑中含有黃酮類成分，黃酮類成分具有抗菌作用。臨床上常用佛手柑治療感染性疾病。\n抗炎\n佛手柑中含有揮髮油，揮髮油具有抗炎作用。臨床上常用佛手柑治療炎症性疾病。\n抗氧化\n佛手柑中含有黃酮類成分，黃酮類成分具有抗氧化作用。臨床上常用佛手柑治療氧化性疾病。\n降血脂\n佛手柑中含有黃酮類成分，黃酮類成分具有降血脂作用。臨床上常用佛手柑治療高脂血症。\n降血糖\n佛手柑中含有黃酮類成分，黃酮類成分具有降血糖作用。臨床上常用佛手柑治療糖尿病。\n降血壓\n佛手柑中含有黃酮類成分，黃酮類成分具有降血壓作用。臨床上常用佛手柑治療高血壓。\n佛手柑的食用方法\n佛手柑可以泡茶喝，也可以用來做菜。泡茶時，可以用佛手柑的果皮，也可以用佛手柑的葉子。用佛手柑做菜時，可以用佛手柑的果皮，也可以用佛手柑的葉子。\n佛手柑的儲存方法\n佛手柑可以放在陰涼通風的地方保存，也可以放在冰箱冷藏保存。佛手柑的保質期一般為一年。"
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "cautions_zh",
+      "before": [
+        "痢久氣虛者慎用。"
+      ],
+      "before_absent": false,
+      "after": [
+        "痢久氣虛者慎用。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "cautions_en",
+      "before": [
+        "Use cautiously in chronic dysentery with Qi deficiency."
+      ],
+      "before_absent": false,
+      "after": [
+        "Use cautiously in chronic dysentery with Qi deficiency.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fo_shou.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fo_shou",
+      "path": "cautions",
+      "before": "佛手柑注意事項：\n**體質虛弱者不宜服用：**佛手柑性偏寒涼，體質虛弱者服用後可能導致腹瀉、腹痛等症狀。\n**痢疾、氣虛者不宜服用：**佛手柑具有下氣作用，痢疾患者或氣虛者服用後會加重病情。\n**腸胃功能較弱者慎用：**佛手柑的揮發油成分可能會刺激腸胃，腸胃功能較弱者容易出現腹瀉等不適。\n**過量服用會傷胃：**佛手柑中的揮發油成分過量服用會對胃黏膜造成刺激，引起胃痛、噁心等症狀。\n**與某些藥物會產生交互作用：**佛手柑中的呋喃香豆素成分可能會影響藥物代謝，與某些藥物（如華法林、環孢素）併用時可能增加藥物濃度，導致不良反應。",
+      "before_absent": false,
+      "after": "佛手柑注意事項：\n**體質虛弱者不宜服用：**佛手柑性偏寒涼，體質虛弱者服用後可能導致腹瀉、腹痛等症狀。\n**痢疾、氣虛者不宜服用：**佛手柑具有下氣作用，痢疾患者或氣虛者服用後會加重病情。\n**腸胃功能較弱者慎用：**佛手柑的揮發油成分可能會刺激腸胃，腸胃功能較弱者容易出現腹瀉等不適。\n**過量服用會傷胃：**佛手柑中的揮發油成分過量服用會對胃黏膜造成刺激，引起胃痛、噁心等症狀。\n**與某些藥物會產生交互作用：**佛手柑中的呋喃香豆素成分可能會影響藥物代謝，與某些藥物（如華法林、環孢素）併用時可能增加藥物濃度，導致不良反應。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "functions",
+      "before": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "止痛功效",
+        "抗氧化抗腫瘤",
+        "抗菌",
+        "抗發炎"
+      ],
+      "before_absent": false,
+      "after": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "止痛功效",
+        "抗氧化",
+        "抗菌",
+        "抗發炎"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "止痛功效",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "抗氧化抗腫瘤",
+        "抗菌",
+        "抗發炎"
+      ],
+      "before_absent": false,
+      "after": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "止痛功效",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "抗氧化",
+        "抗菌",
+        "抗發炎"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "止痛功效",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "抗氧化抗腫瘤",
+        "抗菌",
+        "抗發炎"
+      ],
+      "before_absent": false,
+      "after": [
+        "溫裡溫中",
+        "止嘔",
+        "活絡止痛",
+        "理氣行氣",
+        "降氣",
+        "補陽",
+        "止痛功效",
+        "健脾胃",
+        "治瘧",
+        "溫中散寒",
+        "行氣止痛",
+        "鎮痛解熱",
+        "抗氧化",
+        "抗菌",
+        "抗發炎"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "modern_functions_zh",
+      "before": [
+        "止痛功效",
+        "抗氧化抗腫瘤",
+        "抗菌",
+        "抗發炎"
+      ],
+      "before_absent": false,
+      "after": [
+        "止痛功效",
+        "抗氧化",
+        "抗菌",
+        "抗發炎"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "modern_functions_en",
+      "before": [
+        "Analgesic activity",
+        "Antioxidant and antitumor activity",
+        "Antibacterial activity",
+        "Anti-inflammatory activity"
+      ],
+      "before_absent": false,
+      "after": [
+        "Analgesic activity",
+        "Antioxidant activity",
+        "Antibacterial activity",
+        "Anti-inflammatory activity"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "clinical_use_note",
+      "before": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化、抗腫瘤等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化、抗腫瘤：高良薑具有抗氧化、抗腫瘤作用。臨床上可用於治療腫瘤等疾病。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n抗腫瘤作用：高良薑具有抗腫瘤作用，可抑制腫瘤細胞的生長和轉移。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n腫瘤：高良薑可用於治療肺癌、胃癌、肝癌等。常用方劑有高良薑湯、高良薑散等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
+      "before_absent": false,
+      "after": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化：高良薑具有抗氧化作用。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。"
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化、抗腫瘤等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化、抗腫瘤：高良薑具有抗氧化、抗腫瘤作用。臨床上可用於治療腫瘤等疾病。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n抗腫瘤作用：高良薑具有抗腫瘤作用，可抑制腫瘤細胞的生長和轉移。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症、腫瘤等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n腫瘤：高良薑可用於治療肺癌、胃癌、肝癌等。常用方劑有高良薑湯、高良薑散等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。",
+      "before_absent": false,
+      "after": "高良薑，為薑科多年生草本植物高良薑的根莖。主產於廣東、廣西、雲南等地。具有溫中散寒，行氣止痛之功效。常用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾、經閉、痛經等症。\n現代研究表明，高良薑具有抗菌、抗炎、鎮痛、解熱、抗氧化等作用。臨床上可用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n高良薑的常用功效\n溫中散寒：高良薑性溫，味辛，具有溫中散寒的作用。可用於治療寒凝氣滯所致的脘腹冷痛、嘔吐、泄瀉、痢疾等症。\n行氣止痛：高良薑能行氣止痛，可用於治療氣滯所致的胸腹脹痛、胃痛、痛經等症。\n抗菌、抗炎：高良薑具有抗菌、抗炎作用。臨床上可用於治療胃腸道感染、呼吸道感染等疾病。\n鎮痛、解熱：高良薑具有鎮痛、解熱作用。可用於治療頭痛、牙痛、發熱等症。\n抗氧化：高良薑具有抗氧化作用。\n高良薑的現代研究\n抗菌作用：高良薑具有廣譜抗菌作用，對金黃色葡萄球菌、大腸桿菌、綠膿桿菌、痢疾桿菌等均有抑制作用。\n抗炎作用：高良薑具有抗炎作用，可抑制炎症因子的釋放，減輕炎症反應。\n鎮痛作用：高良薑具有鎮痛作用，可緩解疼痛。\n解熱作用：高良薑具有解熱作用，可降低體溫。\n抗氧化作用：高良薑具有抗氧化作用，可清除體內自由基，延緩衰老。\n高良薑的臨床應用\n高良薑在臨床上主要用於治療胃腸道疾病、呼吸道感染、婦科炎症等。\n胃腸道疾病：高良薑可用於治療胃寒、胃痛、腹脹、腹瀉、痢疾等症。常用方劑有高良薑湯、高良薑散等。\n呼吸道感染：高良薑可用於治療感冒、咳嗽、咽喉腫痛等症。常用方劑有高良薑茶、高良薑膏等。\n婦科炎症：高良薑可用於治療盆腔炎、附件炎、宮頸炎等症。常用方劑有高良薑散、高良薑膏等。\n高良薑的食用方法\n高良薑可用於泡茶、煮水、熬膏、做菜等。\n泡茶：取高良薑片3-5克，用開水沖泡，代茶飲。\n煮水：取高良薑片3-5克，加水煮沸，代茶飲。\n熬膏：取高良薑片30克，加水煎煮，取汁熬膏，每次10-15克，每日2次。\n做菜：將高良薑切片，加入菜餚中烹飪。"
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "cautions_zh",
+      "before": [
+        "陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。",
+        "胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。"
+      ],
+      "before_absent": false,
+      "after": [
+        "陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。",
+        "胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "cautions_en",
+      "before": [
+        "Contraindicated in Yin deficiency with Heat — Gao Liang Jiang is pungent and hot in nature, and it readily aggravates Heat and damages Yin.",
+        "Contraindicated in vomiting due to Stomach Fire, Summerheat-damage cholera, Fire-Heat diarrhea, and Heart-deficiency pain — Gao Liang Jiang is pungent and hot and readily aggravates these conditions."
+      ],
+      "before_absent": false,
+      "after": [
+        "Contraindicated in Yin deficiency with Heat — Gao Liang Jiang is pungent and hot in nature, and it readily aggravates Heat and damages Yin.",
+        "Contraindicated in vomiting due to Stomach Fire, Summerheat-damage cholera, Fire-Heat diarrhea, and Heart-deficiency pain — Gao Liang Jiang is pungent and hot and readily aggravates these conditions.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.gao_liang_jiang.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.gao_liang_jiang",
+      "path": "cautions",
+      "before": "中藥「高良薑」的注意事項重點：\n陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。\n胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。",
+      "before_absent": false,
+      "after": "中藥「高良薑」的注意事項重點：\n陰虛有熱者忌服，因高良薑性辛熱，容易助熱傷陰。\n胃火作嘔、傷暑霍亂、火熱注瀉、心虛作痛之人忌服，因高良薑辛熱，易加重病情。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。"
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "functions",
+      "before": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "鎮靜安神",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "抗腫瘤"
+      ],
+      "before_absent": false,
+      "after": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "鎮靜安神",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "抗腫瘤",
+        "鎮靜安神"
+      ],
+      "before_absent": false,
+      "after": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "鎮靜安神"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "抗腫瘤",
+        "鎮靜安神"
+      ],
+      "before_absent": false,
+      "after": [
+        "通經",
+        "平肝息風",
+        "止血",
+        "止咳化痰",
+        "清熱涼血",
+        "活血化瘀",
+        "止嘔",
+        "止咳平喘",
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "鎮靜安神"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "modern_functions_zh",
+      "before": [
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛",
+        "抗腫瘤"
+      ],
+      "before_absent": false,
+      "after": [
+        "降血壓",
+        "抗心律失常",
+        "抗發炎",
+        "鎮痛"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "modern_functions_en",
+      "before": [
+        "Antihypertensive activity",
+        "Antiarrhythmic activity",
+        "Anti-inflammatory activity",
+        "Analgesic activity",
+        "Antitumor activity"
+      ],
+      "before_absent": false,
+      "after": [
+        "Antihypertensive activity",
+        "Antiarrhythmic activity",
+        "Anti-inflammatory activity",
+        "Analgesic activity"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "clinical_use_note",
+      "before": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛、抗腫瘤等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n5. 抗腫瘤\n代赭石具有抗腫瘤作用。臨床研究表明，代赭石可以有效抑制腫瘤細胞的生長和增殖，並且可以提高腫瘤患者的免疫力。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+      "before_absent": false,
+      "after": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。"
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛、抗腫瘤等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n5. 抗腫瘤\n代赭石具有抗腫瘤作用。臨床研究表明，代赭石可以有效抑制腫瘤細胞的生長和增殖，並且可以提高腫瘤患者的免疫力。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+      "before_absent": false,
+      "after": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。"
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。",
+        "下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。",
+        "陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。",
+        "氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。",
+        "畏天雄：《本草經集註》記載與天雄相剋。",
+        "乾薑為使：《藥性論》記載使用時宜配合乾薑使用。",
+        "畏附子：《日華子本草》記載與附子相剋。",
+        "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。",
+        "下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。",
+        "陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。",
+        "氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。",
+        "畏天雄：《本草經集註》記載與天雄相剋。",
+        "乾薑為使：《藥性論》記載使用時宜配合乾薑使用。",
+        "畏附子：《日華子本草》記載與附子相剋。",
+        "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+        "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
+        "代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "cautions_en",
+      "before": [
+        "Use cautiously in pregnancy — Depei Bencao records trace arsenic content, unsuitable for pregnant patients.",
+        "Avoid in lower-body Deficiency-Cold — per Bencao Jing Shu.",
+        "Contraindicated in Yang deficiency with impotence — per Bencao Jing Shu.",
+        "Contraindicated in Qi deficiency with dry fluids — per Depei Bencao.",
+        "Antagonistic with Tian Xiong — per Bencao Jing Ji Zhu.",
+        "Gan Jiang (dried Ginger) serves as its guiding herb — per Yao Xing Lun.",
+        "Antagonistic with Fu Zi — per Ri Hua Zi Ben Cao.",
+        "Contraindicated in impotence — per Bencao Meng Quan."
+      ],
+      "before_absent": false,
+      "after": [
+        "Use cautiously in pregnancy — Depei Bencao records trace arsenic content, unsuitable for pregnant patients.",
+        "Avoid in lower-body Deficiency-Cold — per Bencao Jing Shu.",
+        "Contraindicated in Yang deficiency with impotence — per Bencao Jing Shu.",
+        "Contraindicated in Qi deficiency with dry fluids — per Depei Bencao.",
+        "Antagonistic with Tian Xiong — per Bencao Jing Ji Zhu.",
+        "Gan Jiang (dried Ginger) serves as its guiding herb — per Yao Xing Lun.",
+        "Antagonistic with Fu Zi — per Ri Hua Zi Ben Cao.",
+        "Contraindicated in impotence — per Bencao Meng Quan.",
+        "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use.",
+        "Haematitum is a mineral medicinal substance that may contain trace arsenic or other harmful elements. Use only products that meet applicable quality and contaminant limits, and avoid unsupervised prolonged or excessive use."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.dai_zhe_shi.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "cautions",
+      "before": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+      "before_absent": false,
+      "after": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。\n代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。"
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.functions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "functions",
+      "before": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "降膽固醇",
+        "營養豐富",
+        "降血壓",
+        "降血脂"
+      ],
+      "before_absent": false,
+      "after": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "營養豐富"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "english_exam_track.functions_zh_source",
+      "before": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "降膽固醇",
+        "營養豐富",
+        "降血壓",
+        "降血脂"
+      ],
+      "before_absent": false,
+      "after": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "營養豐富"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "chinese_depth_track.functions_zh",
+      "before": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "降膽固醇",
+        "營養豐富",
+        "降血壓",
+        "降血脂"
+      ],
+      "before_absent": false,
+      "after": [
+        "固表止汗",
+        "益氣",
+        "退虛熱",
+        "促進腸道健康",
+        "降血糖",
+        "營養豐富"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.modern_functions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "modern_functions_zh",
+      "before": [
+        "促進腸道健康",
+        "降血糖",
+        "降膽固醇",
+        "營養豐富",
+        "降血壓",
+        "降血脂"
+      ],
+      "before_absent": false,
+      "after": [
+        "促進腸道健康",
+        "降血糖",
+        "營養豐富"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.modern_functions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "modern_functions_en",
+      "before": [
+        "Promotes gut health",
+        "Hypoglycemic activity",
+        "Cholesterol-lowering activity",
+        "Rich in nutrients",
+        "Antihypertensive activity",
+        "Lipid-lowering activity"
+      ],
+      "before_absent": false,
+      "after": [
+        "Promotes gut health",
+        "Hypoglycemic activity",
+        "Rich in nutrients"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "clinical_use_note",
+      "before": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+      "before_absent": false,
+      "after": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。"
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n降血壓：浮小麥具有降血壓的作用，適用於高血壓患者。\n降血脂：浮小麥具有降血脂的作用，適用於高血脂患者。\n浮小麥具有降血壓的作用。臨床研究表明，浮小麥可以有效降低血壓，改善高血壓患者的症狀。\n浮小麥具有降血脂的作用。臨床研究表明，浮小麥可以有效降低血脂，改善高血脂患者的症狀。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+      "before_absent": false,
+      "after": "浮小麥，為禾本科植物小麥的穎果。主產於河北、山東、河南、安徽、江蘇等地。\n浮小麥屬收澀藥，傳統中醫功效為固表止汗、益氣、退虛熱，主要用於虛證所致的自汗、盜汗及骨蒸潮熱。\n現代研究表明，浮小麥含有豐富的蛋白質、脂肪、碳水化合物、維生素B1、維生素B2、維生素E、鈣、磷、鐵等營養成分。\n浮小麥的食用方法多種多樣，可以煮粥、熬湯、炒食、做麪條等。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n浮小麥是一種藥食兼用的中藥材，具有良好的食療功效。\n目前缺乏足夠可靠的人體臨床證據證實浮小麥具有抗腫瘤療效。麥角生物鹼可由感染穀物的麥角菌等真菌產生，不應視為浮小麥已確立的有效藥用成分。浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。"
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.cautions_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "cautions_zh",
+      "before": [
+        "浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。",
+        "大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。",
+        "浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。"
+      ],
+      "before_absent": false,
+      "after": [
+        "浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。",
+        "大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。",
+        "浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+        "目前尚無足夠可靠的人體臨床證據證實浮小麥具有治療高血壓或血脂異常的效果。不得以本品取代處方降血壓藥或降血脂藥；任何藥物減量或停用均須先諮詢處方醫療人員。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.cautions_en",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "cautions_en",
+      "before": [
+        "Fu Xiao Mai is traditionally used for deficiency-related spontaneous sweating, night sweats, and deficiency heat. It is not a diaphoretic and should not be self-administered solely for restlessness or absence of sweating.",
+        "Profuse sweating accompanied by altered consciousness, fainting, low blood pressure, or other signs of shock requires an immediate call to 911. Fu Xiao Mai must not replace emergency care.",
+        "There is insufficient clinical evidence to support the use of Fu Xiao Mai for cancer treatment. It must not replace or delay standard cancer care. Patients with cancer should consult their oncology care team before using Fu Xiao Mai."
+      ],
+      "before_absent": false,
+      "after": [
+        "Fu Xiao Mai is traditionally used for deficiency-related spontaneous sweating, night sweats, and deficiency heat. It is not a diaphoretic and should not be self-administered solely for restlessness or absence of sweating.",
+        "Profuse sweating accompanied by altered consciousness, fainting, low blood pressure, or other signs of shock requires an immediate call to 911. Fu Xiao Mai must not replace emergency care.",
+        "There is insufficient clinical evidence to support the use of Fu Xiao Mai for cancer treatment. It must not replace or delay standard cancer care. Patients with cancer should consult their oncology care team before using Fu Xiao Mai.",
+        "There is currently insufficient reliable human clinical evidence that Fu Xiao Mai effectively treats hypertension or dyslipidemia. It must not replace prescribed antihypertensive or lipid-lowering medications. Consult the prescribing healthcare professional before reducing or discontinuing any medication."
+      ]
+    },
+    {
+      "item_id": "sol_s10.herb.fu_xiao_mai.cautions",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.fu_xiao_mai",
+      "path": "cautions",
+      "before": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。\n浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。",
+      "before_absent": false,
+      "after": "中藥浮小麥注意事項重點：\n浮小麥傳統用於體虛所致的自汗、盜汗及虛熱，並非發汗藥；不宜僅因煩躁或無汗而自行使用。\n大量出汗伴意識改變、昏厥、血壓下降或其他休克徵象時，應立即撥打 911，不得以浮小麥代替急救。\n浮小麥尚無足夠臨床證據支持其用於治療癌症，不得用以取代或延誤標準腫瘤治療。癌症患者如欲使用浮小麥，應先諮詢其腫瘤醫療團隊。\n目前尚無足夠可靠的人體臨床證據證實浮小麥具有治療高血壓或血脂異常的效果。不得以本品取代處方降血壓藥或降血脂藥；任何藥物減量或停用均須先諮詢處方醫療人員。"
+    },
+    {
+      "item_id": "sol_s10.SP6.needling",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "SP6",
+      "path": "needling",
+      "before": "直刺0.5～1.0寸；孕期避免常規針刺，特殊產科用途須另行專業評估。\n\n課件：Perpendicular 0.5-1.0 inch",
+      "before_absent": false,
+      "after": "直刺0.5～1.0寸。⚠️ 孕期禁針、禁灸。AcuTing OS 維持孕期禁止針刺及艾灸本穴的安全規則。\n\n課件：Perpendicular 0.5-1.0 inch"
+    },
+    {
+      "item_id": "sol_s10.SP6.acumethod_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "SP6",
+      "path": "acumethod_zh",
+      "before": "直刺0.5～1.0寸；孕期避免常規針刺，特殊產科用途須另行專業評估。\n【eLotus/AD 對照】內踝尖上 3 寸脛骨內側緣後方，直刺 0.8-1.0 寸。",
+      "before_absent": false,
+      "after": "直刺0.5～1.0寸。⚠️ 孕期禁針、禁灸。AcuTing OS 維持孕期禁止針刺及艾灸本穴的安全規則。\n【eLotus/AD 對照】內踝尖上 3 寸脛骨內側緣後方，直刺 0.8-1.0 寸。"
+    },
+    {
+      "item_id": "sol_s10.SP6.acumethod_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "SP6",
+      "path": "acumethod_en",
+      "before": "Perpendicular insertion 0.5–1.0 cun 3 cun superior to medial malleolus at posterior border of tibia. Meeting point of Spleen, Liver & Kidney channels (Sanyinjiao). Primary point on the body for gynecological, urinary, digestive & insomnia disorders. CAUTION: Needling and moxibustion are contraindicated during pregnancy. Avoid routine needling during pregnancy; specialist obstetric use requires separate assessment.",
+      "before_absent": false,
+      "after": "Perpendicular insertion 0.5–1.0 cun 3 cun superior to medial malleolus at posterior border of tibia. Meeting point of Spleen, Liver & Kidney channels (Sanyinjiao). Primary point on the body for gynecological, urinary, digestive & insomnia disorders. ⚠️ Needling and moxibustion are contraindicated during pregnancy under the AcuTing OS safety policy."
+    },
+    {
+      "item_id": "sol_s10.BL60.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "cautions_zh",
+      "before": [
+        "孕期慎用",
+        "踝部腫脹明顯或傷口感染時避開。",
+        "孕婦禁針（崑崙穴具催生下胎之力）"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.BL60.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "contraindications",
+      "before": [
+        "孕期慎用",
+        "踝部腫脹明顯或傷口感染時避開。",
+        "孕婦禁針（崑崙穴具催生下胎之力）"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.BL60.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Avoid when ankle swelling is marked or when there is an infected wound."
+      ]
+    },
+    {
+      "item_id": "sol_s10.BL60.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "cautions",
+      "before": "孕婦禁針！本穴有催產與通經下胎作用。",
+      "before_absent": false,
+      "after": "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。"
+    },
+    {
+      "item_id": "sol_s10.BL60.needling",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "needling",
+      "before": "直刺0.5-1寸，依個體解剖調整，孕期避免常規針刺。",
+      "before_absent": false,
+      "after": "直刺0.5-1寸，依個體解剖調整。⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。"
+    },
+    {
+      "item_id": "sol_s10.BL60.acumethod_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "acumethod_zh",
+      "before": "直刺0.5-1寸，依個體解剖調整，孕期避免常規針刺。",
+      "before_absent": false,
+      "after": "直刺0.5-1寸，依個體解剖調整。⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。"
+    },
+    {
+      "item_id": "sol_s10.BL60.acumethod_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "acumethod_en",
+      "before": "Perpendicular insertion 0.5–1.0 cun, adjusted for individual anatomy, behind the lateral malleolus. Jing-River (Fire) point. CAUTION: CONTRAINDICATED IN PREGNANCY. Avoid routine needling during pregnancy.",
+      "before_absent": false,
+      "after": "Perpendicular insertion 0.5–1.0 cun, adjusted for individual anatomy, behind the lateral malleolus. Jing-River (Fire) point. ⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy."
+    },
+    {
+      "item_id": "sol_s10.LI4.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦禁針禁灸 —— 行氣動血可致滑胎（課件與雲端中醫皆列）",
+        "婦人妊娠可瀉不可補，補即墮胎",
+        "體質較差者不宜給予過強刺激",
+        "⚠️ 孕婦嚴禁針刺（針刺易激發強烈宮縮致流產）。",
+        "孕婦嚴禁針刺（合谷穴為下氣行血重穴，針刺易激發強烈宮縮致流產或早產）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激"
+      ]
+    },
+    {
+      "item_id": "sol_s10.LI4.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "contraindications",
+      "before": [
+        "孕婦禁針禁灸 —— 行氣動血可致滑胎（課件與雲端中醫皆列）",
+        "婦人妊娠可瀉不可補，補即墮胎",
+        "體質較差者不宜給予過強刺激",
+        "⚠️ 孕婦嚴禁針刺（針刺易激發強烈宮縮致流產）。",
+        "孕婦嚴禁針刺（合谷穴為下氣行血重穴，針刺易激發強烈宮縮致流產或早產）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激"
+      ]
+    },
+    {
+      "item_id": "sol_s10.LI4.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "cautions",
+      "before": "孕婦禁針！本穴具有強烈促宮縮與下胎作用。",
+      "before_absent": false,
+      "after": "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。"
+    },
+    {
+      "item_id": "sol_s10.LI4.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "cautions_en",
+      "before": [
+        "Midpoint of 2nd metacarpal bone; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. LI4 is traditionally listed among acupuncture points to avoid during pregnancy. Current clinical evidence is insufficient to establish that needling this point causes miscarriage or preterm birth.",
+        "Needling and moxibustion are contraindicated in pregnancy (listed in both the course material and CloudTCM).",
+        "Avoid overly strong stimulation in patients with a weak constitution."
+      ]
+    },
+    {
+      "item_id": "sol_s10.LI4.acumethod_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "acumethod_en",
+      "before": "Perpendicular insertion 0.5–1.0 cun (avoid neurovascular injury) in middle of 2nd metacarpal bone on radial side. Yuan-Source & Four Command Point for Face/Mouth (Hegu). Primary point on the body for headache, toothache, facial disorders, fever & Si Guan (Hegu). CAUTION: STRICTLY CONTRAINDICATED IN PREGNANCY! CAN INDUCE STRONG UTERINE CONTRACTIONS.",
+      "before_absent": false,
+      "after": "Perpendicular insertion 0.5–1.0 cun (avoid neurovascular injury) in middle of 2nd metacarpal bone on radial side. Yuan-Source & Four Command Point for Face/Mouth (Hegu). Primary point on the body for headache, toothache, facial disorders, fever & Si Guan (Hegu). ⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. LI4 is traditionally listed among acupuncture points to avoid during pregnancy. Current clinical evidence is insufficient to establish that needling this point causes miscarriage or preterm birth."
+    },
+    {
+      "item_id": "sol_s10.LI4.massage_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "massage_zh",
+      "before": "合谷穴按摩方法：\n\n重點程序：\n\n準備工具: 使用按摩棒、邊緣圓滑的筆或按摩器等工具。\n\n定位穴位: 找到手背第一、二掌骨之間，約當第二掌骨橈側中點處。\n\n按壓手法:\n\n用右手大拇指指腹按壓左手合谷穴，再用左手大拇指按壓右手合谷穴。\n\n垂直向下用力按壓，直到有痠麻感。\n\n按摩時間: 左右各按壓100次。\n\n輔助方法: 按摩後可喝一杯溫開水，使身體微微出汗。\n\n注意事項:\n\n孕婦禁針，以免因行氣動血而流產或滑胎。\n\n體質較差的病人不宜給予較強的刺激。",
+      "before_absent": false,
+      "after": "合谷穴按摩方法：\n\n重點程序：\n\n準備工具: 使用按摩棒、邊緣圓滑的筆或按摩器等工具。\n\n定位穴位: 找到手背第一、二掌骨之間，約當第二掌骨橈側中點處。\n\n按壓手法:\n\n用右手大拇指指腹按壓左手合谷穴，再用左手大拇指按壓右手合谷穴。\n\n垂直向下用力按壓，直到有痠麻感。\n\n按摩時間: 左右各按壓100次。\n\n輔助方法: 按摩後可喝一杯溫開水，使身體微微出汗。\n\n注意事項:\n\n孕婦禁針。\n\n體質較差的病人不宜給予較強的刺激。"
+    },
+    {
+      "item_id": "sol_s10.CV1.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。基於本穴的會陰部解剖位置及孕期保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。現有可靠臨床證據不足以證實針刺本穴會誘發宮縮。",
+        "局部感染時避開。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.CV1.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "contraindications",
+      "before": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。基於本穴的會陰部解剖位置及孕期保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。現有可靠臨床證據不足以證實針刺本穴會誘發宮縮。",
+        "局部感染時避開。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.CV1.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "cautions",
+      "before": "孕婦慎用\n局部感染時避開。\n⚠️ 孕婦嚴禁針刺。\n孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。",
+      "before_absent": false,
+      "after": "⚠️ 孕期禁針。基於本穴的會陰部解剖位置及孕期保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。現有可靠臨床證據不足以證實針刺本穴會誘發宮縮。\n局部感染時避開。"
+    },
+    {
+      "item_id": "sol_s10.CV1.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "cautions_en",
+      "before": [
+        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy because of the point’s perineal anatomical location and conservative pregnancy safety considerations. Reliable clinical evidence is insufficient to establish that needling this point induces uterine contractions.",
+        "Avoid when there is local infection."
+      ]
+    },
+    {
+      "item_id": "sol_s10.rf.trigger_finger.legacy01.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.trigger_finger.legacy01",
+      "path": "trigger_zh",
+      "before": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
+      "before_absent": false,
+      "after": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。"
+    },
+    {
+      "item_id": "sol_s10.rf.trigger_finger.legacy01.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.trigger_finger.legacy01",
+      "path": "trigger_en",
+      "before": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)",
+      "before_absent": false,
+      "after": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
+    },
+    {
+      "item_id": "sol_s10.rf.trigger_finger.legacy01.evidence",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.trigger_finger.legacy01",
+      "path": "evidence",
+      "before": [
+        {
+          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Tenosynovitis",
+          "section": "Symptoms",
+          "quote_en": "Fever, swelling, and redness may indicate an infection.",
+          "retrieved_at": "2026-08-08",
+          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
+          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Tenosynovitis",
+          "section": "Causes / Treatment",
+          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis may be an emergency requiring surgery.",
+          "retrieved_at": "2026-08-08",
+          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
+          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+        }
+      ],
+      "before_absent": false,
+      "after": [
+        {
+          "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+          "source_org": "AAFP",
+          "page_title": "Acute Hand Infections",
+          "section": "Pyogenic Flexor Tenosynovitis",
+          "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
+        },
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy03.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy03",
+      "path": "trigger_zh",
+      "before": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
+      "before_absent": false,
+      "after": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。"
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy03.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy03",
+      "path": "trigger_en",
+      "before": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert",
+      "before_absent": false,
+      "after": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed."
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy03.evidence",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy03",
+      "path": "evidence",
+      "before": [
+        {
+          "source_url": "https://medlineplus.gov/druginfo/meds/a697040.html",
+          "source_org": "MedlinePlus Drug Information",
+          "page_title": "Levofloxacin",
+          "section": "IMPORTANT WARNING",
+          "quote_en": "taking levofloxacin increases the risk that you will develop tendinitis (swelling of a fibrous tissue that connects a bone to a muscle) or have a tendon rupture",
+          "retrieved_at": "2026-08-08",
+          "supports_flag_zh": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
+          "supports_flag_en": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert"
+        }
+      ],
+      "before_absent": false,
+      "after": [
+        {
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "source_org": "DailyMed (FDA label)",
+          "page_title": "Ciprofloxacin tablets",
+          "section": "5.2 Tendinitis and Tendon Rupture",
+          "quote_en": "Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+          "supports_flag_en": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed."
+        }
+      ]
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy01.trigger_zh",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy01",
+      "path": "trigger_zh",
+      "before": "突發後跟「被踢」感、無法墊腳、Thompson 測試陽性 → 跟腱斷裂，需轉介",
+      "before_absent": false,
+      "after": "若突然出現跟腱部位劇痛、斷裂聲或斷裂感、蹬地無力或無法以患足承重，應警覺跟腱斷裂。停止患部負重，立即前往急診；若仍在使用全身性氟喹諾酮類抗生素，應立即停用並通知處方醫師，但不得因此延誤急診。"
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy01.trigger_en",
+      "op": "correct",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy01",
+      "path": "trigger_en",
+      "before": "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+      "before_absent": false,
+      "after": "Sudden severe Achilles tendon pain, a popping or snapping sensation, loss of push-off strength, or inability to bear weight on the affected foot should raise suspicion for Achilles tendon rupture. Avoid weight-bearing and seek immediate emergency department evaluation. If systemic fluoroquinolone treatment is ongoing, discontinue it immediately and notify the prescribing clinician without delaying emergency care."
+    },
+    {
+      "item_id": "sol_s10.rf.achilles_tendinopathy.legacy01.tier",
+      "op": "fill",
+      "file": "data/pathology/red_flag_registry.json",
+      "record_id": "rf.achilles_tendinopathy.legacy01",
+      "path": "tier",
+      "before": null,
+      "before_absent": true,
+      "after": "emergency_referral"
+    },
+    {
+      "item_id": "sol_s10.cond.trigger_finger.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.trigger_finger",
+      "path": "red_flags_zh",
+      "before": [
+        "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
+        "手部外傷後出現新發手指卡鎖或無法主動屈曲，應當日接受醫療或手外科評估，以排除屈肌腱及其他結構損傷。若為穿刺傷，亦應評估異物殘留及感染；由醫師決定是否需要影像檢查。不要強行扳開手指。",
+        "多指同時受累 → 考慮糖尿病、類風濕等全身病因"
+      ],
+      "before_absent": false,
+      "after": [
+        "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+        "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+        "手部外傷後出現新發手指卡鎖或無法主動屈曲，應當日接受醫療或手外科評估，以排除屈肌腱及其他結構損傷。若為穿刺傷，亦應評估異物殘留及感染；由醫師決定是否需要影像檢查。不要強行扳開手指。",
+        "多指同時受累 → 考慮糖尿病、類風濕等全身病因"
+      ]
+    },
+    {
+      "item_id": "sol_s10.cond.trigger_finger.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.trigger_finger",
+      "path": "red_flags_en",
+      "before": [
+        "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)",
+        "New finger locking or inability to actively flex a finger following hand trauma warrants same-day medical or hand-surgery evaluation for flexor tendon or other structural injury. Penetrating injuries also require assessment for retained foreign bodies and infection, with imaging selected as clinically indicated. Do not forcibly unlock the finger.",
+        "Multiple fingers involved → consider systemic causes such as diabetes or rheumatoid arthritis"
+      ],
+      "before_absent": false,
+      "after": [
+        "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever.",
+        "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation.",
+        "New finger locking or inability to actively flex a finger following hand trauma warrants same-day medical or hand-surgery evaluation for flexor tendon or other structural injury. Penetrating injuries also require assessment for retained foreign bodies and infection, with imaging selected as clinically indicated. Do not forcibly unlock the finger.",
+        "Multiple fingers involved → consider systemic causes such as diabetes or rheumatoid arthritis"
+      ]
+    },
+    {
+      "item_id": "sol_s10.cond.achilles_tendinopathy.red_flags_zh",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.achilles_tendinopathy",
+      "path": "red_flags_zh",
+      "before": [
+        "突發後跟「被踢」感、無法墊腳、Thompson 測試陽性 → 跟腱斷裂，需轉介",
+        "紅熱腫脹合併發燒 → 排除感染",
+        "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺"
+      ],
+      "before_absent": false,
+      "after": [
+        "若突然出現跟腱部位劇痛、斷裂聲或斷裂感、蹬地無力或無法以患足承重，應警覺跟腱斷裂。停止患部負重，立即前往急診；若仍在使用全身性氟喹諾酮類抗生素，應立即停用並通知處方醫師，但不得因此延誤急診。",
+        "紅熱腫脹合併發燒 → 排除感染",
+        "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+        "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。"
+      ]
+    },
+    {
+      "item_id": "sol_s10.cond.achilles_tendinopathy.red_flags_en",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.achilles_tendinopathy",
+      "path": "red_flags_en",
+      "before": [
+        "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+        "Redness, warmth and swelling with fever → rule out infection",
+        "On fluoroquinolone antibiotics → heightened rupture risk, stay alert"
+      ],
+      "before_absent": false,
+      "after": [
+        "Sudden severe Achilles tendon pain, a popping or snapping sensation, loss of push-off strength, or inability to bear weight on the affected foot should raise suspicion for Achilles tendon rupture. Avoid weight-bearing and seek immediate emergency department evaluation. If systemic fluoroquinolone treatment is ongoing, discontinue it immediately and notify the prescribing clinician without delaying emergency care.",
+        "Redness, warmth and swelling with fever → rule out infection",
+        "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed.",
+        "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop."
+      ]
+    },
+    {
+      "item_id": "sol_s10.cond.trigger_finger.red_flag_refs",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.trigger_finger",
+      "path": "red_flag_refs",
+      "before": [
+        "rf.trigger_finger.legacy01",
+        "rf.trigger_finger.legacy02",
+        "rf.trigger_finger.legacy03"
+      ],
+      "before_absent": false,
+      "after": [
+        "rf.trigger_finger.legacy01",
+        "rf.trigger_finger.local_swelling_same_day",
+        "rf.trigger_finger.legacy02",
+        "rf.trigger_finger.legacy03"
+      ]
+    },
+    {
+      "item_id": "sol_s10.cond.achilles_tendinopathy.red_flag_refs",
+      "op": "correct",
+      "file": "data/pathology/condition_canon_shortlist.json",
+      "record_id": "cond.achilles_tendinopathy",
+      "path": "red_flag_refs",
+      "before": [
+        "rf.achilles_tendinopathy.legacy01",
+        "rf.achilles_tendinopathy.legacy02",
+        "rf.achilles_tendinopathy.legacy03"
+      ],
+      "before_absent": false,
+      "after": [
+        "rf.achilles_tendinopathy.legacy01",
+        "rf.achilles_tendinopathy.legacy02",
+        "rf.achilles_tendinopathy.legacy03",
+        "rf.achilles_tendinopathy.after_fluoroquinolone_course"
+      ]
+    }
+  ]
+}

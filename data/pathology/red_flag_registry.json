@@ -5171,8 +5171,8 @@
     {
       "id": "rf.trigger_finger.legacy01",
       "entity_id": "cond.trigger_finger",
-      "trigger_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-      "trigger_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)",
+      "trigger_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+      "trigger_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5181,24 +5181,24 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Tenosynovitis",
-          "section": "Symptoms",
-          "quote_en": "Fever, swelling, and redness may indicate an infection.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+          "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+          "source_org": "AAFP",
+          "page_title": "Acute Hand Infections",
+          "section": "Pyogenic Flexor Tenosynovitis",
+          "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
         },
         {
-          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Tenosynovitis",
-          "section": "Causes / Treatment",
-          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis may be an emergency requiring surgery.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth, swelling → rule out infectious tenosynovitis (emergency)"
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "手指出現梭形腫脹、屈肌腱鞘壓痛、被動伸直時疼痛或手指呈屈曲姿勢，應警覺化膿性屈肌腱鞘炎。即使沒有發燒，若疑似此感染，仍須立即前往急診接受評估。",
+          "supports_flag_en": "Fusiform finger swelling, tenderness along the flexor tendon sheath, pain on passive extension, or a finger held in flexion should raise suspicion for pyogenic flexor tenosynovitis. If this infection is suspected, immediate emergency department evaluation is required even in the absence of fever."
         }
       ],
       "tier": "emergency_referral",
@@ -5730,8 +5730,8 @@
     {
       "id": "rf.achilles_tendinopathy.legacy01",
       "entity_id": "cond.achilles_tendinopathy",
-      "trigger_zh": "突發後跟「被踢」感、無法墊腳、Thompson 測試陽性 → 跟腱斷裂，需轉介",
-      "trigger_en": "Sudden 'kicked in the heel' sensation, inability to push off, positive Thompson test → Achilles rupture, refer",
+      "trigger_zh": "若突然出現跟腱部位劇痛、斷裂聲或斷裂感、蹬地無力或無法以患足承重，應警覺跟腱斷裂。停止患部負重，立即前往急診；若仍在使用全身性氟喹諾酮類抗生素，應立即停用並通知處方醫師，但不得因此延誤急診。",
+      "trigger_en": "Sudden severe Achilles tendon pain, a popping or snapping sensation, loss of push-off strength, or inability to bear weight on the affected foot should raise suspicion for Achilles tendon rupture. Avoid weight-bearing and seek immediate emergency department evaluation. If systemic fluoroquinolone treatment is ongoing, discontinue it immediately and notify the prescribing clinician without delaying emergency care.",
       "provenance_status": "not_found",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5740,7 +5740,8 @@
       "authored_by": "migration:claude",
       "evidence": [],
       "notes": "Whitelisted provenance search RAN (Task C, accepted 2026-08-08) and found no whole-claim official support. Pages checked: [\"https://medlineplus.gov/ency/patientinstructions/000546.htm\",\"https://medlineplus.gov/ency/patientinstructions/000836.htm\",\"https://medlineplus.gov/druginfo/meds/a697040.html\"]. Human provenance backlog — do not delete, do not invent.",
-      "provenance_review": "task_c_accepted_2026-08-08"
+      "provenance_review": "task_c_accepted_2026-08-08",
+      "tier": "emergency_referral"
     },
     {
       "id": "rf.achilles_tendinopathy.legacy02",
@@ -5772,8 +5773,8 @@
     {
       "id": "rf.achilles_tendinopathy.legacy03",
       "entity_id": "cond.achilles_tendinopathy",
-      "trigger_zh": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
-      "trigger_en": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert",
+      "trigger_zh": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+      "trigger_en": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5782,14 +5783,14 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/druginfo/meds/a697040.html",
-          "source_org": "MedlinePlus Drug Information",
-          "page_title": "Levofloxacin",
-          "section": "IMPORTANT WARNING",
-          "quote_en": "taking levofloxacin increases the risk that you will develop tendinitis (swelling of a fibrous tissue that connects a bone to a muscle) or have a tendon rupture",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "使用氟喹諾酮類抗生素 → 肌腱斷裂風險升高，須警覺",
-          "supports_flag_en": "On fluoroquinolone antibiotics → heightened rupture risk, stay alert"
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "source_org": "DailyMed (FDA label)",
+          "page_title": "Ciprofloxacin tablets",
+          "section": "5.2 Tendinitis and Tendon Rupture",
+          "quote_en": "Discontinue ciprofloxacin tablets immediately if the patient experiences pain, swelling, inflammation or rupture of a tendon.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "正在接受全身性氟喹諾酮類抗生素治療時，若出現新發或加劇的肌腱疼痛、腫脹或發炎，應立即停用該抗生素、停止運動及患部負重，並立即聯絡處方醫師，安排當日評估及必要的替代抗感染治療。",
+          "supports_flag_en": "If new or worsening tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment, discontinue the antibiotic immediately, stop exercise and loading of the affected tendon, and contact the prescribing clinician immediately for same-day evaluation and alternative antimicrobial treatment if needed."
         }
       ],
       "tier": "urgent_referral",
@@ -7012,6 +7013,58 @@
       ],
       "review_status": "draft",
       "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.trigger_finger.local_swelling_same_day",
+      "entity_id": "cond.trigger_finger",
+      "trigger_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+      "trigger_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2019/0215/p228",
+          "source_org": "AAFP",
+          "page_title": "Acute Hand Infections",
+          "section": "Pyogenic Flexor Tenosynovitis",
+          "quote_en": "classically characterized by the four Kanavel signs: pain with passive extension, tenderness to palpation of the tendon sheath, flexed position, and fusiform swelling",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+          "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+        },
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "新發手指局部紅、熱或腫脹，但未懷疑深部感染時，應於當日接受醫療評估；若症狀快速惡化、伴發燒或懷疑深部感染，應立即前往急診。",
+          "supports_flag_en": "New localized finger redness, warmth, or swelling without suspected deep infection requires same-day medical evaluation. If symptoms rapidly worsen, fever develops, or deep infection is suspected, seek immediate emergency department evaluation."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S10)"
+    },
+    {
+      "id": "rf.achilles_tendinopathy.after_fluoroquinolone_course",
+      "entity_id": "cond.achilles_tendinopathy",
+      "trigger_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+      "trigger_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=922e9f5c-cc59-4d9e-bf42-a4b900d077ed&type=display",
+          "source_org": "DailyMed (FDA label)",
+          "page_title": "Ciprofloxacin tablets",
+          "section": "5.2 Tendinitis and Tendon Rupture",
+          "quote_en": "Tendinitis or tendon rupture can occur, within hours or days of starting ciprofloxacin tablets, or as long as several months after completion of fluoroquinolone therapy.",
+          "retrieved_at": "2026-12-30",
+          "supports_flag_zh": "氟喹諾酮相關肌腱炎或肌腱斷裂可於用藥期間或療程結束後數月內發生。療程已結束者若出現上述症狀，仍須依相同急迫程度接受醫療評估。",
+          "supports_flag_en": "Fluoroquinolone-associated tendinitis or tendon rupture may occur during treatment or several months after completion. Patients who have already completed treatment should still seek medical evaluation according to the same urgency criteria if these symptoms develop."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S10)"
     }
   ]
 }

@@ -10,7 +10,7 @@ const src = fs.readFileSync(path.join(ROOT, "js/knowledge.js"), "utf8").replace(
 const fn = (name) => { const m = src.match(new RegExp(`\\n  function ${name}\\([\\s\\S]*?\\n  \\}\\n`)); if (!m) throw new Error(`js/knowledge.js 找不到 ${name}`); return m[0]; };
 const res = src.match(/\n  const PLACEHOLDER_RES = \[[\s\S]*?\n  \];\n/); if (!res) throw new Error("js/knowledge.js 找不到 PLACEHOLDER_RES");
 const iso = src.match(/\n  const isPlaceholderOnly = [\s\S]*?;\n/); if (!iso) throw new Error("js/knowledge.js 找不到 isPlaceholderOnly");
-const code = res[0] + iso[0] + ["isEnglishMode", "modeText", "esc", "usableText", "cleanList", "detailList", "detailPairedList", "detailSection", "pharmPanels"].map(fn).join("\n");
+const code = res[0] + iso[0] + ["isEnglishMode", "modeText", "esc", "usableText", "cleanList", "detailList", "translationStatus", "detailPairedList", "detailSection", "pharmPanels"].map(fn).join("\n");
 const load = (mutate) => {
   const out = mutate ? mutate(code) : code; if (mutate && out === code) throw new Error("負控沒有改到程式,測試無效");
   const body = { dataset: { contentMode: "bilingual" } }, ctx = vm.createContext({ contentMode: "bilingual", document: { body } }); vm.runInContext(out, ctx);
