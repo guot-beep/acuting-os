@@ -15,6 +15,13 @@
 - 核准檔 `data/ingest/approvals/sol_s1_live__*.json`,裁定原文 `SOL_VERDICT_S1.md`。TE14 由針刺第三批處理。
 - 還沒處理:浮小麥「抗腫瘤」段列的是麥角菌成分;ST28 考試重點的下胎盤／死胎說法(SOL HOLD)。
 
+## 2026-12-29 — 存檔穩定化:重複病例、草稿遺失、console 病人資料、英文頂端格警告(Claude;SOL CLAUDE-STABILITY-01)
+- 在 main 7e28ca4e 重現後才修。STATE-04、STATE-03、PRIV-01:edc00afd;SAFE-02:a19b43a6。SAFE-01(de87db0a)已由整合控制器併入 main,覆核 59/59、13/13、355/355。SAFE-03(GV1 英文解剖)維持 HOLD,沒動。
+- 比報告多找到的:寫進去但回應丟了會說「沒有寫入」;兩個分頁還原同一份草稿會變兩筆;SAFE-02 是 948 穴漏 912 穴,不只 GV1;草稿還原失敗時 console 會帶出一段病歷原文。
+- 測試:`scripts/test-save-idempotency.js`(進 CI)、`scripts/validate-save-integrity.js`(要瀏覽器,10 個情境)。
+- PRIV-02 只有設計稿 `docs/PRIV02_DRAFT_SAFETY_DESIGN_2026-12-29.md`,等 Ting 核准。
+- 沒動 Worker、沒部署、沒解除凍結。
+
 ## 2026-12-29 — 搜尋缺口:代碼寫法、補充劑、檢查卡、藥物分類(Claude;Ting「開始做 SOL 派工單的搜尋缺口」,凍結例外)
 
 - LI-4、DU1、UB40、Ren 12、Liv 3、EXUE12 這些寫法都開到對的穴;P6 以前開三陰交,現在開內關。
