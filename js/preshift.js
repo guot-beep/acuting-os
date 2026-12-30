@@ -190,6 +190,25 @@
   /** 旗標用的是舊字典不認得的藥名(阿斯匹靈…),而且說的是可能在用 */
   const flagNamesDrug = (a) => extraDrugHits(a.label).length > 0 && flagInUse(a);
 
+  /** 這個藥名在原文裡怎麼寫的(SOL S9-1a:診前單照結帳那一套分)。回 "" = 一般提到。引擎沒載入 → ""。 */
+  const ALLERGY_KIND = { allergy_only: "allergy", allergy_with_other_text: "allergy", allergy_scope_unclear: "allergy_scope", allergy_negated: "allergy_denied", allergy_but_in_use: "conflict" };
+  function allergyKind(text, hit) {
+    const E = global.AcuTingAVS, A = global.AcuTingDrugAlias;
+    if (!E || !A || typeof E.explainSafetyFlags !== "function") return hit.allergy ? "allergy" : "";
+    const s = Math.max(...[..."\n;；。"].map((c) => text.lastIndexOf(c, hit.index - 1))) + 1, rest = text.slice(hit.index).search(/[\n;；。]/);
+    const seg = text.slice(s, rest < 0 ? text.length : hit.index + rest), at = hit.index - s;
+    const m = A.findDrugMentions(seg).find((x) => x.index < at + hit.length && at < x.index + x.word.length);
+    const row = m && E.explainSafetyFlags([seg.trim()]).find((r) => r.term === m.term && ALLERGY_KIND[r.reason]);
+    return row ? ALLERGY_KIND[row.reason] : "";
+  }
+  /** 同一個藥同時有過敏與使用紀錄(過敏欄 × 用藥帳 × 文字)。共用結帳的 assessSafety,不另寫判讀。 */
+  function allergyConflicts(item, last) {
+    const E = global.AcuTingAVS;
+    if (!E || typeof E.assessSafety !== "function") return [];
+    const skip = new Set(["用藥", "上次西藥"]);   // 這兩格 assessSafety 自己會讀
+    return E.assessSafety({ kase: item, note: last || {}, texts: textSources(item, last).filter(([k]) => !skip.has(k)) }).allergies.filter((a) => a.inUse);
+  }
+
   function snippetAround(text, index, len) {
     const s = Math.max(0, index - 14), e = Math.min(text.length, index + len + 14);
     return (s > 0 ? "…" : "") + text.slice(s, e).replace(/\s+/g, " ").trim() + (e < text.length ? "…" : "");
@@ -233,41 +252,48 @@
       .filter(([, t]) => str(t).trim());
   }
   /** 在這些來源裡找一條規則:確定是病人的優先;只找到否定句或家人的 → 標「?」 */
-  function findMention(code, re, sources) {
+  function findMention(code, re, sources, skipConflict) {
     const g = new RegExp(re.source, re.flags.replace("g", "") + "g");
     let soft = null;
     for (const [src, t] of sources) {
       const text = str(t);
       const found = [...text.matchAll(g)].map((m) => ({ index: m.index, length: m[0].length }));
-      if (code === "anticoagulant") found.push(...extraDrugHits(text));
+      if (code === "anticoagulant") { found.push(...extraDrugHits(text)); for (const m of found) m.kind = allergyKind(text, m); }
       for (const m of found) {
         const before = text.slice(0, m.index);
         const negated = NEGATION.test(before.slice(-12));
         const family = !negated && FAMILY_CODES.has(code) && FAMILY.test(before.slice(-48));
-        const hit = { source: src, snippet: snippetAround(text, m.index, m.length), negated, family, allergy: !!m.allergy };
-        if (!negated && !family && !m.allergy) return hit;
+        const hit = { source: src, snippet: snippetAround(text, m.index, m.length), negated, family, allergy: ["allergy", "allergy_scope", "allergy_denied"].includes(m.kind), kind: m.kind || "" };
+        if (m.kind === "conflict") { if (skipConflict) continue; hit.negated = false; return hit; }   // skipConflict:最上面已經列了
+        if (hit.allergy) hit.negated = false;   // 「沒有阿斯匹靈過敏」說的不是「沒有在用」
+        if (!negated && !family && !hit.allergy) return hit;
         soft = soft || hit;
       }
     }
     return soft;
   }
 
+  // SOL S9-1a、1b、1d 定稿
+  const ALLERGY_TAIL = { allergy: "(有過敏紀錄，尚未確認目前是否使用)", allergy_scope: "(過敏紀錄涉及的藥物不明確，請逐項確認)", allergy_denied: "(此紀錄否認對該藥過敏，但未確認用藥狀態)" };
   function attentionItems(item, last, ic) {
     const out = [];
     for (const f of arr(item.safetyFlags)) if (str(f).trim()) out.push({ level: "flag", label: str(f).trim(), source: "安全旗標" });
     for (const f of arr(last && last.safetyFlagLinks)) if (str(f).trim()) out.push({ level: "flag", label: str(f).trim(), source: "上次 SOAP 安全警示" });
     const allergies = str(item.allergies).trim();
     if (allergies && !/^(無|沒有|none|nkda|nka|no known.*|-|—)$/i.test(allergies)) out.push({ level: "flag", label: "過敏 " + allergies, source: "過敏" });
-    const flagText = out.map((x) => x.label).join(" "), older = olderSources(item, last);
+    // SOL S9-1c:過敏與使用紀錄矛盾 → 排最前面,兩項紀錄都留著
+    const conflicts = allergyConflicts(item, last);
+    out.unshift(...conflicts.map((a) => ({ level: "flag", code: "anticoagulant", structured: true, conflict: true, label: `重要安全提醒：${a.label} 同時有過敏及目前用藥紀錄。請在治療決策前優先確認。`, source: "過敏紀錄 × 用藥紀錄" })));
+    const flagText = out.filter((x) => !x.conflict).map((x) => x.label).join(" "), older = olderSources(item, last);
     // 抗凝血的「已經是旗標了」只算說在用的旗標:過敏欄寫 warfarin、旗標寫「not on warfarin」,不能蓋掉用藥欄裡正在吃的 Eliquis
-    const anticoagFlagged = out.some((x) => ANTICOAG_RE.test(x.label) && flagInUse(x));
+    const anticoagFlagged = out.some((x) => !x.conflict && ANTICOAG_RE.test(x.label) && flagInUse(x));
     for (const [code, label, re] of KEYWORD_RULES) {
       if (code === "anticoagulant" ? anticoagFlagged : re.test(flagText)) continue;   // 已經是旗標了,不重複
       const sources = textSources(item, last);
       if (code !== "redflag" && last) sources.push(["上次問 preceptor", questionOf(last)]);   // 這欄也放行政原文,紅旗字樣不算
       if (!RECENT_ONLY.has(code)) sources.push(...older);
-      const hit = findMention(code, re, sources);
-      if (hit) out.push({ level: hit.negated || hit.family || hit.allergy ? "maybe" : "mention", code, label: label + (hit.family ? "(可能是家人的)" : hit.allergy ? "(可能是過敏,不是在用)" : ""), source: hit.source, snippet: hit.snippet, negated: hit.negated, family: hit.family, allergy: hit.allergy });
+      const hit = findMention(code, re, sources, conflicts.length > 0);
+      if (hit) out.push({ level: hit.negated || hit.family || hit.allergy ? "maybe" : "mention", code, label: label + (hit.family ? "(可能是家人的)" : hit.allergy ? ALLERGY_TAIL[hit.kind] : ""), source: hit.source, snippet: hit.snippet, negated: hit.negated, family: hit.family, allergy: hit.allergy });
     }
     // D38:結構化用藥裡帶「出血風險」旗標的藥(藥卡 integrative_clinical_flags)。跟上面「文字提到」分開列,
     // 不合併成同一句 —— 一個是她記在用藥清單裡的事實,一個是自動在文字裡找到、要她核對的線索。
@@ -277,11 +303,15 @@
     }
     // 用藥帳只打藥名、沒選藥卡(或藥卡沒帶旗標):用共用對照認。藥名比對不是藥卡旗標,來源要寫清楚讓她核對。
     const A = global.AcuTingDrugAlias, carded = new Set(arr(ic && ic.drugs).filter((d) => arr(d.flags).some((x) => x && x.id === "bleeding_risk")).map((d) => str(d.exposureId)).filter(Boolean));
+    const later = [];
     for (const e of A ? [...arr(item.agentExposures), ...lastMedExposures(item, last)] : []) {
-      if (!e || (e.status !== "current" && e.status !== "prn") || carded.has(str(e.id))) continue;
+      if (!e || carded.has(str(e.id))) continue;
       const name = str(e.nameText).trim(), byId = A.drugById(str(e.agentId)), hit = byId || A.findDrugMentions(name)[0];
+      // 停用、暫停、狀態沒填:不當成在用,也不准不出聲(S9-3)
+      if (hit && e.status !== "current" && e.status !== "prn") { later.push({ level: "maybe", code: "anticoagulant", verify: true, label: `${name || hit.term}：請確認目前用藥狀態及最後一次使用時間`, source: "用藥帳" }); continue; }
       if (hit) out.push({ level: "flag", code: "anticoagulant", structured: true, label: `用藥有出血風險:${name || hit.term}`, source: str(e.id).startsWith(SOAP_MED) ? "上次 SOAP 西藥(藥名比對,沒有藥卡旗標,請核對)" : "用藥帳(藥名比對,沒有藥卡旗標,請核對)" });
     }
+    if (!out.some((x) => x.code === "anticoagulant")) out.push(...later);   // 別處已經提醒同一類藥就不重複
     return out;
   }
 
@@ -389,7 +419,9 @@
     }
     for (const g of groups.values()) add(list, `兩張卡都標了${g.risk}:${g.drug} × ${g.others.join("、")} —— 不是交互作用的證據`, "藥卡旗標 × 中藥卡 / 補充劑卡旗標(D38 B 層)", { level: "low" });
     for (const c of arr(ic.tierC)) add(list, `${c.drugName}:針刺注意「${clip(str(c.noteZh || c.noteEn).replace(/\*\*([^*]+)\*\*/g, "$1"), 120)}」`, `藥卡「${c.drugName}」的針刺注意`, { level: "high" });
-    if (str(ic.notComparedText)) add(list, `交互檢查沒有比對到:${ic.notComparedText}。沒有提醒不代表沒有風險`, "交互檢查的比對範圍", { level: "low", kind: "ic_gap" });
+    const S = global.AcuTingClinicalSafetySummary || (typeof require === "function" ? require("./clinical-safety-summary.js") : null);
+    const missing = S ? S.missingText(S.interactionState(ic), ic) : str(ic.notComparedText);
+    if (missing) add(list, `交互檢查沒有比對到:${missing}。沒有提醒不代表沒有風險`, "交互檢查的比對範圍", { level: "low", kind: "ic_gap" });
   }
 
   function buildDrafts(item, last, attention, o) {
@@ -398,6 +430,7 @@
     // 3. 本次要問 —— 文字裡提到、但沒有正式旗標的事,初診也要問
     for (const a of attention) {
       if (a.level === "mention") add(d.ask, `確認:${a.label}`, `病歷只在「${a.source}」文字提到,沒有正式旗標`, { kind: "mention" });
+      else if (a.verify) add(d.ask, `確認:${a.label}`, `病歷「${a.source}」`, { kind: "maybe" });
       else if (a.level === "maybe") add(d.ask, a.family || a.allergy ? `確認:${a.label}:「${a.snippet}」` : `確認:${a.label}(病歷寫的可能是「沒有」:「${a.snippet}」)`, `病歷「${a.source}」`, { kind: "maybe" });
     }
     // 初診也要列(2026-12-24 修正):新病人記了用藥、還沒有就診紀錄時,藥卡的針刺注意過去算了卻沒印出來。
@@ -428,8 +461,10 @@
         return `${r.name}(${names.slice(0, 3).join("、")}${names.length > 3 ? ` 等 ${names.length} 味` : ""})`;
       });
       const ds = arr(o.rxDates);
-      add(d.ask, `目前用藥沒記錄,中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ${cls.join("、")}`,
-        `中藥卡旗標 × 最近 ${RX_WINDOW_DAYS} 天的處方(${ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1] : ds[0] || ""});結構化用藥是空的`, { kind: "ask_meds" });
+      // 有寫、只是狀態沒確認,不准說成「沒記錄」(SOL S9-2c)
+      const lead = arr(icR.unsure).length ? "用藥紀錄的狀態不明" : "目前用藥沒記錄";
+      add(d.ask, `${lead},中藥 × 西藥交互檢查沒東西可比:問在吃什麼西藥,記進「目前用藥」。最近處方碰到 ${cls.join("、")}`,
+        `中藥卡旗標 × 最近 ${RX_WINDOW_DAYS} 天的處方(${ds.length > 1 ? ds[0] + " – " + ds[ds.length - 1] : ds[0] || ""});${arr(icR.unsure).length ? "用藥帳狀態沒確認" : "結構化用藥是空的"}`, { kind: "ask_meds" });
     }
     // 5. 要扎的穴位(延續上次)+ 4. 可能遇到的問題(病人旗標 × 穴位卡 cautions)
     const has = { pregnancy: patientHas(attention, "pregnancy"), pneumothorax: patientHas(attention, "pneumothorax"), anticoagulant: patientHas(attention, "anticoagulant") };
@@ -487,6 +522,8 @@
     const gap = lastVisit && o.today ? daysBetween(lastVisit, o.today) : null;
     const watch = [];
     const W = (text, source, kind, keyword) => { const t = str(text).trim(); if (t) watch.push({ text: t, source: str(source), kind, keyword: str(keyword).trim() }); };
+    // 0. 過敏與使用紀錄矛盾:最上面(SOL S9-1c)
+    for (const a of arr(attention)) if (a.conflict) W(a.label, a.source, "flag", "過敏與用藥矛盾");
     // 1. 上次扎過、而穴位卡寫了病人這個風險不能扎 —— 同一個風險併成一句(孕婦的 LI4、GB21)
     const byRisk = new Map();
     for (const p of arr(d.problems)) if (p.level === "high" && p.kind === "point_flag") { const g = byRisk.get(p.risk) || []; g.push(p); byRisk.set(p.risk, g); }
@@ -498,7 +535,7 @@
     // 2. 其他高風險:藥卡交互 A 層 / 針刺注意 C 層、上次的不良反應
     for (const p of arr(d.problems)) if (p.level === "high" && p.kind !== "point_flag") W(p.text, p.source, "problem", clip(str(p.text).split(/[::]/)[0], 12));
     // 3. 她記的安全旗標 / 過敏(原文)
-    for (const a of arr(attention)) if (a.level === "flag") W(a.label, a.source, "flag", a.structured ? "抗凝血藥" : (shortRule(a.label) || (flagNamesDrug(a) ? "抗凝血" : clip(a.label, 10))));
+    for (const a of arr(attention)) if (a.level === "flag" && !a.conflict) W(a.label, a.source, "flag", a.structured ? "抗凝血藥" : (shortRule(a.label) || (flagNamesDrug(a) ? "抗凝血" : clip(a.label, 10))));
     // 4. 最近開過心律類中藥(制川烏 / 制草烏;類別來自中藥卡旗標)
     const heart = arr(extra.icRecent && extra.icRecent.herbRisk).find((r) => r.id === "heart_rhythm");
     if (heart) {

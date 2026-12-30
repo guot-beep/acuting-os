@@ -740,13 +740,14 @@ ChatGPT 讀完後，先用三句話說你理解的分工，再等 Ting 給一位
 **`acuting-preshift-export-v1` 的 data 形狀**(每位病人一筆,照 picks 順序;找不到 / 重複勾的列在 `skipped`):
 `{ schema, date, generatedAt, notice, patients: [{ time, identity: { patientCode, caseId, displayCode, sexAge, caseTitle }, chiefComplaint,
 diagnosis: { western, tcmDisease, tcmPattern: { items, source: "recorded", field }, lastRecordedPattern: { text, visitDate, provider, source } | null },
-safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family }], interactionChecked, interactionNote, problems: [{ level, text, source }] },
+safety: { flags, allergies: { status, text }, currentMeds, structuredMeds, attention: [{ level, label, source, snippet, negated, family, conflict }], interactionStatus, interactionComplete, interactionChecked, interactionNote, problems: [{ level, text, source }] },
 lastTreatment: { visitDate, daysSince, provider, pattern, treatmentPrinciple, pathomechanism, sets: [{ head, items }], method, herbs: { issued, notConfirmed } } | null,
 recentPoints: [≤3 { visitDate, provider, sets }], outcomes: [≤5 { visitDate, outcomes, verdict, prePost, metrics }], ask: [{ text, source }], learning: [...], redactedLines }], skipped: [{ caseId, reason }], redactedLines }`
 - 切面 = 診前單的 `before`:**今天與之後的就診不進來**(含當天的學習項目)。初診 → `lastTreatment: null`,Markdown 寫「初診」。
 - 每個欄位都是 `build()` / `summarizeCase()` 已經算好的,或原欄位照搬:`sets` = `summary.quick.treatment.sets`、`ask` = `summary.quick.ask`、`attention` / `problems` = summarizeCase 的、方藥開立狀態 = build 的 `rx` / `unverifiedRx`。治則、病機用原欄位全文(summarizeCase 的 `principle` 會截在 80 字)。
 - 學習層只帶 `review` 是 `reviewed` / `confirmed_by_preceptor` 的;**沒標 review 的一律不帶**(D39 預設就是 unreviewed)。不帶 `author` / `createdAt`。
 - 自由文字裡含計費碼(規則同格式閘門)/ 電話 / email / 生日 / 保險字樣的**那一行整行拿掉**,只記行數 `redactedLines`,Markdown 開頭寫「另有 N 行…已整行拿掉」。同一行的臨床字也會一起拿掉 —— 這是刻意的(寧可少,不外流)。
+- 2026-12-30(SOL S9)加三欄、不改舊欄:`interactionStatus`(`not_checked` / `insufficient_data` / `checked_no_match` / `match_found`)、`interactionComplete`、`attention[].conflict`(過敏與用藥矛盾,Markdown 排安全第一條)。`interactionNote` 改成中英定稿,正本在 `js/clinical-safety-summary.js`。
 - `interactionChecked: false` = 沒有真的比到(模組或知識庫沒載入 / 用藥清單沒有西藥 / 上次沒有處方可比);`interactionNote` 寫是哪一種,Markdown 照印。`true` 但有幾項沒比到時也寫在 note。
 - 產生時間由呼叫端傳(`preshiftExport` 預設 `new Date().toISOString()`);模組本身不讀時鐘,同一個輸入逐字相同。
 

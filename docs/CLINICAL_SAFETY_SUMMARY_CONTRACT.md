@@ -1,7 +1,7 @@
 # 安全摘要的共用資料契約(Clinical Safety Summary)
 
 > 2026-12-29 Claude 起草,依 Ting 採納的 SOL 整改方案 B。程式:`js/clinical-safety-summary.js`;測試:`node scripts/test-clinical-safety-summary.js`。
-> **現況:§2–§3 的 SOAP 沿用提醒已接到存檔前;§1 的檢查狀態有程式、有測試,還沒接畫面。** 這份只規定「可以怎麼說」,不含臨床內容,也不取代現有的安全閘門。
+> **現況(2026-12-30):§1 已接到病例頁、SOAP 表單、診前單與診前匯出,用語是 SOL S9 定稿;§2–§3 的 SOAP 沿用提醒已接到存檔前。** 這份只規定「可以怎麼說」,不含臨床內容,也不取代現有的安全閘門。
 
 ## 1. 檢查結果只有四種,不准合併
 
@@ -9,9 +9,12 @@
 |---|---|---|
 | `not_checked` | 沒有檢查:沒記用藥、沒有處方可比、藥沒連到卡、程式沒載到 | 沒有檢查 + 原因 |
 | `insufficient_data` | 比了一部分,有項目沒比到 | 資料不足 + 點名沒比到的項目 |
-| `checked_no_match` | 該比的都比了,沒有符合的記載 | 「已比對,沒有符合的記載;不代表安全」 |
+| `checked_no_match` | 該比的都比了,沒有符合的記載 | 「已完成預定範圍的比對，未發現符合的記載；不代表安全。」 |
 | `match_found` | 有符合的記載 | 列出內容;`complete=false` 時同時點名沒比到的 |
 
+- 用語正本在程式的 `STATES` / `REASONS`(中英各一句),依 [SOL S9 裁定](research_packs/sol_batches_20261229/SOL_VERDICT_S9.md);要改先送審。
+- 一項都沒比到,一律是 `not_checked`。用藥文字欄裡沒連到藥卡的藥名也算「沒比到」,要點名。
+- 過敏判讀只有 `js/avs.js` 一份(`explainSafetyFlags` / `assessSafety`),診前單不另寫。
 - 沒有「安全」這一種。任何畫面都不准把前三種寫成「無風險」「沒有交互作用」。
 - 判斷只讀 `AcuTingInteractionCheck.check()` 的結果,不另寫一套比對。
 
