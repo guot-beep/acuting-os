@@ -1959,7 +1959,7 @@
         "深部為氣管、頭臂靜脈與主動脈弓",
         "操作須由受訓臨床人員執行。",
         "⚠️ 嚴禁直刺深刺以免刺傷氣管或主動脈弧。",
-        "高階風險技術：僅限淺直刺（0.2–0.3 寸），若具進階訓練向下沿胸骨柄後緣斜刺亦嚴禁向後（氣管）或向兩側（肺尖）偏斜，禁止大幅提插捻轉；初學者與抗凝用藥病人應避免深刺。",
+        "高階風險技術：嚴禁向後（氣管）或向兩側（肺尖）偏斜，禁止大幅提插捻轉；初學者與抗凝用藥病人應避免深刺。",
         "紅旗與急診處置：咳血、喘鳴／呼吸道阻塞、突發胸骨後劇痛、頸部腫脹皮下氣腫或低血壓 -> 立即撥打 911。"
       ],
       "sources": [
@@ -2005,7 +2005,7 @@
         "操作須由受訓臨床人員執行。",
         "⚠️ 嚴禁直刺深刺以免刺傷氣管或主動脈弧。"
       ],
-      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for CV22 into native patch while preserving all existing cautions_zh items."
+      "reason": "Convert P17 Batch 1 verified CNT/anatomical needling guidance and adverse-event red flags for CV22 into native patch while preserving all existing cautions_zh items.（2026-12-29:線上標深度未核准,寸數拿掉）"
     },
     {
       "item_id": "package17.batch1_native.CV22.cautions_en",
@@ -2013,10 +2013,10 @@
       "record_id": "CV22",
       "field": "cautions_en",
       "value": [
-        "Supraclavicular fossa; insert 0.2 cun perpendicularly then turn downward behind sternum 0.5-1.0 cun. ⚠️ Avoid deep perpendicular insertion. The trachea, brachiocephalic vein and aortic arch lie beneath.",
+        "Center of the suprasternal fossa; follow the needling warning on this card. The trachea, brachiocephalic vein and aortic arch lie beneath.",
         "To be performed only by trained clinicians.",
         "⚠️ Never needle deeply and perpendicularly: risk of injuring the trachea or aortic arch.",
-        "ADVANCED TECHNIQUE ONLY: Shallow perpendicular insertion (0.2–0.3 cun) only, OR if trained in classical downward technique, redirect strictly INFERIORLY along the posterior border of the manubrium (NEVER posteriorly toward trachea or laterally toward pleura); gentle/no vigorous manipulation; contraindicated for novices/anticoagulated patients.",
+        "ADVANCED TECHNIQUE ONLY: NEVER angle posteriorly toward the trachea or laterally toward the pleura; no vigorous manipulation; novices and patients on anticoagulants should avoid deep needling.",
         "RED FLAGS & EMERGENCY ACTION: Coughing blood (hemoptysis), stridor/airway obstruction, acute severe substernal chest pain, neck swelling/subcutaneous emphysema, or hypotension -> immediate 911."
       ],
       "sources": [
@@ -2060,7 +2060,7 @@
       "expect": [
         "Supraclavicular fossa; insert 0.2 cun perpendicularly then turn downward behind sternum 0.5-1.0 cun. ⚠️ Avoid deep perpendicular insertion."
       ],
-      "reason": "Deepen CV22.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。"
+      "reason": "Deepen CV22.cautions_en in 1:1 length parity with cautions_zh using P17 Batch 1 verified CNT guidance and red flags. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。（2026-12-29:線上標深度未核准,寸數拿掉）"
     },
     {
       "item_id": "package17.batch1_native.CV22.sources",

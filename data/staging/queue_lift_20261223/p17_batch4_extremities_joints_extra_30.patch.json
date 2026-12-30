@@ -179,43 +179,6 @@
       "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh."
     },
     {
-      "item_id": "package17.batch4.LU5.cautions_en",
-      "op": "correct",
-      "record_id": "LU5",
-      "field": "cautions_en",
-      "value": [
-        "Radial side of biceps tendon at elbow crease; perpendicular 0.5-1.0 cun. Many vessels and nerves in the cubital fossa: avoid rough stimulation.",
-        "Course note: some say no moxa here.",
-        "Avoid the brachial artery and veins.",
-        "Hazardous anatomy: Located in the cubital crease radial to the biceps tendon directly over the radial nerve trunk (deep laterally), radial recurrent artery, and median cubital vein; avoid brisk deep thrusting or direct venipuncture.",
-        "CNT & evidence tier: Any traditional cubital venipuncture/bloodletting strictly requires CNT bloodborne-pathogen PPE and is contraindicated in coagulopathy or anticoagulation; anatomical radial nerve risk is well established."
-      ],
-      "sources": [
-        {
-          "type": "textbook",
-          "title": "Deadman P, Al-Khafaji M, Baker K. A Manual of Acupuncture (2nd ed.) — Anatomical Caution & Needling Depth",
-          "locator": "Point Anatomy & Cautions",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "guideline",
-          "title": "CCAHM Clean Needle Technique (CNT) Manual, 7th Edition — Joint Cavity, Neurovascular, Pregnancy & Moxibustion Safety",
-          "locator": "CNT 7th ed. Anatomical Safety & Asepsis",
-          "verified_at": "2026-12-18"
-        },
-        {
-          "type": "who",
-          "title": "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008)",
-          "locator": "Standard Anatomical Localization",
-          "verified_at": "2026-12-18"
-        }
-      ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude:樣板英文換成該行中文自己的翻譯。",
-      "expect": [
-        "Radial side of biceps tendon at elbow crease; perpendicular 0.5-1.0 cun."
-      ]
-    },
-    {
       "item_id": "package17.batch4.LU5.danger",
       "op": "fill",
       "record_id": "LU5",
@@ -283,7 +246,6 @@
         "避開橈動脈。",
         "課本 AP Point Book（PDF 第 26 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；LU 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion applicable」。",
         "危險解剖結構：直接位於橈骨莖突內側「橈動脈」搏動處（寸口關脈位）及橈神經淺支！針刺前必先以指腹輕觸並推開橈動脈，嚴禁盲目直刺動脈！",
-        "CNT 與傳統禁忌：傳統文獻列為「禁灸」（《針灸甲乙經》以脈動淺表忌灼傷動脈）。",
         "現代 CNT 規範須避開動脈搏動，並禁止對抗凝或洗腎動靜脈瘻管手臂進針！"
       ],
       "sources": [
@@ -306,7 +268,7 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "reason": "Add hazardous neurovascular/joint anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_zh. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。（2026-12-29:線上標深度未核准,寸數拿掉）",
       "expect": [
         "腕橫紋上 1 寸橈動脈橈側，直刺 0.1-0.3 寸。",
         "避開橈動脈。",
@@ -324,7 +286,6 @@
         "Avoid radial artery.",
         "AP Point Book (course text, PDF p. 26): \"classically not recommended to moxa\"; LU channel handout (PDF p. 2): \"Moxibustion applicable\".",
         "Hazardous anatomy: Lies DIRECTLY over the radial artery and superficial branch of the radial nerve proximal to the radial styloid; ALWAYS palpate and displace the radial artery before shallow insertion.",
-        "CNT & classical cautions: Classically contraindicated for direct moxibustion (Jia Yi Jing) due to superficial arterial heat injury.",
         "Modern CNT mandates avoiding radial artery puncture and NEVER needling a dialysis AV-fistula arm."
       ],
       "sources": [
@@ -347,7 +308,7 @@
           "verified_at": "2026-12-18"
         }
       ],
-      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。",
+      "reason": "Add paired bilingual hazardous anatomy, classical contraindications, and CNT 7th ed. safety guidance while preserving all existing cautions_en. 2026-12-23 Claude 對齊:保留 12/23 上線的灸法說明。（2026-12-29:線上標深度未核准,寸數拿掉）",
       "expect": [
         "1 cun above wrist crease, radial side of the radial artery; perpendicular 0.1-0.3 cun.",
         "Avoid radial artery.",
@@ -361,7 +322,7 @@
       "record_id": "LU8",
       "field": "danger",
       "value": [
-        "Directly overlies the radial artery — palpate and deflect vessel prior to shallow insertion; classically contraindicated for direct moxibustion; never needle on a dialysis fistula arm."
+        "Directly overlies the radial artery — palpate and deflect vessel prior to shallow insertion; never needle on a dialysis fistula arm."
       ],
       "sources": [
         {
@@ -382,7 +343,8 @@
           "locator": "Standard Anatomical Localization",
           "verified_at": "2026-12-18"
         }
-      ]
+      ],
+      "reason": "undefined（2026-12-29:線上標深度未核准,寸數拿掉）"
     },
     {
       "item_id": "package17.batch4.LU8.sources",

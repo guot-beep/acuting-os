@@ -1,0 +1,1944 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "package17",
+  "batch": "batch2",
+  "branch": "antigravity/p17-acupoints-high-risk-batch2-20261216",
+  "base_main_sha": "ab129e425bfe7e63257dcf8600f1ebc1d075a218",
+  "applied_at": "2026-12-30T04:25:40.324Z",
+  "files": [
+    "data/acupoints/361.json"
+  ],
+  "entries": [
+    {
+      "item_id": "package17.batch2.BL12.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung and parietal pleura lie deep to the 2nd thoracic intercostal space; perpendicular or lateral deep needling risks iatrogenic pneumothorax."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Fever with severe cough and wheezing, or breathing difficulty, needs medical evaluation.",
+        "Oblique insertion medially toward the spine or shallow transverse insertion only; never needle perpendicularly into the thoracic cavity (high pneumothorax risk in thin habitus or COPD)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "cautions_zh",
+      "before": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。",
+        "僅限向脊柱方向淺斜刺或沿皮橫刺；嚴禁垂直深刺入胸腔（瘦弱體型與肺氣腫病人氣胸風險極高）。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL12.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl12-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl12-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung, parietal pleura, and deep posterior mediastinum/pericardium lie deep to the 4th thoracic intercostal space; perpendicular needling risks pneumothorax."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Chest pain or an abnormal heart rhythm needs medical evaluation.",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; never perpendicular deep insertion; avoid cross-chest electroacupuncture."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "cautions_zh",
+      "before": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。",
+        "僅限向脊柱方向淺斜刺或橫刺；嚴禁垂直深刺，並避免胸背跨心電針。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL14.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl14-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl14-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung, parietal pleura, and descending thoracic aorta (left) lie deep to the 6th thoracic intercostal space; perpendicular needling risks pneumothorax."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Unexplained chest or abdominal pain: rule out an emergency first.",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; adjust depth conservatively in thin or emphysematous patients."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "cautions_zh",
+      "before": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。"
+      ],
+      "before_absent": false,
+      "after": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。",
+        "僅限向脊柱方向淺斜刺或橫刺；消瘦或肺氣腫病人須進一步減淺深度。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL16.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl16-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl16-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lower lobe of lung, costodiaphragmatic pleural recess, and liver (right) / spleen-stomach (left) lie deep to the 9th thoracic intercostal space."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Pain in the liver or gallbladder area, jaundice or sudden vision change needs medical evaluation.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique insertion medially toward spine or transverse insertion only; deep perpendicular needling risks both pneumothorax and hepatic/splenic trauma."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "cautions_zh",
+      "before": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。",
+        "僅限向脊柱方向淺斜刺或橫刺；垂直深刺兼具氣胸與肝脾臟器損傷風險。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL18.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl18-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl18-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Costodiaphragmatic pleural recess, diaphragm, and liver (right) / spleen (left) lie directly deep to the 10th thoracic intercostal space."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Jaundice, severe right upper abdominal pain or fever needs medical evaluation.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique medially or transverse insertion only; never needle perpendicularly or deeply, especially in thin habitus or hepatosplenomegaly."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "cautions_zh",
+      "before": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。",
+        "僅限向內淺斜刺或橫刺；嚴禁垂直深刺，瘦弱或肝脾腫大者尤須警惕。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL19.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl19-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl19-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL20",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Inferior pleural reflection (costodiaphragmatic recess), diaphragm, liver (right), spleen (left), and upper pole of kidneys lie deep to T11 paraspinal zone."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL20",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Local back infection, fracture or unexplained pain must be evaluated first.",
+        "Shallow oblique insertion toward spine or transverse insertion only; avoid deep perpendicular insertion (pleural and renal/visceral puncture risk)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL20",
+      "path": "cautions_zh",
+      "before": [
+        "背部局部感染、骨折或不明痛點需先評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "背部局部感染、骨折或不明痛點需先評估。",
+        "僅限向脊柱淺斜刺或橫刺；避免深部直刺以防傷及胸膜下界與肝脾腎臟。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL20.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL20",
+      "path": "sources",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL21",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Upper pole of kidneys (especially left), posterior pleural recess, and retroperitoneal vessels lie deep to T12 paraspinal region."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL21",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Severe abdominal pain, vomiting blood, black stools or persistent vomiting needs medical evaluation.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Oblique insertion medially toward spine or conservative individualized depth only; deep perpendicular insertion in thin adults risks renal or pleural injury."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL21",
+      "path": "cautions_zh",
+      "before": [
+        "劇烈腹痛、嘔血黑便或持續嘔吐需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "劇烈腹痛、嘔血黑便或持續嘔吐需醫療評估",
+        "背部避免深刺。",
+        "宜向脊柱方向斜刺或依個別體型保守掌握深度；消瘦體型深部直刺具腎臟或胸膜損傷風險。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL21.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL21",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl21-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl21-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL22",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Kidneys lie directly anterior to L1 paraspinal musculature (Peuker CT data show skin-to-kidney distance can be < 3–4 cm in thin adults!)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL22",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Edema, low urine output or suspected kidney disease needs medical evaluation.",
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk). Watch needling depth on the lower back.",
+        "Individualize depth conservatively by body habitus and prefer slight medial obliquity; avoid deep perpendicular needling in thin patients, solitary kidney, polycystic kidney disease, or anticoagulation."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL22",
+      "path": "cautions_zh",
+      "before": [
+        "水腫、尿少或腎病疑慮需醫療評估",
+        "腰背操作注意深度。"
+      ],
+      "before_absent": false,
+      "after": [
+        "水腫、尿少或腎病疑慮需醫療評估",
+        "腰背操作注意深度。",
+        "必須依個別體型保守控深並微向內斜刺；消瘦體型、單腎、多囊腎或抗凝用藥者嚴禁深部直刺以防腎穿刺出血。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL22.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL22",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl22-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl22-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL23",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Kidneys (bilateral) lie directly deep beneath L2 paraspinal muscles; deep perpendicular insertion (> individualized habitus depth) risks renal parenchymal puncture or retroperitoneal hematoma (Peuker 2003)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL23",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk).",
+        "Adapt needle depth strictly to body habitus (do not blindly apply deep 1.2 cun insertion in slender adults); exercise heightened caution in anticoagulation, polycystic kidney disease, or renal transplant history."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL23",
+      "path": "cautions_zh",
+      "before": [
+        "腎俞穴是不能重敲擊的。特別是有腎病，腎積水的患者，如果敲擊會加重病情！"
+      ],
+      "before_absent": false,
+      "after": [
+        "腎俞穴是不能重敲擊的。特別是有腎病，腎積水的患者，如果敲擊會加重病情！",
+        "深度須嚴格依體型調整（消瘦者切勿一概深刺至 1.2 寸）；抗凝用藥、多囊腎或腎病史者須高度審慎以防腎實質損傷與後腹腔血腫。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL23.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL23",
+      "path": "sources",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung and parietal pleura lie immediately deep to the 2nd intercostal space on the outer Bladder line (3 cun lateral to T2) with thin soft-tissue cover."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Severe chest or back pain, or breathing symptoms, needs medical evaluation first.",
+        "Shallow oblique or transverse insertion only along rib line; never perpendicular deep insertion (high pneumothorax risk)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "cautions_zh",
+      "before": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。",
+        "僅限沿肋緣淺斜刺或平刺；嚴禁垂直深刺（高氣胸風險）。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL41.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl41-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl41-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung and parietal pleura lie directly beneath the 3rd intercostal space (3 cun lateral to T3); scapula protraction further thins overlying muscle."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "An acute asthma attack, chest pain or breathing difficulty needs immediate medical care.",
+        "Shallow oblique or transverse insertion only; never perpendicular insertion into the intercostal space."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "cautions_zh",
+      "before": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。",
+        "僅限淺斜刺或沿皮橫刺；嚴禁垂直刺入第三肋間隙以防氣胸。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL42.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl42-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl42-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Kameda Y, et al. Gen Thorac Cardiovasc Surg. 2026 Sep 9 (14-case pneumothorax review) (https://pubmed.ncbi.nlm.nih.gov/42714775/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung and parietal pleura lie directly beneath the 5th intercostal space (3 cun lateral to T5); outer thoracic Bladder line has minimal buffer over ribs."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Chest pain, irregular heartbeat or risk of self-harm needs medical evaluation.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique medially/inferiorly or transverse insertion only; never perpendicular deep insertion."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "cautions_zh",
+      "before": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。",
+        "僅限向內下淺斜刺或沿皮平刺；絕對禁止垂直深刺。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL44.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl44-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl44-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL46",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lower lung margin and pleural cavity lie directly beneath the 7th intercostal space (3 cun lateral to T7)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL46",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Difficulty swallowing, chest pain or persistent vomiting needs medical evaluation.",
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique or transverse insertion strictly within superficial muscle; never perpendicular deep needling."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL46",
+      "path": "cautions_zh",
+      "before": [
+        "吞嚥困難、胸痛或持續嘔吐需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "吞嚥困難、胸痛或持續嘔吐需醫療評估",
+        "背部避免深刺。",
+        "僅限於淺層肌肉內斜刺或平刺；嚴禁垂直深刺以防氣胸。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL46.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL46",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl46-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl46-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL47",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Costodiaphragmatic pleural recess, liver (right), and spleen (left) lie immediately beneath the 9th intercostal space (3 cun lateral to T9)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL47",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over thoracic/visceral structures (pneumothorax and organ puncture risk).",
+        "Shallow oblique or transverse insertion only; never perpendicular insertion (dual pneumothorax and liver/spleen injury hazard)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL47",
+      "path": "cautions_zh",
+      "before": [
+        "不可深刺，以防氣胸"
+      ],
+      "before_absent": false,
+      "after": [
+        "不可深刺，以防氣胸",
+        "僅限淺斜刺或沿皮橫刺；嚴禁直刺以免同時危及胸膜與肝脾。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL47.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL47",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl47-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl47-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL52",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Kidneys lie directly anterior to the outer lumbar musculature (3 cun lateral to L2) with thinner protective paraspinal bulk than BL23 -> heightened renal puncture hazard!"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL52",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Avoid deep perpendicular insertion over the kidneys (renal injury risk).",
+        "Because lateral erector/quadratus bulk is thinner at 3 cun lateral to L2, keep depth conservative and avoid deep perpendicular thrusting (especially in slender patients, polycystic kidneys, or anticoagulation)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL52",
+      "path": "cautions_zh",
+      "before": [
+        "腎病、泌尿感染、神經壓迫或劇烈腰痛需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "腎病、泌尿感染、神經壓迫或劇烈腰痛需醫療評估。",
+        "腰椎旁開 3 寸處肌層較腎俞薄，直刺更易傷及腎臟；必須保守控深並於消瘦、多囊腎或抗凝病人特別慎用。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.BL52.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL52",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/bl52-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/bl52-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Perineal body, pelvic floor neurovascular structures (pudendal vessels/nerve), urethra/prostate (male), and vagina/rectum (female) lie immediately deep."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "cautions_en",
+      "before": [
+        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY."
+      ],
+      "before_absent": false,
+      "after": [
+        "Perineal location; perpendicular 0.5-1.0 cun. ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Avoid when there is local infection.",
+        "⚠️ Needling is strictly contraindicated in pregnancy.",
+        "Do not needle in pregnancy: the point is close to the birth canal and lower Jiao, and needling can trigger uterine contractions.",
+        "High-sensitivity anatomical region; contraindicated in pregnancy (traditional/CNT standard) and avoided in routine outpatient practice due to infection, trauma, and chaperone/informed-consent governance."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦慎用",
+        "局部感染時避開。",
+        "⚠️ 孕婦嚴禁針刺。",
+        "孕婦禁針（會陰穴接近產道與下焦，針刺易激發宮縮）。",
+        "會陰深層緊鄰尿道、陰道、直腸及陰部神經血管；懷孕期禁針，常規門診亦因解剖與感染風險高度避用。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV1.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV1",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/cv1-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/181"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/cv1-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/181",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.danger",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV3",
+      "path": "danger",
+      "before": [
+        "Void bladder first. Contraindicated in pregnancy."
+      ],
+      "before_absent": false,
+      "after": [
+        "Void bladder first. Contraindicated in pregnancy.",
+        "Urinary bladder lies directly deep to the lower midline (1 cun superior to pubic symphysis) and gravid uterus in pregnancy -> MUST empty bladder before needling!"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV3",
+      "path": "cautions_en",
+      "before": [
+        "4 cun below navel; perpendicular 0.5-1.0 cun. ⚠️ Empty bladder prior to needling."
+      ],
+      "before_absent": false,
+      "after": [
+        "4 cun below navel; perpendicular 0.5-1.0 cun. ⚠️ Empty bladder prior to needling. Do not needle in pregnancy.",
+        "Do not needle deeply when the bladder is full.",
+        "⚠️ Empty the bladder before needling to avoid puncturing it.",
+        "Mandatory CNT protocol: instruct patient to void bladder immediately before needling; avoid deep insertion; contraindicated in pregnancy (traditional/CNT standard: lower abdomen over gravid uterus)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV3",
+      "path": "cautions_zh",
+      "before": [
+        "孕婦禁針",
+        "膀胱充盈時不可深刺。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕婦禁針",
+        "膀胱充盈時不可深刺。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱。",
+        "潔針安全必行規範：進針前必須囑病人先排空膀胱以防刺傷充盈膀胱；孕期下腹部禁針。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV3.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV3",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/cv3-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/183"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/cv3-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/183",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV4",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Small intestine loops, full urinary bladder (inferiorly), and gravid uterus (pregnancy) lie directly deep beneath the linea alba."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV4",
+      "path": "cautions_en",
+      "before": [
+        "3 cun below navel; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder prior to needling."
+      ],
+      "before_absent": false,
+      "after": [
+        "3 cun below navel; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder prior to needling. Avoid self-stimulation in pregnancy, acute abdominal conditions or unexplained bleeding.",
+        "⚠️ Empty the bladder before needling to avoid puncturing it; in thin patients deep needling can puncture the peritoneum.",
+        "Ensure patient voids bladder before needling; adapt depth strictly to abdominal wall thickness in thin patients; contraindicated during pregnancy (traditional/CNT standard for lower abdomen)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV4",
+      "path": "cautions_zh",
+      "before": [
+        "孕期、腹部急症或不明出血需避免自行刺激。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱；瘦弱者深刺有刺破腹膜風險。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕期、腹部急症或不明出血需避免自行刺激。",
+        "⚠️ 刺前須排空膀胱以免刺傷膀胱；瘦弱者深刺有刺破腹膜風險。",
+        "進針前先排空膀胱，消瘦體型須淺刺防傷腸管；懷孕期下腹部列為傳統與潔針標準禁針。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV4.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV4",
+      "path": "sources",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)",
+        "Park J, et al. Acupunct Med. 2014 Jun;32(3):257-266 (safety of acupuncture in pregnancy) (https://pubmed.ncbi.nlm.nih.gov/24554789/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV6",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Peritoneal cavity, small intestine loops, and gravid uterus (pregnancy) lie directly deep beneath the lower abdominal midline."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV6",
+      "path": "cautions_en",
+      "before": [
+        "1.5 cun below navel; perpendicular 0.8-1.2 cun."
+      ],
+      "before_absent": false,
+      "after": [
+        "1.5 cun below navel; perpendicular 0.8-1.2 cun. In pregnancy or with unexplained abdominal pain, consult a professional first.",
+        "Avoid the inferior epigastric artery and vein.",
+        "Individualize depth to abdominal wall thickness (shallow in slender/elderly patients); contraindicated during pregnancy (traditional/CNT lower abdominal precaution); avoid deep needling in ascites or acute abdomen."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV6",
+      "path": "cautions_zh",
+      "before": [
+        "孕期與腹部不明疼痛應先諮詢專業人員。",
+        "避開腹壁下動靜脈。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕期與腹部不明疼痛應先諮詢專業人員。",
+        "避開腹壁下動靜脈。",
+        "依腹壁厚度保守控深（瘦弱長者宜淺刺）；孕期下腹部依傳統與潔針標準禁針；腹水或急腹症禁止深刺。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV6.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV6",
+      "path": "sources",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV14",
+      "path": "cautions_en",
+      "before": [
+        "6 cun above navel; needling depth not approved; follow the needling warning on this card. Do not needle deeply.",
+        "Especially dangerous when the liver is enlarged.",
+        "⚠️ Deep upward insertion contraindicated: it can injure the liver (right) or heart (left)."
+      ],
+      "before_absent": false,
+      "after": [
+        "6 cun above navel; needling depth not approved; follow the needling warning on this card. Do not needle deeply.",
+        "Especially dangerous when the liver is enlarged.",
+        "⚠️ Deep upward insertion contraindicated: it can injure the liver (right) or heart (left).",
+        "Shallow oblique insertion inferiorly or conservative superficial depth only; NEVER angle superiorly toward the xiphoid/pericardium or deeply perpendicularly (especially in thin habitus, hepatomegaly, or cardiomegaly)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV14",
+      "path": "cautions_zh",
+      "before": [
+        "不可深刺",
+        "肝腫大者尤其危險。",
+        "⚠️ 嚴禁向上深刺以免刺傷肝臟（右）或心臟（左）。"
+      ],
+      "before_absent": false,
+      "after": [
+        "不可深刺",
+        "肝腫大者尤其危險。",
+        "⚠️ 嚴禁向上深刺以免刺傷肝臟（右）或心臟（左）。",
+        "僅限向下微斜淺刺或保守淺刺；絕對禁止向上朝劍突心包方向斜刺或垂直深刺（瘦弱、肝腫大或心臟擴大者風險極高）。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV14.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV14",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/cv14-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/193"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/cv14-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/193",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.danger",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV15",
+      "path": "danger",
+      "before": [
+        "Liver and heart region deep to the point — shallow, inferiorly-directed insertion only."
+      ],
+      "before_absent": false,
+      "after": [
+        "Liver and heart region deep to the point — shallow, inferiorly-directed insertion only.",
+        "Xiphoid process, pericardium/heart (superiorly), and left lobe of liver (deep) lie immediately beneath the epigastric angle -> fatal cardiac/hepatic trauma if angled superiorly or deeply!"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV15",
+      "path": "cautions_en",
+      "before": [
+        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\"."
+      ],
+      "before_absent": false,
+      "after": [
+        "Subxiphoid location; oblique downward 0.5-0.8 cun. ⚠️ Upward deep insertion contraindicated.",
+        "⚠️ Never needle deeply upward: risk of injuring the heart or liver.",
+        "AP Point Book (course text, PDF p. 333): \"Traditionally not recommended to moxa\"; CV channel handout (PDF p. 4): \"Moxibustion Applicable\".",
+        "Needle strictly obliquely INFERIORLY along the superficial epigastric wall; NEVER needle perpendicularly or superiorly toward the heart/diaphragm; avoid in hepatomegaly, pregnancy, or thin habitus without superficial angle."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV15",
+      "path": "cautions_zh",
+      "before": [
+        "深部為肝與心，不可深刺。",
+        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部為肝與心，不可深刺。",
+        "⚠️ 嚴禁向上深刺以免刺傷心臟或肝臟。",
+        "課本 AP Point Book（PDF 第 333 頁）寫傳統上不宜灸，原文「Traditionally not recommended to moxa」；CV 經絡講義（PDF 第 4 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "嚴格僅限向下沿淺層腹壁斜刺；絕對禁止直刺或向上朝心包橫膈方向進針，以免誤傷心臟與肝左葉；肝腫大、懷孕，或體型瘦薄而無法淺角度進針者避用。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.CV15.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "CV15",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/cv15-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/194"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/cv15-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/194",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI11",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Urinary bladder (when full), spermatic cord/round ligament, inferior epigastric vessels, and gravid uterus lie directly deep at the superior border of the pubic symphysis."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI11",
+      "path": "cautions_en",
+      "before": [
+        "5 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder first."
+      ],
+      "before_absent": false,
+      "after": [
+        "5 cun below navel, 0.5 cun lateral; perpendicular 0.8-1.2 cun. ⚠️ Empty bladder first. Lower abdomen, pregnancy, post-surgery, masses, acute abdomen or unexplained pain: professional evaluation needed.",
+        "Avoid deep needling that could injure the bladder or abdominal structures.",
+        "⚠️ Empty the bladder before needling.",
+        "Mandatory bladder voiding prior to needling; avoid deep insertion; contraindicated in pregnancy (lower abdominal CNT standard) and caution for hematoma in anticoagulation."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI11",
+      "path": "cautions_zh",
+      "before": [
+        "下腹部、孕期、術後、腫塊、急腹症或不明原因疼痛需專業評估",
+        "避免深刺傷及膀胱或腹腔結構。",
+        "⚠️ 針刺前排空膀胱。"
+      ],
+      "before_absent": false,
+      "after": [
+        "下腹部、孕期、術後、腫塊、急腹症或不明原因疼痛需專業評估",
+        "避免深刺傷及膀胱或腹腔結構。",
+        "⚠️ 針刺前排空膀胱。",
+        "進針前必先排空膀胱，避免深刺；孕期下腹部依潔針規範禁針，抗凝用藥者留意腹壁下血管血腫風險。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI11.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI11",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/ki11-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/ki11-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI21",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Right lobe/left lobe of liver (right side), stomach (left side), and superior epigastric vessels lie immediately deep 6 cun above umbilicus (0.5 cun lateral to midline)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI21",
+      "path": "cautions_en",
+      "before": [
+        "6 cun above navel, 0.5 cun lateral; perpendicular 0.3-0.7 cun (textbook reference). During pregnancy, fertility treatment or anticoagulant use, or when symptoms are severe, a qualified clinician must evaluate before needling.",
+        "⚠️ Avoid deep needling, which can injure the liver or stomach."
+      ],
+      "before_absent": false,
+      "after": [
+        "6 cun above navel, 0.5 cun lateral; perpendicular 0.3-0.7 cun (textbook reference). During pregnancy, fertility treatment or anticoagulant use, or when symptoms are severe, a qualified clinician must evaluate before needling.",
+        "⚠️ Avoid deep needling, which can injure the liver or stomach.",
+        "Keep insertion shallow and individualized (avoid deep perpendicular thrusting, especially on right side or in hepatomegaly/cirrhosis/anticoagulation)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI21",
+      "path": "cautions_zh",
+      "before": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+        "⚠️ 避免深刺傷及肝胃。"
+      ],
+      "before_absent": false,
+      "after": [
+        "孕期、生殖治療期間、使用抗凝血藥物,以及症狀嚴重者,須由合格臨床人員評估後操作。",
+        "⚠️ 避免深刺傷及肝胃。",
+        "須保守淺刺（尤於右側、肝腫大、肝硬化或抗凝用藥者避免深部直刺，以防傷及肝臟、胃與腹壁上血管）。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI21.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI21",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/ki21-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/ki21-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung, parietal pleura, internal thoracic artery/vein, and heart/pericardium (left side!) lie immediately deep to the 3rd intercostal space (2 cun lateral to midline)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "cautions_en",
+      "before": [
+        "3rd intercostal space; lateral-oblique 0.3-0.5 cun. Chest points require strict safety review.",
+        "Avoid deep needling; refer heart or lung symptoms for medical evaluation first.",
+        "⚠️ Deep insertion contraindicated (pneumothorax risk)."
+      ],
+      "before_absent": false,
+      "after": [
+        "3rd intercostal space; lateral-oblique 0.3-0.5 cun. Chest points require strict safety review.",
+        "Avoid deep needling; refer heart or lung symptoms for medical evaluation first.",
+        "⚠️ Deep insertion contraindicated (pneumothorax risk).",
+        "STRICTLY shallow oblique or transverse insertion along the intercostal space only; NEVER perpendicular insertion (critical pneumothorax and left-sided cardiac tamponade hazard!)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "cautions_zh",
+      "before": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。",
+        "嚴格僅限沿第三肋間隙淺斜刺或平刺；絕對禁止直刺（高氣胸風險，且左側緊鄰心包心臟！）。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI24.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/ki24-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/ki24-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung apex, parietal pleura, subclavian vein, and brachiocephalic vessels lie immediately deep beneath the lower clavicular border (2 cun lateral to midline)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "cautions_en",
+      "before": [
+        "Inferior border of clavicle; lateral-oblique 0.3-0.5 cun. High-risk chest area below the clavicle; deep needling is strictly prohibited.",
+        "Mind the risk to the pleura, vessels and lung apex. Chest pain, wheezing or difficulty breathing needs medical evaluation first.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "Inferior border of clavicle; lateral-oblique 0.3-0.5 cun. High-risk chest area below the clavicle; deep needling is strictly prohibited.",
+        "Mind the risk to the pleura, vessels and lung apex. Chest pain, wheezing or difficulty breathing needs medical evaluation first.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
+        "Strictly shallow oblique/transverse insertion along the anterior chest wall only; NEVER perpendicular deep insertion (pneumothorax and subclavian/internal thoracic vascular injury hazard)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "cautions_zh",
+      "before": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "嚴格僅限沿前胸壁淺斜刺或平刺；絕對禁止垂直深刺以防氣胸與鎖骨下血管損傷。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.KI27.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/ki27-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/ki27-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Lung, parietal pleura, heart/pericardium (left 5th intercostal space!), breast tissue/implants, and intercostal vessels lie directly deep beneath the 5th intercostal space."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "cautions_en",
+      "before": [
+        "5th intercostal space; lateral-oblique 0.3-0.5 cun. ⚠️ Deep needling can puncture the lung and cause pneumothorax (stated in the course text).",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "5th intercostal space; lateral-oblique 0.3-0.5 cun. ⚠️ Deep needling can puncture the lung and cause pneumothorax (stated in the course text).",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
+        "Strictly shallow transverse/oblique insertion along the 5th rib/intercostal space ONLY; NEVER perpendicular insertion (pneumothorax and left cardiac puncture risk); avoid needling into breast implants or acute purulent mastitis abscess."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "嚴格僅限沿第五肋間隙淺斜刺或平刺；絕對禁止垂直進針（氣胸及左側心臟穿刺風險）；避開乳房植入物與化膿性乳腺膿瘍。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST18.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/st18-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/st18-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Ullah W, et al. J Invasive Cardiol. 2019 Apr;31(4):E69-E72 (cardiac complications review) (https://pubmed.ncbi.nlm.nih.gov/30927540/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST25",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Peritoneal cavity, ascending/descending colon, small intestine, inferior epigastric artery (within rectus sheath!), and gravid uterus in pregnancy lie deep 2 cun lateral to umbilicus."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST25",
+      "path": "cautions_en",
+      "before": [
+        "2 cun lateral to navel; perpendicular 0.8-1.2 cun."
+      ],
+      "before_absent": false,
+      "after": [
+        "2 cun lateral to navel; perpendicular 0.8-1.2 cun. ⚠️ Contraindicated in pregnancy: abdominal point beside the navel that may disturb the fetus.",
+        "Acute abdominal pain (appendicitis and similar): rule out a surgical emergency first.",
+        "In thin patients, avoid needling deeply into the peritoneum.",
+        "Individualize depth to abdominal wall thickness (shallow in thin adults); contraindicated during pregnancy (traditional/CNT mid-lower abdominal standard); caution for rectus sheath hematoma in anticoagulated patients!"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST25",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 孕婦禁用 —— 臍旁腹部穴，可動胎氣",
+        "急性腹痛（闌尾炎等）需先排除外科急症",
+        "瘦弱者深刺避開腹膜。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕婦禁用 —— 臍旁腹部穴，可動胎氣",
+        "急性腹痛（闌尾炎等）需先排除外科急症",
+        "瘦弱者深刺避開腹膜。",
+        "依腹壁厚度調整深度（瘦弱者宜淺刺）；孕期依傳統與潔針標準禁針腹部；抗凝用藥病人須警覺腹直肌鞘內腹壁下動脈血腫風險。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST25.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST25",
+      "path": "sources",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)",
+        "Huang CC, et al. Am J Chin Med. 2024 (acupuncture safety and risk prevention) (https://pubmed.ncbi.nlm.nih.gov/39460372/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.danger",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST30",
+      "path": "danger",
+      "before": [],
+      "before_absent": false,
+      "after": [
+        "Femoral artery/vein/nerve (inferolaterally), spermatic cord (males), round ligament, inferior epigastric vessels, and bladder/gravid uterus lie immediately deep in the inguinal region."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST30",
+      "path": "cautions_en",
+      "before": [
+        "⚠️ Contraindicated in pregnancy.",
+        "The femoral artery lies in the groin; avoid deep needling that could injure the vessel.",
+        "Avoid the spermatic cord and femoral vessels."
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ Contraindicated in pregnancy.",
+        "The femoral artery lies in the groin; avoid deep needling that could injure the vessel.",
+        "Avoid the spermatic cord and femoral vessels.",
+        "Palpate femoral pulse carefully and keep insertion superficial/conservative; contraindicated in pregnancy; avoid deep insertion in inguinal hernia, femoral aneurysm, or anticoagulation."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST30",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 孕婦禁用",
+        "腹股溝處有股動脈，避免深刺傷及血管",
+        "避開精索與股血管。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕婦禁用",
+        "腹股溝處有股動脈，避免深刺傷及血管",
+        "避開精索與股血管。",
+        "仔細避開股動脈搏動與精索結構並採淺刺；孕期禁針，腹股溝疝氣或抗凝用藥病人避免深刺。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.ST30.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST30",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/st30-acupuncture-point/",
+        "https://cloudtcm.com/acupoint"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/st30-acupuncture-point/",
+        "https://cloudtcm.com/acupoint",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Carr DJ. Acupunct Med. 2015 Oct;33(5):413-419 (obstetric acupuncture forbidden points) (https://pubmed.ncbi.nlm.nih.gov/26362792/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.danger",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "danger",
+      "before": [
+        "Liver and gallbladder lie deep — oblique insertion only."
+      ],
+      "before_absent": false,
+      "after": [
+        "Liver and gallbladder lie deep — oblique insertion only.",
+        "Pleural cavity/lower lung margin, diaphragm, liver/gallbladder (right), and stomach/spleen (left) lie immediately beneath the 7th intercostal space."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "cautions_en",
+      "before": [
+        "7th intercostal space; oblique 0.3-0.5 cun. The liver, gallbladder and thoracic cavity lie deep; do not needle deeply.",
+        "⚠️ Deep insertion contraindicated: it can injure the liver (right) or the lung."
+      ],
+      "before_absent": false,
+      "after": [
+        "7th intercostal space; oblique 0.3-0.5 cun. The liver, gallbladder and thoracic cavity lie deep; do not needle deeply.",
+        "⚠️ Deep insertion contraindicated: it can injure the liver (right) or the lung.",
+        "Strictly shallow oblique or transverse insertion along the 7th rib/intercostal space ONLY; NEVER perpendicular insertion (pneumothorax and biliary/hepatic/splenic puncture hazard)."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "cautions_zh",
+      "before": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。",
+        "嚴格僅限沿第七肋間隙淺斜刺或平刺；絕對禁止垂直進針，以防氣胸及誤傷肝膽脾臟。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB24.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/gb24-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/69"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/gb24-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/69",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Ding M, et al. J Altern Complement Med. 2013 Jun;19(6):564-568 (acupuncture pneumothorax) (https://pubmed.ncbi.nlm.nih.gov/23317392/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.danger",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB25",
+      "path": "danger",
+      "before": [
+        "Kidney lies deep — no deep insertion."
+      ],
+      "before_absent": false,
+      "after": [
+        "Kidney lies deep — no deep insertion.",
+        "Kidneys lie directly deep to the free tip of the 12th rib, with inferior pleural recess superiorly and liver (right)/spleen (left) anteriorly -> deep perpendicular insertion risks renal/visceral hemorrhage!"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.cautions_en",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB25",
+      "path": "cautions_en",
+      "before": [
+        "Lower border of 12th rib free end; needling depth not approved; follow the needling warning on this card. The kidney lies beneath; do not needle deeply.",
+        "⚠️ Avoid the kidney; no deep needling."
+      ],
+      "before_absent": false,
+      "after": [
+        "Lower border of 12th rib free end; needling depth not approved; follow the needling warning on this card. The kidney lies beneath; do not needle deeply.",
+        "⚠️ Avoid the kidney; no deep needling.",
+        "Use shallow oblique insertion or conservative individualized depth only; NEVER blindly apply 0.8–1.0 cun perpendicular depth in slender adults, polycystic kidney disease, or anticoagulation."
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.cautions_zh",
+      "op": "deepen",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB25",
+      "path": "cautions_zh",
+      "before": [
+        "深部為腎臟，不可深刺。",
+        "⚠️ 深刺避開腎臟。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部為腎臟，不可深刺。",
+        "⚠️ 深刺避開腎臟。",
+        "宜採淺斜刺或依體型保守控深；消瘦體型、多囊腎或抗凝病人嚴禁套用 0.8–1.0 寸垂直深刺以防腎臟或內臟出血。"
+      ]
+    },
+    {
+      "item_id": "package17.batch2.GB25.sources",
+      "op": "source_update",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB25",
+      "path": "sources",
+      "before": [
+        "https://www.acupoints.org/gb25-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/70"
+      ],
+      "before_absent": false,
+      "after": [
+        "https://www.acupoints.org/gb25-acupuncture-point/",
+        "https://cloudtcm.com/acupoint/70",
+        "WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) (https://iris.who.int/handle/10665/353407)",
+        "CCAHM Clean Needle Technique Manual, 7th Edition (https://www.ccahm.org/)",
+        "Peuker E, Cummings M. Acupunct Med. 2003 Sep;21(3):72-79 (chest, abdomen, back anatomy) (https://pubmed.ncbi.nlm.nih.gov/14620301/)",
+        "Peuker E, Gronemeyer D. Acupunct Med. 2001 Dec;19(2):103-108 (traumatic lesions) (https://pubmed.ncbi.nlm.nih.gov/11829156/)"
+      ]
+    }
+  ]
+}
