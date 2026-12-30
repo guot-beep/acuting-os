@@ -63,7 +63,9 @@ for (const r of registry.records) {
 for (const [entity, count] of legacyByEntity) {
   const rec = canon.records.find((c) => c.id === entity);
   if (!rec || !Array.isArray(rec.red_flag_refs)) { defects.push(`CW-RF1 ${entity}: has ${count} legacy registry records but no red_flag_refs`); continue; }
-  if (rec.red_flag_refs.length !== count) defects.push(`CW-RF1 ${entity}: ${rec.red_flag_refs.length} refs vs ${count} registry records`);
+  // 只數 legacy 連結:SOL S7 從 legacy 條目拆出的新紅旗也掛在同一張卡,不算進舊條目數。
+  const legacyRefs = rec.red_flag_refs.filter((id) => /\.legacy\d+$/.test(id)).length;
+  if (legacyRefs !== count) defects.push(`CW-RF1 ${entity}: ${legacyRefs} refs vs ${count} registry records`);
 }
 
 // CW-RF7: not_found flags must be referenced like any other

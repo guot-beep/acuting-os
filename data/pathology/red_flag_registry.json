@@ -4837,8 +4837,8 @@
     {
       "id": "rf.de_quervain.legacy01",
       "entity_id": "cond.de_quervain",
-      "trigger_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-      "trigger_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)",
+      "trigger_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+      "trigger_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -4850,21 +4850,31 @@
           "source_url": "https://medlineplus.gov/ency/article/001242.htm",
           "source_org": "MedlinePlus",
           "page_title": "Tenosynovitis",
-          "section": "Symptoms",
+          "section": "Main text",
           "quote_en": "Fever, swelling, and redness may indicate an infection.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)"
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
         },
         {
           "source_url": "https://medlineplus.gov/ency/article/001242.htm",
           "source_org": "MedlinePlus",
           "page_title": "Tenosynovitis",
-          "section": "Causes / Treatment",
-          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis may be an emergency requiring surgery.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "紅熱腫脹 → 排除感染性腱鞘炎（急症）",
-          "supports_flag_en": "Redness, warmth and swelling → rule out infectious tenosynovitis (emergency)"
+          "section": "Main text",
+          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis is an emergency and may require surgery.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
+        },
+        {
+          "source_url": "https://www.nhs.uk/conditions/septic-arthritis/",
+          "source_org": "NHS",
+          "page_title": "Septic arthritis",
+          "section": "Main text",
+          "quote_en": "Symptoms of septic arthritis usually develop quickly over a few days and need to be checked straight away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現紅腫發熱且伴有發燒，應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+          "supports_flag_en": "Redness, swelling, and warmth of the affected area accompanied by fever require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately."
         }
       ],
       "tier": "emergency_referral",
@@ -5914,8 +5924,8 @@
     {
       "id": "rf.tension_headache.legacy03",
       "entity_id": "cond.tension_headache",
-      "trigger_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-      "trigger_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP",
+      "trigger_zh": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失，應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+      "trigger_en": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss, requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911.",
       "provenance_status": "supported",
       "origin": "legacy_card_migration_batch123",
       "source_batch": "batch2",
@@ -5924,44 +5934,14 @@
       "authored_by": "migration:claude",
       "evidence": [
         {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "When to Call the Doctor",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
-        },
-        {
-          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
-          "source_org": "MedlinePlus",
-          "page_title": "Headaches - danger signs",
-          "section": "Other causes",
-          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
-          "retrieved_at": "2026-08-08",
-          "supports_flag_zh": "新發於 50 歲以上、漸進惡化、神經缺損、清晨嘔吐 → 影像排除腫瘤/顱內壓升高",
-          "supports_flag_en": "New onset over age 50, progressive, focal deficit, morning vomiting → image to exclude tumour/raised ICP"
+          "source_url": "https://www.cdc.gov/stroke/signs-symptoms/",
+          "source_org": "CDC",
+          "page_title": "Signs and Symptoms of Stroke",
+          "section": "Main text",
+          "quote_en": "If you think you or someone else is having a stroke, call 9-1-1 right away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失，應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+          "supports_flag_en": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss, requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911."
         }
       ],
       "tier": "emergency_referral",
@@ -6525,6 +6505,130 @@
       ],
       "review_status": "draft",
       "authored_by": "claude"
+    },
+    {
+      "id": "rf.tension_headache.new_onset_age_50",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+      "trigger_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.aafp.org/afp/2022/0900/acute-headache-adults",
+          "source_org": "AAFP",
+          "page_title": "Acute Headache in Adults: A Diagnostic Approach",
+          "section": "Main text",
+          "quote_en": "Consider giant cell arteritis in patients older than 50 years who present with a new or evolving headache.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+          "supports_flag_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately."
+        },
+        {
+          "source_url": "https://www.cdc.gov/stroke/signs-symptoms/",
+          "source_org": "CDC",
+          "page_title": "Signs and Symptoms of Stroke",
+          "section": "Main text",
+          "quote_en": "If you think you or someone else is having a stroke, call 9-1-1 right away.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "50 歲及以上新發頭痛，應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+          "supports_flag_en": "A new-onset headache in a person aged 50 years or older requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.tension_headache.progressive_worsening",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+      "trigger_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Headaches - danger signs",
+          "section": "When to Call the Doctor",
+          "quote_en": "Your headache gets worse over 24 hours.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+          "supports_flag_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation."
+        },
+        {
+          "source_url": "https://medlineplus.gov/ency/patientinstructions/000424.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Headaches - danger signs",
+          "section": "When to Call the Doctor",
+          "quote_en": "You have a history of headaches but they have changed in pattern or intensity.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "逐漸加重或出現明顯型態改變的頭痛，應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+          "supports_flag_en": "A progressively worsening headache or a headache with a significant change in pattern requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.tension_headache.morning_vomiting",
+      "entity_id": "cond.tension_headache",
+      "trigger_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+      "trigger_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://www.nhs.uk/symptoms/headaches/",
+          "source_org": "NHS",
+          "page_title": "Headaches",
+          "section": "Main text",
+          "quote_en": "you or a child has a headache and is being sick (vomiting)",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+          "supports_flag_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately."
+        },
+        {
+          "source_url": "https://my.clevelandclinic.org/health/symptoms/increased-intracranial-pressure-icp",
+          "source_org": "Cleveland Clinic",
+          "page_title": "Increased Intracranial Pressure",
+          "section": "Main text",
+          "quote_en": "Increased intracranial pressure is a medical emergency.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "頭痛伴新發且原因不明的清晨嘔吐，應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+          "supports_flag_en": "Headache accompanied by new, unexplained morning vomiting requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
+    },
+    {
+      "id": "rf.de_quervain.infection_without_fever",
+      "entity_id": "cond.de_quervain",
+      "trigger_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+      "trigger_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection.",
+      "tier": "urgent_referral",
+      "evidence": [
+        {
+          "source_url": "https://medlineplus.gov/ency/article/001242.htm",
+          "source_org": "MedlinePlus",
+          "page_title": "Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "An infected cut to the hands or wrists that causes infectious tenosynovitis is an emergency and may require surgery.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+          "supports_flag_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection."
+        },
+        {
+          "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK576414/",
+          "source_org": "StatPearls",
+          "page_title": "Pyogenic Flexor Tenosynovitis",
+          "section": "Main text",
+          "quote_en": "Fever is present in only 17% of affected patients.",
+          "retrieved_at": "2026-12-29",
+          "supports_flag_zh": "患處出現原因不明或持續加重的紅腫發熱，即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+          "supports_flag_en": "Unexplained or worsening redness, swelling, and warmth of the affected area require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection."
+        }
+      ],
+      "review_status": "draft",
+      "authored_by": "claude (SOL S7)"
     }
   ]
 }

@@ -1976,11 +1976,32 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
     },
     {
-     "finding": "50歲以上新發頭痛、漸進性惡化、伴神經缺損或晨間嘔吐",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速安排影像學檢查",
-     "rationale": "須排除顱內腫瘤或顱內壓升高",
+     "finding": "頭痛伴突然出現的局部神經功能缺損，例如單側肢體無力、臉部下垂、言語障礙或突然視力喪失",
+     "urgency_level": "emergency",
+     "recommended_action": "應立即撥打 911，即使症狀已自行消失。新發但逐漸進展的神經功能缺損，應立即前往急診；若無法確定發作時間或懷疑中風，應撥打 911。",
+     "rationale": "須排除中風及其他急性神經病變",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+    },
+    {
+     "finding": "50 歲及以上新發頭痛",
+     "urgency_level": "same_day",
+     "recommended_action": "應於當日接受醫療評估，以排除巨細胞動脈炎及其他繼發性頭痛原因；若無法取得當日評估，應前往急診。若伴突然視力喪失或其他急性中風症狀，應立即撥打 911。",
+     "rationale": "須排除巨細胞動脈炎及其他繼發性頭痛",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.new_onset_age_50)"
+    },
+    {
+     "finding": "逐漸加重或出現明顯型態改變的頭痛",
+     "urgency_level": "same_day",
+     "recommended_action": "應於當日接受醫療評估，由醫師判斷是否需要神經影像檢查，以排除繼發性病因。若頭痛短時間內迅速惡化，應立即前往急診。",
+     "rationale": "須排除繼發性病因",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.progressive_worsening)"
+    },
+    {
+     "finding": "頭痛伴新發且原因不明的清晨嘔吐",
+     "urgency_level": "same_day",
+     "recommended_action": "應於當日接受醫療評估。若同時出現頭痛漸進性惡化或反覆嘔吐，應立即前往急診，以排除顱內壓升高等嚴重病因。若伴急性神經功能缺損或意識改變，應立即撥打 911。",
+     "rationale": "須排除顱內壓升高等嚴重病因",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.morning_vomiting)"
     }
    ],
    "red_flags_en": [
@@ -1999,11 +2020,32 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy02)"
     },
     {
-     "finding": "New headache onset over age 50, progressively worsening, with focal deficit or morning vomiting",
-     "urgency_level": "urgent",
-     "recommended_action": "Prompt imaging work-up",
-     "rationale": "Must exclude intracranial tumor or raised intracranial pressure",
+     "finding": "Headache accompanied by sudden focal neurological deficits, such as unilateral limb weakness, facial droop, speech difficulty, or sudden vision loss",
+     "urgency_level": "emergency",
+     "recommended_action": "Requires an immediate call to 911, even if symptoms resolve. New but gradually progressive neurological deficits require immediate emergency department evaluation. If the time of onset is uncertain or stroke is suspected, call 911.",
+     "rationale": "Must rule out stroke and other acute neurological disease",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.legacy03)"
+    },
+    {
+     "finding": "A new-onset headache in a person aged 50 years or older",
+     "urgency_level": "same_day",
+     "recommended_action": "Requires same-day medical evaluation to rule out giant cell arteritis and other secondary causes of headache. If same-day evaluation is unavailable, seek emergency department care. If accompanied by sudden vision loss or other acute stroke symptoms, call 911 immediately.",
+     "rationale": "Must rule out giant cell arteritis and other secondary headache",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.new_onset_age_50)"
+    },
+    {
+     "finding": "A progressively worsening headache or a headache with a significant change in pattern",
+     "urgency_level": "same_day",
+     "recommended_action": "Requires same-day medical evaluation. A physician should determine whether neuroimaging is needed to investigate secondary causes. If the headache worsens rapidly over a short period, seek immediate emergency department evaluation.",
+     "rationale": "Must investigate secondary causes",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.progressive_worsening)"
+    },
+    {
+     "finding": "Headache accompanied by new, unexplained morning vomiting",
+     "urgency_level": "same_day",
+     "recommended_action": "Requires same-day medical evaluation. If accompanied by progressively worsening headache or repeated vomiting, seek immediate emergency department evaluation to rule out serious causes, including increased intracranial pressure. If acute neurological deficits or altered consciousness occur, call 911 immediately.",
+     "rationale": "Must rule out serious causes, including increased intracranial pressure",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.tension_headache (rf.tension_headache.morning_vomiting)"
     }
    ],
    "sources": [
@@ -4706,11 +4748,18 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
     },
     {
-     "finding": "患處紅腫發熱合併發燒",
-     "urgency_level": "urgent",
-     "recommended_action": "儘速就醫評估",
-     "rationale": "需排除感染性腱鞘炎或化膿性關節炎",
+     "finding": "患處出現紅腫發熱且伴有發燒",
+     "urgency_level": "emergency",
+     "recommended_action": "應立即前往急診，以排除感染性腱鞘炎、化膿性關節炎或其他嚴重感染。若同時出現新發意識混亂、昏厥或嚴重呼吸困難，應立即撥打 911。",
+     "rationale": "感染性腱鞘炎可能需要緊急手術",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+    },
+    {
+     "finding": "患處出現原因不明或持續加重的紅腫發熱",
+     "urgency_level": "same_day",
+     "recommended_action": "即使沒有發燒，也應於當日接受醫療評估。若伴有穿刺傷或割傷、迅速擴散的紅腫、劇烈疼痛或明顯活動受限，應立即前往急診，以排除深部感染。",
+     "rationale": "沒有發燒不能排除感染性腱鞘炎或化膿性關節炎",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain (rf.de_quervain.infection_without_fever)"
     },
     {
      "finding": "合併肢體麻木或無力",
@@ -4720,10 +4769,17 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
     },
     {
-     "finding": "使用氟喹諾酮類抗生素期間出現肌腱疼痛腫脹",
-     "urgency_level": "urgent",
-     "recommended_action": "建議聯繫開立藥物之醫師評估是否停藥",
+     "finding": "使用全身性氟喹諾酮類抗生素期間，若出現肌腱疼痛、腫脹或發炎",
+     "urgency_level": "same_day",
+     "recommended_action": "應立即停止使用該藥物，讓患處休息、避免運動及負重，並立即聯絡開立藥物的醫療團隊，安排當日評估及必要的替代抗生素治療。",
      "rationale": "氟喹諾酮類抗生素會增加肌腱炎與肌腱斷裂風險",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+    },
+    {
+     "finding": "出現肌腱部位突然的斷裂聲或彈響感、受傷後立即出現瘀青，或無法活動患處或承重",
+     "urgency_level": "emergency",
+     "recommended_action": "應立即停止使用仍在使用的氟喹諾酮類抗生素，並立即前往急診。",
+     "rationale": "疑似肌腱斷裂",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
     }
    ],
@@ -4736,11 +4792,18 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.rotator_cuff / cond.frozen_shoulder (rf.rotator_cuff.legacy01, rf.frozen_shoulder.legacy01)"
     },
     {
-     "finding": "Redness, warmth, and swelling of the injured area with fever",
-     "urgency_level": "urgent",
-     "recommended_action": "Seek prompt medical evaluation",
-     "rationale": "Must rule out infectious tenosynovitis or septic arthritis",
+     "finding": "Redness, swelling, and warmth of the affected area accompanied by fever",
+     "urgency_level": "emergency",
+     "recommended_action": "Require immediate emergency department evaluation to rule out infectious tenosynovitis, septic arthritis, or other serious infections. If new-onset confusion, fainting, or severe difficulty breathing occurs, call 911 immediately.",
+     "rationale": "Infectious tenosynovitis may require emergency surgery",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain / cond.trigger_finger (rf.de_quervain.legacy01, rf.trigger_finger.legacy01)"
+    },
+    {
+     "finding": "Unexplained or worsening redness, swelling, and warmth of the affected area",
+     "urgency_level": "same_day",
+     "recommended_action": "Require same-day medical evaluation, even in the absence of fever. If accompanied by a puncture wound or cut, rapidly spreading redness and swelling, severe pain, or markedly restricted movement, seek immediate emergency department evaluation to rule out deep infection.",
+     "rationale": "Absence of fever does not rule out infectious tenosynovitis or septic arthritis",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.de_quervain (rf.de_quervain.infection_without_fever)"
     },
     {
      "finding": "With numbness or weakness of the limb",
@@ -4750,10 +4813,17 @@
      "source": "reused from data/pathology/red_flag_registry.json entity cond.medial_epicondylitis (rf.medial_epicondylitis.legacy01)"
     },
     {
-     "finding": "Tendon pain and swelling while taking fluoroquinolone antibiotics",
-     "urgency_level": "urgent",
-     "recommended_action": "Advise contacting the prescribing physician to evaluate discontinuation",
+     "finding": "If tendon pain, swelling, or inflammation occurs during systemic fluoroquinolone antibiotic treatment",
+     "urgency_level": "same_day",
+     "recommended_action": "Stop using the medication immediately, rest the affected area, avoid exercise and weight-bearing on the affected area, and immediately contact the prescribing healthcare team for same-day evaluation and alternative antibiotic treatment if needed.",
      "rationale": "Fluoroquinolone antibiotics increase risk of tendinitis and tendon rupture",
+     "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
+    },
+    {
+     "finding": "A sudden snap or popping sensation in a tendon area, immediate bruising following an injury, or inability to move or bear weight on the affected area occurs",
+     "urgency_level": "emergency",
+     "recommended_action": "Immediately discontinue any ongoing fluoroquinolone antibiotic treatment and seek immediate emergency department evaluation.",
+     "rationale": "Suspected tendon rupture",
      "source": "reused from data/pathology/red_flag_registry.json entity cond.achilles_tendinopathy (rf.achilles_tendinopathy.legacy03)"
     }
    ],
