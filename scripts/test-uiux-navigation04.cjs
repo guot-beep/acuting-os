@@ -10,7 +10,7 @@ fs.mkdirSync(out,{recursive:true});
  const core=memoryCore(seed()),rev=await core.revision(),server=await start(0,{core});
  const origin='http://localhost:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXE||undefined});
- const before=process.env.UIUX_BASE_SHA,assets=new Map(),results=[];
+ const before=process.env.UIUX_BASE_SHA,assets=new Map(),results=[],layouts=[];
  if(before){assert.match(before,/^[a-f0-9]{40}$/);for(const f of ['app.js','js/knowledge.js','styles.css'])assets.set('/'+f,execFileSync('git',['show',before+':'+f],{cwd:root,maxBuffer:4e6}));}
  try{
   for(const [width,height] of [[1440,900],[1280,900],[390,844],[360,800]]){
@@ -44,11 +44,29 @@ fs.mkdirSync(out,{recursive:true});
     const backClosed=!(await modal.evaluate(n=>n.classList.contains('is-open')));
     if(!before){assert(escaped,'Escape');assert(closed,'Hash change');assert(backClosed,'Back');assert(linked,'Exact formula detail');assert.deepEqual(errors,[]);}
     results.push({width,lang,escaped,closed,backClosed,linked,errors:[...errors]});
+    for(const workspace of ['home','cases','study','acu']){
+     await page.evaluate(ws=>{document.documentElement.style.fontSize='';location.hash='ws/'+ws;if(ws==='cases'){selectedCaseId='demo-shoulder';render();}},workspace);
+     await page.waitForTimeout(200);
+     await page.screenshot({path:path.join(out,`${before?'before':'after'}-${workspace}-${width}-${lang}.png`)});
+     await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+     await page.waitForTimeout(100);
+     const initial=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+     await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));await page.waitForTimeout(200);
+     const scrolled=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+     layouts.push({width,lang,workspace,initialOverflowPx:initial,scrolledOverflowPx:scrolled});
+     await page.screenshot({path:path.join(out,`${before?'before':'after'}-${workspace}-zoom200-${width}-${lang}.png`)});
+     await page.evaluate(()=>{document.documentElement.style.fontSize='';window.scrollTo(0,0)});
+    }
+    await page.evaluate(()=>location.hash='ws/cases');await page.waitForTimeout(100);
+    await page.evaluate(()=>{selectedCaseId='demo-shoulder';openSoapEditor(clinicalCases.find(c=>c.id==='demo-shoulder').soapNotes[0]);});
+    await page.screenshot({path:path.join(out,`${before?'before':'after'}-soap-${width}-${lang}.png`)});
+    await page.keyboard.press('Escape');
+    await page.evaluate(()=>location.hash='ws/condition');await page.waitForTimeout(100);
    }
    await page.close();
   }
   assert.equal(await core.revision(),rev,'No clinical writes');
-  fs.writeFileSync(path.join(out,(before?'before':'after')+'-navigation.json'),JSON.stringify({results,clinicalWrites:0},null,2));
+  fs.writeFileSync(path.join(out,(before?'before':'after')+'-navigation.json'),JSON.stringify({results,layouts,clinicalWrites:0},null,2));
   console.log(before?'BASELINE':'PASS',results.length,'navigation cells, clinical writes 0');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

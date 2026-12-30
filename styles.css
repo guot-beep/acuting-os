@@ -10280,3 +10280,13 @@ body:not(.nav-open) .nav-panel { display:none; }
  .topbar .workspace-shortcuts {display:flex;flex-wrap:wrap;min-width:0;width:100%;gap:6px;}
  .topbar .workspace-shortcuts a {flex:1 1 4rem;min-width:44px;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;}
 }
+
+@media(max-width:860px){
+ [data-workspace="cases"] details {min-width:0;max-width:100%;}
+ [data-workspace="cases"] summary {white-space:normal;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box;}
+}
+
+@media(max-width:860px){
+ #caseWorkspace .case-more-menu {min-width:0;max-width:100%;}
+ #caseWorkspace .case-more-menu > summary {white-space:normal;flex-wrap:wrap;max-width:100%;overflow-wrap:anywhere;}
+}
