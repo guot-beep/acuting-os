@@ -1,0 +1,620 @@
+{
+  "contract": "acuting-knowledge-approvals-v1",
+  "package_id": "sol_s10_3_batch1",
+  "batch": "live",
+  "registered_by": "Claude",
+  "registered_at": "2026-12-30",
+  "basis": {
+    "ting": "「好」(Ting 2026-12-30T19:01:16Z,主線視窗的對話;回答「要我把這 16 張中藥卡的刪除稿寫成核准檔、套用並推上 main 嗎?」,該則訊息已寫明標示句是 Claude 寫的、SOL 沒看過)",
+    "sol_and_clinical_safety": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md S10-3(6.2 Sol 的刪除規則);逐條套用是 Claude 做的,判斷處見 data/staging/sol_s10_3_batch1_20261230/NOTES.md",
+    "architecture": "既有欄位,只刪不加"
+  },
+  "approvals": {
+    "sol_s10_3.herb.xia_ku_cao.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xia_ku_cao.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.xian_he_cao.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.modern_pharmacology_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.e_zhu.modern_pharmacology_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.dang_shen.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_mu.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.di_long.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.di_long.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.di_long.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.di_long.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.di_long.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.gan_cao.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.gan_cao.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.gan_cao.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.gan_cao.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.gan_cao.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_men_dong.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_men_dong.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_men_dong.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_men_dong.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_men_dong.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_hua_fen.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_hua_fen.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_hua_fen.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_hua_fen.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tian_hua_fen.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.modern_pharmacology_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.yi_yi_ren.modern_pharmacology_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.sheng_jiang.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.sheng_jiang.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.sheng_jiang.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.sheng_jiang.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.sheng_jiang.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_ke.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_ke.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_ke.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_ke.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_ke.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.zhi_shi.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.huang_qi.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.functions": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.english_exam_track.functions_zh_source": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.chinese_depth_track.functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.clinical_use_note": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.lian_zi.chinese_depth_track.summary_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tu_bie_chong.modern_functions_zh": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tu_bie_chong.modern_functions_en": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tu_bie_chong.dosage_g.standard_daily_g": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    },
+    "sol_s10_3.herb.tu_bie_chong.dosage_g.ad_dose_g": {
+      "architecture": "approved",
+      "ting": "approved",
+      "sol": "approved",
+      "clinical_safety": "approved"
+    }
+  }
+}
