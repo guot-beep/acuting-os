@@ -180,6 +180,12 @@
 - [study-cee] PASS 2906 項，PASS c8-rc-integration:226/226，安全另列 36 張卡 211 句。
 - 仍缺浮小麥禁忌英譯，保留原文與警示。整合與驗收見 [交接](docs/AI_TEAM_HANDOFF.md#sol-c517)。
 
+## 2026-12-31 — 登出與過期後的隱私稽核、登入後驗收清單(STAB-02-01/02;Claude;Ting「好」)
+
+- 登出守得住;登入過期後開著的病例頁仍看得到,重新載入才鎖。7 個缺口與最小修法在 docs/audits/STAB02_CROSS_TAB_PRIVACY_2026-12-31.md,都還沒改,等 Ting 決定。
+- 正式站登入後驗收清單:docs/audits/STAB02_SIGNED_IN_ACCEPTANCE_2026-12-31.md。Ting 還沒做,沒有任何一項算通過。
+- 重跑:`node scripts/audit-signout-leftovers.js`(要 PLAYWRIGHT_DIR、CHROMIUM_EXE;不進 CI)。
+
 ## 2026-12-30 — 正式站加瀏覽器安全標頭(PRIV-04;Claude;Ting「繼續」;分支,未上線)
 - 新檔 `_headers`,build-site.js 帶進 dist/,Cloudflare 照它加標頭:頁面的網路請求只准送回自己的站、不准被別的網站嵌入、點外部連結不帶來源網址。
 - 外部來源只放行兩個:Google 字型、董氏穴位圖解(mastertungacupuncture.org)。要接新的外部圖片或 API,先改 `_headers`。
