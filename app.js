@@ -464,6 +464,23 @@ function needling361Text(needling) {
   return "";
 }
 
+/* 修 bug(2026-12-31,凍結例外):一部分英文欄是「把中文字拿掉」留下的殘骸,只剩標點和零星的字
+ * (「，、。 paired with ，」「Located at , .」)。英文模式把它當英文印,讀者什麼都看不到,連 SP6「⚠️ 孕婦禁針」
+ * 都只剩一個 ⚠️。殘骸當作沒有英文,由各出口改印中文原文並標明;資料不動,補上真的英文就會自己回來。 */
+function readableEnglish(value) {
+  const text = String(value || "").trim();
+  if (!text) return "";
+  const words = (text.match(/[A-Za-z]{2,}/g) || []).length;
+  const holes = (text.match(/(?:^|[\s,.;:、，。；：(（「])\s*[,.;:、，。；：)）」](?!\d)/gm) || []).length;
+  // 正常英文的標點前面不會空一格;拿掉中文字才會
+  const cut = /\s[.,;:：，。](?=\s|$)|「\s*」|artery\s?vein|vein\s?distributed/.test(text);
+  return (holes >= 2 && holes * 6 > words) || (holes >= 1 && words < 4) || (cut && holes * 12 > words) || /veindistributed|(?:distributed with|Located at)\s*[.,;]/.test(text) ? "" : text;
+}
+/* 身分標籤中英逐條對齊(361 穴長度都相同):沒有英文字母的那一條換成同位置的中文原文。 */
+function readableIdentityEn(en = [], zh = []) {
+  return en.map((line, i) => (/[A-Za-z]/.test(String(line)) || en.length !== zh.length || !zh[i]) ? line : `(source text, Chinese) ${zh[i]}`);
+}
+
 function adapt361Record(record) {
   const prefix = channelCodeFromPointCode(record.code);
   const meta = channelPrefixMeta[prefix] || { meridian: "Standard Channel / 標準經穴", region: "待補", x: 180, y: 320 };
@@ -527,9 +544,9 @@ function adapt361Record(record) {
     // but nothing rendered them, so the 特定穴 identity and the exam pearls were
     // invisible in the app — the two things most worth seeing on a point card.
     pointIdentityZh: record.point_identity_zh || [],
-    pointIdentityEn: record.point_identity_en || [],
+    pointIdentityEn: readableIdentityEn(record.point_identity_en || [], record.point_identity_zh || []),
     examPearl: record.exam_pearl || "",
-    examPearlEn: record.exam_pearl_en || "",
+    examPearlEn: readableEnglish(record.exam_pearl_en),
     examImportance: record.exam_importance || "",
     examImportanceEn: record.exam_importance_en || "",
     actionTagsZh: record.action_tags_zh || [],
@@ -552,13 +569,13 @@ function adapt361Record(record) {
     moxaZh: record.moxa_zh || "",
     moxaEn: record.moxa_en || "",
     modernResearchZh: record.modern_research_zh || record.cloudtcm_detail || "",
-    modernResearchEn: record.modern_research_en || "",
+    modernResearchEn: readableEnglish(record.modern_research_en),
     combinePointsZh: record.combine_points_zh || "",
-    combinePointsEn: record.combine_points_en || "",
+    combinePointsEn: readableEnglish(record.combine_points_en),
     anatomyZh: record.anatomy_zh || "",
-    anatomyEn: record.anatomy_en || "",
+    anatomyEn: readableEnglish(record.anatomy_en),
     massageZh: record.massage_zh || "",
-    massageEn: record.massage_en || "",
+    massageEn: readableEnglish(record.massage_en),
     classicalRefs: record.classical_refs || [],
     acuTags: record.acu_tags || [],
     nameIntroZh: record.name_intro_zh || "",
@@ -5259,7 +5276,7 @@ function examPearlSection(point) {
   const star = Number(point.exam_star || point.examStar) || 0;
   const en = contentMode === "english";
   const heading = en ? "Exam Pearl" : "考試重點";
-  const pearl = withholdDepth(point, en ? (pearlEn || pearlZh) : pearlZh);
+  const pearl = withholdDepth(point, en ? (pearlEn || (pearlZh ? `(source text, Chinese) ${pearlZh}` : "")) : pearlZh);
   const scope = en ? (scopeEn || scopeZh) : scopeZh;
   return `<section class="point-exam-pearl${star >= 2 ? " is-high" : ""}">
     <h3>${star ? (star >= 2 ? "★★ " : "★ ") : "💡 "}${escapeHtml(heading)}</h3>
@@ -5975,7 +5992,8 @@ function pointLocationArticle(point) {
       `LOCATION:\n${pointLocationEnglish(point)}`,
       point.notesEn ? `NOTES:\n${point.notesEn}` : "",
       `Code and Region:\n${formatStandardMeta(point)}`,
-      point.anatomyEn ? `Anatomy & Reaction Areas:\n${point.anatomyEn}` : `Anatomy Terms:\n${formatAnatomy(point.anatomy, "english")}`
+      point.anatomyEn ? `Anatomy & Reaction Areas:\n${point.anatomyEn}`
+        : point.anatomyZh ? `Anatomy & Reaction Areas:\n(source text, Chinese) ${point.anatomyZh}` : `Anatomy Terms:\n${formatAnatomy(point.anatomy, "english")}`
     ].filter(Boolean).join("\n\n");
   }
 
@@ -6190,8 +6208,9 @@ function combinePointsSection(point) {
 
   const combinedBody = [cardsHtml, appText, expText].filter(Boolean).join("");
   if (!combinedBody) return "";
+  const sourceNote = contentMode === "english" && /[\u4e00-\u9fff]/.test(combinedBody) ? "<p>(source text, Chinese)</p>" : "";
 
-  return studySection(title, combinedBody, "link");
+  return studySection(title, sourceNote + combinedBody, "link");
 }
 
 function classicalRefsSection(point) {
@@ -6418,7 +6437,7 @@ function evidenceTextRaw(point) {
   // modern research / clinical notes only now.
   const parts = [];
   if (contentMode === "english") {
-    const modernEn = point.modernResearchEn || point.modernResearchZh;
+    const modernEn = point.modernResearchEn || (point.modernResearchZh ? `(source text, Chinese) ${point.modernResearchZh}` : "");
     if (modernEn) parts.push(`【Clinical Application Notes】\n${modernEn}`);
     // clinical_pearls_en:35 個奇穴帶著,先前沒被讀過。它記的是「這一穴在來源之間
     // 有哪些延伸適應症與分歧」,與 modern_research 的整段研究敘述不同,兩者都留。
