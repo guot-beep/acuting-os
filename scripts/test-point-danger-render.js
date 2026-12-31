@@ -56,7 +56,7 @@ const lookup = (mutate = (s) => s) => {
   vm.runInContext(out, c); c.points = pts.map((r) => c.adapt361Record(r));
   return c.clinicalBriefView({}).summaryOptions.pointCautions;
 };
-const w = {}; vm.runInContext(fs.readFileSync(path.join(ROOT, "js/preshift.js"), "utf8"), vm.createContext(Object.assign(w, { window: w, globalThis: w })));
+const w = {}; vm.createContext(Object.assign(w, { window: w, globalThis: w })); for (const f of ["js/point-code.js", "js/preshift.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), w);
 const quoted = (pointCautions) => heldPts.filter((p) => [[], ["氣胸史(虛構)", "懷孕 12 週(虛構)"]].some((safetyFlags) => w.AcuTingPreshift.summarizeCase({ id: "c.x", safetyFlags, soapNotes: [{ visitDate: "2026-01-02", pointsUsed: p.code }] }, { today: "2026-01-09", pointCautions }).drafts.problems.some((x) => DEPTH_ZH.test(x.text)))).map((p) => p.code);
 ok(quoted(lookup()).length === 0, `診前單引出被攔的深度 ${quoted(lookup()).length} ${quoted(lookup()).join(" ")}`);
 ok(quoted(lookup(function broken(s) { return s.replace('return withholdDepth(p, [p.cautions, en].filter(Boolean).join("\\n"));', 'return [p.cautions, en].filter(Boolean).join("\\n");'); })).length > 0, "負控:診前單不過守門就引得出來");

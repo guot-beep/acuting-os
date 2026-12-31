@@ -11936,10 +11936,9 @@ function linkifyNoteTerms(value, separators, resolveTerm, fallback) {
 function linkifyPointsUsed(value, fallback = "未填") {
   // Point lists split on commas or any whitespace ("LI4 LR3 太陽").
   const index = buildPointTermIndex();
-  // 病歷寫 SJ5 / LV3 / UB40,卡片是 TE5 / LR3 / BL40(對照同 js/auto-link.js)。只影響連結,原文照印。
-  const alias = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", DU: "GV", REN: "CV" };
+  // 病歷寫 SJ5 / LV3 / UB40,卡片是 TE5 / LR3 / BL40(換算在 js/point-code.js)。只影響連結,原文照印。
   return linkifyNoteTerms(value, /([,，、;；\/\n\s]+)/, (term) => {
-    const code = index.get(term.toUpperCase()) || index.get(term.toUpperCase().replace(/^([A-Z]+)-?(?=\d+$)/, (_, p) => alias[p] || p)) || index.get(term) || index.get(term.toLowerCase());
+    const code = index.get(term.toUpperCase()) || index.get(window.AcuTingPointCode.canonicalInText(term)) || index.get(term) || index.get(term.toLowerCase());
     return code ? `#point/${encodeURIComponent(code)}` : "";
   }, fallback);
 }

@@ -21,13 +21,16 @@
   const SET_EN = /^\s*Set\s*(\d+)\b([^:：]*)[:：]\s*(.*)$/i;
   const SET_ZH = /^\s*第\s*(\d+)\s*組([^:：]*)[:：]\s*(.*)$/;
   const MIN_ONLY = /^(\d+(?:\.\d+)?)\s*(?:mins?|minutes?|分鐘|分)\.?$/i;
+  // 穴位代碼的換算只有一份:js/point-code.js。沒載到就大聲壞,不要默默少認一半寫法。
+  const POINT = global.AcuTingPointCode || (typeof require === "function" ? require("./point-code.js") : null);
+  if (!POINT) throw new Error("point-code.js 沒載到,穴位代碼認不出來。請重新整理。");
   const MIN_IN = /(\d+(?:\.\d+)?)\s*(?:mins?|minutes?|分鐘|分)(?![A-Za-z])/i;   // \b 碰到中文「分」不成立
   const NOT_DOC = /duration not documented|not documented|未記載/i;
   const SIDE_RE = /\s*[（(]\s*(L|R|B|Left|Right|Bilateral|Bilat\.?|左|右|雙側|双侧)\s*[)）]\s*/i;
   const SIDE_MAP = { l: "L", left: "L", "左": "L", r: "R", right: "R", "右": "R", b: "B", bilateral: "B", bilat: "B", "bilat.": "B", "雙側": "B", "双侧": "B" };
-  const MERIDIAN = /^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|GB|LR|GV|CV)\d+$/;
+  const MERIDIAN = new RegExp(`^(?:${POINT.CHANNELS.join("|")})\\d+$`);
   // 「看起來像一個穴位」:經穴代號、奇穴代號、董氏編號、或 5 字以內的中文穴名(可帶括號備註)
-  const POINTISH = /^(?:(?:LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?\d{1,2}\b|M-[A-Z]{2}-\d+|N-[A-Z]{2}-\d+|EX-[A-Z]{2,3}-?\d+|\d{1,2}\.\d{2,3}\b|[一-鿿]{1,5}(?:\s|$|[（(]))/i;
+  const POINTISH = new RegExp(String.raw`^(?:(?:${POINT.TEXT_PREFIX})\s?-?\d{1,2}\b|M-[A-Z]{2}-\d+|N-[A-Z]{2}-\d+|EX-[A-Z]{2,3}-?\d+|\d{1,2}\.\d{2,3}\b|[一-鿿]{1,5}(?:\s|$|[（(]))`, "i");
 
   function systemOf(text, code) {
     const t = str(text);
@@ -44,7 +47,7 @@
   }
 
   // 代號型(不含中文穴名):一行裡只要有一個,就是一串穴位清單(「SI3, SI4, Ling Gu, Da Bai」)
-  const CODEISH = /^(?:(?:LU|LIV|LI|ST|SP|HT|SI|BL|UB|KI|PC|P|SJ|TE|TB|GB|LR|LV|DU|GV|REN|CV)\s?-?\d{1,2}\b|M-[A-Z]{2}-\d+|N-[A-Z]{2}-\d+|EX-[A-Z]{2,3}-?\d+|\d{1,2}\.\d{2,3}\b)/i;
+  const CODEISH = new RegExp(String.raw`^(?:(?:${POINT.TEXT_PREFIX})\s?-?\d{1,2}\b|M-[A-Z]{2}-\d+|N-[A-Z]{2}-\d+|EX-[A-Z]{2,3}-?\d+|\d{1,2}\.\d{2,3}\b)`, "i");
   // 散文:5 個以上英文字、或帶句號 / 冒號(「老師指導:…」「Observed by …:」)、或一長串中文 —— 整行不切,出處標記才不會被拆散
   const isProse = (t) => t.split(/\s+/).length >= 5 || /[。:：]/.test(t) || (t.match(/[一-鿿]/g) || []).length > 10;
 

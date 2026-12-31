@@ -4,7 +4,7 @@
  * 用法:node scripts/test-s9-safety-judgement.js [--self-test]   --self-test:逐一弄壞真的原始碼,每一種都要變紅。 */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
-const ROOT = path.join(__dirname, ".."), FILES = ["case-search", "avs", "interaction-check", "clinical-safety-summary", "preshift", "clinical-brief-ui", "preshift-export"];
+const ROOT = path.join(__dirname, ".."), FILES = ["point-code", "case-search", "avs", "interaction-check", "clinical-safety-summary", "preshift", "clinical-brief-ui", "preshift-export"];
 const SRC = Object.fromEntries(FILES.map((f) => [f, fs.readFileSync(path.join(ROOT, "js", f + ".js"), "utf8").replace(/\r\n/g, "\n")]));
 
 function load(src) {
