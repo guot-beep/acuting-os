@@ -1,0 +1,733 @@
+{
+ "contract": "acuting-knowledge-patch-v1",
+ "package_id": "bl11_19_cord_20261231",
+ "batch": "live",
+ "branch": "claude/s15-point-questions-20261231",
+ "base_main_sha": "d35f718b",
+ "status": "REVIEW_ONLY",
+ "scope": "BL11–BL19 補脊柱旁深刺傷脊髓一句(SOL S14B-2)。Ting 還沒核准。",
+ "items": [
+  {
+   "item_id": "cord.BL11.cautions_zh",
+   "op": "correct",
+   "record_id": "BL11",
+   "field": "cautions_zh",
+   "value": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL11.cautions_en",
+   "op": "correct",
+   "record_id": "BL11",
+   "field": "cautions_en",
+   "value": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\".",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\".",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL12.cautions_zh",
+   "op": "correct",
+   "record_id": "BL12",
+   "field": "cautions_zh",
+   "value": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL12.cautions_en",
+   "op": "correct",
+   "record_id": "BL12",
+   "field": "cautions_en",
+   "value": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Fever accompanied by severe cough or wheezing requires same-day medical evaluation. An acute asthma attack, new breathing difficulty, or acute chest pain requires immediate emergency assessment. Call 911 for acute respiratory distress, severe chest pain, or rapidly worsening symptoms.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Fever accompanied by severe cough or wheezing requires same-day medical evaluation. An acute asthma attack, new breathing difficulty, or acute chest pain requires immediate emergency assessment. Call 911 for acute respiratory distress, severe chest pain, or rapidly worsening symptoms.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL13.cautions_zh",
+   "op": "correct",
+   "record_id": "BL13",
+   "field": "cautions_zh",
+   "value": [
+    "肺俞穴為背俞穴，不可深刺，以免傷及肺臟。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "肺俞穴為背俞穴，不可深刺，以免傷及肺臟。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL13.cautions_en",
+   "op": "correct",
+   "record_id": "BL13",
+   "field": "cautions_en",
+   "value": [
+    "Lung Back-Shu point: do not needle deeply, to avoid injuring the lung.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "Lung Back-Shu point: do not needle deeply, to avoid injuring the lung.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL14.cautions_zh",
+   "op": "correct",
+   "record_id": "BL14",
+   "field": "cautions_zh",
+   "value": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "不得配置跨越心臟區域的電針迴路，包括胸前至背部或胸部左右兩側。裝有心律調節器或其他植入式電子裝置者，身體任何部位均不應使用電針，包括四肢。裝有植入式心臟裝置（包括心律調節器及植入式心律轉復除顫器）者，嚴禁於軀幹使用電針。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "不得配置跨越心臟區域的電針迴路，包括胸前至背部或胸部左右兩側。裝有心律調節器或其他植入式電子裝置者，身體任何部位均不應使用電針，包括四肢。裝有植入式心臟裝置（包括心律調節器及植入式心律轉復除顫器）者，嚴禁於軀幹使用電針。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL14.cautions_en",
+   "op": "correct",
+   "record_id": "BL14",
+   "field": "cautions_en",
+   "value": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "Do not establish an electroacupuncture circuit across the cardiac region, including front-to-back or side-to-side across the chest. Patients with pacemakers or other implanted electronic devices should not receive electroacupuncture anywhere on the body, including the extremities. Electroacupuncture on the trunk is prohibited in patients with implanted cardiac devices, including pacemakers and implantable cardioverter-defibrillators (ICDs).",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Do not establish an electroacupuncture circuit across the cardiac region, including front-to-back or side-to-side across the chest. Patients with pacemakers or other implanted electronic devices should not receive electroacupuncture anywhere on the body, including the extremities. Electroacupuncture on the trunk is prohibited in patients with implanted cardiac devices, including pacemakers and implantable cardioverter-defibrillators (ICDs).",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL15.cautions_zh",
+   "op": "correct",
+   "record_id": "BL15",
+   "field": "cautions_zh",
+   "value": [
+    "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+    "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+    "背部針刺避免深刺。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+    "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+    "背部針刺避免深刺。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL15.cautions_en",
+   "op": "correct",
+   "record_id": "BL15",
+   "field": "cautions_en",
+   "value": [
+    "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+    "Risk of self-harm requires immediate professional mental health and safety assessment. Call 911 if there is imminent intent, self-harm has occurred, or safety cannot be maintained.",
+    "Avoid deep needling on the back.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+    "Risk of self-harm requires immediate professional mental health and safety assessment. Call 911 if there is imminent intent, self-harm has occurred, or safety cannot be maintained.",
+    "Avoid deep needling on the back.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL16.cautions_zh",
+   "op": "correct",
+   "record_id": "BL16",
+   "field": "cautions_zh",
+   "value": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "不明胸腹痛需先排除急症。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "不明胸腹痛需先排除急症。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL16.cautions_en",
+   "op": "correct",
+   "record_id": "BL16",
+   "field": "cautions_en",
+   "value": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Unexplained chest or abdominal pain: rule out an emergency first.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Unexplained chest or abdominal pain: rule out an emergency first.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL17.cautions_zh",
+   "op": "correct",
+   "record_id": "BL17",
+   "field": "cautions_zh",
+   "value": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL17.cautions_en",
+   "op": "correct",
+   "record_id": "BL17",
+   "field": "cautions_en",
+   "value": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL18.cautions_zh",
+   "op": "correct",
+   "record_id": "BL18",
+   "field": "cautions_zh",
+   "value": [
+    "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+    "突發視力改變須立即接受急診評估；若突然喪失視力或疑似中風，立即撥打 911。",
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+    "突發視力改變須立即接受急診評估；若突然喪失視力或疑似中風，立即撥打 911。",
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL18.cautions_en",
+   "op": "correct",
+   "record_id": "BL18",
+   "field": "cautions_en",
+   "value": [
+    "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+    "Sudden visual changes require immediate emergency department evaluation. Call 911 for sudden vision loss or suspected stroke.",
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+    "Sudden visual changes require immediate emergency department evaluation. Call 911 for sudden vision loss or suspected stroke.",
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  },
+  {
+   "item_id": "cord.BL19.cautions_zh",
+   "op": "correct",
+   "record_id": "BL19",
+   "field": "cautions_zh",
+   "value": [
+    "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+    "背部脊柱旁深刺也可能損傷脊髓或脊神經根。",
+    "消瘦、肌肉萎縮或疑有臟器腫大者須個別評估；若無法確認局部針刺安全性，應避免局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+    "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+    "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+    "消瘦、肌肉萎縮或疑有臟器腫大者須個別評估；若無法確認局部針刺安全性，應避免局部針刺。",
+    "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+    "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+   ]
+  },
+  {
+   "item_id": "cord.BL19.cautions_en",
+   "op": "correct",
+   "record_id": "BL19",
+   "field": "cautions_en",
+   "value": [
+    "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+    "Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.",
+    "Patients with low body mass, muscle wasting, or suspected organ enlargement require individual assessment. Avoid local needling if safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ],
+   "reason": "SOL S14B-2 DG-CORD-02(原稿照用,BL11–BL20)",
+   "sources": [
+    {
+     "type": "url",
+     "id": "https://www.ccahm.org/Document.asp?DocID=10950",
+     "locator": "CNT 第 7 版 pp.10–15、42–47"
+    },
+    {
+     "type": "pmid",
+     "id": "14620301",
+     "locator": "SOL S14 VIS"
+    },
+    {
+     "type": "pmid",
+     "id": "11829156",
+     "locator": "SOL S14 CORD"
+    }
+   ],
+   "expect": [
+    "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+    "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+    "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+    "Patients with low body mass, muscle wasting, or suspected organ enlargement require individual assessment. Avoid local needling if safety cannot be established.",
+    "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+    "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+   ]
+  }
+ ]
+}
