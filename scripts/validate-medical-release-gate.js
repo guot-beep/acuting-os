@@ -32,21 +32,14 @@
 const { execFileSync } = require("child_process");
 const crypto = require("crypto");
 const path = require("path");
-const { COLLECTIONS, SAFETY_FIELD_RE, SAFETY_COLLECTIONS } = require("./lib/knowledge-collections.js");
+const { SAFETY_FIELD_RE } = require("./lib/knowledge-collections.js");
+const { PROTECTED, SAFETY_FILES } = require("./lib/medical-release-scope.js");   // 範圍完整性由 validate-release-gate-coverage.js 守
 
 const ROOT = process.env.GATE_ROOT || path.resolve(__dirname, "..");
 const ARGV = process.argv.slice(2);
 const BLOCKING = ARGV.includes("--landing") || process.env.GITHUB_REF === "refs/heads/main" || process.env.GITHUB_BASE_REF === "main";
 const DRAFT_NAME = ARGV.includes("--draft-release") ? ARGV[ARGV.indexOf("--draft-release") + 1] : null;
 
-const EXTRA_FILES = [
-  "data/config/integrative_flag_crosswalk.json",   // 決定交互提醒跳不跳
-  "data/config/safety_flag_vocabulary.json",
-  "data/config/avs_advice_library.json",           // 印給病人
-  "data/pathology/red_flag_patterns.json",
-];
-const PROTECTED = new Set([...Object.values(COLLECTIONS).map((c) => c.file), ...EXTRA_FILES]);
-const SAFETY_FILES = new Set([...EXTRA_FILES, ...[...SAFETY_COLLECTIONS].map((n) => COLLECTIONS[n].file)]);
 const DRAFT_RE = /待\s*Ting\s*核准|等\s*Ting\s*核准|Ting\s*尚未核准|未上\s*main|SOL\s*(?:還沒|未)答|REVIEW_ONLY|未入庫|尚不可上線|未核准/i;
 const EXTRA_SAFETY_RE = /clinical_flags|risk_classes/i;   // 藥卡旗標:欄名沒有 safety 字樣,但決定提醒跳不跳
 const META_KEYS = new Set(["updated_at", "generated_at", "updated", "last_updated", "count", "total"]);
@@ -108,9 +101,9 @@ function main() {
     console.log("FAIL ERR_NO_RANGE:找不到比對基準,不知道這次改了什麼(淺 checkout?)。");
     return 1;
   }
-  const changed = git("diff", "--name-only", `${base}..${head}`).split("\n").filter(Boolean);
+  const changed = git("diff", "--name-only", "--no-renames", `${base}..${head}`).split("\n").filter(Boolean);
   const files = changed.filter((f) => PROTECTED.has(f));
-  const added = git("diff", "--name-only", "--diff-filter=A", `${base}..${head}`).split("\n").filter(Boolean);
+  const added = git("diff", "--name-only", "--no-renames", "--diff-filter=A", `${base}..${head}`).split("\n").filter(Boolean);
   const errors = [];
 
   // ── 放行紀錄(R3) ──

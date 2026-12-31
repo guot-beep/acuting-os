@@ -67,6 +67,20 @@ r = repo(); r.write(HERBS, { records: [] }); r.commit("chore");
 check("整筆刪除 → 擋", r.run(), 1, /herb\.test\.\*/);
 r = repo(); const two = herbs(); two.records.push({ id: "herb.new", name_zh: "新" }); r.write(HERBS, two); r.commit("chore");
 check("整筆新增 → 擋", r.run(), 1, /herb\.new\.\*/);
+// 3b 2026-12-31 補的範圍:以前改這些檔不用紀錄就能上線
+for (const [f, v, w, re] of [
+  ["data/channels/channels_and_charts.json", [{ code: "LU", needling: "直刺" }], [{ code: "LU", needling: "深刺" }], /LU\.needling/],
+  ["data/acupoints/embedded/meridian_lu.json", [{ code: "LU1", cautions: ["一"] }], [{ code: "LU1", cautions: [] }], /LU1\.cautions/],
+  ["data/auricular/embedded/auricular_points.json", [{ code: "HX1", functions: ["a"] }], [{ code: "HX1", functions: ["b"] }], /HX1\.functions/],
+  ["data/scalp/scalp_points_full.json", [{ code: "MS1", location: "a" }], [{ code: "MS1", location: "b" }], /MS1\.location/],
+  ["data/herbs/herb_pairs.json", { pairs: [{ id: "pair.x", caution_zh: "a" }] }, { pairs: [{ id: "pair.x", caution_zh: "" }] }, /pair\.x\.caution_zh/],
+  ["data/quality/formula_hdi_review.json", { entries: { a: { render_eligible: false } } }, { entries: { a: { render_eligible: true } } }, /#entries\.value/],
+]) {
+  const q = repo(); q.write(f, v); const from = q.commit("舊值"); q.write(f, w); q.commit("chore");
+  check(`只改 ${f} → 擋`, q.run(["--landing"], { GATE_BASE: from }), 1, re);
+}
+r = repo(); r.git("mv", HERBS, "data/herbs/renamed.json"); r.commit("chore: rename");
+check("正式檔改名躲開 → 擋", r.run(), 1, /herb\.test\.\*/);
 // 4 入庫稽核 + 核准檔
 check("入庫且核准、值一致 → 過", withIngest(["a", "b"], ["a", "b"], OK), 0, /PASS/);
 check("核准後又改值 → 擋", withIngest(["a", "b", "c"], ["a", "b"], OK), 1);

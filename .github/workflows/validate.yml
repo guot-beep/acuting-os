@@ -910,6 +910,11 @@ jobs:
       # ARCH-P1-11(2026-12-30):正式醫學資料每一處變動都要對得到核准紀錄。落 main 時阻擋,分支只報告。
       - name: medical release gate is not a no-op
         run: node scripts/test-medical-release-gate.js
+      # 2026-12-31:守門曾漏掉經絡、耳穴、頭皮針、藥對等 20 多個檔。新資料檔沒分類就紅。
+      - name: release gate covers every shipped data file
+        run: |
+          node scripts/validate-release-gate-coverage.js --self-test
+          node scripts/validate-release-gate-coverage.js
       - name: medical release gate (ARCH-P1-11)
         env:
           GATE_BASE: ${{ github.ref == 'refs/heads/main' && github.event.before || '' }}
