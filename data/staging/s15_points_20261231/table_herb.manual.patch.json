@@ -1,0 +1,413 @@
+{
+ "contract": "manual",
+ "package_id": "s15_points_20261231",
+ "batch": "table_herb_manual",
+ "branch": "claude/s15-point-questions-20261231",
+ "base_main_sha": "d35f718b",
+ "status": "REVIEW_ONLY",
+ "scope": "SOL S15-3/4/5/6 經絡總表與代赭石(Ting 還沒核准);expect 就是被換下的原文",
+ "items": [
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "ST17",
+   "field": "indications",
+   "expect": "難產（僅作解剖基準）。",
+   "value": "僅作解剖定位參考，不作治療穴位使用。"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "ST17",
+   "field": "notes_en",
+   "expect": "「」 ——  NEVER needled or treated。（）。。",
+   "value": "⚠️ NEVER needled or treated. Surface landmark only, for locating the 4th intercostal space and the line 4 cun lateral to the midline."
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "ST30",
+   "field": "indications",
+   "expect": "腸鳴腹痛、疝氣、月經不調、不孕症、陽痿、陰腫（外陰腫痛）、滯產。",
+   "value": "腸鳴腹痛、疝氣、月經不調、不孕症、陽痿、陰腫（外陰腫痛）。"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "category",
+   "expect": "五輸穴之井穴 (Jing-Well - 金穴/母穴) · 轉胎位第一要穴",
+   "value": "五輸穴之井穴 (Jing-Well - 金穴/母穴)"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "needling",
+   "expect": "淺刺 0.1 寸，或艾條溫灸 (Moxibustion for Breech presentation)。",
+   "value": "淺刺 0.1 寸。孕期限制見本穴穴位卡。"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "needling_en",
+   "expect": "淺刺0.1寸",
+   "value": "Shallow insertion 0.1 cun. See the point card for pregnancy restrictions."
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "actions",
+   "expect": "矯正胎位 (Primary for Breech Presentation)、催產下胎、清頭明目",
+   "value": "清頭明目；臀位妊娠的輔助艾灸研究（僅限產科團隊評估後）"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "actions_en",
+   "expect": "Correct fetal position; Clear head & brighten eyes; Dispel wind & drain heat",
+   "value": "Clear head & brighten eyes; Dispel wind & drain heat; Adjunctive moxibustion for breech presentation (only after obstetric assessment)"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "indications",
+   "expect": "胎位不正（Breech Presentation第一要穴）、滯產（難產）、頭痛、目痛、鼻塞、鼻衄",
+   "value": "頭痛、目痛、鼻塞、鼻衄"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "indications_en",
+   "expect": "Breech / malposition of fetus; Difficult labor; Headache; Red eyes; Nasal congestion",
+   "value": "Headache; Red eyes; Nasal congestion"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "notes",
+   "expect": "【課件考綱精華】① 矯正胎位第一要穴（艾條雙側至陰穴溫灸）。② 井穴急救。",
+   "value": "【課件考綱精華】井穴（金）。傳統中醫教材記載本穴與難產、滯產相關的歷史用途，僅供傳統理論及考試學習，不構成現代臨床催產或難產處置建議。疑似產程異常須立即由產科團隊評估。"
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "code": "BL67",
+   "field": "notes_en",
+   "expect": "★ Zhiyin is the Jing-Well (Metal) point. Primary point on the body for correcting breech fetal presentation via moxibustion. Subcutaneous 0.1 inch or moxa.",
+   "value": "★ Zhiyin is the Jing-Well (Metal) point. Traditional Chinese medicine textbooks describe historical uses of this point in difficult or prolonged labor. These references are provided for traditional theory and examination study only and do not constitute modern clinical recommendations for labor induction or management of difficult labor. Suspected abnormal labor progression requires immediate obstetric assessment."
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "channel": 17,
+   "field": "indications_zh",
+   "expect": [
+    "神志與睡眠病症：嗜睡（目瞑怠惰）、夜間癲癇、精神萎靡、失眠、多寐。",
+    "下肢與運動病症：下肢內側肌肉緊張拘急、外側鬆弛萎軟、足內翻（足下垂）、下肢痿痺。",
+    "少腹與生殖病症：小腹痛、髖關節痛、陰部痛、腰痛、帶下、不孕。",
+    "婦產科病症：習慣性流產、難產、崩漏、白帶過多。"
+   ],
+   "value": [
+    "神志與睡眠病症：嗜睡（目瞑怠惰）、夜間癲癇、精神萎靡、失眠、多寐。",
+    "下肢與運動病症：下肢內側肌肉緊張拘急、外側鬆弛萎軟、足內翻（足下垂）、下肢痿痺。",
+    "少腹與生殖病症：小腹痛、髖關節痛、陰部痛、腰痛、帶下、不孕。",
+    "婦科病症（傳統用途描述）：崩漏、白帶過多。異常子宮出血或持續異常陰道分泌物須接受適當醫療評估；大量出血伴昏厥或循環不穩定時，立即撥打911。"
+   ]
+  },
+  {
+   "file": "data/channels/channels_and_charts.json",
+   "channel": 17,
+   "field": "indications_en",
+   "expect": [
+    "Hypersomnia, nighttime epilepsy, lethargy, insomnia, somnolence.",
+    "Motor impairment of the legs, tightness and spasm along the medial side of the legs with the lateral side flaccid or atrophied, inversion of the foot.",
+    "Lower abdominal, hip and genital pain, lower back pain, leukorrhea, infertility.",
+    "Habitual miscarriage, difficult labor, vaginal discharge, uterine bleeding."
+   ],
+   "value": [
+    "Hypersomnia, nighttime epilepsy, lethargy, insomnia, somnolence.",
+    "Motor impairment of the legs, tightness and spasm along the medial side of the legs with the lateral side flaccid or atrophied, inversion of the foot.",
+    "Lower abdominal, hip and genital pain, lower back pain, leukorrhea, infertility.",
+    "Traditional gynecological uses: vaginal discharge, uterine bleeding. Abnormal uterine bleeding or persistent abnormal vaginal discharge requires appropriate medical evaluation. Call 911 immediately for heavy bleeding accompanied by collapse or circulatory instability."
+   ]
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "functions",
+   "expect": [
+    "通經",
+    "平肝息風",
+    "止血",
+    "止咳化痰",
+    "清熱涼血",
+    "活血化瘀",
+    "止嘔",
+    "止咳平喘",
+    "鎮靜安神",
+    "降血壓",
+    "抗心律失常",
+    "抗發炎",
+    "鎮痛"
+   ],
+   "value": [
+    "通經",
+    "平肝息風",
+    "止血",
+    "止咳化痰",
+    "清熱涼血",
+    "活血化瘀",
+    "止嘔",
+    "止咳平喘",
+    "鎮靜安神"
+   ]
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "modern_functions_zh",
+   "expect": [
+    "降血壓",
+    "抗心律失常",
+    "抗發炎",
+    "鎮痛"
+   ],
+   "value": []
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "modern_functions_en",
+   "expect": [
+    "Antihypertensive activity",
+    "Antiarrhythmic activity",
+    "Anti-inflammatory activity",
+    "Analgesic activity"
+   ],
+   "value": []
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "modern_functions_detail_zh",
+   "expect": [
+    {
+     "tag": "降血壓",
+     "analysis_zh": "代赭石的降血壓作用，現代藥理學研究認為，主要歸因於其所含的大量氧化鐵成分。這些氧化鐵被證實能有效降低體內膽固醇水平，進而抑制動脈粥樣硬化斑塊的形成與發展，從根本上改善血管內皮功能，減少血管阻力，從而達到降低血壓的效果。"
+    },
+    {
+     "tag": "抗心律失常",
+     "analysis_zh": "代赭石，味苦性寒，歸心肝經。現代藥理分析指出，其抗心律失常作用可能與其重鎮安神、清熱涼血功效相關。研究推測其機制涉及穩定心肌細胞膜電位，透過影響鈉、鉀、鈣離子通道功能，降低心肌異常興奮性。此有助於改善心肌缺血、再灌注損傷誘發的心律失常。其鎮靜作用亦可減少神經興奮對心臟節律的干擾，與典籍中「驚悸」之治療相符。"
+    },
+    {
+     "tag": "抗發炎",
+     "analysis_zh": "代赭石的抗發炎功效，依現代藥理研究顯示，主要歸因於其主要有效成分——氧化鐵。作為代赭石的活性載體，氧化鐵在分子層面發揮作用，有效介入發炎反應路徑。研究指出，代赭石能顯著抑制體內促炎細胞因子（pro-inflammatory cytokines）的釋放。這些細胞因子，例如腫瘤壞死因子-α (TNF-α)、白介素-1β (IL-1β) 及白介素-6 (IL-6) 等，在發炎級聯反應中扮演關鍵角色，其過度釋放會導致組織損傷及疾病症狀惡化。透過調控這些發炎介質的產生與釋放，代赭石能有效減輕免疫反應的過度活化，緩和發炎介導的病理生理過程。此抑制作用有助於減輕細胞滲出、水腫及疼痛等發炎表徵，進而改善多種炎症性疾病的臨床症狀。"
+    },
+    {
+     "tag": "鎮痛",
+     "analysis_zh": "代赭石傳統用於鎮痛，如頭痛、牙痛、胃痛等。現代藥理學分析指出，代赭石主要成分為氧化鐵，其鎮痛機制複雜且仍在探索中。研究推測，其鎮痛作用可能與其重鎮降逆特性相關，這或許歸因於其物理重力作用或微量元素對神經系統的影響。潛在機制或涉及其對某些神經傳導物質的調控，產生輕微鎮靜或抗驚厥效果，進而幫助緩解疼痛。部分觀點認為，對於胃部疼痛，代赭石的止血、收斂及制酸作用或具效益。其所含的鐵及其他微量元素亦可能參與生物活性過程，間接影響疼痛閾值。"
+    }
+   ],
+   "value": []
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "english_exam_track",
+   "expect": {
+    "review_status": "draft",
+    "source_status": "bensky_review_pending",
+    "properties_taste_temp": "Draft: properties pending Bensky/source review.",
+    "functions": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "鎮靜安神"
+    ],
+    "indications": [
+     "Pattern documentation context only; verify against Bensky before source_checked."
+    ],
+    "common_pairings": [
+     "Pairings depend on formula context; verify against Bensky before source_checked."
+    ],
+    "contraindications": [
+     "Review pregnancy review before clinical use.",
+     "Review heavy metal quality review before clinical use."
+    ],
+    "functions_zh_source": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "降血壓",
+     "抗心律失常",
+     "抗發炎",
+     "鎮痛",
+     "鎮靜安神"
+    ]
+   },
+   "value": {
+    "review_status": "draft",
+    "source_status": "bensky_review_pending",
+    "properties_taste_temp": "Draft: properties pending Bensky/source review.",
+    "functions": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "鎮靜安神"
+    ],
+    "indications": [
+     "Pattern documentation context only; verify against Bensky before source_checked."
+    ],
+    "common_pairings": [
+     "Pairings depend on formula context; verify against Bensky before source_checked."
+    ],
+    "contraindications": [
+     "Review pregnancy review before clinical use.",
+     "Review heavy metal quality review before clinical use."
+    ],
+    "functions_zh_source": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "鎮靜安神"
+    ]
+   }
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "clinical_use_note",
+   "expect": "代赭石是中藥的一種，主要成分為三氧化二鐵（Fe₂O₃）。性味苦，寒。傳統功效為平肝潛陽、重鎮降逆、涼血止血。主治肝陽上亢、頭痛眩暈、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有抗心律失常、抗炎、鎮痛等作用。\n1. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n2. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n3. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+   "value": "代赭石（Haematitum）為礦物類中藥，主要成分為三氧化二鐵（Fe₂O₃）。性味苦、寒。傳統中醫功效為平肝潛陽、重鎮降逆、涼血止血。上述為傳統中醫理論描述，不代表已證實具有現代降血壓、抗心律失常或治療心血管疾病的臨床療效。\n本品使用劑量與炮製規格尚待來源核對，暫不提供未核准的用量。"
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "clinical_use_note_en",
+   "expect": null,
+   "value": "Haematitum (Dai Zhe Shi) is a mineral-based traditional Chinese medicinal substance composed primarily of ferric oxide (Fe₂O₃). Its traditional properties are bitter and cold. Traditional TCM actions include pacifying the Liver and anchoring Yang, redirecting rebellious Qi, and cooling the Blood to arrest bleeding. These traditional descriptions do not establish clinical efficacy for lowering blood pressure, treating arrhythmias, or managing cardiovascular disease.\nDosage and processing specifications remain pending source verification. Unapproved dosage recommendations are not provided."
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "chinese_depth_track",
+   "expect": {
+    "review_status": "draft",
+    "source_status": "cloudtcm_or_institution_review_pending",
+    "summary_zh": "代赭石是中藥的一種，主要成分為三氧化二鐵（Fe₂O₃）。性味苦，寒。傳統功效為平肝潛陽、重鎮降逆、涼血止血。主治肝陽上亢、頭痛眩暈、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有抗心律失常、抗炎、鎮痛等作用。\n1. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n2. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n3. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+    "functions_zh": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "降血壓",
+     "抗心律失常",
+     "抗發炎",
+     "鎮痛",
+     "鎮靜安神"
+    ]
+   },
+   "value": {
+    "review_status": "draft",
+    "source_status": "cloudtcm_or_institution_review_pending",
+    "summary_zh": "代赭石（Haematitum）為礦物類中藥，主要成分為三氧化二鐵（Fe₂O₃）。性味苦、寒。傳統中醫功效為平肝潛陽、重鎮降逆、涼血止血。上述為傳統中醫理論描述，不代表已證實具有現代降血壓、抗心律失常或治療心血管疾病的臨床療效。\n本品使用劑量與炮製規格尚待來源核對，暫不提供未核准的用量。",
+    "functions_zh": [
+     "通經",
+     "平肝息風",
+     "止血",
+     "止咳化痰",
+     "清熱涼血",
+     "活血化瘀",
+     "止嘔",
+     "止咳平喘",
+     "鎮靜安神"
+    ]
+   }
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "cautions_zh",
+   "expect": [
+    "孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。",
+    "下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。",
+    "陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。",
+    "氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。",
+    "畏天雄：《本草經集註》記載與天雄相剋。",
+    "乾薑為使：《藥性論》記載使用時宜配合乾薑使用。",
+    "畏附子：《日華子本草》記載與附子相剋。",
+    "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+    "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
+    "代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。"
+   ],
+   "value": [
+    "孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。",
+    "下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。",
+    "陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。",
+    "氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。",
+    "畏天雄：《本草經集註》記載與天雄相剋。",
+    "乾薑為使：《藥性論》記載使用時宜配合乾薑使用。",
+    "畏附子：《日華子本草》記載與附子相剋。",
+    "陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。",
+    "目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。",
+    "代赭石可能含有砷等有害元素，應選用來源可追溯且經適當品質與有害元素檢測的藥材。長期使用及累積暴露的安全性尚未充分確立，不宜自行長期或超量服用。孕期慎用，未經合格醫療專業人員評估不得自行服用。",
+    "吐血應立即接受急診評估；咯血應於當日接受醫療評估，若有大量咯血、呼吸困難或循環不穩定，立即撥打911。疑似心肌梗塞、胸痛伴呼吸困難或心悸伴昏厥時，立即撥打911。不得以代赭石取代急救或標準醫療處置。"
+   ]
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "cautions_en",
+   "expect": [
+    "Use cautiously in pregnancy — Depei Bencao records trace arsenic content, unsuitable for pregnant patients.",
+    "Avoid in lower-body Deficiency-Cold — per Bencao Jing Shu.",
+    "Contraindicated in Yang deficiency with impotence — per Bencao Jing Shu.",
+    "Contraindicated in Qi deficiency with dry fluids — per Depei Bencao.",
+    "Antagonistic with Tian Xiong — per Bencao Jing Ji Zhu.",
+    "Gan Jiang (dried Ginger) serves as its guiding herb — per Yao Xing Lun.",
+    "Antagonistic with Fu Zi — per Ri Hua Zi Ben Cao.",
+    "Contraindicated in impotence — per Bencao Meng Quan.",
+    "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use.",
+    "Haematitum is a mineral medicinal substance that may contain trace arsenic or other harmful elements. Use only products that meet applicable quality and contaminant limits, and avoid unsupervised prolonged or excessive use."
+   ],
+   "value": [
+    "Use cautiously in pregnancy — Depei Bencao records trace arsenic content, unsuitable for pregnant patients.",
+    "Avoid in lower-body Deficiency-Cold — per Bencao Jing Shu.",
+    "Contraindicated in Yang deficiency with impotence — per Bencao Jing Shu.",
+    "Contraindicated in Qi deficiency with dry fluids — per Depei Bencao.",
+    "Antagonistic with Tian Xiong — per Bencao Jing Ji Zhu.",
+    "Gan Jiang (dried Ginger) serves as its guiding herb — per Yao Xing Lun.",
+    "Antagonistic with Fu Zi — per Ri Hua Zi Ben Cao.",
+    "Contraindicated in impotence — per Bencao Meng Quan.",
+    "There is currently insufficient reliable human clinical evidence to support the use of this medicinal substance for cancer treatment or improvement of cancer-related clinical outcomes. It must not replace or delay standard cancer treatment. Patients with cancer should consult their oncology care team before use.",
+    "Haematitum may contain arsenic and other potentially toxic elements. Use only materials with traceable sourcing and appropriate quality and toxic-element testing. The safety of prolonged use and cumulative exposure has not been adequately established. Avoid unsupervised prolonged or excessive use. Use with caution during pregnancy and do not self-administer during pregnancy without assessment by a qualified healthcare professional.",
+    "Vomiting blood requires immediate emergency department evaluation. Coughing up blood requires same-day medical evaluation; call 911 for substantial hemoptysis, respiratory distress, or circulatory instability. Call 911 immediately for suspected myocardial infarction, chest pain accompanied by difficulty breathing, or palpitations accompanied by collapse. Haematitum must not replace emergency or standard medical care."
+   ]
+  },
+  {
+   "file": "data/herbs/herb_canon_shortlist.json",
+   "herb": "herb.dai_zhe_shi",
+   "field": "cautions",
+   "expect": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。\n代赭石為礦物類中藥，可能含有微量砷或其他有害元素。應使用符合相關品質及污染物限量標準的合格產品，避免自行長期或過量服用。",
+   "value": "代赭石注意事項\n孕婦慎服：《得配本草》記載含有微量砷，孕婦不宜使用。\n下部虛寒者不宜：《本草經疏》記載下部虛寒者不宜使用。\n陽虛陰萎者忌之：《本草經疏》記載陽虛陰萎者不宜使用。\n氣不足、津液燥者禁用：《得配本草》記載氣不足、津液燥者不宜使用。\n畏天雄：《本草經集註》記載與天雄相剋。\n乾薑為使：《藥性論》記載使用時宜配合乾薑使用。\n畏附子：《日華子本草》記載與附子相剋。\n陰萎者忌服：《本草蒙筌》記載陰萎者不宜使用。\n目前尚無足夠可靠的人體臨床證據支持本品用於癌症治療或改善癌症相關臨床結局。本品不得取代或延誤標準腫瘤治療；癌症患者使用前應先諮詢腫瘤醫療團隊。\n代赭石可能含有砷等有害元素，應選用來源可追溯且經適當品質與有害元素檢測的藥材。長期使用及累積暴露的安全性尚未充分確立，不宜自行長期或超量服用。孕期慎用，未經合格醫療專業人員評估不得自行服用。\n吐血應立即接受急診評估；咯血應於當日接受醫療評估，若有大量咯血、呼吸困難或循環不穩定，立即撥打911。疑似心肌梗塞、胸痛伴呼吸困難或心悸伴昏厥時，立即撥打911。不得以代赭石取代急救或標準醫療處置。"
+  }
+ ]
+}

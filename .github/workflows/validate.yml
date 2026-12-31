@@ -295,6 +295,8 @@ jobs:
         run: node scripts/test-safety-direction-regressions.js
       - name: withheld needling depth never leaks to other sections
         run: node scripts/test-withheld-depth.js
+      - name: 經絡總表高風險穴不印針刺深度(SOL S15-5)
+        run: node scripts/test-channel-table-needling.js
       - name: per-point danger lines print in both languages (negative controls included)
         run: node scripts/test-point-danger-render.js
       - name: point location prints as text for every point family (negative controls included)

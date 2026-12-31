@@ -711,6 +711,38 @@
    "expect": "Subcutaneous insertion 0.1 cun, or moxibustion. Jing-Well (Metal) point. Primary point for breech fetal presentation."
   },
   {
+   "item_id": "s15.BL67.moxa_zh",
+   "op": "correct",
+   "record_id": "BL67",
+   "field": "moxa_zh",
+   "value": "艾灸操作參數尚待安全核對，不提供未核准的操作參數。孕期限制見安全提醒，不得自行施作。",
+   "reason": "SOL S15-3",
+   "sources": [
+    {
+     "type": "url",
+     "id": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S15.md",
+     "locator": "S15-3"
+    }
+   ],
+   "expect": "艾灸或遠紅外線加熱「至陰穴」的方法：\n\n艾灸\n\n準備:\n\n選擇品質良好的艾條或艾柱。\n\n準備艾灸盒或艾灸筒，確保安全。\n\n消毒:\n\n用酒精棉球消毒至陰穴周圍皮膚。\n\n點燃艾條/艾柱:\n\n點燃艾條/艾柱，待艾條/艾柱燃燒穩定後，即可進行艾灸。\n\n施灸:\n\n將艾條/艾柱懸停於至陰穴上方約1-2釐米處，施灸10-15分鐘。\n\n注意保持適當的距離，避免灼傷皮膚。\n\n結束:\n\n艾灸結束後，用濕毛巾或清水清潔皮膚。\n\n遠紅外線加熱\n\n準備:\n\n使用遠紅外線神燈，確保神燈功能正常。\n\n定位:\n\n將神燈的光照準至陰穴位置。\n\n加熱:\n\n將神燈距離至陰穴約15-20釐米，加熱10-15分鐘。\n\n注意觀察皮膚狀況，如有過熱或不適，應立即停止加熱。\n\n結束:\n\n加熱結束後，用濕毛巾或清水清潔皮膚。\n\n注意事項:\n\n施灸/加熱過程中，注意觀察皮膚狀況，如有過熱或不適，應立即停止。\n\n艾灸後，應注意休息，避免過度勞累。\n\n孕婦、經期婦女、體虛者、皮膚病患者等特殊人羣慎用艾灸或遠紅外線加熱。\n\n在專業人士指導下進行艾灸或遠紅外線加熱，可獲得更好的效果。"
+  },
+  {
+   "item_id": "s15.BL67.moxa_en",
+   "op": "fill",
+   "record_id": "BL67",
+   "field": "moxa_en",
+   "value": "Moxibustion parameters are pending safety verification; unapproved parameters are not provided. See the safety section for pregnancy restrictions. Do not self-administer.",
+   "reason": "SOL S15-3",
+   "sources": [
+    {
+     "type": "url",
+     "id": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S15.md",
+     "locator": "S15-3"
+    }
+   ],
+   "expect": ""
+  },
+  {
    "item_id": "s15.BL67.exam_pearl",
    "op": "correct",
    "record_id": "BL67",
