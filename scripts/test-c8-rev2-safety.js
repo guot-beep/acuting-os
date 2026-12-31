@@ -162,7 +162,7 @@ check("畫面 patch", "病人文件的兩個產生函式沒有用到安全確認
 
 // ---- 8. 診前單 patch(Ting 2026-12-23 准):改用同一份藥名對照,只加不減
 const PS = "js/preshift.js", psDir = path.join(TMP, "ps"); put(psDir, PS, show(SHA.main, PS)); const psMain = fs.readFileSync(path.join(psDir, PS), "utf8"); if (TREE) put(psDir, PS, read(PS)); else patch(psDir, "preshift_c8_rev2.patch"); const psNew = fs.readFileSync(path.join(psDir, PS), "utf8");
-const sheet = (src, withEngine) => { const box = vm.createContext({ console }); if (withEngine) vm.runInContext(fs.readFileSync(path.join(dirs.rev2, AVS), "utf8"), box); vm.runInContext(src, box); return box.AcuTingPreshift || die("preshift 沒有匯出"); };
+const sheet = (src, withEngine) => { const box = vm.createContext({ console }); vm.runInContext(read("js/point-code.js"), box); if (withEngine) vm.runInContext(fs.readFileSync(path.join(dirs.rev2, AVS), "utf8"), box); vm.runInContext(src, box); return box.AcuTingPreshift || die("preshift 沒有匯出"); };
 const PM0 = sheet(psMain, false), PM2 = sheet(psNew, true), PMx = sheet(psNew, false);
 const BASE = { id: "case.fake", patientCode: "FAKE-0001", caseTitle: "虛構", soapNotes: [] }, cards = (item) => ({ drugs: (item.agentExposures || []).filter((e) => /^drug\./.test(e.agentId) && ["current", "prn"].includes(e.status)).map((e) => ({ exposureId: e.id, agentId: e.agentId, name: e.agentId, flags: inScope.some((d) => d.id === e.agentId) ? [{ id: "bleeding_risk" }] : [] })) });
 const att = (P, x) => { const item = { ...BASE, ...x }; return JSON.parse(JSON.stringify(P.attentionItems(item, P.lastNoteOf(item), cards(item)))); };

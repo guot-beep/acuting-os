@@ -32,14 +32,14 @@
 
   /* ---- 穴位代碼的各種寫法 → 本庫代碼(2026-12-29)----
    * 只在「整個查詢就是一個代碼」時才換,不碰一般文字;換出來的代碼不存在就等於沒換。
-   * 舊經絡前綴要跟 js/auto-link.js 的 PREFIX 說同一件事(scripts/test-unified-search.js 會對)。
-   * 不收單一字母 K、H:「K1」也是維生素 K1,猜錯比找不到糟。P 是心包經的通用舊寫法,照收。 */
-  const POINT_PREFIX = { LIV: "LR", LV: "LR", UB: "BL", P: "PC", SJ: "TE", TB: "TE", TW: "TE", TH: "TE", DU: "GV", REN: "CV", RN: "CV", KD: "KI", KID: "KI" };
-  const POINT_RE = new RegExp(`^(LU|LI|ST|SP|HT|SI|BL|KI|PC|TE|GB|LR|GV|CV|${Object.keys(POINT_PREFIX).join("|")})[\\s-]*0?(\\d{1,2})$`, "i");
+   * 十四經的換算在 js/point-code.js(全站一份);這裡只多認經外奇穴。 */
+  // 穴位代碼的換算只有一份:js/point-code.js。沒載到就大聲壞,不要默默少認一半寫法。
+  const POINT = globalThis.AcuTingPointCode || (typeof require === "function" ? require("./point-code.js") : null);
+  if (!POINT) throw new Error("point-code.js 沒載到,穴位代碼認不出來。請重新整理。");
   function pointCode(query) {
     const q = String(query || "").trim().replace(/[\u2010-\u2015\u2212]/g, "-");
-    const m = POINT_RE.exec(q);
-    if (m) { const p = m[1].toUpperCase(); return (POINT_PREFIX[p] || p) + Number(m[2]); }
+    const code = POINT.canonical(q);
+    if (code) return code;
     const ex = /^EX[\s-]*(HN|CA|B|UE|LE)[\s-]*0?(\d{1,2})$/i.exec(q);
     return ex ? `EX-${ex[1].toUpperCase()}${Number(ex[2])}` : "";
   }
@@ -308,7 +308,7 @@
     return { id: rec.id };
   }
 
-  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, POINT_PREFIX, ABBREVIATIONS, PLAIN_TERMS, CLASS_TERMS };
+  const api = { PER_GROUP, GROUP_ORDER, KIND_BY_GROUP, groupOrder, txt, idSlug, scoreRecord, search, best, targetData, forget, pointCode, ABBREVIATIONS, PLAIN_TERMS, CLASS_TERMS };
   global.AcuTingSearch = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

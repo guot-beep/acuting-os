@@ -230,17 +230,14 @@ for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
 {
   const fail = (label, why) => { bad++; rows.push({ q: `[正規化] ${label}`, got: "", totals: {}, problems: [why] }); };
   const STD_PREFIX = ["LU", "LI", "ST", "SP", "HT", "SI", "BL", "KI", "PC", "TE", "GB", "LR", "GV", "CV"];
-  // 跟自動連結說同一件事:它認的舊前綴這裡都要認,而且指到同一條經
-  const autoSrc = (fs.readFileSync(path.join(root, "js/auto-link.js"), "utf8").match(/const PREFIX = \{([^}]*)\}/) || [])[1] || "";
-  const auto = [...autoSrc.matchAll(/(\w+): "(\w+)"/g)];
-  if (auto.length < 5) fail("auto-link PREFIX", `只抽到 ${auto.length} 個`);
-  for (const [, from, to] of auto) if (S.POINT_PREFIX[from] !== to) fail(from, `auto-link 說是 ${to},搜尋說是 ${S.POINT_PREFIX[from]}`);
+  // 換算只有一份(js/point-code.js);清單逐列對照在 scripts/test-point-code.js
+  const LEGACY = require("../js/point-code.js").LEGACY;
   // 361 個經穴 × 每一種寫法,Enter 都要開到那一個
   let forms = 0;
   for (const p of std) {
     const [, pre, num] = /^([A-Z]+)(\d+)$/.exec(p.code) || [];
     if (!STD_PREFIX.includes(pre)) { fail(p.code, "不認得的經脈前綴"); continue; }
-    const pres = [pre, ...Object.keys(S.POINT_PREFIX).filter((k) => S.POINT_PREFIX[k] === pre)];
+    const pres = [pre, ...Object.keys(LEGACY).filter((k) => LEGACY[k].to === pre)];
     for (const x of pres) for (const w of [x + num, `${x}-${num}`, `${x} ${num}`]) { forms++; if (S.pointCode(w) !== p.code) fail(w, `應為 ${p.code},得到 ${S.pointCode(w)}`); }
     const d = ctx.homeSearchDestination(`${pres[pres.length - 1]}-${num}`);
     if (!(d.kind === "open" && d.key === "points" && d.rec.code === p.code)) fail(p.code, "Enter 沒有開到這個穴");
