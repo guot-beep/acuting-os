@@ -5,7 +5,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), root = pat
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8").replace(/\r/g, "");
 const s = app.indexOf("function channelTableHighRisk"), e = app.indexOf("function needlingArticle(point)");
 if (s < 0 || e < s) { console.error("FAIL 找不到總表規則"); process.exit(1); }
-const ctx = { AcuTingPointCode: require(path.join(root, "js/point-code.js")), AcuTingPointSafety: { conflict: (p) => p.conflict || null }, points: [] };
+const ctx = { AcuTingPointCode: require(path.join(root, "js/point-code.js")), pointSafetyApi: () => ({ conflict: (p) => p.conflict || null }), points: [] };
 vm.createContext(ctx); vm.runInContext(app.slice(s, e), ctx);
 const j = JSON.parse(fs.readFileSync(path.join(root, "data/channels/channels_and_charts.json"), "utf8"));
 const all = (Array.isArray(j) ? j : Object.values(j)).flatMap((c) => c.points_curriculum || []);
@@ -22,4 +22,5 @@ ok(FIG.test(ctx.channelTableNeedling(g("ST36"), false, null)), "四肢穴(ST36)�
 ok(!FIG.test(ctx.channelTableNeedling(g("ST36"), false, { conflict: "hold" })), "穴位卡已攔下的穴,總表也不印");
 ok(!/[\u3400-\u9fff]/.test(held.map((p) => ctx.channelTableNeedling(p, true, null)).join("")), "英文畫面不印中文針法");
 ok((app.match(/channelTableNeedling\(p, en, channelTableCard/g) || []).length === 1 && (app.match(/channelTableNotes\(p, en, channelTableCard/g) || []).length === 1, "畫面真的走這條規則");
+ok(!/AcuTingPointSafety|\bconst [A-Z_]{4,}|^const /m.test(app.slice(s, e).replace(/\/\*[\s\S]*?\*\//g, "")), "首頁第一次繪製就會用到:不准依賴晚建立的全域或頂層 const");
 console.log(fail ? "FAIL test-channel-table-needling" : "PASS test-channel-table-needling"); process.exit(fail ? 1 : 0);

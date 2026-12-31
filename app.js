@@ -6348,7 +6348,7 @@ globalThis.AcuTingPointSafety = pointSafetyApi();
 function channelTableHighRisk() { return { LU: [[1, 2]], LI: [[17, 18]], ST: [[1, 1], [9, 30]], SP: [[12, 21]], HT: [[1, 1]], SI: [[11, 17]], BL: [[1, 1], [10, 35], [41, 54]], KI: [[11, 27]], PC: [[1, 1]], TE: [[15, 17]], GB: [[12, 12], [20, 29]], LR: [[12, 14]], GV: [[1, 16]], CV: [[1, 23]] }; }
 function channelTableDefersNeedling(code, card) {
   const c = AcuTingPointCode.canonical(code) || String(code || ""), m = /^([A-Z]+)(\d+)$/.exec(c), n = m ? Number(m[2]) : 0;
-  return Boolean((m && (channelTableHighRisk()[m[1]] || []).some(([a, b]) => n >= a && n <= b)) || (card && AcuTingPointSafety.conflict(card)));
+  return Boolean((m && (channelTableHighRisk()[m[1]] || []).some(([a, b]) => n >= a && n <= b)) || (card && pointSafetyApi().conflict(card)));
 }
 function channelTableCard(code) { const c = AcuTingPointCode.canonical(code) || code; return points.find((p) => p.code === c); }
 function channelDepthRe() { return /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/i; }
