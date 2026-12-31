@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const { extractFunctions } = require("./lib/extract-app-functions.js");
 const ROOT = path.resolve(__dirname, "..");
 const src = fs.readFileSync(path.join(ROOT, "app.js"), "utf8").replace(/\r\n/g, "\n");
-const FNS = ["needling361Text", "adapt361Record", "needlingDepthConflict", "withholdDepth", "needlingArticle", "moxaProhibited", "moxaDisputeLines", "heroCautionEn", "moxaHeroFact", "inferMoxaText", "moxaTextEn", "heroFact"];
+const FNS = ["needling361Text", "readableEnglish", "readableIdentityEn", "adapt361Record", "needlingDepthConflict", "withholdDepth", "needlingArticle", "moxaProhibited", "moxaDisputeLines", "heroCautionEn", "moxaHeroFact", "inferMoxaText", "moxaTextEn", "heroFact"];
 const code = extractFunctions(src, FNS);
 const load = (mutate = (s) => s) => {
   const out = mutate(code); if (mutate.length && mutate.name === "broken" && out === code) throw new Error("負控沒有改到程式,測試無效");
@@ -50,7 +50,7 @@ ok(!/0\.[35]/.test(kept) && ["深刺可能刺穿肺", "嚴格控制在", "旁開
 ok(/0\.3/.test(load(function broken(s) { return s.replace("【安全提醒】\\n${withholdDepth(point, cautions)}", "【安全提醒】\\n${point.cautions}"); })(W, "bilingual").text), "負控:中文安全提醒不過守門就漏");
 // 診前單「可能遇到的問題」引用同一張卡的注意事項:卡片不顯示的深度,那裡也不准引。跑真的 clinicalBriefView 接線 + js/preshift.js
 const lookup = (mutate = (s) => s) => {
-  const body = extractFunctions(src, ["needling361Text", "adapt361Record", "needlingDepthConflict", "withholdDepth", "clinicalLearningForNote", "clinicalBriefView"]), out = mutate(body);
+  const body = extractFunctions(src, ["needling361Text", "readableEnglish", "readableIdentityEn", "adapt361Record", "needlingDepthConflict", "withholdDepth", "clinicalLearningForNote", "clinicalBriefView"]), out = mutate(body);
   if (mutate.name === "broken" && out === body) throw new Error("負控沒有改到程式,測試無效");
   const c = vm.createContext({ contentMode: "bilingual", channelPrefixMeta: {}, channelCodeFromPointCode: (x) => String(x).replace(/\d+$/, ""), localDateISO: () => "2026-01-09", window: { AcuTingClinicalBriefUI: { build: (item, o) => o } } });
   vm.runInContext(out, c); c.points = pts.map((r) => c.adapt361Record(r));
@@ -180,4 +180,20 @@ ok(strong(cards(function broken(s) { return s.replace("|既有|不把禁灸", ""
 ok(invents(cards(function broken(s) { return s.replace(/return "來源未載明";\n\}/, 'return "依證溫灸或溫針";\n}'); })).length === rest.length, "負控:把預設值改回「依證溫灸或溫針」,每一張都抓得到");
 ok(invents(cards(function broken(s) { return s.replace('if (silent) return "來源未載明";', ""); })).length === SILENT.size, "負控:拿掉「來源沒說」的判斷,那 14 張又變回可施灸");
 ok(invents(cards(function broken(s) { return s.replace(/  if \(\/來源未載明\/[^\n]*\n/, ""); })).length === rest.length + SILENT.size, "負控:英文對照漏掉,就會翻成 As indicated");
+// ---- 英文欄只剩標點的殘骸(2026-12-31):當作沒有英文,改印中文原文並標明;SP6「⚠️ 孕婦禁針」不准只剩 ⚠️ ----
+{ const F = ["needling361Text", "readableEnglish", "readableIdentityEn", "adapt361Record", "examPearlSection", "boldMarkers", "withholdDepth", "needlingDepthConflict"], body = extractFunctions(src, F);
+  const make = (m = (x) => x) => { const out = m(body); if (m.length && m.name === "broken" && out === body) throw new Error("負控沒有改到程式,測試無效");
+    const ctx = vm.createContext({ contentMode: "english", channelPrefixMeta: {}, escapeHtml: String, channelCodeFromPointCode: (x) => String(x).replace(/\d+$/, "") }); vm.runInContext(out, ctx); return ctx; };
+  const EN = ["examPearlEn", "anatomyEn", "combinePointsEn", "modernResearchEn", "massageEn"];
+  // 判準跟程式分開寫:兩個標點之間沒有字,或介系詞後面直接接標點
+  const hollow = (t) => (t.match(/[、，。]\s*[、，。]|\b(?:at|with)\s*[.,;，。]/g) || []).length > 0;
+  const bad = (ctx) => pts.flatMap((p) => { const a = ctx.adapt361Record(p); return [...EN.filter((k) => hollow(a[k])).map((k) => p.code + "." + k), ...a.pointIdentityEn.filter((t) => !/[A-Za-z]/.test(t)).map(() => p.code + ".identity")]; });
+  const ctx = make(), left = bad(ctx), raw = bad(make(function broken(x) { return x.replace(/holes >= 2 && holes \* 6 > words/, "false").replace(/holes >= 1 && words < 4/, "false").replace(/cut && holes/, "false && holes").replace("(source text, Chinese) ${zh[i]}", "⚠️"); }));
+  ok(left.length === 0, "英文欄殘骸不進畫面,漏 " + left.length + " " + left.slice(0, 5).join(" "));
+  ok(raw.length > 900, "負控:拿掉判斷就抓得到(" + raw.length + " 格)");
+  const of = (code) => ctx.adapt361Record(pts.find((p) => p.code === code));
+  ok(of("SP6").pointIdentityEn.some((t) => /孕婦禁針/.test(t)) && of("ST12").pointIdentityEn.some((t) => /不可深刺/.test(t)), "SP6 孕期、ST12 深刺警告在英文標籤看得到原文");
+  ok(["PC6", "ST36"].every((x) => { const p = pts.find((q) => q.code === x), a = of(x); return a.combinePointsEn === p.combine_points_en && a.anatomyEn === p.anatomy_en && a.massageEn === p.massage_en; }) && of("BL45").combinePointsEn, "真的英文照印(PC6、ST36、BL45)");
+  ok(ctx.readableEnglish("On the head, 0.5 cun within the anterior hairline (GV24), at the midline.") && ctx.readableEnglish("Moxibustion: 3–5 cm.") && !ctx.readableEnglish("Located at , . nerve ."), "一般英文句不誤擋");
+  ok(/\(source text, Chinese\)/.test(ctx.examPearlSection(of("LI2"))) , "考點退回中文時有標明"); }
 console.log(fail ? `FAIL test-point-danger-render: ${fail}` : "PASS test-point-danger-render"); process.exit(fail ? 1 : 0);

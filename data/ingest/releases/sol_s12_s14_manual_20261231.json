@@ -1,0 +1,619 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "sol_s12_s14_manual_20261231",
+  "basis": {
+    "ting": {
+      "quote": "好",
+      "at": "2026-12-31T10:34:28.530Z",
+      "where": "主線視窗的對話;回答「GitHub 檢查綠了之後,要把英文畫面修正和這三批一起推上 main 嗎?」,三批=「S12 高風險 8 張卡、S13 的 24 穴、S14 的 17 穴加小柴胡湯」"
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ref": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S12.md、S12B.md、S14.md、S14B.md(規則與定稿審過;逐條套用與 Claude 寫的句子沒審,清單見 data/staging/s14_point_safety_20261230/manual_apply_p0_and_xcht_2026-12-31.json)",
+      "ting_accepts_quote": "好"
+    }
+  },
+  "commits": [],
+  "items": [
+    {
+      "file": "data/acupoints/361.json",
+      "record_id": "LI18",
+      "field": "compare_with",
+      "after_sha": "d150a27310bcc0cd"
+    },
+    {
+      "file": "data/acupoints/361.json",
+      "record_id": "ST9",
+      "field": "compare_with",
+      "after_sha": "efeeb4ac2a362e01"
+    },
+    {
+      "file": "data/acupoints/361.json",
+      "record_id": "CV20",
+      "field": "moxa_zh",
+      "after_sha": "f519bc973dc428e7"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "contraindications_en",
+      "after_sha": "5ff66a192b70d7d0"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "contraindications_zh",
+      "after_sha": "523f5a099da97945"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "english_exam_track",
+      "after_sha": "c6f96635d0916f4e"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "cautions_zh",
+      "after_sha": "3a38c5586ef24c4b"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "pharmacology_zh",
+      "after_sha": "422fc6efc718139d"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_diseases_zh",
+      "after_sha": "87eb4b6e04394e98"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "applications_zh",
+      "after_sha": "ea0537dd260f3871"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "ad_treats_en",
+      "after_sha": "8adae13b8f2d43aa"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_research_en",
+      "after_sha": "a3c229c88cdf3ac2"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_applications_en",
+      "after_sha": "a98e4b203db5eae6"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_applications_zh",
+      "after_sha": "6d521137e0f8cacf"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "treats_en",
+      "after_sha": "a98e4b203db5eae6"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "treats_zh",
+      "after_sha": "6d521137e0f8cacf"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "cautions_en",
+      "after_sha": "3a68763a01f72796"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "herb_drug_interactions_en",
+      "after_sha": "878c3ac948d4257c"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "herb_drug_interactions_zh",
+      "after_sha": "049f290ff0b5ef41"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "herb_drug_interaction_sources",
+      "after_sha": "08cd84fec44c8751"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_research_zh",
+      "after_sha": "3eff78a796971d3f"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.xiao_chai_hu_tang",
+      "field": "modern_diseases_en",
+      "after_sha": "96a6f4c8ea38163b"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "english_exam_track",
+      "after_sha": "772be90c7b23401f"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "pharmacology_zh",
+      "after_sha": "6104f3671000600f"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "modern_applications_en",
+      "after_sha": "90107f0e8f0f9e7f"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "modern_applications_zh",
+      "after_sha": "0b314ac9b00efd45"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "treats_en",
+      "after_sha": "90107f0e8f0f9e7f"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "treats_zh",
+      "after_sha": "0b314ac9b00efd45"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "herb_drug_interactions_zh",
+      "after_sha": "8cf44529f584a323"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "herb_drug_interactions_en",
+      "after_sha": "6d90b5ff9b58592d"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.jia_wei_xiao_yao_san",
+      "field": "herb_drug_interaction_sources",
+      "after_sha": "91dd3eaf317ed473"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.si_ni_tang",
+      "field": "cautions_zh",
+      "after_sha": "61781abaaa0e6ff4"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.si_ni_tang",
+      "field": "modern_diseases_zh",
+      "after_sha": "cdb9d556019a9835"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.si_ni_tang",
+      "field": "applications_zh",
+      "after_sha": "6b58d7de3c2d282a"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.si_ni_tang",
+      "field": "cautions_en",
+      "after_sha": "039d0b54a6443fb0"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.si_ni_tang",
+      "field": "modern_diseases_en",
+      "after_sha": "7a59298461fc59c4"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "symptoms_zh",
+      "after_sha": "20228cd9b57834fd"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "clinical_manifestations_zh",
+      "after_sha": "438b22e5a16ffaaf"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "modern_applications_en",
+      "after_sha": "2a916026fe20b165"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "modern_applications_zh",
+      "after_sha": "5bed3d9c2ba5f379"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "treats_en",
+      "after_sha": "2a916026fe20b165"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "treats_zh",
+      "after_sha": "5bed3d9c2ba5f379"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "cautions_en",
+      "after_sha": "65ccdcd029e7bcc9"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "cautions_zh",
+      "after_sha": "885af8997916e815"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "symptoms_en",
+      "after_sha": "9cfd04263b825800"
+    },
+    {
+      "file": "data/herbs/formulas.json",
+      "record_id": "formula.ge_xia_zhu_yu_tang",
+      "field": "clinical_manifestations_en",
+      "after_sha": "12d280683bcc2a6e"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "functions_zh",
+      "after_sha": "7858adfcfa729ba2"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "actions_en",
+      "after_sha": "30e40a8c5b27cfa5"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "indications_zh",
+      "after_sha": "8f14a533a1504765"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "indications_en",
+      "after_sha": "23c640509819925f"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "condition_tags_zh",
+      "after_sha": "7494c10a946efc2c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "condition_tags_en",
+      "after_sha": "646169b8f513db6e"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "modern_pharmacology",
+      "after_sha": "845cca7b7c333f2a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "modern_pharmacology_zh",
+      "after_sha": "e3398d0f7c633ed1"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "modern_pharmacology_en",
+      "after_sha": "9dbc0369211fb4dc"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "cautions_zh",
+      "after_sha": "086d52b1b694cf55"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "cautions_en",
+      "after_sha": "f5501bd3008dc7e1"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "exam_pearl",
+      "after_sha": "4d75d80cbec7db54"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ba_dou",
+      "field": "clinical_use_note",
+      "after_sha": "87ed846ac893a2a7"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "indications_zh",
+      "after_sha": "4a4eace83f62059b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "indications_en",
+      "after_sha": "2401ed9ede258e25"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "modern_pharmacology",
+      "after_sha": "ab4018816c71a8e4"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "modern_pharmacology_zh",
+      "after_sha": "3b8620ff0bf79dc6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "modern_pharmacology_en",
+      "after_sha": "6ccc984aa92d9a40"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "cautions_zh",
+      "after_sha": "aaeb7896bcd6d725"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.wu_gong",
+      "field": "cautions_en",
+      "after_sha": "4b3738d517ac7179"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "functions_zh",
+      "after_sha": "68887ead84885577"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "actions_en",
+      "after_sha": "0279ea2c3b55c52d"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "indications_zh",
+      "after_sha": "65e85d3f09925a65"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "indications_en",
+      "after_sha": "92e15e1e7dd5729c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "condition_tags_zh",
+      "after_sha": "e904c233b7f79532"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "condition_tags_en",
+      "after_sha": "998c005a11bcb74a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "modern_pharmacology",
+      "after_sha": "5df73998ef7f40cb"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "modern_pharmacology_zh",
+      "after_sha": "e8566dfb9432bfa8"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "modern_pharmacology_en",
+      "after_sha": "1fff1db5473d0ce1"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "dosage",
+      "after_sha": "27cd100fd42bd367"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "dosage_g",
+      "after_sha": "d6358aa9a637307b"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "classical_text_zh",
+      "after_sha": "1d4ff78968f7f428"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "classical_text_en",
+      "after_sha": "d512fd556c1b5bfc"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "exam_importance",
+      "after_sha": "1ea53ffb5dd4b3b7"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "exam_pearl",
+      "after_sha": "5a69f6b67f83b8f9"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "clinical_use_note",
+      "after_sha": "1c1bc310fb8eda38"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.bai_hua_she_she_cao",
+      "field": "dosage_normalized",
+      "after_sha": "26ad32d17072f54a"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "indications_zh",
+      "after_sha": "f85f491301d94d39"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "indications_en",
+      "after_sha": "fe2e6a6b7ba56e56"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "condition_tags_zh",
+      "after_sha": "a0c605ac9dc0a471"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "condition_tags_en",
+      "after_sha": "555d66cdcb732107"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "dosage",
+      "after_sha": "c70e813c3922cb27"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "dosage_g",
+      "after_sha": "58d08f5dbeed3643"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "cautions_zh",
+      "after_sha": "2c1bd876c172c98c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "cautions_en",
+      "after_sha": "7dcff133d7f91bd0"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "related_formulas_note",
+      "after_sha": "404fac79fe61b032"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "classical_text_zh",
+      "after_sha": "653fdfb61c805f74"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "classical_text_en",
+      "after_sha": "3d6fc41e489b1128"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "exam_importance",
+      "after_sha": "fc9d1cfc8715ec07"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "exam_pearl",
+      "after_sha": "2f788e9129d91729"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "clinical_use_note",
+      "after_sha": "03b2426f5de5f140"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "dosage_normalized",
+      "after_sha": "0342bc56271561f6"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "modern_pharmacology_zh",
+      "after_sha": "70fc0ec4126a0b6c"
+    },
+    {
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.ban_zhi_lian",
+      "field": "modern_pharmacology_en",
+      "after_sha": "52ec9e1c5dec4c61"
+    }
+  ]
+}
