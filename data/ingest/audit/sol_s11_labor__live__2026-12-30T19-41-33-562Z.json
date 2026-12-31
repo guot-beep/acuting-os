@@ -1,0 +1,669 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "sol_s11_labor",
+  "batch": "live",
+  "branch": "claude/s10-3-batch2-20261230",
+  "base_main_sha": "f94a33e3",
+  "applied_at": "2026-12-30T19:41:33.563Z",
+  "files": [
+    "data/acupoints/361.json",
+    "data/herbs/herb_canon_shortlist.json"
+  ],
+  "entries": [
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.functions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "functions_zh",
+      "before": [
+        "疏風解表",
+        "清熱止痛",
+        "宣肺通竅",
+        "調和營衛",
+        "催產通經"
+      ],
+      "before_absent": false,
+      "after": [
+        "疏風解表",
+        "清熱止痛",
+        "宣肺通竅",
+        "調和營衛",
+        "通經"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.functions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "functions_en",
+      "before": [
+        "Dispel wind & release exterior",
+        "Clear heat & stop pain",
+        "Diffuse Lung & unblock orifices",
+        "Harmonize Ying & Wei",
+        "Promote labor & unblock menses"
+      ],
+      "before_absent": false,
+      "after": [
+        "Dispel wind & release exterior",
+        "Clear heat & stop pain",
+        "Diffuse Lung & unblock orifices",
+        "Harmonize Ying & Wei",
+        "Unblock menses"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.indications_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "indications_zh",
+      "before": [
+        "頭痛",
+        "目赤腫痛",
+        "齒痛 / 面腫",
+        "咽喉腫痛",
+        "感冒發熱",
+        "痛經 / 滯產",
+        "半身不遂"
+      ],
+      "before_absent": false,
+      "after": [
+        "頭痛",
+        "目赤腫痛",
+        "齒痛 / 面腫",
+        "咽喉腫痛",
+        "感冒發熱",
+        "痛經",
+        "半身不遂"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.indications_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "indications_en",
+      "before": [
+        "Headache",
+        "Eye redness & swelling",
+        "Toothache / Facial swelling",
+        "Sore throat",
+        "Common cold & fever",
+        "Dysmenorrhea / Delayed labor",
+        "Hemiplegia"
+      ],
+      "before_absent": false,
+      "after": [
+        "Headache",
+        "Eye redness & swelling",
+        "Toothache / Facial swelling",
+        "Sore throat",
+        "Common cold & fever",
+        "Dysmenorrhea",
+        "Hemiplegia"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.functions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "functions",
+      "before": "疏風解表，清熱止痛，宣肺通竅，調和營衛，催產通經",
+      "before_absent": false,
+      "after": "疏風解表，清熱止痛，宣肺通竅，調和營衛，通經"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.indications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "indications",
+      "before": "頭痛，目赤腫痛，齒痛 / 面腫，咽喉腫痛，感冒發熱，痛經 / 滯產，半身不遂",
+      "before_absent": false,
+      "after": "頭痛，目赤腫痛，齒痛 / 面腫，咽喉腫痛，感冒發熱，痛經，半身不遂"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激",
+        "教材註記：傳統作用記載包括催產、通經；傳統主治記載包括滯產。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "cautions_en",
+      "before": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. LI4 is traditionally listed among acupuncture points to avoid during pregnancy. Current clinical evidence is insufficient to establish that needling this point causes miscarriage or preterm birth.",
+        "Needling and moxibustion are contraindicated in pregnancy (listed in both the course material and CloudTCM).",
+        "Avoid overly strong stimulation in patients with a weak constitution."
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. LI4 is traditionally listed among acupuncture points to avoid during pregnancy. Current clinical evidence is insufficient to establish that needling this point causes miscarriage or preterm birth.",
+        "Needling and moxibustion are contraindicated in pregnancy (listed in both the course material and CloudTCM).",
+        "Avoid overly strong stimulation in patients with a weak constitution.",
+        "Course note: Traditionally described as promoting labor and regulating menstruation; traditional indications include delayed labor. These are traditional textbook descriptions and do not establish reliable clinical efficacy for labor induction or authorize needling during pregnancy. Suspected difficult labor or abnormal labor progression requires immediate obstetric assessment. Acupuncture must not delay obstetric care."
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.LI4.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LI4",
+      "path": "contraindications",
+      "before": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。合谷為傳統孕期針刺禁忌穴之一。現有臨床證據不足以證實針刺本穴會造成流產或早產；基於保守安全原則，AcuTing OS 維持孕期禁止針刺本穴的規則。",
+        "孕婦禁針禁灸（課件與雲端中醫皆列）",
+        "體質較差者不宜給予過強刺激",
+        "教材註記：傳統作用記載包括催產、通經；傳統主治記載包括滯產。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.functions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "functions_zh",
+      "before": [
+        "清熱散風",
+        "舒筋活絡",
+        "通絡止痛",
+        "催生下胎"
+      ],
+      "before_absent": false,
+      "after": [
+        "清熱散風",
+        "舒筋活絡",
+        "通絡止痛"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.functions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "functions_en",
+      "before": [
+        "Clear heat & scatter wind",
+        "Relax sinews & invigorate channels",
+        "Unblock channels & relieve pain",
+        "Promote labor & descend fetus"
+      ],
+      "before_absent": false,
+      "after": [
+        "Clear heat & scatter wind",
+        "Relax sinews & invigorate channels",
+        "Unblock channels & relieve pain"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.indications_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "indications_zh",
+      "before": [
+        "頭痛",
+        "項強",
+        "腰痛",
+        "足跟痛",
+        "難產"
+      ],
+      "before_absent": false,
+      "after": [
+        "頭痛",
+        "項強",
+        "腰痛",
+        "足跟痛"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.indications_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "indications_en",
+      "before": [
+        "Headache",
+        "Neck stiffness",
+        "Lumbar pain",
+        "Heel pain",
+        "Difficult labor"
+      ],
+      "before_absent": false,
+      "after": [
+        "Headache",
+        "Neck stiffness",
+        "Lumbar pain",
+        "Heel pain"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.functions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "functions",
+      "before": "清熱散風，舒筋活絡，通絡止痛，催生下胎",
+      "before_absent": false,
+      "after": "清熱散風，舒筋活絡，通絡止痛"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.indications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "indications",
+      "before": "頭痛，項強，腰痛，足跟痛，難產",
+      "before_absent": false,
+      "after": "頭痛，項強，腰痛，足跟痛"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。",
+        "教材註記：傳統作用記載包括催產；傳統主治記載包括難產。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "cautions_en",
+      "before": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Avoid when ankle swelling is marked or when there is an infected wound."
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ Needling is contraindicated during pregnancy under the AcuTing OS safety policy. This point is traditionally listed among acupuncture points to avoid during pregnancy.",
+        "Avoid when ankle swelling is marked or when there is an infected wound.",
+        "Course note: Traditionally described as promoting labor; traditional indications include difficult labor. These are traditional textbook descriptions and do not establish reliable clinical efficacy for labor induction or authorize needling during pregnancy. Suspected difficult labor or abnormal labor progression requires immediate obstetric assessment. Acupuncture must not delay obstetric care."
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "contraindications",
+      "before": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 孕期禁針。本穴為傳統孕期針刺禁忌穴之一，AcuTing OS 維持孕期禁止針刺本穴的安全規則。",
+        "踝部腫脹明顯或傷口感染時避開。",
+        "教材註記：傳統作用記載包括催產；傳統主治記載包括難產。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.exam_pearl",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "exam_pearl",
+      "before": "★ 崑崙為經穴（火），主治腰痛、跟痛、頭痛與難產催生。⚠️ 孕婦禁針。直刺0.5-1.0寸。",
+      "before_absent": false,
+      "after": "★ 崑崙為經穴（火），主治腰痛、跟痛與頭痛。⚠️ 孕婦禁針。直刺0.5-1.0寸。"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.examPearl",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "examPearl",
+      "before": "★ 崑崙為經穴（火），主治腰痛、跟痛、頭痛與難產催生。⚠️ 孕婦禁針。直刺0.5-1.0寸。",
+      "before_absent": false,
+      "after": "★ 崑崙為經穴（火），主治腰痛、跟痛與頭痛。⚠️ 孕婦禁針。直刺0.5-1.0寸。"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.exam_pearl_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "exam_pearl_en",
+      "before": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, headache, and promoting labor. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-1.0 inch.",
+      "before_absent": false,
+      "after": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, and headache. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-1.0 inch."
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.BL60.examPearlEn",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL60",
+      "path": "examPearlEn",
+      "before": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, headache, and promoting labor. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-1.0 inch.",
+      "before_absent": false,
+      "after": "★ Kunlun is the Jing-River (Fire) point for lumbar pain, heel pain, and headache. ⚠️ CONTRAINDICATED IN PREGNANCY. Perpendicular 0.5-1.0 inch."
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.functions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "functions_zh",
+      "before": [
+        "祛風清熱",
+        "舒筋活絡",
+        "降逆下氣",
+        "催產通乳",
+        "消腫散結"
+      ],
+      "before_absent": false,
+      "after": [
+        "祛風清熱",
+        "舒筋活絡",
+        "降逆下氣",
+        "通乳",
+        "消腫散結"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.functions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "functions_en",
+      "before": [
+        "Dispel wind & clear heat",
+        "Relax sinews & invigorate collaterals",
+        "Descend adverse Qi",
+        "Promote labor & unblock lactation",
+        "Reduce swelling & dissipate nodules"
+      ],
+      "before_absent": false,
+      "after": [
+        "Dispel wind & clear heat",
+        "Relax sinews & invigorate collaterals",
+        "Descend adverse Qi",
+        "Unblock lactation",
+        "Reduce swelling & dissipate nodules"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.indications_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "indications_zh",
+      "before": [
+        "肩背酸痛",
+        "手臂不舉 / 肩周炎",
+        "乳癰 / 產後乳少",
+        "難產",
+        "頸項強痛",
+        "瘰癧"
+      ],
+      "before_absent": false,
+      "after": [
+        "肩背酸痛",
+        "手臂不舉 / 肩周炎",
+        "乳癰 / 產後乳少",
+        "頸項強痛",
+        "瘰癧"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.indications_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "indications_en",
+      "before": [
+        "Shoulder & back pain",
+        "Arm weakness / Frozen shoulder",
+        "Acute mastitis / Insufficient lactation",
+        "Difficult labor / Prolonged labor",
+        "Neck stiffness",
+        "Scrofula"
+      ],
+      "before_absent": false,
+      "after": [
+        "Shoulder & back pain",
+        "Arm weakness / Frozen shoulder",
+        "Acute mastitis / Insufficient lactation",
+        "Neck stiffness",
+        "Scrofula"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.functions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "functions",
+      "before": "祛風清熱，舒筋活絡，降逆下氣，催產通乳，消腫散結",
+      "before_absent": false,
+      "after": "祛風清熱，舒筋活絡，降逆下氣，通乳，消腫散結"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.indications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "indications",
+      "before": "肩背酸痛，手臂不舉 / 肩周炎，乳癰 / 產後乳少，難產，頸項強痛，瘰癧",
+      "before_absent": false,
+      "after": "肩背酸痛，手臂不舉 / 肩周炎，乳癰 / 產後乳少，頸項強痛，瘰癧"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "cautions_zh",
+      "before": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。",
+        "教材註記：傳統作用記載包括催產、通乳；傳統主治記載包括難產及產程延長。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "cautions_en",
+      "before": [
+        "Highest point of shoulder; needling depth not approved; follow the needling warning on this card. The lung apex lies directly beneath; do not needle deeply, to avoid pneumothorax.",
+        "⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Overly deep perpendicular insertion can puncture the lung apex and cause pneumothorax.",
+        "Contraindicated for needling during pregnancy. GB21 is traditionally listed as a forbidden acupuncture point during pregnancy, and this system maintains this pregnancy-related needling contraindication."
+      ],
+      "before_absent": false,
+      "after": [
+        "Highest point of shoulder; needling depth not approved; follow the needling warning on this card. The lung apex lies directly beneath; do not needle deeply, to avoid pneumothorax.",
+        "⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY.",
+        "Overly deep perpendicular insertion can puncture the lung apex and cause pneumothorax.",
+        "Contraindicated for needling during pregnancy. GB21 is traditionally listed as a forbidden acupuncture point during pregnancy, and this system maintains this pregnancy-related needling contraindication.",
+        "Course note: Traditionally described as promoting labor and lactation; traditional indications include difficult or prolonged labor. These are traditional textbook descriptions and do not establish reliable clinical efficacy for labor induction or authorize needling during pregnancy. Suspected difficult labor or abnormal labor progression requires immediate obstetric assessment. Acupuncture must not delay obstetric care."
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "contraindications",
+      "before": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部正當肺尖，慎不可深刺，以防刺傷肺尖造成氣胸",
+        "⚠️ 孕婦嚴禁針刺！",
+        "直刺過深有刺破肺尖致氣胸風險。",
+        "孕期禁針。肩井為傳統針灸教材所列的孕期禁針穴，本系統維持孕期禁針規範。",
+        "教材註記：傳統作用記載包括催產、通乳；傳統主治記載包括難產及產程延長。上述為傳統教材記載，不代表已證實具有可靠的臨床催產效果，亦不構成孕期施針授權。疑似難產或產程異常應立即由產科醫療團隊評估，不得以針灸延誤產科處置。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.exam_pearl",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "exam_pearl",
+      "before": "★ 肩井為肩背僵硬、催產通乳第一要穴。課件數字為直刺0.3–0.5寸（教材註記，未核准為臨床安全範圍）。⚠️ 孕婦嚴禁針刺！直刺過深有刺破肺尖致氣胸風險。",
+      "before_absent": false,
+      "after": "★ 肩井為肩背僵硬、通乳第一要穴。課件數字為直刺0.3–0.5寸（教材註記，未核准為臨床安全範圍）。⚠️ 孕婦嚴禁針刺！直刺過深有刺破肺尖致氣胸風險。"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.examPearl",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "examPearl",
+      "before": "★ 肩井為肩背僵硬、催產通乳第一要穴。課件數字為直刺0.3–0.5寸（教材註記，未核准為臨床安全範圍）。⚠️ 孕婦嚴禁針刺！直刺過深有刺破肺尖致氣胸風險。",
+      "before_absent": false,
+      "after": "★ 肩井為肩背僵硬、通乳第一要穴。課件數字為直刺0.3–0.5寸（教材註記，未核准為臨床安全範圍）。⚠️ 孕婦嚴禁針刺！直刺過深有刺破肺尖致氣胸風險。"
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.exam_pearl_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "exam_pearl_en",
+      "before": "★ Jianjing is a primary point for shoulder pain, acute mastitis, and promoting labor. Course figure: perpendicular 0.3–0.5 cun (textbook only, not an approved clinical safety range). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax.",
+      "before_absent": false,
+      "after": "★ Jianjing is a primary point for shoulder pain and acute mastitis. Course figure: perpendicular 0.3–0.5 cun (textbook only, not an approved clinical safety range). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax."
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.examPearlEn",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "examPearlEn",
+      "before": "★ Jianjing is a primary point for shoulder pain, acute mastitis, and promoting labor. Course figure: perpendicular 0.3–0.5 cun (textbook only, not an approved clinical safety range). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax.",
+      "before_absent": false,
+      "after": "★ Jianjing is a primary point for shoulder pain and acute mastitis. Course figure: perpendicular 0.3–0.5 cun (textbook only, not an approved clinical safety range). ⚠️ STRICTLY CONTRAINDICATED IN PREGNANCY; deep insertion risks pneumothorax."
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.acumethod_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "acumethod_en",
+      "before": "Use conservative superficial oblique needling with the upper trapezius isolated and lifted. Avoid inferior insertion toward the lung apex and deep needling. CAUTION: Do not needle if a safe tissue plane cannot be established. Course reference (textbook only): perpendicular 0.3–0.5 cun; not an approved clinical safety range. Location: at highest point of shoulder muscle. Primary point for shoulder stiffness, mastitis & labor (Jianjing). CAUTION: STRICTLY CONTRAINDICATED IN PREGNANCY! DEEP DOWNWARD PERPENDICULAR INSERTION RISKS PNEUMOTHORAX.",
+      "before_absent": false,
+      "after": "Use conservative superficial oblique needling with the upper trapezius isolated and lifted. Avoid inferior insertion toward the lung apex and deep needling. CAUTION: Do not needle if a safe tissue plane cannot be established. Course reference (textbook only): perpendicular 0.3–0.5 cun; not an approved clinical safety range. Location: at highest point of shoulder muscle. Primary point for shoulder stiffness & mastitis (Jianjing). CAUTION: STRICTLY CONTRAINDICATED IN PREGNANCY! DEEP DOWNWARD PERPENDICULAR INSERTION RISKS PNEUMOTHORAX."
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.clinical_pearls",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "clinical_pearls",
+      "before": [
+        "1. 肩井穴配足三里穴、陽陵泉穴治腳氣痠痛，治療乳腺炎特效穴：",
+        "原理：  肩井穴疏通頸肩部經絡，改善氣血運行；足三里為胃經合穴，具有補益脾胃、調和氣血的功效；陽陵泉為膽經合穴，具有疏肝利膽、通利關節的作用。腳氣痠痛多因脾胃虛弱、濕熱下注所致，乳腺炎則與肝經鬱熱、氣血瘀滯有關。此配伍通過補脾胃、疏肝膽、調和氣血，從而達到治療腳氣痠痛和乳腺炎的效果。",
+        "2. 肩井穴配肩髃穴、天宗穴，有活血通絡止痛的作用，肩背痹痛：",
+        "原理： 肩髃穴、天宗穴皆位於肩背部，與肩井穴相鄰，共同作用於肩背部的經絡。此配伍通過活血通絡，疏通經氣，緩解肌肉痙攣，從而達到治療肩背痹痛的效果。",
+        "3. 肩井穴配乳根穴、少澤穴，有消炎通乳止痛的作用，乳汁不足，乳癰：",
+        "原理： 乳根穴為足陽明胃經穴，少澤穴為手少陰心經井穴。此配伍通過疏通肝經、心經，調和氣血，促進乳汁分泌，消散乳房腫痛，從而達到治療乳汁不足和乳癰的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強療效。",
+        "4. 肩井穴配合谷穴、三陰交穴，有活血利氣催胎的作用，難產：",
+        "原理：  配合谷穴為足陽明胃經原穴，具有疏通氣血，調理臟腑的作用；三陰交穴為足太陰脾經、足厥陰肝經、足少陰腎經交會穴，具有益氣養血、調經活絡的功效。此配伍通過活血利氣，調和氣血，促進子宮收縮，從而達到催生的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強催生作用。",
+        "需要注意的是，穴位配伍應根據患者的具體病情、體質進行調整，並在專業中醫師的指導下進行。 以上僅為一般性分析，不構成醫療建議。"
+      ],
+      "before_absent": false,
+      "after": [
+        "1. 肩井穴配足三里穴、陽陵泉穴治腳氣痠痛，治療乳腺炎特效穴：",
+        "原理：  肩井穴疏通頸肩部經絡，改善氣血運行；足三里為胃經合穴，具有補益脾胃、調和氣血的功效；陽陵泉為膽經合穴，具有疏肝利膽、通利關節的作用。腳氣痠痛多因脾胃虛弱、濕熱下注所致，乳腺炎則與肝經鬱熱、氣血瘀滯有關。此配伍通過補脾胃、疏肝膽、調和氣血，從而達到治療腳氣痠痛和乳腺炎的效果。",
+        "2. 肩井穴配肩髃穴、天宗穴，有活血通絡止痛的作用，肩背痹痛：",
+        "原理： 肩髃穴、天宗穴皆位於肩背部，與肩井穴相鄰，共同作用於肩背部的經絡。此配伍通過活血通絡，疏通經氣，緩解肌肉痙攣，從而達到治療肩背痹痛的效果。",
+        "3. 肩井穴配乳根穴、少澤穴，有消炎通乳止痛的作用，乳汁不足，乳癰：",
+        "原理： 乳根穴為足陽明胃經穴，少澤穴為手少陰心經井穴。此配伍通過疏通肝經、心經，調和氣血，促進乳汁分泌，消散乳房腫痛，從而達到治療乳汁不足和乳癰的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強療效。",
+        "需要注意的是，穴位配伍應根據患者的具體病情、體質進行調整，並在專業中醫師的指導下進行。 以上僅為一般性分析，不構成醫療建議。"
+      ]
+    },
+    {
+      "item_id": "sol_s11_labor.acupoints.GB21.combine_points_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB21",
+      "path": "combine_points_zh",
+      "before": "1. 肩井穴配足三里穴、陽陵泉穴治腳氣痠痛，治療乳腺炎特效穴：\n\n原理：  肩井穴疏通頸肩部經絡，改善氣血運行；足三里為胃經合穴，具有補益脾胃、調和氣血的功效；陽陵泉為膽經合穴，具有疏肝利膽、通利關節的作用。腳氣痠痛多因脾胃虛弱、濕熱下注所致，乳腺炎則與肝經鬱熱、氣血瘀滯有關。此配伍通過補脾胃、疏肝膽、調和氣血，從而達到治療腳氣痠痛和乳腺炎的效果。\n\n2. 肩井穴配肩髃穴、天宗穴，有活血通絡止痛的作用，肩背痹痛：\n\n原理： 肩髃穴、天宗穴皆位於肩背部，與肩井穴相鄰，共同作用於肩背部的經絡。此配伍通過活血通絡，疏通經氣，緩解肌肉痙攣，從而達到治療肩背痹痛的效果。\n\n3. 肩井穴配乳根穴、少澤穴，有消炎通乳止痛的作用，乳汁不足，乳癰：\n\n原理： 乳根穴為足陽明胃經穴，少澤穴為手少陰心經井穴。此配伍通過疏通肝經、心經，調和氣血，促進乳汁分泌，消散乳房腫痛，從而達到治療乳汁不足和乳癰的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強療效。\n\n4. 肩井穴配合谷穴、三陰交穴，有活血利氣催胎的作用，難產：\n\n原理：  配合谷穴為足陽明胃經原穴，具有疏通氣血，調理臟腑的作用；三陰交穴為足太陰脾經、足厥陰肝經、足少陰腎經交會穴，具有益氣養血、調經活絡的功效。此配伍通過活血利氣，調和氣血，促進子宮收縮，從而達到催生的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強催生作用。\n\n需要注意的是，穴位配伍應根據患者的具體病情、體質進行調整，並在專業中醫師的指導下進行。 以上僅為一般性分析，不構成醫療建議。",
+      "before_absent": false,
+      "after": "1. 肩井穴配足三里穴、陽陵泉穴治腳氣痠痛，治療乳腺炎特效穴：\n\n原理：  肩井穴疏通頸肩部經絡，改善氣血運行；足三里為胃經合穴，具有補益脾胃、調和氣血的功效；陽陵泉為膽經合穴，具有疏肝利膽、通利關節的作用。腳氣痠痛多因脾胃虛弱、濕熱下注所致，乳腺炎則與肝經鬱熱、氣血瘀滯有關。此配伍通過補脾胃、疏肝膽、調和氣血，從而達到治療腳氣痠痛和乳腺炎的效果。\n\n2. 肩井穴配肩髃穴、天宗穴，有活血通絡止痛的作用，肩背痹痛：\n\n原理： 肩髃穴、天宗穴皆位於肩背部，與肩井穴相鄰，共同作用於肩背部的經絡。此配伍通過活血通絡，疏通經氣，緩解肌肉痙攣，從而達到治療肩背痹痛的效果。\n\n3. 肩井穴配乳根穴、少澤穴，有消炎通乳止痛的作用，乳汁不足，乳癰：\n\n原理： 乳根穴為足陽明胃經穴，少澤穴為手少陰心經井穴。此配伍通過疏通肝經、心經，調和氣血，促進乳汁分泌，消散乳房腫痛，從而達到治療乳汁不足和乳癰的效果。肩井穴的加入，更能協同疏通經絡，改善氣血運行，增強療效。\n\n需要注意的是，穴位配伍應根據患者的具體病情、體質進行調整，並在專業中醫師的指導下進行。 以上僅為一般性分析，不構成醫療建議。"
+    },
+    {
+      "item_id": "sol_s11_labor.herbs.herb.dai_zhe_shi.clinical_use_note",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "clinical_use_note",
+      "before": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+      "before_absent": false,
+      "after": "代赭石是中藥的一種，主要成分為三氧化二鐵（Fe₂O₃）。性味苦，寒。傳統功效為平肝潛陽、重鎮降逆、涼血止血。主治肝陽上亢、頭痛眩暈、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有抗心律失常、抗炎、鎮痛等作用。\n1. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n2. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n3. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。"
+    },
+    {
+      "item_id": "sol_s11_labor.herbs.herb.dai_zhe_shi.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "chinese_depth_track.summary_zh",
+      "before": "代赭石是中藥的一種，主要成分是碳酸鎂，具有鎮靜安神、降血壓、止血等功效。中醫認為，代赭石味辛、苦，性溫，歸肝、肺經。具有鎮肝降壓、止血化痰的功效。主治肝陽上亢、頭痛眩暈、血壓升高、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有降血壓、抗心律失常、抗炎、鎮痛等作用。\n1. 降血壓\n代赭石具有擴張血管、降低血壓的作用。臨床研究表明，代赭石可以有效降低高血壓患者的血壓，並且可以改善血管彈性，降低血液黏稠度。\n2. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n3. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n4. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。",
+      "before_absent": false,
+      "after": "代赭石是中藥的一種，主要成分為三氧化二鐵（Fe₂O₃）。性味苦，寒。傳統功效為平肝潛陽、重鎮降逆、涼血止血。主治肝陽上亢、頭痛眩暈、吐血、衄血、咯血、痰中帶血等症。\n現代研究表明，代赭石具有抗心律失常、抗炎、鎮痛等作用。\n1. 抗心律失常\n代赭石具有抗心律失常的作用。臨床研究表明，代赭石可以有效抑制心律失常的發生，並且可以改善心肌缺血、心肌梗死等心血管疾病的症狀。\n2. 抗炎\n代赭石具有抗炎作用。臨床研究表明，代赭石可以有效抑制炎症因子的釋放，並且可以改善炎症性疾病的症狀。\n3. 鎮痛\n代赭石具有鎮痛作用。臨床研究表明，代赭石可以有效緩解頭痛、牙痛、胃痛等疼痛症狀。\n代赭石的用法用量\n代赭石的用法用量為：煎服，3-9g。"
+    },
+    {
+      "item_id": "sol_s11_labor.herbs.herb.dai_zhe_shi.properties_taste_temp",
+      "op": "correct",
+      "file": "data/herbs/herb_canon_shortlist.json",
+      "record_id": "herb.dai_zhe_shi",
+      "path": "properties_taste_temp",
+      "before": "苦、寒、無毒、甘、平",
+      "before_absent": false,
+      "after": "苦、寒"
+    }
+  ]
+}

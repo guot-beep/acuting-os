@@ -93,6 +93,16 @@ const SEEDS = [
   { q: "HTN", want: { key: "conditions", id: "cond.hypertension" } },
   { q: "CTS", want: { key: "conditions", id: "cond.carpal_tunnel" } },
   { q: "URI", want: { key: "conditions", id: "cond.common_cold" } },
+  // 2026-12-30:縮寫標 0 的卡就是 Enter 要開的那張(同一縮寫兩個 0 取前面那張);逐一從表展開,新增縮寫自動有測試
+  ...Object.entries({ ...S.ABBREVIATIONS, ...S.PLAIN_TERMS }).filter(([, m]) => Object.values(m).includes(0))
+    .map(([q, m]) => { const id = Object.keys(m).find((k) => m[k] === 0); return { q: q.toUpperCase(), want: { key: id.startsWith("sym.") ? "symptoms" : "conditions", id } }; }),
+  { q: "can’t sleep", want: { key: "symptoms", id: "sym.insomnia" } },   // 手機鍵盤的彎撇號
+  { q: "weight gain", want: { key: "conditions", id: "cond.obesity" } },
+  { q: "jaw pain", want: { key: "conditions", id: "cond.tmd" } },
+  { q: "高血脂", want: { key: "conditions", id: "cond.dyslipidemia" } },
+  { q: "MI", want: { key: "conditions", id: "cond.myocardial_infarction" }, never: "cond.migraine" },
+  { q: "HA", want: { key: "symptoms", id: "sym.headache" }, never: "cond.hashimoto" },
+  { q: "migraine", want: { key: "conditions", id: "cond.migraine" } },   // 負控:全名不受縮寫影響
   { q: "MAOI", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
   { q: "MAO inhibitor", want: { key: "pharmDrugs", id: "drug.phenelzine" } },
   { q: "SSRI", want: { key: "pharmDrugs" } },
@@ -241,7 +251,12 @@ for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
   if (ctx.homeSearchDestination("LI-99").kind !== "empty") fail("LI-99", "不存在的號碼開了東西");
   // 縮寫指到的卡、分類通稱掛的分類都要存在而且沒退役
   const live = new Set([...K.conditionCanon.records, ...K.symptoms.records].filter((r) => r.review_status !== "deprecated").map((r) => r.id));
-  for (const [a, m] of Object.entries(S.ABBREVIATIONS)) for (const id of Object.keys(m)) if (!live.has(id)) fail(a, `指到不存在的 ${id}`);
+  for (const [a, m] of Object.entries({ ...S.ABBREVIATIONS, ...S.PLAIN_TERMS })) for (const id of Object.keys(m)) if (!live.has(id)) fail(a, `指到不存在的 ${id}`);
+  // 對照表指到的每一張卡都要在畫面列得出來的那幾筆裡(每組最多 PER_GROUP 筆)
+  for (const [a, m] of Object.entries({ ...S.ABBREVIATIONS, ...S.PLAIN_TERMS })) {
+    const shown = new Set(Object.values(ctx.unifiedSearch(a)).flatMap((g) => g.items.map((x) => x.id)));
+    for (const id of Object.keys(m)) if (!shown.has(id)) fail(a, `${id} 沒有列出來`);
+  }
   const classes = new Set(K.pharmDrugClasses.records.map((c) => c.id));
   for (const id of Object.keys(S.CLASS_TERMS)) if (!classes.has(id)) fail(id, "分類不存在");
   // 「不是這一類」的不准混進來
