@@ -1,0 +1,25 @@
+{
+  "contract": "acuting-medical-release-v1",
+  "name": "sol_s14_general_manual_20261231",
+  "basis": {
+    "ting": {
+      "quote": "好",
+      "at": "2026-12-31T11:27:15.841Z",
+      "where": "主線視窗的對話;回答「要核准 S14 一般批的 33 穴並推上 main 嗎?」"
+    },
+    "sol": {
+      "state": "not_reviewed",
+      "ref": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S14.md、S14B.md(規則與定稿審過;逐條套用與 Claude 寫的句子沒審,清單見 data/staging/s14_point_safety_20261230/manual_apply_general_2026-12-31.json)",
+      "ting_accepts_quote": "好"
+    }
+  },
+  "commits": [],
+  "items": [
+    {
+      "file": "data/acupoints/361.json",
+      "record_id": "CV21",
+      "field": "moxa_zh",
+      "after_sha": "76e75f16426c677e"
+    }
+  ]
+}
