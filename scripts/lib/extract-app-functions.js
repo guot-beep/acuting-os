@@ -60,7 +60,7 @@ function extractConsts(src, names) { return names.map((n) => extractConst(src, n
 function pointAdapter(src) {
   const vm = require("vm");
   const ctx = vm.createContext({ channelPrefixMeta: {}, channelCodeFromPointCode: (c) => String(c).replace(/\d+$/, "") });
-  vm.runInContext(extractFunctions(src, ["needling361Text", "adapt361Record"]), ctx);
+  vm.runInContext(extractFunctions(src, ["needling361Text", "readableEnglish", "readableIdentityEn", "adapt361Record"]), ctx);
   return (record) => ctx.adapt361Record(record);
 }
 
