@@ -6345,25 +6345,25 @@ globalThis.AcuTingPointSafety = pointSafetyApi();
 
 /* 修 bug(SOL S15-5,安全):經絡總表自己列的針刺深度比穴位卡深(BL13 總表 0.5–0.8 寸、卡片 0.3–0.5 寸)。
  * 高風險穴(眼眶、頸、胸背、腹、脊柱)與穴位卡已攔下深度的穴,總表不印深度,只指回穴位卡;禁忌、避開句照印。四肢穴不動。 */
-const CHANNEL_TABLE_HIGH_RISK = { LU: [[1, 2]], LI: [[17, 18]], ST: [[1, 1], [9, 30]], SP: [[12, 21]], HT: [[1, 1]], SI: [[11, 17]], BL: [[1, 1], [10, 35], [41, 54]], KI: [[11, 27]], PC: [[1, 1]], TE: [[15, 17]], GB: [[12, 12], [20, 29]], LR: [[12, 14]], GV: [[1, 16]], CV: [[1, 23]] };
+function channelTableHighRisk() { return { LU: [[1, 2]], LI: [[17, 18]], ST: [[1, 1], [9, 30]], SP: [[12, 21]], HT: [[1, 1]], SI: [[11, 17]], BL: [[1, 1], [10, 35], [41, 54]], KI: [[11, 27]], PC: [[1, 1]], TE: [[15, 17]], GB: [[12, 12], [20, 29]], LR: [[12, 14]], GV: [[1, 16]], CV: [[1, 23]] }; }
 function channelTableDefersNeedling(code, card) {
   const c = AcuTingPointCode.canonical(code) || String(code || ""), m = /^([A-Z]+)(\d+)$/.exec(c), n = m ? Number(m[2]) : 0;
-  return Boolean((m && (CHANNEL_TABLE_HIGH_RISK[m[1]] || []).some(([a, b]) => n >= a && n <= b)) || (card && AcuTingPointSafety.conflict(card)));
+  return Boolean((m && (channelTableHighRisk()[m[1]] || []).some(([a, b]) => n >= a && n <= b)) || (card && AcuTingPointSafety.conflict(card)));
 }
-const channelTableCard = (code) => { const c = AcuTingPointCode.canonical(code) || code; return points.find((p) => p.code === c); };
-const CHANNEL_DEPTH_RE = /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/i;
+function channelTableCard(code) { const c = AcuTingPointCode.canonical(code) || code; return points.find((p) => p.code === c); }
+function channelDepthRe() { return /\d+(?:\.\d+)?\s*(?:[–\-~～至]\s*\d+(?:\.\d+)?)?\s*(?:cun|寸|吋|inch(?:es)?)/i; }
 function channelTableNeedling(p, en, card) {
   const raw = String((en ? (p.needling_en || p.needling) : p.needling) || "");
   if (!channelTableDefersNeedling(p.code, card)) return raw;
   const rule = en ? "Refer to the safety-reviewed point card for needling technique, safety limitations, and contraindications. Do not needle the point if its safety review is incomplete or a safe technique cannot be established." : "針刺方法、安全限制及禁忌以本穴經安全核對的穴位卡為準。若穴位卡尚未完成安全核對或無法確認安全操作方法，不得針刺。";
   const keep = String((en ? p.needling_en : p.needling) || "").split(/(?<=[。；;\n])/).map((s) => s.trim())
-    .filter((s) => /⚠|禁|避免|避開|慎/.test(s) && !CHANNEL_DEPTH_RE.test(s) && !(en && /[\u3400-\u9fff]/.test(s)));
+    .filter((s) => /⚠|禁|避免|避開|慎/.test(s) && !channelDepthRe().test(s) && !(en && /[\u3400-\u9fff]/.test(s)));
   return [rule, ...keep].join(en ? " " : "");
 }
 function channelTableNotes(p, en, card) {
   const raw = String((en ? (p.notes_en || p.notes) : p.notes) || "");
   if (!channelTableDefersNeedling(p.code, card)) return raw;
-  return raw.split(/(?<=[。；;])|(?<=\.)(?=\s)/).filter((s) => !(CHANNEL_DEPTH_RE.test(s) && /刺|insert|needl|perpendicular|oblique|transverse|subcutaneous/i.test(s))).join("").trim();
+  return raw.split(/(?<=[。；;])|(?<=\.)(?=\s)/).filter((s) => !(channelDepthRe().test(s) && /刺|insert|needl|perpendicular|oblique|transverse|subcutaneous/i.test(s))).join("").trim();
 }
 
 function needlingArticle(point) {

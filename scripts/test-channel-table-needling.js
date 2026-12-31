@@ -3,7 +3,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm"), root = path.join(__dirname, "..");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8").replace(/\r/g, "");
-const s = app.indexOf("const CHANNEL_TABLE_HIGH_RISK"), e = app.indexOf("function needlingArticle(point)");
+const s = app.indexOf("function channelTableHighRisk"), e = app.indexOf("function needlingArticle(point)");
 if (s < 0 || e < s) { console.error("FAIL 找不到總表規則"); process.exit(1); }
 const ctx = { AcuTingPointCode: require(path.join(root, "js/point-code.js")), AcuTingPointSafety: { conflict: (p) => p.conflict || null }, points: [] };
 vm.createContext(ctx); vm.runInContext(app.slice(s, e), ctx);
