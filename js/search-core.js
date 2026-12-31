@@ -277,9 +277,9 @@
           : row.cls ? scoreClass(q, row.cls) : abbr && Object.hasOwn(abbr, row.rec.id) ? abbr[row.rec.id] : -1;
         const base = scorePrepared(q, sq, row.p);
         const s = extra < 0 ? base : base < 0 ? extra : Math.min(base, extra);
-        if (s >= 0) scored.push({ s, rec: row.rec });
+        if (s >= 0) scored.push({ s, rec: row.rec, direct: !!abbr && Object.hasOwn(abbr, row.rec.id) ? 0 : 1 });
       }
-      scored.sort((a, b) => a.s - b.s);   // 穩定排序:同分保留資料順序
+      scored.sort((a, b) => a.s - b.s || a.direct - b.direct);   // 同分:對照表指定的卡在前(不然 AD 的阿茲海默被 ad- 開頭的卡擠出前六筆);其餘保留資料順序
       out[key] = { total: scored.length, best: scored.length ? scored[0].s : Infinity, items: scored.slice(0, PER_GROUP).map((x) => x.rec) };
     }
     return out;

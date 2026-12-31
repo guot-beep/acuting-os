@@ -249,6 +249,11 @@ for (const q of ["勃起", "耳鳴", "盜汗", "tinnitus"]) {
   // 縮寫指到的卡、分類通稱掛的分類都要存在而且沒退役
   const live = new Set([...K.conditionCanon.records, ...K.symptoms.records].filter((r) => r.review_status !== "deprecated").map((r) => r.id));
   for (const [a, m] of Object.entries({ ...S.ABBREVIATIONS, ...S.PLAIN_TERMS })) for (const id of Object.keys(m)) if (!live.has(id)) fail(a, `指到不存在的 ${id}`);
+  // 對照表指到的每一張卡都要在畫面列得出來的那幾筆裡(每組最多 PER_GROUP 筆)
+  for (const [a, m] of Object.entries({ ...S.ABBREVIATIONS, ...S.PLAIN_TERMS })) {
+    const shown = new Set(Object.values(ctx.unifiedSearch(a)).flatMap((g) => g.items.map((x) => x.id)));
+    for (const id of Object.keys(m)) if (!shown.has(id)) fail(a, `${id} 沒有列出來`);
+  }
   const classes = new Set(K.pharmDrugClasses.records.map((c) => c.id));
   for (const id of Object.keys(S.CLASS_TERMS)) if (!classes.has(id)) fail(id, "分類不存在");
   // 「不是這一類」的不准混進來
