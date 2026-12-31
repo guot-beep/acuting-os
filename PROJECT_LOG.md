@@ -195,6 +195,13 @@
 - [study-cee] PASS 2906 項，PASS c8-rc-integration:226/226，安全另列 36 張卡 211 句。
 - 仍缺浮小麥禁忌英譯，保留原文與警示。整合與驗收見 [交接](docs/AI_TEAM_HANDOFF.md#sol-c517)。
 
+## 2026-12-31 — 登入過期蓋住病例、登出關列印視窗(STAB-02 G1/G2/G3/G6;Claude;Ting「好」;分支,未上線)
+
+- 過期後病例類頁面、學習佇列、開著的表單都蓋起來,只留「輸入通行碼」;登入後原樣掀開,不重新載入、打到一半的字還在。切回分頁或按上一頁馬上查。公開的知識庫照常,只藏裡面帶到病例的那幾塊。新增會顯示病人資料的地方時,要補進 js/draft-vault-ui.js 的 hidden 清單。
+- 登出時病人摘要的列印視窗一起關。別的分頁登出、這一頁有沒備份的字:徽章改給「輸入通行碼」,不再叫人重新整理。
+- 四個病例表單關掉瀏覽器自動填入(寫在 form 上)。
+- 驗證:`node scripts/validate-save-integrity.js auth-`、`node scripts/audit-signout-leftovers.js`(都要瀏覽器,不進 CI)。
+
 ## 2026-12-31 — 登出與過期後的隱私稽核、登入後驗收清單(STAB-02-01/02;Claude;Ting「好」)
 
 - 登出守得住;登入過期後開著的病例頁仍看得到,重新載入才鎖。7 個缺口與最小修法在 docs/audits/STAB02_CROSS_TAB_PRIVACY_2026-12-31.md,都還沒改,等 Ting 決定。

@@ -13903,6 +13903,10 @@ function avsOpenWindow(html, autoPrint) {
   w.document.open();
   w.document.write(html);
   w.document.close();
+  // 修 bug(STAB-02 G2):登出時這個視窗自己關。聽的是視窗自己,原本那一頁重新載入過也照樣關得到。
+  const bye = w.document.createElement("script");
+  bye.textContent = 'addEventListener("storage",function(e){if(e.key==="acuting-logout-at")close()})';
+  w.document.head.append(bye);
   if (autoPrint) setTimeout(() => { try { w.print(); } catch (e) { /* 使用者可自行列印 */ } }, 300);
 }
 

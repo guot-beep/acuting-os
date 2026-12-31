@@ -3,6 +3,7 @@
  *   STATE-04 連點、慢網路連點、寫進去但回應丟了、兩個分頁送同一份草稿、別台先寫(409)
  *   STATE-03 打完字立刻重新整理;不靠瀏覽器關閉事件也已經存好
  *   PRIV-02  auth-*:過期、登出、換通行碼、鎖著打字、舊明文、壞密文、拿不到鑰匙、30 天(虛構通行碼)
+ *   STAB-02  auth-cover、auth-signout-elsewhere-unsaved、auth-print-window:過期蓋住病例、登出關列印視窗
  *   PRIV-04  headers-enforced:送去別站的請求要被擋;其他每個情境都不准有任何東西被安全標頭誤擋
  *   SAFE-02  英文模式的穴位頂端格要印出該穴的警告
  * 頁面是正式的 index.html,病例庫是 prototypes/clinic-flow 的記憶體版(虛構病人),不碰雲端。
@@ -164,6 +165,48 @@ const SCENARIOS = {
     await page.click("[data-auth-bar] button"); await signIn(page); await page.waitForSelector("[data-auth-bar]", { state: "detached" });
     same([await page.evaluate(() => window.sameLoad), await page.inputValue(SUBJ)], [1, "EXPIRED TEXT"], "沒有重新載入,字還在");
     await page.click(SOAP_SAVE); await page.waitForTimeout(300); same((await s.notes()).map((n) => n.subjective), ["EXPIRED TEXT"], "接著存:一筆");
+  },
+  /* STAB-02 G1:過期後病例蓋起來,登入後原樣掀開。innerText 不含看不見的字,所以量的是「讀不讀得到」。 */
+  "auth-cover": async (s) => {
+    const page = await s.open(), names = (await s.book()).flatMap((c) => [c.patientCode, c.caseTitle]).filter((x) => x && x.length > 5);
+    const seen = async () => { const t = await page.evaluate(() => document.body.innerText); return names.filter((n) => t.includes(n)); };
+    const go = async (ws) => { await page.evaluate((w) => { location.hash = "#ws/" + w; }, ws); await page.waitForTimeout(300); };
+    if (!(await seen()).length) throw new Error("沒過期時應該看得到病例");
+    await page.evaluate(() => { const c = clinicalCases[0]; document.querySelector("#homeSearch").value = c.caseTitle; renderGlobalResults(c.caseTitle); });
+    await go("home"); const at = await page.evaluate(() => [...document.querySelectorAll('.gr-item[data-kind="case"]')].filter((e) => e.checkVisibility({ checkVisibilityCSS: true })).length); if (!at) throw new Error("沒過期時首頁應該搜得到病例");
+    await go("cases"); await newSoap(page); await page.type(SUBJ, "HALF A SENT"); await page.evaluate(() => { window.sameLoad = 1; });
+    s.auth.valid = "v2"; await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));   // 切回這一頁就查,不等 10 秒
+    same([await page.locator("[data-auth-bar]").count(), await page.locator(SUBJ).isVisible(), await seen()], [1, false, []], "開著表單:只剩登入那一條");
+    if (process.env.SHOT_DIR) for (const width of [1280, 390]) { await page.setViewportSize({ width, height: 844 }); await page.screenshot({ path: path.join(process.env.SHOT_DIR, `cover-form-${width}.png`) }); }
+    await page.evaluate(() => document.querySelector("#soapDialog").close());
+    for (const ws of ["cases", "patients", "preshift", "herbinv", "outreach", "journal", "learn"]) { await go(ws); same([await page.locator("#acuting-expired-cover button").isVisible(), await page.evaluate(() => document.querySelector("main").innerText.trim())], [true, ""], ws + ":整頁蓋住"); }
+    await page.evaluate(() => openCaseEditor()); await page.waitForSelector("#caseDialog [data-auth-bar] button"); same(await page.locator(TITLE).isVisible(), false, "蓋著時才開的表單:有登入那一條"); await page.evaluate(() => document.querySelector("#caseDialog").close());
+    await go("home"); same([await page.locator("#acuting-expired-cover").isVisible(), await page.locator('.gr-item[data-kind="case"]').first().isVisible(), await page.locator(".home-tile--backup").isVisible(), await page.locator("#homeSearch").isVisible()], [false, false, false, true], "首頁照常,病例那幾格藏起來");
+    await go("cases"); await page.evaluate(() => scrollTo(0, 0));
+    if (process.env.SHOT_DIR) for (const width of [1280, 390]) { await page.setViewportSize({ width, height: 844 }); await page.screenshot({ path: path.join(process.env.SHOT_DIR, `cover-page-${width}.png`) }); }
+    await page.setViewportSize({ width: 1280, height: 900 }); await page.evaluate(() => { document.querySelector("#soapDialog").showModal(); document.querySelector("#soapForm [name=subjective]").focus(); });
+    await page.locator("#soapDialog [data-auth-bar] button").click(); await signIn(page);
+    await page.waitForSelector("#acuting-expired-cover", { state: "detached" });
+    same([await page.evaluate(() => window.sameLoad), await page.inputValue(SUBJ), await page.locator(SUBJ).isVisible()], [1, "HALF A SENT", true], "登入後掀開:沒重新載入,字還在");
+    await page.type(SUBJ, "ENCE"); await page.click(SOAP_SAVE); await page.waitForTimeout(300); same((await s.notes()).length, 1, "接著存得進去");
+    if (!(await seen()).length) throw new Error("登入後病例要回來");
+  },
+  /* STAB-02 G3:別的分頁登出,這一頁有沒備份成功的字:蓋起來、給輸入通行碼,不叫她重新整理。 */
+  "auth-signout-elsewhere-unsaved": async (s) => {
+    const a = await s.open(), b = await s.open("#ws/cases", { noKey: true }); await newCase(b, "NOT BACKED UP"); await b.waitForTimeout(200);
+    await b.evaluate(() => { window.sameLoad = 1; });
+    await Promise.all([a.waitForEvent("load"), a.click(BADGE)]); await b.waitForSelector("#caseDialog [data-auth-bar]");
+    same([await b.locator(TITLE).isVisible(), /重新整理頁面/.test(await b.locator("#acuting-sqlite-badge").innerText()), await b.locator(BADGE).innerText()], [false, false, "輸入通行碼"], "蓋起來,徽章給輸入通行碼");
+    same(await b.locator("#caseDraftBanner.draft-banner-error").isVisible(), true, "沒備份的警告還看得到");
+    await b.unroute("**/__clinical/draft-key"); await b.click("[data-auth-bar] button"); await signIn(b); await b.waitForSelector("[data-auth-bar]", { state: "detached" });
+    same([await b.evaluate(() => window.sameLoad), await b.inputValue(TITLE)], [1, "NOT BACKED UP"], "就地登入,字還在");
+    await b.click(SAVE); await b.waitForTimeout(300); same((await s.titled("NOT BACKED UP")).length, 1, "存得進去");
+  },
+  /* STAB-02 G2:登出時列印視窗一起關,原本那一頁重新載入過也一樣。過期不關(可能正在印)。 */
+  "auth-print-window": async (s) => {
+    const page = await s.open(), pop = async () => (await Promise.all([page.waitForEvent("popup"), page.evaluate(() => avsOpenWindow("<!doctype html><title>x</title><p>SHEET</p>", false))]))[0];
+    const first = await pop(); await reload(page); const second = await pop(); same([first.isClosed(), second.isClosed()], [false, false], "登入時開著");
+    await Promise.all([page.waitForEvent("load"), page.click(BADGE)]); await page.waitForTimeout(500); same([first.isClosed(), second.isClosed()], [true, true], "登出:兩個都關");
   },
   "auth-signout-keep": async (s) => {
     const page = await s.open(), other = await s.open(); await newSoap(page); await page.type(SUBJ, "KEPT TEXT"); await page.waitForTimeout(100);

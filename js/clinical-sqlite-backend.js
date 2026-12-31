@@ -43,6 +43,7 @@
   const SEED_ID = "acuting-seed-prompt";
   const LOCK_BAR_ID = "acuting-clinical-lock-bar";
   const readToken = () => { try { return global.localStorage.getItem(TOKEN_KEY) || ""; } catch (_) { return ""; } };
+  let byPassphrase = false;                                // 這個分頁用通行碼登入過:別的分頁登出把通行證拿掉之後,仍然知道要請她輸入通行碼
   const writeToken = (t) => { try { global.localStorage.setItem(TOKEN_KEY, t); return true; } catch (_) { return false; } };
   const clearToken = () => { try { global.localStorage.removeItem(TOKEN_KEY); } catch (_) { /* */ } };
 
@@ -99,7 +100,7 @@
           "確認服務的黑色視窗還開著(標題 acuting-clinical-sqlite),然後重新載入本頁再做一次。" +
           (r.error ? "\n(" + r.error + ")" : ""));
       }
-      if (r.status === 401 && readToken()) {               // 打到一半登入過期:字還在,登入完再按一次就好
+      if (r.status === 401 && byPassphrase) {               // 打到一半登入過期:字還在,登入完再按一次就好
         authLost = true; onChange();
         return new Error(tr("登入過期了,這次" + what + "**沒有**寫入(HTTP 401)。\n內容還在表單上:按「輸入通行碼」登入,再按一次儲存。", "Your sign-in has expired, so nothing was saved (HTTP 401).\nYour text is still on the form: sign in with \"Enter passcode\", then press Save again."));
       }
@@ -557,7 +558,7 @@
     }
     if (st.authLost) {
       el.style.background = "#7f1d1d";
-      if (readToken() && global.AcuTingClinicalBackend && global.AcuTingClinicalBackend.signIn) {
+      if (byPassphrase && global.AcuTingClinicalBackend && global.AcuTingClinicalBackend.signIn) {   // 修 bug(STAB-02 G3):原本叫她重新整理,沒備份的字會不見
         paint(tr("⛔ 登入已過期(現在不會寫入)", "⛔ Sign-in expired (nothing will be saved)"), tr("輸入通行碼", "Enter passcode"), () => global.AcuTingClinicalBackend.signIn());
         el.title = "";
         return;
@@ -661,6 +662,7 @@
     } catch (e) {
       return poisonNow((e && e.message) || String(e));
     }
+    byPassphrase = !!readToken();
     store.setBackend(backend);
     global.AcuTingClinicalBackend = backend;
     if (vault) vault.seal(draftKeyGetter(transport));
@@ -674,7 +676,7 @@
     // 每 10 秒 ping 一次更新徽章(投影狀態 / 別台裝置的 revision / 登入是否過期);不碰鏡像內容。
     try {
       if (global.setInterval && global.document) {
-        const t = global.setInterval(() => {
+        const check = () => {
           if (global.document.hidden) return;
           const r = transport("GET", API + "/ping");
           let j = null;
@@ -694,8 +696,12 @@
           st.projection = j.projection || st.projection;
           if (Number.isSafeInteger(j.revision) && j.revision !== st.revision) backend.markStale();
           onChange(st);
-        }, 10000);
+        };
+        const t = global.setInterval(check, 10000);
         if (t && t.unref) t.unref();
+        // 切回這一頁、按上一頁叫回凍結的整頁:馬上查,不要讓過期的病例再露 10 秒
+        global.document.addEventListener("visibilitychange", check);
+        global.addEventListener("pageshow", (e) => { if (e.persisted) check(); });
       }
     } catch (_) { /* */ }
     return { installed: true, revision: backend.state().revision, db: ping.db, backend: ping.backend || "sqlite", email: ping.email || null };
