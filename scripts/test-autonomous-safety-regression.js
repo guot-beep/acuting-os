@@ -355,7 +355,7 @@ let pIdx;
     ["LI4", "LI-4", "squashSpaces strips whitespace only, not hyphens"],
     ["GV1", "DU1 / GV-1", "legacy meridian prefix DU/UB/REN/LIV not normalized in unifiedSearch"],
     ["drug.phenelzine", "MAOI", "drugclass_id / integrative_clinical_flags not indexed in unifiedSearch"],
-    ["cond.low_back_pain", "LBP", "abbreviation LBP not in cond.low_back_pain aliases_en"],
+    ["sym.low_back_pain", "LBP", "abbreviation LBP not in search-core ABBREVIATIONS"],
   ];
   for (const [id, q, reason] of knownSearchCoreGaps) {
     if (!searchHitsId(q.split(" / ")[0], id)) {
