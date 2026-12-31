@@ -10171,6 +10171,285 @@
       ]
     },
     {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗氧化",
+        "抗腫瘤",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "抗氧化",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "modern_functions_en",
+      "expect": [
+        "Antioxidant activity",
+        "Antitumor activity",
+        "Hypoglycemic activity",
+        "Lipid-lowering activity",
+        "Antimutagenic activity",
+        "Analgesic activity"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "Antioxidant activity",
+        "Hypoglycemic activity",
+        "Lipid-lowering activity",
+        "Antimutagenic activity",
+        "Analgesic activity"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.functions",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "functions",
+      "expect": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "抗腫瘤",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.english_exam_track.functions_zh_source",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "english_exam_track.functions_zh_source",
+      "expect": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "抗腫瘤",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.chinese_depth_track.functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "chinese_depth_track.functions_zh",
+      "expect": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "抗腫瘤",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "止咳化痰",
+        "活絡止痛",
+        "清肺熱利咽",
+        "抗氧化",
+        "降血糖",
+        "降血脂",
+        "抗突變作用",
+        "鎮痛"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.clinical_use_note",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "clinical_use_note",
+      "expect": "中藥北沙參主治養陰清肺；益胃生津。主肺燥乾咳；虛勞嗽血；胃級不足；津傷口乾\n常用功效\n北沙參味甘、微苦，性微寒，歸肺、胃經。具有養陰清肺、益胃生津的功效。臨床用於肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。\n現代研究\n近年來，對北沙參的研究主要集中在其化學成分、藥理作用和臨床應用方面。\n1. 化學成分\n北沙參含有豐富的生物活性成分，包括多糖、皁苷、黃酮類、有機酸、揮髮油等。其中，多糖是北沙參的主要活性成分，佔其乾重的30%以上。北沙參多糖具有多種生物活性，如抗氧化、抗炎、抗腫瘤、降血糖、降血脂等。\n2. 藥理作用\n北沙參具有多種藥理作用，主要包括：\n抗氧化作用：北沙參多糖具有很強的抗氧化作用，可清除體內自由基，抑制脂質過氧化，保護細胞免受氧化損傷。\n抗炎作用：北沙參多糖具有一定的抗炎作用，可抑制炎症因子的釋放，緩解炎症反應。\n抗腫瘤作用：北沙參多糖具有一定的抗腫瘤作用，可抑制腫瘤細胞的生長和增殖，誘導腫瘤細胞凋亡。\n降血糖作用：北沙參多糖具有一定的降血糖作用，可改善糖尿病患者的血糖代謝。\n降血脂作用：北沙參多糖具有一定的降血脂作用，可降低血清中總膽固醇、低密度脂蛋白膽固醇和甘三酯的水平。\n3. 臨床應用\n北沙參在臨床上主要用於治療肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。臨床研究表明，北沙參具有良好的療效，可有效改善患者的臨床症狀。\n北沙參是一種安全有效的中藥，具有廣泛的臨床應用價值。但需要注意的是，北沙參性寒，脾胃虛寒者慎用。",
+      "expect_basis": "main@851c2111",
+      "value": "中藥北沙參主治養陰清肺；益胃生津。主肺燥乾咳；虛勞嗽血；胃級不足；津傷口乾\n常用功效\n北沙參味甘、微苦，性微寒，歸肺、胃經。具有養陰清肺、益胃生津的功效。臨床用於肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。\n現代研究\n近年來，對北沙參的研究主要集中在其化學成分、藥理作用和臨床應用方面。\n1. 化學成分\n北沙參含有豐富的生物活性成分，包括多糖、皁苷、黃酮類、有機酸、揮髮油等。其中，多糖是北沙參的主要活性成分，佔其乾重的30%以上。北沙參多糖具有多種生物活性，如抗氧化、抗炎、降血糖、降血脂等。\n2. 藥理作用\n北沙參具有多種藥理作用，主要包括：\n抗氧化作用：北沙參多糖具有很強的抗氧化作用，可清除體內自由基，抑制脂質過氧化，保護細胞免受氧化損傷。\n抗炎作用：北沙參多糖具有一定的抗炎作用，可抑制炎症因子的釋放，緩解炎症反應。\n降血糖作用：北沙參多糖具有一定的降血糖作用，可改善糖尿病患者的血糖代謝。\n降血脂作用：北沙參多糖具有一定的降血脂作用，可降低血清中總膽固醇、低密度脂蛋白膽固醇和甘三酯的水平。\n3. 臨床應用\n北沙參在臨床上主要用於治療肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。臨床研究表明，北沙參具有良好的療效，可有效改善患者的臨床症狀。\n北沙參是一種安全有效的中藥，具有廣泛的臨床應用價值。但需要注意的是，北沙參性寒，脾胃虛寒者慎用。",
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.bei_sha_shen.chinese_depth_track.summary_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.bei_sha_shen",
+      "field": "chinese_depth_track.summary_zh",
+      "expect": "中藥北沙參主治養陰清肺；益胃生津。主肺燥乾咳；虛勞嗽血；胃級不足；津傷口乾\n常用功效\n北沙參味甘、微苦，性微寒，歸肺、胃經。具有養陰清肺、益胃生津的功效。臨床用於肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。\n現代研究\n近年來，對北沙參的研究主要集中在其化學成分、藥理作用和臨床應用方面。\n1. 化學成分\n北沙參含有豐富的生物活性成分，包括多糖、皁苷、黃酮類、有機酸、揮髮油等。其中，多糖是北沙參的主要活性成分，佔其乾重的30%以上。北沙參多糖具有多種生物活性，如抗氧化、抗炎、抗腫瘤、降血糖、降血脂等。\n2. 藥理作用\n北沙參具有多種藥理作用，主要包括：\n抗氧化作用：北沙參多糖具有很強的抗氧化作用，可清除體內自由基，抑制脂質過氧化，保護細胞免受氧化損傷。\n抗炎作用：北沙參多糖具有一定的抗炎作用，可抑制炎症因子的釋放，緩解炎症反應。\n抗腫瘤作用：北沙參多糖具有一定的抗腫瘤作用，可抑制腫瘤細胞的生長和增殖，誘導腫瘤細胞凋亡。\n降血糖作用：北沙參多糖具有一定的降血糖作用，可改善糖尿病患者的血糖代謝。\n降血脂作用：北沙參多糖具有一定的降血脂作用，可降低血清中總膽固醇、低密度脂蛋白膽固醇和甘三酯的水平。\n3. 臨床應用\n北沙參在臨床上主要用於治療肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。臨床研究表明，北沙參具有良好的療效，可有效改善患者的臨床症狀。\n北沙參是一種安全有效的中藥，具有廣泛的臨床應用價值。但需要注意的是，北沙參性寒，脾胃虛寒者慎用。",
+      "expect_basis": "main@851c2111",
+      "value": "中藥北沙參主治養陰清肺；益胃生津。主肺燥乾咳；虛勞嗽血；胃級不足；津傷口乾\n常用功效\n北沙參味甘、微苦，性微寒，歸肺、胃經。具有養陰清肺、益胃生津的功效。臨床用於肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。\n現代研究\n近年來，對北沙參的研究主要集中在其化學成分、藥理作用和臨床應用方面。\n1. 化學成分\n北沙參含有豐富的生物活性成分，包括多糖、皁苷、黃酮類、有機酸、揮髮油等。其中，多糖是北沙參的主要活性成分，佔其乾重的30%以上。北沙參多糖具有多種生物活性，如抗氧化、抗炎、降血糖、降血脂等。\n2. 藥理作用\n北沙參具有多種藥理作用，主要包括：\n抗氧化作用：北沙參多糖具有很強的抗氧化作用，可清除體內自由基，抑制脂質過氧化，保護細胞免受氧化損傷。\n抗炎作用：北沙參多糖具有一定的抗炎作用，可抑制炎症因子的釋放，緩解炎症反應。\n降血糖作用：北沙參多糖具有一定的降血糖作用，可改善糖尿病患者的血糖代謝。\n降血脂作用：北沙參多糖具有一定的降血脂作用，可降低血清中總膽固醇、低密度脂蛋白膽固醇和甘三酯的水平。\n3. 臨床應用\n北沙參在臨床上主要用於治療肺燥乾咳、虛勞咳嗽、胃陰不足、津傷口乾等症。臨床研究表明，北沙參具有良好的療效，可有效改善患者的臨床症狀。\n北沙參是一種安全有效的中藥，具有廣泛的臨床應用價值。但需要注意的是，北沙參性寒，脾胃虛寒者慎用。",
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
       "item_id": "s10_3_rest.herb.lu_jiao_jiao.clinical_use_note",
       "op": "correct",
       "collection": "herbs",
@@ -14127,6 +14406,80 @@
       "expect": "CloudTCM lists antioxidant, immune-support, cardiovascular-protective, and antitumor directions; this is a study index, not a treatment claim.",
       "expect_basis": "main@851c2111",
       "value": "CloudTCM lists antioxidant, immune-support, and cardiovascular-protective directions; this is a study index, not a treatment claim.",
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.hai_piao_xiao.modern_functions_zh",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.hai_piao_xiao",
+      "field": "modern_functions_zh",
+      "expect": [
+        "抗發炎作用",
+        "抗腫瘤研究提示",
+        "制酸與胃潰瘍相關臨床應用提示",
+        "外用止血與促進創面收斂"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "抗發炎作用",
+        "制酸與胃潰瘍相關臨床應用提示",
+        "外用止血與促進創面收斂"
+      ],
+      "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
+      "sources": [
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S11.md",
+          "locator": "S11-1、S11-5"
+        },
+        {
+          "type": "internal",
+          "file": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S10.md",
+          "locator": "S10-3"
+        },
+        {
+          "type": "url",
+          "url": "https://www.nccih.nih.gov/health/cancer-and-complementary-health-approaches-what-you-need-to-know",
+          "citation": "NCCIH — Cancer and Complementary Health Approaches"
+        }
+      ]
+    },
+    {
+      "item_id": "s10_3_rest.herb.hai_piao_xiao.modern_functions_en",
+      "op": "correct",
+      "collection": "herbs",
+      "record_id": "herb.hai_piao_xiao",
+      "field": "modern_functions_en",
+      "expect": [
+        "Anti-inflammatory activity",
+        "Antitumor research signal",
+        "Antacid and gastric-ulcer-related clinical application signal",
+        "Topical hemostatic and wound-astringing application"
+      ],
+      "expect_basis": "main@851c2111",
+      "value": [
+        "Anti-inflammatory activity",
+        "Antacid and gastric-ulcer-related clinical application signal",
+        "Topical hemostatic and wound-astringing application"
+      ],
       "reason": "SOL S11-1／S11-5:未核實的抗腫瘤說法不公開顯示",
       "sources": [
         {
