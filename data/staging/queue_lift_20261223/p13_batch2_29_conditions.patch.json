@@ -960,7 +960,7 @@
       "op": "fill",
       "record_id": "cond.acute_ischemic_stroke",
       "field": "etiology_en",
-      "value": "Abrupt focal interruption of cerebral arterial blood flow causing acute brain parenchymal ischemia and infarction (TOAST etiologic subtypes: large-artery atherosclerosis, cardioembolism such as atrial fibrillation, small-vessel lacunar occlusion, arterial dissection/hypercoagulability, or cryptogenic). Treatment of acute ischemic stroke is time-sensitive; eligible patients may benefit from intravenous thrombolysis and/or endovascular thrombectomy, and the stroke team determines eligibility.",
+      "value": "Acute ischemic stroke results from impaired cerebral arterial blood flow causing focal cerebral ischemia and infarction. The TOAST etiologic classification includes large-artery atherosclerosis, cardioembolism (such as atrial fibrillation-related embolism), small-vessel occlusion, other determined etiologies (such as arterial dissection), and undetermined etiology. Treatment of acute ischemic stroke is time-sensitive; eligible patients may benefit from intravenous thrombolysis and/or endovascular thrombectomy, and the stroke team determines eligibility.",
       "sources": [
         {
           "type": "pubmed",
@@ -976,7 +976,7 @@
       "op": "fill",
       "record_id": "cond.acute_ischemic_stroke",
       "field": "etiology_zh",
-      "value": "腦動脈血流突發中斷所致急性局灶性腦實質缺血壞死（常見 TOAST 病因分類：大動脈粥狀硬化、心房顫動等心源性栓塞、小血管腔隙梗塞及動脈剝離等）。急性缺血性中風的治療具時間敏感性，符合條件的病人可能受益於靜脈溶栓及／或血管內取栓，是否適用須由中風醫療團隊評估。",
+      "value": "急性缺血性腦中風是腦部動脈血流受阻所造成的局部腦組織缺血與梗塞。TOAST 病因分類包括大動脈粥樣硬化、心源性栓塞（如心房顫動相關栓塞）、小血管阻塞、其他已確定病因（如動脈剝離），以及病因未確定型。急性缺血性中風的治療具時間敏感性，符合條件的病人可能受益於靜脈溶栓及／或血管內取栓，是否適用須由中風醫療團隊評估。",
       "sources": [
         {
           "type": "pubmed",
@@ -994,11 +994,11 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Suspected acute stroke: call 911 immediately. Acupuncture, herbal medicine, or other outpatient treatment must never replace emergency medical care. Only after the medical team confirms the patient is stable can acupuncture be considered as adjunctive rehabilitation care.",
-        "precautions": "Never delay EMS transport for pulse-taking, forehead/Bell palsy differentiation, bloodletting (e.g., Shixuan), or oral medication/water administration (aspiration risk); document exact \"Last Known Well\" time for EMS",
-        "co_management": "Immediate EMS transfer to a certified stroke center for non-contrast head CT (exclude hemorrhage), CT angiography, IV thrombolysis (within 4.5 h window), or endovascular thrombectomy (up to 24 h in selected perfusion-matched patients)",
+        "precautions": "Call 911 immediately for suspected acute stroke. Never delay emergency activation for pulse-taking, forehead or facial palsy differentiation, acupuncture, or bloodletting at Shixuan. Do not independently administer water, food, or oral medications until swallowing safety has been established by the medical team, because of aspiration and choking risks. Record the last known well time without delaying emergency care and communicate it to EMS. If the time is unknown, document it as unknown.",
+        "co_management": "Call 911 immediately for EMS transport to a hospital capable of acute stroke care. The stroke team decides on non-contrast head CT (to exclude hemorrhage), vascular imaging, and eligibility and time windows for IV thrombolysis and mechanical thrombectomy, based on imaging and patient factors. Never judge in the clinic, from hours since onset, that the treatment window has passed",
         "evidence": "unknown",
         "source": "PMID 31662037 (Stroke 2019) — AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke",
-        "note": "Acute stroke is a life-threatening emergency strictly outside outpatient acupuncture scope; post-acute rehabilitation co-management belongs under cond.stroke_rehab"
+        "note": "Acute stroke is a life-threatening emergency strictly outside outpatient acupuncture scope. For coordinated care and rehabilitation after acute treatment and medical stabilization, refer to the Stroke Rehabilitation card (cond.stroke_rehab)."
       },
       "sources": [
         {
@@ -1018,11 +1018,11 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "疑似急性中風須立即撥打 911，不得以針灸、中藥或其他門診治療代替緊急醫療處置；待醫療團隊確認病況穩定後，方可評估針灸作為復健輔助照護的適切性。",
-        "precautions": "絕不可因把脈、額紋面癱鑑別、十宣放血或餵水服藥（吸入性肺炎風險）延誤送醫；務必記錄精確「最後正常時間」交予救護人員",
-        "co_management": "立即由救護車送往中風中心完成無顯影劑腦部電腦斷層（排除腦出血）、靜脈溶栓（4.5 小時內）或機械取栓評估",
+        "precautions": "疑似急性中風時立即撥打911。絕不可因把脈、額紋或面癱鑑別、針刺或十宣放血延誤急救。吞嚥安全尚未由醫療團隊確認前，不得自行餵水、食物或口服藥物，以免吸入或窒息。於不延誤急救的前提下記錄最後正常時間並告知救護人員；若時間不明，應如實記錄。",
+        "co_management": "立即撥打 911，由救護車送往具急性中風處置能力的醫院；無顯影劑腦部電腦斷層（排除腦出血）、血管影像，以及靜脈溶栓與機械取栓的資格和時限，由中風團隊依影像與病人條件決定。不得在門診自行以發作時數判斷已過治療時機",
         "evidence": "unknown",
         "source": "PMID 31662037（Stroke 2019）——美國心臟／中風學會急性缺血性腦中風早期處置指引",
-        "note": "急性中風完全屬於急診醫療範疇，不在門診針灸執業範圍內。"
+        "note": "急性中風完全屬於急診醫療範疇，不在門診針灸執業範圍內。急性期治療完成且病況穩定後的共同照護與復健，請參閱中風後復健卡（cond.stroke_rehab）。"
       },
       "sources": [
         {
@@ -2799,9 +2799,9 @@
       "record_id": "cond.dyslipidemia",
       "field": "acupuncture_scope_en",
       "value": {
-        "can_treat": "Adjunctive lifestyle/dietary habit support and musculoskeletal discomfort care (after ruling out statin-associated necrotizing myopathy or rhabdomyolysis!)",
+        "can_treat": "Provide adjunctive support for healthy dietary and lifestyle habits alongside the medical care team. Patients taking statins who develop muscle symptoms require appropriate medical evaluation before adjunctive musculoskeletal care, including exclusion of serious myopathy or rhabdomyolysis when indicated.",
         "precautions": "Red yeast rice may contain monacolin K, which is chemically identical to lovastatin; the amount varies, and some products carry a risk of citrinin contamination. Do not combine it with a prescription statin on your own or use it to replace one, because of the added risk of muscle, liver, and kidney adverse effects. Persistent severe upper abdominal pain radiating to the back needs immediate emergency department care to rule out acute pancreatitis and other causes; hypertriglyceridemia is a related risk factor that the medical team should be told about.",
-        "co_management": "Coordinate with primary care/cardiology for lipid panels, baseline/symptomatic CK & LFTs if statin myalgia occurs, and evidence-based cardiovascular prevention",
+        "co_management": "Coordinate lipid monitoring and cardiovascular disease prevention with primary care or cardiology. New or unexplained muscle discomfort during statin therapy warrants prompt contact with the prescriber for evaluation; patients should not independently discontinue treatment long term. Severe muscle pain, marked weakness, or unexplained dark brown urine requires withholding further statin doses and immediate emergency department evaluation for rhabdomyolysis and acute kidney injury. The medical team determines testing, including creatine kinase (CK), renal function, urinalysis, and other indicated tests, and decides when to resume or modify treatment.",
         "evidence": "unknown",
         "source": "PMID 41824590 (J Am Coll Cardiol 2026) — 2026 ACC/AHA Guideline on the Management of Blood Cholesterol",
         "note": "Muscle discomfort while taking a statin should be reported to the prescribing clinician for evaluation. Severe muscle pain, marked weakness, or dark tea-colored urine needs immediate medical care to rule out serious muscle injury. Do not stop the statin long term on your own for ordinary discomfort."
@@ -2823,9 +2823,9 @@
       "record_id": "cond.dyslipidemia",
       "field": "acupuncture_scope_zh",
       "value": {
-        "can_treat": "作為健康飲食生活型態支持，及排除史他汀肌病變後之肌骨不適輔助照護",
+        "can_treat": "配合醫療團隊提供健康飲食與生活型態支持；服用史他汀者出現肌肉症狀，須先接受適當醫療評估，排除嚴重肌病或橫紋肌溶解後，方可提供適當的肌肉骨骼不適輔助照護。",
         "precautions": "紅麴可能含有與 lovastatin 化學結構相同的 monacolin K，其含量不一，部分產品另有橘黴素污染風險。應避免自行與處方史他汀併用或用紅麴取代處方史他汀，以免增加肌肉、肝臟及腎臟不良反應風險。出現持續劇烈上腹痛放射至背部時，須立即急診排除急性胰臟炎等病因；高三酸甘油酯血症是應告知醫療團隊的相關危險因子。",
-        "co_management": "配合家庭醫學科／心臟科追蹤血脂；服史他汀出現全身肌肉痛無力或茶色尿須轉診驗肌酸激酶（CK）與肝功能",
+        "co_management": "配合家庭醫學科或心臟科追蹤血脂與心血管疾病預防。服用史他汀期間出現新發或不明原因的肌肉不適，應儘速聯絡開藥醫師評估，不可自行長期停藥。若出現嚴重肌痛、明顯肌無力或不明原因深茶色尿，應暫停後續史他汀劑量並立即急診，排除橫紋肌溶解及急性腎損傷；由醫療團隊安排肌酸激酶（CK）、腎功能、尿液檢查及其他必要檢驗，並決定何時恢復或調整用藥。",
         "evidence": "unknown",
         "source": "PMID 41824590（J Am Coll Cardiol 2026）——2026 ACC/AHA 血膽固醇處置指引",
         "note": "使用史他汀期間出現肌肉不適，應聯絡開藥醫師評估；若有嚴重肌痛、明顯肌無力或深茶色尿，須立即就醫排除嚴重肌肉損傷，不可因一般不適而自行長期停藥。"
@@ -3246,12 +3246,12 @@
       "record_id": "cond.crohn_disease",
       "field": "acupuncture_scope_en",
       "value": {
-        "can_treat": "Adjunctive quality-of-life, fatigue, abdominal cramping, and stress support ONLY in remission or medically supervised stable disease alongside gastroenterology therapy",
-        "precautions": "CRITICAL SAFETY: Many patients take biologics (anti-TNF, anti-IL-23, anti-integrin), thiopurines, JAK inhibitors, or systemic steroids -> enforce strict Clean Needle Technique (infection risk!), avoid deep abdominal needling over active strictures, abscesses, fistulas, or ostomy sites, and do not stop prescribed Crohn disease maintenance therapy on your own; NSAIDs may worsen the disease in some patients, so avoid self-directed use, and any necessary prescription use should be evaluated jointly by the prescriber and gastroenterology. Note tobacco smoking markedly worsens Crohn flares and strictures",
-        "co_management": "Mandatory gastroenterology co-management per 2025 ACG Guideline (treat-to-target endoscopic/biochemical remission, fecal calprotectin, iron/B12/vitamin D monitoring, dysplasia colonoscopy surveillance); in a patient with Crohn disease, severe abdominal pain with distension, inability to pass stool or gas, suspected abscess, or heavy bloody stools needs immediate emergency department care; with shock, fainting, or sudden severe abdominal pain, call 911 immediately.",
+        "can_treat": "Provide adjunctive supportive care aimed at fatigue, abdominal cramping, stress, and quality of life only during remission or medically supervised stable disease alongside gastroenterology treatment. The effectiveness of acupuncture for these Crohn's disease-related symptoms remains unestablished; it must not replace disease-directed treatment.",
+        "precautions": "Strictly observe Clean Needle Technique and assess infection risk in patients receiving biologics, immunosuppressants, JAK inhibitors, or systemic corticosteroids. Avoid deep abdominal needling in patients with known or suspected intestinal strictures. Do not needle directly into abscesses, fistulas, stomas, or compromised surrounding tissue. And do not stop prescribed Crohn disease maintenance therapy on your own; NSAIDs may worsen the disease in some patients, so avoid self-directed use, and any necessary prescription use should be evaluated jointly by the prescriber and gastroenterology. Encourage smoking cessation and facilitate referral for cessation support. Smoking is associated with a worse Crohn's disease course and increased relapse risk.",
+        "co_management": "Coordinate gastroenterology follow-up for disease activity using symptoms, fecal calprotectin, endoscopy, and imaging when indicated. Monitor for iron and vitamin D deficiencies, with particular attention to vitamin B12 in patients with extensive ileal disease or prior ileal surgery. Gastroenterology arranges appropriate colorectal cancer and dysplasia surveillance for patients with colonic involvement. In a patient with Crohn disease, severe abdominal pain with distension, inability to pass stool or gas, suspected abscess, or heavy bloody stools needs immediate emergency department care; with shock, fainting, or sudden severe abdominal pain, call 911 immediately.",
         "evidence": "unknown",
         "source": "PMID 40701562 (Am J Gastroenterol 2025) — 2025 ACG Clinical Guideline: Management of Crohn Disease in Adults",
-        "note": "Symptom relief does not guarantee mucosal healing; untreated subclinical transmural inflammation causes irreversible strictures and fistulas"
+        "note": "Symptom relief does not guarantee mucosal healing. Persistent uncontrolled intestinal inflammation may increase the risk of strictures, fistulas, and other intestinal complications. Continue objective monitoring according to the gastroenterology care plan."
       },
       "sources": [
         {
@@ -3270,12 +3270,12 @@
       "record_id": "cond.crohn_disease",
       "field": "acupuncture_scope_zh",
       "value": {
-        "can_treat": "僅於胃腸科追蹤且病情緩解或穩定時，作為疲倦、腹痛痙攣與壓力調適之輔助照護",
-        "precautions": "關鍵安全：病人常使用生物製劑、免疫抑制劑或類固醇，必須嚴守潔針無菌技術以防感染；嚴禁於腸狹窄、膿瘍、瘻管或造口周圍深刺腹部；不得自行停用克隆氏症處方維持治療；NSAIDs 可能使部分患者病情惡化，應避免自行使用，必要的處方用藥由開藥醫師與腸胃科共同評估。務必勸導戒菸",
-        "co_management": "全程配合胃腸專科依 2025 ACG 指引追蹤腸黏膜癒合（糞便鈣衛蛋白、內視鏡）與鐵／B12／維生素 D 缺損；克隆氏症患者若出現劇烈腹痛伴腹脹、停止排便排氣、疑似膿瘍或大量血便，須立即急診；若伴休克、昏厥或突發劇烈腹痛，立即撥打 911。",
+        "can_treat": "僅於胃腸科持續治療且病情緩解或穩定時，提供以疲倦、腹部痙攣、壓力及生活品質為目標的輔助照護；針灸改善上述克隆氏症相關症狀的療效尚未確立，不得取代疾病治療。",
+        "precautions": "嚴守潔針技術；使用生物製劑、免疫抑制劑、JAK抑制劑或全身性類固醇者，須特別評估感染風險。已知或疑似腸狹窄患者應避免腹部深刺；不得直接針刺膿瘍、瘻管、造口或其受損周圍組織。不得自行停用克隆氏症處方維持治療；NSAIDs 可能使部分患者病情惡化，應避免自行使用，必要的處方用藥由開藥醫師與腸胃科共同評估。鼓勵戒菸並協助轉介戒菸服務；吸菸與克隆氏症病程惡化及復發風險增加有關。",
+        "co_management": "配合胃腸科依疾病活動度追蹤症狀、糞便鈣衛蛋白、內視鏡及必要影像檢查，並監測鐵與維生素D缺乏；廣泛迴腸病變或曾接受迴腸手術者須特別追蹤維生素B12。結腸受累者由胃腸科安排適當的大腸直腸癌及異生監測。克隆氏症患者若出現劇烈腹痛伴腹脹、停止排便排氣、疑似膿瘍或大量血便，須立即急診；若伴休克、昏厥或突發劇烈腹痛，立即撥打 911。",
         "evidence": "unknown",
         "source": "PMID 40701562（Am J Gastroenterol 2025）——2025 美國胃腸病學會成人克隆氏症指引",
-        "note": "主觀症狀緩解不等於腸壁黏膜癒合，未控制之全層發炎會導致不可逆腸狹窄與瘻管。"
+        "note": "主觀症狀緩解不等於腸黏膜癒合；持續未控制的腸壁發炎可能增加狹窄、瘻管及其他腸道併發症的風險，仍須依胃腸科計畫客觀追蹤。"
       },
       "sources": [
         {
@@ -3369,8 +3369,8 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Adjunctive stress, sleep, and functional symptom support ONLY in quiescent or stable medically managed UC; NEVER primary therapy for active flares",
-        "precautions": "Strictly observe Clean Needle Technique in immunosuppressed patients; avoid NSAIDs and cathartic/purgative herbs. Do not stop 5-ASA or other ulcerative colitis maintenance therapy on your own. Any dose reduction or discontinuation must be evaluated by the gastroenterology team based on disease activity and relapse risk. Avoid deep lower-abdominal needling during acute colonic distension or severe flare",
-        "co_management": "Mandatory gastroenterology co-management per 2024 AGA Living Guideline (5-ASA, biologics, JAK/S1P modulators, colorectal dysplasia surveillance); in a patient with ulcerative colitis, frequent bloody stools with fever, rapid heart rate, anemia, severe abdominal pain, or distension needs immediate emergency department evaluation for acute severe colitis and its complications.",
+        "precautions": "Strictly observe Clean Needle Technique and pay particular attention to infection risk in patients receiving biologics, JAK inhibitors, systemic corticosteroids, or other immunosuppressive treatment. Avoid self-use of NSAIDs and stimulating purgative herbs; necessary medications should be assessed by the medical team. Do not independently discontinue 5-ASA or other ulcerative colitis maintenance therapy. Any dose reduction or discontinuation must be evaluated by gastroenterology according to disease activity and relapse risk. Avoid deep lower-abdominal needling during an acute flare accompanied by abdominal distension. Severe abdominal distension, severe abdominal pain, or accompanying systemic symptoms such as fever requires deferral of acupuncture and immediate emergency department evaluation.",
+        "co_management": "Coordinate ongoing prescribed treatment, assessment of disease activity and mucosal healing, and colorectal cancer and dysplasia surveillance with gastroenterology according to disease duration and individual risk. In a patient with ulcerative colitis, frequent bloody stools with fever, rapid heart rate, anemia, severe abdominal pain, or distension needs immediate emergency department evaluation for acute severe colitis and its complications.",
         "evidence": "unknown",
         "source": "PMID 39572132 (Gastroenterology 2024) — 2024 AGA Living Clinical Practice Guideline on Ulcerative Colitis",
         "note": "Treatment goals in ulcerative colitis include both symptom relief and objective control of inflammation. Do not stop medication on your own just because diarrhea improves; gastroenterology should make an overall assessment before maintenance therapy is changed."
@@ -3393,8 +3393,8 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "僅於胃腸科穩定控制或緩解期作為壓力、睡眠與功能性不適之輔助照護，絕不可於急性發作期作為主要療法",
-        "precautions": "使用生物製劑、JAK 抑制劑或類固醇者須嚴守潔針無菌技術；避免 NSAIDs 與苦寒瀉下中藥；不得自行停用 5-ASA 或其他潰瘍性結腸炎維持治療，減藥或停藥須由腸胃科依疾病活動度及復發風險評估。急性發作腹脹時避免下腹深刺",
-        "co_management": "配合胃腸科依 2024 AGA 動態指引追蹤黏膜癒合與大腸癌變監測；潰瘍性結腸炎患者若出現頻繁血便，合併發燒、心搏過速、貧血、嚴重腹痛或腹脹，須立即急診評估急性重度結腸炎及其併發症。",
+        "precautions": "嚴守潔針技術，使用生物製劑、JAK 抑制劑、全身性類固醇或其他免疫抑制治療者，須特別評估感染風險。避免自行使用 NSAIDs 及刺激性瀉下中藥；必要用藥由醫療團隊評估。不得自行停用5-ASA或其他潰瘍性結腸炎維持治療，減藥或停藥須由腸胃科依疾病活動度及復發風險評估。急性發作伴腹脹者應避免下腹深刺；若出現嚴重腹脹、劇烈腹痛或伴發燒等全身性症狀，應暫停針灸並立即急診。",
+        "co_management": "配合胃腸科持續進行處方治療、疾病活動度與黏膜癒合評估，並依病程及個人風險安排大腸直腸癌與異生監測。潰瘍性結腸炎患者若出現頻繁血便，合併發燒、心搏過速、貧血、嚴重腹痛或腹脹，須立即急診評估急性重度結腸炎及其併發症。",
         "evidence": "unknown",
         "source": "PMID 39572132（Gastroenterology 2024）——2024 美國胃腸病協會潰瘍性結腸炎動態指引",
         "note": "潰瘍性結腸炎的治療目標包括症狀緩解及客觀發炎控制，不可僅憑腹瀉改善自行停藥；是否調整維持治療須由腸胃科綜合評估。"
@@ -4328,7 +4328,7 @@
       "field": "acupuncture_scope_en",
       "value": {
         "can_treat": "Suspected acute kidney injury needs same-day medical evaluation; with no urine output, severe difficulty breathing, altered consciousness, a suspected major electrolyte abnormality, or hemodynamic instability, go to the emergency department immediately or activate 911, and the medical team decides on blood tests, ECG, and imaging.",
-        "precautions": "Suspected acute kidney injury requires immediate medical evaluation. Temporarily stop non-essential, self-administered herbs and supplements, and avoid known nephrotoxic herbs, including those containing aristolochic acid. Until potassium levels have been assessed by the medical team, avoid self-directed potassium supplementation and concentrated herbal decoctions known to be high in potassium, as severe hyperkalemia can cause fatal cardiac arrhythmias. Avoid self-directed NSAID use and provide the medical team with a complete medication list, particularly concurrent use of NSAIDs, ACE inhibitors or ARBs, and diuretics. Any prescription medication changes must be determined by the medical team. Never treat oliguria/anuria or rapidly worsening edema with herbal diuretics!",
+        "precautions": "Suspected acute kidney injury requires immediate medical evaluation. Temporarily stop non-essential, self-administered herbs and supplements, and avoid known nephrotoxic herbs, including those containing aristolochic acid. Until potassium levels have been assessed by the medical team, avoid self-directed potassium supplementation and concentrated herbal decoctions known to be high in potassium, as severe hyperkalemia can cause fatal cardiac arrhythmias. Avoid self-directed NSAID use and provide the medical team with a complete medication list, particularly concurrent use of NSAIDs, ACE inhibitors or ARBs, and diuretics. Any prescription medication changes must be determined by the medical team. Do not self-treat oliguria, anuria, or rapidly worsening edema with herbal diuretics. Suspected acute kidney injury requires immediate medical evaluation. Anuria or a marked abrupt reduction in urine output requires immediate emergency department evaluation. Call 911 for severe breathing difficulty or altered consciousness.",
         "co_management": "Suspected acute kidney injury needs immediate medical evaluation. The physician arranges kidney function, electrolyte, and urine tests and, when needed, ultrasound, medication changes, nephrology consultation, and assessment of the indications for kidney replacement therapy.",
         "evidence": "unknown",
         "source": "PMID 39826969 (Lancet 2025) — Acute kidney injury clinical seminar",
@@ -4352,7 +4352,7 @@
       "field": "acupuncture_scope_zh",
       "value": {
         "can_treat": "疑似急性腎損傷須當日接受醫療評估；若伴無尿、嚴重呼吸困難、意識改變、疑似重大電解質異常或血流動力學不穩，須立即急診或啟動 911，由醫療團隊決定血液、心電圖及影像檢查。",
-        "precautions": "疑似急性腎損傷時須立即就醫，暫停自行使用的非必要中草藥及保健品，避免使用含馬兜鈴酸等已知具有腎毒性的草藥。在醫療團隊評估血鉀前，勿自行補鉀或服用已知鉀含量高的中藥濃煎湯劑，因嚴重高血鉀可引起致命性心律不整。避免自行使用 NSAIDs，並向醫療團隊完整提供用藥清單，特別是 NSAIDs、ACEI／ARB 與利尿劑的合併使用；處方藥是否需要調整，須由醫療團隊決定。嚴禁以利水中藥自行處理少尿無尿或急性水腫",
+        "precautions": "疑似急性腎損傷時須立即就醫，暫停自行使用的非必要中草藥及保健品，避免使用含馬兜鈴酸等已知具有腎毒性的草藥。在醫療團隊評估血鉀前，勿自行補鉀或服用已知鉀含量高的中藥濃煎湯劑，因嚴重高血鉀可引起致命性心律不整。避免自行使用 NSAIDs，並向醫療團隊完整提供用藥清單，特別是 NSAIDs、ACEI／ARB 與利尿劑的合併使用；處方藥是否需要調整，須由醫療團隊決定。不得自行使用利水中藥處理少尿、無尿或迅速加重的水腫；疑似急性腎損傷者須立即接受醫療評估，無尿或明顯尿量急遽減少者應立即急診。若伴嚴重呼吸困難或意識改變，立即撥打911。",
         "co_management": "疑似急性腎損傷須立即接受醫療評估，由醫師安排腎功能、電解質及尿液檢查，必要時進行超音波、調整相關用藥、諮詢腎臟科及評估腎臟替代治療的適應症。",
         "evidence": "unknown",
         "source": "PMID 39826969（Lancet 2025）——急性腎損傷臨床專題綜述",

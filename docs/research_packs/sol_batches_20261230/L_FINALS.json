@@ -1,5 +1,5 @@
 {
- "status": "123_sentence_approved_by_ting_not_ingested",
+ "status": "123_sentence_approved_by_ting_applied_to_staging_not_ingested",
  "note": "L7 用 R3 定稿;L53 依 SOL 附註改 Mallampati;group A=取代已核准句 B=急迫提高 C=其他改字 D=不改 X=與已核准句矛盾 E=HOLD",
  "items": [
   {
@@ -1157,7 +1157,10 @@
     "asked": "要核准清單上這 123 段的中英文新定稿嗎？核准後我只做登記，不會入庫或上線。",
     "scope": "只限本段 zh_final/en_final;不含同欄其他句子,不等於入庫或推 main 核准",
     "zh_sha256": "8b68dfc7f997c603230262dde825ee817e3fae11b97ce2736ff45da5938cbb16",
-    "en_sha256": "ab4bcf507f7f56027a9897148ef88c3fd03e60bc0582ddc1d4973d71e63ede33"
+    "en_sha256": "ab4bcf507f7f56027a9897148ef88c3fd03e60bc0582ddc1d4973d71e63ede33",
+    "supersedes": [
+     "E4-Q1-4 (en 第一句)"
+    ]
    }
   },
   {
@@ -2291,7 +2294,10 @@
     "asked": "要核准清單上這 123 段的中英文新定稿嗎？核准後我只做登記，不會入庫或上線。",
     "scope": "只限本段 zh_final/en_final;不含同欄其他句子,不等於入庫或推 main 核准",
     "zh_sha256": "2beaad76b7a43a1d2b50fef268180f8d460831ebc967ff3b0966b3501a9744d5",
-    "en_sha256": "55536fdc13a1bcb1fbcfd6183f33844ae853067bf6eb34ce81de6bedfe5de7a8"
+    "en_sha256": "55536fdc13a1bcb1fbcfd6183f33844ae853067bf6eb34ce81de6bedfe5de7a8",
+    "supersedes": [
+     "E4-Q4-3 (en 尾端切段殘字 NEVER)"
+    ]
    }
   },
   {
