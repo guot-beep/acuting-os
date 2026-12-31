@@ -57,6 +57,7 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   ctx.contentMode = "bilingual";
   ok(ctx.needlingDepthConflict(H) === "hold" && ctx.needlingDepthConflict(HE) === "hold", "待安全核對 → 硬攔(中文或英文任一邊寫明都算)");
   ok(!/0\.8|直刺/.test(ctx.withholdDepth(H, "考點:直刺0.8-1.2寸。")) && /待安全核對/.test(ctx.shortTechnique(H)) && !/來源衝突/.test(ctx.shortTechnique(H)), "待安全核對:舊深度與方向不印,頂端不謊稱來源衝突");
+  ok(ctx.needlingDepthConflict({ acumethodZh: "本穴的安全針刺深度與方向尚未完成核對，不提供未核准的操作參數。", acumethodEn: "", cautions: "" }) === "hold" && ctx.needlingDepthConflict({ acumethodZh: "", acumethodEn: "Safe needling depth and direction have not yet been fully verified.", cautions: "" }) === "hold", "SOL S15-1 的寫法也算待安全核對");
   const noHold = load((s) => s.replace('return "hold";', "return null;")); noHold.contentMode = "bilingual";
   ok(/0\.8/.test(noHold.withholdDepth(H, "考點:直刺0.8-1.2寸。")), "負控:拿掉 hold 就漏"); }
 // ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----

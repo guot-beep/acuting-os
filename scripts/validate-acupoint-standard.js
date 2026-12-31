@@ -201,7 +201,7 @@ for (const r of recs) {
   }
   // SOL 鎖住深度的穴(LR12 急脈,N6-Q2):卡上明寫「針刺方向及深度尚待…審核」就是正確狀態,不逼它填數字。只認這一句,留空仍算缺。
   // 2026-12-30 再認 SOL S14-2 定稿那一句(天突、廉泉、天窗、翳風、風池、天柱、靈台)。
-  const depthOnHold = /針刺方向及深度尚待[^。]*審核|針刺深度或方向尚未完成安全核對，不提供未核准的操作參數/.test(String(r.needling || ""));
+  const depthOnHold = /針刺方向及深度尚待[^。]*審核|針刺深度(?:或|與)方向尚未完成(?:安全)?核對，不提供未核准的操作參數/.test(String(r.needling || ""));
   if (!neverNeedled && !depthOnHold && !/\d/.test(String(r.needling || "") + String(r.acumethod_zh || ""))) {
     flag(r, "針法缺具體深度/角度數字");
     if (isTemplate) errors.push(`A7 ${id}: needling has no numeric depth/angle (safety-critical)`);

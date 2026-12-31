@@ -6248,7 +6248,8 @@ function needlingDepthConflict(point) {
   const enText = String(point.acumethodEn || "");
   // 修 bug(2026-12-30,SOL S14-2,安全):針法欄已撤下、寫明「尚未完成安全核對」的穴(天突、廉泉、天窗、翳風、風池、天柱、靈台)。
   // 欄位裡沒有數字可比,不攔的話考點、研究段裡的舊深度會重新印出來。
-  if (/尚未完成安全核對/.test(zhOwn) || /pending safety verification/i.test(enText)) return "hold";
+  // 2026-12-31 再認 SOL S15-1 啞門、風府的定稿(「尚未完成核對」、英文 have not yet been fully verified)。
+  if (/尚未完成(?:安全)?核對/.test(zhOwn) || /pending safety verification|have not yet been fully verified/i.test(enText)) return "hold";
   if (!zhText || !enText) return null;
   // 修 bug(2026-12-27,安全):中文針法欄裡的「【eLotus/AD 對照】」那行跟英文是同一個來源。拿英文跟它比,等於自己跟自己比,
   // TE15、GB24、KI27、ST18 這些有氣胸風險的穴因此判成「沒有衝突」,英文照印較深的數字(有的還寫直刺)。
