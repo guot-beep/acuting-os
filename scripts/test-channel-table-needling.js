@@ -22,5 +22,7 @@ ok(FIG.test(ctx.channelTableNeedling(g("ST36"), false, null)), "四肢穴(ST36)�
 ok(!FIG.test(ctx.channelTableNeedling(g("ST36"), false, { conflict: "hold" })), "穴位卡已攔下的穴,總表也不印");
 ok(!/[\u3400-\u9fff]/.test(held.map((p) => ctx.channelTableNeedling(p, true, null)).join("")), "英文畫面不印中文針法");
 ok((app.match(/channelTableNeedling\(p, en, channelTableCard/g) || []).length === 1 && (app.match(/channelTableNotes\(p, en, channelTableCard/g) || []).length === 1, "畫面真的走這條規則");
+ok(/衝脈/.test(ctx.channelTableNotes(g("ST30"), true, null)) && /Back-Shu/.test(ctx.channelTableNotes(g("BL13"), true, null)), "英文重點只剩標點時改印中文,完整的英文照印");
+ok(/p\.nameEn \|\| channelTableCard\(p\.code\)\?\.english/.test(app), "英文穴名缺值時不印 undefined");
 ok(!/AcuTingPointSafety|\bconst [A-Z_]{4,}|^const /m.test(app.slice(s, e).replace(/\/\*[\s\S]*?\*\//g, "")), "首頁第一次繪製就會用到:不准依賴晚建立的全域或頂層 const");
 console.log(fail ? "FAIL test-channel-table-needling" : "PASS test-channel-table-needling"); process.exit(fail ? 1 : 0);

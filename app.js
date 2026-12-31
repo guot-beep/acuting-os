@@ -6361,7 +6361,9 @@ function channelTableNeedling(p, en, card) {
   return [rule, ...keep].join(en ? " " : "");
 }
 function channelTableNotes(p, en, card) {
-  const raw = String((en ? (p.notes_en || p.notes) : p.notes) || "");
+  // 修 bug(2026-12-31):英文欄只剩標點(「★ ：，。（）， ST29 。」)時改印中文原文。
+  const enNotes = (String(p.notes_en || "").match(/[a-z]{3,}/gi) || []).length > 2 ? p.notes_en : "";
+  const raw = String((en ? (enNotes || p.notes) : p.notes) || "");
   if (!channelTableDefersNeedling(p.code, card)) return raw;
   return raw.split(/(?<=[。；;])|(?<=\.)(?=\s)/).filter((s) => !(channelDepthRe().test(s) && /刺|insert|needl|perpendicular|oblique|transverse|subcutaneous/i.test(s))).join("").trim();
 }
@@ -15121,7 +15123,7 @@ function renderChannelOverviewCard(ch) {
                 <div class="channel-point-card-item" style="background: #f9fbf9; border-left: 4px solid #1f5b3d; border-radius: 6px; padding: 0.85rem 1.1rem; border: 1px solid #e2ece7; border-left-width: 4px;">
                   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem;">
                     <a class="matrix-point-link" href="#point/${p.code}" data-point-code="${p.code}" style="font-size: 1.08rem; font-weight: 800; color: #1f5b3d; text-decoration: none;">
-                      ${p.code} ${escapeHtml(en ? p.nameEn : p.nameZh)} ${!en && p.nameEn ? `<small style="color: #666;">(${escapeHtml(p.nameEn)})</small>` : ""}
+                      ${p.code} ${escapeHtml(en ? (p.nameEn || channelTableCard(p.code)?.english || p.nameZh) : p.nameZh)} ${!en && p.nameEn ? `<small style="color: #666;">(${escapeHtml(p.nameEn)})</small>` : ""}
                     </a>
                     <div>
                       ${categoryBadgesHtml(p.category)}
