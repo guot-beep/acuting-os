@@ -1,0 +1,1267 @@
+{
+  "contract": "acuting-knowledge-ingest-audit-v1",
+  "package_id": "s13_point_safety_20261230",
+  "batch": "live",
+  "branch": "claude/s12-s14-land-20261231",
+  "base_main_sha": "851c2111",
+  "applied_at": "2026-12-31T10:36:31.311Z",
+  "files": [
+    "data/acupoints/361.json"
+  ],
+  "entries": [
+    {
+      "item_id": "s13.BL1.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL1",
+      "path": "cautions_zh",
+      "before": [
+        "眼周高風險穴，嚴禁自行針刺",
+        "需專業訓練並注意眼球與血管。"
+      ],
+      "before_absent": false,
+      "after": [
+        "眼周高風險穴，嚴禁自行針刺",
+        "需專業訓練並注意眼球與血管。",
+        "眼眶高風險穴，僅限具有眼眶針刺專門訓練及臨床能力的執業者操作，嚴禁自行針刺。不得提插或捻轉。無法配合保持靜止或無法充分確認安全性時，不應進行眼眶針刺。",
+        "常規針孔止血不得壓迫眼球；如疑似眼球穿孔，不得對眼球施壓或自行操作眼內異物，應立即啟動緊急醫療處置。",
+        "眼眶內含眼球、視神經、眼外肌及重要血管，針刺可能造成嚴重眼部損傷。",
+        "眼眶針刺可能造成眼球穿孔、眶內出血、視神經或視網膜損傷，並可能導致永久性視力喪失。",
+        "眼周針刺期間或針後出現新發眼痛、視力模糊或下降、複視、眼球突出或眼眶快速腫脹，須立即停止治療並接受急診評估，以排除眼球穿孔、眶內出血或其他嚴重眼部損傷。若疑似眼球穿孔、眼球突出或眼眶快速腫脹、突發視力喪失、劇烈眼痛或症狀迅速惡化，立即撥打 911。不得自行駕車或等待例行眼科門診。"
+      ]
+    },
+    {
+      "item_id": "s13.BL1.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL1",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "High-risk point around the eye: never self-needle.",
+        "Requires specialist training; protect the eyeball and vessels.",
+        "High-risk orbital point. Needling is restricted to licensed practitioners with specific training and clinical competency in orbital acupuncture. Self-needling is prohibited. Do not lift, thrust, or rotate the needle. Avoid orbital needling when the patient cannot remain still or when safety cannot be adequately established.",
+        "Routine puncture-site hemostasis must not place pressure on the globe. If globe penetration is suspected, do not apply pressure to the eye or manipulate an embedded ocular foreign body; activate emergency medical services immediately.",
+        "The orbit contains the globe, optic nerve, extraocular muscles, and important blood vessels. Needling may cause serious ocular injury.",
+        "Orbital acupuncture may cause globe penetration, orbital hemorrhage, or injury to the optic nerve or retina, potentially resulting in permanent vision loss.",
+        "New eye pain, blurred or decreased vision, double vision, proptosis, or rapidly increasing orbital swelling during or after periocular acupuncture requires immediate cessation of treatment and emergency department evaluation for possible globe penetration, orbital hemorrhage, or other serious ocular injury. Call 911 immediately for suspected globe penetration, proptosis or rapidly increasing orbital swelling, sudden vision loss, severe eye pain, or rapidly worsening symptoms. Do not drive yourself or wait for a routine ophthalmology appointment."
+      ]
+    },
+    {
+      "item_id": "s13.ST1.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST1",
+      "path": "cautions_zh",
+      "before": [
+        "眼眶內穴位，緩慢進針、不可大幅度提插（課件明列）",
+        "不宜灸（課件明列）",
+        "針後按壓以防眼周瘀血",
+        "⚠️ 嚴禁深刺眼眶以免刺傷眼球或視神經。"
+      ],
+      "before_absent": false,
+      "after": [
+        "眼眶內穴位，緩慢進針、不可大幅度提插（課件明列）",
+        "不宜灸（課件明列）",
+        "針後按壓以防眼周瘀血",
+        "⚠️ 嚴禁深刺眼眶以免刺傷眼球或視神經。",
+        "眼眶高風險穴，僅限具有眼眶針刺專門訓練及臨床能力的執業者操作，嚴禁自行針刺。不得提插或捻轉。無法配合保持靜止或無法充分確認安全性時，不應進行眼眶針刺。",
+        "常規針孔止血不得壓迫眼球；如疑似眼球穿孔，不得對眼球施壓或自行操作眼內異物，應立即啟動緊急醫療處置。",
+        "眼眶內含眼球、視神經、眼外肌及重要血管，針刺可能造成嚴重眼部損傷。",
+        "眼眶針刺可能造成眼球穿孔、眶內出血、視神經或視網膜損傷，並可能導致永久性視力喪失。",
+        "眼周針刺期間或針後出現新發眼痛、視力模糊或下降、複視、眼球突出或眼眶快速腫脹，須立即停止治療並接受急診評估，以排除眼球穿孔、眶內出血或其他嚴重眼部損傷。若疑似眼球穿孔、眼球突出或眼眶快速腫脹、突發視力喪失、劇烈眼痛或症狀迅速惡化，立即撥打 911。不得自行駕車或等待例行眼科門診。"
+      ]
+    },
+    {
+      "item_id": "s13.ST1.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST1",
+      "path": "cautions_en",
+      "before": [
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured."
+      ],
+      "before_absent": false,
+      "after": [
+        "Point within the orbit: insert slowly, without large-amplitude lifting and thrusting (stated in the course notes).",
+        "Moxibustion is not advised (stated in the course notes).",
+        "Apply pressure after removal to prevent periorbital bruising.",
+        "⚠️ Never needle deeply into the orbit; the globe or optic nerve may be injured.",
+        "High-risk orbital point. Needling is restricted to licensed practitioners with specific training and clinical competency in orbital acupuncture. Self-needling is prohibited. Do not lift, thrust, or rotate the needle. Avoid orbital needling when the patient cannot remain still or when safety cannot be adequately established.",
+        "Routine puncture-site hemostasis must not place pressure on the globe. If globe penetration is suspected, do not apply pressure to the eye or manipulate an embedded ocular foreign body; activate emergency medical services immediately.",
+        "The orbit contains the globe, optic nerve, extraocular muscles, and important blood vessels. Needling may cause serious ocular injury.",
+        "Orbital acupuncture may cause globe penetration, orbital hemorrhage, or injury to the optic nerve or retina, potentially resulting in permanent vision loss.",
+        "New eye pain, blurred or decreased vision, double vision, proptosis, or rapidly increasing orbital swelling during or after periocular acupuncture requires immediate cessation of treatment and emergency department evaluation for possible globe penetration, orbital hemorrhage, or other serious ocular injury. Call 911 immediately for suspected globe penetration, proptosis or rapidly increasing orbital swelling, sudden vision loss, severe eye pain, or rapidly worsening symptoms. Do not drive yourself or wait for a routine ophthalmology appointment."
+      ]
+    },
+    {
+      "item_id": "s13.GB1.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB1",
+      "path": "cautions_zh",
+      "before": [
+        "眼周穴位，避免刺入眶內深部。",
+        "⚠️ 嚴禁深刺眼眶以免傷及眼球或視神經。"
+      ],
+      "before_absent": false,
+      "after": [
+        "眼周穴位，避免刺入眶內深部。",
+        "⚠️ 嚴禁深刺眼眶以免傷及眼球或視神經。",
+        "外眼眶周圍針刺若誤入眼眶，可能損傷眼球及眶內組織。",
+        "眼周針刺期間或針後出現新發眼痛、視力模糊或下降、複視、眼球突出或眼眶快速腫脹，須立即停止治療並接受急診評估，以排除眼球穿孔、眶內出血或其他嚴重眼部損傷。若疑似眼球穿孔、眼球突出或眼眶快速腫脹、突發視力喪失、劇烈眼痛或症狀迅速惡化，立即撥打 911。不得自行駕車或等待例行眼科門診。"
+      ]
+    },
+    {
+      "item_id": "s13.GB1.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB1",
+      "path": "cautions_en",
+      "before": [
+        "Lateral eye orbit; subcutaneous 0.3-0.5 cun. ⚠️ Avoid deep orbital insertion."
+      ],
+      "before_absent": false,
+      "after": [
+        "Lateral eye orbit; subcutaneous 0.3-0.5 cun. ⚠️ Avoid deep orbital insertion.",
+        "⚠️ Never needle deeply into the orbit: risk of injuring the eyeball or optic nerve.",
+        "Inadvertent orbital penetration during needling around the lateral orbit may injure the globe and other orbital structures.",
+        "New eye pain, blurred or decreased vision, double vision, proptosis, or rapidly increasing orbital swelling during or after periocular acupuncture requires immediate cessation of treatment and emergency department evaluation for possible globe penetration, orbital hemorrhage, or other serious ocular injury. Call 911 immediately for suspected globe penetration, proptosis or rapidly increasing orbital swelling, sudden vision loss, severe eye pain, or rapidly worsening symptoms. Do not drive yourself or wait for a routine ophthalmology appointment."
+      ]
+    },
+    {
+      "item_id": "s13.ST2.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST2",
+      "path": "cautions_zh",
+      "before": [
+        "不可深刺 —— 眶下孔內有眶下神經血管（課件明列）",
+        "不宜灸（課件明列）"
+      ],
+      "before_absent": false,
+      "after": [
+        "位於眶下孔區域。避免深刺，不得將眶下孔或眶下管作為針刺進入的目標，以免損傷眶下神經及血管。",
+        "不宜灸（課件明列）",
+        "眶下神經為三叉神經上頷支的分支，與眶下血管經眶下孔穿出；此區域針刺可能造成神經血管損傷。",
+        "避免深入眶下孔及強烈針刺操作。若出現劇烈電擊樣疼痛，立即停止針刺刺激，由執業者安全處理；如疼痛或感覺異常持續，須接受醫療評估。"
+      ]
+    },
+    {
+      "item_id": "s13.ST2.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST2",
+      "path": "cautions_en",
+      "before": [
+        "Infraorbital foramen; perpendicular 0.2-0.4 cun."
+      ],
+      "before_absent": false,
+      "after": [
+        "Located in the region of the infraorbital foramen. Avoid deep needling. Do not target the infraorbital foramen or canal for needle penetration because of the risk of injury to the infraorbital nerve and vessels.",
+        "Not recommended to moxa (listed in the course text).",
+        "The infraorbital nerve, a branch of the maxillary division of the trigeminal nerve, emerges through the infraorbital foramen with the infraorbital vessels. Needling in this region may cause neurovascular injury.",
+        "Avoid deep penetration of the infraorbital foramen and vigorous needle manipulation. If severe electric shock-like pain occurs, stop needle stimulation immediately and have the practitioner manage the needle safely. Persistent pain or sensory disturbance requires medical evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.ST2.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST2",
+      "path": "contraindications",
+      "before": [
+        "不可深刺 —— 眶下孔內有眶下神經血管（課件明列）",
+        "不宜灸（課件明列）"
+      ],
+      "before_absent": false,
+      "after": [
+        "位於眶下孔區域。避免深刺，不得將眶下孔或眶下管作為針刺進入的目標，以免損傷眶下神經及血管。",
+        "不宜灸（課件明列）"
+      ]
+    },
+    {
+      "item_id": "s13.ST2.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST2",
+      "path": "cautions",
+      "before": "不可深刺 —— 眶下孔內有眶下神經血管（課件明列）\n不宜灸（課件明列）",
+      "before_absent": false,
+      "after": "位於眶下孔區域。避免深刺，不得將眶下孔或眶下管作為針刺進入的目標，以免損傷眶下神經及血管。\n不宜灸（課件明列）"
+    },
+    {
+      "item_id": "s13.ST2.acumethod_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST2",
+      "path": "acumethod_en",
+      "before": "Perpendicular insertion 0.2–0.4 cun in infraorbital foramen. CAUTION: Deep insertion inside infraorbital canal contraindicated.",
+      "before_absent": false,
+      "after": "Perpendicular insertion 0.2–0.4 cun in the region of the infraorbital foramen. CAUTION: Avoid deep needling. Do not target the infraorbital foramen or canal for needle penetration because of the risk of injury to the infraorbital nerve and vessels."
+    },
+    {
+      "item_id": "s13.BL11.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL11",
+      "path": "cautions_zh",
+      "before": [
+        "本經位於背部，不可垂直深刺以免傷及內部重要臟器。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL11.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL11",
+      "path": "cautions_en",
+      "before": [
+        "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\"."
+      ],
+      "before_absent": false,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "AP Point Book (course text, PDF p. 155): \"classically not recommended to moxa\"; BL channel handout (PDF p. 2): \"Moxibustion Applicable\".",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL11.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL11",
+      "path": "contraindications",
+      "before": [
+        "本經位於背部，不可垂直深刺以免傷及內部重要臟器。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "課本 AP Point Book（PDF 第 155 頁）寫古典說法不宜灸，原文「classically not recommended to moxa」；BL 經絡講義（PDF 第 2 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ]
+    },
+    {
+      "item_id": "s13.BL12.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "cautions_zh",
+      "before": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL12.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Fever accompanied by severe cough or wheezing requires same-day medical evaluation. An acute asthma attack, new breathing difficulty, or acute chest pain requires immediate emergency assessment. Call 911 for acute respiratory distress, severe chest pain, or rapidly worsening symptoms.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL12.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "contraindications",
+      "before": [
+        "上背近肺區域需注意深度",
+        "發熱咳喘嚴重或呼吸困難需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "s13.BL12.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL12",
+      "path": "cautions",
+      "before": "上背近肺區域需注意深度\n發熱咳喘嚴重或呼吸困難需醫療評估。",
+      "before_absent": false,
+      "after": "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。\n發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。"
+    },
+    {
+      "item_id": "s13.BL13.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL13",
+      "path": "cautions_zh",
+      "before": [
+        "肺俞穴為背俞穴，不可深刺，以免傷及肺臟。"
+      ],
+      "before_absent": false,
+      "after": [
+        "肺俞穴為背俞穴，不可深刺，以免傷及肺臟。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL13.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL13",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Lung Back-Shu point: do not needle deeply, to avoid injuring the lung.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL14.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "cautions_zh",
+      "before": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "不得配置跨越心臟區域的電針迴路，包括胸前至背部或胸部左右兩側。裝有心律調節器或其他植入式電子裝置者，身體任何部位均不應使用電針，包括四肢。裝有植入式心臟裝置（包括心律調節器及植入式心律轉復除顫器）者，嚴禁於軀幹使用電針。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL14.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "Do not establish an electroacupuncture circuit across the cardiac region, including front-to-back or side-to-side across the chest. Patients with pacemakers or other implanted electronic devices should not receive electroacupuncture anywhere on the body, including the extremities. Electroacupuncture on the trunk is prohibited in patients with implanted cardiac devices, including pacemakers and implantable cardioverter-defibrillators (ICDs).",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL14.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL14",
+      "path": "contraindications",
+      "before": [
+        "胸背近肺區域避免深刺",
+        "胸痛或心律異常需醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL15.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL15",
+      "path": "cautions_zh",
+      "before": [
+        "胸痛、心律不整或自傷風險需立即醫療處理",
+        "背部針刺避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+        "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+        "背部針刺避免深刺。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL15.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL15",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+        "Risk of self-harm requires immediate professional mental health and safety assessment. Call 911 if there is imminent intent, self-harm has occurred, or safety cannot be maintained.",
+        "Avoid deep needling on the back.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL15.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL15",
+      "path": "contraindications",
+      "before": [
+        "胸痛、心律不整或自傷風險需立即醫療處理",
+        "背部針刺避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+        "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+        "背部針刺避免深刺。"
+      ]
+    },
+    {
+      "item_id": "s13.BL16.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "cautions_zh",
+      "before": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "不明胸腹痛需先排除急症。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "消瘦、肌肉萎縮或患有慢性肺部疾病者可能具有較高風險；須個別評估，必要時不進行局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL16.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Unexplained chest or abdominal pain: rule out an emergency first.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "Patients with low body mass, muscle wasting, or chronic lung disease may be at increased risk. Individual assessment is required, and local needling should be avoided when safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL16.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "contraindications",
+      "before": [
+        "背胸區避免深刺",
+        "不明胸腹痛需先排除急症。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "不明胸腹痛需先排除急症。"
+      ]
+    },
+    {
+      "item_id": "s13.BL16.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL16",
+      "path": "cautions",
+      "before": "背胸區避免深刺\n不明胸腹痛需先排除急症。",
+      "before_absent": false,
+      "after": "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。\n不明胸腹痛需先排除急症。"
+    },
+    {
+      "item_id": "s13.BL17.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL17",
+      "path": "cautions_zh",
+      "before": [
+        "胸背部深刺風險需由專業人員控制。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL17.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL17",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL17.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL17",
+      "path": "contraindications",
+      "before": [
+        "胸背部深刺風險需由專業人員控制。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。"
+      ]
+    },
+    {
+      "item_id": "s13.BL18.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "cautions_zh",
+      "before": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+        "突發視力改變須立即接受急診評估；若突然喪失視力或疑似中風，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL18.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+        "Sudden visual changes require immediate emergency department evaluation. Call 911 for sudden vision loss or suspected stroke.",
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL18.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL18",
+      "path": "contraindications",
+      "before": [
+        "肝膽區疼痛、黃疸、視覺急變需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+        "突發視力改變須立即接受急診評估；若突然喪失視力或疑似中風，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。"
+      ]
+    },
+    {
+      "item_id": "s13.BL19.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "cautions_zh",
+      "before": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+        "消瘦、肌肉萎縮或疑有臟器腫大者須個別評估；若無法確認局部針刺安全性，應避免局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL19.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "New jaundice requires same-day medical evaluation. Severe right upper quadrant pain, jaundice with fever, or right upper quadrant pain with fever requires immediate emergency department evaluation. Call 911 if accompanied by altered mental status, syncope, hypotension, or suspected shock.",
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+        "Patients with low body mass, muscle wasting, or suspected organ enlargement require individual assessment. Avoid local needling if safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL19.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL19",
+      "path": "contraindications",
+      "before": [
+        "黃疸、劇烈右上腹痛或發熱需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "新發黃疸須當日接受醫療評估。劇烈右上腹痛、黃疸伴發熱，或右上腹痛伴發熱，須立即急診評估；若伴意識改變、暈厥、低血壓或疑似休克，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。"
+      ]
+    },
+    {
+      "item_id": "s13.BL41.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "cautions_zh",
+      "before": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "突發劇烈胸背痛或急性呼吸困難須立即撥打 911。其他原因不明的新發胸部症狀須立即接受急診評估；不得以針灸延誤醫療處置。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL41.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Call 911 for sudden severe chest or back pain or acute breathing difficulty. Other unexplained new chest symptoms require immediate emergency department evaluation. Acupuncture must not delay medical care.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL41.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "contraindications",
+      "before": [
+        "上背近肺區域，避免深刺",
+        "胸背劇痛或呼吸症狀需先醫療評估。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "突發劇烈胸背痛或急性呼吸困難須立即撥打 911。其他原因不明的新發胸部症狀須立即接受急診評估；不得以針灸延誤醫療處置。"
+      ]
+    },
+    {
+      "item_id": "s13.BL41.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL41",
+      "path": "cautions",
+      "before": "上背近肺區域，避免深刺\n胸背劇痛或呼吸症狀需先醫療評估。",
+      "before_absent": false,
+      "after": "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。\n突發劇烈胸背痛或急性呼吸困難須立即撥打 911。其他原因不明的新發胸部症狀須立即接受急診評估；不得以針灸延誤醫療處置。"
+    },
+    {
+      "item_id": "s13.BL42.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "cautions_zh",
+      "before": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL42.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Fever accompanied by severe cough or wheezing requires same-day medical evaluation. An acute asthma attack, new breathing difficulty, or acute chest pain requires immediate emergency assessment. Call 911 for acute respiratory distress, severe chest pain, or rapidly worsening symptoms.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL42.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "contraindications",
+      "before": [
+        "胸背區避免深刺",
+        "氣喘急性發作、胸痛或呼吸困難需立即就醫。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "s13.BL42.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL42",
+      "path": "cautions",
+      "before": "胸背區避免深刺\n氣喘急性發作、胸痛或呼吸困難需立即就醫。",
+      "before_absent": false,
+      "after": "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。\n發熱伴嚴重咳嗽或喘鳴須當日接受醫療評估。急性氣喘發作、新發呼吸困難或急性胸痛須立即接受緊急醫療評估；若出現急性呼吸窘迫、劇烈胸痛或症狀迅速惡化，立即撥打 911。"
+    },
+    {
+      "item_id": "s13.BL43.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL43",
+      "path": "cautions_zh",
+      "before": [
+        "近肺區域需斜刺或淺刺，避免深刺",
+        "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL43.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL43",
+      "path": "cautions_en",
+      "before": [
+        "AP Point Book (course text, PDF p. 183): \"Traditionally not recommended to moxa. CAM text says OK.\"; BL channel handout (PDF p. 7): \"Moxibustion Applicable\"."
+      ],
+      "before_absent": false,
+      "after": [
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Severe weakness or unexplained weight loss needs medical evaluation.",
+        "AP Point Book (course text, PDF p. 183): \"Traditionally not recommended to moxa. CAM text says OK.\"; BL channel handout (PDF p. 7): \"Moxibustion Applicable\".",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL43.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL43",
+      "path": "contraindications",
+      "before": [
+        "近肺區域需斜刺或淺刺，避免深刺",
+        "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "嚴重虛弱或不明體重下降需醫療評估。",
+        "課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
+      ]
+    },
+    {
+      "item_id": "s13.BL43.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL43",
+      "path": "cautions",
+      "before": "近肺區域需斜刺或淺刺，避免深刺\n嚴重虛弱或不明體重下降需醫療評估。\n課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。",
+      "before_absent": false,
+      "after": "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。\n嚴重虛弱或不明體重下降需醫療評估。\n課本 AP Point Book（PDF 第 183 頁）寫傳統上不宜灸，但 CAM 教材說可以，原文「Traditionally not recommended to moxa. CAM text says OK.」；BL 經絡講義（PDF 第 7 頁）寫可灸，原文「Moxibustion Applicable」。"
+    },
+    {
+      "item_id": "s13.BL44.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "cautions_zh",
+      "before": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+        "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.BL44.cautions_en",
+      "op": "fill",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "cautions_en",
+      "before": null,
+      "before_absent": true,
+      "after": [
+        "Call 911 for sudden, persistent, or unexplained acute chest pain, or an abnormal heart rhythm accompanied by chest pain, breathing difficulty, or syncope. Other newly developed heart rhythm abnormalities require same-day medical evaluation.",
+        "Risk of self-harm requires immediate professional mental health and safety assessment. Call 911 if there is imminent intent, self-harm has occurred, or safety cannot be maintained.",
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.BL44.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "contraindications",
+      "before": [
+        "胸痛、心律不整或自傷風險需醫療評估",
+        "背部避免深刺。"
+      ],
+      "before_absent": false,
+      "after": [
+        "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。",
+        "自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。"
+      ]
+    },
+    {
+      "item_id": "s13.BL44.cautions",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "BL44",
+      "path": "cautions",
+      "before": "胸痛、心律不整或自傷風險需醫療評估\n背部避免深刺。",
+      "before_absent": false,
+      "after": "突發、持續或原因不明的急性胸痛，或心律異常伴胸痛、呼吸困難、暈厥，須立即撥打 911。其他新發心律異常須當日接受醫療評估。\n自傷風險須立即接受專業心理或精神健康安全評估；若有迫切自傷意圖、已發生自傷或無法維持安全，立即撥打 911。\n胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。"
+    },
+    {
+      "item_id": "s13.LU1.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LU1",
+      "path": "cautions_zh",
+      "before": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。",
+        "建議向外側斜刺。避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。"
+      ],
+      "before_absent": false,
+      "after": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "中府穴下方肌肉偏薄，按壓保健時勿用大力",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。",
+        "建議向外側斜刺。避免向內側深刺及垂直深刺，以降低肺部損傷及氣胸風險。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "鎖骨下及前肩鄰近區域具有重要血管及臂神經叢，針刺可能造成出血、血腫或神經損傷。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.LU1.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LU1",
+      "path": "cautions_en",
+      "before": [
+        "Never puncture deeply toward the medial aspect — pneumothorax risk (stated in the course handout).",
+        "The muscle layer beneath LU1 is thin; do not press hard during self-massage.",
+        "⚠️ Deep medial or deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax.",
+        "Oblique needling toward the lateral chest is recommended. Avoid deep medial or perpendicular insertion due to the risk of lung injury and pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "Never puncture deeply toward the medial aspect — pneumothorax risk (stated in the course handout).",
+        "The muscle layer beneath LU1 is thin; do not press hard during self-massage.",
+        "⚠️ Deep medial or deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax.",
+        "Oblique needling toward the lateral chest is recommended. Avoid deep medial or perpendicular insertion due to the risk of lung injury and pneumothorax.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "The infraclavicular and adjacent anterior shoulder regions contain major blood vessels and the brachial plexus. Needling may cause bleeding, hematoma, or nerve injury.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.LU2.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LU2",
+      "path": "cautions_zh",
+      "before": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "《針灸甲乙經》：刺太深，令人逆息，不能食",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "《針灸甲乙經》教材引文：「刺太深，令人逆息，不能食」。",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。",
+        "胸背及胸壁高風險區域，避免垂直進針及任何方向的深刺，以降低氣胸及臟器損傷風險。具體針法依本卡已核准的針法欄。",
+        "鎖骨下區域鄰近肺尖、胸膜及重要血管，深刺可能造成氣胸或血管損傷。",
+        "鎖骨下及前肩鄰近區域具有重要血管及臂神經叢，針刺可能造成出血、血腫或神經損傷。",
+        "針刺前須確認雙側胸部及鎖骨下區域是否有植入式醫療裝置，包括心律調節器、植入式靜脈輸液港或其他植入物。應避開裝置及其鄰近區域；若無法確認位置或安全性，不進行局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。",
+        "針刺時若出現異常劇烈的放射性電擊樣疼痛，須立即停止刺激。若出現快速擴大的血腫、無法控制的出血、上肢突然蒼白或冰冷、暈厥或疑似重大血管損傷，立即撥打 911。持續或新發的神經功能異常須立即急診評估；若出現突發肌力下降或症狀迅速惡化，立即撥打 911。"
+      ]
+    },
+    {
+      "item_id": "s13.LU2.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LU2",
+      "path": "cautions_en",
+      "before": [
+        "Infraclavicular fossa; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk)."
+      ],
+      "before_absent": false,
+      "after": [
+        "Infraclavicular fossa; oblique 0.5-0.8 cun laterally. ⚠️ Deep medial insertion contraindicated (pneumothorax risk).",
+        "Traditional reference cited in the course material, Zhen Jiu Jia Yi Jing: excessively deep needling may cause abnormal breathing and inability to eat.",
+        "⚠️ Deep medial or deep perpendicular insertion is strictly contraindicated: it may injure the lung and cause pneumothorax.",
+        "This is a high-risk thoracic region. Avoid perpendicular insertion and deep needling in any direction to reduce the risk of pneumothorax and organ injury. Follow the approved needling technique specified in this card.",
+        "The infraclavicular region is near the lung apex, pleura, and major blood vessels. Deep needling may cause pneumothorax or vascular injury.",
+        "The infraclavicular and adjacent anterior shoulder regions contain major blood vessels and the brachial plexus. Needling may cause bleeding, hematoma, or nerve injury.",
+        "Before needling, assess both sides of the chest and infraclavicular regions for implanted medical devices, including pacemakers, implanted venous access ports, or other implants. Avoid needling into or near these devices. Do not perform local needling if the device location or safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation.",
+        "Stop needle stimulation immediately if unusually severe radiating electric shock-like pain occurs. Call 911 for a rapidly expanding hematoma, uncontrolled bleeding, sudden pallor or coldness of the arm, syncope, or suspected major vascular injury. Persistent or new neurological dysfunction requires immediate emergency department evaluation. Call 911 for sudden muscle weakness or rapidly worsening symptoms."
+      ]
+    },
+    {
+      "item_id": "s13.LU2.contraindications",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "LU2",
+      "path": "contraindications",
+      "before": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "《針灸甲乙經》：刺太深，令人逆息，不能食",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "切勿向內側深刺 —— 氣胸風險（課件明列）",
+        "《針灸甲乙經》教材引文：「刺太深，令人逆息，不能食」。",
+        "⚠️ 嚴禁向內直刺深刺以免刺傷肺臟致氣胸。"
+      ]
+    },
+    {
+      "item_id": "s13.SP21.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "SP21",
+      "path": "cautions_zh",
+      "before": [
+        "嚴禁深刺，以防刺傷肺臟",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "嚴禁深刺，以防刺傷肺臟",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "胸背部針刺可能損傷深部胸膜及肺組織，造成氣胸。皮膚至胸膜的距離因個體解剖、體型及姿勢而異。",
+        "下胸部深刺可能損傷胸膜、肺、膈肌或膈下臟器，包括右側肝臟及左側脾臟。實際解剖關係因個體及呼吸狀態而異。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.SP21.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "SP21",
+      "path": "cautions_en",
+      "before": [
+        "6th intercostal space on mid-axillary line; oblique 0.3-0.5 cun. Deep needling is strictly prohibited, to avoid puncturing the lung.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "6th intercostal space on mid-axillary line; oblique 0.3-0.5 cun. Deep needling is strictly prohibited, to avoid puncturing the lung.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
+        "Needling in the thoracic region may injure the underlying pleura and lung, causing pneumothorax. Skin-to-pleura distance varies with individual anatomy, body habitus, and positioning.",
+        "Deep needling in the lower thoracic region may injure the pleura, lung, diaphragm, or subdiaphragmatic organs, including the liver on the right and spleen on the left. Anatomical relationships vary among individuals and with respiration.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.KI24.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "cautions_zh",
+      "before": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "胸部穴位需嚴格安全審核",
+        "避免深刺，心肺症狀先轉醫療評估。",
+        "⚠️ 嚴禁深刺以免氣胸。",
+        "前胸壁針刺可能損傷胸膜、肺及血管；心臟附近的深部穿刺亦可能造成心臟或心包損傷。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.KI24.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI24",
+      "path": "cautions_en",
+      "before": [
+        "3rd intercostal space; lateral-oblique 0.3-0.5 cun. Chest points require strict safety review.",
+        "Avoid deep needling; refer heart or lung symptoms for medical evaluation first.",
+        "⚠️ Deep insertion contraindicated (pneumothorax risk)."
+      ],
+      "before_absent": false,
+      "after": [
+        "3rd intercostal space; lateral-oblique 0.3-0.5 cun. Chest points require strict safety review.",
+        "Avoid deep needling; refer heart or lung symptoms for medical evaluation first.",
+        "⚠️ Deep insertion contraindicated (pneumothorax risk).",
+        "Anterior chest-wall needling may injure the pleura, lungs, or blood vessels. Deep penetration near the heart may also cause cardiac or pericardial injury.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.KI27.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "cautions_zh",
+      "before": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "鎖骨下胸部高風險區，嚴禁深刺",
+        "需注意氣胸、血管與肺尖風險。胸痛、喘、呼吸困難須先醫療評估。",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "鎖骨下區域鄰近肺尖、胸膜及重要血管，深刺可能造成氣胸或血管損傷。",
+        "針刺前須確認雙側胸部及鎖骨下區域是否有植入式醫療裝置，包括心律調節器、植入式靜脈輸液港或其他植入物。應避開裝置及其鄰近區域；若無法確認位置或安全性，不進行局部針刺。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.KI27.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "KI27",
+      "path": "cautions_en",
+      "before": [
+        "Inferior border of clavicle; lateral-oblique 0.3-0.5 cun. High-risk chest area below the clavicle; deep needling is strictly prohibited.",
+        "Mind the risk to the pleura, vessels and lung apex. Chest pain, wheezing or difficulty breathing needs medical evaluation first.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "Inferior border of clavicle; lateral-oblique 0.3-0.5 cun. High-risk chest area below the clavicle; deep needling is strictly prohibited.",
+        "Mind the risk to the pleura, vessels and lung apex. Chest pain, wheezing or difficulty breathing needs medical evaluation first.",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
+        "The infraclavicular region is near the lung apex, pleura, and major blood vessels. Deep needling may cause pneumothorax or vascular injury.",
+        "Before needling, assess both sides of the chest and infraclavicular regions for implanted medical devices, including pacemakers, implanted venous access ports, or other implants. Avoid needling into or near these devices. Do not perform local needling if the device location or safety cannot be established.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.ST18.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "cautions_zh",
+      "before": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。"
+      ],
+      "before_absent": false,
+      "after": [
+        "⚠️ 深刺可能刺穿肺造成氣胸（課件明列）—— 斜刺 0.3–0.5 吋",
+        "⚠️ 嚴禁直刺深刺以免刺傷肺臟致氣胸。",
+        "前胸壁針刺可能損傷胸膜、肺及血管；心臟附近的深部穿刺亦可能造成心臟或心包損傷。",
+        "避免在乳房植入物及其鄰近區域、局部活動性感染或疑似膿瘍處針刺。疑似乳房膿瘍者須接受醫療評估。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.ST18.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "ST18",
+      "path": "cautions_en",
+      "before": [
+        "5th intercostal space; lateral-oblique 0.3-0.5 cun. ⚠️ Deep needling can puncture the lung and cause pneumothorax (stated in the course text).",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax."
+      ],
+      "before_absent": false,
+      "after": [
+        "5th intercostal space; lateral-oblique 0.3-0.5 cun. ⚠️ Deep needling can puncture the lung and cause pneumothorax (stated in the course text).",
+        "⚠️ Deep perpendicular insertion contraindicated: it can puncture the lung and cause pneumothorax.",
+        "Anterior chest-wall needling may injure the pleura, lungs, or blood vessels. Deep penetration near the heart may also cause cardiac or pericardial injury.",
+        "Avoid needling into or near breast implants, areas of active local infection, or suspected abscesses. Patients with a suspected breast abscess require medical evaluation.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.GB24.cautions_zh",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "cautions_zh",
+      "before": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。"
+      ],
+      "before_absent": false,
+      "after": [
+        "深部為肝膽與胸腔，不可深刺。",
+        "⚠️ 嚴禁深刺以免傷及肝臟（右）或肺臟。",
+        "下胸壁針刺可能損傷胸膜、肺、膈肌及鄰近腹腔臟器，包括右側肝膽及左側脾、胃等臟器；不可依固定臟器位置推定針刺安全性。",
+        "胸背或胸壁針刺期間及針後，若出現新發胸痛、胸背銳痛、呼吸困難、胸悶或持續咳嗽，應立即停止治療並接受急診評估，以排除氣胸或其他胸腔損傷。若執業者懷疑肺部或其他臟器遭穿刺，或患者出現急性呼吸困難、劇烈胸痛、發紺、暈厥、低血壓或症狀迅速惡化，立即撥打 911。不得等待下一次門診或自行駕車。",
+        "症狀可能延遲出現或在針刺後數日內惡化；離開診所後才出現症狀，仍須立即接受急診評估。"
+      ]
+    },
+    {
+      "item_id": "s13.GB24.cautions_en",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "cautions_en",
+      "before": [
+        "7th intercostal space; oblique 0.3-0.5 cun. The liver, gallbladder and thoracic cavity lie deep; do not needle deeply.",
+        "⚠️ Deep insertion contraindicated: it can injure the liver (right) or the lung."
+      ],
+      "before_absent": false,
+      "after": [
+        "7th intercostal space; oblique 0.3-0.5 cun. The liver, gallbladder and thoracic cavity lie deep; do not needle deeply.",
+        "⚠️ Deep insertion contraindicated: it can injure the liver (right) or the lung.",
+        "Fixed organ locations must not be used to infer needling safety.",
+        "New chest pain, sharp chest or back pain, shortness of breath, chest tightness, or persistent cough during or after thoracic acupuncture requires immediate cessation of treatment and emergency department evaluation for possible pneumothorax or other intrathoracic injury. Call 911 immediately if the practitioner suspects lung or other organ puncture, or if the patient develops acute breathing difficulty, severe chest pain, cyanosis, syncope, hypotension, or rapidly worsening symptoms. Do not wait for another appointment or drive yourself.",
+        "Symptoms may develop later or worsen over the following days. Symptoms that occur after leaving the clinic still require immediate emergency evaluation."
+      ]
+    },
+    {
+      "item_id": "s13.GB24.danger",
+      "op": "correct",
+      "file": "data/acupoints/361.json",
+      "record_id": "GB24",
+      "path": "danger",
+      "before": [
+        "Liver and gallbladder lie deep — oblique insertion only."
+      ],
+      "before_absent": false,
+      "after": [
+        "Lower chest-wall needling may injure the pleura, lung, diaphragm, and adjacent abdominal organs, including the liver and gallbladder on the right and the spleen and stomach on the left."
+      ]
+    }
+  ]
+}

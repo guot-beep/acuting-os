@@ -5831,6 +5831,7 @@ function shortTechnique(point) {
   // 修 bug(2026-12-22):內文的 needlingDepthConflict 已經把自相矛盾的危險區穴位 fail-closed,
   // 這一格卻照印第一行(期門印「直刺0.3～0.5寸」)。同一道判斷,兩個地方都要遵守。
   const conflict = needlingDepthConflict(point);
+  if (conflict === "hold") return contentMode === "english" ? "⚠️ Pending safety verification — technique withheld, see below" : "⚠️ 針法尚待安全核對，不顯示（見下方）";
   if (conflict && !conflict.endsWith("-soft")) {
     return contentMode === "english" ? "⚠️ Source conflict — technique withheld, see below" : "⚠️ 來源衝突，不顯示進針數字（見下方）";
   }
@@ -6245,6 +6246,9 @@ function needlingDepthConflict(point) {
   const zhOwn = dropScoped([point.techniqueNotes, point.acumethodZh].filter(Boolean).join(" "));
   const zhText = dropScoped([point.techniqueNotes, point.acumethodZh, point.cautions].filter(Boolean).join(" "));
   const enText = String(point.acumethodEn || "");
+  // 修 bug(2026-12-30,SOL S14-2,安全):針法欄已撤下、寫明「尚未完成安全核對」的穴(天突、廉泉、天窗、翳風、風池、天柱、靈台)。
+  // 欄位裡沒有數字可比,不攔的話考點、研究段裡的舊深度會重新印出來。
+  if (/尚未完成安全核對/.test(zhOwn) || /pending safety verification/i.test(enText)) return "hold";
   if (!zhText || !enText) return null;
   // 修 bug(2026-12-27,安全):中文針法欄裡的「【eLotus/AD 對照】」那行跟英文是同一個來源。拿英文跟它比,等於自己跟自己比,
   // TE15、GB24、KI27、ST18 這些有氣胸風險的穴因此判成「沒有衝突」,英文照印較深的數字(有的還寫直刺)。
@@ -6344,7 +6348,8 @@ function needlingArticle(point) {
   // -soft = 兩份來源確實不一致,但文字裡沒有任何器官風險(多為四肢穴、差距 0.2-0.3 寸)。
   // 這種情況照常顯示數字,只在下面附一句提醒;只有危險區才 fail-closed 藏數字。
   const softConflict = typeof rawConflict === "string" && rawConflict.endsWith("-soft");
-  const depthConflict = softConflict ? null : rawConflict;
+  // hold:針法欄本身就是「尚未完成安全核對」的說明,照印那段,不印「來源衝突」。
+  const depthConflict = softConflict || rawConflict === "hold" ? null : rawConflict;
   if (softConflict) {
     parts.push(contentMode === "english"
       ? "NOTE: the Chinese and English sources give different depth figures for this point; the Chinese figure is the shallower one. Verify before needling."
