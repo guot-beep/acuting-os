@@ -1,0 +1,362 @@
+# S15 等 Ting 核准
+
+SOL 12/31 裁定（SOL_VERDICT_S15.md）。還沒上線。S15 穴位卡 37 穴 90 欄，加 BL11–BL19 脊髓句 18 欄。被換掉的原文在 held_text.json。
+
+## 由我決定、SOL 沒逐字裁的
+
+- 至陰：配穴「隱白、三陰交、京門治胎位不正」撤下，因為三陰交是孕期禁針穴。
+- 至陰：現代研究段整段換成 SOL 的 Cochrane 結論；原文「月經不止灸至陰或放血通常會快速改善」一起撤下。
+- 至陰：「孕期慎用或禁用強刺激」由更嚴格的「孕期不得常規針刺本穴」取代。考點句由我依裁定寫。
+- 至陰、曲骨原本沒有對應英文的安全句，由我補譯。
+- 乳中：配穴與臨床要點改成「本穴僅作解剖定位參考，不用於治療配穴」；英文考點照中文補回。
+
+## 還沒寫的
+
+- S15-4：ST30「滯產」、奇經主治；S15-5 經絡總表背俞穴；S15-6 代赭石。下一輪寫。
+- 曲骨配三陰交「可用於產後暴厥」SOL 沒裁，待問。
+
+## GV15
+
+- **needling**
+  - 線上：直刺0.5～0.8寸。不可向上斜刺或深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度
+  - 改成：本穴鄰近延髓等重要中樞神經結構，禁止向上斜刺及任何方向的深刺。本穴的安全針刺深度與方向尚未完成核對，不提供未核准的操作參數。無法確認安全操作方法時，不得針刺。
+- **acumethod_zh**
+  - 線上：直刺0.5～0.8寸。不可向上斜刺或深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度 ／ 【eLotus/AD 對照】後髮際上 0.5 寸，直刺 0.5-0.8 寸。
+  - 改成：本穴鄰近延髓等重要中樞神經結構，禁止向上斜刺及任何方向的深刺。本穴的安全針刺深度與方向尚未完成核對，不提供未核准的操作參數。無法確認安全操作方法時，不得針刺。
+- **acumethod_en**
+  - 線上：Perpendicular insertion 0.5–0.8 cun in depression 0.5 cun above posterior hairline. CAUTION: STRICTLY AVOID DEEP UPWARD INSERTION TOWARD MEDULLA OBLONGATA.
+  - 改成：This point is located near critical central nervous system structures, including the medulla oblongata. Upward oblique insertion and deep insertion in any direction must be avoided. Safe needling depth and direction have not yet been fully verified; unapproved procedural parameters are not provided. Do not needle this point unless a safe technique has been established. Location: in the depression 0.5 cun above the posterior hairline.
+- **exam_pearl**
+  - 線上：★ 啞門為舌強不語與失語要穴。直刺0.5-0.8寸。⚠️ 嚴禁向上深刺延髓以免危及生命。
+  - 改成：★ 啞門為舌強不語與失語要穴。本穴為高風險穴位，須特別注意延髓及中樞神經損傷風險。禁止向上斜刺及任何方向的深刺；針刺操作參數尚待安全核對。
+- **exam_pearl_en**
+  - 線上：★ Yamen is the primary point for tongue stiffness, aphasia, and voice loss. Perpendicular 0.5-0.8 inch; ⚠️ deep upward insertion toward medulla is STRICTLY FORBIDDEN.
+  - 改成：★ Yamen is the primary point for tongue stiffness, aphasia, and voice loss. High-risk acupuncture point requiring particular attention to the risk of medullary and central nervous system injury. Avoid upward oblique insertion and deep insertion in any direction. Procedural needling parameters remain pending safety verification.
+
+## GV16
+
+- **needling**
+  - 線上：直刺0.5～0.8寸。不可深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度
+  - 改成：本穴鄰近延髓等重要中樞神經結構，禁止向上斜刺及任何方向的深刺。本穴的安全針刺深度與方向尚未完成核對，不提供未核准的操作參數。無法確認安全操作方法時，不得針刺。
+- **acumethod_zh**
+  - 線上：直刺0.5～0.8寸。不可深刺，深部接近延髓，必須嚴格掌握針刺的角度與深度 ／ 【eLotus/AD 對照】枕外粗隆直下凹陷處，直刺 0.5-0.8 寸。
+  - 改成：本穴鄰近延髓等重要中樞神經結構，禁止向上斜刺及任何方向的深刺。本穴的安全針刺深度與方向尚未完成核對，不提供未核准的操作參數。無法確認安全操作方法時，不得針刺。
+- **acumethod_en**
+  - 線上：Perpendicular insertion 0.5–0.8 cun in depression 1 cun above posterior hairline below occipital protuberance. Primary point for wind & head (Fengfu). CAUTION: STRICTLY AVOID DEEP UPWARD INSERTION TOWARD MEDULLA OBLONGATA.
+  - 改成：This point is located near critical central nervous system structures, including the medulla oblongata. Upward oblique insertion and deep insertion in any direction must be avoided. Safe needling depth and direction have not yet been fully verified; unapproved procedural parameters are not provided. Do not needle this point unless a safe technique has been established. Location: in the depression 1 cun above the posterior hairline, below the occipital protuberance.
+- **exam_pearl**
+  - 線上：★ 風府為外風內風第一要穴（「風府祛風清頭目」）。主治頭痛項強、眩暈與中風。直刺0.5-0.8寸，⚠️ 嚴禁向上深刺延髓。
+  - 改成：★ 風府為外風內風第一要穴（「風府祛風清頭目」）。主治頭痛項強、眩暈與中風。本穴為高風險穴位，須特別注意延髓及中樞神經損傷風險。禁止向上斜刺及任何方向的深刺；針刺操作參數尚待安全核對。
+- **exam_pearl_en**
+  - 線上：★ Fengfu is a primary point for dispelling interior/exterior wind, headache, and stroke. Perpendicular 0.5-0.8 inch; ⚠️ deep upward insertion toward medulla is STRICTLY FORBIDDEN.
+  - 改成：★ Fengfu is a primary point for dispelling interior/exterior wind, headache, and stroke. High-risk acupuncture point requiring particular attention to the risk of medullary and central nervous system injury. Avoid upward oblique insertion and deep insertion in any direction. Procedural needling parameters remain pending safety verification.
+
+## ST17
+
+- **combine_points_zh**
+  - 線上：1. 癲癇配伍：足通谷、太沖、絲竹空、乳中 ／ 原理：此配伍旨在疏肝洩熱、熄風止痙。癲癇發作與肝陽上亢、風熱內動密切相關。 ／ 足通谷: 膽經原穴，瀉肝膽實火。 ／ 太沖: 肝經原穴，瀉肝火，平肝熄風。 ／ 絲竹空: 三焦經經穴，具有疏通三焦，泄熱的作用，協助熄風。 ／ 乳中:  雖然與癲癇病竈關係較間接，但其可疏通胸部經絡，調和氣血，輔助其他穴位，協同平肝熄風，穩定病情。  乳中穴的加入，可能與癲癇發作時可能伴隨胸悶氣促等症狀有關，藉此緩解症狀。 ／ 2. 性冷淡配伍：乳中、會陰、會陽、京門 ／ 原理：此配伍旨在疏通任脈、督脈，調和氣血，溫補腎陽。性冷淡常與腎陽虛、氣血不足有關。 ／ 乳中:  可通調胸部氣血，與任脈經絡相關，協調臟腑功能，間接影響性功能。 ／ 會陰: 任脈與督脈交會穴，貫通陰陽，調和氣血。 ／ 會陽: 督脈穴位，溫補腎陽。 ／ 京門: 腎經經穴，溫補腎氣。 ／ 3. 產後出血配伍：乳中、會陰 ／ 原理：此配伍旨在止血，調和氣血。產後出血常與血瘀氣虛有關。 ／ 乳中:  可能通過調和氣血，間接促進凝血功能。 ／ 會陰:  任脈與督脈交會穴，具有止血作用，並能調和氣血。此配伍重點在於會陰穴的止血功效，乳中穴的作用相對次要，可能輔助氣血的運行，減少出血。
+  - 改成：本穴僅作解剖定位參考，不用於治療配穴。
+- **combine_points_en**
+  - 線上：1. paired with : 、、、 : paired with 、。、。 : ，。 : ，，。 : ，，，。 : ，，，，，。 ，，。 2. paired with : 、、、 : paired with 、，，。、。 : ，，，。 : ，，。 : ，。 : ，。 3. paired with : 、 : paired with ，。。 : ，。 : ，，。 paired with ，，，。
+  - 改成：This point is an anatomical landmark only and is not used in treatment point combinations.
+- **clinical_pearls**
+  - 線上：
+    - 1. 癲癇配伍：足通谷、太沖、絲竹空、乳中
+    - 原理：此配伍旨在疏肝洩熱、熄風止痙。癲癇發作與肝陽上亢、風熱內動密切相關。
+    - 足通谷: 膽經原穴，瀉肝膽實火。
+    - 太沖: 肝經原穴，瀉肝火，平肝熄風。
+    - 絲竹空: 三焦經經穴，具有疏通三焦，泄熱的作用，協助熄風。
+    - 乳中:  雖然與癲癇病竈關係較間接，但其可疏通胸部經絡，調和氣血，輔助其他穴位，協同平肝熄風，穩定病情。  乳中穴的加入，可能與癲癇發作時可能伴隨胸悶氣促等症狀有關，藉此緩解症狀。
+    - 2. 性冷淡配伍：乳中、會陰、會陽、京門
+    - 原理：此配伍旨在疏通任脈、督脈，調和氣血，溫補腎陽。性冷淡常與腎陽虛、氣血不足有關。
+    - 乳中:  可通調胸部氣血，與任脈經絡相關，協調臟腑功能，間接影響性功能。
+    - 會陰: 任脈與督脈交會穴，貫通陰陽，調和氣血。
+    - 會陽: 督脈穴位，溫補腎陽。
+    - 京門: 腎經經穴，溫補腎氣。
+    - 3. 產後出血配伍：乳中、會陰
+    - 原理：此配伍旨在止血，調和氣血。產後出血常與血瘀氣虛有關。
+    - 乳中:  可能通過調和氣血，間接促進凝血功能。
+    - 會陰:  任脈與督脈交會穴，具有止血作用，並能調和氣血。此配伍重點在於會陰穴的止血功效，乳中穴的作用相對次要，可能輔助氣血的運行，減少出血。
+  - 改成：
+    - 本穴僅作解剖定位參考，不用於治療配穴。
+- **cautions_zh**
+  - 線上：
+    - ⚠️⚠️ 絕對禁針、禁灸、禁任何治療操作（課件原文：Contraindicated. NEVER needled or treated.）
+    - 乳中僅作為量取胸腹部穴位的體表標誌
+    - ⚠️ 本穴禁針禁灸（乳中穴正對乳頭，解剖學上嚴禁針刺與施灸，僅作為體表標誌）。
+    - 新發自發性血性乳頭溢液、乳頭內陷或乳房皮膚橘皮樣變，須儘速接受乳房專科或其他適當醫療評估，以排除惡性腫瘤及其他乳房疾病。不得以針灸或局部治療延誤診斷。
+  - 改成：
+    - ⚠️⚠️ 絕對禁針、禁灸、禁任何治療操作（課件原文：Contraindicated. NEVER needled or treated.）
+    - 乳中僅作為量取胸腹部穴位的體表標誌
+    - ⚠️ 本穴禁針禁灸（乳中穴正對乳頭，解剖學上嚴禁針刺與施灸，僅作為體表標誌）。
+    - 新發自發性血性乳頭溢液、乳頭內陷或乳房皮膚橘皮樣變，須儘速接受乳房專科或其他適當醫療評估，以排除惡性腫瘤及其他乳房疾病。不得以針灸或局部治療延誤診斷。
+    - 乳中（ST17）位於乳頭中央，僅作為解剖定位參考，不作治療穴位使用。禁針、禁灸，不得以本穴進行治療性點按或其他穴位刺激。
+    - 乳房出現紅、腫、熱、痛並伴發燒，或疑似乳房膿瘍時，應於當日接受醫療評估。若迅速惡化並出現意識改變、昏厥或嚴重呼吸困難，應立即撥打 911。新發且持續的乳房腫塊、異常乳頭分泌物、乳頭凹陷或皮膚異常變化，應儘速接受醫療評估。不得以乳中穴刺激取代診斷或治療。
+- **cautions_en**
+  - 線上：
+    - ⚠️⚠️ Absolutely no needling, moxibustion, or treatment of any kind (course text: "Contraindicated. NEVER needled or treated.").
+    - Used exclusively as a surface anatomical landmark for measuring chest and abdominal cun distances.
+    - Anatomically centered on the nipple: strictly forbidden for needling, moxibustion, or any therapeutic manipulation.
+    - New spontaneous bloody nipple discharge, new nipple retraction, or peau d’orange changes of the breast skin warrant prompt evaluation by a breast specialist or other appropriate medical clinician to exclude malignancy and other breast diseases. Acupuncture or local treatments must not delay diagnosis.
+  - 改成：
+    - ⚠️⚠️ Absolutely no needling, moxibustion, or treatment of any kind (course text: "Contraindicated. NEVER needled or treated.").
+    - Used exclusively as a surface anatomical landmark for measuring chest and abdominal cun distances.
+    - Anatomically centered on the nipple: strictly forbidden for needling, moxibustion, or any therapeutic manipulation.
+    - New spontaneous bloody nipple discharge, new nipple retraction, or peau d’orange changes of the breast skin warrant prompt evaluation by a breast specialist or other appropriate medical clinician to exclude malignancy and other breast diseases. Acupuncture or local treatments must not delay diagnosis.
+    - ST17 (Ruzhong) is located at the center of the nipple and serves solely as an anatomical reference landmark, not as a therapeutic acupuncture point. Needling, moxibustion, therapeutic acupressure, and other point-directed stimulation must not be performed at this point.
+    - Breast redness, swelling, warmth, or pain accompanied by fever, or a suspected breast abscess, requires same-day medical evaluation. If symptoms rapidly deteriorate with altered mental status, collapse, or severe breathing difficulty, call 911 immediately. A new persistent breast lump, abnormal nipple discharge, new nipple retraction, or unusual skin changes requires prompt medical evaluation. ST17 stimulation must not replace medical diagnosis or treatment.
+- **exam_pearl_en**
+  - 線上：「」 ——  NEVER needled or treated。（）。。
+  - 改成：One of the few absolutely forbidden points on the body; the course text says NEVER needled or treated. It exists only for location: the line between the nipples is a reference for measuring points on the chest and abdomen. A must-know safety question.
+- **modern_research_zh**
+  - 線上：乳中穴有通乳、理氣、調節內分泌等功效，主治乳汁不足、乳房脹痛、乳癰、乳腺炎、月經不調、痛經、更年期綜合徵等症。 ／ 乳中穴的具體功效與主治如下： ／ 通乳：乳中穴位於乳房正中，是乳腺經絡的起始穴位，刺激乳中穴可以疏通乳腺經絡，促進乳汁分泌。 ／ 理氣：乳中穴位於胸部，肺經所在，肺主氣，乳中穴可以理氣化痰、宣肺通氣，適用於乳汁不足、乳房脹痛等症。 ／ 調節內分泌：乳中穴有調節內分泌的作用，適用於月經不調、痛經、更年期綜合徵等症。
+  - 改成：（撤下，留空）
+- **modern_research_en**
+  - 線上：、、，、、、、、、。 ／ ： ／ ：，，，。 ／ ：，，，、，、。 ／ ：，、、。
+  - 改成：（撤下，留空）
+- **massage_zh**
+  - 線上：乳中穴按摩方法： ／ 準備： 放鬆心情，選擇舒適的姿勢，例如坐姿或仰臥。 ／ 定位： 找到胸部乳頭正中位置。 ／ 按摩： 使用大拇指指腹，輕柔地點按乳中穴1~3分鐘。 ／ 力度： 按摩力度以舒適為準，不要過於用力。 ／ 時間： 可根據個人情況調整按摩時間，建議每天按摩1~2次。 ／ 呼吸： 按摩過程中，保持自然呼吸。 ／ 注意事項： ／ 孕婦、經期女性、乳腺炎患者應避免按摩乳中穴。 ／ 如果按摩過程中出現不適，應立即停止按摩。 ／ 若有其他疾病，請諮詢醫生後再進行按摩。
+  - 改成：（撤下，留空）
+- **massage_en**
+  - 線上：： ： ， ， 。 ： 。 ： ， 1~3 minutes。 ： ， 。 ： ， 1~2 。 ： ， 。 ： 、 、 。 ， 。 ， 。
+  - 改成：（撤下，留空）
+
+## BL67
+
+- **functions_zh**
+  - 線上：
+    - 矯正胎位
+    - 清頭明目
+    - 祛風泄熱
+  - 改成：
+    - 臀位妊娠的輔助艾灸研究
+    - 清頭明目
+    - 祛風泄熱
+- **indications_zh**
+  - 線上：
+    - 胎位不正
+    - 難產
+    - 頭痛
+    - 目赤
+    - 鼻塞
+  - 改成：
+    - 臀位妊娠的輔助艾灸研究
+    - 頭痛
+    - 目赤
+    - 鼻塞
+- **disease_tags_zh**
+  - 線上：
+    - 胎位不正
+    - 難產
+    - 頭痛
+    - 目痛
+    - 鼻塞鼻衄
+    - 頭面五官疾病
+    - 神經系統疾病
+    - 泌尿生殖系統疾病
+    - 頭痛偏頭痛
+    - 眼科病症
+    - 鼻炎鼻塞
+  - 改成：
+    - 臀位妊娠的輔助艾灸研究
+    - 頭痛
+    - 目痛
+    - 鼻塞鼻衄
+    - 頭面五官疾病
+    - 神經系統疾病
+    - 泌尿生殖系統疾病
+    - 頭痛偏頭痛
+    - 眼科病症
+    - 鼻炎鼻塞
+- **point_identity_zh**
+  - 線上：
+    - 井穴
+    - 金穴（五輸穴/母穴）
+    - 矯正胎位第一要穴（至陰灸）
+  - 改成：
+    - 井穴
+    - 金穴（五輸穴/母穴）
+    - 臀位妊娠的輔助艾灸研究
+- **functions_en**
+  - 線上：
+    - Correct fetal position
+    - Clear head & brighten eyes
+    - Dispel wind & drain heat
+  - 改成：
+    - Adjunctive moxibustion for breech presentation
+    - Clear head & brighten eyes
+    - Dispel wind & drain heat
+- **indications_en**
+  - 線上：
+    - Breech / malposition of fetus
+    - Difficult labor
+    - Headache
+    - Red eyes
+    - Nasal congestion
+  - 改成：
+    - Adjunctive moxibustion for breech presentation
+    - Headache
+    - Red eyes
+    - Nasal congestion
+- **disease_tags_en**
+  - 線上：
+    - Malposition of the Fetus
+    - Difficult Labor
+    - Headache
+    - Eye Pain
+    - Nasal Congestion with Epistaxis
+    - Head, Face & Sensory Disorders
+    - Neurological Disorders
+    - Genitourinary Disorders
+    - Headache & Migraine
+    - Ophthalmic disorders
+    - Rhinitis & Nasal congestion
+  - 改成：
+    - Adjunctive moxibustion for breech presentation
+    - Headache
+    - Eye Pain
+    - Nasal Congestion with Epistaxis
+    - Head, Face & Sensory Disorders
+    - Neurological Disorders
+    - Genitourinary Disorders
+    - Headache & Migraine
+    - Ophthalmic disorders
+    - Rhinitis & Nasal congestion
+- **point_identity_en**
+  - 線上：
+    - Jing-Well point
+    - Metal point (Five-Shu, Mother/Tonification)
+    - Primary point for correcting breech fetal presentation (Moxa Zhiyin)
+  - 改成：
+    - Jing-Well point
+    - Metal point (Five-Shu, Mother/Tonification)
+    - Adjunctive moxibustion for breech presentation
+- **acumethod_en**
+  - 線上：Subcutaneous insertion 0.1 cun, or moxibustion. Jing-Well (Metal) point. Primary point for breech fetal presentation.
+  - 改成：Subcutaneous insertion 0.1 cun, or moxibustion. Jing-Well (Metal) point. During pregnancy, follow the pregnancy restrictions in the safety section.
+- **exam_pearl**
+  - 線上：★ 至陰為井穴（金）。矯正胎位第一要穴（至陰艾灸溫灸）。淺刺0.1寸或艾灸。
+  - 改成：★ 至陰為井穴（金）。臀位妊娠的輔助艾灸僅限產科團隊評估後，詳見安全提醒；孕期不得常規針刺本穴或用於催產。
+- **exam_pearl_en**
+  - 線上：★ Zhiyin is the Jing-Well (Metal) point. Primary point on the body for correcting breech fetal presentation via moxibustion. Subcutaneous 0.1 inch or moxa.
+  - 改成：★ Zhiyin is the Jing-Well (Metal) point. Adjunctive moxibustion for breech presentation may be considered only after obstetric assessment; see the safety section. Routine needling of this point and its use for labor induction are not permitted during pregnancy.
+- **modern_research_zh**
+  - 線上：本穴道為膀胱經井穴。在古代，灸至陰穴是能可以讓產婦正常生產的方法之一。因此，至陰穴是一個婦科要穴。凡是月經不止的人，只要灸至陰穴，或在此穴道放血，通常會快速改善。 ／ 雖然位於腳趾頭，但是卻可以改善頭痛、鼻塞，有機會的時候可以體驗一下。
+  - 改成：中等確定性的研究證據顯示，在常規產科照護之外，妊娠未滿37週開始的艾灸可能降低單胎臀位妊娠在出生時仍為非頭位的機率，但對剖腹產率可能幾乎沒有影響。其不良事件及對外倒轉術需求的影響仍不確定，不得取代常規產科照護。
+- **modern_research_en**
+  - 線上：。，。，。，，，。 ／ ，、，。
+  - 改成：Moderate-certainty evidence suggests that moxibustion initiated before 37 weeks of gestation, alongside usual obstetric care, probably reduces non-cephalic presentation at birth in singleton breech pregnancies, but probably makes little or no difference to cesarean delivery rates. Its effects on adverse events and the need for external cephalic version remain uncertain. It must not replace usual obstetric care.
+- **clinical_pearls**
+  - 線上：
+    - 1. 至陰穴配太沖穴、百會穴治頭痛：
+    - 原理：頭痛多因肝陽上亢、氣血瘀滯或風邪上擾引起。至陰穴瀉膀胱經之熱，通利經脈；太沖穴為肝經原穴，瀉肝火，平肝陽；百會穴為督脈之穴，為諸陽之會，能調和氣血，疏通經絡。三穴合用，能清瀉肝火，疏通經絡，從而緩解頭痛。
+    - 2. 至陰穴配隱白穴、三陰交穴、京門穴緩解治療胎位不正：
+    - 原理：胎位不正與胞宮氣血運行不暢有關。至陰穴瀉熱通經；隱白穴為足太陰脾經之原穴，補脾益氣，健運脾胃；三陰交穴為肝、脾、腎三經交會穴，調和氣血，理氣活血；京門穴為膽經經氣出入之處，通調氣機。此組配穴，旨在疏通經絡，調和氣血，促進胎兒順利轉位。
+    - 3. 氣血虛弱者，配足三里、腎俞：
+    - 原理：氣血虛弱者，需補益氣血。足三里為胃經合穴，具有補脾益氣，強壯身體的功能；腎俞穴為腎經背俞穴，補益腎氣，腎主骨生髓，與氣血生成密切相關。與至陰穴配合，可起到補益氣血，調理臟腑的作用，適合氣血虛弱導致的相關症狀。
+    - 4. 氣機鬱滯者，配肝俞、行間、足三里：
+    - 原理：氣機鬱滯常表現為胸悶、腹脹等症狀。肝俞穴為肝經背俞穴，疏肝理氣；行間穴為肝經瀉穴，瀉肝火，行氣活血；足三里補脾益氣，健運脾胃，有助於化解氣滯。此組配穴，通過疏肝理氣，健脾益胃，以達到調暢氣機的目的。
+  - 改成：
+    - 1. 至陰穴配太沖穴、百會穴治頭痛：
+    - 原理：頭痛多因肝陽上亢、氣血瘀滯或風邪上擾引起。至陰穴瀉膀胱經之熱，通利經脈；太沖穴為肝經原穴，瀉肝火，平肝陽；百會穴為督脈之穴，為諸陽之會，能調和氣血，疏通經絡。三穴合用，能清瀉肝火，疏通經絡，從而緩解頭痛。
+    - 2. 氣血虛弱者，配足三里、腎俞：
+    - 原理：氣血虛弱者，需補益氣血。足三里為胃經合穴，具有補脾益氣，強壯身體的功能；腎俞穴為腎經背俞穴，補益腎氣，腎主骨生髓，與氣血生成密切相關。與至陰穴配合，可起到補益氣血，調理臟腑的作用，適合氣血虛弱導致的相關症狀。
+    - 3. 氣機鬱滯者，配肝俞、行間、足三里：
+    - 原理：氣機鬱滯常表現為胸悶、腹脹等症狀。肝俞穴為肝經背俞穴，疏肝理氣；行間穴為肝經瀉穴，瀉肝火，行氣活血；足三里補脾益氣，健運脾胃，有助於化解氣滯。此組配穴，通過疏肝理氣，健脾益胃，以達到調暢氣機的目的。
+- **combine_points_zh**
+  - 線上：1. 至陰穴配太沖穴、百會穴治頭痛： ／ 原理：頭痛多因肝陽上亢、氣血瘀滯或風邪上擾引起。至陰穴瀉膀胱經之熱，通利經脈；太沖穴為肝經原穴，瀉肝火，平肝陽；百會穴為督脈之穴，為諸陽之會，能調和氣血，疏通經絡。三穴合用，能清瀉肝火，疏通經絡，從而緩解頭痛。 ／ 2. 至陰穴配隱白穴、三陰交穴、京門穴緩解治療胎位不正： ／ 原理：胎位不正與胞宮氣血運行不暢有關。至陰穴瀉熱通經；隱白穴為足太陰脾經之原穴，補脾益氣，健運脾胃；三陰交穴為肝、脾、腎三經交會穴，調和氣血，理氣活血；京門穴為膽經經氣出入之處，通調氣機。此組配穴，旨在疏通經絡，調和氣血，促進胎兒順利轉位。 ／ 3. 氣血虛弱者，配足三里、腎俞： ／ 原理：氣血虛弱者，需補益氣血。足三里為胃經合穴，具有補脾益氣，強壯身體的功能；腎俞穴為腎經背俞穴，補益腎氣，腎主骨生髓，與氣血生成密切相關。與至陰穴配合，可起到補益氣血，調理臟腑的作用，適合氣血虛弱導致的相關症狀。 ／ 4. 氣機鬱滯者，配肝俞、行間、足三里： ／ 原理：氣機鬱滯常表現為胸悶、腹脹等症狀。肝俞穴為肝經背俞穴，疏肝理氣；行間穴為肝經瀉穴，瀉肝火，行氣活血；足三里補脾益氣，健運脾胃，有助於化解氣滯。此組配穴，通過疏肝理氣，健脾益胃，以達到調暢氣機的目的。
+  - 改成：1. 至陰穴配太沖穴、百會穴治頭痛： ／ 原理：頭痛多因肝陽上亢、氣血瘀滯或風邪上擾引起。至陰穴瀉膀胱經之熱，通利經脈；太沖穴為肝經原穴，瀉肝火，平肝陽；百會穴為督脈之穴，為諸陽之會，能調和氣血，疏通經絡。三穴合用，能清瀉肝火，疏通經絡，從而緩解頭痛。 ／ 2. 氣血虛弱者，配足三里、腎俞： ／ 原理：氣血虛弱者，需補益氣血。足三里為胃經合穴，具有補脾益氣，強壯身體的功能；腎俞穴為腎經背俞穴，補益腎氣，腎主骨生髓，與氣血生成密切相關。與至陰穴配合，可起到補益氣血，調理臟腑的作用，適合氣血虛弱導致的相關症狀。 ／ 3. 氣機鬱滯者，配肝俞、行間、足三里： ／ 原理：氣機鬱滯常表現為胸悶、腹脹等症狀。肝俞穴為肝經背俞穴，疏肝理氣；行間穴為肝經瀉穴，瀉肝火，行氣活血；足三里補脾益氣，健運脾胃，有助於化解氣滯。此組配穴，通過疏肝理氣，健脾益胃，以達到調暢氣機的目的。
+- **contraindications**
+  - 線上：
+    - 孕期、胎位不正或分娩相關用途必須由合格醫療/中醫專業人員評估
+    - 高危妊娠、出血、腹痛或胎動異常需立即就醫。
+    - 孕期慎用或禁用強刺激
+    - 胎位調整相關用法需由受訓專業人員評估。
+  - 改成：
+    - 孕期、胎位不正或分娩相關用途必須由合格醫療/中醫專業人員評估
+    - 高危妊娠、出血、腹痛或胎動異常需立即就醫。
+    - 孕期不得常規針刺本穴或使用本穴催產。臀位妊娠相關艾灸僅可於產科團隊確認胎位、孕週、母胎狀況及排除相關禁忌後，由受訓且具適當資格的專業人員指導。不得自行施作或延誤產科評估、外倒轉術及分娩計畫。
+    - 孕期出現陰道出血、疑似破水、持續或嚴重腹痛、胎動減少或異常時，應立即聯絡產科團隊並接受評估；若有大量出血、昏厥或疑似生命危險，立即撥打911。
+    - 傳統中醫教材記載本穴與難產、滯產相關的歷史用途，僅供傳統理論及考試學習，不構成現代臨床催產或難產處置建議。疑似產程異常須立即由產科團隊評估。
+- **cautions_zh**
+  - 線上：
+    - 孕期、胎位不正或分娩相關用途必須由合格醫療/中醫專業人員評估
+    - 高危妊娠、出血、腹痛或胎動異常需立即就醫。
+    - 孕期慎用或禁用強刺激
+    - 胎位調整相關用法需由受訓專業人員評估。
+  - 改成：
+    - 孕期、胎位不正或分娩相關用途必須由合格醫療/中醫專業人員評估
+    - 高危妊娠、出血、腹痛或胎動異常需立即就醫。
+    - 孕期不得常規針刺本穴或使用本穴催產。臀位妊娠相關艾灸僅可於產科團隊確認胎位、孕週、母胎狀況及排除相關禁忌後，由受訓且具適當資格的專業人員指導。不得自行施作或延誤產科評估、外倒轉術及分娩計畫。
+    - 孕期出現陰道出血、疑似破水、持續或嚴重腹痛、胎動減少或異常時，應立即聯絡產科團隊並接受評估；若有大量出血、昏厥或疑似生命危險，立即撥打911。
+    - 傳統中醫教材記載本穴與難產、滯產相關的歷史用途，僅供傳統理論及考試學習，不構成現代臨床催產或難產處置建議。疑似產程異常須立即由產科團隊評估。
+- **cautions_en**
+  - 線上：（撤下，留空）
+  - 改成：
+    - Any use related to pregnancy, fetal malposition, or labor must be assessed by qualified medical and acupuncture professionals.
+    - High-risk pregnancy, bleeding, abdominal pain, or abnormal fetal movement requires immediate medical care.
+    - Routine needling of this point and its use for labor induction are not permitted during pregnancy under this system's safety policy. Moxibustion for breech presentation may only be considered after the obstetric team has confirmed fetal presentation, gestational age, maternal and fetal status, and excluded relevant contraindications, under the guidance of an appropriately qualified and trained practitioner. Do not self-administer or delay obstetric assessment, external cephalic version, or delivery planning.
+    - Vaginal bleeding, suspected rupture of membranes, persistent or severe abdominal pain, or reduced or abnormal fetal movement during pregnancy requires immediate contact with the obstetric team and assessment. Call 911 immediately for heavy bleeding, collapse, or suspected life-threatening complications.
+    - Traditional Chinese medicine textbooks describe historical uses of this point in difficult or prolonged labor. These references are provided for traditional theory and examination study only and do not constitute modern clinical recommendations for labor induction or management of difficult labor. Suspected abnormal labor progression requires immediate obstetric assessment.
+- **cautions**
+  - 線上：孕婦慎用，常用於矯正胎位（艾灸）。
+  - 改成：孕期不得常規針刺本穴或使用本穴催產。
+
+## CV2
+
+- **clinical_pearls**
+  - 線上：
+    - 曲骨穴位於下腹部，任脈之穴，為任脈與足厥陰肝經交會處，具有溫腎壯陽、利水通淋、調經止帶等功效。其配伍多與下焦臟腑功能相關，主要針對泌尿生殖系統及婦科疾病。
+    - 1. 泌尿系統疾病:
+    - 曲骨配三陰交、膀胱俞:  此組配伍針對遺尿、膀胱炎等。曲骨溫腎利水，三陰交滋養肝腎，膀胱俞調節膀胱氣化功能，三者協同作用，達到標本兼治的效果。原理在於溫補腎氣，促進膀胱氣化，利水消腫，改善膀胱炎症及尿液控制能力。
+    - 曲骨配腎俞、志室、大赫、關元、命門: 此組配伍針對腎氣虛型陽痿、遺精。腎俞、志室、大赫、關元、命門皆為腎經要穴，與曲骨共同溫補腎陽，提升腎臟功能，從根本解決腎氣虛弱所致的性功能障礙。
+    - 曲骨配膀胱俞、腎俞、次髎、陰陵泉、蠡溝:  此組配伍針對陽痿、遺精、癃閉、淋症、陰癢、濕疹、帶下（濕熱下注）。除了溫補腎陽，更加入了清利濕熱的穴位，如陰陵泉、蠡溝，以解決濕熱下注導致的泌尿生殖系統炎症。
+    - 曲骨配中極、關元、腎俞: 此組配伍針對腎虛、遺尿、小便不利。中極、關元為任脈要穴，與腎俞、曲骨共同溫補腎氣，改善腎臟的氣化功能，從而改善尿液排出。
+    - 2. 婦科疾病:
+    - 曲骨配血海、風市: 此組配伍針對外陰濕癢。曲骨理氣活血，血海、風市疏通經絡，調節氣血運行，改善局部血液循環，消除濕熱。
+    - 曲骨配三陰交: 此組配伍有強陰醒神的作用，可用於產後暴厥。三陰交滋陰補血，與曲骨共同溫補腎陽，調節陰陽平衡，恢復身體元氣。
+    - 曲骨配魚際: 此組配伍有養陰瀉熱的作用，可用於陰汗如水流。魚際瀉肺經之熱，曲骨溫補腎陽，協同作用調節陰陽平衡，減少陰汗分泌。
+    - 曲骨配中極、肩井: 此組配伍有行氣通絡、強陰壯陽的作用，可用於難產、胞衣不下、宮縮無力、產門不開等。此組配伍行氣活血，促進子宮收縮及產程進展。
+    - 曲骨配關元、命門、陰交: 此組配伍針對宮寒不孕、痛經。此組配伍溫補腎陽，調理衝任二脈，改善子宮血液循環，調節內分泌，從而改善宮寒及痛經。
+  - 改成：
+    - 曲骨穴位於下腹部，任脈之穴，為任脈與足厥陰肝經交會處，具有溫腎壯陽、利水通淋、調經止帶等功效。其配伍多與下焦臟腑功能相關，主要針對泌尿生殖系統及婦科疾病。
+    - 1. 泌尿系統疾病:
+    - 曲骨配三陰交、膀胱俞:  此組配伍針對遺尿、膀胱炎等。曲骨溫腎利水，三陰交滋養肝腎，膀胱俞調節膀胱氣化功能，三者協同作用，達到標本兼治的效果。原理在於溫補腎氣，促進膀胱氣化，利水消腫，改善膀胱炎症及尿液控制能力。
+    - 曲骨配腎俞、志室、大赫、關元、命門: 此組配伍針對腎氣虛型陽痿、遺精。腎俞、志室、大赫、關元、命門皆為腎經要穴，與曲骨共同溫補腎陽，提升腎臟功能，從根本解決腎氣虛弱所致的性功能障礙。
+    - 曲骨配膀胱俞、腎俞、次髎、陰陵泉、蠡溝:  此組配伍針對陽痿、遺精、癃閉、淋症、陰癢、濕疹、帶下（濕熱下注）。除了溫補腎陽，更加入了清利濕熱的穴位，如陰陵泉、蠡溝，以解決濕熱下注導致的泌尿生殖系統炎症。
+    - 曲骨配中極、關元、腎俞: 此組配伍針對腎虛、遺尿、小便不利。中極、關元為任脈要穴，與腎俞、曲骨共同溫補腎氣，改善腎臟的氣化功能，從而改善尿液排出。
+    - 2. 婦科疾病:
+    - 曲骨配血海、風市: 此組配伍針對外陰濕癢。曲骨理氣活血，血海、風市疏通經絡，調節氣血運行，改善局部血液循環，消除濕熱。
+    - 曲骨配三陰交: 此組配伍有強陰醒神的作用，可用於產後暴厥。三陰交滋陰補血，與曲骨共同溫補腎陽，調節陰陽平衡，恢復身體元氣。
+    - 曲骨配魚際: 此組配伍有養陰瀉熱的作用，可用於陰汗如水流。魚際瀉肺經之熱，曲骨溫補腎陽，協同作用調節陰陽平衡，減少陰汗分泌。
+    - 曲骨配關元、命門、陰交: 此組配伍針對宮寒不孕、痛經。此組配伍溫補腎陽，調理衝任二脈，改善子宮血液循環，調節內分泌，從而改善宮寒及痛經。
+- **combine_points_zh**
+  - 線上：曲骨穴位於下腹部，任脈之穴，為任脈與足厥陰肝經交會處，具有溫腎壯陽、利水通淋、調經止帶等功效。其配伍多與下焦臟腑功能相關，主要針對泌尿生殖系統及婦科疾病。 ／ 1. 泌尿系統疾病: ／ 曲骨配三陰交、膀胱俞:  此組配伍針對遺尿、膀胱炎等。曲骨溫腎利水，三陰交滋養肝腎，膀胱俞調節膀胱氣化功能，三者協同作用，達到標本兼治的效果。原理在於溫補腎氣，促進膀胱氣化，利水消腫，改善膀胱炎症及尿液控制能力。 ／ 曲骨配腎俞、志室、大赫、關元、命門: 此組配伍針對腎氣虛型陽痿、遺精。腎俞、志室、大赫、關元、命門皆為腎經要穴，與曲骨共同溫補腎陽，提升腎臟功能，從根本解決腎氣虛弱所致的性功能障礙。 ／ 曲骨配膀胱俞、腎俞、次髎、陰陵泉、蠡溝:  此組配伍針對陽痿、遺精、癃閉、淋症、陰癢、濕疹、帶下（濕熱下注）。除了溫補腎陽，更加入了清利濕熱的穴位，如陰陵泉、蠡溝，以解決濕熱下注導致的泌尿生殖系統炎症。 ／ 曲骨配中極、關元、腎俞: 此組配伍針對腎虛、遺尿、小便不利。中極、關元為任脈要穴，與腎俞、曲骨共同溫補腎氣，改善腎臟的氣化功能，從而改善尿液排出。 ／ 2. 婦科疾病: ／ 曲骨配血海、風市: 此組配伍針對外陰濕癢。曲骨理氣活血，血海、風市疏通經絡，調節氣血運行，改善局部血液循環，消除濕熱。 ／ 曲骨配三陰交: 此組配伍有強陰醒神的作用，可用於產後暴厥。三陰交滋陰補血，與曲骨共同溫補腎陽，調節陰陽平衡，恢復身體元氣。 ／ 曲骨配魚際: 此組配伍有養陰瀉熱的作用，可用於陰汗如水流。魚際瀉肺經之熱，曲骨溫補腎陽，協同作用調節陰陽平衡，減少陰汗分泌。 ／ 曲骨配中極、肩井: 此組配伍有行氣通絡、強陰壯陽的作用，可用於難產、胞衣不下、宮縮無力、產門不開等。此組配伍行氣活血，促進子宮收縮及產程進展。 ／ 曲骨配關元、命門、陰交: 此組配伍針對宮寒不孕、痛經。此組配伍溫補腎陽，調理衝任二脈，改善子宮血液循環，調節內分泌，從而改善宮寒及痛經。
+  - 改成：曲骨穴位於下腹部，任脈之穴，為任脈與足厥陰肝經交會處，具有溫腎壯陽、利水通淋、調經止帶等功效。其配伍多與下焦臟腑功能相關，主要針對泌尿生殖系統及婦科疾病。 ／ 1. 泌尿系統疾病: ／ 曲骨配三陰交、膀胱俞:  此組配伍針對遺尿、膀胱炎等。曲骨溫腎利水，三陰交滋養肝腎，膀胱俞調節膀胱氣化功能，三者協同作用，達到標本兼治的效果。原理在於溫補腎氣，促進膀胱氣化，利水消腫，改善膀胱炎症及尿液控制能力。 ／ 曲骨配腎俞、志室、大赫、關元、命門: 此組配伍針對腎氣虛型陽痿、遺精。腎俞、志室、大赫、關元、命門皆為腎經要穴，與曲骨共同溫補腎陽，提升腎臟功能，從根本解決腎氣虛弱所致的性功能障礙。 ／ 曲骨配膀胱俞、腎俞、次髎、陰陵泉、蠡溝:  此組配伍針對陽痿、遺精、癃閉、淋症、陰癢、濕疹、帶下（濕熱下注）。除了溫補腎陽，更加入了清利濕熱的穴位，如陰陵泉、蠡溝，以解決濕熱下注導致的泌尿生殖系統炎症。 ／ 曲骨配中極、關元、腎俞: 此組配伍針對腎虛、遺尿、小便不利。中極、關元為任脈要穴，與腎俞、曲骨共同溫補腎氣，改善腎臟的氣化功能，從而改善尿液排出。 ／ 2. 婦科疾病: ／ 曲骨配血海、風市: 此組配伍針對外陰濕癢。曲骨理氣活血，血海、風市疏通經絡，調節氣血運行，改善局部血液循環，消除濕熱。 ／ 曲骨配三陰交: 此組配伍有強陰醒神的作用，可用於產後暴厥。三陰交滋陰補血，與曲骨共同溫補腎陽，調節陰陽平衡，恢復身體元氣。 ／ 曲骨配魚際: 此組配伍有養陰瀉熱的作用，可用於陰汗如水流。魚際瀉肺經之熱，曲骨溫補腎陽，協同作用調節陰陽平衡，減少陰汗分泌。 ／ 曲骨配關元、命門、陰交: 此組配伍針對宮寒不孕、痛經。此組配伍溫補腎陽，調理衝任二脈，改善子宮血液循環，調節內分泌，從而改善宮寒及痛經。
+- **cautions_zh**
+  - 線上：
+    - 孕婦禁針
+    - 膀胱充盈時不可深刺。
+    - ⚠️ 刺前須排空膀胱以免刺傷膀胱。
+  - 改成：
+    - 孕婦禁針
+    - 膀胱充盈時不可深刺。
+    - ⚠️ 刺前須排空膀胱以免刺傷膀胱。
+    - 難產、疑似產程停滯、子宮收縮異常或胎盤滯留，須立即由產科團隊評估及處置。不得以穴位配伍促進子宮收縮、胎盤娩出或產程進展而延誤產科處置。
+- **cautions_en**
+  - 線上：
+    - Superior border of pubic symphysis; perpendicular 0.5-1.0 cun. ⚠️ Empty bladder prior to needling.
+  - 改成：
+    - Needling is contraindicated during pregnancy.
+    - Do not needle deeply when the bladder is full.
+    - ⚠️ The bladder must be emptied before needling to avoid puncturing it.
+    - Difficult labor, suspected arrest of labor, abnormal uterine contractions, or retained placenta requires immediate obstetric assessment and management. Acupuncture point combinations must not be used to promote uterine contractions, placental delivery, or labor progression in a manner that delays obstetric care.
+
+## 32 穴英文現代研究樣板
+
+全部撤下留空：BL21、BL22、BL23、BL25、BL36、BL37、BL45、BL58、BL59、BL60、BL61、BL65、LU4、SI14、ST14、ST28、ST33、KI2、KI15、KI19、CV23、GV7、GV12、GV27、GB15、GB29、GB32、TE8、TE11、TE12、TE13、TE14
+
+## BL11–BL19 補一句
+
+- 背部脊柱旁深刺也可能損傷脊髓或脊神經根。
+- Deep needling beside the spine may also injure the spinal cord or spinal nerve roots.
