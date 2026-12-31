@@ -48,4 +48,8 @@ ok(!("location" in saved[0]) && saved[0].notes === "我的筆記" && saved[1].lo
 const X = [{ code: "X", location: { zh: "甲", en: "A" } }];
 ok(scan(load(function broken(s) { return s.replace("location: loc.zh, ", ""); }), X).length > 0, "負控:拿掉轉換就抓得到");
 ok(load(function broken(s) { return s.replace('if (point.location !== "[object Object]") return point;', "return point;"); }).reconcileSavedPoints([{ code: "X", location: "[object Object]" }])[0].location, "負控:拿掉快照清理就抓得到");
+// 英文警告:兩種欄名(cautions_en / cautionsEn)都要接到英文畫面讀的那兩欄
+const enLost = (c) => FAMILIES.頭皮針.filter((raw) => { const p = c.enrichPoint(raw), want = raw.cautions_en || raw.cautionsEn; return !want || ![p.pointCautionsEn, p.cautionsEn].includes(want); });
+ok(enLost(ctx).length === 0, `頭皮針英文警告接不到畫面 ${enLost(ctx).length} 筆`);
+ok(enLost(load(function broken(s) { return s.replace("point.pointCautionsEn || point.cautions_en", "point.pointCautionsEn"); })).length === 18, "負控:不讀 cautions_en 就抓到 18 筆");
 console.log(fail ? `FAIL ${fail}` : "PASS"); process.exit(fail ? 1 : 0);

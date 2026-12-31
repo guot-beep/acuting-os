@@ -2597,7 +2597,9 @@ function enrichPoint(point) {
       meridian = "Extra Points / 經外奇穴";
     }
   }
-  return { ...point, meridian, location: loc.zh, locationEn, anatomy, functionsEn, patternsEn, sources: fixedSources, visualLinks: fixedVisualLinks };
+  // 修 bug(安全):頭皮針 18 筆的英文警告放在 cautions_en,英文畫面沒讀,只印中文原文。
+  const pointCautionsEn = point.pointCautionsEn || point.cautions_en;
+  return { ...point, ...(pointCautionsEn ? { pointCautionsEn } : {}), meridian, location: loc.zh, locationEn, anatomy, functionsEn, patternsEn, sources: fixedSources, visualLinks: fixedVisualLinks };
 }
 
 function defaultVisualLinks(point) {
