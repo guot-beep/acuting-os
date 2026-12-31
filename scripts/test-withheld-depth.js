@@ -47,10 +47,18 @@ ok(!/withholdDepth/.test("") && ["withholdDepth(point, en ?", "withholdDepth(poi
   ok(/^Never oblique or perpendicular \[/.test(cut("Never oblique or perpendicular 0.5 cun")) && /先直刺或斜剌缺盆\[/.test(cut("先直刺或斜剌缺盆0.5寸")), "禁止句與研究描述的原話不改寫");
   ok(cut("Insert 0.2 cun perpendicularly then turn downward 0.5–1.0 cun.") === "Insert [depth withheld — source conflict] then turn downward [depth withheld — source conflict]." && /perpendicular/.test(cut("Never insert 0.5 cun perpendicularly")), "方向寫在數字後面也拿掉(CV22);禁止句留著");
   ok(/perpendicularly/.test(cut("Insert 0.2 cun perpendicularly then turn downward", load((s) => s.replace(/, "\(\?<=source conflict[^\n]*\);/, ", \"(?!)\");")))), "負控:拿掉第三道就留下 perpendicularly");
-  const NEG = /禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i, dir = pts.filter((p) => ["self", "angle"].includes(ctx.needlingDepthConflict(view(p))));
+  const NEG = /禁|不可|不宜|不得|避免|忌|勿|\b(?:never|avoid|not?|deep)\b/i, dir = pts.filter((p) => ["self", "angle", "hold"].includes(ctx.needlingDepthConflict(view(p))));
   const residue = (c) => dir.flatMap((p) => ["english", "bilingual"].flatMap((m) => { c.contentMode = m; return ["cautions", "cautions_en", "cautions_zh", "exam_pearl", "exam_pearl_en", "combine_points_zh", "combine_points_en"].filter((k) => c.withholdDepth(view(p), [].concat(p[k] || []).join("\n")).split(/[,，。；;\n]|\.(?=\s|$)/).some((x) => /\[depth withheld|［深度來源衝突/.test(x) && /perpendicular|直刺/i.test(x) && !NEG.test(x))).map((k) => p.code + "/" + m + "/" + k); }));
   ok(dir.length > 0 && residue(ctx).length === 0, `正式資料方向衝突 ${dir.length} 穴(${dir.map((p) => p.code).join(" ")}),殘留直刺指示 ${residue(ctx).length} ${residue(ctx).slice(0, 5).join(" ")}`);
-  ok(residue(load((s) => s.replace("drop(held, perp + or + other)", "held"))).length > 0, "負控:不處理「直刺或…」就抓得到(CV14、BL10 考點句)"); }
+  // 負控用合成句:正式資料的 CV14、BL10 考點句修好之後,拿正式資料當負控會變成抓不到東西
+  ok(/直刺/.test(cut("直刺或向下斜刺0.5-0.8寸", load((s) => s.replace("drop(held, perp + or + other)", "held")))), "負控:不處理「直刺或…」就抓得到"); }
+// SOL S14-2:針法欄寫明「尚未完成安全核對」→ 沒有數字可比也要攔,考點、研究段的舊深度不准再出來
+{ const H = { acumethodZh: "本穴的針刺深度或方向尚未完成安全核對，不提供未核准的操作參數。", acumethodEn: "", cautions: "" }, HE = { acumethodZh: "", acumethodEn: "The needling depth or direction for this point is pending safety verification.", cautions: "" };
+  ctx.contentMode = "bilingual";
+  ok(ctx.needlingDepthConflict(H) === "hold" && ctx.needlingDepthConflict(HE) === "hold", "待安全核對 → 硬攔(中文或英文任一邊寫明都算)");
+  ok(!/0\.8|直刺/.test(ctx.withholdDepth(H, "考點:直刺0.8-1.2寸。")) && /待安全核對/.test(ctx.shortTechnique(H)) && !/來源衝突/.test(ctx.shortTechnique(H)), "待安全核對:舊深度與方向不印,頂端不謊稱來源衝突");
+  const noHold = load((s) => s.replace('return "hold";', "return null;")); noHold.contentMode = "bilingual";
+  ok(/0\.8/.test(noHold.withholdDepth(H, "考點:直刺0.8-1.2寸。")), "負控:拿掉 hold 就漏"); }
 // ---- C7-2:中文只給斜/橫刺、英文指示直刺;以及共用出口 AcuTingPointSafety ----
 {
   const psSrc = src.match(/\nfunction pointSafetyApi\(\) \{[\s\S]*?\n\}\nglobalThis\.AcuTingPointSafety = pointSafetyApi\(\);\n/); if (!psSrc) throw new Error("app.js 找不到 pointSafetyApi");

@@ -188,7 +188,10 @@
         return Object.fromEntries([...book.values()].filter((e) => e.kind === kind).map((e) => [e.context, e.draft]));
       },
       /** 沒寫成的再試一次。 */
-      retry() { return Promise.all([...book.values()].filter((e) => !e.saved).map((e) => queue(() => flush(e)))); },
+      retry() {
+        const left = [...book.values()].filter((e) => !e.saved);
+        return Promise.all(left.map((e) => queue(() => flush(e)))).then((r) => { if (r.some((x) => x.ok)) changed(); return r; });   // 補寫成了要說,畫面才收得掉警告
+      },
       reload: () => queue(load),
       idle: () => tail,
       /** 登出:丟掉鑰匙與解開的內容。 */

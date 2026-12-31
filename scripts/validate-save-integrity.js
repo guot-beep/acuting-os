@@ -199,6 +199,34 @@ const SCENARIOS = {
     await page.unroute("**/__clinical/draft-key"); await page.waitForTimeout(5200); await page.type(TITLE, "!"); await page.waitForTimeout(200);
     same([await page.locator("#caseDraftBanner.draft-banner-error").count(), await page.evaluate(() => AcuTingDraftVault.report().unsaved)], [0, 0], "連上之後補寫,警告收掉");
   },
+  /* STAB-P1-01:拿鑰匙剛失敗(5 秒內)就地登入。不靠下一次打字:草稿要自己補寫、警告要自己收掉。 */
+  "auth-relogin-within-5s": async (s) => {
+    const ERR = ".draft-banner-error:not([data-auth-bar])", state = (page) => page.evaluate(() => { const r = AcuTingDraftVault.report(); return [r.open, r.unsaved]; });
+    for (const [box, field, saveBtn, start] of [["#soapDialog", SUBJ, SOAP_SAVE, newSoap], ["#caseDialog", TITLE, SAVE, newCase]]) {
+      const page = await s.open("#ws/cases", { noKey: true }); await start(page); let failedAt = 0;
+      page.on("requestfailed", (r) => { if (/draft-key/.test(r.url())) failedAt = Date.now(); });
+      await page.waitForTimeout(5200); await page.type(field, "RELOGIN TEXT"); await page.waitForSelector(`${box} ${ERR}`);
+      s.auth.valid += "x"; await page.click(saveBtn); await page.waitForSelector(`${box} [data-auth-bar]`);
+      await page.unroute("**/__clinical/draft-key");
+      await page.evaluate((pass) => {   // 在頁面裡直接按:工具等按鈕「穩定」要好幾秒,會超過 5 秒
+        document.querySelector("[data-auth-bar] button").click(); document.querySelector('#acuting-passphrase-prompt input[type="password"]').value = pass; document.querySelector('#acuting-passphrase-prompt button[type="submit"]').click();
+      }, PASS);
+      await page.waitForSelector("[data-auth-bar]", { state: "detached" });
+      const gap = Date.now() - failedAt; if (!failedAt || gap >= 5000) throw new Error(`沒測到冷卻期內(${gap} ms)`);
+      await page.waitForTimeout(400);
+      same([await state(page), await page.locator(`${box} ${ERR}`).count(), await page.inputValue(field)], [[true, 0], 0, "RELOGIN TEXT"], `${box} 就地登入後:庫開了、沒有待補、警告收掉、字還在`);
+      same(/RELOGIN TEXT/.test(await dump(page)), false, "磁碟上沒有明文");
+      await reload(page); await page.evaluate(() => AcuTingDraftVault.idle()); await start(page); await restore(page, box.replace("Dialog", "DraftBanner"));
+      same(await page.inputValue(field), "RELOGIN TEXT", `${box} 重新整理後還原得回來`);
+    }
+  },
+  /* 斷線自己恢復(沒有重新登入):背景補寫成功,警告也要收掉。 */
+  "auth-key-back-clears-warning": async (s) => {
+    const ERR = "#soapDraftBanner.draft-banner-error", page = await s.open("#ws/cases", { noKey: true }); await newSoap(page); await page.type(SUBJ, "BACK ONLINE"); await page.waitForSelector(ERR);
+    await page.evaluate(() => AcuTingDraftVault.retry()); same(await page.locator(ERR).count(), 1, "還拿不到鑰匙:警告留著");
+    await page.unroute("**/__clinical/draft-key"); await page.waitForTimeout(5200); await page.evaluate(() => AcuTingDraftVault.retry());
+    same([await page.locator(ERR).count(), await page.evaluate(() => AcuTingDraftVault.report().unsaved)], [0, 0], "補寫成功:不用再打字,警告收掉");
+  },
   "auth-mirror-signout": async (s) => {
     const page = await s.open(), cloudNotes = () => page.evaluate(() => AcuTingNotes.allNotes().map((n) => n.text).sort());
     await page.evaluate(() => { AcuTingNotes.setNote("point", "ST36", "SYNCED NOTE", "ST36"); AcuTingKnowledgeGaps.list(); logKnowledgeGap("symptomLinks", "SYNCED GAP"); });
