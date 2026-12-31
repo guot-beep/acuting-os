@@ -1,0 +1,662 @@
+{
+ "contract": "acuting-knowledge-approvals-v1",
+ "package_id": "s14_point_safety_20261230",
+ "batch": "general",
+ "registered_by": "Claude",
+ "registered_at": "2026-12-31",
+ "basis": {
+  "ting": "「好」(Ting 2026-12-31T11:27:15.841Z,主線視窗的對話;回答「要核准 S14 一般批的 33 穴並推上 main 嗎?」)",
+  "sol_and_clinical_safety": "docs/research_packs/sol_batches_20261224/SOL_VERDICT_S14.md、SOL_VERDICT_S14B.md(6.2 Sol 的裁定);逐條套用是 Claude 做的。SOL 沒給逐字文字、由 Claude 依裁定理由寫的句子(APEX2、VASC2、CSPINE、VERT、BLEED 等、英文補譯、LI17/CV17/CV21 定位),已在核准清單開頭揭露",
+  "architecture": "既有欄位"
+ },
+ "approvals": {
+  "s14.ST10.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST10.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST10.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST10.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST11.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST11.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST11.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST11.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST12.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST12.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI17.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI17.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI17.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI17.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE16.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE16.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE16.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE16.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV15.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV15.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV15.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV16.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV16.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV16.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV14.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV14.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV9.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV9.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV9.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV9.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV11.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV11.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV11.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV11.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV13.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV13.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV13.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV13.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GB21.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GB21.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GB21.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI15.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI15.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI15.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SI15.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE15.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE15.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE15.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.TE15.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI16.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI16.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST17.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST17.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP19.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP19.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP19.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP20.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP20.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.SP20.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV14.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV14.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV15.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV15.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV17.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV17.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV17.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV17.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV18.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV18.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV18.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV18.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV19.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV19.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV19.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV19.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV21.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV21.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV21.contraindications": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV21.cautions": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LR13.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LR13.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LR14.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LR14.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GB25.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GB25.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL20.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL20.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL22.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL22.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL23.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL23.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL47.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL47.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL52.cautions_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.BL52.cautions_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV17.location_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.CV21.location_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.location_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.location_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.LI17.acumethod_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST17.needling": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST17.acumethod_zh": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.ST17.acumethod_en": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  },
+  "s14.GV15.danger": {
+   "architecture": "approved",
+   "ting": "approved",
+   "sol": "approved",
+   "clinical_safety": "approved"
+  }
+ }
+}
