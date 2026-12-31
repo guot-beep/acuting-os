@@ -1,6 +1,6 @@
 # S15 等 Ting 核准
 
-SOL 12/31 裁定（SOL_VERDICT_S15.md）。還沒上線。S15 穴位卡 37 穴 90 欄，加 BL11–BL19 脊髓句 18 欄。被換掉的原文在 held_text.json。
+SOL 12/31 裁定（SOL_VERDICT_S15.md）。還沒上線。S15 穴位卡 37 穴 92 欄，加 BL11–BL19 脊髓句 18 欄。被換掉的原文在 held_text.json。
 
 ## 由我決定、SOL 沒逐字裁的
 
@@ -234,6 +234,12 @@ SOL 12/31 裁定（SOL_VERDICT_S15.md）。還沒上線。S15 穴位卡 37 穴 9
 - **acumethod_en**
   - 線上：Subcutaneous insertion 0.1 cun, or moxibustion. Jing-Well (Metal) point. Primary point for breech fetal presentation.
   - 改成：Subcutaneous insertion 0.1 cun, or moxibustion. Jing-Well (Metal) point. During pregnancy, follow the pregnancy restrictions in the safety section.
+- **moxa_zh**
+  - 線上：艾灸或遠紅外線加熱「至陰穴」的方法： ／ 艾灸 ／ 準備: ／ 選擇品質良好的艾條或艾柱。 ／ 準備艾灸盒或艾灸筒，確保安全。 ／ 消毒: ／ 用酒精棉球消毒至陰穴周圍皮膚。 ／ 點燃艾條/艾柱: ／ 點燃艾條/艾柱，待艾條/艾柱燃燒穩定後，即可進行艾灸。 ／ 施灸: ／ 將艾條/艾柱懸停於至陰穴上方約1-2釐米處，施灸10-15分鐘。 ／ 注意保持適當的距離，避免灼傷皮膚。 ／ 結束: ／ 艾灸結束後，用濕毛巾或清水清潔皮膚。 ／ 遠紅外線加熱 ／ 準備: ／ 使用遠紅外線神燈，確保神燈功能正常。 ／ 定位: ／ 將神燈的光照準至陰穴位置。 ／ 加熱: ／ 將神燈距離至陰穴約15-20釐米，加熱10-15分鐘。 ／ 注意觀察皮膚狀況，如有過熱或不適，應立即停止加熱。 ／ 結束: ／ 加熱結束後，用濕毛巾或清水清潔皮膚。 ／ 注意事項: ／ 施灸/加熱過程中，注意觀察皮膚狀況，如有過熱或不適，應立即停止。 ／ 艾灸後，應注意休息，避免過度勞累。 ／ 孕婦、經期婦女、體虛者、皮膚病患者等特殊人羣慎用艾灸或遠紅外線加熱。 ／ 在專業人士指導下進行艾灸或遠紅外線加熱，可獲得更好的效果。
+  - 改成：艾灸操作參數尚待安全核對，不提供未核准的操作參數。孕期限制見安全提醒，不得自行施作。
+- **moxa_en**
+  - 線上：（撤下，留空）
+  - 改成：Moxibustion parameters are pending safety verification; unapproved parameters are not provided. See the safety section for pregnancy restrictions. Do not self-administer.
 - **exam_pearl**
   - 線上：★ 至陰為井穴（金）。矯正胎位第一要穴（至陰艾灸溫灸）。淺刺0.1寸或艾灸。
   - 改成：★ 至陰為井穴（金）。臀位妊娠的輔助艾灸僅限產科團隊評估後，詳見安全提醒；孕期不得常規針刺本穴或用於催產。
