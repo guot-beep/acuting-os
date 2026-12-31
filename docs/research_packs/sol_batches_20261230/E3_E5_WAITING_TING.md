@@ -8,7 +8,9 @@
 - 四、檢查與說明：1 段
 - HOLD：10 段
 - SOL 複問後的新定稿（可核准）：2 段
-- 照原稿保留：10 段
+- 照原稿保留，可核准：7 段
+- 照原稿保留，中英對不上：2 段
+- 已刪的殘字：1 段
 
 ## 一、撥打 911（82 段）
 
@@ -784,6 +786,57 @@
 - 英文：When ankle imaging criteria are met, or a high ankle sprain or Achilles tendon rupture is suspected, get prompt medical or orthopedic evaluation; marked deformity, open fracture, or abnormal nerve or blood vessel function below the injury needs immediate emergency department care.
 - 會少掉：不再點名擠壓試驗與湯普森試驗
 
-## 六、照原稿保留（10 段）
+## 六、照原稿保留，可核准（7 段）
 
-SOL 沒有另改，帳本也沒有登記原文，要補上原文才能請你核准：E3-Q1-5、E3-Q3-1、E3-Q3-7、E4-Q1-15、E4-Q1-16、E4-Q2-7、E4-Q2-13、E4-Q4-6、E5-Q1-2、E5-Q1-3。
+SOL 沒有另改，照該題通則維持原稿。
+
+### E3-Q1-5　panic_disorder・acupuncture_scope
+
+- **原稿（不改）：診間紅線：(1) 診間首次或非典型胸痛、喘促、暈厥絕不可逕當恐慌症處理，無法排除心肺急症即撥打 911；**
+- 英文：CRITICAL CLINIC SAFETY: (1) NEVER assume first-time or atypical chest pain/shortness of breath/syncope in clinic is "just a panic attack" — call 911 when cardiac/PE red flags cannot be excluded
+
+### E3-Q3-1　summerheat_dampness・progression
+
+- **原稿（不改）：現代醫學急症：高溫暴露下出現核心體溫升高合併意識改變、抽搐或昏厥屬致命「中暑（熱射病）」，須立即撥打 911 並即刻降溫！**
+- 英文：Biomedical emergency: high core temperature (>40 C) with altered mental status, hot dry/profuse skin, or collapse = HEAT STROKE (call 911 and rapidly cool immediately!).
+
+### E3-Q3-7　de_quervain・acupuncture_scope
+
+- **原稿（不改）：疑似化膿性腱鞘炎須立即急診**
+- 英文：or immediately if septic tenosynovitis is suspected
+
+### E4-Q2-7　gallbladder_dysfunction・red_flags
+
+- **原稿（不改）：劇烈上腹／右上腹痛放射至背部伴持續嘔吐——立即急診評估（急性膽源性胰臟炎！）**
+- 英文：Severe epigastric/RUQ pain radiating straight to the back with persistent vomiting -> EMERGENCY ED evaluation (acute biliary pancreatitis!)
+
+### E4-Q2-13　large_intestine_excess_heat・progression
+
+- **原稿（不改）：現代醫學安全：急性劇烈腹痛腹脹伴停止排氣排便或高燒須立即急診排除腸阻塞、闌尾炎或憩室炎！**
+- 英文：Biomedical safety: acute severe abdominal pain/distension with absent flatus/stool or high fever requires emergency exclusion of bowel obstruction, appendicitis, or diverticulitis.
+
+### E4-Q4-6　orchitis・acupuncture_scope
+
+- **原稿（不改）：極高時效外科急症：突發單側劇烈睪丸痛伴噁心嘔吐或睪丸位置上提須視同睪丸扭轉立即急診，嚴禁以針灸中藥觀察拖延！**
+- 英文：TIME-CRITICAL SURGICAL EMERGENCY: Acute severe unilateral testicular pain (especially abrupt onset, nausea/vomiting, absent cremasteric reflex, high-riding horizontal testis) = TESTICULAR TORSION UNTIL PROVEN OTHERWISE BY DOPPLER ULTRASOUND/SURGERY -> IMMEDIATE ED! NEVER delay ED for herbs, acupuncture, or watchful waiting
+
+### E5-Q1-3　stress_burnout・acupuncture_scope
+
+- **原稿（不改）：常規篩檢重度憂鬱、物質濫用與自殺意念（緊急危險撥 911、心理危機專線 988），切勿將臨床憂鬱簡化為一般壓力**
+- 英文：Always screen for major depression, substance misuse, and suicidal ideation (988 Crisis Lifeline / 911 for imminent physical danger); do not label clinical depression as mere "stress"
+
+## 七、照原稿保留，但中英對不上，先不請你核准（2 段）
+
+### E4-Q1-15　hematemesis・inquiry
+
+- **原稿（不改）：限制：初期血紅素與血壓在急性大量出血時可能暫時正常，絕不可因單次血壓尚可而延誤送急診。**
+- 英文：limitation: initial hemoglobin and BP may appear falsely reassuring in acute hemorrhage — call 911 immediately.
+- 問題：中文「送急診」，英文「call 911」，級別不同
+
+### E4-Q1-16　hematemesis・inquiry
+
+- **原稿（不改）：用藥史立即彙整給急診團隊：warfarin、DOACs（apixaban／rivaroxaban／dabigatran）、aspirin、clopidogrel、NSAIDs、類固醇、SSRI 及活血中藥（丹參／當歸／紅花）。**
+- 英文：Hand off complete medication list to ED: warfarin, DOACs, antiplatelets, NSAIDs, steroids, SSRIs, and blood-invigorating herbs.
+- 問題：英文少列 apixaban 等藥名和丹參、當歸、紅花
+
+E5-Q1-2 是一段殘字，已從稿裡刪掉，不用核准。
