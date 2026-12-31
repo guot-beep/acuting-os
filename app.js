@@ -474,7 +474,7 @@ function readableEnglish(value) {
   const holes = (text.match(/(?:^|[\s,.;:、，。；：(（「])\s*[,.;:、，。；：)）」](?!\d)/gm) || []).length;
   // 正常英文的標點前面不會空一格;拿掉中文字才會
   const cut = /\s[.,;:：，。](?=\s|$)|「\s*」|artery\s?vein|vein\s?distributed/.test(text);
-  return (holes >= 2 && holes * 6 > words) || (holes >= 1 && words < 4) || (cut && holes * 12 > words) || /veindistributed|(?:distributed with|Located at)\s*[.,;]/.test(text) ? "" : text;
+  return (holes >= 2 && holes * 6 > words) || (holes >= 1 && words < 4) || (cut && holes * 12 > words) || /\s[;.]\s|[A-Za-z]：\s|veindistributed|(?:distributed with|Located at)\s*[.,;]/.test(text) ? "" : text;
 }
 /* 身分標籤中英逐條對齊(361 穴長度都相同):沒有英文字母的那一條換成同位置的中文原文。 */
 function readableIdentityEn(en = [], zh = []) {
